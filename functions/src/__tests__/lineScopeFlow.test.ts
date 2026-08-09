@@ -3,6 +3,8 @@
 import { describe, it, expect } from 'vitest';
 import {
   getEraMetas,
+  buildPickConfirmText,
+  buildGuideText,
   supportsEraFlow,
   computeScopeAfterNotLearned,
   parseSel,
@@ -325,5 +327,80 @@ describe('Quick Reply / postback の上限', () => {
     expect(buildCommitData('history', 3, all).length).toBeLessThanOrEqual(
       POSTBACK_DATA_MAX
     );
+  });
+});
+
+/**
+ * 文面のコンパクト化（2026-08-09）。
+ *
+ * 単元一覧を本文とチップの両方に出していたため、中3理科では
+ * **544文字・26行**の壁のような案内になっていた。本文はチップの使い方だけに絞る。
+ */
+describe('文面の長さ', () => {
+  const CASES: Array<[string, number]> = [
+    ['history', 1],
+    ['history', 3],
+    ['science', 3],
+    ['geography', 1],
+  ];
+
+  it('ガイド本文は単元数によらず短い（100文字以内・4行以内）', () => {
+    for (const [subject, grade] of CASES) {
+      if (!supportsEraFlow(subject, grade)) continue;
+      const text = buildGuideText(subject, grade);
+      expect(text.length, `${subject}中${grade}`).toBeLessThanOrEqual(100);
+      expect(
+        text.split('\n').length,
+        `${subject}中${grade}`
+      ).toBeLessThanOrEqual(4);
+    }
+  });
+
+  // 本文に単元名を並べるとチップと二重になり、単元が増えるほど伸びる。
+  it('ガイド本文に単元名を並べない（チップと二重にしない）', () => {
+    const text = buildGuideText('science', 3);
+    const metas = getEraMetas('science', 3);
+    for (const m of metas) {
+      expect(text).not.toContain(m.shortName);
+    }
+  });
+
+  it('使い方（複数OK・これで決定）は本文に一度だけ書く', () => {
+    const text = buildGuideText('history', 1);
+    expect(text).toContain('複数OK');
+    expect(text).toContain('これで決定');
+  });
+
+  // ⚠️ 教科書や学校によって進む順序は変わる。こちらの並び順を学校の進度と
+  //    同じであるかのように書くと事実と食い違う（2026-08-09 指摘）。
+  it('単元の並び順を「習う順」と説明しない', () => {
+    for (const [subject, grade] of CASES) {
+      if (!supportsEraFlow(subject, grade)) continue;
+      const text = buildGuideText(subject, grade);
+      expect(text, `${subject}中${grade}`).not.toMatch(
+        /習う順|ならんで|並んで/
+      );
+    }
+  });
+
+  // タップのたびに同じ案内が積み上がるのを防ぐ。平均2.5単元選ばれる。
+  it('タップごとの確認文は1行', () => {
+    for (const kind of ['add', 'remove', 'reset'] as const) {
+      const text = buildPickConfirmText(kind, '歴史の基礎', 1);
+      expect(text.split('\n')).toHaveLength(1);
+      expect(text.length).toBeLessThanOrEqual(40);
+    }
+  });
+
+  it('確認文に「これで決定」の案内を毎回入れない（本文にあるため）', () => {
+    expect(buildPickConfirmText('add', '歴史の基礎', 1)).not.toContain(
+      'これで決定'
+    );
+  });
+
+  it('追加・削除は単元名と件数が分かる', () => {
+    expect(buildPickConfirmText('add', '古代文明', 2)).toContain('古代文明');
+    expect(buildPickConfirmText('add', '古代文明', 2)).toContain('2');
+    expect(buildPickConfirmText('remove', '古代文明', 1)).toContain('古代文明');
   });
 });

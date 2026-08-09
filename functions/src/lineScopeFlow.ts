@@ -270,37 +270,52 @@ export function eraChipLabel(meta: EraMeta, selected: boolean): string {
   return `${selected ? '✅' : '⬜'}${meta.shortName}`;
 }
 
-/** 最初のガイド本文（各 era: 短縮名（時期）｜代表用語）。 */
-export function buildGuideText(subject: string, grade: number): string {
-  const metas = getEraMetas(subject, grade);
-  const lines = metas.map((m) => {
-    const when = m.whenLabel ? `（${m.whenLabel}）` : '';
-    // 行頭の全角スペースは意図的（用語リストの字下げ表示）
-    // eslint-disable-next-line no-irregular-whitespace
-    const terms = m.keyTerms ? `\n　${m.keyTerms}` : '';
-    return `▫️ ${m.shortName}${when}${terms}`;
-  });
+/**
+ * 最初のガイド本文。
+ *
+ * ## ⚠️ 単元の一覧は本文に書かない（2026-08-09 変更）
+ * 以前は各 era を「短縮名（時期）＋代表用語」の2行で並べていたが、
+ * **同じ単元名は Quick Reply のチップにも出ている**ので情報が二重だった。
+ * 単元数が多い学年ほど壁のような文章になり、中3理科では **544文字・26行**。
+ * スマホでは本文を読み飛ばしてチップだけ見るのが実態なので、本文は
+ * チップの使い方だけに絞る（約60文字）。
+ *
+ * 失う「（中3 4〜5月ごろ）」の時期目安は本文には戻さない。
+ * ⚠️ **単元の並び順を「習う順」と説明してはいけない**（2026-08-09 指摘）。
+ * 教科書や学校によって進む順序は変わるので、こちらの並び順を学校の進度と
+ * 同じであるかのように書くと事実と食い違う。時期や代表用語まで見たい人は
+ * 「🔧 詳しく設定」のページで確認できる。
+ *
+ * ⚠️ 引数は使わないが、教科・学年ごとに文面を変えたくなったときのために残す。
+ */
+export function buildGuideText(_subject: string, _grade: number): string {
   return (
     '📚 テスト範囲をえらぼう\n' +
-    '習ったところをタップしてね（複数OK・あとで変えられるよ）。\n' +
-    '時期はだいたいの目安だよ。\n\n' +
-    lines.join('\n')
+    '下のボタンから、習ったところをタップしてね（複数OK・あとで変えられるよ）。\n' +
+    '終わったら「これで決定」を押してね。'
   );
 }
 
-/** トグル後の短い確認文。タップ＝即保存が伝わる文言にする。 */
+/**
+ * トグル後の確認文。タップ＝即保存が伝わる短さにする。
+ *
+ * ⚠️ **1行に収める**（2026-08-09）。以前は追加時に
+ * 「このまま続けて選べるよ。終わったら『これで決定』を押してね。」を毎回付けており、
+ * 平均2.5単元選ぶ＝**同じ案内が2〜3回積み上がって**いた。
+ * その案内はガイド本文（`buildGuideText`）に一度だけ書いてある。
+ */
 export function buildPickConfirmText(
   kind: 'add' | 'remove' | 'reset',
   eraName: string,
   count: number
 ): string {
   if (kind === 'reset') {
-    return 'ぜんぶ解除して保存したよ（今は学年ぜんぶから出題）。もう一度えらべるよ。';
+    return '↩ ぜんぶ解除したよ（今は学年ぜんぶから出題）。';
   }
   if (kind === 'add') {
-    return `✅「${eraName}」を範囲に追加して保存したよ（計${count}）。\nこのまま続けて選べるよ。終わったら「これで決定」を押してね。`;
+    return `✅「${eraName}」を追加（計${count}）`;
   }
-  return `「${eraName}」を範囲から外して保存したよ（計${count}）。`;
+  return `⬜「${eraName}」を範囲から外したよ（計${count}）`;
 }
 
 /** 確定後の確認文。 */
