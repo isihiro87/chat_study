@@ -77,6 +77,35 @@ hover: hover:border-gray-300 hover:bg-gray-50
 active: active:scale-[0.98]
 ```
 
+## LINE の Flex Message のボタン（2026-08-17 追加）
+
+Web と同じ考え方を LINE の Flex にも当てる。**アンバー（#F59E0B）はアクセント色であって、
+ボタンの既定色ではない。**
+
+### 原則: 塗りつぶしは1枚のカードに1つだけ
+
+| 役割 | Flex での書き方 | 見た目 |
+|---|---|---|
+| 主ボタン（そのカードで一番やってほしいこと） | `style: 'primary'` + `color: '#F59E0B'` | アンバー塗り |
+| 副ボタン（それ以外の選択肢） | `box`（`backgroundColor:'#FFFFFF'` / `borderColor:'#E5E7EB'` / `borderWidth:'1px'` / `cornerRadius:'6px'`）の中に `style:'link'` + `color:'#374151'` の button | 白地＋グレー枠線 |
+| 別カテゴリへの導線 | `style: 'link'` + `color: '#6B7280'` | 文字だけ（区切り線の下に置く） |
+
+⚠️ **ボタンを増やすときは必ず副ボタン側に足す。** 全部を `primary` + アンバーにすると、
+**どれも主役になって選べなくなる**（2026-08 に回答後カードで実際に発生。
+同じアンバーの全幅ボタンが3つ縦に並んでいた）。
+
+⚠️ **色相で区別しない。** 緑＝正解 / 赤＝不正解 が回答直後の意味とぶつかる
+（上のセマンティックカラー）。区別は**塗りか枠線か**と**並びの群**でつける。
+
+⚠️ **カテゴリが変わるところに `separator` を入れて群を分ける。**
+群さえ分かれていれば、片方の群にボタンが増えても迷いにくい。
+
+実装例と回帰テスト: `functions/src/lineWebhook.ts` の `primaryButton` /
+`secondaryButton` / `buildPostAnswerNextStepFlexMessage`、
+`functions/src/__tests__/postAnswerCard.test.ts`（**塗りは1つだけ**を固定）。
+実機確認は `node scripts/_send-post-answer-card-admin.mjs`
+（**見た目の判断はシミュレータではなく実機で**。枠線とボタン高さの見え方が違う）。
+
 ## タイポグラフィ
 
 ### フォント使い分け

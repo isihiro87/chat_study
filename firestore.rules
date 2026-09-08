@@ -22,7 +22,10 @@ service cloud.firestore {
         'paidEndedAt',
         // ムビスタ学習記録は recordMubistaProgress（Admin SDK）経由のみ書き込み可。
         // クライアント（Web/LIFF）からの直接書き込みは禁止。
-        'mubista'
+        'mubista',
+        // 運営の代理対応中フラグ（AI応答の一時停止）。本人に消させない
+        // ＝生徒が Web 側から自分で書き換えて AI を再開できないようにする。
+        'aiTakeover'
       ]);
     }
 

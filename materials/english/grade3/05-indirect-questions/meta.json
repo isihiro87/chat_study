@@ -1,0 +1,11 @@
+{
+  "unit": "間接疑問文",
+  "subject": "english",
+  "subject_ja": "英語",
+  "contentPath": "english/grade3/05-indirect-questions.json",
+  "accuracy": "24.6%（244問 / 112人・",
+  "stumble": "**疑問文をそのまま文の中に入れてしまう**こと",
+  "trunk": "文の中に入った疑問文は、ふつうの文の語順にもどる",
+  "main": "ハル",
+  "panels": 5
+}

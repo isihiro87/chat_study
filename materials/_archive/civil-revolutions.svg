@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="1300" viewBox="0 0 1040 1300" font-family="'Hiragino Sans','Yu Gothic UI','Noto Sans JP','Meiryo',sans-serif">
+  <!--
+    市民革命の図解（文字層）。
+    ⚠️ 年号・用語は必ずこの SVG 側に置く。画像生成AIに日本語を描かせると崩れる。
+    絵を入れるときは「絵の差し込み位置」の rect を <image href="..."> に置き換える。
+    配色は docs/design-guide.md に従う（indigo/purple/violet 禁止・アクセントは amber-500）。
+  -->
+  <rect width="1040" height="1300" fill="#FAF9F7"/>
+
+  <!-- ── 見出し ───────────────────────────── -->
+  <rect x="0" y="0" width="1040" height="150" fill="#F59E0B"/>
+  <text x="520" y="66" text-anchor="middle" font-size="34" font-weight="bold" fill="#FFFFFF">3つの市民革命は、ぜんぶ</text>
+  <text x="520" y="118" text-anchor="middle" font-size="52" font-weight="bold" fill="#FFFFFF">「勝手な税」から始まった</text>
+
+  <!-- ── 年表バー ─────────────────────────── -->
+  <line x1="110" y1="228" x2="930" y2="228" stroke="#D1D5DB" stroke-width="6" stroke-linecap="round"/>
+  <g font-size="30" font-weight="bold" fill="#111827" text-anchor="middle">
+    <circle cx="150" cy="228" r="16" fill="#3B82F6"/><text x="150" y="290">1688</text>
+    <circle cx="520" cy="228" r="16" fill="#16A34A"/><text x="520" y="290">1776</text>
+    <circle cx="890" cy="228" r="16" fill="#DC2626"/><text x="890" y="290">1789</text>
+  </g>
+  <g font-size="24" fill="#6B7280" text-anchor="middle">
+    <text x="150" y="326">名誉革命</text>
+    <text x="520" y="326">独立宣言</text>
+    <text x="890" y="326">フランス革命</text>
+  </g>
+  <text x="520" y="372" text-anchor="middle" font-size="26" fill="#4B5563">イギリス → アメリカ → フランス の順（イ・ア・フ）</text>
+
+  <!-- ── 絵の差し込み位置（image-2 で作った文字なしイラスト） ── -->
+  <rect x="60" y="398" width="920" height="150" rx="16" fill="#F3F4F6" stroke="#E5E7EB" stroke-width="2"/>
+  <text x="520" y="482" text-anchor="middle" font-size="24" fill="#9CA3AF">絵の差し込み位置（文字なしイラスト・3:1）</text>
+
+  <!-- ── 3国カード ───────────────────────── -->
+  <!-- イギリス -->
+  <rect x="60" y="580" width="920" height="180" rx="20" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2"/>
+  <rect x="60" y="580" width="14" height="180" rx="7" fill="#3B82F6"/>
+  <text x="108" y="632" font-size="38" font-weight="bold" fill="#111827">イギリス</text>
+  <text x="300" y="632" font-size="26" fill="#6B7280">1642 ピューリタン革命 ／ 1688 名誉革命</text>
+  <text x="108" y="686" font-size="28" fill="#4B5563">怒った人 … <tspan font-weight="bold" fill="#111827">議会</tspan>（王が議会を無視して課税した）</text>
+  <text x="108" y="732" font-size="28" fill="#4B5563">手に入れた … <tspan font-weight="bold" fill="#3B82F6" font-size="32">議会</tspan> が主役に（王は残ったが議会が上）</text>
+
+  <!-- アメリカ -->
+  <rect x="60" y="790" width="920" height="180" rx="20" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2"/>
+  <rect x="60" y="790" width="14" height="180" rx="7" fill="#16A34A"/>
+  <text x="108" y="842" font-size="38" font-weight="bold" fill="#111827">アメリカ</text>
+  <text x="300" y="842" font-size="26" fill="#6B7280">1776 独立宣言</text>
+  <text x="108" y="896" font-size="28" fill="#4B5563">怒った人 … <tspan font-weight="bold" fill="#111827">植民地</tspan>（代表がいないのに課税された）</text>
+  <text x="108" y="942" font-size="28" fill="#4B5563">手に入れた … <tspan font-weight="bold" fill="#16A34A" font-size="32">独立</tspan>（イギリスから離れて国をつくる）</text>
+
+  <!-- フランス -->
+  <rect x="60" y="1000" width="920" height="180" rx="20" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2"/>
+  <rect x="60" y="1000" width="14" height="180" rx="7" fill="#DC2626"/>
+  <text x="108" y="1052" font-size="38" font-weight="bold" fill="#111827">フランス</text>
+  <text x="300" y="1052" font-size="26" fill="#6B7280">1789 フランス革命</text>
+  <text x="108" y="1106" font-size="28" fill="#4B5563">怒った人 … <tspan font-weight="bold" fill="#111827">平民</tspan>（平民だけが税を払っていた）</text>
+  <text x="108" y="1152" font-size="28" fill="#4B5563">手に入れた … <tspan font-weight="bold" fill="#DC2626" font-size="32">平等</tspan>（身分をなくす）</text>
+
+  <!-- ── まとめ ───────────────────────────── -->
+  <rect x="60" y="1212" width="920" height="66" rx="16" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2"/>
+  <text x="520" y="1256" text-anchor="middle" font-size="30" font-weight="bold" fill="#92400E">覚えるのは3語だけ ── 議会・独立・平等</text>
+</svg>

@@ -87,7 +87,7 @@ export function TermsPage() {
           <ol className="list-decimal list-inside space-y-1">
             <li>
               本サービスには無料プランと有料のプレミアムプランがあります。プレミアムプランの料金は
-              <strong>月額 680 円（プロモーション価格）</strong>
+              <strong>月額 480 円（税込）</strong>
               です。料金は今後改定されることがあります。
             </li>
             <li>

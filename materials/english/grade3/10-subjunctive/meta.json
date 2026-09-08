@@ -1,0 +1,11 @@
+{
+  "unit": "仮定法",
+  "subject": "english",
+  "subject_ja": "英語",
+  "contentPath": "english/grade3/10-subjunctive.json",
+  "accuracy": "28.1%（192問 / 97人・ワースト2位）",
+  "stumble": "**今の話なのに過去形を使う理由が分からない**こと",
+  "trunk": "現実じゃないことを言うから、時制をひとつ後ろにずらす",
+  "main": "スタ先生",
+  "panels": 5
+}

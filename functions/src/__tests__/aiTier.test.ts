@@ -134,3 +134,63 @@ describe('aiTier.budgetScale', () => {
     expect(trial).toBeLessThan(1);
   });
 });
+
+describe('⚠️ プレミアム（480円・毎日配信のみ）は有料AIを付与しない（2026-09-08）', () => {
+  const NOW = new Date('2026-09-08T12:00:00+09:00').getTime();
+  const future = NOW + 30 * 24 * 60 * 60 * 1000;
+
+  it('プレミアム会員でも一問一答Botなら free（無料の3,000人と同じ）', () => {
+    const r = resolveTier({
+      bot: 'ichimon',
+      tsudumonRaw: undefined,
+      nowMs: NOW,
+    });
+    expect(r.tier).toBe('free');
+    expect(r.entitlement).toBe('none');
+    expect(r.freeReason).toBe('bot');
+  });
+
+  it('⚠️ plan / premiumUntil は入力として受け付けない（渡す手段ごと消した）', () => {
+    const r = resolveTier({
+      bot: 'ichimon',
+      tsudumonRaw: undefined,
+      nowMs: NOW,
+      // @ts-expect-error TierInput に plan / premiumUntilRaw は存在しない
+      plan: 'premium',
+      premiumUntilRaw: future,
+    });
+    // 万一 JS 側から余分なキーが流れ込んでも paid にはならない。
+    expect(r.tier).toBe('free');
+    expect(r.freeReason).toBe('bot');
+  });
+
+  it('プレミアム＋つづもんライセンスなら paid（道①は無傷）', () => {
+    const r = resolveTier({
+      bot: 'tsudumon',
+      tsudumonRaw: license(future),
+      nowMs: NOW,
+    });
+    expect(r.tier).toBe('paid');
+    expect(r.entitlement).toBe('license');
+  });
+
+  it('プレミアム＋つづもん体験なら paid / trial', () => {
+    const r = resolveTier({
+      bot: 'tsudumon',
+      tsudumonRaw: license(NOW + 2 * DAY, 'trial'),
+      nowMs: NOW,
+    });
+    expect(r.tier).toBe('paid');
+    expect(r.entitlement).toBe('trial');
+  });
+
+  it('つづもんBot でもライセンスが無ければ free（プレミアムでは通れない）', () => {
+    const r = resolveTier({
+      bot: 'tsudumon',
+      tsudumonRaw: undefined,
+      nowMs: NOW,
+    });
+    expect(r.tier).toBe('free');
+    expect(r.freeReason).toBe('no_license');
+  });
+});

@@ -5,8 +5,8 @@
  * 失敗してもログのみで握りつぶす（送信本体は止めない）。
  */
 
-import type { PushType } from "./deliveryStatsTypes";
-import { emptyPushCountByType } from "./deliveryStatsTypes";
+import type { PushType } from './deliveryStatsTypes';
+import { emptyPushCountByType } from './deliveryStatsTypes';
 
 /** JST の年月（YYYY-MM）を返す */
 function getJstYearMonth(date: Date): string {
@@ -32,11 +32,21 @@ function getJstYearMonth(date: Date): string {
  */
 export async function recordPushDelivery(
   pushType: PushType,
-  count = 1
+  count = 1,
+  /**
+   * プレミアム会員への push か（2026-08-17）。
+   *
+   * ⚠️ プレミアムは月間上限（30,000通）の**対象外**にしたので、
+   *    「超過が何通・いくら出ているか」を後から実額で確認できるように、
+   *    `premiumPushCount` として**別に**数える。
+   *    `totalPushCount` にも足す（総量は総量として正しく持つ）。
+   */
+  premium = false
 ): Promise<void> {
   try {
-    const { initializeApp, getApps } = await import("firebase-admin/app");
-    const { getFirestore, FieldValue } = await import("firebase-admin/firestore");
+    const { initializeApp, getApps } = await import('firebase-admin/app');
+    const { getFirestore, FieldValue } =
+      await import('firebase-admin/firestore');
     if (getApps().length === 0) {
       initializeApp();
     }
@@ -49,6 +59,7 @@ export async function recordPushDelivery(
       {
         yearMonth,
         totalPushCount: FieldValue.increment(count),
+        ...(premium ? { premiumPushCount: FieldValue.increment(count) } : {}),
         pushCountByType: {
           [pushType]: FieldValue.increment(count),
         },
@@ -70,8 +81,9 @@ export async function recordPushDelivery(
  */
 export async function ensureMonthDocExists(yearMonth: string): Promise<void> {
   try {
-    const { initializeApp, getApps } = await import("firebase-admin/app");
-    const { getFirestore, FieldValue } = await import("firebase-admin/firestore");
+    const { initializeApp, getApps } = await import('firebase-admin/app');
+    const { getFirestore, FieldValue } =
+      await import('firebase-admin/firestore');
     if (getApps().length === 0) {
       initializeApp();
     }

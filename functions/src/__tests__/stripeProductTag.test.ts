@@ -2,8 +2,10 @@
 
 import { describe, it, expect } from 'vitest';
 import {
+  CHATSTUDY_PREMIUM_PRODUCT_TAG,
   TSUDUMON_PRODUCT_TAG,
   getStripeProductTag,
+  isChatstudyPremiumProduct,
   isTsudumonProduct,
 } from '../stripeProductTag';
 
@@ -126,6 +128,38 @@ describe('getStripeProductTag', () => {
     const other = { metadata: { product: 'premium' } };
     expect(getStripeProductTag(other)).toBe('premium');
     expect(isTsudumonProduct(other)).toBe(false);
+  });
+
+  it('プレミアム（chatstudy_premium）のタグは isChatstudyPremiumProduct で判定でき、つづもん扱いにならない', () => {
+    expect(CHATSTUDY_PREMIUM_PRODUCT_TAG).toBe('chatstudy_premium');
+    const session = {
+      object: 'checkout.session',
+      client_reference_id: 'line:U123',
+      metadata: {
+        uid: 'line:U123',
+        paidBy: 'parent',
+        product: 'chatstudy_premium',
+        lockedMonthlyPrice: '480',
+      },
+    };
+    expect(getStripeProductTag(session)).toBe(CHATSTUDY_PREMIUM_PRODUCT_TAG);
+    expect(isChatstudyPremiumProduct(session)).toBe(true);
+    expect(isTsudumonProduct(session)).toBe(false);
+    // Invoice（basil 以降）の parent.subscription_details.metadata からも引ける
+    const invoice = {
+      object: 'invoice',
+      parent: {
+        subscription_details: {
+          subscription: 'sub_p',
+          metadata: { uid: 'line:U123', product: 'chatstudy_premium' },
+        },
+      },
+    };
+    expect(isChatstudyPremiumProduct(invoice)).toBe(true);
+    expect(
+      isChatstudyPremiumProduct({ metadata: { product: 'tsudumon' } })
+    ).toBe(false);
+    expect(isChatstudyPremiumProduct({})).toBe(false);
   });
 
   it('metadata が壊れた形（配列・数値）でも例外を投げない', () => {

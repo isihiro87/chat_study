@@ -23,6 +23,12 @@ export type ServerFunnelEventType =
    * context: src（どの面から来たか）
    */
   | 'ai_intro_tap'
+  /**
+   * 回答後カードの「🖼 イラストで流れを確認」で教材カードを開いた（2026-08-15）。
+   * 画像がそろっている単元にしかボタンが出ないので、**出た人のうち何割が押すか**を見る。
+   * context: src（どの面から来たか）/ topic（単元名）/ plan（free|premium）
+   */
+  | 'material_view'
   // 「まだ習ってない」ワンタップ出題除外（2026-07）
   | 'not_learned_tap'
   | 'not_learned_applied'

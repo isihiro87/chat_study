@@ -25,6 +25,7 @@ import {
   monthKeyToRange,
 } from './monthlyReport';
 import type { UserDoc } from './userDocTypes';
+import { canPush, notePushSent } from './pushQuota';
 
 /** JST で date がその月の最終日かどうか。 */
 function isLastDayOfMonthJst(date: Date): boolean {
@@ -123,6 +124,8 @@ export const sendMonthlyReportInvite = functions
       }
 
       try {
+        // ⚠️ 月間 push 上限（30,000通）の関門（ユーザー指示 2026-08-17）。
+        if (!(await canPush())) break;
         await lineClient.pushMessage({
           to: lineUserId,
           messages: [inviteMessage],
@@ -140,6 +143,7 @@ export const sendMonthlyReportInvite = functions
         month: monthKey,
       });
       await recordPushDelivery('monthlyReport');
+      notePushSent();
       sent++;
     }
 

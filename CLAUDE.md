@@ -70,6 +70,10 @@ Firestore の課金は**ドキュメント1件読むごとに1 read**で、ク�
 | 2026-07 月次 利用状況（一問一答） | `docs/operations/log-snapshots/2026-08-01-july-2026-usage.md`（取得: `scripts/_july-2026-usage{,2,3}.mjs` / `_july-2026-daily.mjs`、count集計中心・**再取得不要**） | 7月確定値。登録 3,638（月内新規1,745＝ほぼ倍増）／回答 **68,720問**（6月比+47%・累計116,359）／回答UU≈2,716（74.7%）／正答率61.2%。**push 29,952通=上限30,000の99.8%＝実質上限到達**（dailyQuiz65% winback23%＝6月比3.8倍）。**7/26 push停止で回答が 2,478→1,322問/日（−47%）**・status active 67.1%→20.0%。学習の**76.6%は reply の「もう1問」**＝枠は起点配布に消費。範囲設定76.7%（弱点解消）／数学は依然0% |
 | 2026-08-03 「おためし1問」効果測定 | `docs/operations/log-snapshots/2026-08-03-sample-question-impact.md`（取得: **`scripts/_sample-question-impact3.mjs` が正**。`_2.mjs` の結果は誤りなので使わない・**再取得不要**） | 導入 2026-07-03・回答775件・正答率77%・7月新規の約42%がタップ。経過日数をそろえた比較で **登録7日以内ブロック 6.6%→6.2%／7日以内の初回回答 91.5%→91.2%＝どちらもほぼ不変**。動いたのは**初日だけ**（24h以内の初回回答 82.3%→85.5%・+3.2pt）。**もともと9割が初週に解いており伸びしろが無かった**。⚠️**測定の教訓: 「◯日以内に解いたか」を `users.lastAnsweredAt`（＝最後の回答日）で測ってはいけない**——継続中の人が全部こぼれ、「早く始めて早くやめた人」だけを数えてしまう（これで+11ptの偽の改善が見えた）。初回接触は `answers` を見る（既存index は `answers(uid ASC, answeredAt DESC)` のみ） |
 | 2026-08-03 配信再開直後の status 崩壊 | `docs/operations/log-snapshots/2026-08-03-post-suspension-status-collapse.md`（取得: `scripts/_delivery-gap-check.mjs` count集計 ＋ `restore-status-after-suspension.ts` dry-run。**再取得不要**＝復旧済みで同じ数字は取れない） | 7月の配信停止で**解く機会が無かった**人まで dormant/churned に落ち、8/1 に配信が自動再開しても **64.5%（2,395人）が対象外**だった。朝6時設定486人中active145・朝7時524人中165＝**約7割に今日の1問が届かず**指摘で発覚。対策=`userStatus.effectiveLastAnsweredAt`（停止前30日以内に回答があった人だけ起点を8/3へ繰上げ・自己終了する）＋ **1,710件を active へ復旧**。教訓: **push を止めるときは status 判定側にも停止期間の除外を同時に入れる** |
+| 2026-08-10 単元別 正答率 | `docs/operations/log-snapshots/2026-08-10-topic-accuracy.md`（取得: `scripts/_topic-accuracy.ts`、`users` 全走査 約4,150 read・**再取得不要**） | **教材をどの単元から作るかの判断はまずこれを見る。** ワースト15のうち歴史9・英語4。最下位は**英語**（間接疑問文 24.6% / 仮定法 28.1%）で歴史のどれより低い。人数×低正答率で効くのは 平安京と新しい仏教(125人)/フランス革命(124人)/間接疑問文(112人)。⚠️ 8/6 にも同じ集計を取ったが**保存しなかったため全走査をやり直した**——以後はこのファイルへ追記する |
+| 2026-08-15 AIチャット 全会話分析 | `docs/operations/log-snapshots/2026-08-15-ai-chat-full-conversation-analysis.md`（取得: `collectionGroup('segments')` 全件 約500 read＋`aiCostStats`・**再取得不要**。⚠️ **原文は保存していない**＝悩み相談を含むため集計と抜粋のみ） | **AIチャットを改善するときは、まずこれを見る。** 8/6〜8/15 で 477人・1,796往復。利用は5日で **+60%**、1往復で終わる会話が **52%**。最大の損失は「**AI が操作を案内して終わる返信 531件（29.6%）**」で、1往復離脱の **62%** がこれ。原因は `aiChatQuickReply` の2つの穴（教科名の直指定 **0/56**／AI が書く実ラベル「学年・教科を変更」を拾えない）＝**8/15 修正済み・51/56 へ改善**。⚠️ **費用**: 無料ティア実測 **¥62.7/日**（最大¥92.6）に対し日次上限 ¥300＝余裕3.2倍。`aiCostCore` のコメント「実測 約¥18.5/日」は**実態と3〜5倍ずれている**（上限見直しは未対応） |
+| 2026-08-17 ユーザーランキング（連続記録ほか） | `docs/operations/log-snapshots/2026-08-17-user-rankings.md`（取得: `scripts/_user-rankings.mjs`、`users` 全走査 5,363件・**再取得不要**。再実行すれば最新値は取れる） | 連続学習・連続正解・累計・正答率・AI利用の上位10＋分布。**連続30日以上は0人・歴代最長21日**（2日あくと切れる仕様）。いまの連続上位は8/4開始＝**週1配信化(8/11)後も伸ばせているのは「1問解く」を自力で押している人だけ**。⚠️ `recalculateUserStatuses` の streak リセットは **`dayStreak`（誰も読まないトップレベル項目）に書いていて効いていない**（実害は無い＝`streakState` が日付の空きで切る。ただし下表の「dormant→streakリセット」は実際には起きていない）。⚠️ 連続正解は**現在値のみ**で歴代最高を保存していない |
+| 2026-08 月次 利用状況（一問一答） | `docs/operations/log-snapshots/2026-08-30-august-2026-usage.md`（取得: `scripts/_aug-2026-usage{,2,3}.mjs`、count集計＋サンプル2,000件・**8月ぶんは再取得不要**） | 8月確定値。登録 **6,302**（月内新規2,687＝7月の1.54倍・8/12だけで451人／中3が9割）／回答 **82,374問**（+19.9%・累計197,958）／正答率64.2%。**push 29,814=上限の99.4%で2か月連続の枠切れ**——主因は一斉配信2本（tsudumonIntroNudge 3,289＋augNotice 3,281＝枠の22%）。**8/17に登録3日以内のみへ緊急停止 → 回答が 4,067→1,844問/日（−55%）**。学習の**87.6%がreplyの「もう1問」**（7月76.6%からさらに上昇）。⚠️ **status は 8/17 の救済ウィンドウ（baseline=9/7）で active/churned の2値に固定＝9/7まで活性指標として読めない**。配信ベース離脱判定（8/12導入）で **自動配信停止 1,812人＝28.8%**。AI: 利用UU 1,008・4,887回・¥1,553（無料枠¥3,000の50%） |
 | KPIダッシュボード（週次・定点） | `docs/operations/line-kpi-dashboard.md`（取得: `scripts/report-user-stats.ts` / `report-funnel-stats.ts` / `report-kpi-gaps.ts`） | 獲得→活性化→継続→学習→収益化の目標vs実測。**06-15 ベースライン**: 登録784・週1学習UU514(北極星)・ブロック率15.1%(無回答層28.7%/48h以内46%)・範囲設定≈25%(新規初日11%=最大の弱点)・D1継続70.6%/D7 54.9%・追加学習率19.1%・正答率53.3%。**誤答後解説閲覧率は計測不能=解説は回答ごと自動同梱で構造上ほぼ100%**。登録日時の実フィールドは `onboardingStartedAt`（`createdAt` は無い）。週次で実測列を追記 |
 
 > 新しく過去ログ／Firestore集計を調査目的で取得したら、同様に `docs/operations/log-snapshots/` 等へ保存し、この表に1行追記してから「再取得不要」と明記すること。
@@ -92,27 +96,21 @@ FUNCTIONS_DISCOVERY_TIMEOUT=600 firebase deploy --only functions
 
 根本対策は Functions の v2 個別 import 化、または codebase 分割。詳細は `docs/operations/line-webhook-deploy.md` の「Functions discovery timeout 対応」を参照。
 
-### ⚠️ 全体デプロイは Instagram シークレット未設定で止まる（既知・回避策あり）
+### 全体デプロイと Instagram Webhook（2026-09-08 に削除）
 
-`firebase deploy --only functions`（全体）は、デプロイ前の secret 検証で次のように失敗する（2026-06-15 時点・未解消）:
-
-```
-Error: Failed to validate secret versions:
-- Secret [.../META_APP_SECRET] not found or has no versions.
-- Secret [.../META_PAGE_ACCESS_TOKEN] not found or has no versions.
-- Secret [.../META_IG_USER_ID] not found or has no versions.
-- Secret [.../META_WEBHOOK_VERIFY_TOKEN] not found or has no versions.
-```
-
-これは `instagramWebhook` が要求する Meta 系シークレットが Secret Manager に未登録なため。**LINE / Win-back / cron 系の変更は instagramWebhook と無関係**なので、対象を絞ってデプロイすれば検証を回避できる（検証は「デプロイ対象の関数が使うシークレット」だけ走る）:
+以前は `instagramWebhook` が要求する Meta 系シークレット（`META_APP_SECRET` ほか3つ）が
+Secret Manager に未登録のため `firebase deploy --only functions` が検証段階で止まっていた。
+**2026-09-08 に `instagramWebhook.ts` / `instagramApi.ts` とそのテストを削除し、`index.ts` の export も外した**
+（本番には一度もデプロイされていなかった関数）。これで全体デプロイの検証は通るはずだが、
+削除後の全体デプロイは**未実施**。念のため対象を絞る書き方も残す:
 
 ```bash
-# 例: Win-back / 復帰計測まわりを変更したとき
-FUNCTIONS_DISCOVERY_TIMEOUT=600 firebase deploy \
-  --only functions:lineWebhook,functions:recalculateUserStatuses,functions:sendWinbackMessages
+FUNCTIONS_DISCOVERY_TIMEOUT=600 firebase deploy   --only functions:lineWebhook,functions:recalculateUserStatuses,functions:sendWinbackMessages
 ```
 
-`instagramWebhook` 自体を直す/デプロイするときは先に `firebase functions:secrets:set META_PAGE_ACCESS_TOKEN`（ほか3つ）でシークレットを登録する。Instagram 運用は `docs/operations/instagram-comment-to-line.md` 参照。
+Instagram の DM 自動送信フローを復活させる場合は git 履歴から復元し、先に
+`firebase functions:secrets:set META_PAGE_ACCESS_TOKEN`（ほか3つ）でシークレットを登録する。
+`igCampaigns` の管理 UI と `igCampaignMatcher.ts` / `igTypes.ts` は残している。
 
 ## スペック駆動開発の基本原則
 
@@ -298,7 +296,7 @@ UIを実装・変更する際は必ず `docs/design-guide.md` を参照するこ
 
 ## Instagram キャンペーン運用
 
-Instagram 投稿の特定キーワードコメントに対する DM 自動送信 → 公式LINE 誘導フローを `instagramWebhook` Cloud Function で運用している。
+Instagram 投稿の特定キーワードコメントに対する DM 自動送信 → 公式LINE 誘導フローを `instagramWebhook` Cloud Function で運用していた（**2026-09-08 に関数を削除・未デプロイだった**。キャンペーン設定 UI と matcher は残置）。
 
 - 管理 UI: ローカル `npm run dev` → `/admin/dashboard` →「インスタ」タブで Firestore `igCampaigns` を CRUD
 - DM 内 URL: `https://liff.line.me/<LIFF_ID>?ig_ref=ig_<campaignId>` の形式で発行（`?lin.ee/xxx?...` 形式はクエリが消えるため計測不可）
@@ -407,6 +405,19 @@ npx tsx scripts/migrate-user-status.ts              # 実書き込み
 **設計**: `.steering/20260726-free-ai-chat-improvement/`（要求・設計・タスク）
 
 **品質保証（2026-07-19〜）**: プロンプトの正本知識は `functions/src/__tests__/aiChatPrompt.test.ts`（静的・vitest）で検査。プロンプトを変更したら `npx tsx scripts/eval-ai-chat.ts`（Gemini 実応答のライブ評価・13ケース）を必ず回す。ユーザー向け文言全般の統一基準は **`docs/message-copy-guidelines.md`（正本）**。
+
+### ⚠️ 機能を変えたら、同じ作業のうちに AI の知識も直す（2026-08-15 ルール化）
+
+**生徒から見える仕様を足す・変える・やめるときは、`aiChatPrompt.ts` の更新までが1つの作業。** 別作業に回さない。AI は3,000人の窓口なので、**知識が古いまま＝全員に誤案内が続く**。
+
+1. `functions/src/aiChatPrompt.ts` を直す（主な機能 / 操作のしかた / 料金 / 応対例）
+2. `functions/src/__tests__/aiChatPrompt.test.ts` に**その事実を固定するテスト**を足す
+3. **やめた機能は「消す」だけでなく「いまは無い」と書く**（生徒の記憶のほうが残るため）
+4. `npm run ai-qa` を通してから `lineWebhook` をデプロイ
+
+⚠️ つづもんBot（`TSUDUMON_SERVICE_KNOWLEDGE`）と LPチャット（`tsudumonLpChatCore.ts`）も同じ事実を持つ。**片方だけ直すとそこで食い違う。**
+
+実例（2026-08-15 に発見）: つづもんの新規受付を 2026-08-06 に止めたのに、一問一答のプロンプトだけ「月額1,280円。くわしくは tsudumon.jp」と**売り続けていた**。詳細は `docs/message-copy-guidelines.md` §5.1。
 
 **マルチモーダル（画像・音声）**: LINE の image / audio メッセージは実体がイベントに載らないため、`api-data.line.me/v2/bot/message/{id}/content`（外部提供は `originalContentUrl`）からバイナリを取得し base64 で Gemini に渡す（`handleMediaMessage`）。
 - 画像 → `image/jpeg`。**flash-lite で確実に動作**。
@@ -524,6 +535,61 @@ npx tsx scripts/migrate-user-status.ts              # 実書き込み
 - ⚠️ **教科はホワイトリストで縛らない。** 新教科を足したときに「設定済みなのに未完了扱い」になると、同じ詰まり方が再発する。
 - 実害は本番で1人（3,948人中）が「教科と時刻はあるのに学年が無い」まま完了扱いで止まっていた。
 - **新しく「設定済みか」を判定する箇所を書くときは、必ず `onboardingSetupCore` を使う**こと。
+
+## 教材画像（2026-08-10）
+
+> 📐 **正本は `docs/material-image-guidelines.md`。教材画像を作る/直すときは必ず先に読む。**
+> セットの流れ（問題提起→深める→結論→暗記）・キャラ・デザイン・生成手順・**事故の記録**をまとめてある。
+
+**全教科・全学年（326単元・約1,630枚）へ広げる前提のフォルダ構成（2026-08-10）**:
+
+| 場所 | 中身 | git |
+|---|---|---|
+| `materials/_shared/` | 共通ルール（STRUCTURE / CAST / DESIGN / 教科別）。**ここだけ直せば次の生成から全単元に効く** | ✅ |
+| `materials/<data/content と同じパス>/` | `meta.json` ＋ 本文だけの `01.md〜`。**共通ルールは書かない** | ✅ |
+| `out/materials/<同じパス>/NN.png` | 画像（約3.2GBになるので **`.gitignore`**。ブリーフから作り直せる） | ❌ |
+| `materials/_archive/` | 試作フェーズの記録（配信には使わない） | ✅ |
+
+```bash
+node scripts/material-status.mjs --todo      # 次に作る単元（正答率の低い順）
+node scripts/material-build.mjs <単元パス>   # 合成→文字チェック→生成（3回まで再試行）
+node scripts/material-index.mjs              # 確認ページを生成（手書き禁止）
+node scripts/material-manifest.mjs           # 目録（何がそろっていて何が欠けているか）
+node scripts/upload-material-images.mjs      # JPEG化して Storage へ→単元→URL の索引を再生成
+```
+
+**配信の入口（2026-08-15）**: 回答後の「つづけて学ぼう」に **「🖼 イラストで流れを確認」**。
+**画像が全枚そろっている単元にだけ**出る。**reply なので配信枠を消費しない**。
+**無料は1日2つの分野まで**（`users/{uid}.materialView`）・**プレミアムは無制限**。
+⚠️ 数えるのは**回数ではなく分野の数**。同じ分野の見直しは何度でもできる（届くのは同じ画像なので、枠を使わせると取り上げているだけになる）。
+判定は `functions/src/materialCarouselCore.ts`（純粋・テスト済み）、
+索引は `functions/src/generated/material-carousel-index.generated.ts`（生成物）。
+⚠️ **画像を作り足したら `upload-material-images.mjs` を再実行するまで配信に出ない。**
+
+- ⚠️ **ブリーフに共通ルールをコピーしない。** 以前はコピー方式で、ルールを直すたびに全ブリーフへ再展開が必要だった（1セッションで6回発生）。いまは `material-build.mjs` が生成時に差し込む。
+- ⚠️ **Windows の codex は `codex.cmd`**。子プロセス起動に `shell: true` が要る（無いと ENOENT で毎回失敗する）。
+
+要点だけ再掲:
+- **1セット＝問題提起1枚＋深める数枚＋結論1枚＋暗記1枚**（枚数は増減可）。**1枚の中で問題提起→結論を完結させない**（考える前に答えを見てしまう）。
+- **1セットに登場するキャラは1人だけ**（メインは単元ごとに変える）。顔の画風をぶらさない。
+- **「覚えるのはこれだけ」と言い切らない**→「まずはこの2つから」。絞るのはよいが、言い切ると "これ以外は出ない" と誤解される（`docs/message-copy-guidelines.md` §4）。
+- 素材は必ず `data/content/` の問題バンクから取る。単元は `docs/operations/log-snapshots/2026-08-10-topic-accuracy.md` の正答率から選ぶ。
+- ⚠️ **生成後は必ず1枚ずつ目で見る。** 実際の誤り（金閣寺／ビッグベン／別言語混入）は全部、目視でしか見つからなかった。
+
+**教材の画像は Flex Message の carousel で送る。画像メッセージ（`type: image`）は使わない。**
+
+| | Flex カルーセル | 画像メッセージ |
+|---|---|---|
+| 複数枚を1通に | ✅ 最大12バブル | ❌ 1枚ずつ |
+| 配信枠の消費 | **1通**（枚数に関係なく） | 枚数ぶん |
+| タップで拡大 | ❌ できない | ✅ できる |
+| 保存のしやすさ | 標準ビューアを経由しない | ⚠️ **保存ボタンが1タップ** |
+
+- ⚠️ **拡大できないので、1枚に情報を詰めない。** 拡大したくなる密度になったら、それは詰めすぎのサイン＝**枚数を分ける**。
+- ⚠️ hero に外部URLの `action` を付けない。Storage の恒久URLを踏ませると、URLの流出・バケット構造の露出を招くわりに、得られるのは画像1枚の表示だけで割に合わない。
+- スクリーンショットは防げないと割り切っている。それでも画像メッセージを避けるのは、**原本PNGがそのまま保存・再配布される**のとスクショとでは差があるため。
+- **配信枠が効く**: 8月は9日時点で17,025通（月末見込み58,642通）と逼迫。カルーセルなら4枚で1通なので、同じ内容を1/4の枠で届けられる。
+- 実装の見本: `scripts/_send-carousel-demo-admin.mjs`（`buildBubble` がページ表示「1/4」・最後のカードだけ行動ボタン・それ以外は「→ スワイプでつぎへ」）。
 
 ## 月末ふり返りレポート（AI 学習分析）
 

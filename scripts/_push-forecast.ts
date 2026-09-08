@@ -2,7 +2,7 @@
  * 7・8月の月次 push 配信数の投影（実測アンカー stock モデル）。
  *
  * モデル根拠（dailyQuiz.ts 実ロジック）: push 対象は status=active(直近3日回答) かつ
- * 未ブロックのみ。登録<7日=毎日 / >=7日=月木のみ。push量は「直近3日アクティブ数」で
+ * 未ブロックのみ。登録<7日=毎日 / >=7日=月のみ。push量は「直近3日アクティブ数」で
  * 完全ゲートされる（登録総数ではない）。
  *
  * 2026-06-26 実測アンカー:
@@ -20,7 +20,7 @@
  */
 
 const CAP = 30000;
-const MWF = new Set([1, 4]); // 月木（2026-08-03 に月水金から変更）
+const MWF = new Set([1]); // 月のみ（月水金→月木→月・2026-08-11）
 const BASE_WEEKDAY = 5; // 2026-06-26 = 金
 
 // 実測アンカー（登録100/日基準）
@@ -68,7 +68,7 @@ function simulate(
     const isMWF = MWF.has(weekday(offset));
 
     const onboarding = onboardActive; // 毎日
-    const grad = isMWF ? G : 0; // 月木のみ
+    const grad = isMWF ? G : 0; // 月のみ
     const activeTotal = onboardActive + G;
     const winback = activeTotal * winbackRate;
     const nudge = reg * NUDGE_PER_REG;

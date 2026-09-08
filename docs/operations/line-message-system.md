@@ -39,6 +39,68 @@
 `recalculateUserStatuses` cron が毎日 JST 02:00 に発火し、全 users を batch
 読み込みして status を再計算 → `statusChangedAt` を更新する。
 
+## 2.4 ⭐ 離脱判定は「日数」ではなく「配信して答えなかった回数」（2026-08-12）
+
+**`dailyQuiz` と Win-back は status（日数ベース）を見ない。** 判定は
+`functions/src/deliveryEngagement.ts` に集約した。
+
+### なぜ変えたか
+
+日数ベースは**配信頻度を変えるたびに破綻する**。
+
+- 週1（月曜）にすると、月曜に解いても次の月曜は7日後＝at-risk。
+  `status=='active'` にしか送らないので**2回目が届かない**（自然消滅する）
+- Win-back は「最終回答から4日目」。週1だと、月曜に解く普通の生徒に木曜
+  「久しぶり」が飛ぶ。**解いているのに催促される**
+- 2026-07 の配信停止では、**こちらが送っていない期間**の日数で1,906人が
+  濡れ衣の休眠扱いになった（§2.8）
+
+### 仕組み
+
+| フィールド | 意味 |
+|---|---|
+| `users/{uid}.unansweredDeliveries` | cron配信したのに答えなかった**連続回数**。回答で0に戻る |
+| `users/{uid}.deliveryStoppedAt` | しきい値に達して自動配信を止めた時刻。**Win-back の起点** |
+
+| 対象 | 連続未回答で停止 |
+|---|---:|
+| オンボ期間中（毎日配信） | **5回** |
+| 卒業後（週1・月曜） | **3回** |
+
+- **数えるのは cron の dailyQuiz push だけ。** 「1問解く」など自分から取った
+  問題は数えない（配信を無視したとは言えないため）
+- カウンタの加算は `selectAndSendQuestion` の既存 write に `extraUserFields` で
+  相乗り、リセットは `onAnswerCreated` の既存 transaction に相乗り＝
+  **read も write も増えない**
+- ⚠️ **範囲クエリ（`unansweredDeliveries < N`）は使わない。** フィールド未定義の
+  ドキュメントがヒットせず、新規ユーザーが**無言で配信対象から漏れる**。
+  `preferredHour` で引いてメモリ側で絞る（+約2,800 read/日＝月$0.05未満）
+- `shouldDeliverNow` は **undefined を 0 とみなして配信する**側に倒してある
+
+### Win-back（5→3タッチポイント）
+
+**配信を止めた日**からの経過日で送る。`day5` / `day10` の追撃は廃止（枠節約）。
+
+| 停止からの日数 | touchpoint（文言バンクは既存を流用） |
+|---:|---|
+| 1日 | `day3` |
+| 5日 | `day7` |
+| 12日 | `day14`（最終） |
+
+対象は `where('deliveryStoppedAt','>=', 90日前)`。止まっていない人はヒットしない
+＝**解いている人には構造的に飛ばない**。
+
+### 移行（2026-08-12 実施済み）
+
+`scripts/migrate-unanswered-deliveries.ts`。**4,481件**を初期化。
+active/at-risk → 0（2,621件）、dormant/churned → 3 ＋ `deliveryStoppedAt` に
+**その人の `lastAnsweredAt`**（1,860件）。
+
+⚠️ 停止起点に「今」を入れると翌日に千数百人へ Win-back が一斉送信される。
+過去日を入れることで静観される。実測で**移行直後に飛ぶのは11人**だけと確認した。
+
+設計: `.steering/20260812-delivery-based-engagement/`
+
 ## 2.5 配信の一時停止・再開（ユーザー自身の選択、2026-07 追加）
 
 ユーザーは設定メニュー（リッチメニュー「設定・サポート」→ flex footer の
@@ -46,8 +108,8 @@
 ブロックの受け皿（「止めたい」の唯一の手段がブロックだった）と配信枠の節約を兼ねる。
 
 - **フィールド**: `users/{uid}.deliveryPaused`（boolean）、`deliveryPausedAt` / `deliveryResumedAt`
-- **停止中に止まるもの**: cron 由来 push すべて（dailyQuiz の毎日/週2配信・
-  週2移行案内・Win-back）。判定は `userStatus.ts` の `shouldSkipCronPush(data)`
+- **停止中に止まるもの**: cron 由来 push すべて（dailyQuiz の毎日/週1配信・
+  週1移行案内・Win-back）。判定は `userStatus.ts` の `shouldSkipCronPush(data)`
   （blocked と共通、ユニットテストあり）
 - **停止中も使えるもの**: reply 系すべて（1問解く / 苦手を復習 / 範囲設定 /
   AIチャット / じっくり学ぶ）。停止確認メッセージにその旨を明記している
@@ -73,7 +135,7 @@
   0〜3日目）のユーザーには従来どおり配信する。新規の最初の体験を守るため。
   登録日は `onboardingStartedAt`（無ければ `createdAt`）。どちらも無い旧スキーマは
   停止側に倒す。
-- **止まるもの**: dailyQuiz（毎日/週2・週2移行案内）/ sendWinbackMessages（cron ごと
+- **止まるもの**: dailyQuiz（毎日/週1・週1移行案内）/ sendWinbackMessages（cron ごと
   即 return）/ remindIncompleteOnboarding（結果として day7 が止まる）/
   onAnswerCreated の回答後ナッジ3種 / sendMonthlyReportInvite。
 - **止まらないもの**: reply 経路すべて（1問解く・苦手を復習・範囲設定・AIチャット・
@@ -90,7 +152,7 @@
      復帰キーワードより先に判定し、`PUSH_PAUSE_REPLY_TEXT` ＋ その場で1問を reply
      （配信枠ゼロ）。計測は `extra_question_tap` の `src='push_pause_notice'`。
   2. `aiChatPrompt.buildPushPauseContext` が停止対象ユーザーのプロンプトにだけ
-     同じ知識を差し込む（言い回しのゆれ対策）。停止中は「毎日／週2届く」と
+     同じ知識を差し込む（言い回しのゆれ対策）。停止中は「毎日／週1届く」と
      案内しないよう `buildUserStateContext` の配信ペース行も差し替わる。
 - **全体お知らせは送っていない**。一斉送信自体が約3,000通必要で本末転倒なため、
   聞かれたら答える方式にしている。

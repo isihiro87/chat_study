@@ -14,6 +14,8 @@ import { describe, it, expect } from 'vitest';
 import {
   buildPushPauseContext,
   buildAugResumeContext,
+  buildLastMaterialContext,
+  buildQuotaNoticeContext,
   buildSystemPrompt,
   buildUserStateContext,
 } from '../aiChatPrompt';
@@ -38,8 +40,30 @@ describe('aiChatPrompt: サービス知識の正本', () => {
     expect(prompt).toContain('「テスト範囲設定」というボタンは無い');
   });
 
-  it('配信頻度: 初期は毎日→週2回（月・木）', () => {
-    expect(prompt).toContain('週2回（月・木）');
+  it('配信頻度: 初期は毎日→週1回（月曜）', () => {
+    expect(prompt).toContain('週1回（月曜）');
+  });
+
+  /**
+   * 2026-08-11 に自動配信を週1（月曜）へ絞った（配信枠節約・ユーザー指示）。
+   * プロンプトは機能名を「毎日1問配信」と名乗ったままで、実会話にも
+   * 「毎日問題が届く設定になっているよ」という誤案内が残っていた。
+   */
+  it('機能名として「毎日1問配信」を名乗らない（いまは週1）', () => {
+    expect(prompt).not.toContain('毎日1問配信');
+    expect(prompt).toContain('問題の自動配信（いまは週1回・月曜）');
+  });
+
+  /** 2026-08-15: 「設定変更」を1日1回 → 3回へ（`SETTINGS_CHANGE_DAILY_LIMIT`）。 */
+  it('設定変更の回数は1日3回（1回と案内しない）', () => {
+    expect(prompt).toContain('どちらも1日3回まで');
+    expect(prompt).not.toContain('1日1回まで');
+  });
+
+  it('「毎日届く」と言わないガードがある', () => {
+    expect(prompt).toContain('「毎日問題が届くよ」と言わない');
+    // 毎日解きたい子の受け皿は「1問解く」。
+    expect(prompt).toContain('「1問解く」ならいつでも何問でも解ける');
   });
 
   it('「できないこと」ガード（実行したフリ禁止）', () => {
@@ -54,12 +78,85 @@ describe('aiChatPrompt: サービス知識の正本', () => {
     expect(prompt).toContain('登録できる教科は1つだけ');
   });
 
-  it('料金: 公式LINEは無料・つづもんだけ有料', () => {
-    expect(prompt).toContain('この公式LINEの機能はすべて無料');
+  it('料金: いま使える機能は無料', () => {
+    expect(prompt).toContain('いま使える機能は、すべて無料');
     expect(prompt).toContain('つづもん');
     expect(prompt).toContain('TZM-');
     expect(prompt).toContain('継続希望');
-    expect(prompt).toContain('https://tsudumon.jp/');
+  });
+
+  it('⚠️ 「全機能無料」と言い切らせない（有料コースを準備中のため）', () => {
+    // 言い切ると、プレミアム開始時にAIの案内と食い違う。
+    expect(prompt).toContain(
+      '「この公式LINEは全機能無料」「これからもずっと全部無料」と言い切らない'
+    );
+    // 代わりに使う言い方
+    expect(prompt).toContain('いま使えているものは、これからも無料のまま');
+  });
+
+  it('⚠️ つづもんは終了（買い方・値段を案内しない）', () => {
+    // 2026-08-06 に受付を止め、2026-08-15 にサービスとして終了と決めたのに、
+    // 一問一答のプロンプトだけ「月額1,280円。くわしくは tsudumon.jp」と
+    // 売り続けていた。生徒を行き止まりへ送るので、売り文句が復活したらここで落とす。
+    expect(prompt).toContain('サービスを終了');
+    expect(prompt).not.toContain('1,280');
+    expect(prompt).not.toContain('https://tsudumon.jp/');
+  });
+
+  // 2026-09-08: 有料プランは「プレミアムコース」1つだけ（月480円・毎日1問）。
+  // 値段と内容は答えてよいが、申し込みの受付はまだ開いていない。
+  it('⚠️ プレミアムコースの値段（480円）と内容（毎日1問）は答えてよい', () => {
+    expect(prompt).toContain('プレミアムコース');
+    expect(prompt).toContain('480');
+    expect(prompt).toContain('毎日1問');
+    // 支払うのは保護者（中学生本人に決済させない）
+    expect(prompt).toContain('保護者');
+  });
+
+  it('⚠️ 申し込みの受付はまだ開いていない（申込方法・決済リンクを案内しない）', () => {
+    // ここが消えると、まだ開いていない受付へ生徒を送り始める。
+    expect(prompt).toContain('受付はまだ');
+    expect(prompt).toContain(
+      '申し込み方法・決済リンク・申し込み先は案内しない'
+    );
+    expect(prompt).toContain('始まったらこのLINEでお知らせするよ');
+    // 開始時期は未定（「来月から」などと約束しない）
+    expect(prompt).toContain('まだ決まっていない');
+  });
+
+  it('⚠️ 公開されなかった旧プレミアム特典・旧価格を案内しない', () => {
+    // 記述採点・イラスト見放題・AI強化・会話回数増は**存在しない**。
+    // 旧価格 680/980 も同様。ここが復活すると、無い機能を売り始める。
+    expect(prompt).toContain('AIの性能や機能は変わらない');
+    expect(prompt).toContain(
+      '記述のAI採点・イラスト見放題・会話の回数が増える・AIが賢くなる、といった特典は無い'
+    );
+    expect(prompt).not.toContain('680');
+    expect(prompt).not.toContain('980');
+    expect(prompt).not.toContain('イラスト見放題だと案内');
+  });
+
+  it('景表法: 断定的な最上級表現をプロンプトで禁じている', () => {
+    expect(prompt).toContain(
+      '「日本一」「最安」「必ず点が上がる」のような断定はしない'
+    );
+  });
+
+  it('イラストで流れを確認（歴史のみ・1日2分野・そろっている分野だけ）', () => {
+    expect(prompt).toContain('イラストで流れを確認');
+    expect(prompt).toContain('1日に2つの分野まで');
+    // 同じ分野の見直しは減らない。これを落とすと「見返すと減る」と誤案内する
+    expect(prompt).toContain('同じ分野の見直しは何度でもできる');
+    // 「あるフリ」をさせないための2点。範囲を外すと存在しない分野を案内し始める。
+    expect(prompt).toContain('いまは歴史だけ');
+    expect(prompt).toContain('イラストがそろっている分野にだけボタンが出る');
+  });
+
+  it('⚠️ AIは自分でイラストを送れない（実行したフリ禁止）', () => {
+    expect(prompt).toContain('イラストや画像を自分で送ることはできない');
+    expect(prompt).toContain(
+      '「いま送るね」「送っておいたよ」と言ってはいけない'
+    );
   });
 
   it('カンニング防止（配信問題の答えは教えない）が残っている', () => {
@@ -74,6 +171,51 @@ describe('aiChatPrompt: サービス知識の正本', () => {
 
   it('few-shot応対例セクションがある', () => {
     expect(prompt).toContain('# 応対例');
+  });
+});
+
+/**
+ * 直近の問題を「解答済みか」で扱いを変える（2026-08-17）。
+ *
+ * カンニング防止の本来の意図は「**まだ解いていない**問題の答えを言わない」こと。
+ * 解答済みなら画面に正解も解説も出ているので、詳しく解説してよい。
+ * ⚠️ ここが効かないと、回答後カードの「📖 さっきの問題を解説」を押した生徒に
+ *    「自分でタップして答えてね」と返してしまう（もう答えているのに）。
+ */
+describe('buildLastQuestionContext: 解答済みかどうかで扱いを変える', () => {
+  const lastQuestion = {
+    id: 'q-history-001',
+    topic: '大化の改新',
+    text: '大化の改新が始まった年は？',
+    choices: ['645年', '710年', '794年'],
+    correctChoiceId: 0,
+    explanation: '中大兄皇子らが蘇我氏を倒した。',
+  };
+
+  it('解答済み（lastAnsweredQuestionId が一致）なら詳しく解説してよい', () => {
+    const p = buildSystemPrompt({
+      lastQuestion,
+      lastAnsweredQuestionId: 'q-history-001',
+    } as unknown as UserDoc);
+    expect(p).toContain('この問題は本人がすでに解答済み');
+    expect(p).toContain('正解も解説も遠慮なく詳しく説明してよい');
+    // もう答えているのに「タップして答えて」と言わせない。
+    expect(p).toContain('「自分でタップして答えてね」とは言わないこと');
+    expect(p).not.toContain('この問題の正解をそのまま教えてはいけない');
+  });
+
+  it('未解答なら従来どおり答えを伏せてヒントで導く', () => {
+    const p = buildSystemPrompt({ lastQuestion } as unknown as UserDoc);
+    expect(p).toContain('この問題の正解をそのまま教えてはいけない');
+    expect(p).not.toContain('この問題は本人がすでに解答済み');
+  });
+
+  it('別の問題を解答済みでも、直近の問題は未解答扱い', () => {
+    const p = buildSystemPrompt({
+      lastQuestion,
+      lastAnsweredQuestionId: 'q-history-999',
+    } as unknown as UserDoc);
+    expect(p).toContain('この問題の正解をそのまま教えてはいけない');
   });
 });
 
@@ -109,18 +251,26 @@ describe('buildUserStateContext: 実データ注入', () => {
     expect(ctx).toContain('はじめの毎日配信');
   });
 
-  it('8日以降は週2期間・木曜は配信がある日', () => {
-    // 2026-07-16 は木曜（週2配信＝月・木の配信日）。
+  it('8日以降は週1期間・月曜は配信がある日', () => {
+    // 2026-07-13 は月曜（週1配信＝月のみの配信日）。
+    const mon = new Date('2026-07-13T12:00:00+09:00');
+    const user = {
+      onboardingStartedAt: ts(new Date('2026-05-01T12:00:00+09:00')),
+    } as unknown as UserDoc;
+    const ctx = buildUserStateContext(user, mon);
+    expect(ctx).toContain('週1回（月曜）');
+    expect(ctx).toContain('配信がある日');
+  });
+
+  it('木曜も週1（月のみ）では非配信日になった', () => {
     const thu = new Date('2026-07-16T12:00:00+09:00');
     const user = {
       onboardingStartedAt: ts(new Date('2026-05-01T12:00:00+09:00')),
     } as unknown as UserDoc;
-    const ctx = buildUserStateContext(user, thu);
-    expect(ctx).toContain('週2回（月・木）');
-    expect(ctx).toContain('配信がある日');
+    expect(buildUserStateContext(user, thu)).toContain('配信が無い日');
   });
 
-  it('水曜は週2（月・木）の非配信日になった', () => {
+  it('水曜も非配信日のまま', () => {
     const user = {
       onboardingStartedAt: ts(new Date('2026-05-01T12:00:00+09:00')),
     } as unknown as UserDoc;
@@ -202,13 +352,13 @@ describe('配信一時停止中（2026-07 配信枠ひっ迫）の案内', () =>
     ).toBe('');
   });
 
-  it('停止中は状態文脈でも「毎日／週2」と言わない', () => {
+  it('停止中は状態文脈でも「毎日／週1」と言わない', () => {
     const user = {
       onboardingStartedAt: ts(new Date('2026-05-01T12:00:00+09:00')),
     } as unknown as UserDoc;
     const ctx = buildUserStateContext(user, duringPause);
     expect(ctx).toContain('自動配信をおやすみ中');
-    expect(ctx).not.toContain('週2回（月・木）の期間');
+    expect(ctx).not.toContain('週1回（月曜）の期間');
   });
 });
 
@@ -242,6 +392,21 @@ describe('aiChatPrompt: Bot種別分岐（フェーズ5b）', () => {
     expect(p).toContain('サブスク');
     expect(p).toContain('3日間');
     expect(p).toContain('お試し');
+  });
+
+  it('⚠️ つづもんBotにも「終了」の打ち消しが入る（売り文句の後ろから上書きする）', () => {
+    // 商品説明（1,280円・お試し）は残したまま、**最後に**終了で打ち消す構造。
+    // これが無いと、LPに「受付を停止しています」と出ているすぐ横で
+    // AIが「月額1,280円でお申し込みできます」と答えてしまう。
+    const p = buildSystemPrompt(undefined, 'tsudumon');
+    expect(p).toContain('いまの状況');
+    expect(p).toContain('「つづもん」はサービスを終了した');
+    expect(p).toContain('時期を約束しない');
+    // ⚠️ プレミアムコースの案内は**一問一答だけ**。別サービスの窓口で
+    //    「準備中です」と言われても、相手には何のことか分からない。
+    expect(p).not.toContain('プレミアムコース');
+    // 打ち消しは商品説明より**後ろ**にあること（順序が逆だと上書きされない）
+    expect(p.lastIndexOf('いまの状況')).toBeGreaterThan(p.indexOf('1,280円'));
   });
 
   it('つづもん用プロンプトは参考書・問題集・QR・AI採点・理解度チェックを説明する', () => {
@@ -439,7 +604,7 @@ describe('一問一答: プロンプトの出し入れ（コスト最適化 2026
     expect(scoped).toContain('メニューのボタン名は「出題範囲設定」');
     expect(scoped).toContain('実行したフリをしない');
     expect(scoped).toContain('守ること');
-    expect(scoped).toContain('この公式LINEの機能はすべて無料');
+    expect(scoped).toContain('いま使える機能は、すべて無料');
     expect(scoped).toContain('Markdown');
   });
 
@@ -448,9 +613,14 @@ describe('一問一答: プロンプトの出し入れ（コスト最適化 2026
       promptText: '鎌倉幕府はいつできたの？',
     });
     expect(scoped).not.toContain('別売の問題集「つづもん」について');
-    // つづもんブロックが落ちても「有料商品がある」ことと参照先は残る
-    expect(scoped).toContain('1,280円');
-    expect(scoped).toContain('https://tsudumon.jp/');
+    // つづもんブロックが落ちても「終了した」ことだけは残る。
+    // ⚠️ ここに値段や申し込み先を戻さない（つづもんは終了・プレミアムは未募集）。
+    expect(scoped).toContain('サービスを終了しました');
+    // プレミアムの値段・内容は残す。受付がまだであることも残す。
+    expect(scoped).toContain('月額480円');
+    expect(scoped).toContain('毎日1問');
+    expect(scoped).toContain('受付はまだ始まっていません');
+    expect(scoped).not.toContain('https://tsudumon.jp/');
     // 「下の節を参照」のような宙に浮く参照を残さない
     expect(scoped).not.toContain('下の節を参照');
     expect(scoped).not.toContain('下の「つづもん」の節');
@@ -511,11 +681,11 @@ describe('一問一答: 軽量プロフィール記憶の注入（2026-07-26）'
 describe('buildAugResumeContext（2026-08 の配信再開まわりの一時知識）', () => {
   const jst = (iso: string) => new Date(`${iso}+09:00`);
 
-  it('掲出期間中はおわび・8/4先行公開・週2・17時配信の事実を含む', () => {
+  it('掲出期間中はおわび・8/4先行公開・配信ペース・17時配信の事実を含む', () => {
     const ctx = buildAugResumeContext(jst('2026-08-03T18:00:00'));
     expect(ctx).toContain('7/26');
     expect(ctx).toContain('8月4日');
-    expect(ctx).toContain('週2回（月・木）');
+    expect(ctx).toContain('週1回（月曜）');
     expect(ctx).toContain('17時');
     expect(ctx).toContain('つづもん');
   });
@@ -643,5 +813,145 @@ describe('一問一答: 直近の配信との順番', () => {
       aiChat: { lastChatAt: { toMillis: () => 1_000 } },
     } as never);
     expect(prompt).toContain('決めつけない');
+  });
+});
+
+describe('buildLastMaterialContext: 送ったイラストを文脈に入れる（2026-08-15）', () => {
+  const base = {
+    lastMaterial: {
+      unit: '武士の成長',
+      trunk: '自分の土地を守る力が、そのまま政治の力になった',
+      titles: ['なんで武士が力を持ったの？', 'まずはこの3つから'],
+      sentAtMs: 2_000,
+    },
+  } as unknown as Parameters<typeof buildLastMaterialContext>[0];
+
+  it('単元名・幹・各枚の見出しが入る', () => {
+    const ctx = buildLastMaterialContext(base);
+    expect(ctx).toContain('武士の成長');
+    expect(ctx).toContain('自分の土地を守る力');
+    expect(ctx).toContain('1枚目「なんで武士が力を持ったの？」');
+    expect(ctx).toContain('2枚目「まずはこの3つから」');
+  });
+
+  it('⚠️ 画像の中身を作って説明しないよう釘を刺す（AIは絵を見ていない）', () => {
+    expect(buildLastMaterialContext(base)).toContain(
+      '絵に何が描いてあるかを作って説明しない'
+    );
+  });
+
+  it('最後の返信より後に送っていれば「順番」を伝える', () => {
+    const ctx = buildLastMaterialContext({
+      ...base,
+      aiChat: { lastChatAt: { toMillis: () => 1_000 } },
+    } as unknown as Parameters<typeof buildLastMaterialContext>[0]);
+    expect(ctx).toContain('このイラストについての話');
+  });
+
+  it('返信のほうが後なら「順番」は入れない（別の話題の可能性が高い）', () => {
+    const ctx = buildLastMaterialContext({
+      ...base,
+      aiChat: { lastChatAt: { toMillis: () => 9_000 } },
+    } as unknown as Parameters<typeof buildLastMaterialContext>[0]);
+    expect(ctx).not.toContain('このイラストについての話');
+  });
+
+  it('送っていなければ何も足さない（毎ターンのトークンを増やさない）', () => {
+    expect(buildLastMaterialContext(undefined)).toBe('');
+    expect(
+      buildLastMaterialContext({
+        lastMaterial: { unit: '武士の成長', titles: [] },
+      } as unknown as Parameters<typeof buildLastMaterialContext>[0])
+    ).toBe('');
+  });
+
+  it('システムプロンプトに組み込まれる', () => {
+    expect(buildSystemPrompt(base as never, 'ichimon')).toContain(
+      '直前に送ったイラスト'
+    );
+  });
+});
+
+describe('配信枠ひっ迫（2026-08後半）の案内', () => {
+  const inWindow = new Date('2026-08-20T12:00:00+09:00');
+
+  it('期間内は「自動配信が届かないかも」と「1問解く」を伝える', () => {
+    const ctx = buildQuotaNoticeContext(inWindow);
+    expect(ctx).toContain('配信ワク');
+    expect(ctx).toContain('1問解く');
+    expect(ctx).toContain('こわれてはいない');
+  });
+
+  it('⚠️ 一部有料化は「検討中」までしか言わせない', () => {
+    const ctx = buildQuotaNoticeContext(inWindow);
+    expect(ctx).toContain('一部を有料にすることも検討している');
+    expect(ctx).toContain('値段・内容・始まる時期は答えない');
+    expect(ctx).toContain('申し込みも受け付けない');
+  });
+
+  it('期間内は「毎週月曜に届く」と言い切らせない', () => {
+    expect(buildQuotaNoticeContext(inWindow)).toContain(
+      '「毎週月曜に届くよ」と**言い切らない**'
+    );
+  });
+
+  it('期間を過ぎると自動で消える（プロンプトを膨らませ続けない）', () => {
+    expect(buildQuotaNoticeContext(new Date('2026-09-01T00:00:01+09:00'))).toBe(
+      ''
+    );
+    expect(buildQuotaNoticeContext(new Date('2026-08-16T12:00:00+09:00'))).toBe(
+      ''
+    );
+  });
+
+  it('つづもんBotには入れない（別サービスの話）', () => {
+    expect(buildSystemPrompt(undefined, 'tsudumon')).not.toContain(
+      'いまの配信のこと'
+    );
+  });
+});
+
+describe('配信枠おしらせ: 送ったかどうかをAIが知っている（2026-08-17）', () => {
+  const inWindow = new Date('2026-08-20T12:00:00+09:00');
+
+  it('届けた子には「もう届けてある」と伝える', () => {
+    const ctx = buildQuotaNoticeContext(inWindow, true);
+    expect(ctx).toContain('すでに届けてある');
+    expect(ctx).toContain('さっきの長いメッセージ何？');
+  });
+
+  it('まだの子には「送ったよね」と言わせない', () => {
+    const ctx = buildQuotaNoticeContext(inWindow, false);
+    expect(ctx).toContain('まだこのおしらせを届けていない');
+    expect(ctx).toContain('「さっき送ったよね」と言わない');
+  });
+
+  it('⚠️ 今までの機能はそのまま無料で使える、と必ず言えるようにする', () => {
+    for (const sent of [true, false]) {
+      const ctx = buildQuotaNoticeContext(inWindow, sent);
+      expect(ctx).toContain('いま使えているものは、これからも無料のまま');
+      expect(ctx).toContain('週1回の問題の配信');
+      expect(ctx).toContain('じっくり学ぶ');
+    }
+  });
+
+  it('⚠️ 赤字と限界は正直に、ただし子どもに払わせようとしない', () => {
+    const ctx = buildQuotaNoticeContext(inWindow, true);
+    expect(ctx).toContain('ずっと赤字で続けてきて');
+    expect(ctx).toContain('限界');
+    expect(ctx).toContain('お金を出してほしいと頼まない');
+    expect(ctx).toContain('きみのせいじゃない');
+  });
+
+  it('システムプロンプトが user doc のフラグを見て出し分ける', () => {
+    const sent = buildSystemPrompt({
+      quotaNoticeSentAt: {},
+    } as unknown as UserDoc);
+    const notSent = buildSystemPrompt({} as UserDoc);
+    // 期間中だけ差が出る（期間外はどちらも空なので同じになる）
+    if (sent.includes('いまの配信のこと')) {
+      expect(sent).toContain('すでに届けてある');
+      expect(notSent).toContain('まだこのおしらせを届けていない');
+    }
   });
 });

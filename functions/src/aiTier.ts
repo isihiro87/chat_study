@@ -8,10 +8,25 @@
  * 判定は取得済みの `users/{uid}` スナップショットだけで行う＝**追加 Firestore read ゼロ**
  * （`tsudumonCore.evaluateTsudumonAccess` と同じ規律）。
  *
- * 二重ゲート:
- *   1. どちらの Bot から呼ばれたか（つづもんBot以外は常に free）
- *   2. つづもんライセンス/体験が有効か
- * 片方だけでは paid にしない。
+ * paid になる道は **1つだけ**:
+ *   ① つづもんBot **かつ** つづもんライセンス/体験が有効
+ *
+ * ⚠️ **2026-09-08 決定「480円プレミアム（毎日配信のみ）は有料AIを付与しない」**
+ *    2026-08-17 に「プレミアム会員（`plan==='premium'` かつ期限内）も paid」という
+ *    道②を足していたが、プレミアムを **月額480円・毎日配信のみ** で再開する方針に
+ *    なったため撤去した。理由は単純で、**有料AI（個別サポート）の原価は 1人あたり
+ *    月300〜400円**（`.steering/20260725-ai-personal-support/`）＝**価格480円を
+ *    ほぼ食い潰す**。プレミアムは配信のための課金であって、AI の課金ではない。
+ *    → **プレミアム会員の AI は無料の3,000人とまったく同じ `free`**（`freeReason:'bot'`）。
+ *
+ * ⚠️ **道②は「フラグで無効化」ではなく「コードごと削除」した。**
+ *    フラグで残すと env ひとつ・条件ひとつで復活してしまい、価格を超える原価が
+ *    静かに走り出す（気づくのは請求書）。再開するときは、**価格と原価を決め直して
+ *    から**このモジュールとテストを書き直すこと。`TierInput` からも `plan` /
+ *    `premiumUntil` を外してあるので、呼び出し側が値を渡すこと自体できない。
+ *
+ * ⚠️ したがって **「一問一答Botは常に free」が再び唯一の壁**になった。
+ *    プレミアムを付与するコードを触るときは、ここのテストも必ず見ること。
  */
 
 import { evaluateTsudumonAccess } from './tsudumonCore';
@@ -32,6 +47,9 @@ export type AiTier = 'free' | 'paid';
  * - `trial`: 3日間無料お試し（`tsudumon.source === 'trial'`）→ **小さい予算**
  *   （体験は 1 uid 1 回・72時間で失効するが、上位モデルを無制限に使わせない）
  * - `none`: 権利なし
+ *
+ * ⚠️ `'premium'`（チャットでスタディのプレミアム会員）は 2026-09-08 に削除した。
+ *    480円プレミアムは有料AIを含まないので、この値が返ることはもう無い。
  */
 export type AiEntitlement = 'license' | 'trial' | 'none';
 
@@ -56,8 +74,8 @@ const FREE: TierResolution = { tier: 'free', entitlement: 'none' };
  * ティアを判定する。**例外を投げない**（判定不能なら free ＝安全側に倒す）。
  */
 export function resolveTier(input: TierInput): TierResolution {
-  // ゲート1: つづもんBot以外は常に free。
-  // 一問一答Bot（3,000フォロワー・無料）が paid になる経路を作らない。
+  // 道①: つづもんBot かつ ライセンス有効。
+  // それ以外（一問一答Botの3,000人・480円プレミアム会員を含む）はここで free に落ちる。
   if (input?.bot !== 'tsudumon') {
     return { ...FREE, freeReason: 'bot' };
   }

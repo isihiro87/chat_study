@@ -10,6 +10,7 @@ import {
 import { recordPushDelivery } from './deliveryStats';
 import { shouldSuppressPush } from './pushSuspension';
 import { isSetupComplete } from './onboardingSetupCore';
+import { canPush, notePushSent } from './pushQuota';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const MAX_USERS_PER_RUN = 100;
@@ -212,11 +213,14 @@ export const remindIncompleteOnboarding = functions
       ];
 
       try {
+        // ⚠️ 月間 push 上限（30,000通）の関門（ユーザー指示 2026-08-17）。
+        if (!(await canPush())) break;
         await client.pushMessage({
           to: lineUserId,
           messages,
         });
         await recordPushDelivery('onboardingReminder');
+        notePushSent();
       } catch (error) {
         console.error(
           `[remindIncompleteOnboarding] push failed uid=${doc.id}:`,

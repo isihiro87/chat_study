@@ -15,6 +15,7 @@
  * lineScopeFlow.ts と同じ「純粋ロジック分離」パターンで、jest でテストする。
  */
 
+import { isAiIntroChipText } from './aiIntroChips';
 import type { WorkbookTopicMeta } from './generated/workbook-question-index.generated';
 import {
   WORKBOOK_INPUT_INDEX,
@@ -192,6 +193,13 @@ export function classifyWorkbookInput(
 ): WorkbookInputIntent {
   const t = text.trim();
   if (QUIT_WORDS.has(t)) return 'quit';
+  // AI チャットの質問例チップ（`ai_intro`）から送られた文は**絶対に答案にしない**。
+  // ⚠️ 2026-08-17、記述問題の解答待ち中に「💬 相談したい」を押したら
+  //    「ちょっと相談したいことがあるんだけど」が答案として AI 採点され
+  //    **0／10点**が付いた（本番で発生）。チップは押しただけで送信されるので、
+  //    生徒には「答案を書いた」つもりが一切ない。
+  //    正本は `aiIntroChips.ts`（チップを増やすときはあちらに足す）。
+  if (isAiIntroChipText(t)) return 'question';
   // 本人が「答え：」と書いたものは、何があっても答案として扱う。
   if (hasAnswerPrefix(t)) return 'answer';
 

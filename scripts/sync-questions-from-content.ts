@@ -33,6 +33,10 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+// ルビ記法 {漢字|よみ} は Web 版が <ruby> に変換して表示する“正しい”記法だが、
+// LINE は HTML を描けないので、同期の時点で「漢字（よみ）」へ倒しておく。
+// これを忘れると記号が生のまま問題文に出る（2026-08-10 に53件で発生）。
+import { rubyToParenthesized } from '../src/utils/ruby';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -183,44 +187,71 @@ const SUBJECTS: Record<string, SubjectSyncConfig> = {
 };
 
 // LINE は Flex テキストで LaTeX を描画しないため、$...$ の数式を読める Unicode に変換する。
-const SUP: Record<string, string> = { '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹' };
+const SUP: Record<string, string> = {
+  '0': '⁰',
+  '1': '¹',
+  '2': '²',
+  '3': '³',
+  '4': '⁴',
+  '5': '⁵',
+  '6': '⁶',
+  '7': '⁷',
+  '8': '⁸',
+  '9': '⁹',
+};
 function latexToPlain(s: string): string {
   if (typeof s !== 'string') return s;
-  return s
-    // 連立方程式 cases 環境 → カンマ区切り
-    .replace(/\\begin\{cases\}([\s\S]+?)\\end\{cases\}/g, (_m, inner: string) =>
-      inner.split(/\\\\/).map((x) => x.trim()).filter(Boolean).join('，  ')
-    )
-    .replace(/\$([^$]+)\$/g, (_m, x: string) => x) // $...$ の囲みを外す
-    .replace(/\\d?frac\{([^{}]+)\}\{([^{}]+)\}/g, (_m, a: string, b: string) => {
-      const par = (x: string) => (/[+\-]/.test(x.slice(1)) ? `(${x})` : x); // 多項のときは括弧
-      return `${par(a.trim())}/${par(b.trim())}`;
-    })
-    .replace(/\\sqrt\{([^{}]+)\}/g, '√$1')
-    .replace(/\\sqrt/g, '√')
-    .replace(/\\pi/g, 'π')
-    .replace(/\\times/g, '×')
-    .replace(/\\div/g, '÷')
-    .replace(/\\pm/g, '±')
-    .replace(/\\cdot/g, '・')
-    .replace(/\\leqq|\\leq/g, '≦')
-    .replace(/\\geqq|\\geq/g, '≧')
-    .replace(/\\neq/g, '≠')
-    .replace(/\\equiv/g, '≡')
-    .replace(/\\sim/g, '∼')
-    .replace(/\\parallel/g, '∥')
-    .replace(/\\ell/g, 'ℓ')
-    .replace(/\\text\{([^{}]*)\}/g, '$1')
-    .replace(/\\angle\s*/g, '∠')
-    .replace(/\\triangle\s*/g, '△')
-    .replace(/\^\{(\d+)\}/g, (_m, d: string) => d.split('').map((c) => SUP[c] ?? c).join(''))
-    .replace(/\^(\d)/g, (_m, d: string) => SUP[d] ?? d)
-    .replace(/\\left|\\right/g, '')
-    .replace(/\\,|\\;|\\ /g, ' ')
-    .replace(/\\\\/g, ' ')
-    .replace(/\\/g, '')
-    .replace(/[ \t]+/g, ' ')
-    .trim();
+  return (
+    s
+      // 連立方程式 cases 環境 → カンマ区切り
+      .replace(
+        /\\begin\{cases\}([\s\S]+?)\\end\{cases\}/g,
+        (_m, inner: string) =>
+          inner
+            .split(/\\\\/)
+            .map((x) => x.trim())
+            .filter(Boolean)
+            .join('，  ')
+      )
+      .replace(/\$([^$]+)\$/g, (_m, x: string) => x) // $...$ の囲みを外す
+      .replace(
+        /\\d?frac\{([^{}]+)\}\{([^{}]+)\}/g,
+        (_m, a: string, b: string) => {
+          const par = (x: string) => (/[+-]/.test(x.slice(1)) ? `(${x})` : x); // 多項のときは括弧
+          return `${par(a.trim())}/${par(b.trim())}`;
+        }
+      )
+      .replace(/\\sqrt\{([^{}]+)\}/g, '√$1')
+      .replace(/\\sqrt/g, '√')
+      .replace(/\\pi/g, 'π')
+      .replace(/\\times/g, '×')
+      .replace(/\\div/g, '÷')
+      .replace(/\\pm/g, '±')
+      .replace(/\\cdot/g, '・')
+      .replace(/\\leqq|\\leq/g, '≦')
+      .replace(/\\geqq|\\geq/g, '≧')
+      .replace(/\\neq/g, '≠')
+      .replace(/\\equiv/g, '≡')
+      .replace(/\\sim/g, '∼')
+      .replace(/\\parallel/g, '∥')
+      .replace(/\\ell/g, 'ℓ')
+      .replace(/\\text\{([^{}]*)\}/g, '$1')
+      .replace(/\\angle\s*/g, '∠')
+      .replace(/\\triangle\s*/g, '△')
+      .replace(/\^\{(\d+)\}/g, (_m, d: string) =>
+        d
+          .split('')
+          .map((c) => SUP[c] ?? c)
+          .join('')
+      )
+      .replace(/\^(\d)/g, (_m, d: string) => SUP[d] ?? d)
+      .replace(/\\left|\\right/g, '')
+      .replace(/\\,|\\;|\\ /g, ' ')
+      .replace(/\\\\/g, ' ')
+      .replace(/\\/g, '')
+      .replace(/[ \t]+/g, ' ')
+      .trim()
+  );
 }
 
 const GRAPH_BASE_URL = 'https://www.chatstudy.jp/graphs';
@@ -264,9 +295,21 @@ interface FirestoreQuestion {
 }
 
 // 数学カードアセットの manifest（docId → {questionParts, choiceParts, explanationImage?}）。無ければ空。
-const MATH_CARD_MANIFEST: Record<string, { questionParts: unknown[]; choiceParts: unknown[]; explanationImage?: { u: string; w: number; h: number } }> = (() => {
+const MATH_CARD_MANIFEST: Record<
+  string,
+  {
+    questionParts: unknown[];
+    choiceParts: unknown[];
+    explanationImage?: { u: string; w: number; h: number };
+  }
+> = (() => {
   try {
-    return JSON.parse(readFileSync(join(CONTENT_DIR, 'math', '_card-assets.generated.json'), 'utf-8'));
+    return JSON.parse(
+      readFileSync(
+        join(CONTENT_DIR, 'math', '_card-assets.generated.json'),
+        'utf-8'
+      )
+    );
   } catch {
     return {};
   }
@@ -307,7 +350,10 @@ function loadAllQuestions(
             continue;
           }
           // 数学のみ LaTeX を LINE 表示用 Unicode に変換（他教科は素通し）
-          const conv = config.subjectId === 'math' ? latexToPlain : (x: string) => x;
+          const base =
+            config.subjectId === 'math' ? latexToPlain : (x: string) => x;
+          // 全教科でルビをプレーン化する（理科・地理などに混在するため）。
+          const conv = (x: string) => rubyToParenthesized(base(x));
           const rec: FirestoreQuestion = {
             id: `${config.docIdPrefix}-${topic.topicId}-${q.id}`,
             subject: config.subjectId,
@@ -328,7 +374,11 @@ function loadAllQuestions(
           // 数学ハイブリッドカード: manifest があれば parts を付与
           if (config.subjectId === 'math') {
             const m = MATH_CARD_MANIFEST[rec.id];
-            if (m && Array.isArray(m.questionParts) && Array.isArray(m.choiceParts)) {
+            if (
+              m &&
+              Array.isArray(m.questionParts) &&
+              Array.isArray(m.choiceParts)
+            ) {
               rec.renderMode = 'math-hybrid';
               rec.questionParts = m.questionParts;
               rec.choiceParts = m.choiceParts;
@@ -383,9 +433,8 @@ async function main(): Promise<void> {
     return;
   }
 
-  const { initializeApp, applicationDefault, getApps } = await import(
-    'firebase-admin/app'
-  );
+  const { initializeApp, applicationDefault, getApps } =
+    await import('firebase-admin/app');
   const { getFirestore, FieldValue } = await import('firebase-admin/firestore');
   if (getApps().length === 0) {
     initializeApp({
@@ -400,13 +449,16 @@ async function main(): Promise<void> {
     for (const q of local) {
       const { id, ...data } = q;
       try {
-        await db.collection('questions').doc(id).set(
-          {
-            ...data,
-            lastSyncedAt: FieldValue.serverTimestamp(),
-          },
-          { merge: true }
-        );
+        await db
+          .collection('questions')
+          .doc(id)
+          .set(
+            {
+              ...data,
+              lastSyncedAt: FieldValue.serverTimestamp(),
+            },
+            { merge: true }
+          );
         wrote++;
         if (wrote % 50 === 0) console.log(`  ${wrote} / ${local.length}`);
       } catch (err) {
@@ -447,7 +499,9 @@ async function main(): Promise<void> {
       }
     }
     if (dryRun) {
-      console.log('[sync] dry-run, nothing deleted（実削除は --prune を --dry-run なしで）');
+      console.log(
+        '[sync] dry-run, nothing deleted（実削除は --prune を --dry-run なしで）'
+      );
     }
   } else if (orphans.length > 0) {
     console.warn(

@@ -1,0 +1,15 @@
+{
+  "unit": "政治の変革",
+  "subject": "history",
+  "subject_ja": "歴史",
+  "contentPath": "history/14-taisho-democracy/political-reform.json",
+  "accuracy": "58.5%（1,675問 / 475人）",
+  "stumble": "**普通選挙法と治安維持法が同じ1925年で混ざる**こと",
+  "trunk": "選挙権を広げたその年に、考えを取り締まる法律もできた",
+  "main": "ハル",
+  "panels": 5,
+  "bans": [
+    "❌ 現代のもの（スマートフォン・現代の車・現代の街並み）を描かない",
+    "✅ 描いてよいのは、大正期の議事堂・演説会・投票所・当時の服装"
+  ]
+}

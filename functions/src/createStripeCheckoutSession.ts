@@ -1,6 +1,7 @@
 import * as functions from 'firebase-functions/v1';
 
 import { logServerFunnelEvent } from './funnelEvent';
+import { CHATSTUDY_PREMIUM_PRODUCT_TAG } from './stripeProductTag';
 
 interface CheckoutRequestBody {
   successUrl?: unknown;
@@ -23,8 +24,18 @@ interface StripeCheckoutSessionResponse {
  */
 const PREMIUM_FLOW_ENABLED = false;
 
+/**
+ * 旧トライアル経路の価格ロック（planSource==='trial' のときだけ使う・休眠中）。
+ * ⚠️ 2026-09 の現行プランには体験も価格ロックも無い。この分岐は温存のみ。
+ */
 const TRIAL_PRICE_YEN = 680;
-const NORMAL_PRICE_YEN = 980;
+/**
+ * 現行プレミアムコース「毎日1問が届く」の月額（税込）。2026-09 に 980 → 480。
+ * price は env `STRIPE_PREMIUM_PRICE_480`（`docs/operations/stripe-premium-480-setup.md`）。
+ * ⚠️ 現行の申込経路は保護者ページ（`premiumParent.ts`）。この LIFF 経路は
+ *    `PREMIUM_FLOW_ENABLED=false` のまま＝バックストップとして 410 を返す。
+ */
+const NORMAL_PRICE_YEN = 480;
 /**
  * 体験期間の最大日数。Stripe Checkout で trial_period_days を計算するとき、
  * Math.ceil とクロックずれの組合せで本来 7 を返すべきところ 8 が返るケースを
@@ -88,13 +99,22 @@ export const createStripeCheckoutSession = functions
       console.warn(
         '[createStripeCheckoutSession] premium flow disabled; rejecting request'
       );
-      res.status(410).json({ error: 'Premium subscription is no longer available' });
+      res
+        .status(410)
+        .json({ error: 'Premium subscription is no longer available' });
       return;
     }
 
     const stripeSecretKey = process.env.STRIPE_SECRET_KEY || '';
-    const trialPriceId = process.env.STRIPE_PRICE_TRIAL_680 || '';
-    const normalPriceId = process.env.STRIPE_PRICE_NORMAL_980 || '';
+    // ⚠️ 2026-08-18 に env のキー名を改名（`STRIPE_PRICE_TRIAL_680` /
+    //    `STRIPE_PRICE_NORMAL_980` → `STRIPE_PREMIUM_PRICE_*`）。
+    //    旧名は「早期登録価格 / 通常価格」という**旧プレミアムの設計の名残**で、
+    //    中身は正しいのに名前が実態とずれていた（次に読む人が
+    //    「トライアル専用の価格？」と誤解する）。Stripe 側の商品はそのまま。
+    //    2026-09: 通常価格は **¥480 の一本**（`STRIPE_PREMIUM_PRICE_480`）。
+    //    680 は旧トライアル分岐の温存、980 は env にあるだけで未使用。
+    const trialPriceId = process.env.STRIPE_PREMIUM_PRICE_680 || '';
+    const normalPriceId = process.env.STRIPE_PREMIUM_PRICE_480 || '';
     if (!stripeSecretKey || !trialPriceId || !normalPriceId) {
       console.error('[createStripeCheckoutSession] Stripe env is not set');
       res.status(500).json({ error: 'Server misconfigured' });
@@ -187,11 +207,17 @@ export const createStripeCheckoutSession = functions
       params.append('metadata[uid]', uid);
       params.append('metadata[lineUserId]', lineUserId);
       params.append('metadata[lockedMonthlyPrice]', String(lockedMonthlyPrice));
+      // 商品タグ（つづもんと同じ防御的タグ付け。stripeProductTag.ts 参照）。
+      params.append('metadata[product]', CHATSTUDY_PREMIUM_PRODUCT_TAG);
       params.append('subscription_data[metadata][uid]', uid);
       params.append('subscription_data[metadata][lineUserId]', lineUserId);
       params.append(
         'subscription_data[metadata][lockedMonthlyPrice]',
         String(lockedMonthlyPrice)
+      );
+      params.append(
+        'subscription_data[metadata][product]',
+        CHATSTUDY_PREMIUM_PRODUCT_TAG
       );
       if (trialPeriodDays > 0) {
         params.append(

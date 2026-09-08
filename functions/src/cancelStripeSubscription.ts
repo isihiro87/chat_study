@@ -1,6 +1,7 @@
 import * as functions from 'firebase-functions/v1';
 
 import { logServerFunnelEvent } from './funnelEvent';
+import { extractSubscriptionPeriodFields } from './stripeSubscriptionFields';
 
 interface CancelResponse {
   /** Cancel 受け付け済みかどうか（true なら cancel_at_period_end=true へ更新済み） */
@@ -140,13 +141,15 @@ export const cancelStripeSubscription = functions
         return;
       }
 
-      const currentPeriodEnd =
-        typeof stripeData.current_period_end === 'number'
-          ? stripeData.current_period_end
-          : undefined;
+      // 2026-09-08 修正: 旧実装は `stripeData.current_period_end`（トップレベル）を
+      // 直読みしていたが、現行 Stripe API では `items.data[].current_period_end` に
+      // 移動しており常に undefined＝premiumUntil が書かれなかった。
+      // 参照: docs/operations/stripe-premium-480-setup.md §7.2
+      const { currentPeriodEnd } = extractSubscriptionPeriodFields(stripeData);
 
       // webhook 経由でも users doc は更新されるが、UI 即時反映のため先回りで書く。
-      const { FieldValue, Timestamp } = await import('firebase-admin/firestore');
+      const { FieldValue, Timestamp } =
+        await import('firebase-admin/firestore');
       const update: Record<string, unknown> = {
         cancelAtPeriodEnd: true,
         updatedAt: FieldValue.serverTimestamp(),

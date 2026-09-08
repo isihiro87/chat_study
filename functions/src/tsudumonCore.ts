@@ -238,14 +238,38 @@ export function evaluateTrialEligibility(
 
 /**
  * 無料体験で開放する単元（LP の「1単元無料で試せる」に対応）。
- * ワーク=単元名、参考書=QRキー（章番号-topicId）。
+ * ワーク=単元名。
+ *
+ * ⚠️ **参考書はこの仕組みから外れた**（2026-08-17）。下の `REFERENCE_IS_FREE` を見ること。
  */
 export const TSUDUMON_FREE_WORKBOOK_TOPICS: readonly string[] = [
   '律令国家と奈良時代',
 ];
+
+/**
+ * ⚠️ **参考書（読みもの）は全単元を無料開放した**（ユーザー指示 2026-08-17）。
+ *
+ * つづもんをサービスとして畳み、教材をチャットでスタディへ寄せる方針に伴う判断。
+ * 線引きは「**読むもの＝無料 / AIが手を動かすもの＝有料**」:
+ *   - 参考書ページ（静的HTML）と、そこに付く質問・理解度チェック … **無料**
+ *   - ワーク演習（4択・入力・記述AI採点） … **プレミアム**（`checkTsudumonAccess`）
+ *
+ * 有料に戻すときは、ここを false にして `TSUDUMON_FREE_REFERENCE_KEYS` を復活させる。
+ */
+export const REFERENCE_IS_FREE = true;
+
+/**
+ * 参考書QRキー（章番号-topicId）のうち無料で読めるもの。
+ * `REFERENCE_IS_FREE === true` のあいだは**参照されない**（全単元が無料）。
+ */
 export const TSUDUMON_FREE_REFERENCE_KEYS: readonly string[] = [
   '04-ritsuryo-nara',
 ];
+
+/** その参考書単元を、ライセンス無しで読めるか。 */
+export function isReferenceFree(topicKey: string): boolean {
+  return REFERENCE_IS_FREE || TSUDUMON_FREE_REFERENCE_KEYS.includes(topicKey);
+}
 
 /** ダウンロードとアクティベーションの既定上限。 */
 export const TSUDUMON_DEFAULT_DL_LIMIT = 10;

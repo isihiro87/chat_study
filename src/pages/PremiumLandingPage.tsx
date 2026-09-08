@@ -1,99 +1,112 @@
-import { useEffect, useState } from 'react';
+/**
+ * プレミアムコースの案内 LP（ルート `/premium`）。
+ *
+ * ## 2026-09-08 に中身を入れ替えた理由
+ * 直前版（2026-08-18）は「毎日配信＋記述の即採点＋スタ先生ほぼ無制限＋賢いAI＋イラスト見放題」の
+ * **5大特典を ¥680 で売る LP** だった。だがオーナー決定でプランは
+ * **「問題が毎日とどく」だけ・月額 ¥480** に単純化された。
+ * - 旧版の AI 系特典（記述採点 / 無制限チャット / 上位モデル / イラスト見放題）は
+ *   **AI の実費が価格を上回る**ため、この価格のプランには含めない。ここから削除した。
+ * - 画像 `/images/premium/grading.png`（記述採点の絵）も、売っていない機能の絵なので外した。
+ *
+ * ## 書くときの原則
+ * - ⚠️ **いま無料で使えているものを、有料側に書かない。** 2026-08-17 に全ユーザーへ
+ *   「いま使っているものは、これからも無料のまま」と告知済み。ここで裏切らない。
+ *   とくに **「1問解く」は無料のまま・回数制限なし**。プレミアムの差は
+ *   「自分から開かなくても届く」ことだけ、と正直に書く。
+ * - ⚠️ **募集前は申し込みを受け付けない**（`SIGNUP_OPEN`）。AIチャットにも
+ *   「準備中・まだ募集していない」と案内させているので、LPだけ先に走らせない。
+ * - ⚠️ **優位性の言い切りを書かない**（景表法）。「日本一」「最安」「必ず点が上がる」は禁止。
+ *   価格の言い換え（1日あたり約16円 / ジュース1本より安い）までにとどめる。
+ * - デザイン規約（`docs/design-guide.md`）: アクセントは amber-500、背景 #FAF9F7、
+ *   グラデーション禁止、影は shadow-sm まで、indigo/purple 禁止。
+ */
+import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { usePremiumPromoCountdown } from '../hooks/usePremiumPromoCountdown';
-import { trackEvent } from '../utils/gtag';
 import { useAuth } from '../contexts/AuthContext';
 
-const LIFF_APPLY_URL = 'https://line.chatstudy.jp/liff/premium-apply';
+/**
+ * 申し込みの受付を開いているか。
+ *
+ * ⚠️ `false` のあいだは CTA が「はじまったらお知らせ」になり、決済へは進ませない。
+ * 開くときは `functions` 側の `PREMIUM_FLOW_ENABLED` と**同時に**切り替えること
+ * （`docs/operations/premium-dormant-inventory.md` の再開チェックリスト）。
+ */
+const SIGNUP_OPEN = false;
+
+/**
+ * LINE のブランドカラー（LINE Green）。
+ *
+ * ⚠️ `docs/design-guide.md` ではグリーンは「正解」のセマンティックカラーだが、
+ *    **公式LINEへ誘導するボタンだけはブランド側の規定が優先**する例外。
+ *    アンバーで塗ると「LINEのボタン」だと認識されず、タップ率が落ちる。
+ *    この色をLINE導線以外に使わないこと。
+ */
+const LINE_GREEN = '#06C755';
+
+/** 月額（税込）。⚠️ ここを変えたら「1日あたり約16円」の文言も直す。 */
+const PRICE_YEN = 480;
+const FN_BASE = 'https://asia-northeast1-chatstudy-63477.cloudfunctions.net';
 const CONTACT_URL = 'https://line.chatstudy.jp/liff/contact';
-const DEFAULT_LINE_FRIEND_URL = 'https://line.me/R/ti/p/@chatstudy';
-const PROMO_PRICE_YEN = 680;
-const REGULAR_PRICE_YEN = 980;
+/** 特定商取引法に基づく表記（`src/App.tsx` の `/legal` = `LegalNoticePage`）。 */
+const LEGAL_URL = 'https://www.chatstudy.jp/legal';
 
-// 画像 placeholder のパス。public/images/premium-lp/ 配下に配置すれば自動表示。
-// 画像が無い間は ImageFrame の alt + 背景色で表示される。
-const IMG_HERO = '/images/premium-lp/hero.png';
-const IMG_SOLUTION_1 = '/images/premium-lp/solution-1-morning.png';
-const IMG_SOLUTION_2 = '/images/premium-lp/solution-2-onequestion.png';
-const IMG_SOLUTION_3 = '/images/premium-lp/solution-3-weakness.png';
-const IMG_SOLUTION_4 = '/images/premium-lp/solution-4-extra.png';
-const IMG_PHONE_MOCKUP = '/images/premium-lp/phone-mockup.png';
-
-interface PainPoint {
-  text: string;
-}
-
-const PAIN_POINTS: PainPoint[] = [
-  { text: '教科書開く前に、スマホ見ちゃう' },
-  { text: '勉強しなきゃ、は分かってる。けど続かない' },
-  { text: 'テスト前だけ詰め込んで、すぐ忘れる' },
-  { text: '塾に行くほどじゃない、けど何もしないのは不安' },
+/** いまも無料で使えるもの（＝有料側に移さないと約束したもの）。 */
+const FREE_ITEMS: string[] = [
+  '週1回（月曜）に届く1問',
+  '「1問解く」でいつでも何問でも',
+  '苦手を復習',
+  'じっくり学ぶ（暗記カード・4択クイズ）',
+  '出題範囲設定',
+  '参考書 19冊・93単元を読む',
+  'スタ先生に質問・理解度チェック',
 ];
 
-interface Solution {
-  num: number;
+/**
+ * 配信時刻の選択肢。
+ *
+ * ⚠️ 実装（`src/pages/LiffSettingsPage.tsx` の `HOURS`）と**同じ表記**にすること。
+ *    LPだけ「16時」と書くと、設定画面の「夕方4時」と結びつかない。
+ */
+const DELIVERY_HOURS: string[] = [
+  '朝6時',
+  '朝7時',
+  '夕方4時',
+  '夕方6時',
+  '夜8時',
+];
+
+interface Benefit {
+  icon: string;
   title: string;
   body: string;
-  image: string;
-  imageAlt: string;
+  free: string;
 }
 
-const SOLUTIONS: Solution[] = [
+/**
+ * プレミアムで増えること。**無料との差**を必ず並べて書く。
+ *
+ * ⚠️ 3つだけ。ここに AI の機能（記述採点・無制限チャット・イラスト）を足さない。
+ *    ¥480 に含まれるのは「毎日とどく」ことだけ。
+ */
+const BENEFITS: Benefit[] = [
   {
-    num: 1,
-    title: '毎日 LINE が来るから、考えなくていい',
-    body: '朝7時、夕方4時、夜8時 — 自分の好きな時間にLINEへ1問が届く。「やらなきゃ」じゃなくて「届いたから開く」、それだけ。',
-    image: IMG_SOLUTION_1,
-    imageAlt: '朝の光の中、スマホのLINE通知に今日のクイズが届いた様子',
+    icon: '📮',
+    title: '問題が、毎日とどく',
+    body: '登録した時間に、毎日1問。「やらなきゃ」と思い出さなくても、届いたから開くだけ。それが毎日つづきます。',
+    free: '無料は週1回（月曜）だけ',
   },
   {
-    num: 2,
-    title: '1問だけ。だから続けられる',
-    body: '「1問だけ解けばいい」と思えば、机に向かう気持ちが楽。30秒で終わって、また明日。それが積み重なって、テスト範囲を全部覆う。',
-    image: IMG_SOLUTION_2,
-    imageAlt: 'スマホ画面に4択クイズが1問だけ表示されている、シンプルな画面',
+    icon: '⏰',
+    title: '届く時間は、自分で選べる',
+    body: `${DELIVERY_HOURS.join('・')}から選べます。朝の支度前でも、部活のあとでも、自分の生活に合う時間に。あとから何度でも変えられます。`,
+    free: '無料も時間は選べます',
   },
   {
-    num: 3,
-    title: '苦手だけ、もう一度',
-    body: '間違えた問題は忘れたころにまた出てくる。「分かったつもり」をなくして、本当に覚える。テスト直前、苦手だけ集中して潰せる。',
-    image: IMG_SOLUTION_3,
-    imageAlt: '過去に間違えた問題が再出題されている画面',
-  },
-  {
-    num: 4,
-    title: 'やる気のある日は、好きなだけ',
-    body: 'やる気が乗った日は、リッチメニューから何問でも追加で解ける。テスト直前、まとめて解ける。テスト範囲も指定できる。',
-    image: IMG_SOLUTION_4,
-    imageAlt: 'リッチメニューの「もっと解く」を押してクイズが追加されている様子',
-  },
-];
-
-interface Objection {
-  q: string;
-  a: string;
-}
-
-const OBJECTIONS: Objection[] = [
-  {
-    q: 'スマホで勉強って、本当に続く？',
-    a: '続かないように作ったらこのサービスは終わりです。だから「1問だけ」「好きな時間」「LINEで自然に」という形にしました。7日間で続かないと感じたら、何もしなくていい。料金は発生しません。',
-  },
-  {
-    q: '月¥680、高くないですか？',
-    a: '塾の体験授業1回分以下。スタバ2杯分以下。それで毎日30日間使えて、解約はいつでも可能。今登録すれば、対応教科が増えて通常価格(¥980)になっても、月¥680のまま使い続けられます。',
-  },
-  {
-    q: 'うちの子に合うか不安',
-    a: '7日間、完全無料で試せます。クレジットカードの登録もありません。合わなかったら何もしなくていい — 自動で無料プランに戻ります。追加のお支払いは絶対に発生しません。',
-  },
-  {
-    q: '解約が面倒くさそう',
-    a: 'いいえ。リッチメニュー「設定・サポート」→ お問い合わせから連絡1回で完了します。次の更新日以降は無料プランに戻ります。引き止めなどはしません。',
-  },
-  {
-    q: '保護者の同意なしで使える？',
-    a: '中学生向けサービスのため、申込時に「保護者と確認しました」のチェックを必須にしています。保護者向けの詳しい説明ページもご用意しています。',
+    icon: '➕',
+    title: '届いた日は、そのまま「もう1問」',
+    body: '届いた1問を解いたあと、「1問解く」を押せば何問でも続けられます。回数の制限はありません。乗ってきた日は、そのまま進めます。',
+    free: '無料と同じ（ここは差をつけません）',
   },
 ];
 
@@ -102,764 +115,537 @@ interface QA {
   a: string;
 }
 
+// ⚠️「いま無料の機能は有料になるか」は入れない。
+//    冒頭の「まず、大事なこと」で先に答えているので、FAQ に置くと同じ話の繰り返しになる。
 const FAQ: QA[] = [
   {
-    q: '今使える教科はどこまでですか？',
-    a: '中1〜中3の歴史に対応しています。対応教科は今後追加予定です。今登録した方は、教科が増えて価格が上がった後も月 ¥680 のまま使い続けられます。',
+    q: '対応している教科は？',
+    a: '歴史・英語・理科・地理です（数学は準備中）。',
   },
   {
-    q: '7日間トライアル後、自動で課金されますか？',
-    a: 'いいえ。トライアル中にクレジットカード登録はしません。継続したい場合のみ、ご自身でStripeの月額登録に進んでいただきます。何もしなければ自動で無料プランに戻ります。',
+    q: '中学生本人が申し込めますか？',
+    a: 'お支払いは保護者の方にお願いしています。このページから、保護者の方に渡すリンクを作れます。',
   },
   {
-    q: '兄弟・家族で使えますか？',
-    a: '公式LINEは1ユーザー単位の契約となるため、お子さま1人につき1アカウントでのご利用をお願いしています。',
+    q: '配信をおやすみしているあいだも、お金はかかりますか？',
+    a: '加入しているあいだは、毎月の料金がかかります。おやすみしていても、いつでも配信を再開できます。しばらく使わないときは解約もできます。',
   },
   {
-    q: '領収書／請求書は発行できますか？',
-    a: '可能です。お問い合わせフォーム、または公式LINE「設定・サポート」から、宛名と必要事項をお知らせください。',
+    q: 'やめたいときは？',
+    a: '解約はいつでもできます。解約後は次の請求はありません。やめたあとも、無料の機能はこれまでどおり使えます。',
   },
   {
-    q: '一度解約した後、再開できますか？',
-    a: 'はい、いつでも再開可能です。ただし再開時に早期登録価格(¥680)を継続できるかは、その時点のキャンペーン条件に従います。',
-  },
-  {
-    q: '中学生本人が登録できますか？',
-    a: '可能です。ただし保護者の方と相談してから登録するようお願いしています。申込時に「保護者と確認しました」のチェック必須です。',
+    q: 'いつ始まりますか？',
+    a: 'まだ決まっていません。準備ができしだい、公式LINEでお知らせします。',
   },
 ];
 
-// 画像 placeholder フレーム。画像が無い間も alt + 背景色でデザインを維持する。
-function ImageFrame({
-  src,
-  alt,
-  aspect,
-  className = '',
-}: {
-  src: string;
-  alt: string;
-  aspect: 'hero' | 'portrait' | 'phone';
-  className?: string;
-}) {
-  const [loaded, setLoaded] = useState(false);
-  const [failed, setFailed] = useState(false);
-  const aspectClass =
-    aspect === 'hero'
-      ? 'aspect-[3/2]'
-      : aspect === 'phone'
-        ? 'aspect-[2/3]'
-        : 'aspect-[4/5]';
+/**
+ * LINE のふきだしマーク（白抜き）。
+ *
+ * ⚠️ これは**ロゴそのものではない**。公式の「友だち追加」ボタン画像は
+ *    LINE for Business が配布しているので、本番で厳密に合わせるなら
+ *    そちらの画像アセットに差し替えること。
+ */
+function LineIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width="22"
+      height="22"
+      aria-hidden="true"
+      fill="currentColor"
+      className="shrink-0"
+    >
+      <path d="M12 3C6.9 3 2.75 6.36 2.75 10.5c0 3.71 3.29 6.82 7.73 7.41.3.06.71.2.81.46.09.24.06.6.03.84l-.13.79c-.04.23-.19.91.79.5.98-.42 5.28-3.11 7.2-5.32 1.33-1.46 1.97-2.94 1.97-4.68C21.15 6.36 17 3 12 3Z" />
+    </svg>
+  );
+}
+
+/**
+ * 申し込みの導線。
+ *
+ * ⚠️ **ここに来るのは、ほぼ全員が登録ずみの生徒**（公式LINEやAIの案内から来る）。
+ *    だから「友だち追加」を出しても意味がない（2026-08-18 指摘）。
+ *    中学生は決済できないので、このページの仕事は
+ *    **「保護者に渡すリンクを作ってあげる」**こと。そこまでやって初めて決済につながる。
+ */
+function ApplyCta() {
+  const { user, loading } = useAuth();
+  const [busy, setBusy] = useState(false);
+  const [link, setLink] = useState('');
+  const [error, setError] = useState('');
+
+  const createLink = useCallback(async () => {
+    if (!user) return;
+    setBusy(true);
+    setError('');
+    try {
+      const idToken = await user.getIdToken();
+      const res = await fetch(`${FN_BASE}/premiumInviteCreate`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ idToken }),
+      });
+      const data = await res.json();
+      if (data?.ok && typeof data.url === 'string') {
+        setLink(data.url);
+        return;
+      }
+      setError(
+        data?.reason === 'already_premium'
+          ? 'すでにプレミアムコースを使っているよ！'
+          : 'リンクを作れませんでした。時間をおいて試してみてね。'
+      );
+    } catch {
+      setError('通信に失敗しました。電波の良い場所で試してみてね。');
+    } finally {
+      setBusy(false);
+    }
+  }, [user]);
+
+  if (!SIGNUP_OPEN) {
+    return (
+      <div className="max-w-md mx-auto rounded-3xl bg-white border border-gray-200 p-6 text-left">
+        <p className="font-bold text-gray-800 mb-1">まだ募集していません</p>
+        <p className="text-sm text-gray-600 leading-relaxed">
+          準備ができしだい、公式LINEでお知らせします。
+          いまの機能はぜんぶ無料で使えるので、そのまま続けてね。
+        </p>
+      </div>
+    );
+  }
+
+  // できあがったリンク。コピーとLINE共有の両方を出す（片方だけだと詰まる）。
+  if (link) {
+    return (
+      <div className="max-w-md mx-auto rounded-3xl bg-white border border-amber-200 p-6 text-left">
+        <p className="font-bold text-gray-800 mb-2">
+          おうちの人に、このリンクを見せてね
+        </p>
+        <p className="text-xs text-gray-500 leading-relaxed mb-4">
+          プレミアムコースの説明と、お申し込みのページです。2週間で使えなくなります。
+        </p>
+        <p className="break-all text-xs bg-[#FAF9F7] rounded-xl p-3 mb-4">
+          {link}
+        </p>
+        <div className="flex flex-col sm:flex-row gap-2">
+          <button
+            type="button"
+            onClick={() => navigator.clipboard?.writeText(link)}
+            className="flex-1 rounded-full border-2 border-gray-200 bg-white text-gray-700 font-bold py-3 active:scale-95 transition-transform"
+          >
+            リンクをコピー
+          </button>
+          <a
+            href={`https://line.me/R/share?text=${encodeURIComponent(
+              `チャットでスタディのプレミアムコースだよ。見てもらえるとうれしいです。
+${link}`
+            )}`}
+            className="flex-1 inline-flex items-center justify-center gap-2 rounded-full text-white font-bold py-3 active:scale-95 transition-transform"
+            style={{ backgroundColor: LINE_GREEN }}
+          >
+            <LineIcon />
+            LINEで送る
+          </a>
+        </div>
+      </div>
+    );
+  }
+
+  if (loading) {
+    return <p className="text-sm text-gray-500">読み込んでいます…</p>;
+  }
+
+  // 未ログインなら、まず LINE ログイン（/scope・/ai と同じ方式）。
+  if (!user) {
+    return (
+      <div>
+        <Link
+          to="/welcome?next=/premium"
+          className="inline-flex items-center justify-center gap-2.5 rounded-full text-white font-bold px-9 py-4 text-lg shadow-sm active:scale-95 transition-transform"
+          style={{ backgroundColor: LINE_GREEN }}
+        >
+          <LineIcon />
+          おうちの人にわたすリンクを作る
+        </Link>
+        <p className="text-xs text-gray-500 mt-3">
+          LINEでログインすると、その場でリンクが作れます
+        </p>
+      </div>
+    );
+  }
 
   return (
-    <div
-      className={`relative overflow-hidden rounded-2xl bg-amber-100 ${aspectClass} ${className}`}
-    >
-      {!failed && (
-        <img
-          src={src}
-          alt={alt}
-          loading="lazy"
-          onLoad={() => setLoaded(true)}
-          onError={() => setFailed(true)}
-          className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-300 ${
-            loaded ? 'opacity-100' : 'opacity-0'
-          }`}
-        />
-      )}
-      {(!loaded || failed) && (
-        <div className="absolute inset-0 flex items-center justify-center p-4">
-          <p
-            className="text-center text-xs text-amber-700/70 leading-relaxed"
-            style={{ fontFamily: "'Noto Sans JP', sans-serif" }}
-          >
-            {alt}
-          </p>
-        </div>
-      )}
+    <div>
+      <button
+        type="button"
+        onClick={createLink}
+        disabled={busy}
+        className="rounded-full bg-amber-500 text-white font-bold px-9 py-4 text-lg shadow-sm active:scale-95 disabled:opacity-60 transition-transform"
+      >
+        {busy ? '作成中…' : 'おうちの人にわたすリンクを作る'}
+      </button>
+      <p className="text-xs text-gray-500 mt-3 leading-relaxed">
+        お支払いは保護者の方の画面で行います。
+        <br />
+        きみのスマホで料金が発生することはありません。
+      </p>
+      {error && <p className="mt-3 text-sm text-red-600">{error}</p>}
+    </div>
+  );
+}
+
+function SectionTitle({ label, title }: { label: string; title: string }) {
+  return (
+    <div className="text-center mb-10">
+      <p className="text-xs sm:text-sm font-bold text-amber-700 mb-2">
+        {label}
+      </p>
+      <h2 className="text-2xl sm:text-3xl font-bold text-gray-800 leading-snug">
+        {title}
+      </h2>
     </div>
   );
 }
 
 export function PremiumLandingPage() {
-  const promo = usePremiumPromoCountdown();
-  const { userDoc } = useAuth();
-  const trialStatus = computeTrialStatus(userDoc);
-  const lineFriendUrl =
-    (import.meta.env.VITE_OFFICIAL_LINE_ADD_FRIEND_URL as string | undefined) ||
-    DEFAULT_LINE_FRIEND_URL;
-
   useEffect(() => {
-    const prev = document.title;
-    document.title =
-      'プレミアムプラン｜チャットでスタディ - 中学生の毎日学習を公式LINEで';
-    return () => {
-      document.title = prev;
-    };
+    document.title = 'プレミアムコース｜チャットでスタディ';
   }, []);
-
-  useEffect(() => {
-    const src = new URLSearchParams(window.location.search).get('src');
-    if (src) {
-      trackEvent('premium_lp_view_source', src);
-    }
-  }, []);
-
-  const handleCtaClick = (
-    placement: 'hero' | 'sticky' | 'objection' | 'pricing' | 'final',
-  ) => {
-    trackEvent('premium_lp_cta_click', placement);
-  };
-
-  const heroCtaClass =
-    'inline-flex items-center justify-center bg-white text-amber-700 rounded-full px-7 py-4 text-base font-bold active:scale-[0.98] transition shadow-sm';
-  const accentCtaClass =
-    'inline-flex items-center justify-center bg-amber-500 hover:bg-amber-600 text-white rounded-full px-7 py-4 text-base font-bold active:scale-[0.98] transition';
 
   return (
-    <div className="min-h-screen bg-[#FAF9F7] pb-28 sm:pb-16">
-      {trialStatus.kind !== 'none' && (
-        <TrialStatusBanner status={trialStatus} applyUrl={LIFF_APPLY_URL} />
-      )}
+    <div className="min-h-screen bg-[#FAF9F7] text-gray-800">
+      {/* ============= Hero ============= */}
+      <section className="px-4 pt-14 pb-12 sm:pt-20 sm:pb-16">
+        <div className="max-w-3xl mx-auto text-center">
+          {!SIGNUP_OPEN && (
+            <span className="inline-block rounded-full bg-amber-100 text-amber-800 px-4 py-1.5 text-xs font-bold mb-5">
+              準備中 — まだ募集していません
+            </span>
+          )}
+          <h1 className="text-3xl sm:text-4xl font-bold leading-snug mb-5">
+            問題が、毎日とどく。
+            <br />
+            プレミアムコース
+          </h1>
+          <p className="text-base sm:text-lg text-gray-700 leading-relaxed mb-8">
+            無料だと、問題が届くのは週1回（月曜）だけ。
+            <br className="hidden sm:block" />
+            プレミアムなら、自分で選んだ時間に、毎日1問とどきます。
+          </p>
+          {/* 右側に余白のある構図で描いてある（文字を重ねずに横に置く想定）。
+              ⚠️ 画像が無くてもレイアウトが崩れないよう、高さは指定しない。 */}
+          <img
+            src="/images/premium/hero.png"
+            alt="朝の食卓で、スマホに今日の1問が届いた中学生"
+            width={1200}
+            height={800}
+            loading="eager"
+            className="w-full max-w-xl mx-auto rounded-3xl mb-8"
+          />
+          <div className="inline-flex items-baseline gap-2 mb-2">
+            <span className="text-5xl sm:text-6xl font-bold text-amber-600">
+              ¥{PRICE_YEN.toLocaleString()}
+            </span>
+            <span className="text-base text-gray-600">/ 月（税込）</span>
+          </div>
+          {/* ⚠️ 値ごろ感は「言い換え」まで。「最安」「日本一」は書かない（景表法）。 */}
+          <p className="text-sm text-gray-600 mb-8">
+            1日あたり約16円。ジュース1本より安い金額です。
+          </p>
+          <ApplyCta />
+        </div>
+      </section>
 
-      {/* ============= SECTION 1: Hero ============= */}
-      <header className="relative overflow-hidden bg-amber-500">
-        {/* 装飾: 背景の薄い円 (SVG) */}
-        <svg
-          aria-hidden
-          className="absolute -top-20 -right-20 w-[420px] h-[420px] opacity-20"
-          viewBox="0 0 200 200"
-        >
-          <circle cx="100" cy="100" r="100" fill="#FEF3C7" />
-        </svg>
-        <svg
-          aria-hidden
-          className="absolute -bottom-32 -left-24 w-[320px] h-[320px] opacity-15"
-          viewBox="0 0 200 200"
-        >
-          <circle cx="100" cy="100" r="100" fill="#FFFFFF" />
-        </svg>
-
-        <div className="relative max-w-5xl mx-auto px-4 pt-8 pb-12 sm:pt-14 sm:pb-20">
-          <div className="grid sm:grid-cols-2 gap-8 items-center">
-            {/* テキスト */}
-            <div>
-              <div className="flex flex-wrap gap-2 mb-4">
-                <span className="rounded-full bg-white/95 px-3 py-1 text-[11px] font-bold text-amber-700">
-                  7日間無料
-                </span>
-                <span className="rounded-full bg-white/95 px-3 py-1 text-[11px] font-bold text-amber-700">
-                  今だけ月{PROMO_PRICE_YEN.toLocaleString()}円
-                </span>
-              </div>
-              <h1
-                className="text-3xl sm:text-4xl font-bold text-white leading-[1.3]"
-                style={{ fontFamily: "'Zen Maru Gothic', sans-serif" }}
+      {/* ============= いまも無料 ============= */}
+      <section className="py-14 sm:py-20 bg-white">
+        <div className="max-w-3xl mx-auto px-4">
+          <SectionTitle
+            label="まず、大事なこと"
+            title="いま使えているものは、ぜんぶ無料のままです"
+          />
+          <ul className="grid sm:grid-cols-2 gap-3">
+            {FREE_ITEMS.map((item) => (
+              <li
+                key={item}
+                className="flex items-start gap-3 rounded-2xl bg-[#FAF9F7] px-4 py-3"
               >
-                毎日、LINEが来る。
-                <br />
-                <span className="inline-block bg-white text-amber-600 px-2 rounded-lg mt-2">
-                  だから、続く。
+                <span className="text-amber-600 font-bold shrink-0">✓</span>
+                <span className="text-sm sm:text-base text-gray-700">
+                  {item}
                 </span>
-              </h1>
-              <p className="text-sm sm:text-base text-white/95 mt-5 leading-relaxed">
-                中学生のためのLINE学習サービス、
-                <br className="sm:hidden" />
-                <span className="font-bold">チャットでスタディ プレミアム</span>。
-                <br />
-                1日1問だけ、好きな時間にLINEで届く。
-                <br />
-                やらなきゃ、と思う前に、もう解いてる。
-              </p>
-              <div className="mt-7 flex flex-col gap-3">
-                <a
-                  href={LIFF_APPLY_URL}
-                  onClick={() => handleCtaClick('hero')}
-                  className={heroCtaClass}
-                  style={{ fontFamily: "'Zen Maru Gothic', sans-serif" }}
-                >
-                  7日間無料で始める →
-                </a>
-                <p className="text-[11px] text-white/85 leading-relaxed">
-                  ✓ クレジットカード登録なし &nbsp;✓ 担当者やり取りなし
-                  <br />
-                  ✓ 合わなければ自動で無料に戻る
-                </p>
-              </div>
-            </div>
+              </li>
+            ))}
+          </ul>
+          <p className="text-sm text-gray-600 leading-relaxed mt-6 text-center">
+            プレミアムを始めても、これらが使えなくなることはありません。
+          </p>
+        </div>
+      </section>
 
-            {/* ヒーロー画像 */}
-            <div className="relative">
-              <ImageFrame
-                src={IMG_HERO}
-                alt="中学生がスマホで気軽にLINE学習をしている様子"
-                aspect="hero"
-                className="border-4 border-white/40"
-              />
+      {/* ============= こんな人に ============= */}
+      <section className="py-14 sm:py-20">
+        <div className="max-w-3xl mx-auto px-4">
+          <SectionTitle label="こんな人に" title="心あたり、ありますか？" />
+          <ul className="space-y-3">
+            {[
+              '月曜だけだと、次の週まで忘れてしまう',
+              '自分からアプリを開くのが、なんとなく苦手',
+              'テスト前だけじゃなく、毎日少しずつやりたい',
+            ].map((item) => (
+              <li
+                key={item}
+                className="flex items-start gap-3 bg-white rounded-2xl border border-gray-200 px-5 py-4"
+              >
+                <span className="text-amber-600 font-bold shrink-0">・</span>
+                <span className="text-sm sm:text-base text-gray-700 leading-relaxed">
+                  {item}
+                </span>
+              </li>
+            ))}
+          </ul>
+          <p className="text-sm text-gray-600 leading-relaxed mt-6 text-center">
+            どれかに当てはまるなら、「届く」だけで変わることがあります。
+          </p>
+        </div>
+      </section>
+
+      {/* ============= プレミアムで増えること ============= */}
+      {/* ⚠️ 3つだけ。AI の機能をここに足さない（¥480 に含まれていない）。 */}
+      <section className="py-14 sm:py-20 bg-white">
+        <div className="max-w-3xl mx-auto px-4">
+          <SectionTitle
+            label="プレミアムでできること"
+            title="ちがうのは、この3つです"
+          />
+          <div className="space-y-4">
+            {BENEFITS.map((b) => (
+              <div
+                key={b.title}
+                className="bg-[#FAF9F7] rounded-3xl border border-amber-200 p-5 sm:p-6"
+              >
+                <div className="flex items-start gap-4">
+                  <span className="text-3xl shrink-0" aria-hidden="true">
+                    {b.icon}
+                  </span>
+                  <div className="min-w-0">
+                    <h3 className="text-lg font-bold text-gray-800 mb-1.5">
+                      {b.title}
+                    </h3>
+                    <p className="text-sm sm:text-base text-gray-700 leading-relaxed mb-3">
+                      {b.body}
+                    </p>
+                    <span className="inline-block rounded-full bg-white text-gray-600 text-xs px-3 py-1">
+                      {b.free}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+          {/* ⚠️ ここを隠さない。「1問解く」は無料のままなので、
+              知らずに課金させると 2026-08-17 の約束を裏切ることになる。 */}
+          <p className="text-xs text-gray-500 leading-relaxed mt-6 text-center">
+            ※「1問解く」で自分から解くのは、無料のままです。
+            <br className="hidden sm:block" />
+            プレミアムのちがいは「自分から開かなくても、届く」ことです。
+          </p>
+        </div>
+      </section>
+
+      {/* ============= 無料とのちがい ============= */}
+      <section className="py-14 sm:py-20">
+        <div className="max-w-3xl mx-auto px-4">
+          <SectionTitle label="くらべてみると" title="1か月でとどく問題の数" />
+          <div className="grid sm:grid-cols-2 gap-4">
+            <div className="bg-white rounded-3xl border border-gray-200 p-6 text-center">
+              <p className="text-sm font-bold text-gray-500 mb-3">無料</p>
+              <p className="text-4xl font-bold text-gray-700 mb-1">
+                4〜5<span className="text-base font-bold ml-1">問 / 月</span>
+              </p>
+              <p className="text-sm text-gray-600 leading-relaxed mt-3">
+                週1回（月曜）だけ届きます
+              </p>
             </div>
+            <div className="bg-white rounded-3xl border border-amber-200 p-6 text-center">
+              <p className="text-sm font-bold text-amber-700 mb-3">
+                プレミアム
+              </p>
+              <p className="text-4xl font-bold text-amber-600 mb-1">
+                30<span className="text-base font-bold ml-1">問 / 月</span>
+              </p>
+              <p className="text-sm text-gray-600 leading-relaxed mt-3">
+                選んだ時間に、毎日1問届きます
+              </p>
+            </div>
+          </div>
+          <p className="text-xs text-gray-500 leading-relaxed mt-6 text-center">
+            ※
+            届く問題の数です。どちらも「1問解く」で、自分から何問でも解けます。
+          </p>
+        </div>
+      </section>
+
+      {/* ============= おうちの人に相談する ============= */}
+      {/* ⚠️ 中学生は決済できない。だから「申し込む」ではなく
+          **「おうちの人に渡すまで」**を導線として見せる。
+          募集前でも手順は見せておく（何をすればいいか分かっていれば、開始時に動ける）。 */}
+      <section className="py-14 sm:py-20 bg-white">
+        <div className="max-w-3xl mx-auto px-4">
+          <SectionTitle
+            label="申し込みのしかた"
+            title="おうちの人に、相談してみよう"
+          />
+          <ol className="space-y-3 mb-10">
+            {[
+              {
+                n: '1',
+                title: 'リンクを作る',
+                body: '下のボタンを押すと、おうちの人に見せるページのリンクができます。',
+              },
+              {
+                n: '2',
+                title: 'おうちの人に見せる',
+                body: 'コピーして送るか、「LINEで送る」からそのまま渡せます。きみが解いた問題数も一緒に伝わります。',
+              },
+              {
+                n: '3',
+                title: 'おうちの人が申し込む',
+                body: 'お支払いはおうちの人の画面で完了します。きみのスマホで料金が発生することはありません。',
+              },
+            ].map((step) => (
+              <li
+                key={step.n}
+                className="flex gap-4 bg-[#FAF9F7] rounded-2xl border border-gray-200 p-5"
+              >
+                <span className="shrink-0 w-8 h-8 rounded-full bg-amber-500 text-white font-bold flex items-center justify-center">
+                  {step.n}
+                </span>
+                <span>
+                  <span className="block font-bold text-gray-800 mb-1">
+                    {step.title}
+                  </span>
+                  <span className="block text-sm text-gray-600 leading-relaxed">
+                    {step.body}
+                  </span>
+                </span>
+              </li>
+            ))}
+          </ol>
+          <div className="text-center">
+            <ApplyCta />
           </div>
         </div>
-      </header>
+      </section>
 
-      <main>
-        {/* ============= SECTION 2: 共感（悩み） ============= */}
-        <section className="py-12 sm:py-20 bg-[#FAF9F7]">
-          <div className="max-w-3xl mx-auto px-4">
-            <p
-              className="text-xs sm:text-sm font-bold text-amber-700 mb-3"
-              style={{ fontFamily: "'Zen Maru Gothic', sans-serif" }}
-            >
-              こんなこと、ない？
-            </p>
-            <h2
-              className="text-2xl sm:text-3xl font-bold text-gray-800 leading-snug mb-8"
-              style={{ fontFamily: "'Zen Maru Gothic', sans-serif" }}
-            >
-              中学生の「勉強しなきゃ」、
-              <br />
-              続かないのは「気合い」じゃなくて<br className="sm:hidden" />「仕組み」のせい。
-            </h2>
-            <ul className="space-y-3">
-              {PAIN_POINTS.map((p, idx) => (
-                <li
-                  key={idx}
-                  className="bg-white rounded-2xl border border-gray-200 px-5 py-4 text-base text-gray-700 leading-relaxed"
-                >
-                  <span
-                    className="text-amber-500 font-bold mr-2"
-                    style={{ fontFamily: "'Zen Maru Gothic', sans-serif" }}
-                  >
-                    ―
-                  </span>
-                  {p.text}
-                </li>
-              ))}
-            </ul>
-            <p className="mt-8 text-base sm:text-lg text-gray-600 leading-relaxed">
-              気持ちの問題じゃなくて、続けられる「仕掛け」が無いだけ。
-              <br />
-              チャットでスタディ プレミアムは、その仕掛けを作りました。
-            </p>
-          </div>
-        </section>
-
-        {/* ============= SECTION 3: 解決ストーリー（4 シーン） ============= */}
-        <section className="py-14 sm:py-24 bg-white">
-          <div className="max-w-5xl mx-auto px-4">
-            <div className="text-center mb-12">
-              <p
-                className="text-xs sm:text-sm font-bold text-amber-700 mb-2"
-                style={{ fontFamily: "'Zen Maru Gothic', sans-serif" }}
+      {/* ============= 保護者の方へ ============= */}
+      <section className="py-14 sm:py-20">
+        <div className="max-w-3xl mx-auto px-4">
+          <SectionTitle label="保護者の方へ" title="料金と、お支払いのこと" />
+          <img
+            src="/images/premium/parent.png"
+            alt="スマホを見ながら子どもと話している保護者"
+            width={1000}
+            height={750}
+            loading="lazy"
+            className="w-full max-w-md mx-auto rounded-3xl mb-8"
+          />
+          <ul className="space-y-3 mb-6">
+            {[
+              {
+                t: '月額 ¥480（税込）',
+                d: 'お子さまが選んだ時間に、毎日1問が公式LINEへ届きます。',
+              },
+              {
+                t: 'いつでも解約できます',
+                d: '解約後は次の請求はありません。解約後も、無料の機能はこれまでどおりお使いいただけます。',
+              },
+              {
+                t: 'お支払いはクレジットカード',
+                d: '決済は Stripe を利用します。カード情報を当方で保持することはありません。',
+              },
+              {
+                t: 'お申し込みは保護者の方の画面で',
+                d: 'お子さまだけで契約が完了することはありません。',
+              },
+            ].map((item) => (
+              <li
+                key={item.t}
+                className="bg-white rounded-2xl border border-gray-200 px-5 py-4"
               >
-                チャットでスタディができること
-              </p>
-              <h2
-                className="text-2xl sm:text-3xl font-bold text-gray-800 leading-snug"
-                style={{ fontFamily: "'Zen Maru Gothic', sans-serif" }}
-              >
-                1日1問、LINEで終わる。
-                <br />
-                それが、続くきっかけ。
-              </h2>
-            </div>
-
-            <div className="space-y-16 sm:space-y-24">
-              {SOLUTIONS.map((s, idx) => {
-                const reverse = idx % 2 === 1;
-                return (
-                  <div
-                    key={s.num}
-                    className={`grid sm:grid-cols-2 gap-8 sm:gap-12 items-center ${
-                      reverse ? 'sm:[&>*:first-child]:order-2' : ''
-                    }`}
-                  >
-                    <div>
-                      <ImageFrame
-                        src={s.image}
-                        alt={s.imageAlt}
-                        aspect="portrait"
-                        className="max-w-xs mx-auto"
-                      />
-                    </div>
-                    <div>
-                      <div className="flex items-center gap-3 mb-3">
-                        <span
-                          className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-amber-500 text-white font-bold"
-                          style={{
-                            fontFamily: "'Zen Maru Gothic', sans-serif",
-                          }}
-                        >
-                          {s.num}
-                        </span>
-                        <span className="text-xs font-bold text-amber-700 uppercase tracking-wider">
-                          Story {s.num} / {SOLUTIONS.length}
-                        </span>
-                      </div>
-                      <h3
-                        className="text-xl sm:text-2xl font-bold text-gray-800 leading-snug mb-3"
-                        style={{ fontFamily: "'Zen Maru Gothic', sans-serif" }}
-                      >
-                        {s.title}
-                      </h3>
-                      <p className="text-base text-gray-600 leading-relaxed">
-                        {s.body}
-                      </p>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-
-        {/* ============= SECTION 4: 実際の画面 ============= */}
-        <section className="py-14 sm:py-20 bg-[#F5F3F0]">
-          <div className="max-w-3xl mx-auto px-4 text-center">
-            <p
-              className="text-xs sm:text-sm font-bold text-amber-700 mb-2"
-              style={{ fontFamily: "'Zen Maru Gothic', sans-serif" }}
-            >
-              実際のLINE画面
-            </p>
-            <h2
-              className="text-2xl sm:text-3xl font-bold text-gray-800 leading-snug mb-3"
-              style={{ fontFamily: "'Zen Maru Gothic', sans-serif" }}
-            >
-              これが、毎日届く1問。
-            </h2>
-            <p className="text-base text-gray-600 leading-relaxed mb-8 max-w-xl mx-auto">
-              朝のあいさつ → クイズ → あなたの回答 → 正誤フィードバック → かんたんな解説。
-              <br />
-              全部、LINEのトーク画面で完結します。
-            </p>
-            <div className="max-w-xs mx-auto">
-              <ImageFrame
-                src={IMG_PHONE_MOCKUP}
-                alt="スマホで実際のLINEチャット画面：朝のあいさつ、クイズ、回答、解説の流れ"
-                aspect="phone"
-              />
-            </div>
-          </div>
-        </section>
-
-        {/* ============= SECTION 5: 不安解消（objection handling） ============= */}
-        <section className="py-14 sm:py-24 bg-amber-50">
-          <div className="max-w-3xl mx-auto px-4">
-            <div className="text-center mb-10">
-              <p
-                className="text-xs sm:text-sm font-bold text-amber-700 mb-2"
-                style={{ fontFamily: "'Zen Maru Gothic', sans-serif" }}
-              >
-                「でも...」と思った方へ
-              </p>
-              <h2
-                className="text-2xl sm:text-3xl font-bold text-gray-800 leading-snug"
-                style={{ fontFamily: "'Zen Maru Gothic', sans-serif" }}
-              >
-                正直に、お答えします。
-              </h2>
-            </div>
-
-            <div className="space-y-4">
-              {OBJECTIONS.map((o, idx) => (
-                <div
-                  key={idx}
-                  className="bg-white rounded-2xl border border-amber-200 p-5 sm:p-6"
-                >
-                  <div className="flex items-start gap-3 mb-3">
-                    <span className="flex-shrink-0 inline-flex items-center justify-center w-7 h-7 rounded-full bg-amber-100 text-amber-700 text-xs font-bold">
-                      Q
-                    </span>
-                    <p
-                      className="text-base sm:text-lg font-bold text-gray-800 leading-snug"
-                      style={{ fontFamily: "'Zen Maru Gothic', sans-serif" }}
-                    >
-                      {o.q}
-                    </p>
-                  </div>
-                  <div className="flex items-start gap-3 pl-1">
-                    <span className="flex-shrink-0 inline-flex items-center justify-center w-7 h-7 rounded-full bg-gray-800 text-white text-xs font-bold">
-                      A
-                    </span>
-                    <p className="text-sm text-gray-700 leading-relaxed">
-                      {o.a}
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-10 text-center">
-              <a
-                href={LIFF_APPLY_URL}
-                onClick={() => handleCtaClick('objection')}
-                className={accentCtaClass}
-                style={{ fontFamily: "'Zen Maru Gothic', sans-serif" }}
-              >
-                7日間無料で試してみる →
-              </a>
-            </div>
-          </div>
-        </section>
-
-        {/* ============= SECTION 6: 保護者の方へ ============= */}
-        <section className="py-14 sm:py-20 bg-white">
-          <div className="max-w-3xl mx-auto px-4">
-            <div className="bg-[#F5F3F0] rounded-3xl p-6 sm:p-10">
-              <p
-                className="text-xs sm:text-sm font-bold text-gray-500 mb-2 tracking-wider"
-                style={{ fontFamily: "'Zen Maru Gothic', sans-serif" }}
-              >
-                FOR PARENTS
-              </p>
-              <h2
-                className="text-2xl sm:text-3xl font-bold text-gray-800 leading-snug mb-4"
-                style={{ fontFamily: "'Zen Maru Gothic', sans-serif" }}
-              >
-                保護者の方へ
-              </h2>
-              <p className="text-base text-gray-700 leading-relaxed mb-5">
-                チャットでスタディは、中学生のお子さま向けの学習サービスです。
-                公式LINEで毎日1問の問題が届き、ゲーム感覚で続けられる仕組みになっています。
-              </p>
-              <ul className="space-y-2 text-sm text-gray-700 leading-relaxed mb-5">
-                <li className="flex gap-2">
-                  <span className="text-amber-600 font-bold">✓</span>
-                  <span>専用アプリ不要。普段使っている LINE だけで完結</span>
-                </li>
-                <li className="flex gap-2">
-                  <span className="text-amber-600 font-bold">✓</span>
-                  <span>7日間の無料トライアル中はクレジットカード登録なし</span>
-                </li>
-                <li className="flex gap-2">
-                  <span className="text-amber-600 font-bold">✓</span>
-                  <span>連続学習日数・正答率の確認が可能（リッチメニュー「成績・記録」）</span>
-                </li>
-                <li className="flex gap-2">
-                  <span className="text-amber-600 font-bold">✓</span>
-                  <span>解約はいつでも、お問い合わせから1回の連絡で完了</span>
-                </li>
-                <li className="flex gap-2">
-                  <span className="text-amber-600 font-bold">✓</span>
-                  <span>領収書・請求書も発行可能</span>
-                </li>
-              </ul>
-              <Link
-                to="/for-parents"
-                className="inline-flex items-center gap-1 text-sm font-bold text-amber-700 underline"
-              >
-                保護者向けの詳しい説明を見る →
-              </Link>
-            </div>
-          </div>
-        </section>
-
-        {/* ============= SECTION 7: 料金プラン ============= */}
-        <section className="py-14 sm:py-24 bg-[#FAF9F7]">
-          <div className="max-w-3xl mx-auto px-4">
-            <div className="text-center mb-10">
-              <p
-                className="text-xs sm:text-sm font-bold text-amber-700 mb-2"
-                style={{ fontFamily: "'Zen Maru Gothic', sans-serif" }}
-              >
-                料金プラン
-              </p>
-              <h2
-                className="text-2xl sm:text-3xl font-bold text-gray-800 leading-snug"
-                style={{ fontFamily: "'Zen Maru Gothic', sans-serif" }}
-              >
-                今だけ、月¥{PROMO_PRICE_YEN.toLocaleString()}。
-                <br className="sm:hidden" />
-                登録した方は、ずっとこの価格。
-              </h2>
-            </div>
-
-            <div className="bg-white rounded-3xl border-2 border-amber-300 p-6 sm:p-10">
-              {promo.isActive && (
-                <div className="inline-flex items-center gap-2 rounded-full bg-amber-500 text-white px-4 py-1.5 text-xs font-bold mb-4">
-                  <span>⏰</span>
-                  <span>特典終了まで残り{promo.daysRemaining}日</span>
-                </div>
-              )}
-              <div className="flex flex-wrap items-baseline gap-3 mb-3">
-                <span
-                  className="text-5xl sm:text-6xl font-bold text-amber-600"
-                  style={{ fontFamily: "'Zen Maru Gothic', sans-serif" }}
-                >
-                  ¥{PROMO_PRICE_YEN.toLocaleString()}
-                </span>
-                <span className="text-base text-gray-600">/月（税込）</span>
-              </div>
-              <p className="text-sm text-gray-700 leading-relaxed mb-6">
-                今後、対応教科の追加に伴い月額を引き上げる予定です（¥
-                {REGULAR_PRICE_YEN.toLocaleString()}/月を予定）。今登録した方は、値上げ後も
-                <span className="font-bold text-amber-700">
-                  {' '}
-                  ずっと月 ¥{PROMO_PRICE_YEN.toLocaleString()}{' '}
-                </span>
-                のまま継続いただけます。
-              </p>
-
-              <div className="bg-amber-50 rounded-2xl p-4 mb-6">
-                <p
-                  className="text-sm font-bold text-amber-800 mb-2"
-                  style={{ fontFamily: "'Zen Maru Gothic', sans-serif" }}
-                >
-                  💡 アーリーアダプター特典 = 価格ロック
+                <p className="font-bold text-gray-800 mb-1 text-sm sm:text-base">
+                  {item.t}
                 </p>
-                <p className="text-xs text-amber-800 leading-relaxed">
-                  通常価格に値上げされても、今登録した方の月額は変わりません。長く使うほどお得な仕組みです。
+                <p className="text-sm text-gray-600 leading-relaxed">
+                  {item.d}
                 </p>
-              </div>
-
-              <ul className="space-y-2 text-sm text-gray-700 leading-relaxed mb-6">
-                <li className="flex gap-2">
-                  <span className="text-amber-600 font-bold">✓</span>
-                  <span>7日間 完全無料トライアル</span>
-                </li>
-                <li className="flex gap-2">
-                  <span className="text-amber-600 font-bold">✓</span>
-                  <span>クレジットカード登録は本契約時のみ</span>
-                </li>
-                <li className="flex gap-2">
-                  <span className="text-amber-600 font-bold">✓</span>
-                  <span>解約はいつでも可能、引き止めなし</span>
-                </li>
-              </ul>
-
-              <a
-                href={LIFF_APPLY_URL}
-                onClick={() => handleCtaClick('pricing')}
-                className={`${accentCtaClass} w-full`}
-                style={{ fontFamily: "'Zen Maru Gothic', sans-serif" }}
-              >
-                7日間無料で始める →
-              </a>
-            </div>
-
-            <p className="text-xs text-gray-500 text-center mt-4 leading-relaxed">
-              ※ 現在は中1〜中3の歴史に対応。対応教科は順次追加予定です。
-            </p>
-          </div>
-        </section>
-
-        {/* ============= SECTION 8: FAQ ============= */}
-        <section className="py-14 sm:py-20 bg-white">
-          <div className="max-w-3xl mx-auto px-4">
-            <h2
-              className="text-2xl sm:text-3xl font-bold text-gray-800 text-center mb-10 leading-snug"
-              style={{ fontFamily: "'Zen Maru Gothic', sans-serif" }}
-            >
-              よくある質問
-            </h2>
-            <ul className="space-y-3">
-              {FAQ.map((qa, idx) => (
-                <li
-                  key={idx}
-                  className="bg-[#FAF9F7] rounded-2xl border border-gray-200 p-5"
-                >
-                  <p
-                    className="text-base font-bold text-gray-800 mb-2 leading-snug"
-                    style={{ fontFamily: "'Zen Maru Gothic', sans-serif" }}
-                  >
-                    Q. {qa.q}
-                  </p>
-                  <p className="text-sm text-gray-600 leading-relaxed">
-                    A. {qa.a}
-                  </p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        {/* ============= SECTION 9: 最終 CTA ============= */}
-        <section className="relative py-16 sm:py-24 bg-amber-500 overflow-hidden">
-          <svg
-            aria-hidden
-            className="absolute -top-32 -right-32 w-[480px] h-[480px] opacity-15"
-            viewBox="0 0 200 200"
-          >
-            <circle cx="100" cy="100" r="100" fill="#FFFFFF" />
-          </svg>
-          <div className="relative max-w-2xl mx-auto px-4 text-center">
-            <p className="text-xs sm:text-sm font-bold text-white/90 mb-3 tracking-wider">
-              START YOUR 7 DAYS FREE
-            </p>
-            <h2
-              className="text-3xl sm:text-4xl font-bold text-white leading-snug mb-5"
-              style={{ fontFamily: "'Zen Maru Gothic', sans-serif" }}
-            >
-              さあ、明日のあなたを
-              <br />
-              ちょっとだけ変えてみよう。
-            </h2>
-            <p className="text-base text-white/95 leading-relaxed mb-8">
-              7日間、完全無料。クレジットカード登録なし。
-              <br />
-              合わなければ自動で無料に戻ります。
-            </p>
-            <a
-              href={LIFF_APPLY_URL}
-              onClick={() => handleCtaClick('final')}
-              className={heroCtaClass}
-              style={{ fontFamily: "'Zen Maru Gothic', sans-serif" }}
-            >
-              7日間無料で始める →
+              </li>
+            ))}
+          </ul>
+          <p className="text-sm text-gray-700 leading-relaxed mb-4">
+            学習の記録はお子さまごとに保存されます。個人情報（本名・住所・学校名など）を、
+            こちらから尋ねることはありません。
+          </p>
+          <p className="text-xs text-gray-500">
+            <a href={LEGAL_URL} className="underline hover:text-gray-700">
+              特定商取引法に基づく表記
             </a>
-            <p className="text-xs text-white/80 mt-4">
-              LINEの申込みフォームが開きます（1分で完了）
-            </p>
-          </div>
-        </section>
+          </p>
+        </div>
+      </section>
 
-        {/* ============= SECTION 10: 運営者 / footer ============= */}
-        <section className="py-12 sm:py-16 bg-[#F5F3F0]">
-          <div className="max-w-3xl mx-auto px-4">
-            <h2
-              className="text-base font-bold text-gray-800 mb-4"
-              style={{ fontFamily: "'Zen Maru Gothic', sans-serif" }}
-            >
-              運営者
-            </h2>
-            <dl className="text-sm text-gray-700 space-y-2 leading-relaxed mb-6">
-              <div className="flex gap-2">
-                <dt className="w-20 flex-shrink-0 text-gray-500">サービス名</dt>
-                <dd className="flex-1">チャットでスタディ</dd>
-              </div>
-              <div className="flex gap-2">
-                <dt className="w-20 flex-shrink-0 text-gray-500">運営</dt>
-                <dd className="flex-1">チャットでスタディ運営事務局</dd>
-              </div>
-              <div className="flex gap-2">
-                <dt className="w-20 flex-shrink-0 text-gray-500">連絡先</dt>
-                <dd className="flex-1">
-                  <a href={CONTACT_URL} className="text-amber-700 underline">
-                    お問い合わせフォーム
-                  </a>
-                </dd>
-              </div>
-            </dl>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-6">
-              <a
-                href={CONTACT_URL}
-                className="block text-center bg-white border-2 border-gray-200 active:scale-[0.98] transition rounded-full py-2.5 text-sm font-bold text-gray-700"
-                style={{ fontFamily: "'Zen Maru Gothic', sans-serif" }}
+      {/* ============= FAQ ============= */}
+      <section className="py-14 sm:py-20 bg-white">
+        <div className="max-w-3xl mx-auto px-4">
+          <SectionTitle label="よくある質問" title="気になるところ" />
+          <div className="space-y-3">
+            {FAQ.map((qa) => (
+              <details
+                key={qa.q}
+                className="bg-[#FAF9F7] rounded-2xl border border-gray-200 px-5 py-4"
               >
-                お問い合わせ
-              </a>
-              <a
-                href={lineFriendUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="block text-center bg-white border-2 border-amber-300 active:scale-[0.98] transition rounded-full py-2.5 text-sm font-bold text-amber-700"
-                style={{ fontFamily: "'Zen Maru Gothic', sans-serif" }}
-              >
-                公式LINEを友だち追加
-              </a>
-            </div>
-
-            <div className="text-center text-xs text-gray-500 flex flex-wrap justify-center gap-x-4 gap-y-1">
-              <Link to="/terms" className="underline">
-                利用規約
-              </Link>
-              <Link to="/privacy" className="underline">
-                プライバシーポリシー
-              </Link>
-              <Link to="/legal" className="underline">
-                特定商取引法に基づく表記
-              </Link>
-              <Link to="/for-parents" className="underline">
-                保護者の方へ
-              </Link>
-            </div>
-            <p className="text-xs text-gray-400 text-center mt-6 leading-relaxed">
-              © チャットでスタディ
-            </p>
+                <summary className="cursor-pointer font-bold text-gray-800 text-sm sm:text-base">
+                  {qa.q}
+                </summary>
+                <p className="mt-3 text-sm text-gray-700 leading-relaxed">
+                  {qa.a}
+                </p>
+              </details>
+            ))}
           </div>
-        </section>
-      </main>
+        </div>
+      </section>
 
-      {/* ============= Sticky Bottom CTA (mobile only) ============= */}
-      <div className="fixed bottom-0 left-0 right-0 z-40 sm:hidden bg-white/95 backdrop-blur border-t border-gray-200 px-4 py-3">
-        <a
-          href={LIFF_APPLY_URL}
-          onClick={() => handleCtaClick('sticky')}
-          className={`${accentCtaClass} w-full py-3 text-sm`}
-          style={{ fontFamily: "'Zen Maru Gothic', sans-serif" }}
-        >
-          {trialStatus.kind === 'trial-active'
-            ? `あと${trialStatus.daysLeft}日 → 継続登録する`
-            : '7日間無料で始める →'}
+      {/* ============= 最終 CTA ============= */}
+      <section className="py-14 sm:py-20">
+        <div className="max-w-3xl mx-auto px-4 text-center">
+          <h2 className="text-2xl sm:text-3xl font-bold text-gray-800 leading-snug mb-4">
+            {SIGNUP_OPEN
+              ? 'おうちの人に、相談してみよう'
+              : 'はじまったら、いちばんに知らせます'}
+          </h2>
+          <p className="text-sm sm:text-base text-gray-700 leading-relaxed mb-8">
+            {SIGNUP_OPEN
+              ? 'リンクを作って見せるだけ。お支払いはおうちの人の画面で完了します。いつでもやめられます。'
+              : 'いまは公式LINEの機能を、ぜんぶ無料で使ってみてください。'}
+          </p>
+          <ApplyCta />
+        </div>
+      </section>
+
+      <footer className="py-10 text-center text-xs text-gray-500">
+        <p className="mb-2">チャットでスタディ</p>
+        <a href={CONTACT_URL} className="underline hover:text-gray-700">
+          お問い合わせ
         </a>
-      </div>
+        <span className="mx-2">|</span>
+        <a href={LEGAL_URL} className="underline hover:text-gray-700">
+          特定商取引法に基づく表記
+        </a>
+      </footer>
     </div>
   );
 }
 
-type TrialStatus =
-  | { kind: 'none' }
-  | { kind: 'trial-active'; daysLeft: number }
-  | { kind: 'trial-expired' }
-  | { kind: 'paid'; cancelAtPeriodEnd: boolean };
-
-function computeTrialStatus(
-  userDoc: ReturnType<typeof useAuth>['userDoc'],
-): TrialStatus {
-  if (!userDoc) return { kind: 'none' };
-  if (userDoc.planSource === 'paid') {
-    return {
-      kind: 'paid',
-      cancelAtPeriodEnd: userDoc.cancelAtPeriodEnd,
-    };
-  }
-  if (userDoc.planSource === 'trial' && userDoc.premiumUntil) {
-    const msLeft = userDoc.premiumUntil.getTime() - Date.now();
-    if (msLeft <= 0) return { kind: 'trial-expired' };
-    // Math.floor で「残り完全日数」を表す。Math.ceil だと premiumUntil が日末で +1 されてしまう。
-    const daysLeft = Math.max(1, Math.floor(msLeft / (24 * 60 * 60 * 1000)));
-    return { kind: 'trial-active', daysLeft };
-  }
-  if (userDoc.planSource === 'trial_expired') return { kind: 'trial-expired' };
-  return { kind: 'none' };
-}
-
-function TrialStatusBanner({
-  status,
-  applyUrl,
-}: {
-  status: TrialStatus;
-  applyUrl: string;
-}) {
-  if (status.kind === 'paid') {
-    return (
-      <div className="bg-emerald-50 border-b border-emerald-200 px-4 py-3 text-center text-sm text-emerald-800">
-        ✨ プレミアム会員にご登録いただきありがとうございます
-        {status.cancelAtPeriodEnd && '（解約予約中）'}
-      </div>
-    );
-  }
-  if (status.kind === 'trial-active') {
-    return (
-      <div className="bg-amber-500 text-white px-4 py-3 text-center text-sm font-bold flex flex-col sm:flex-row items-center justify-center gap-2">
-        <span>
-          🎁 プレミアム体験中（あと{status.daysLeft}日）
-        </span>
-        <a
-          href={applyUrl}
-          className="inline-flex items-center bg-white text-amber-700 rounded-full px-4 py-1 text-xs font-bold"
-        >
-          月¥680で継続登録する →
-        </a>
-      </div>
-    );
-  }
-  if (status.kind === 'trial-expired') {
-    return (
-      <div className="bg-gray-100 border-b border-gray-200 px-4 py-3 text-center text-sm text-gray-700">
-        プレミアム体験は終了しました。引き続きご利用される場合は月¥680で本登録いただけます。
-      </div>
-    );
-  }
-  return null;
-}
+export default PremiumLandingPage;

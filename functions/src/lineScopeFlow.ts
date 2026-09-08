@@ -334,6 +334,33 @@ export function buildCommitText(
 }
 
 /**
+ * 詳しく設定ページ（`/scope`）で保存したときの確認文（`onTestScopeSaved` の push）。
+ *
+ * ⚠️ **`buildCommitText` と同じ長さ感に保つこと。** 2026-08-09 にトーク内フローだけ
+ * コンパクト化し、**こちらを直し忘れて**「・単元名」を最大30行並べる文が
+ * 2026-08-17 まで送られ続けていた。2つの入口で同じ操作なのに文面が別物になるので、
+ * **同じファイルに並べて置いてある**。片方を変えるときはもう片方も見ること。
+ */
+export function buildScopeSavedText(topics: readonly string[]): string {
+  if (topics.length === 0) {
+    return (
+      '✅ 出題範囲を「学年ぜんぶ」に設定したよ！\n' +
+      '学年の全範囲から1問ずつ届くよ。範囲設定からいつでも絞り込めるよ。'
+    );
+  }
+  // 単元名を全部並べない。数と先頭数件があれば「合っているか」は確かめられる。
+  const MAX_LIST = 3;
+  const shown = topics.slice(0, MAX_LIST).join('・');
+  const more =
+    topics.length > MAX_LIST ? ` ほか${topics.length - MAX_LIST}件` : '';
+  return (
+    `✅ 出題範囲を設定したよ！（${topics.length}単元）\n` +
+    `【${shown}${more}】\n` +
+    'この範囲から1問ずつ届くよ。範囲設定からいつでも変えられるよ。'
+  );
+}
+
+/**
  * Quick Reply の中身一式を組み立てる（LINE 形式への変換は webhook 側）。
  * era チップ（✅/⬜）＋ 固定チップ（↩最初から / 🔧詳しく設定 / ✅決定(N) / 📖学年ぜんぶ）。
  */

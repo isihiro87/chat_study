@@ -40,8 +40,7 @@ export function LegalNoticePage() {
           </Row>
           <Row label="販売価格">
             <ul className="list-disc list-inside space-y-0.5">
-              <li>プレミアムプラン（早期登録価格）: 月額 680 円（税込）</li>
-              <li>プレミアムプラン（通常価格）: 月額 980 円（税込）</li>
+              <li>プレミアムコース: 月額 480 円（税込）</li>
             </ul>
             <p className="text-xs text-gray-500 mt-2">
               早期登録価格は、運営者が定めるキャンペーン期間中にお申し込みいただいた方を対象として、ご利用継続中は同じ月額料金を維持いたします（解約後の再登録時はその時点のキャンペーン条件に従います）。
@@ -64,7 +63,8 @@ export function LegalNoticePage() {
             決済完了後、ただちに本サービスのプレミアム機能をご利用いただけます。
           </Row>
           <Row label="無料トライアルの取扱い">
-            本サービスでは 7 日間の無料トライアルを提供する場合がありますが、トライアル終了後に自動的に有料プランへ移行することはありません。継続をご希望の場合は、お客様ご自身で本登録のお手続きをお願いいたします。お手続きがない場合は自動的に無料プランへ戻ります。
+            本サービスでは 7
+            日間の無料トライアルを提供する場合がありますが、トライアル終了後に自動的に有料プランへ移行することはありません。継続をご希望の場合は、お客様ご自身で本登録のお手続きをお願いいたします。お手続きがない場合は自動的に無料プランへ戻ります。
           </Row>
           <Row label="返品・キャンセル条件">
             <p className="mb-2">
@@ -77,10 +77,12 @@ export function LegalNoticePage() {
           <Row label="解約方法">
             <ul className="list-disc list-inside space-y-0.5">
               <li>
-                公式LINE アカウント内の「設定・サポート」メニューから「お問い合わせ」フォームを開き、解約のご連絡をいただく方法
+                公式LINE
+                アカウント内の「設定・サポート」メニューから「お問い合わせ」フォームを開き、解約のご連絡をいただく方法
               </li>
               <li>
-                LIFF 設定ページ（line.chatstudy.jp/liff/settings）から解約手続きを行う方法
+                LIFF
+                設定ページ（line.chatstudy.jp/liff/settings）から解約手続きを行う方法
               </li>
             </ul>
             <p className="text-xs text-gray-500 mt-2">
@@ -91,7 +93,8 @@ export function LegalNoticePage() {
             <ul className="list-disc list-inside space-y-0.5">
               <li>iOS / Android の LINE アプリ最新版</li>
               <li>
-                ブラウザ: Google Chrome / Safari の最新版を推奨（その他の主要ブラウザでも動作しますが、表示崩れが生じる場合があります）
+                ブラウザ: Google Chrome / Safari
+                の最新版を推奨（その他の主要ブラウザでも動作しますが、表示崩れが生じる場合があります）
               </li>
               <li>安定したインターネット接続環境</li>
             </ul>

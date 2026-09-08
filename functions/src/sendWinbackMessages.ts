@@ -1,10 +1,11 @@
 /**
  * Win-back メッセージ送信 cron。
  *
- * 設計:
+ * 設計（2026-08-12 に**配信ベース**へ置き換え）:
  *   - 毎日 JST 19:00 に発火
- *   - status が at-risk / dormant / churned のユーザーを抽出
- *   - **最終回答からの経過日数（JST 暦日）** が WINBACK_SCHEDULE に一致する日に送信
+ *   - **自動配信を止めたユーザー**（`deliveryStoppedAt` あり）を抽出
+ *   - **配信を止めた日からの経過日数（JST 暦日）** が
+ *     `deliveryEngagement.WINBACK_AFTER_STOP` に一致する日に送信
  *   - winbackSelector で 90日重複回避ロジックを通してバリエーション選択
  *   - 送信後 winbackHistory / lastWinbackAt 更新、deliveryStats 加算
  *
@@ -28,38 +29,24 @@ import { logServerFunnelEvent } from './funnelEvent';
 import { recordPushDelivery } from './deliveryStats';
 import { selectNextWinbackVariation } from './winbackSelector';
 import { isPushSuspended } from './pushSuspension';
+import { canPush, notePushSent } from './pushQuota';
 import {
   daysBetweenJst,
   getJstDateString,
   shouldSkipCronPush,
 } from './userStatus';
+import {
+  touchpointForDaysSinceStop,
+  WINBACK_LOOKBACK_DAYS,
+} from './deliveryEngagement';
 import type {
-  UserStatus,
   WinbackTouchpoint,
   UserDoc,
   WinbackHistoryEntry,
 } from './userDocTypes';
 
-/**
- * 最終回答からの経過日数（JST 暦日）→ 送信する touchpoint の対応表。
- * status クエリ（at-risk=4-7 / dormant=8-14 / churned=15+）が全ての日をカバーする。
- *   4 日 → day3  (at-risk 入り)
- *   6 日 → day5  (at-risk 中の追撃)
- *   8 日 → day7  (dormant 入り)
- *  11 日 → day10 (dormant 中の追撃)
- *  15 日 → day14 (churned 入り・最終)
- */
-const WINBACK_SCHEDULE: Record<number, WinbackTouchpoint> = {
-  4: 'day3',
-  6: 'day5',
-  8: 'day7',
-  11: 'day10',
-  15: 'day14',
-};
-
-function touchpointForDays(days: number): WinbackTouchpoint | null {
-  return WINBACK_SCHEDULE[days] ?? null;
-}
+// スケジュールは deliveryEngagement.WINBACK_AFTER_STOP（停止から 1/5/12 日）へ移した。
+// day5 / day10 の追撃は廃止（5→3タッチポイント・枠節約）。文言バンクは残置。
 
 interface SendStats {
   totalProcessed: number;
@@ -122,12 +109,17 @@ export const sendWinbackMessages = functions
       return;
     }
 
-    // 今日 status 変化したユーザーを抽出（at-risk / dormant / churned のみ）
-    const targets: UserStatus[] = ['at-risk', 'dormant', 'churned'];
-    for (const status of targets) {
+    // 自動配信を止めたユーザーだけを抽出する（2026-08-12 に status ベースから変更）。
+    // `deliveryStoppedAt` はフィールドがある人にしかヒットしないが、ここでは
+    // **それが正しい**（止まっていない人に Win-back は要らない）。
+    // 古すぎる停止（90日超）は全タッチポイントを過ぎているので静観＝read もしない。
+    const lookbackFrom = new Date(
+      now.getTime() - WINBACK_LOOKBACK_DAYS * 24 * 60 * 60 * 1000
+    );
+    {
       const snap = await db
         .collection('users')
-        .where('status', '==', status)
+        .where('deliveryStoppedAt', '>=', lookbackFrom)
         .get();
 
       for (const doc of snap.docs) {
@@ -143,25 +135,35 @@ export const sendWinbackMessages = functions
           continue;
         }
 
-        // 最終回答からの経過日数（JST 暦日）でスケジュール判定する。
-        // status 再計算（JST 02:00）と同じ daysBetweenJst を使い、判定を一致させる。
+        // **配信を止めた日**からの経過日数（JST 暦日）でスケジュール判定する。
+        // 最終回答日ではないので、解き続けている人には構造的に飛ばない。
+        const stoppedAtRaw = data.deliveryStoppedAt as
+          | { toDate?: () => Date }
+          | undefined;
+        const stoppedDate =
+          stoppedAtRaw && typeof stoppedAtRaw.toDate === 'function'
+            ? stoppedAtRaw.toDate()
+            : null;
+        if (!stoppedDate) {
+          stats.skipped++;
+          continue;
+        }
+
+        const daysSinceStop = daysBetweenJst(stoppedDate, now);
+
+        // 文言バンクが「ひさしぶり」の度合いに使う値。**スケジュール判定には
+        // 使わない**（判定は上の daysSinceStop）。最終回答が無ければ停止日で代用する。
         const lastAnsweredAtRaw = data.lastAnsweredAt as
           | { toDate?: () => Date }
           | undefined;
         const lastAnsweredDate =
           lastAnsweredAtRaw && typeof lastAnsweredAtRaw.toDate === 'function'
             ? lastAnsweredAtRaw.toDate()
-            : null;
-        if (!lastAnsweredDate) {
-          // 未回答ユーザーは computeStatus 上 active 扱いなので通常ここには来ない。
-          stats.skipped++;
-          continue;
-        }
-
+            : stoppedDate;
         const daysSinceLastAnswer = daysBetweenJst(lastAnsweredDate, now);
 
-        // 経過日数が送信スケジュールの当日でなければスキップ（追撃も含め所定の日だけ送る）
-        const touchpoint = touchpointForDays(daysSinceLastAnswer);
+        // 所定の日（停止から 1 / 5 / 12 日）でなければスキップ。
+        const touchpoint = touchpointForDaysSinceStop(daysSinceStop);
         if (!touchpoint) {
           stats.skipped++;
           continue;
@@ -222,6 +224,16 @@ export const sendWinbackMessages = functions
         // 2026-06: トライアル/プレミアム導線停止に伴い、Day7 の ¥680 価格ロック
         // 再オープン案内は送らない（priceLock 関連の append / 書き込みを撤去）。
         const priceLockReopenedThisRun = false;
+
+        // ⚠️ **月間 push 上限（30,000通）の関門**（ユーザー指示 2026-08-17）。
+        //    Win-back は「戻ってきてほしい」ための push なので、
+        //    枠を超えてまで送る理由はない。上限に達したらこの run は打ち切る。
+        if (!(await canPush())) {
+          console.warn(
+            `[sendWinbackMessages] 月間 push 上限に達したので中断 sent=${stats.sent}`
+          );
+          break;
+        }
 
         try {
           await lineClient.pushMessage({
@@ -288,6 +300,7 @@ export const sendWinbackMessages = functions
           priceLockReopened: priceLockReopenedThisRun,
         });
         await recordPushDelivery('winback');
+        notePushSent();
 
         stats.sent++;
         stats.byTouchpoint[touchpoint]++;

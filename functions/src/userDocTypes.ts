@@ -25,8 +25,12 @@ export type UserStatus = 'active' | 'at-risk' | 'dormant' | 'churned';
  */
 export type WinbackTouchpoint = 'day3' | 'day5' | 'day7' | 'day10' | 'day14';
 
-/** ロック可能な月額価格 */
-export type LockedMonthlyPrice = 680 | 980;
+/**
+ * ロック可能な月額価格。
+ * 480 = 2026-09 再開の「毎日1問が届く」プレミアムコース（現行）。
+ * 680 / 980 = 旧プレミアム（体験中ロック / 通常）。既存ユーザーの値として残る。
+ */
+export type LockedMonthlyPrice = 480 | 680 | 980;
 
 /** 範囲設定ナッジの A/B バリアント（文言別の設定転換を計測するため）。 */
 export type ScopeNudgeVariant = 'A' | 'B';
@@ -176,7 +180,7 @@ export interface UserDoc {
   preferredHour?: PreferredHour;
 
   /**
-   * 毎日配信→週2配信の切替案内（新規=登録7日目 / 既存=14日目）を送った日時。
+   * 毎日配信→週1配信の切替案内（新規=登録7日目 / 既存=14日目）を送った日時。
    * `dailyQuiz` が二重送信を防ぐためのフラグ（2026-06 配信モデル）。
    */
   deliveryTransitionNotifiedAt?: Timestamp;
@@ -230,7 +234,7 @@ export interface UserDoc {
 
   /**
    * ユーザー自身による配信一時停止フラグ（設定メニューの「配信をおやすみ」）。
-   * true の間は cron 由来 push（dailyQuiz / 週2 / 移行案内 / Win-back）を送らない。
+   * true の間は cron 由来 push（dailyQuiz / 週1 / 移行案内 / Win-back）を送らない。
    * reply 系（1問解く / 苦手復習 / AIチャット / 範囲設定）は停止中も使える。
    * 解除は resume_delivery postback または復帰キーワード（handleRestartIntent）。
    */
@@ -332,8 +336,48 @@ export interface UserDoc {
 
   // === フォールバック AI チャット（新規） ===
 
+  /**
+   * 2026-08 の配信枠ひっ迫おしらせを reply で届けた時刻（1人1回にするための印）。
+   * ⚠️ このおしらせに**単独 push の経路は無い**（枠が無いことを伝えるために枠を使わない）。
+   */
+  quotaNoticeSentAt?: Timestamp;
+
   /** Gemini フォールバック応答の日次カウント・会話履歴。 */
   aiChat?: AiChatState;
+
+  /**
+   * 「🖼 イラストで流れを確認」（教材カードのカルーセル）の日次記録。
+   * 無料は**1日2つの分野**まで（`materialCarouselCore.MATERIAL_DAILY_LIMIT`）、プレミアムは無制限。
+   * ⚠️ 数えるのは**回数ではなく分野の数**。同じ分野の見直しは何度でもできる（届くのは同じ画像）。
+   * ⚠️ プレミアムのあいだは**増やさない**（無料へ戻った初日にいきなり上限になるため）。
+   */
+  materialView?: {
+    /** 集計対象の JST 日（YYYY-MM-DD） */
+    dateJST?: string;
+    /** その日に開いた単元名。同じ単元は1つだけ入る */
+    units?: string[];
+    /** 旧形式（単元名を持たず回数だけ数えていたころ）の名残 */
+    count?: number;
+  };
+
+  /**
+   * 最後に送った教材カード（イラスト）のスナップショット。
+   *
+   * ⚠️ **AI の会話履歴にはチャットのやり取りしか入らない。** これが無いと、
+   * イラストを送った直後に「これどういうこと？」と聞かれても、AI は
+   * **何が送られたのかを知らないまま**答えることになる（画像の中身も読めない）。
+   * 見出しだけを渡して「何の話か」を分かるようにする。
+   */
+  lastMaterial?: {
+    /** 単元名 */
+    unit?: string;
+    /** 幹（ひとことで言うと何の話か） */
+    trunk?: string;
+    /** 1枚目から順に並んだ各枚の見出し */
+    titles?: string[];
+    /** 送った時刻（ms）。`aiChat.lastChatAt` と比べて会話の順番を判断する */
+    sentAtMs?: number;
+  };
 
   /**
    * このユーザーに最後に出題した問題のスナップショット。
@@ -342,6 +386,16 @@ export interface UserDoc {
    * 配信時刻は別フィールド `lastQuestionDeliveredAt` を参照。
    */
   lastQuestion?: LastQuestionSnapshot;
+
+  /**
+   * 最後に**解答した**問題の ID（重複タップ検知用に既存）。
+   *
+   * `lastQuestion.id` と一致していれば「直近に届いた問題はもう解いた」＝
+   * 画面に正解と解説が出ている状態。`buildLastQuestionContext` はこれを見て、
+   * **解答済みなら正解も解説も詳しく説明してよい**に切り替える
+   * （まだ解いていない問題の答えを言わない、がカンニング防止の本来の意図）。
+   */
+  lastAnsweredQuestionId?: string;
 
   // === ムビスタ（授業動画アプリ）連携（新規 2026-07） ===
 

@@ -1,0 +1,11 @@
+{
+  "unit": "武士の成長",
+  "subject": "history",
+  "subject_ja": "歴史",
+  "contentPath": "history/05-warrior-kamakura/rise-of-bushi.json",
+  "accuracy": "37.8%（246問 / 110人・ワースト12位）",
+  "stumble": "用語（荘園・不輸・不入・武士団）と人物（将門・純友・義家）がつながらないこと",
+  "trunk": "自分の土地を守る力が、そのまま政治の力になった",
+  "main": "ノア",
+  "panels": 5
+}

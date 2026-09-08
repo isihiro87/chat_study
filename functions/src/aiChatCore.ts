@@ -9,8 +9,22 @@ import type { AiChatTurn } from './userDocTypes';
 import type { UserPlan } from './lineWebhook';
 import { classifyDeterministic, type SafetyClass } from './aiSafetyCore';
 
-/** 全ユーザー共通の 1 日あたり AI 応答回数上限（プラン統合後）。 */
+/** 無料プランの 1 日あたり AI 応答回数上限。 */
 export const DAILY_LIMIT = 40;
+
+/**
+ * プレミアムの 1 日あたり上限（2026-08-17 追加）。
+ *
+ * 「有料はもっと話せる」を上限の数で表す。env `AI_PREMIUM_DAILY_LIMIT` で調整可。
+ *
+ * ⚠️ **無制限にしない。** 事故（自動化・連投）で1人が青天井に使うと、
+ *    上位モデルは1回あたりのコストが最安モデルの10倍以上なので、
+ *    月額をすぐ食いつぶす。上限は「実質困らない大きさ」に置き、
+ *    本当の歯止めは `aiCostCore` の予算ゲート側で持つ。
+ * ⚠️ **無料（`DAILY_LIMIT`）を下回らせない。** 過去に「課金者のほうが記憶が短い」
+ *    状態を作った前科があるので、値で担保する（テストで固定）。
+ */
+export const PREMIUM_DAILY_LIMIT = 200;
 
 /**
  * 無料プランで保持する会話ターン数（user/model のペア数）。
@@ -34,11 +48,21 @@ export const FREE_HISTORY_TURNS = 20;
  * （`plan === 'premium'` は当時0人だったので実害は無し）。プレミアムを
  * 再開するときに事故らないよう、無料以上であることを型ではなく値で担保する。
  */
-export const PREMIUM_HISTORY_TURNS = 20;
+export const PREMIUM_HISTORY_TURNS = 40;
 
-/** 1 日上限を返す（プラン統合により全ユーザー共通）。 */
-export function getDailyLimit(_plan: UserPlan): number {
-  return DAILY_LIMIT;
+/**
+ * 1 日上限を返す。プレミアムは env で引き上げられる。
+ * ⚠️ どんな env 値でも**無料を下回らせない**（下回ると課金者のほうが不便になる）。
+ */
+export function getDailyLimit(
+  plan: UserPlan,
+  env: Record<string, string | undefined> = process.env
+): number {
+  if (plan !== 'premium') return DAILY_LIMIT;
+  const raw = Number(env.AI_PREMIUM_DAILY_LIMIT);
+  const configured =
+    Number.isFinite(raw) && raw > 0 ? Math.floor(raw) : PREMIUM_DAILY_LIMIT;
+  return Math.max(DAILY_LIMIT, configured);
 }
 
 /** プランに応じた保持ターン数を返す。 */

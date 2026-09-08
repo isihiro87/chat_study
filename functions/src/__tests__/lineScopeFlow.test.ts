@@ -5,6 +5,8 @@ import {
   getEraMetas,
   buildPickConfirmText,
   buildGuideText,
+  buildCommitText,
+  buildScopeSavedText,
   supportsEraFlow,
   computeScopeAfterNotLearned,
   parseSel,
@@ -402,5 +404,52 @@ describe('文面の長さ', () => {
     expect(buildPickConfirmText('add', '古代文明', 2)).toContain('古代文明');
     expect(buildPickConfirmText('add', '古代文明', 2)).toContain('2');
     expect(buildPickConfirmText('remove', '古代文明', 1)).toContain('古代文明');
+  });
+});
+
+describe('buildScopeSavedText: 詳しく設定ページで保存したときの確認文', () => {
+  const topics = [
+    '旧石器時代と縄文時代',
+    '弥生時代',
+    '古墳時代と大和政権',
+    '聖徳太子と飛鳥文化',
+    '大化の改新',
+    '律令国家と奈良時代',
+  ];
+
+  it('⚠️ 単元名を全部並べない（2026-08-09 のコンパクト化から取り残されていた）', () => {
+    const text = buildScopeSavedText(topics);
+    // 「・単元名」を改行で30行並べる旧実装に戻ったら落とす
+    expect(text.split('\n').length).toBeLessThanOrEqual(3);
+    expect([...text].length).toBeLessThanOrEqual(100);
+    expect(text).not.toContain('\n・');
+  });
+
+  it('件数と先頭数件は出す（合っているか確かめられる）', () => {
+    const text = buildScopeSavedText(topics);
+    expect(text).toContain('6単元');
+    expect(text).toContain('旧石器時代と縄文時代');
+    expect(text).toContain('ほか3件');
+    // 4件目以降は名前を出さない
+    expect(text).not.toContain('聖徳太子と飛鳥文化');
+  });
+
+  it('3件以下なら「ほか」を付けない', () => {
+    const text = buildScopeSavedText(topics.slice(0, 2));
+    expect(text).toContain('2単元');
+    expect(text).not.toContain('ほか');
+  });
+
+  it('全解除（学年ぜんぶ）も設定できたことを伝える', () => {
+    const text = buildScopeSavedText([]);
+    expect(text).toContain('学年ぜんぶ');
+    expect([...text].length).toBeLessThanOrEqual(100);
+  });
+
+  it('トーク内フローの確認文と長さ感がそろっている', () => {
+    const inline = buildCommitText('history', 1, ['02-ancient-world']);
+    expect([...buildScopeSavedText(topics)].length).toBeLessThanOrEqual(
+      [...inline].length + 30
+    );
   });
 });

@@ -13,7 +13,6 @@ export { lineWebhook } from './lineWebhook';
 // つづもん専用LINE Bot（@215uijik）のwebhook。一問一答（lineWebhook）とは別チャネル。
 // design: .steering/20260725-tsudumon-dedicated-line-bot/design.md
 export { tsudumonWebhook } from './tsudumon/webhook';
-export { instagramWebhook } from './instagramWebhook';
 // relaunchDispatcher は 2026-06-01 限定の一度きり再起動キャンペーン用で、
 // 以降は 2分おき cron が即 return する空打ちだった（無駄起動 約2.2万回/月 +
 // Cloud Scheduler ジョブ1個）。2026-06-27 に export 撤去＋関数削除でコスト削減。
@@ -84,6 +83,13 @@ export {
   tsudumonInviteQr,
   tsudumonParentLink,
 } from './tsudumonParent';
+// プレミアムの保護者導線（カード発行 → 保護者ページ → 保護者が決済）。
+// 権利の付与は既存の stripeWebhook が行う（付与ロジックを二重に持たない）。
+export {
+  premiumInviteCreate,
+  premiumInviteView,
+  premiumParentCheckout,
+} from './premiumParent';
 // 保護者ダッシュボード（学習の記録のみ。トーク内容は構造的に読めない）。
 export {
   tsudumonParentDashboard,

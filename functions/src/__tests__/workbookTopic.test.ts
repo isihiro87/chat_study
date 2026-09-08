@@ -10,6 +10,7 @@ import {
   classifyWorkbookInput,
   hasAnswerPrefix,
 } from '../workbookTopic';
+import { AI_INTRO_CHIPS } from '../aiIntroChips';
 import { WORKBOOK_QUESTION_INDEX } from '../generated/workbook-question-index.generated';
 import { WORKBOOK_INPUT_INDEX } from '../generated/workbook-input-questions.generated';
 
@@ -260,5 +261,24 @@ describe('classifyWorkbookInput（答案 / 質問 / 中断の振り分け）', (
 
   it('出題時刻が不明なら時間切れ判定はしない（従来どおり答案）', () => {
     expect(ans('太陽暦', null)).toBe('answer');
+  });
+
+  /**
+   * ⚠️ 2026-08-17 本番事故の回帰テスト。
+   *
+   * 記述問題の解答待ち中に AI チャットの「💬 相談したい」チップを押したところ、
+   * 送られた文が**答案として AI 採点され 0／10点**が付いた。
+   * チップは押しただけで送信されるので、生徒に「答案を書いた」つもりは無い。
+   */
+  it('AIチップの文は、解答待ち中でも絶対に答案にしない', () => {
+    for (const chip of AI_INTRO_CHIPS) {
+      expect(ans(chip.text)).toBe('question');
+      // 出題直後（時間切れ判定が効かない状況）でも question であること。
+      expect(ans(chip.text, 0)).toBe('question');
+    }
+  });
+
+  it('事故当時のテキストそのもの', () => {
+    expect(ans('ちょっと相談したいことがあるんだけど')).toBe('question');
   });
 });

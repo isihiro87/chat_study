@@ -1,0 +1,11 @@
+{
+  "unit": "比較",
+  "subject": "english",
+  "subject_ja": "英語",
+  "contentPath": "english/grade2/05-comparison.json",
+  "accuracy": "35.6%（360問 / 104人・ワースト8位）",
+  "stumble": "**形が多すぎて、どれをいつ使うか整理できていない**こと",
+  "trunk": "長さで形が決まり、くらべる相手で語が決まる",
+  "main": "ハル",
+  "panels": 6
+}

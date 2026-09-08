@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>教材サンプル一覧</title>
+<style>
+  :root { color-scheme: light dark; }
+  body {
+    margin: 0; padding: 24px;
+    font-family: 'Hiragino Sans','Yu Gothic UI','Noto Sans JP',sans-serif;
+    background: #FAF9F7; color: #111827;
+  }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .lead { font-size: 13px; color: #6B7280; margin: 0 0 28px; line-height: 1.7; }
+  h2 { font-size: 16px; margin: 32px 0 4px; border-left: 5px solid #F59E0B; padding-left: 10px; }
+  .note { font-size: 12px; color: #6B7280; margin: 0 0 14px; padding-left: 15px; line-height: 1.7; }
+  .row { display: flex; gap: 14px; overflow-x: auto; padding-bottom: 10px; }
+  figure { margin: 0; flex: 0 0 260px; }
+  figure img {
+    width: 100%; display: block; border-radius: 10px;
+    border: 1px solid #E5E7EB; background: #fff;
+  }
+  figcaption { font-size: 12px; color: #4B5563; margin-top: 6px; line-height: 1.5; }
+  .tag { display: inline-block; font-size: 11px; font-weight: bold; color: #92400E;
+         background: #FEF3C7; border-radius: 4px; padding: 1px 6px; margin-right: 4px; }
+  .tag.memo { color: #1F2937; background: #E5E7EB; }
+  .warn { color: #B91C1C; }
+  .rule { font-size: 12px; color: #4B5563; background: #FEF3C7;
+          border-left: 5px solid #F59E0B; border-radius: 0 6px 6px 0;
+          padding: 12px 14px; margin: 0 0 26px; line-height: 1.8; }
+  .rule b { color: #92400E; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #1c1c1e; color: #f2f2f7; }
+    .lead, .note, figcaption, .rule { color: #a1a1aa; }
+    figure img { border-color: #3a3a3c; }
+    .rule { background: #2c2c2e; }
+    .rule b { color: #F59E0B; }
+    .tag.memo { color: #f2f2f7; background: #3a3a3c; }
+  }
+</style>
+</head>
+<body>
+
+<h1>教材サンプル一覧</h1>
+<p class="lead">
+  画像をクリックすると原寸で開きます。
+</p>
+
+<p class="rule">
+  <b>配信の型（2026-08-10 決定）</b><br>
+  1単元を <b>Flexカルーセル1通</b>で送る。<b>枚数は内容に応じて増減してよい。</b><br>
+  <b>1枚目＝問題提起だけ／2枚目〜＝理解を深める／後ろから2枚目＝結論・まとめ／最後＝暗記のコツ</b>
+  （<code>briefs/_STRUCTURE.md</code>）。<br>
+  ⚠️ <b>1枚の中で「問題提起→結論」を完結させない。</b>
+  完結させると読み手は考える前に答えを見てしまう。疑問を持ったまま進むから、途中の説明が「自分の疑問への答え」として入る。<br>
+  セットを通して<b>登場するキャラクターは1人だけ</b>。横スワイプで連続して見るので、枚ごとに人が変わると中身に集中できない。
+  <b>メインは単元ごとに変える</b>ので、4人とも使われる。<br>
+  タイトル帯・しめの帯はセット内で同じ型（<code>briefs/_DESIGN.md</code>）。<br>
+  ⚠️ Flexの画像は<b>タップしても拡大できない</b>ので、1枚に情報を詰めない。詰めたくなったら枚数を分ける。
+</p>
+
+<h2 id="indirect">英語・間接疑問文 ― 5枚　<small style="font-weight:normal;font-size:12px;color:#6B7280">正答率 24.6%・112人・<b>全単元でいちばん低い</b></small></h2>
+<p class="note">
+  メインは<b>ハル</b>（先生を出さず、生徒の目線だけで通した）。幹は「<b>文の中に入った疑問文は、ふつうの文の語順にもどる</b>」。<br>
+  1枚目でハル自身が <code>I know what does he want.</code> と言って✕になる。<b>まちがいから入る</b>のがこの単元に合う。<br>
+  4枚目の<b>例外</b>（疑問詞が主語のときは動かさない）は問題バンクに実際にある形なので、落とすと解けない。
+</p>
+<div class="row">
+  <figure><a href="indirect-1.png" target="_blank"><img src="indirect-1.png" alt="1"></a>
+    <figcaption><span class="tag">1/5 問い</span>なんでこれじゃダメなの？</figcaption></figure>
+  <figure><a href="indirect-2.png" target="_blank"><img src="indirect-2.png" alt="2"></a>
+    <figcaption><span class="tag">2/5</span>文の中に入ると、質問ではなくなる</figcaption></figure>
+  <figure><a href="indirect-3.png" target="_blank"><img src="indirect-3.png" alt="3"></a>
+    <figcaption><span class="tag">3/5</span>もどし方は3ステップ<br>does を消す／主語→動詞／s でもどす</figcaption></figure>
+  <figure><a href="indirect-4.png" target="_blank"><img src="indirect-4.png" alt="4"></a>
+    <figcaption><span class="tag">4/5 答え</span>文の中では、ふつうの語順<br>＋ 疑問詞が主語のときの例外</figcaption></figure>
+  <figure><a href="indirect-5.png" target="_blank"><img src="indirect-5.png" alt="5"></a>
+    <figcaption><span class="tag memo">5/5 暗記</span>3ステップ＋動かさなくていいとき</figcaption></figure>
+</div>
+
+<h2 id="subj">英語・仮定法 ― 5枚　<small style="font-weight:normal;font-size:12px;color:#6B7280">正答率 28.1%・97人・ワースト2位</small></h2>
+<p class="note">
+  メインは<b>スタ先生</b>。幹は「<b>現実じゃないことを言うから、時制をひとつ後ろにずらす</b>」。<br>
+  1枚目の問いは「今の話なのに、なぜ過去形？」。2枚目で<b>「過去形は昔の話ではなく、現実じゃないの合図」</b>と種明かしする。<br>
+  4枚目は問題バンクを読んで気づいた点 ―― 現実→仮定法の変換は<b>すべて否定が肯定に変わる</b>（not が消える）。
+</p>
+<div class="row">
+  <figure><a href="subj-1.png" target="_blank"><img src="subj-1.png" alt="1"></a>
+    <figcaption><span class="tag">1/5 問い</span>今の話なのに、なぜ過去形？</figcaption></figure>
+  <figure><a href="subj-2.png" target="_blank"><img src="subj-2.png" alt="2"></a>
+    <figcaption><span class="tag">2/5</span>過去の形は「現実じゃない」の合図</figcaption></figure>
+  <figure><a href="subj-3.png" target="_blank"><img src="subj-3.png" alt="3"></a>
+    <figcaption><span class="tag">3/5</span>言い方は2つ<br>If 〜, I would 〜. ／ I wish 〜.</figcaption></figure>
+  <figure><a href="subj-4.png" target="_blank"><img src="subj-4.png" alt="4"></a>
+    <figcaption><span class="tag">4/5 答え</span>現実を、ひっくり返して言う</figcaption></figure>
+  <figure><a href="subj-5.png" target="_blank"><img src="subj-5.png" alt="5"></a>
+    <figcaption><span class="tag memo">5/5 暗記</span>ひとつ後ろにずらす／形は2つ</figcaption></figure>
+</div>
+
+<h2 id="comp">英語・比較 ― 6枚　<small style="font-weight:normal;font-size:12px;color:#6B7280">正答率 35.6%・104人・出題360問</small></h2>
+<p class="note">
+  メインは<b>ハル</b>。幹は「<b>長さで形が決まり、くらべる相手で語が決まる</b>」。<br>
+  <b>出題360問と練習量は多いのに正答率が低い</b>＝練習不足ではなく<b>整理不足</b>と見て、
+  1枚目を「bigger / more big / biggest / as big as、どれ？」という混乱そのものから始めた。<br>
+  内容が多いのでこのセットだけ<b>6枚</b>。形の作り方（3枚）と使い方（1枚）に分けている。
+</p>
+<div class="row">
+  <figure><a href="comp-1.png" target="_blank"><img src="comp-1.png" alt="1"></a>
+    <figcaption><span class="tag">1/6 問い</span>なんで形がこんなに多いの？</figcaption></figure>
+  <figure><a href="comp-2.png" target="_blank"><img src="comp-2.png" alt="2"></a>
+    <figcaption><span class="tag">2/6</span>語の長さで、形が決まる<br>短い語はうしろ／長い語は前</figcaption></figure>
+  <figure><a href="comp-3.png" target="_blank"><img src="comp-3.png" alt="3"></a>
+    <figcaption><span class="tag">3/6</span>つづりが変わるのは3パターン<br>e で終わる／子音+y／短母音+子音</figcaption></figure>
+  <figure><a href="comp-4.png" target="_blank"><img src="comp-4.png" alt="4"></a>
+    <figcaption><span class="tag">4/6</span>覚えるしかないのは3つ<br>good／bad／many・much</figcaption></figure>
+  <figure><a href="comp-5.png" target="_blank"><img src="comp-5.png" alt="5"></a>
+    <figcaption><span class="tag">5/6 答え</span>長さで形、相手で語が決まる<br>than／in・of／as〜as</figcaption></figure>
+  <figure><a href="comp-6.png" target="_blank"><img src="comp-6.png" alt="6"></a>
+    <figcaption><span class="tag memo">6/6 暗記</span>つづり3パターン／in は場所・of は数</figcaption></figure>
+</div>
+
+<h2 id="nation">ヨーロッパの国民意識の高まり ― 5枚　<small style="font-weight:normal;font-size:12px;color:#6B7280">正答率 31.7%・102人・ワースト5位</small></h2>
+<p class="note">
+  メインは<b>ミナ先生</b>。幹は「<b>王の国から、国民の国へ</b>」。<br>
+  用語がバラバラに見える単元なので、4枚目を「<b>権利と義務がセットで来た</b>」でまとめた。
+  男性普通選挙（もらったもの）と徴兵制（負ったもの）を左右で対比している。<br>
+  ⚠️ 1871年のドイツ帝国旗は<b>黒・白・赤</b>（現代の黒・赤・金とは別物）なので、旗は描かせていない。
+</p>
+<div class="row">
+  <figure><a href="nation-1.png" target="_blank"><img src="nation-1.png" alt="1"></a>
+    <figcaption><span class="tag">1/5 問い</span>「国民」って、当たり前じゃないの？</figcaption></figure>
+  <figure><a href="nation-2.png" target="_blank"><img src="nation-2.png" alt="2"></a>
+    <figcaption><span class="tag">2/5</span>「だれの国か」が変わった<br>国民国家／ナショナリズム</figcaption></figure>
+  <figure><a href="nation-3.png" target="_blank"><img src="nation-3.png" alt="3"></a>
+    <figcaption><span class="tag">3/5</span>ドイツは「鉄と血」でまとまった<br>プロイセン／ビスマルク／1871</figcaption></figure>
+  <figure><a href="nation-4.png" target="_blank"><img src="nation-4.png" alt="4"></a>
+    <figcaption><span class="tag">4/5 答え</span>権利と義務が、セットで来た<br>男性普通選挙／徴兵制</figcaption></figure>
+  <figure><a href="nation-5.png" target="_blank"><img src="nation-5.png" alt="5"></a>
+    <figcaption><span class="tag memo">5/5 暗記</span>ドイツ統一の3点セット<br>1871＝日本の廃藩置県と同じ年</figcaption></figure>
+</div>
+
+<h2 id="russia">ロシアの拡大と発展 ― 5枚　<small style="font-weight:normal;font-size:12px;color:#6B7280">正答率 33.6%・90人・ワースト6位</small></h2>
+<p class="note">
+  メインは<b>スタ先生</b>。幹は「<b>凍らない港がほしかった</b>」（単元の副題そのもの）。<br>
+  1枚目は<b>氷に閉じこめられた帆船の絵だけ</b>で、理由は書いていない。<br>
+  3枚目の農奴解放令を「<b>外へ広がるために、中を変えた</b>」と位置づけ、対外拡大と国内改革を1本につないだ。
+</p>
+<div class="row">
+  <figure><a href="russia-1.png" target="_blank"><img src="russia-1.png" alt="1"></a>
+    <figcaption><span class="tag">1/5 問い</span>なんでロシアは南へ行きたがったの？</figcaption></figure>
+  <figure><a href="russia-2.png" target="_blank"><img src="russia-2.png" alt="2"></a>
+    <figcaption><span class="tag">2/5</span>ほしかったのは、凍らない港<br>不凍港／南下政策／オスマン帝国</figcaption></figure>
+  <figure><a href="russia-3.png" target="_blank"><img src="russia-3.png" alt="3"></a>
+    <figcaption><span class="tag">3/5</span>外へ広がるために、中を変えた<br>1861 農奴解放令／アレクサンドル2世</figcaption></figure>
+  <figure><a href="russia-4.png" target="_blank"><img src="russia-4.png" alt="4"></a>
+    <figcaption><span class="tag">4/5 答え</span>凍らない港を求めて、東西へ<br>シベリア鉄道</figcaption></figure>
+  <figure><a href="russia-5.png" target="_blank"><img src="russia-5.png" alt="5"></a>
+    <figcaption><span class="tag memo">5/5 暗記</span>漢字のまま読めばいい／1861</figcaption></figure>
+</div>
+
+<h2 id="uk">イギリスの革命 ― 5枚　<small style="font-weight:normal;font-size:12px;color:#6B7280">正答率 28.8%・95人・ワースト3位</small></h2>
+<p class="note">
+  メインは<b>スタ先生</b>。幹は「<b>王の力を、法で縛った</b>」。<br>
+  <b>考え方（啓蒙思想）→ 行動（2つの革命）→ 結果（権利章典）</b>の順にした。思想が先にあったのは史実どおりで、
+  「なぜ王に逆らってよかったのか」が先に分かる。<br>
+  4枚目のしめは「<b>王を止めたのは軍隊ではなく、法だった</b>」。
+</p>
+<div class="row">
+  <figure><a href="uk-1.png" target="_blank"><img src="uk-1.png" alt="1"></a>
+    <figcaption><span class="tag">1/5 問い</span>王様って、いちばん偉いんじゃないの？</figcaption></figure>
+  <figure><a href="uk-2.png" target="_blank"><img src="uk-2.png" alt="2"></a>
+    <figcaption><span class="tag">2/5</span>「逆らっていい」という考えが生まれた<br>ロック／モンテスキュー／ルソー</figcaption></figure>
+  <figure><a href="uk-3.png" target="_blank"><img src="uk-3.png" alt="3"></a>
+    <figcaption><span class="tag">3/5</span>1回目は血が流れ、2回目は流れなかった<br>ピューリタン革命／名誉革命</figcaption></figure>
+  <figure><a href="uk-4.png" target="_blank"><img src="uk-4.png" alt="4"></a>
+    <figcaption><span class="tag">4/5 答え</span>王を止めたのは、1枚の文書<br>1689 権利章典／立憲君主制</figcaption></figure>
+  <figure><a href="uk-5.png" target="_blank"><img src="uk-5.png" alt="5"></a>
+    <figcaption><span class="tag memo">5/5 暗記</span>思想家3人／2つの革命のちがい</figcaption></figure>
+</div>
+
+<h2 id="us">アメリカの独立革命 ― 5枚　<small style="font-weight:normal;font-size:12px;color:#6B7280">正答率 35.8%・86人</small></h2>
+<p class="note">
+  メインは<b>ノア</b>（先生を出さず、生徒の目線だけで通した）。幹は「<b>決める場所にいないのに、税だけ取られた</b>」。<br>
+  「税が高くて怒った」ではなく「<b>決める権利がなかった</b>」と分かることが要。<br>
+  3枚目で<b>イギリスのセットとつなげた</b>（ロックの抵抗権が独立宣言の理念のもと）。
+</p>
+<div class="row">
+  <figure><a href="us-1.png" target="_blank"><img src="us-1.png" alt="1"></a>
+    <figcaption><span class="tag">1/5 問い</span>なんで植民地の人は怒ったの？</figcaption></figure>
+  <figure><a href="us-2.png" target="_blank"><img src="us-2.png" alt="2"></a>
+    <figcaption><span class="tag">2/5</span>決める場所に、いなかった<br>代表なくして課税なし</figcaption></figure>
+  <figure><a href="us-3.png" target="_blank"><img src="us-3.png" alt="3"></a>
+    <figcaption><span class="tag">3/5</span>イギリスで生まれた考えが、独立の理由に<br>1776 独立宣言／ワシントン</figcaption></figure>
+  <figure><a href="us-4.png" target="_blank"><img src="us-4.png" alt="4"></a>
+    <figcaption><span class="tag">4/5 答え</span>代表がいないなら、自分たちで国を作る<br>1787 合衆国憲法／連邦制</figcaption></figure>
+  <figure><a href="us-5.png" target="_blank"><img src="us-5.png" alt="5"></a>
+    <figcaption><span class="tag memo">5/5 暗記</span>この一言が全部の理由／年号は11年ちがい</figcaption></figure>
+</div>
+
+<h2 id="fr">フランス革命 ― 5枚　<small style="font-weight:normal;font-size:12px;color:#6B7280">正答率 36.7%・124人</small></h2>
+<p class="note">
+  メインは<b>ハル</b>（先生を出さず、生徒の目線だけで通した）。幹は「<b>98%が払い、2%が払わなかった</b>」。<br>
+  2枚目は第三身分の段だけ絵を大きくして、<b>人数の差が見た目で分かる</b>ようにした。数字が幹そのものなので帯にも置いた。<br>
+  4枚目のしめは「<b>身分ではなく、法がすべての人を守る</b>」。ナポレオン法典までを1本の話にしている。
+</p>
+<div class="row">
+  <figure><a href="fr-1.png" target="_blank"><img src="fr-1.png" alt="1"></a>
+    <figcaption><span class="tag">1/5 問い</span>なんで王様の首まで切ったの？</figcaption></figure>
+  <figure><a href="fr-2.png" target="_blank"><img src="fr-2.png" alt="2"></a>
+    <figcaption><span class="tag">2/5</span>98%が払い、2%が払わなかった<br>第一・第二・第三身分／三部会</figcaption></figure>
+  <figure><a href="fr-3.png" target="_blank"><img src="fr-3.png" alt="3"></a>
+    <figcaption><span class="tag">3/5</span>1789年、火がついた<br>バスティーユ／人権宣言／自由・平等・友愛</figcaption></figure>
+  <figure><a href="fr-4.png" target="_blank"><img src="fr-4.png" alt="4"></a>
+    <figcaption><span class="tag">4/5 答え</span>身分ではなく、法が人を守る<br>ナポレオン法典／ウィーン会議</figcaption></figure>
+  <figure><a href="fr-5.png" target="_blank"><img src="fr-5.png" alt="5"></a>
+    <figcaption><span class="tag memo">5/5 暗記</span>3つの身分／火縄（1789）くすぶるバスティーユ</figcaption></figure>
+</div>
+
+<h2 id="jiyu">自由民権運動 ― 4枚　<small style="font-weight:normal;font-size:12px;color:#6B7280">正答率 31.5%・97人</small></h2>
+<p class="note">
+  メインは<b>ミナ先生</b>。幹は「<b>武力ではなく、言葉と組織で国会を勝ち取った</b>」。<br>
+  2枚目で武力（西南戦争）が終わり、3枚目で言論に切りかわる。この<b>転換</b>が分かると出来事の順番が覚えられる。<br>
+  年号は<b>「その年に何が変わったか」を添えて</b>並べた（数字の一覧のままでは「暗記のコツ」にならないため）。<br>
+  ⚠️ <b>暗記カード（5枚目）は作ったが、まとめの枚と重複したので落とした</b>（2026-08-10）。
+  足していたのは語呂1つだけだったので、それを4枚目へ移した。
+</p>
+<div class="row">
+  <figure><a href="jiyu-1.png" target="_blank"><img src="jiyu-1.png" alt="1"></a>
+    <figcaption><span class="tag">1/4 問い</span>明治になったのに、なぜ怒ってる？</figcaption></figure>
+  <figure><a href="jiyu-2.png" target="_blank"><img src="jiyu-2.png" alt="2"></a>
+    <figcaption><span class="tag">2/4</span>まず武力で反抗した。そして負けた<br>藩閥政治／1877 西南戦争</figcaption></figure>
+  <figure><a href="jiyu-3.png" target="_blank"><img src="jiyu-3.png" alt="3"></a>
+    <figcaption><span class="tag">3/4</span>言葉と数で、政府を動かした<br>建白書→期成同盟→詔→政党</figcaption></figure>
+  <figure><a href="jiyu-4.png" target="_blank"><img src="jiyu-4.png" alt="4"></a>
+    <figcaption><span class="tag">4/4 答え</span>国会は、国民が勝ち取った<br>年表＋政党＋「板垣死すとも自由は死せず」</figcaption></figure>
+</div>
+
+<h2 id="bushi">武士の成長 ― 5枚　<small style="font-weight:normal;font-size:12px;color:#6B7280">正答率 37.8%・110人</small></h2>
+<p class="note">
+  メインは<b>ノア</b>（先生を出さず、生徒の目線だけで通した）。幹は「<b>自分の土地を守る力が、そのまま政治の力になった</b>」。<br>
+  3枚目の「反乱を止めたのも、また武士だった」が要。ここで朝廷が武士に依存する構図が決まる。
+</p>
+<div class="row">
+  <figure><a href="bushi-1.png" target="_blank"><img src="bushi-1.png" alt="1"></a>
+    <figcaption><span class="tag">1/5 問い</span>なんで武士が力を持ったの？</figcaption></figure>
+  <figure><a href="bushi-2.png" target="_blank"><img src="bushi-2.png" alt="2"></a>
+    <figcaption><span class="tag">2/5</span>自分の土地は自分で守るしかなかった<br>開発領主・武士団／荘園・不輸・不入</figcaption></figure>
+  <figure><a href="bushi-3.png" target="_blank"><img src="bushi-3.png" alt="3"></a>
+    <figcaption><span class="tag">3/5</span>反乱を止めたのも、また武士だった<br>将門・純友／源義家</figcaption></figure>
+  <figure><a href="bushi-4.png" target="_blank"><img src="bushi-4.png" alt="4"></a>
+    <figcaption><span class="tag">4/5 答え</span>土地を守る力が、政治の力になった<br>源氏＝東／平氏＝西／奥州藤原氏</figcaption></figure>
+  <figure><a href="bushi-5.png" target="_blank"><img src="bushi-5.png" alt="5"></a>
+    <figcaption><span class="tag memo">5/5 暗記</span>源氏＝東／不輸・不入は漢字のまま</figcaption></figure>
+</div>
+
+<h2 id="heian">平安京と新しい仏教 ― 5枚　<small style="font-weight:normal;font-size:12px;color:#6B7280">正答率 38.5%・125人</small></h2>
+<p class="note">
+  メインは<b>ハル</b>（先生を出さず、生徒の目線だけで通した）。幹は「<b>都も仏教も、古い勢力から離れた</b>」。<br>
+  遷都と新しい仏教を<b>同じ理由でつなげた</b>のが要。バラバラの暗記項目が1本の話になる。
+</p>
+<div class="row">
+  <figure><a href="heian-1.png" target="_blank"><img src="heian-1.png" alt="1"></a>
+    <figcaption><span class="tag">1/5 問い</span>なんで都を引っこししたの？</figcaption></figure>
+  <figure><a href="heian-2.png" target="_blank"><img src="heian-2.png" alt="2"></a>
+    <figcaption><span class="tag">2/5</span>寺の力から、政治を切りはなした<br>桓武天皇→長岡京→794 平安京</figcaption></figure>
+  <figure><a href="heian-3.png" target="_blank"><img src="heian-3.png" alt="3"></a>
+    <figcaption><span class="tag">3/5</span>新しい仏教も、都をはなれて山へ<br>最澄／空海</figcaption></figure>
+  <figure><a href="heian-4.png" target="_blank"><img src="heian-4.png" alt="4"></a>
+    <figcaption><span class="tag">4/5 答え</span>古いものから離れて、自分たちの形へ<br>坂上田村麻呂／894 遣唐使停止</figcaption></figure>
+  <figure><a href="heian-5.png" target="_blank"><img src="heian-5.png" alt="5"></a>
+    <figcaption><span class="tag memo">5/5 暗記</span>「天才」＝天台宗・最澄<br>794 鳴くよ／894 白紙</figcaption></figure>
+</div>
+
+<h2 id="muromachi">室町時代の民衆 ― 5枚　<small style="font-weight:normal;font-size:12px;color:#6B7280">正答率 35.4%・92人</small></h2>
+<p class="note">
+  <span class="warn">⚠️ 1枚目が問題提起になっていない（新ルールより前に作ったため）。ほかは新ルールどおり。</span>
+</p>
+<p class="note">
+  メインは<b>スタ先生</b>。用語が21個と多く、<b>村の自治／一揆／町の自治</b>が混ざるのがつまずきの正体。<br>
+  <b>3枚目を「2つの土一揆の区別」だけに1枚使っている</b>のが要（どちらも『はじめて』が付くのが混乱の元）。
+</p>
+<div class="row">
+  <figure><a href="muromachi-1.png" target="_blank"><img src="muromachi-1.png" alt="1枚目"></a>
+    <figcaption><span class="tag">1/5</span>村が自分たちで決めた<br>惣・寄合・おきて・入会地</figcaption></figure>
+  <figure><a href="muromachi-2.png" target="_blank"><img src="muromachi-2.png" alt="2枚目"></a>
+    <figcaption><span class="tag">2/5</span>借金を帳消しにしろ<br>土倉・酒屋・馬借 → <b>徳政令</b></figcaption></figure>
+  <figure><a href="muromachi-3.png" target="_blank"><img src="muromachi-3.png" alt="3枚目"></a>
+    <figcaption><span class="tag">3/5</span>2つの土一揆をわける<br>1428 正長 ／ 1441 嘉吉</figcaption></figure>
+  <figure><a href="muromachi-4.png" target="_blank"><img src="muromachi-4.png" alt="4枚目"></a>
+    <figcaption><span class="tag">4/5</span>町でも自治が始まった<br>堺・博多・京都</figcaption></figure>
+  <figure><a href="muromachi-5.png" target="_blank"><img src="muromachi-5.png" alt="5枚目"></a>
+    <figcaption><span class="tag memo">5/5 暗記</span>まずはこの2つから<br>都市3対応＋年号2つに絞った</figcaption></figure>
+</div>
+
+<h2>他教科の単発サンプル（1枚もの）</h2>
+<p class="note">
+  他教科でも同じ作り方が通用するかを見るために1枚ずつ作ったもの。<b>5枚セットにはしていない。</b><br>
+  1枚ものなので「1カルーセル1人」のルールの対象外（2人出ている）。
+</p>
+<div class="row">
+  <figure><a href="civil-en-indirect.png" target="_blank"><img src="civil-en-indirect.png" alt="英語"></a>
+    <figcaption>英語：間接疑問文<br>×where does he live → ○where he lives。内容は確認済み</figcaption></figure>
+  <figure><a href="civil-jp-jiyu.png" target="_blank"><img src="civil-jp-jiyu.png" alt="自由民権運動"></a>
+    <figcaption>歴史：自由民権運動（1874年〜）<br>板垣退助＝自由党／大隈重信＝立憲改進党。内容は確認済み</figcaption></figure>
+  <figure><a href="civil-sci-venus.png" target="_blank"><img src="civil-sci-venus.png" alt="理科"></a>
+    <figcaption>理科：金星の満ち欠け<br>
+      <span class="warn">⚠️ <b>図が誤り。使わない。</b>公転図の位置と満ち欠けの対応が逆
+      （地球に近い側＝細い三日月・大きく見える／遠い側＝丸に近い・小さく見える）。
+      2つの満ち欠けの絵が同じ大きさで描かれている点も、入試で問われる「近いほど大きく見える」を落としている。<br>
+      文章（内側を公転／明け方は東・夕方は西／真夜中に見えない）は正しい。</span></figcaption></figure>
+</div>
+
+<h2>採用した路線（比較検討の結果）</h2>
+<p class="note">
+  「資料っぽさをなくす」ための振れ幅を4案（A まんが／B ポスター／C 先生キャラ／D カード）で比べ、
+  <b>C の路線を採用</b>した。公式LINEのAI「スタ先生」と世界観がつながるため。<br>
+  <b>A・B・D は削除済み</b>（2026-08-10）。
+</p>
+<div class="row">
+  <figure><a href="civil-revolutions-C-teacher.png" target="_blank"><img src="civil-revolutions-C-teacher.png" alt="C案"></a>
+    <figcaption><span class="tag">採用</span>C：先生キャラ<br><span class="warn">⚠️ ビッグベンが誤り</span></figcaption></figure>
+  <figure><a href="civil-summary.png" target="_blank"><img src="civil-summary.png" alt="まとめ"></a>
+    <figcaption>1枚まとめ資料<br>Flexでは拡大できないため<b>LINE配信には使わない</b>。Web版・印刷用の転用のみ</figcaption></figure>
+  <figure><a href="civil-revolutions.png" target="_blank"><img src="civil-revolutions.png" alt="初回"></a>
+    <figcaption>いちばん最初の1枚<br>「資料っぽい」と判断された版</figcaption></figure>
+</div>
+
+</body>
+</html>

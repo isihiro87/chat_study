@@ -10,16 +10,37 @@ import {
   resolveFreeSafety,
   canRecallToday,
   DAILY_LIMIT,
+  PREMIUM_DAILY_LIMIT,
   FREE_HISTORY_TURNS,
   PREMIUM_HISTORY_TURNS,
 } from '../aiChatCore';
 import type { AiChatTurn } from '../userDocTypes';
 
 describe('getDailyLimit', () => {
-  it('プラン統合後は全ユーザー共通で 40', () => {
+  it('無料は40回', () => {
     expect(getDailyLimit('free')).toBe(DAILY_LIMIT);
     expect(getDailyLimit('free')).toBe(40);
-    expect(getDailyLimit('premium')).toBe(40);
+  });
+
+  it('プレミアムは上限が上がる（2026-08-17）', () => {
+    expect(getDailyLimit('premium')).toBe(PREMIUM_DAILY_LIMIT);
+    expect(getDailyLimit('premium')).toBeGreaterThan(getDailyLimit('free'));
+  });
+
+  it('env で調整できる', () => {
+    expect(getDailyLimit('premium', { AI_PREMIUM_DAILY_LIMIT: '500' })).toBe(
+      500
+    );
+    // 無料には効かない
+    expect(getDailyLimit('free', { AI_PREMIUM_DAILY_LIMIT: '500' })).toBe(40);
+  });
+
+  it('⚠️ どんな env 値でも無料を下回らせない（課金者が不便にならない）', () => {
+    for (const bad of ['1', '0', '-10', 'abc', '']) {
+      expect(
+        getDailyLimit('premium', { AI_PREMIUM_DAILY_LIMIT: bad })
+      ).toBeGreaterThanOrEqual(DAILY_LIMIT);
+    }
   });
 });
 
@@ -34,9 +55,10 @@ describe('getHistoryTurns', () => {
   // 2026-08-07: 無料を20に広げたとき premium が10のまま取り残され、
   // 「課金者のほうが記憶が短い」状態になっていた（当時 premium は0人で実害なし）。
   // プレミアム再開時に事故らないよう、無料以上であることをテストで固定する。
-  it('premium は 20 ターン（無料を下回らせない）', () => {
+  it('premium はより長く覚える（無料を下回らせない）', () => {
     expect(getHistoryTurns('premium')).toBe(PREMIUM_HISTORY_TURNS);
-    expect(getHistoryTurns('premium')).toBe(20);
+    expect(getHistoryTurns('premium')).toBe(40);
+    // ⚠️ 2026-08-06 に無料だけ広げて「課金者のほうが記憶が短い」状態を作った前科がある
     expect(PREMIUM_HISTORY_TURNS).toBeGreaterThanOrEqual(FREE_HISTORY_TURNS);
   });
 });

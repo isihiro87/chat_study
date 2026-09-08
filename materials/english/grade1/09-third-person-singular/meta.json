@@ -1,0 +1,11 @@
+{
+  "unit": "三人称単数現在",
+  "subject": "english",
+  "subject_ja": "英語",
+  "contentPath": "english/grade1/09-third-person-singular.json",
+  "accuracy": "36.7%（297問 / 81人・ワースト10位）",
+  "stumble": "**s を付ける場所を間違える**こと。とくに否定文・疑問文で動詞に s を残してしまう",
+  "trunk": "s は文の中に1つだけ。does が引き受けたら、動詞は原形にもどる",
+  "main": "ミナ先生",
+  "panels": 5
+}

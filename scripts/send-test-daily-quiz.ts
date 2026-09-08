@@ -76,9 +76,8 @@ async function main(): Promise<void> {
   process.env.GCLOUD_PROJECT =
     process.env.GCLOUD_PROJECT || FIREBASE_PROJECT_ID;
 
-  const { initializeApp, applicationDefault, getApps } = await import(
-    'firebase-admin/app'
-  );
+  const { initializeApp, applicationDefault, getApps } =
+    await import('firebase-admin/app');
   const { getFirestore } = await import('firebase-admin/firestore');
   if (getApps().length === 0) {
     initializeApp({
@@ -107,7 +106,11 @@ async function main(): Promise<void> {
     console.error('[test-daily-quiz] selectAndSendQuestion is not exported');
     process.exit(1);
   }
-  await mod.selectAndSendQuestion(uid, { bypassDailyLimit: true });
+  // ⚠️ `selectAndSendQuestion` は**第1引数が LINE クライアント**（Bot が2つあり、
+  //    replyToken がチャネル固有なので呼び出し側が渡す設計）。
+  //    ここを `(uid, options)` のまま呼ぶと uid がクライアント扱いになって落ちる。
+  const client = await mod.getLineClient();
+  await mod.selectAndSendQuestion(client, uid, { bypassDailyLimit: true });
   console.log('[test-daily-quiz] done. LINE で受信を確認してね。');
 }
 

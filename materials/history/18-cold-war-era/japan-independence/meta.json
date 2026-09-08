@@ -1,0 +1,15 @@
+{
+  "unit": "日本の独立回復",
+  "subject": "history",
+  "subject_ja": "歴史",
+  "contentPath": "history/18-cold-war-era/japan-independence.json",
+  "accuracy": "57.6%（1,007問 / 373人）",
+  "stumble": "**条約が多く、独立とアメリカ軍の駐留の関係がつかめない**こと",
+  "trunk": "独立したのに、アメリカ軍は残った",
+  "main": "ハル",
+  "panels": 5,
+  "bans": [
+    "❌ 現代のもの（スマートフォン・現代の車・現代の街並み）を描かない",
+    "✅ 描いてよいのは、1950〜70年代の調印式・国会前・当時の服装"
+  ]
+}

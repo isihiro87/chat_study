@@ -217,8 +217,11 @@ describe('SYSTEM_PROMPT', () => {
 describe('lpOfferContext: 受付停止中は申し込みを案内しない', () => {
   const ctx = lpOfferContext(Date.parse('2026-08-06T03:00:00Z'));
 
-  it('停止していることを最優先で伝える', () => {
-    expect(ctx).toContain('受付を停止している');
+  it('終了したことを最優先で伝える', () => {
+    // 2026-08-15、つづもんは「一時停止」ではなく**サービス終了**になった。
+    // 「そのうち再開する」と読める言い方に戻らないよう固定する。
+    expect(ctx).toContain('サービスを終了した');
+    expect(ctx).toContain('再開の予定はありません');
     expect(ctx).toContain('上の記述より必ず優先する');
   });
 

@@ -93,8 +93,9 @@ export const referenceChat = functions
       }
 
       // 3. 購入者ゲート（pushReferenceStart と同一判定・同一文言）。
-      const { TSUDUMON_FREE_REFERENCE_KEYS } = await import('./tsudumonCore');
-      if (!TSUDUMON_FREE_REFERENCE_KEYS.includes(topicKey)) {
+      // ⚠️ 2026-08-17 から**参考書は全単元無料**（`REFERENCE_IS_FREE`）。
+      const { isReferenceFree } = await import('./tsudumonCore');
+      if (!isReferenceFree(topicKey)) {
         const { checkTsudumonAccess, buildTsudumonGateText } =
           await import('./lineWebhook');
         const gate = await checkTsudumonAccess(

@@ -71,3 +71,12 @@ src/data/subjects/**/*.pdf
 
 # Firebase CLI のデプロイキャッシュ（ローカル専用）
 .firebase/
+
+# 教材カード画像（生成物・約1,630枚 3.2GB になる想定）
+# ソースは materials/ のブリーフ。out/ は node scripts/material-build.mjs で作り直せる
+out/
+
+# secrets backup / image-gen scratch
+.env.bak
+functions/.env.bak
+.tmp-imagegen/

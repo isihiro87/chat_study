@@ -1,3 +1,5 @@
+> ⚠️ 2026-09-08: `instagramWebhook` / `instagramApi` は削除済み（本番未デプロイのまま廃止）。この文書は復活時の参考として残す。
+
 # Instagram コメント → 公式LINE 集客フロー 運用ガイド
 
 Instagram 投稿に特定キーワードでコメントしたユーザーへ、Cloud Functions

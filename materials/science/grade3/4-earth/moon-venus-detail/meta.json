@@ -1,0 +1,12 @@
+{
+  "unit": "月と金星の見え方②",
+  "subject": "science",
+  "subject_ja": "理科",
+  "contentPath": "science/grade3/4-earth/moon-venus-detail.json",
+  "accuracy": "39.0%（100問 / 55人・ワースト15位）",
+  "stumble": "**月・金星・日食がバラバラの話に見える**こと",
+  "trunk": "見え方は、距離で決まる",
+  "main": "ノア",
+  "panels": 6,
+  "extraFile": "DRAWING.md"
+}

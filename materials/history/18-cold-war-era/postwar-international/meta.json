@@ -1,0 +1,15 @@
+{
+  "unit": "国際社会への復帰",
+  "subject": "history",
+  "subject_ja": "歴史",
+  "contentPath": "history/18-cold-war-era/postwar-international.json",
+  "accuracy": "51.2%（1,027問 / 372人）",
+  "stumble": "**首相と条約の組み合わせが多すぎて、対応が覚えられない**こと",
+  "trunk": "戦争を終わらせる手続きを、相手ごとに1つずつやり直した",
+  "main": "ノア",
+  "panels": 5,
+  "bans": [
+    "❌ 現代のもの（スマートフォン・現代の車・現代の街並み）を描かない",
+    "✅ 描いてよいのは、1950〜70年代の会議場・調印式・当時の服装"
+  ]
+}

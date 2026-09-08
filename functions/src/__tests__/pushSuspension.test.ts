@@ -10,6 +10,7 @@ import {
   shouldSuppressPush,
   shouldSuppressPushForRegisteredAt,
 } from '../pushSuspension';
+import { findSuspensionGrace } from '../pushSuspensionWindows';
 
 /** Firestore Timestamp のふりをする（toDate() だけ持つ）オブジェクト */
 function ts(date: Date) {
@@ -132,5 +133,56 @@ describe('shouldSuppressPushForRegisteredAt', () => {
     expect(
       shouldSuppressPushForRegisteredAt(null, jst('2026-08-05T07:00:00'))
     ).toBe(false);
+  });
+});
+
+/**
+ * 2026-08 の停止（ユーザー指示 2026-08-17「登録後3日分の push 以外は完全にストップ」）。
+ *
+ * 8/17 時点で 28,459 / 30,000通。このままだと月末に約22,000通の超過
+ * （~¥3/通＝約¥66,000）になるため止めた。
+ */
+describe('2026-08 の停止（登録3日以内だけ配信）', () => {
+  const duringAug = jst('2026-08-20T07:00:00');
+
+  it('8/17 から止まっている', () => {
+    expect(isPushSuspended(jst('2026-08-16T23:59:00'))).toBe(false);
+    expect(isPushSuspended(jst('2026-08-17T00:00:00'))).toBe(true);
+    expect(isPushSuspended(duringAug)).toBe(true);
+    expect(isPushSuspended(jst('2026-08-31T23:59:00'))).toBe(true);
+  });
+
+  it('9/1（枠のリセット）で自動的に戻る', () => {
+    expect(isPushSuspended(jst('2026-09-01T00:00:00'))).toBe(false);
+  });
+
+  it('登録3日以内には届く／それ以外は止まる', () => {
+    // 3日以内（登録日を0日目として0〜3日目）
+    expect(
+      shouldSuppressPushForRegisteredAt(
+        jst('2026-08-18T10:00:00').getTime(),
+        duringAug
+      )
+    ).toBe(false);
+    // 4日以上前の登録
+    expect(
+      shouldSuppressPushForRegisteredAt(
+        jst('2026-08-10T10:00:00').getTime(),
+        duringAug
+      )
+    ).toBe(true);
+    // 登録日不明（旧スキーマ）は止める側
+    expect(shouldSuppressPushForRegisteredAt(null, duringAug)).toBe(true);
+  });
+
+  it('7月の救済と範囲が重ならない（どちらが適用されるか一意に決まる）', () => {
+    // 7月の停止で一度救済したのに戻ってこなかった人を、再救済しない。
+    // これを外すと離脱者が active に戻り、9月の再開時に配信して枠を食う。
+    const jul = findSuspensionGrace(jst('2026-07-25T10:00:00'));
+    expect(jul?.label).toContain('2026-07');
+    const aug = findSuspensionGrace(jst('2026-08-10T10:00:00'));
+    expect(aug?.label).toContain('2026-08');
+    // 8/1〜8/2 はどちらの対象でもない（配信があったのに解いていない）
+    expect(findSuspensionGrace(jst('2026-08-02T10:00:00'))).toBeNull();
   });
 });

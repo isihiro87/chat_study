@@ -33,6 +33,7 @@ import {
   shouldSendTsudumonIntroNudge,
   type TsudumonIntroNudgeContext,
 } from './onAnswerCreatedCore';
+import { canPush, notePushSent } from './pushQuota';
 
 // messageVariations.ts の DAY_STREAK_MILESTONES（3/7/14/30/100）と揃える
 const STREAK_MILESTONES = [3, 7, 14, 30, 100] as const;
@@ -323,6 +324,8 @@ async function maybeSendPremiumNudge(ctx: NudgeContext): Promise<void> {
   let pushed = false;
   try {
     const client = await getLineClient();
+    // ⚠️ 月間 push 上限（30,000通）の関門（ユーザー指示 2026-08-17）。
+    if (!(await canPush())) return;
     await client.pushMessage({
       to: ctx.lineUserId,
       messages: [flex],
@@ -339,6 +342,7 @@ async function maybeSendPremiumNudge(ctx: NudgeContext): Promise<void> {
   if (!pushed) return;
 
   await recordPushDelivery('premiumNudge');
+  notePushSent();
 
   try {
     const { initializeApp, getApps } = await import('firebase-admin/app');
@@ -394,6 +398,8 @@ async function maybeSendScopeSetupNudge(ctx: NudgeContext): Promise<void> {
   let pushed = false;
   try {
     const client = await getLineClient();
+    // ⚠️ 月間 push 上限（30,000通）の関門（ユーザー指示 2026-08-17）。
+    if (!(await canPush())) return;
     await client.pushMessage({
       to: ctx.lineUserId,
       messages: [buildScopeSetupNudgeFlexMessage(variant)],
@@ -410,6 +416,7 @@ async function maybeSendScopeSetupNudge(ctx: NudgeContext): Promise<void> {
   if (!pushed) return;
 
   await recordPushDelivery('scopeSetupNudge');
+  notePushSent();
 
   try {
     const { initializeApp, getApps } = await import('firebase-admin/app');
@@ -498,11 +505,14 @@ async function maybeSendFirstExtraFollowup(
 
   try {
     const client = await getLineClient();
+    // ⚠️ 月間 push 上限（30,000通）の関門（ユーザー指示 2026-08-17）。
+    if (!(await canPush())) return;
     await client.pushMessage({
       to: ctx.lineUserId,
       messages: [buildNextStepGuideFlex('jikkuri') as never],
     });
     await recordPushDelivery('premiumNudge');
+    notePushSent();
     console.log(
       `[onAnswerCreated] first_extra_followup: jikkuri sent uid=${ctx.uid}`
     );
@@ -536,6 +546,8 @@ async function maybeSendTsudumonIntroNudge(
   let pushed = false;
   try {
     const client = await getLineClient();
+    // ⚠️ 月間 push 上限（30,000通）の関門（ユーザー指示 2026-08-17）。
+    if (!(await canPush())) return;
     await client.pushMessage({
       to: ctx.lineUserId,
       messages: [{ type: 'text', text: buildTsudumonIntroNudgeText() }],
@@ -549,6 +561,7 @@ async function maybeSendTsudumonIntroNudge(
   if (!pushed) return;
 
   await recordPushDelivery('tsudumonIntroNudge');
+  notePushSent();
 
   try {
     const { initializeApp, getApps } = await import('firebase-admin/app');
@@ -726,6 +739,13 @@ export const onAnswerCreated = functions
             ...(topic ? { topic } : {}),
             ok: isCorrect,
           }),
+          // 配信ベースの離脱判定（2026-08-12・deliveryEngagement.ts）:
+          // 1問でも解いたら「連続で無視した回数」は 0 に戻し、止めていた自動配信を
+          // 再開する。つづもん経由（source:'workbook'）でもリセットしてよい
+          // ——解いていることに変わりはないため。
+          // **この tx.set に相乗りするので write は増えない。**
+          unansweredDeliveries: 0,
+          deliveryStoppedAt: FieldValue.delete(),
         };
 
         const currentStatus =

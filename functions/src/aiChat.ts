@@ -234,6 +234,49 @@ export async function handleAiChatWith(
   // テキストも添付も無ければ何もしない（メディアだけ・テキストだけは続行）。
   if (!trimmed && !hasMedia) return;
 
+  // ===== 運営が会話に入っているあいだは AI を黙らせる（2026-08-17）=====
+  // 運営がマネージャーから返信しても、生徒の次の発言に AI が先に反応してしまい
+  // 人どうしの会話が成立しなかった。**ここで止めれば LLM を呼ばない＝課金ゼロ**、
+  // かつテキスト・画像・音声・スタンプの全経路が1箇所で止まる
+  // （`handleAiChatWith` が全部の入口だから）。
+  // ⚠️ 判定は取得済みの userData だけ＝**追加 read ゼロ**。
+  {
+    const { isTakeoverActive, needsStudentNotice, STUDENT_WAIT_NOTICE } =
+      await import('./aiTakeoverCore');
+    const takeoverRaw = (userData as Record<string, unknown> | undefined)
+      ?.aiTakeover;
+    const nowMs = Date.now();
+    if (isTakeoverActive(takeoverRaw, nowMs)) {
+      // 期間の最初の1通だけ「見てるよ」と返す。以降は黙る
+      // （人が答えるので、機械が喋ると返信とぶつかる）。
+      if (needsStudentNotice(takeoverRaw, nowMs)) {
+        try {
+          await client.replyMessage({
+            replyToken,
+            messages: [{ type: 'text', text: STUDENT_WAIT_NOTICE }],
+          });
+        } catch (error) {
+          console.error('[aiChat] takeover notice reply failed:', error);
+        }
+        try {
+          const { db } = await getDb();
+          const until = (takeoverRaw as { pausedUntilMs?: number })
+            ?.pausedUntilMs;
+          await db
+            .doc(`users/${uid}`)
+            .set(
+              { aiTakeover: { noticeSentForMs: until } },
+              { mergeFields: ['aiTakeover.noticeSentForMs'] }
+            );
+        } catch (error) {
+          console.error('[aiChat] takeover notice flag write failed:', error);
+        }
+      }
+      console.log(`[aiChat] skipped (operator takeover): uid=${uid}`);
+      return;
+    }
+  }
+
   // Gemini に渡す指示文と、履歴に残す user 側テキスト。
   // メディアのみ（キャプション無し）のときは既定の指示文を補う。
   const promptText = hasMedia ? trimmed || defaultMediaPrompt(media!) : trimmed;
@@ -269,6 +312,8 @@ export async function handleAiChatWith(
   // **以下の現行コードパスをそのまま通る**（挙動は 1 ミリも変えない）。
   // 判定は取得済みの userData だけで行う＝追加 Firestore read ゼロ。
   // 詳細: .steering/20260725-ai-personal-support/
+  // ⚠️ 2026-09-08: プレミアム（480円・毎日配信のみ）は**有料AIを含まない**ので
+  //    plan / premiumUntil は渡さない（`aiTier.ts` の ⚠️ ブロック参照）。
   const tier = resolveTier({
     bot: botKind,
     tsudumonRaw: (userData as Record<string, unknown> | undefined)?.tsudumon,

@@ -2,6 +2,9 @@ import * as functions from 'firebase-functions/v1';
 
 import { getLineClient } from './lineWebhook';
 import { recordPushDelivery } from './deliveryStats';
+import { canPush, notePushSent } from './pushQuota';
+// 確認文の正本（トーク内フローの確認文と同じファイルに並べてある）。
+import { buildScopeSavedText } from './lineScopeFlow';
 
 /**
  * users/{uid}.testScope が保存（新規 set / 変更）されたら、
@@ -45,36 +48,21 @@ export const onTestScopeSaved = functions
         )
       : [];
 
-    let text: string;
-    if (topics.length === 0) {
-      // クリア（全範囲）も「設定できたこと」を伝える（詳しく設定ページで全解除した等）。
-      text =
-        `✅ 出題範囲を「学年ぜんぶ」に設定したよ！\n\n` +
-        `学年の全範囲から1問ずつ届くよ。範囲はメニューの「出題範囲設定」からいつでも絞り込めるよ。`;
-    } else {
-      // 範囲が多すぎる場合はメッセージが長くなりすぎないよう上限を設ける
-      const MAX_LIST = 30;
-      const shown = topics.slice(0, MAX_LIST);
-      const listText = shown.map((t) => `・${t}`).join('\n');
-      const moreText =
-        topics.length > MAX_LIST
-          ? `\n…ほか ${topics.length - MAX_LIST} 単元`
-          : '';
-
-      text =
-        `✅ 出題範囲を設定したよ！\n\n` +
-        `【選択中の範囲（${topics.length}単元）】\n` +
-        `${listText}${moreText}\n\n` +
-        `この範囲から1問ずつ届くよ。範囲はメニューの「出題範囲設定」からいつでも変更できるよ。`;
-    }
+    // ⚠️ 文面の正本は `lineScopeFlow.buildScopeSavedText`。
+    //    トーク内フローの確認文（`buildCommitText`）と**同じファイルに並べてある**ので、
+    //    片方だけコンパクトにして取り残す事故を繰り返さないこと（2026-08-17）。
+    const text = buildScopeSavedText(topics);
 
     try {
       const client = await getLineClient();
+      // ⚠️ 月間 push 上限（30,000通）の関門（ユーザー指示 2026-08-17）。
+      if (!(await canPush())) return;
       await client.pushMessage({
         to: lineUserId,
         messages: [{ type: 'text', text }],
       });
       await recordPushDelivery('other');
+      notePushSent();
       console.log(
         `[onTestScopeSaved] confirmation sent uid=${after.lineUserId} topics=${topics.length}`
       );

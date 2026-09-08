@@ -71,6 +71,24 @@ export function chipWeakReview(): QuickReplyItem {
   };
 }
 
+/**
+ * 「学年・教科を変更」（postback は `lineWebhook.handlePostback` に実在。1日3回まで）。
+ *
+ * 「設定変更」（message チップ・配信時刻もまとめて変える動線）ではなくこちらを
+ * 使うのは、**教科を変えたいという意図に過不足がない**ため（回数はどちらも1日3回）。
+ */
+export function chipChangeLearning(): QuickReplyItem {
+  return {
+    type: 'action',
+    action: {
+      type: 'postback',
+      label: '🎓 学年・教科を変更',
+      data: 'type=change_learning&src=ai_chat',
+      displayText: '学年・教科を変更',
+    },
+  };
+}
+
 /** 「じっくり学ぶ」（LIFF なので uri アクション）。 */
 export function chipDeepStudy(unitsUrl: string): QuickReplyItem {
   return {
@@ -80,10 +98,36 @@ export function chipDeepStudy(unitsUrl: string): QuickReplyItem {
 }
 
 /**
+ * 教科名（`SUBJECT_AVAILABILITY` の4教科＋生徒が実際に使う言い方）。
+ * 準備中の数学・国語も拾う（「数学がやりたい」に何も出さないより、
+ * 変更画面で選べる教科を見せたほうが早い）。
+ */
+const SUBJECT_WORD = /歴史|英語|理科|地理|社会|公民|数学|国語/;
+
+/** 「その教科をやりたい／に変えたい」を表す言い方。 */
+const SUBJECT_SWITCH_VERB =
+  /したい|やりたい|やる|お願い|ほしい|に変え|に変更|がいい|にして|選び|できる/;
+
+/** 教科をまとめて指す言い方。 */
+const ALL_SUBJECTS = /全教科|ぜんきょうか|全部の教科|教科.{0,4}全部/;
+
+/**
+ * 教科名の直指定を「教科を変えたい」と解釈する上限文字数。
+ *
+ * ⚠️ **長文の内容質問で誤爆させないための境界。** 「英語の現在完了について教えて」
+ * のような質問にも教科名は出るので、そこで変更チップを出すと的外れなうえ
+ * チップ枠（最大3件）を1つ潰す。実測（2026-08-06〜15 の全会話）では
+ * 教科変更の発話 56件のうち **52件が20文字以内・中央値7文字**で、
+ * 内容質問とはっきり分かれていた。
+ */
+export const SUBJECT_SWITCH_MAX_LENGTH = 20;
+
+/**
  * **ユーザーの発話**から候補チップを組む（順序＝優先度）。
  *
  * 2026-07-26: 検出する意図を3種から8種に拡充（苦手復習・じっくり学ぶ・
  * 配信おやすみ/再開・お問い合わせ）。
+ * 2026-08-15: 教科名の直指定（「理科がしたい」「歴史に変更したい」）を追加。
  */
 function intentItemsFromUserText(
   userText: string,
@@ -104,6 +148,17 @@ function intentItemsFromUserText(
         text: '設定変更',
       },
     });
+  }
+  // 教科名を直に挙げた希望（「理科がしたい」「歴史に変更したい」「全教科」）。
+  // ⚠️ 生徒は「教科」という単語を使わないので、上の `設定変更` 判定では
+  //    一件も拾えていなかった（実測 0/56）。教科名そのもので拾う。
+  if (
+    ALL_SUBJECTS.test(userText) ||
+    (userText.length <= SUBJECT_SWITCH_MAX_LENGTH &&
+      SUBJECT_WORD.test(userText) &&
+      SUBJECT_SWITCH_VERB.test(userText))
+  ) {
+    items.push(chipChangeLearning());
   }
   if (/範囲|単元|習ってない|習っていない|ならってない/.test(userText)) {
     items.push({
@@ -223,6 +278,12 @@ const MODEL_ACTION_RULES: ReadonlyArray<{
       },
     }),
   },
+  // 「学年・教科」という並びは、実会話ではこのボタン（と設定変更フロー）の話に
+  // しか出てこなかったので、`を変更` まで求めずここで拾う
+  // （「メニューから『学年・教科』を設定してね」等も拾える。実測で誤爆ゼロ）。
+  // ⚠️ **「教科を変更」だけには広げない。** AI の説明文（「教科を変更したいときは…」）
+  //    に頻出するため、そこまで緩めると毎回チップが出てしまう。
+  { re: /学年・教科|学年や教科/, build: () => chipChangeLearning() },
   { re: /1問解く|一問解く|もう1問|もう一問/, build: () => chipExtraQuestion() },
   { re: /苦手を復習|ニガテを復習/, build: () => chipWeakReview() },
   { re: /じっくり学ぶ/, build: (urls) => chipDeepStudy(urls.units) },

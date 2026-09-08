@@ -22,6 +22,17 @@
 /** つづもん商品を示すタグ値。Checkout 作成時に metadata へ載せる。 */
 export const TSUDUMON_PRODUCT_TAG = 'tsudumon';
 
+/**
+ * チャットでスタディ プレミアムコース（月額480円・毎日1問）を示すタグ値。
+ * `premiumParentCheckout` / `createStripeCheckoutSession` が Session と Subscription の
+ * 両 metadata へ載せる（2026-09 追加）。Stripe Dashboard 側の商品 metadata にも同じ
+ * `product=chatstudy_premium` を付けておくと、手作業で作ったサブスクも同じ振り分けに乗る。
+ *
+ * ⚠️ `stripeWebhook.ts` は現状 **opt-out**（`tsudumon` だけ素通し・タグ無しは処理）。
+ *    このタグでの opt-in への切替は、旧サブスク（タグ無し）が 0 件であることを確認してから。
+ */
+export const CHATSTUDY_PREMIUM_PRODUCT_TAG = 'chatstudy_premium';
+
 function getString(value: unknown): string {
   return typeof value === 'string' ? value : '';
 }
@@ -76,4 +87,11 @@ export function getStripeProductTag(obj: Record<string, unknown>): string {
 /** つづもん商品のイベントか。 */
 export function isTsudumonProduct(obj: Record<string, unknown>): boolean {
   return getStripeProductTag(obj) === TSUDUMON_PRODUCT_TAG;
+}
+
+/** チャットでスタディ プレミアムコースのイベントか。 */
+export function isChatstudyPremiumProduct(
+  obj: Record<string, unknown>
+): boolean {
+  return getStripeProductTag(obj) === CHATSTUDY_PREMIUM_PRODUCT_TAG;
 }

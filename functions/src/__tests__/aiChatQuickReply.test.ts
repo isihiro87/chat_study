@@ -194,4 +194,88 @@ describe('buildIntentQuickReply（AI の応答からの操作提案）', () => {
     );
     expect(list.length).toBeLessThanOrEqual(MAX_QUICK_REPLY_ITEMS);
   });
+
+  it('AI が「学年・教科を変更」と案内したらそのボタンが出る', () => {
+    // 実会話で AI はリッチメニューの実ラベルを書いていたのに、ルール側が
+    // `/設定変更/` しか見ておらずボタンが出ていなかった（69件）。
+    const list = aiActions(
+      '理科できる？',
+      '理科も勉強できるよ！教科を変えたいときは、メニューの「設定・サポート」にある「学年・教科を変更」ボタンからできるよ。'
+    );
+    expect(list.map((a) => a.data)).toContain(
+      'type=change_learning&src=ai_chat'
+    );
+  });
+
+  it('「学年・教科」の言い回しの揺れも拾う', () => {
+    for (const modelText of [
+      'メニューから「学年・教科」を設定すると、きみに合わせた問題が届くようになるよ',
+      '学年や教科を変えたいときは、メニューの「設定・サポート」にあるボタンからどうぞ',
+    ]) {
+      expect(
+        aiActions('また変えれる？', modelText).map((a) => a.data)
+      ).toContain('type=change_learning&src=ai_chat');
+    }
+  });
+
+  it('「教科を変更」だけの説明文では誤爆しない（実ラベルのときだけ拾う）', () => {
+    const list = aiActions(
+      'いま何の教科やってるんだっけ',
+      'いまは歴史で登録されているよ。教科を変更したいときは教えてね。'
+    );
+    expect(list).toEqual([]);
+  });
+});
+
+/**
+ * 教科名の直指定（2026-08-15 追加）。
+ *
+ * 生徒は「教科」という単語を使わない（「理科がしたい」「歴史に変更したい」）。
+ * 実測（2026-08-06〜15 の全会話）では該当する発話 56件のうち、
+ * 従来の `設定変更` 判定で拾えたのは **0件**だった。
+ */
+describe('buildIntentQuickReply: 教科名の直指定', () => {
+  it('教科名＋希望の言い方で「学年・教科を変更」が出る', () => {
+    for (const text of [
+      '数学がやりたいです',
+      '歴史に変更したい',
+      '理科お願い',
+      '理科がしたい',
+      '理科できる？',
+      '数学やる',
+      '社会したい',
+      '英語したい',
+    ]) {
+      expect(actions(text)).toContainEqual(
+        expect.objectContaining({ data: 'type=change_learning&src=ai_chat' })
+      );
+    }
+  });
+
+  it('「全教科」は長さに関係なく拾う', () => {
+    expect(actions('全教科')).toContainEqual(
+      expect.objectContaining({ data: 'type=change_learning&src=ai_chat' })
+    );
+  });
+
+  it('長文の内容質問では出ない（チップ枠を潰さない）', () => {
+    // 教科名は内容の質問にも出る。ここで変更チップを出すと的外れ。
+    const list = actions(
+      '英語の現在完了について、わかりやすく教えてほしいんだけど、経験と完了のちがいがよく分からなくて困っています'
+    );
+    expect(list.map((a) => a.data)).not.toContain(
+      'type=change_learning&src=ai_chat'
+    );
+  });
+
+  it('教科名が無ければ出ない', () => {
+    expect(actions('やる気がでない')).toEqual([]);
+  });
+
+  it('既存の「設定変更」判定は残っている（回帰防止）', () => {
+    // 配信時刻もまとめて変えたい層はこれまでどおり設定変更へ流す。
+    expect(actions('教科を変更したい')).toContainEqual(
+      expect.objectContaining({ type: 'message', text: '設定変更' })
+    );
+  });
 });

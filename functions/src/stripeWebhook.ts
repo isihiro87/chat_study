@@ -10,6 +10,11 @@ import {
 } from './lineRichMenu';
 import { recordPushDelivery } from './deliveryStats';
 import { TSUDUMON_PRODUCT_TAG, getStripeProductTag } from './stripeProductTag';
+import {
+  extractSubscriptionPeriodFields,
+  type SubscriptionPeriodFields,
+} from './stripeSubscriptionFields';
+import type { LockedMonthlyPrice } from './userDocTypes';
 
 type StripeEventType =
   | 'checkout.session.completed'
@@ -73,9 +78,10 @@ function getMetadata(obj: Record<string, unknown>): Record<string, unknown> {
 
 function getLockedMonthlyPrice(
   obj: Record<string, unknown>
-): 680 | 980 | undefined {
+): LockedMonthlyPrice | undefined {
   const metadata = getMetadata(obj);
   const value = getString(metadata.lockedMonthlyPrice);
+  if (value === '480') return 480;
   if (value === '680') return 680;
   if (value === '980') return 980;
   return undefined;
@@ -147,13 +153,60 @@ async function findUidByStripeIdentifiers(input: {
   return null;
 }
 
+/**
+ * Subscription を retrieve して次回請求日 / 解約予約を取り出す。
+ *
+ * 2026-09-08 追加。`checkout.session.completed` の Session には
+ * `current_period_end` が載らないため、初回購入時は `premiumUntil` が
+ * 書かれないままだった（`customer.subscription.created` が来れば埋まるが、
+ * 到達順・取りこぼしに依存する）。つづもん側 `tsudumonStripe.retrieveSubscriptionInfo`
+ * と同じ最小構成で subscription を1回だけ引く。
+ *
+ * **絶対に throw しない**。取れなければ空オブジェクトを返し、呼び出し側は
+ * 従来どおり書き込みをスキップする（課金処理自体は成功扱いのまま）。
+ *
+ * 参照: docs/operations/stripe-premium-480-setup.md §7.2
+ */
+async function retrieveSubscriptionPeriodFields(
+  subscriptionId: string
+): Promise<SubscriptionPeriodFields> {
+  if (!subscriptionId) return {};
+  const secretKey = process.env.STRIPE_SECRET_KEY || '';
+  if (!secretKey) {
+    console.warn(
+      '[stripeWebhook] STRIPE_SECRET_KEY is not set; skip period end lookup'
+    );
+    return {};
+  }
+  try {
+    const res = await fetch(
+      `https://api.stripe.com/v1/subscriptions/${encodeURIComponent(subscriptionId)}`,
+      { method: 'GET', headers: { Authorization: `Bearer ${secretKey}` } }
+    );
+    const data = (await res.json()) as Record<string, unknown>;
+    if (!res.ok) {
+      console.warn(
+        `[stripeWebhook] subscription retrieve failed id=${subscriptionId} status=${res.status}`
+      );
+      return {};
+    }
+    return extractSubscriptionPeriodFields(data);
+  } catch (error) {
+    console.warn(
+      `[stripeWebhook] subscription retrieve error id=${subscriptionId}:`,
+      error
+    );
+    return {};
+  }
+}
+
 async function markPaid(input: {
   uid: string;
   lineUserId: string;
   customerId: string;
   subscriptionId: string;
   eventId: string;
-  lockedMonthlyPrice?: 680 | 980;
+  lockedMonthlyPrice?: LockedMonthlyPrice;
   /** Stripe Subscription オブジェクトの current_period_end (epoch sec) */
   currentPeriodEnd?: number;
   /** Stripe Subscription オブジェクトの cancel_at_period_end */
@@ -202,6 +255,13 @@ async function markPaid(input: {
   }
   // current_period_end が取れる場合は premiumUntil/currentPeriodEnd を Stripe の真実と同期。
   // 解約予約 (cancel_at_period_end=true) も保存して、UI で「○月○日まで使える」表示に使う。
+  //
+  // ⚠️ 2026-09-08 修正: 呼び出し側は必ず `stripeSubscriptionFields.
+  // extractSubscriptionPeriodFields()` 経由で値を渡すこと。現行 Stripe API では
+  // トップレベルの `current_period_end` が存在せず `items.data[].current_period_end`
+  // に移動しているため、直接 `obj.current_period_end` を読むと常に undefined になり、
+  // premiumUntil が一度も書かれない（= isPremiumActive が無期限とみなす）。
+  // 参照: docs/operations/stripe-premium-480-setup.md §7.2
   if (typeof input.currentPeriodEnd === 'number') {
     const periodEndTs = Timestamp.fromMillis(input.currentPeriodEnd * 1000);
     update.currentPeriodEnd = periodEndTs;
@@ -313,11 +373,23 @@ export const stripeWebhook = functions
     // 商品タグによる opt-out ガード。つづもん（別サービス）の課金イベントも同一 Stripe
     // アカウントからここへ配信されるため、`product=tsudumon` のものだけ素通りさせる。
     // タグ無しのイベントは従来どおり全て処理する＝既存プレミアムの挙動は不変。
-    if (getStripeProductTag(obj) === TSUDUMON_PRODUCT_TAG) {
+    //
+    // 2026-09: 新プレミアム（480円）の Checkout は `product=chatstudy_premium`
+    // （`CHATSTUDY_PREMIUM_PRODUCT_TAG`）を Session / Subscription に載せる。
+    // ⚠️ ここを「そのタグだけ処理する opt-in」へ切り替えるのが安全側だが、
+    //    (1) 本ファイルにユニットテストが無い (2) 旧 680/980 サブスク（タグ無し）が
+    //    残っていれば継続課金・解約イベントを取りこぼす、という理由で今回は据え置き。
+    //    切替手順は docs/operations/stripe-premium-480-setup.md §4 を参照。
+    const productTag = getStripeProductTag(obj);
+    if (productTag === TSUDUMON_PRODUCT_TAG) {
       console.log(`[stripeWebhook] skip tsudumon event type=${eventType}`);
       res.json({ received: true, skipped: 'tsudumon' });
       return;
     }
+    // 振り分けの実測用（opt-in 化の判断材料）。タグ無しがどれだけ来るかをログで追える。
+    console.log(
+      `[stripeWebhook] process type=${eventType} tag=${productTag || '(none)'}`
+    );
 
     try {
       if (eventType === 'checkout.session.completed') {
@@ -337,6 +409,11 @@ export const stripeWebhook = functions
           return;
         }
 
+        // Checkout Session には period end が載らないので subscription を1回引く。
+        // 失敗しても空 {} が返るだけ＝従来どおり書き込みをスキップする。
+        const checkoutPeriod =
+          await retrieveSubscriptionPeriodFields(subscriptionId);
+
         await markPaid({
           uid: resolved.uid,
           lineUserId: resolved.lineUserId,
@@ -344,6 +421,8 @@ export const stripeWebhook = functions
           subscriptionId,
           eventId,
           lockedMonthlyPrice: getLockedMonthlyPrice(obj),
+          currentPeriodEnd: checkoutPeriod.currentPeriodEnd,
+          cancelAtPeriodEnd: checkoutPeriod.cancelAtPeriodEnd,
           sendThanksMessage: true,
         });
         res.json({ received: true });
@@ -367,14 +446,11 @@ export const stripeWebhook = functions
           res.json({ received: true, skipped: 'user_not_found' });
           return;
         }
-        const cpe =
-          typeof obj.current_period_end === 'number'
-            ? obj.current_period_end
-            : undefined;
-        const cape =
-          typeof obj.cancel_at_period_end === 'boolean'
-            ? obj.cancel_at_period_end
-            : undefined;
+        // 2026-09-08 修正: 旧実装は `obj.current_period_end`（トップレベル）を直読み
+        // していたが現行 API には存在せず常に undefined だった。新旧両形に対応する
+        // 純粋関数へ集約。参照: docs/operations/stripe-premium-480-setup.md §7.2
+        const { currentPeriodEnd: cpe, cancelAtPeriodEnd: cape } =
+          extractSubscriptionPeriodFields(obj);
         await markPaid({
           uid: found.uid,
           lineUserId: found.lineUserId,

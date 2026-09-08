@@ -38,10 +38,27 @@ import type { PushType } from './deliveryStatsTypes';
 // 参考書対話セッションの TTL・離脱ワード判定（純粋ロジック）
 import { isRefEndText, isRefSessionExpired } from './refSessionCore';
 import { PUSH_PAUSE_REPLY_TEXT, shouldSuppressPush } from './pushSuspension';
+// 「イラストで流れを確認」（教材カードのカルーセル）。
+// 索引は単元名 → 画像URL の**ただのテーブル**なので、静的 import でも読み込みは軽い。
+import { MATERIAL_SETS } from './generated/material-carousel-index.generated';
+import {
+  buildMaterialLimitText,
+  buildMaterialMessages,
+  evaluateMaterialView,
+} from './materialCarouselCore';
 // 2026-08-03 限定のおしらせ（7月末の配信停止のおわび＋つづもん先行公開の予告）。
 // 配信枠を使わないよう回答直後の reply に同梱する（設計:
 // .steering/20260803-tsudumon-teaser-in-answer-reply/）。
 import { AUG_NOTICE_TEXT, shouldSendAugNotice } from './augNotice';
+// 2026-08 の配信枠ひっ迫おしらせ。⚠️ **push を作らない**（枠が無いことを伝えるために
+// 枠を使わない）。回答直後の reply に同梱するだけ。
+import { QUOTA_NOTICE_TEXT, shouldSendQuotaNotice } from './quotaNotice';
+// 月間 push 上限（30,000通）の関門。⚠️ **新しい push を足すときは必ず通す。**
+import { canPush, notePushSent } from './pushQuota';
+// プレミアム判定の唯一の定義（AI のティア判定と共有する）。
+import { isPremiumActive } from './premiumAccess';
+// プレミアム申込の受付スイッチ（軽いモジュール側が正本）。
+import { PREMIUM_SIGNUP_OPEN } from './premiumInvite';
 import {
   resolveReferenceTopic,
   REF_LEVEL_LABEL,
@@ -56,7 +73,11 @@ import {
   refCheckQuestionPrompt,
   refCheckGradePrompt,
 } from './referencePrompt';
-import type { LastQuestionSnapshot, ScopeNudgeVariant } from './userDocTypes';
+import type {
+  LastQuestionSnapshot,
+  LockedMonthlyPrice,
+  ScopeNudgeVariant,
+} from './userDocTypes';
 import type { AiChatBotKind } from './aiChatPrompt';
 import { QUESTION_INDEX } from './generated/line-question-index.generated';
 import {
@@ -72,13 +93,24 @@ import {
   type WorkbookKind,
 } from './workbookTopic';
 import { WORKBOOK_QUESTION_INDEX } from './generated/workbook-question-index.generated';
+import { AI_INTRO_CHIPS } from './aiIntroChips';
+import {
+  TAKEOVER_DURATION_MS,
+  TAKEOVER_UID_PARAM,
+  endTakeover,
+  isTakeoverActive,
+  remainingMinutes,
+  startTakeover,
+  toLineUserId,
+} from './aiTakeoverCore';
+import { getAdminLineUserIds } from './adminNotify';
 import {
   extractTsudumonCode,
   evaluateTsudumonAccess,
   readTsudumonEntitlement,
   TSUDUMON_PLAN_LABEL,
   TSUDUMON_FREE_WORKBOOK_TOPICS,
-  TSUDUMON_FREE_REFERENCE_KEYS,
+  isReferenceFree,
   type TsudumonAccessResult,
 } from './tsudumonCore';
 import {
@@ -484,7 +516,7 @@ export function buildOnboardingCompleteSummaryFlex(opts: {
             type: 'text' as const,
             text:
               `📅 はじめの1週間は毎日1問お届け！\n` +
-              `そのあとは週2回（月・木）に届きます。`,
+              `そのあとは週1回（月曜）に届きます。`,
             wrap: true,
             size: 'xs' as const,
             color: '#111827',
@@ -658,10 +690,16 @@ function firstMissingSetupStep(
  * ## なぜ 8 → 11 に上げたか（2026-08-08）
  * この 8 日は**毎日配信だった頃**に決めた値で、当時は「8回ぶん配信が届いたのに
  * 一度も解いていない」＝明らかに離れている、を意味していた。
- * いまの配信は **登録1週間後から週2回（月・木）** なので、配信間隔は3〜4日。
+ * 当時の配信は **登録1週間後から週2回（月・木）** で配信間隔は3〜4日。
  * 8 日はおおむね「**1回ぶん解き逃しただけ**」に相当し、
- * 週1ペースで解いている普通の生徒にも当たってしまう。
- * 週2で3回ぶん＝11日にして、「本当に離れている人」に寄せる。
+ * 週1ペースで解いている普通の生徒にも当たってしまうため、
+ * 週2で3回ぶん＝11日にして「本当に離れている人」に寄せた。
+ *
+ * ## ⚠️ 2026-08-11 に配信が週1（月曜のみ）へ変わった
+ * 配信間隔が7日になったので、**11日は約1.5回ぶん**しか解き逃していない状態に
+ * 当たるようになった。上の「3回ぶん」の考え方を保つなら 21 日、
+ * 「2回ぶん」なら 15 日が目安。**値は未調整のまま 11**。
+ * 誤爆の損失が非対称（本文が握りつぶされる）なので、見直すなら上げる方向。
  *
  * ⚠️ 誤って出したときの損失は非対称。出すべき人に出せなくても AI が普通に応答する
  * だけだが、出すべきでない人に出すと**その生徒の本文が握りつぶされる**
@@ -727,19 +765,16 @@ async function isEligibleForRestartWelcome(
 
 export type UserPlan = 'free' | 'premium';
 
+/**
+ * ⚠️ 判定の本体は `premiumAccess.evaluatePremiumAccess`（純粋・テスト済み）。
+ * AI のティア判定（`aiTier.resolveTier`）と**同じ定義**を使うため、
+ * ここで独自に書かない。片方だけ直すと「払っているのに賢くならない」
+ * 「無料なのに上位モデルを使える」のどちらの事故も起こりうる。
+ */
 export function getUserPlan(
   userData: Record<string, unknown> | undefined
 ): UserPlan {
-  if (!userData) return 'free';
-  if (userData.plan !== 'premium') return 'free';
-  const until = userData.premiumUntil as
-    | { toDate?: () => Date }
-    | undefined
-    | null;
-  if (until && typeof until.toDate === 'function') {
-    if (until.toDate().getTime() < Date.now()) return 'free'; // 期限切れ
-  }
-  return 'premium';
+  return isPremiumActive(userData, Date.now()) ? 'premium' : 'free';
 }
 
 /**
@@ -977,6 +1012,25 @@ async function showThinkingIndicator(
 }
 
 /**
+ * 「考え中…」を出す。ただし**運営が代理対応中の相手には出さない**。
+ *
+ * chat loading は **bot の返信が届いた時点で消える**仕様なので、
+ * 返信を返さないターンで出すと `loadingSeconds` いっぱい居座る。
+ * 代理対応中は2通目以降わざと黙る（人が答えるので）ため、
+ * 出しっぱなしの「考え中…」だけが残り、生徒には**AIが固まったように見える**。
+ *
+ * userData は呼び出し元が取得済みのものを渡す＝**追加 read ゼロ**。
+ */
+async function showThinkingIndicatorUnlessTakeover(
+  event: LineEvent,
+  userData: Record<string, unknown> | undefined,
+  loadingSeconds: number
+): Promise<void> {
+  if (isTakeoverActive(userData?.aiTakeover, Date.now())) return;
+  await showThinkingIndicator(event, loadingSeconds);
+}
+
+/**
  * ローディング（「考え中…」）を出してはいけない postback か。
  *
  * chat loading は **bot の返信が届いた時点で消える**仕様なので、返信を返さない
@@ -1009,8 +1063,13 @@ async function dispatchEvent(event: LineEvent): Promise<void> {
         await handlePostback(event);
         return;
       case 'message':
-        // 自由文・画像・音声は AI（Gemini）が絡み最長 10 数秒かかるため長め
-        await showThinkingIndicator(event, 20);
+        // ⚠️ **ここでは出さない**（2026-08-18）。
+        // 以前はルーティング前に全メッセージへ 20 秒のローディングを出していたが、
+        // chat loading は**返信が届いた時点で消える**仕様なので、
+        // **返信を返さないターン**（＝運営の代理対応中に黙るとき）では
+        // 20 秒居座り、生徒には AI が固まったように見えていた。
+        // 各ハンドラが userData を読んだあと（＝相手の状態が分かってから）
+        // `showThinkingIndicatorUnlessTakeover` で出す。追加 read はゼロ。
         await handleMessage(event);
         return;
       default:
@@ -1069,6 +1128,22 @@ async function handleMessage(event: LineEvent): Promise<void> {
   if (/^(設定|せってい)\s*(変更|へんこう)/.test(text)) {
     await handleSettingsChange(event, replyToken);
     return;
+  }
+
+  // 運営専用: 「代理」で、直近に AI と話した生徒の一覧＋「対応を代わる」ボタンを返す。
+  // ⚠️ **reply で返すので配信枠を消費しない。** 会話が始まるたびに push で
+  //    知らせる案もあったが、実測で 約60通/日＝月1,800通になり、
+  //    8月は 8/17 時点で 28,459/30,000 通と上限寸前なので超過課金
+  //    （~¥3/通＝月 約¥5,400）に直結する。運営が入りたいときに自分で開く形にした。
+  // 「代理」＝直近にAIと話した生徒の一覧 / 「代理 石本」＝名前で探す。
+  const takeoverCmd = text.trim().match(/^(?:代理|たいおう|対応)(?:\s+(.+))?$/);
+  if (takeoverCmd) {
+    const adminUid = buildUid(event);
+    if (adminUid && replyToken && isAdminUid(adminUid)) {
+      await handleTakeoverMenu(adminUid, replyToken, takeoverCmd[1]?.trim());
+      return;
+    }
+    // 運営以外はふつうの会話として扱う（「対応」は生徒も書く言葉なので落とさない）。
   }
 
   // 「ムビスタ」「動画で学びたい」等 → 授業動画アプリ「ムビスタ」への本人リンクを送る
@@ -1151,6 +1226,13 @@ async function handleMessage(event: LineEvent): Promise<void> {
       const { db } = await getDb();
       const snap = await db.doc(`users/${uid}`).get();
       userData = snap.data();
+
+      // ここから先（ワーク採点・AI応答）は時間がかかるので「考え中…」を出す。
+      // ⚠️ **代理対応中は出さない。** chat loading は**返信が届いた時点で消える**
+      //    仕様なので、返信を返さないターンで出すと 20 秒居座る
+      //    （`wb_answer` で同じ問題が起きたのと同型）。代理対応中は
+      //    2通目以降わざと黙るため、出すと「考え中…」だけが延々と残る。
+      await showThinkingIndicatorUnlessTakeover(event, userData, 20);
 
       // ワーク入力演習（一問一答/記述）の解答待ちなら、このテキストを解答として
       // 採点する（userData は取得済みなので追加 read なし）。
@@ -1332,7 +1414,14 @@ export async function checkTsudumonAccess(
   try {
     const { db } = await getDb();
     const snap = await db.doc(`users/${uid}`).get();
-    const raw = snap.data()?.tsudumon;
+    const data = snap.data();
+    // ⚠️ **プレミアム会員はワーク演習を使える**（2026-08-17）。
+    //    つづもんを畳んだので、これから先の有料の入口はプレミアムだけになる。
+    //    判定は取得済みのスナップショットで行う＝**追加 read ゼロ**。
+    if (isPremiumActive(data, Date.now())) {
+      return { result: 'ok', planLabel: 'プレミアム' };
+    }
+    const raw = data?.tsudumon;
     const ent = readTsudumonEntitlement(raw);
     return {
       result: evaluateTsudumonAccess(raw, grade, Date.now()),
@@ -2514,8 +2603,10 @@ export async function pushReferenceStart(
   const topic = resolveReferenceTopic(topicKey);
   if (!topic) return 'unknown_topic';
 
-  // 購入者ゲート（参考書QR起点）。無料体験単元以外はライセンスを確認する。
-  if (!TSUDUMON_FREE_REFERENCE_KEYS.includes(topicKey)) {
+  // 購入者ゲート（参考書QR起点）。
+  // ⚠️ 2026-08-17 から**参考書は全単元無料**なので、通常ここは通らない
+  //    （`isReferenceFree`）。有料へ戻すときは `tsudumonCore.REFERENCE_IS_FREE`。
+  if (!isReferenceFree(topicKey)) {
     const gate = await checkTsudumonAccess(`line:${lineUserId}`, topic.grade);
     if (gate.result !== 'ok') {
       try {
@@ -4871,6 +4962,9 @@ export async function handleMediaMessage(
     console.error('[lineWebhook] handleMediaMessage state read failed:', error);
   }
 
+  // 画像・音声は解析に時間がかかるので「考え中…」を出す（代理対応中は出さない）。
+  await showThinkingIndicatorUnlessTakeover(event, userData, 20);
+
   // 早期レート上限ガード: 1日上限に達していれば、コンテンツのダウンロードも
   // Gemini 呼び出しもせず固定文で断る（上限判定に必要な上の 1 read のみで完結）。
   try {
@@ -4990,6 +5084,8 @@ export async function handleStickerMessage(
     const { db } = await getDb();
     const snap = await db.doc(`users/${uid}`).get();
     const userData = snap.data();
+    // スタンプへの返答も AI が組むので「考え中…」を出す（代理対応中は出さない）。
+    await showThinkingIndicatorUnlessTakeover(event, userData, 20);
     const { handleAiChatWith } = await import('./aiChat');
     await handleAiChatWith(
       client,
@@ -5127,6 +5223,49 @@ async function handleRestartIntent(
   void event;
 }
 
+// 「設定変更」（学年・教科・配信時刻をまとめて選び直す）は 1 ユーザー 1 日（JST）
+// あたりこの回数まで。**2026-08-15 に 1 → 3 へ**（ユーザー指示）。
+// 学年・教科だけを変える `LEARNING_CHANGE_DAILY_LIMIT` と同じ回数に揃えた
+// （「学年・教科だけなら3回、まとめてだと1回」という分かりにくさの解消）。
+const SETTINGS_CHANGE_DAILY_LIMIT = 3;
+
+/**
+ * user doc から「今日あと何回 設定変更できるか」。
+ *
+ * ⚠️ 2026-08-15 まで「その日に1回でも変えたか」を `lastSettingsChangeAt`
+ * （タイムスタンプ1つ）だけで判定していた。回数制へ移すにあたり、
+ * **旧フィールドで当日すでに変更済みの人を1回ぶんとして数える**
+ * （`max` で合成）。こうしないと、切り替え当日に既に使った人へ
+ * 3回まるごと配ってしまう。
+ */
+function remainingSettingsChanges(
+  data: Record<string, unknown> | undefined
+): number {
+  const todayJst = getJstDateString(new Date());
+
+  const date =
+    typeof data?.settingsChangeDate === 'string'
+      ? data.settingsChangeDate
+      : null;
+  const count =
+    typeof data?.settingsChangeCount === 'number'
+      ? data.settingsChangeCount
+      : 0;
+  const counted = date === todayJst ? count : 0;
+
+  // 旧スキーマ（タイムスタンプ）での当日利用。
+  const legacy = data?.lastSettingsChangeAt as
+    | { toDate?: () => Date }
+    | undefined;
+  const legacyDate =
+    legacy && typeof legacy.toDate === 'function' ? legacy.toDate() : undefined;
+  const legacyUsedToday =
+    getJstDateString(legacyDate) === todayJst && todayJst !== null ? 1 : 0;
+
+  const todayCount = Math.max(counted, legacyUsedToday);
+  return Math.max(0, SETTINGS_CHANGE_DAILY_LIMIT - todayCount);
+}
+
 async function handleSettingsChange(
   event: LineEvent,
   replyToken: string | undefined
@@ -5137,25 +5276,21 @@ async function handleSettingsChange(
 
   const { db, FieldValue } = await getDb();
 
-  // 1日1回制限チェック
+  // 1日3回まで（JST 暦日でリセット）
+  let usedToday = 0;
   try {
     const userSnap = await db.doc(`users/${uid}`).get();
     const userData = userSnap.data();
-    const stored = userData?.lastSettingsChangeAt;
-    let lastChangeDate: Date | undefined;
-    if (stored && typeof stored.toDate === 'function') {
-      lastChangeDate = stored.toDate();
-    }
-    const lastChangeJst = getJstDateString(lastChangeDate);
-    const todayJst = getJstDateString(new Date());
-    if (lastChangeJst !== null && lastChangeJst === todayJst) {
+    const remaining = remainingSettingsChanges(userData);
+    usedToday = SETTINGS_CHANGE_DAILY_LIMIT - remaining;
+    if (remaining <= 0) {
       console.warn(
-        '[lineWebhook] handleSettingsChange locked (already changed today):',
+        '[lineWebhook] handleSettingsChange locked (daily limit reached):',
         uid
       );
       await replyText(
         replyToken,
-        'ごめんね、設定変更は1日1回までなんだ🙏\nまた明日試してみてね。',
+        `ごめんね、設定変更は1日${SETTINGS_CHANGE_DAILY_LIMIT}回までなんだ🙏\nまた明日試してみてね。`,
         '(settings change locked)'
       );
       return;
@@ -5172,6 +5307,10 @@ async function handleSettingsChange(
     await db.doc(`users/${uid}`).set(
       {
         preferredHour: FieldValue.delete(),
+        // 回数制（2026-08-15〜）。旧フィールドも書き続ける
+        // （`reset-user-onboarding.ts` など既存の運用スクリプトが参照するため）。
+        settingsChangeDate: getJstDateString(new Date()),
+        settingsChangeCount: usedToday + 1,
         lastSettingsChangeAt: FieldValue.serverTimestamp(),
         updatedAt: FieldValue.serverTimestamp(),
       },
@@ -5743,6 +5882,27 @@ async function handlePostback(event: LineEvent): Promise<void> {
     return;
   }
 
+  if (type === 'material') {
+    await handleMaterialPostback(
+      uid,
+      replyToken,
+      params.get('topic'),
+      params.get('src')
+    );
+    return;
+  }
+
+  // 運営が会話に入る/戻す（運営以外が data を真似ても isAdminUid で弾く）。
+  if (type === 'takeover' || type === 'takeover_end') {
+    await handleTakeoverPostback(
+      uid,
+      replyToken,
+      params.get(TAKEOVER_UID_PARAM),
+      type === 'takeover' ? 'start' : 'end'
+    );
+    return;
+  }
+
   if (type === 'ai_intro') {
     await handleAiIntroPostback(replyToken, params.get('topic'));
     try {
@@ -5888,7 +6048,64 @@ async function handlePostback(event: LineEvent): Promise<void> {
     return;
   }
 
+  if (type === 'parent_card') {
+    await handleParentCardPostback(uid, replyToken);
+    return;
+  }
+
   console.warn('[lineWebhook] unhandled postback type:', type);
+}
+
+/**
+ * 「おうちの人にわたす」（`parent_card` postback）。
+ *
+ * 中学生本人は決済できないので、保護者に渡すURLを発行して reply で返す。
+ * ⚠️ **reply なので配信枠を使わない。**
+ * ⚠️ URL には子の uid を載せない（HMAC 署名付きのランダムID。`premiumInvite.ts`）。
+ */
+async function handleParentCardPostback(
+  uid: string,
+  replyToken: string | undefined
+): Promise<void> {
+  if (!replyToken) return;
+
+  // 募集前は発行しない。渡した先が「準備中」では、渡した子が気まずい。
+  if (!PREMIUM_SIGNUP_OPEN) {
+    await replyText(
+      replyToken,
+      'プレミアムコースはいま準備中なんだ。はじまったらこのLINEでお知らせするから、待っててね！\n\n' +
+        'いまの機能はぜんぶ無料で使えるよ。「1問解く」からどうぞ✏️',
+      '(parent_card closed)'
+    );
+    return;
+  }
+
+  const { createPremiumInvite } = await import('./premiumInvite');
+  const created = await createPremiumInvite(uid);
+  if (!created.ok) {
+    const text =
+      created.reason === 'already_premium'
+        ? 'もうプレミアムコースを使っているよ！ありがとう😊'
+        : 'ごめんね、いまカードを作れなかったみたい💦 少し時間をおいて試してみてね。';
+    await replyText(replyToken, text, `(parent_card ${created.reason})`);
+    return;
+  }
+
+  try {
+    const { logServerFunnelEvent } = await import('./funnelEvent');
+    await logServerFunnelEvent('parent_link_created', uid);
+  } catch (error) {
+    console.error('[lineWebhook] parent_link_created log failed:', error);
+  }
+
+  await replyText(
+    replyToken,
+    'おうちの人にこのリンクを見せてね👇\n' +
+      'プレミアムコースの内容と、お申し込みのページだよ。\n\n' +
+      `${created.url}\n\n` +
+      '※ このリンクは2週間で使えなくなるよ。そのときはまたこのボタンを押してね。',
+    '(parent_card issued)'
+  );
 }
 
 async function handleHelpPostback(
@@ -6981,7 +7198,7 @@ async function isDeliveryPaused(uid: string): Promise<boolean> {
 
 /**
  * 配信の一時停止（設定メニューの「🔕 配信をおやすみ」）。
- * cron 由来 push（毎日/週2配信・Win-back）を止める。reply 系機能は使えるままなので、
+ * cron 由来 push（毎日/週1配信・Win-back）を止める。reply 系機能は使えるままなので、
  * その旨と再開手段（ボタン / 「再開」キーワード）を必ず案内する。
  * すでに停止中でも同じ確認を返すだけ（冪等）。
  */
@@ -7678,7 +7895,7 @@ function buildHelpFlexMessage(
   const bodyContents = [
     {
       type: 'text' as const,
-      text: 'はじめは毎日、そのあとは週2回（月・木）、決まった時間に1問届くよ。',
+      text: 'はじめは毎日、そのあとは週1回（月曜）、決まった時間に1問届くよ。',
       wrap: true,
       size: 'sm' as const,
       color: '#111827',
@@ -7724,7 +7941,7 @@ function buildHelpFlexMessage(
         },
         {
           type: 'text' as const,
-          text: '「設定変更」とトークに送ると、学年・教科・配信時刻を選び直せるよ（1日1回まで）。学年・教科だけなら、メニューの「設定・サポート」にある「学年・教科を変更」でもOK（1日3回まで）。',
+          text: '「設定変更」とトークに送ると、学年・教科・配信時刻を選び直せるよ。学年・教科だけなら、メニューの「設定・サポート」にある「学年・教科を変更」でもOK。どちらも1日3回まで。',
           wrap: true,
           size: 'xs' as const,
           color: '#6B7280',
@@ -8043,7 +8260,7 @@ function buildSettingsMenuFlexMessage(deliveryPaused: boolean) {
         contents: [
           {
             type: 'text' as const,
-            text: '学年・教科・配信時刻を変えたいときは、下の「設定変更」ボタンを押すか、トークに「設定変更」と送ってね（1日1回まで）。',
+            text: '学年・教科・配信時刻を変えたいときは、下の「設定変更」ボタンを押すか、トークに「設定変更」と送ってね（1日3回まで）。',
             wrap: true,
             size: 'sm' as const,
             color: '#111827',
@@ -8314,6 +8531,25 @@ function buildSettingsGuideFlexMessage(deliveryPaused: boolean) {
             },
           },
           buildDeliveryPauseToggleButton(deliveryPaused),
+          // プレミアムの申し込みは**保護者にしかできない**（中学生は決済できない）。
+          // 子が自分で押して、おうちの人に渡すリンクを受け取る導線。
+          // ⚠️ 募集前（`PREMIUM_SIGNUP_OPEN=false`）は出さない。
+          //    出すと「準備中」のページへ人を送るだけになる。
+          ...(PREMIUM_SIGNUP_OPEN
+            ? [
+                {
+                  type: 'button' as const,
+                  style: 'secondary' as const,
+                  height: 'sm' as const,
+                  action: {
+                    type: 'postback' as const,
+                    label: '💌 おうちの人にわたす',
+                    data: 'type=parent_card&src=settings',
+                    displayText: 'おうちの人にわたす',
+                  },
+                },
+              ]
+            : []),
         ],
       },
     },
@@ -8655,7 +8891,53 @@ function buildLiffUnitsDeepLink(
  * topicName が空の場合（旧データなど）は何も返さず、呼び出し側で flex 自体を
  * 添付しないよう null を返す。
  */
-function buildPostAnswerNextStepFlexMessage(options: {
+/**
+ * カード内の**主ボタン（塗り・アンバー）**。
+ *
+ * ⚠️ **1枚のカードに1つだけ。** `docs/design-guide.md` でアンバー（#F59E0B）は
+ * 「アクセント＝特別アクション」の色であって、既定のボタン色ではない。
+ * 既定色として使うと**全部が主役になって選べなくなる**（2026-08 に実機で発生）。
+ */
+function primaryButton(action: unknown): unknown {
+  return {
+    type: 'button' as const,
+    style: 'primary' as const,
+    color: '#F59E0B',
+    height: 'sm' as const,
+    action,
+  };
+}
+
+/**
+ * カード内の**副ボタン（白地＋グレー枠線）**。Flex に outline スタイルが無いので箱で作る。
+ * `docs/design-guide.md` の「セカンダリボタン」（border-gray-200 / text-gray-700）に対応。
+ *
+ * **いくつ並べてもうるさくならない**ので、ボタンが増えるときは必ずこちら側で受ける。
+ * 色相で区別する案は使えない（緑＝正解 / 赤＝不正解 が回答直後の意味とぶつかる）。
+ */
+function secondaryButton(action: unknown): unknown {
+  return {
+    type: 'box' as const,
+    layout: 'vertical' as const,
+    backgroundColor: '#FFFFFF',
+    borderColor: '#E5E7EB',
+    borderWidth: '1px',
+    cornerRadius: '6px',
+    contents: [
+      {
+        type: 'button' as const,
+        style: 'link' as const,
+        color: '#374151',
+        height: 'sm' as const,
+        action,
+      },
+    ],
+  };
+}
+
+// export しているのは実機プレビュー（`scripts/_send-post-answer-card-admin.mjs`）と
+// テストから同じ組み立てを使うため。他の flex ビルダーと同じ扱い。
+export function buildPostAnswerNextStepFlexMessage(options: {
   topicName?: string;
   subject?: string;
 }): unknown | null {
@@ -8664,7 +8946,48 @@ function buildPostAnswerNextStepFlexMessage(options: {
   // 「この分野のクイズ」を出して LIFF のクイズ setup へ誘導する。
   const isMath = options.subject === 'math';
   const studyKind: 'fc' | 'quiz' = isMath ? 'quiz' : 'fc';
+  // 全幅の縦積みに戻したので、横並びのために削っていた「この分野を」を復活させる
+  // （何のクイズ／何の暗記かがラベルだけで分かるほうがタップされる）。
   const studyLabel = isMath ? '📝 この分野のクイズ' : '🃏 この分野を暗記';
+  // 教材カードが**全枚そろっている単元**にだけ出す（2026-08-15 追加）。
+  // 間違えた直後に「用語をもう一度覚える」より先に、
+  // **話の流れを絵で1本つかむ**ほうが効く単元がある。無い単元では出さないので、
+  // ボタンが増えて選びにくくなるのは対象の単元だけで済む。
+  const hasMaterial = options.topicName in MATERIAL_SETS;
+
+  // ── 「学習を続ける」系のアクション ──────────────────────────
+  // ⚠️ **ボタンを増やすときはこの配列に足すだけ。**
+  //    先頭だけが塗り（主ボタン）、2つ目以降は自動でセカンダリになるので、
+  //    何個に増えても「アンバーが1つ・あとは白」の見た目が保たれる。
+  //    並び順＝おすすめ順。いちばん上に置いたものが主ボタンになる。
+  const materialAction = {
+    type: 'postback' as const,
+    label: '🖼 イラストで流れを確認',
+    data: `type=material&src=post_answer&topic=${encodeURIComponent(
+      options.topicName
+    )}`,
+    displayText: 'イラストで流れを確認',
+  };
+  const studyAction = {
+    type: 'uri' as const,
+    label: studyLabel,
+    uri: buildLiffUnitsDeepLink(options.topicName, studyKind, 'post_answer'),
+  };
+  const extraQuestionAction = {
+    type: 'postback' as const,
+    label: '✏️ もう一問解く',
+    data: 'type=extra_question&src=post_answer',
+    displayText: 'もう一問解く',
+  };
+
+  // **先頭が主ボタン**（塗り）。
+  // - イラストがある単元では「イラストで流れを確認」を先頭に置く。
+  //   間違えた直後は用語を覚え直すより、話の流れを絵で1本つかむほうが効く。
+  // - 無い単元では「もう一問解く」が先頭（学習の76.6%の起点＝いちばん押される導線）。
+  const learnActions: unknown[] = hasMaterial
+    ? [materialAction, studyAction, extraQuestionAction]
+    : [extraQuestionAction, studyAction];
+
   return {
     type: 'flex' as const,
     altText: 'つづけて学ぼう（暗記カード / もう一問）',
@@ -8690,32 +9013,23 @@ function buildPostAnswerNextStepFlexMessage(options: {
             layout: 'vertical' as const,
             spacing: 'sm' as const,
             contents: [
+              // ⚠️ **塗りつぶすボタンは1つだけ。**
+              // 同じアンバーの全幅ボタンが3つ縦に並んでいて、
+              // 「どれも同じに見えて選べない」状態だった（実機で確認）。
+              // 色相で区別する案は使えない（緑=正解 / 赤=不正解 が回答直後の意味と
+              // ぶつかる。`docs/design-guide.md` のセマンティックカラー）。
+              // **先頭だけ塗り・残りは白地＋グレー枠線**にすると、
+              // ボタンが何個に増えても「アンバー1つ・あとは白」で読める。
+              ...learnActions.map((action, i) =>
+                i === 0 ? primaryButton(action) : secondaryButton(action)
+              ),
+              // ここから下は「学習を続ける」とは別カテゴリ（質問する）なので、
+              // 区切り線で群を分ける。群が分かれていれば、
+              // 上の群にボタンが増えても迷いにくい。
               {
-                type: 'button' as const,
-                style: 'primary' as const,
-                color: '#F59E0B',
-                height: 'sm' as const,
-                action: {
-                  type: 'uri' as const,
-                  label: studyLabel,
-                  uri: buildLiffUnitsDeepLink(
-                    options.topicName,
-                    studyKind,
-                    'post_answer'
-                  ),
-                },
-              },
-              {
-                type: 'button' as const,
-                style: 'primary' as const,
-                color: '#F59E0B',
-                height: 'sm' as const,
-                action: {
-                  type: 'postback' as const,
-                  label: '✏️ もう一問解く',
-                  data: 'type=extra_question&src=post_answer',
-                  displayText: 'もう一問解く',
-                },
+                type: 'separator' as const,
+                margin: 'md' as const,
+                color: '#F3F4F6',
               },
               // AI チャットの入口（2026-08-06 追加）。
               // AI は「コマンドに当たらなかった自由文」のフォールバックとして
@@ -8725,7 +9039,8 @@ function buildPostAnswerNextStepFlexMessage(options: {
               // reply 内のボタンなので**配信枠もコストも増えない**。
               {
                 type: 'button' as const,
-                style: 'secondary' as const,
+                style: 'link' as const,
+                color: '#6B7280',
                 height: 'sm' as const,
                 action: {
                   type: 'postback' as const,
@@ -8747,6 +9062,108 @@ function buildPostAnswerNextStepFlexMessage(options: {
 }
 
 /**
+ * 「イラストで流れを確認」（`material` postback）。
+ *
+ * 教材カードを **reply** でカルーセル1通として返す（＝配信枠を消費しない）。
+ *
+ * ⚠️ **無料は1日2回まで**（`MATERIAL_DAILY_LIMIT`）。プレミアムは無制限。
+ *    1セット5〜6枚・1枚 約370KB あるので、開き放題にすると
+ *    生徒の通信量と Storage の転送量がそのまま伸びる。
+ *    枠を数えるのは**実際に送れたときだけ**（送信に失敗した回で減らさない）。
+ *
+ * Firestore は `users/{uid}` を **1 read / 1 write**。上限のある操作なので
+ * 1人1日あたり最大2回で、ホットパスにはならない。
+ */
+async function handleMaterialPostback(
+  uid: string,
+  replyToken: string | undefined,
+  topicName: string | null,
+  src: string | null
+): Promise<void> {
+  if (!replyToken) return;
+
+  const set = topicName ? MATERIAL_SETS[topicName] : undefined;
+  if (!set) {
+    // 索引に無い＝画像がまだ無い単元。生成が進めば出るようになる。
+    await replyText(
+      replyToken,
+      'ごめんね、この分野のイラストはまだ準備中なんだ🙏\n「もう一問解く」で練習を続けられるよ✏️',
+      '(material not found)'
+    );
+    return;
+  }
+
+  const { db } = await getDb();
+  const userSnap = await db.doc(`users/${uid}`).get();
+  const userData = userSnap.data();
+  const plan = getUserPlan(userData);
+
+  const decision = evaluateMaterialView({
+    plan,
+    state: userData?.materialView as
+      | { dateJST?: string; units?: string[]; count?: number }
+      | undefined,
+    todayJST: getJstDateString(new Date()) ?? '',
+    unit: set.unit,
+  });
+
+  if (!decision.allowed) {
+    await replyText(
+      replyToken,
+      buildMaterialLimitText(set.unit),
+      '(material daily limit)'
+    );
+    return;
+  }
+
+  const client = await getLineClient();
+  await client.replyMessage({
+    replyToken,
+    messages: buildMaterialMessages({
+      set,
+      remaining: decision.remaining,
+    }) as messagingApi.Message[],
+  });
+
+  // ⚠️ **送ったことを AI に伝えるための記録**（2026-08-15 追加）。
+  //    AI の会話履歴にはチャットのやり取りしか入らないので、これが無いと
+  //    イラストを送った直後に「これどういうこと？」と聞かれても、AI は
+  //    **何を送ったのか知らないまま**答えることになる（画像の中身も読めない）。
+  //    枠を数えない場合（プレミアム・同じ単元の見直し）でも、**ここは必ず書く**。
+  const patch: Record<string, unknown> = {
+    lastMaterial: {
+      unit: set.unit,
+      trunk: set.trunk,
+      titles: [...set.titles],
+      sentAtMs: Date.now(),
+    },
+  };
+  // 枠を数えるのは、無料の人が**新しい単元**を開いたときだけ。
+  // プレミアムは数えない（無料に戻った初日にいきなり上限、を作らないため）。
+  if (plan !== 'premium' && !decision.repeat) {
+    patch.materialView = decision.nextState;
+  }
+  try {
+    await db.doc(`users/${uid}`).set(patch, { merge: true });
+  } catch (error) {
+    console.error('[lineWebhook] lastMaterial write failed:', error);
+  }
+
+  try {
+    const { logServerFunnelEvent } = await import('./funnelEvent');
+    await logServerFunnelEvent('material_view', uid, {
+      src: src ?? 'unknown',
+      topic: set.unit,
+      plan,
+      // 新しい分野を開いたのか、同じ分野を見直したのか（枠を使ったかどうか）
+      repeat: decision.repeat,
+    });
+  } catch (error) {
+    console.error('[lineWebhook] material_view log failed:', error);
+  }
+}
+
+/**
  * AI チャットの入口（`ai_intro` postback）。
  *
  * 「AI に何ができるのか」「どう話しかければいいのか」が分からないまま
@@ -8761,21 +9178,12 @@ async function handleAiIntroPostback(
   topicName: string | null
 ): Promise<void> {
   if (!replyToken) return;
-  const chips: Array<{ label: string; text: string }> = [];
-  if (topicName) {
-    // 直前に解いた単元があれば、その場で深掘りできる質問を先頭に出す。
-    const short =
-      topicName.length > 8 ? `${topicName.slice(0, 8)}…` : topicName;
-    chips.push({
-      label: `📖 ${short}を解説`,
-      text: `${topicName}について、わかりやすく教えて`,
-    });
-  }
-  chips.push(
-    { label: '🔍 私のニガテは？', text: '私のニガテな単元はどこ？' },
-    { label: '📷 宿題の写真', text: '宿題の写真を送るから教えて' },
-    { label: '💬 相談したい', text: 'ちょっと相談したいことがあるんだけど' }
-  );
+  // チップの正本は `aiIntroChips.ts`。
+  // ⚠️ **ここに直接ベタ書きしないこと。** ワーク演習の解答待ち中に押されたときの
+  //    「答案として採点しない」判定（`classifyWorkbookInput`）が同じ配列を見ており、
+  //    片方だけ増やすと**そのチップだけ 0 点が付く**（2026-08-17 に本番で発生）。
+  const chips = AI_INTRO_CHIPS;
+  void topicName; // 単元名はチップに使わない（文脈は lastQuestion 側が持っている）
 
   await replyTextWith(
     await getLineClient(),
@@ -8797,6 +9205,298 @@ async function handleAiIntroPostback(
         },
       })),
     } as unknown as messagingApi.QuickReply
+  );
+}
+
+// ---------------------------------------------------------------------------
+// 運営が会話に入る（AI を一時的に黙らせる）
+// ---------------------------------------------------------------------------
+
+/** この uid は運営か（`ADMIN_LINE_USER_IDS` は `U...` 生の形で持っている）。 */
+function isAdminUid(uid: string): boolean {
+  const lineUserId = toLineUserId(uid);
+  return getAdminLineUserIds().includes(lineUserId);
+}
+
+/** 「代理」メニューに出す人数。read はこの件数ぶんだけ。 */
+const TAKEOVER_MENU_LIMIT = 8;
+/** 何時間ぶん遡って「直近に話した人」を集めるか。 */
+const TAKEOVER_MENU_WINDOW_HOURS = 6;
+
+/**
+ * 運営向け「代理」メニュー。直近に AI と話した生徒を並べ、
+ * **1タップで AI を止められる**ようにする。
+ *
+ * reply で返すので配信枠は消費しない。read は `limit` 付きの1クエリだけ
+ * （`aiChat.lastChatAt` は Firestore の自動インデックスで引ける）。
+ */
+async function handleTakeoverMenu(
+  adminUid: string,
+  replyToken: string,
+  nameQuery?: string
+): Promise<void> {
+  const { db } = await getDb();
+  const { Timestamp } = await import('firebase-admin/firestore');
+  const nowMs = Date.now();
+  const FIELDS = [
+    'aiChat',
+    'grade',
+    'subject',
+    'aiTakeover',
+    'displayName',
+  ] as const;
+
+  let docs: Array<{ id: string; data: Record<string, unknown> }> = [];
+  try {
+    // 名前が指定されていれば前方一致で探す（マネージャーには表示名が出ているので、
+    // 目の前の生徒を名前で引ける）。指定が無ければ直近に話した人を新しい順に。
+    const snap = nameQuery
+      ? await db
+          .collection('users')
+          .where('displayName', '>=', nameQuery)
+          .where('displayName', '<', `${nameQuery}`)
+          .limit(TAKEOVER_MENU_LIMIT)
+          .select(...FIELDS)
+          .get()
+      : await db
+          .collection('users')
+          .where(
+            'aiChat.lastChatAt',
+            '>=',
+            Timestamp.fromMillis(
+              nowMs - TAKEOVER_MENU_WINDOW_HOURS * 3600 * 1000
+            )
+          )
+          .orderBy('aiChat.lastChatAt', 'desc')
+          .limit(TAKEOVER_MENU_LIMIT)
+          .select(...FIELDS)
+          .get();
+    docs = snap.docs.map((d) => ({
+      id: d.id,
+      data: d.data() as Record<string, unknown>,
+    }));
+  } catch (error) {
+    console.error('[lineWebhook] takeover menu query failed:', error);
+    await replyText(
+      replyToken,
+      '取得できませんでした🙏 少し待ってもう一度「代理」と送ってください。',
+      '(takeover menu error)'
+    );
+    return;
+  }
+
+  if (docs.length === 0) {
+    await replyText(
+      replyToken,
+      nameQuery
+        ? `「${nameQuery}」で始まる名前の生徒が見つかりませんでした。\n名前の最初の数文字で探してみてください（例: 代理 石本）。`
+        : `直近${TAKEOVER_MENU_WINDOW_HOURS}時間、AIと話した生徒はいません。\n名前で探すなら「代理 石本」のように送ってください。`,
+      '(takeover menu empty)'
+    );
+    return;
+  }
+
+  const rows = docs.map((d) => {
+    const active = isTakeoverActive(d.data.aiTakeover, nowMs);
+    const lastChat = d.data.aiChat as
+      | { lastChatAt?: { toMillis?: () => number } }
+      | undefined;
+    const atMs =
+      typeof lastChat?.lastChatAt?.toMillis === 'function'
+        ? lastChat.lastChatAt.toMillis()
+        : null;
+    const time =
+      atMs === null
+        ? '—'
+        : new Date(atMs + 9 * 3600 * 1000).toISOString().slice(11, 16);
+    const subjectLabel = (
+      SUBJECT_LABELS as unknown as Record<string, string | undefined>
+    )[String(d.data.subject)];
+    const who = `${d.data.grade ?? '学年—'} / ${subjectLabel ?? '教科—'}`;
+    const encoded = encodeURIComponent(d.id);
+    return {
+      type: 'box' as const,
+      layout: 'vertical' as const,
+      spacing: 'xs' as const,
+      margin: 'md' as const,
+      contents: [
+        {
+          // マネージャーに出ているのは**表示名**なので、まずこれを大きく出す。
+          // uid の断片では目の前の生徒がどれか分からない。
+          type: 'text' as const,
+          text:
+            typeof d.data.displayName === 'string' && d.data.displayName
+              ? String(d.data.displayName)
+              : '（名前なし）',
+          weight: 'bold' as const,
+          size: 'sm' as const,
+          color: '#111827',
+          wrap: true,
+        },
+        {
+          type: 'text' as const,
+          text: active
+            ? `🙋 対応中（残り${remainingMinutes(d.data.aiTakeover, nowMs)}分）`
+            : `🕘 最後の会話 ${time}  ${who}`,
+          size: 'xs' as const,
+          color: active ? '#B45309' : '#6B7280',
+          wrap: true,
+        },
+        active
+          ? {
+              type: 'button' as const,
+              style: 'primary' as const,
+              color: '#F59E0B',
+              height: 'sm' as const,
+              action: {
+                type: 'postback' as const,
+                label: '🤖 AIに戻す',
+                data: `type=takeover_end&${TAKEOVER_UID_PARAM}=${encoded}`,
+                displayText: 'AIに戻す',
+              },
+            }
+          : {
+              type: 'box' as const,
+              layout: 'vertical' as const,
+              backgroundColor: '#FFFFFF',
+              borderColor: '#E5E7EB',
+              borderWidth: '1px',
+              cornerRadius: '6px',
+              contents: [
+                {
+                  type: 'button' as const,
+                  style: 'link' as const,
+                  color: '#374151',
+                  height: 'sm' as const,
+                  action: {
+                    type: 'postback' as const,
+                    label: '🙋 対応を代わる',
+                    data: `type=takeover&${TAKEOVER_UID_PARAM}=${encoded}`,
+                    displayText: '対応を代わる',
+                  },
+                },
+              ],
+            },
+        { type: 'separator' as const, margin: 'md' as const, color: '#F3F4F6' },
+      ],
+    };
+  });
+
+  try {
+    const client = await getLineClient();
+    await client.replyMessage({
+      replyToken,
+      messages: [
+        {
+          type: 'flex',
+          altText: '代理対応（直近にAIと話した生徒）',
+          contents: {
+            type: 'bubble',
+            body: {
+              type: 'box',
+              layout: 'vertical',
+              paddingAll: '16px',
+              contents: [
+                {
+                  type: 'text',
+                  text: '🙋 代理対応',
+                  weight: 'bold',
+                  size: 'sm',
+                  color: '#111827',
+                },
+                {
+                  type: 'text',
+                  text: nameQuery
+                    ? `「${nameQuery}」で始まる生徒`
+                    : `直近${TAKEOVER_MENU_WINDOW_HOURS}時間にAIと話した生徒`,
+                  size: 'xxs',
+                  color: '#9CA3AF',
+                  margin: 'xs',
+                },
+                {
+                  type: 'text',
+                  text: `「対応を代わる」を押すと、その子へのAI応答を${Math.round(
+                    TAKEOVER_DURATION_MS / 60000
+                  )}分止めます（自動で戻ります）。名前で探すなら「代理 石本」。`,
+                  size: 'xxs',
+                  color: '#6B7280',
+                  wrap: true,
+                  margin: 'sm',
+                },
+                ...rows,
+              ],
+            },
+          },
+        } as unknown as messagingApi.Message,
+      ],
+    });
+  } catch (error) {
+    console.error('[lineWebhook] takeover menu reply failed:', error);
+  }
+}
+
+/** postback: type=takeover&u=<uid> — その生徒への AI 応答を止める（運営のみ）。 */
+async function handleTakeoverPostback(
+  adminUid: string,
+  replyToken: string | undefined,
+  targetUid: string | null,
+  mode: 'start' | 'end'
+): Promise<void> {
+  if (!replyToken) return;
+  if (!isAdminUid(adminUid)) {
+    console.warn(`[lineWebhook] takeover denied (not admin): ${adminUid}`);
+    return;
+  }
+  if (!targetUid) {
+    await replyText(
+      replyToken,
+      '対象が分かりませんでした🙏',
+      '(takeover no uid)'
+    );
+    return;
+  }
+
+  const nowMs = Date.now();
+  try {
+    const { db } = await getDb();
+    const ref = db.doc(`users/${targetUid}`);
+    const snap = await ref.get();
+    if (!snap.exists) {
+      await replyText(
+        replyToken,
+        'その生徒が見つかりません🙏',
+        '(takeover 404)'
+      );
+      return;
+    }
+    const next =
+      mode === 'start'
+        ? startTakeover(
+            snap.data()?.aiTakeover,
+            nowMs,
+            toLineUserId(adminUid),
+            TAKEOVER_DURATION_MS
+          )
+        : endTakeover(nowMs);
+    // aiTakeover だけを差し替える（他のフィールドに触らない）。
+    await ref.set({ aiTakeover: next }, { mergeFields: ['aiTakeover'] });
+  } catch (error) {
+    console.error('[lineWebhook] takeover write failed:', error);
+    await replyText(replyToken, '切り替えに失敗しました🙏', '(takeover error)');
+    return;
+  }
+
+  const label = toLineUserId(targetUid).slice(0, 12);
+  await replyText(
+    replyToken,
+    mode === 'start'
+      ? `✅ ${label}… へのAI応答を${Math.round(
+          TAKEOVER_DURATION_MS / 60000
+        )}分止めました。\nマネージャーから返信してください。\n\n・延長・解除は「代理」と送る\n・${Math.round(
+          TAKEOVER_DURATION_MS / 60000
+        )}分で自動的にAIへ戻ります`
+      : `🤖 ${label}… へのAI応答を再開しました。`,
+    `(takeover ${mode})`
   );
 }
 
@@ -9321,7 +10021,9 @@ export function buildTrialStartedFlexMessage() {
   };
 }
 
-export function buildPaidStartedFlexMessage(lockedMonthlyPrice?: 680 | 980) {
+export function buildPaidStartedFlexMessage(
+  lockedMonthlyPrice?: LockedMonthlyPrice
+) {
   const priceText = lockedMonthlyPrice
     ? `月¥${lockedMonthlyPrice.toLocaleString()}`
     : '月額プラン';
@@ -9957,7 +10659,7 @@ async function handleSelectGradePostback(
         typeof userData?.grade === 'string' ? userData.grade : '登録済みの学年';
       await replyText(
         replyToken,
-        `すでに${storedGrade}で登録済みだよ。学年・教科を変えたいときは、メニューの「設定・サポート」→「学年・教科を変更」からどうぞ（1日3回まで）。配信時刻もまとめて変えるなら「設定変更」と送ってね（1日1回まで）。`,
+        `すでに${storedGrade}で登録済みだよ。学年・教科を変えたいときは、メニューの「設定・サポート」→「学年・教科を変更」からどうぞ。配信時刻もまとめて変えるなら「設定変更」と送ってね。どちらも1日3回まで。`,
         '(grade locked)'
       );
     }
@@ -10053,7 +10755,7 @@ async function handleSelectSubjectPostback(
           : '登録済みの教科';
       await replyText(
         replyToken,
-        `すでに${label}で登録済みだよ。学年・教科を変えたいときは、メニューの「設定・サポート」→「学年・教科を変更」からどうぞ（1日3回まで）。配信時刻もまとめて変えるなら「設定変更」と送ってね（1日1回まで）。`,
+        `すでに${label}で登録済みだよ。学年・教科を変えたいときは、メニューの「設定・サポート」→「学年・教科を変更」からどうぞ。配信時刻もまとめて変えるなら「設定変更」と送ってね。どちらも1日3回まで。`,
         '(subject locked)'
       );
     }
@@ -10165,7 +10867,7 @@ async function handleSelectTimePostback(
           : '登録済みの時間';
       await replyText(
         replyToken,
-        `すでに${label}で登録済みだよ。配信時刻を変えたいときは「設定変更」と送ってね（1日1回まで）。`,
+        `すでに${label}で登録済みだよ。配信時刻を変えたいときは「設定変更」と送ってね（1日3回まで）。`,
         '(time locked)'
       );
     }
@@ -10255,7 +10957,7 @@ async function handleSelectTimePostback(
             type: 'text',
             text:
               `設定完了！明日から${hourLabel}に1問お届けします。\n\n` +
-              `📅 はじめの1週間は毎日、そのあとは週2回（月・木）に届きます。配信がない日も、メニューの「1問解く」を押せばいつでも問題に挑戦できるよ。\n\n` +
+              `📅 はじめの1週間は毎日、そのあとは週1回（月曜）に届きます。配信がない日も、メニューの「1問解く」を押せばいつでも問題に挑戦できるよ。\n\n` +
               `📖 届いた問題は選択肢をタップするだけ。すぐに正解と解説が出ます。メニューから「苦手を復習」「じっくり学ぶ」も使えます。\n\n` +
               `🤖 困ったときや勉強の質問は、このトークにそのまま送ればAIが答えるよ。`,
           },
@@ -10487,6 +11189,20 @@ export async function handleAnswerPostback(
     isWorkbookAnswer,
   });
 
+  // 2026-08 の配信枠ひっ迫おしらせ（おわび＋一部有料化の検討）。
+  // ⚠️ **単独 push を作らない。** 枠が無いことを伝えるために枠を使うのは本末転倒なので、
+  //    この reply に同梱する経路だけにする（＝届くのは問題を解いた人だけ・承知のうえ）。
+  // 判定は既に読み込んだ currentUserData だけ、フラグは末尾の write に相乗り
+  //  ＝ **read も write も増えない**。
+  // 8/3 のおしらせと同じ回に2通重ねない（reply の上限5通に収め、読む気も削がない）。
+  const showQuotaNotice =
+    !showAugNotice &&
+    shouldSendQuotaNotice({
+      now: new Date(),
+      alreadySent: currentUserData?.quotaNoticeSentAt !== undefined,
+      isWorkbookAnswer,
+    });
+
   // 初回回答時のトライアル案内 flex（first_answer）は、reply には積まず
   // `onAnswerCreated` が解説直後に即 push する設計。
   // ここでは nextStep のみ reply に積む。
@@ -10541,6 +11257,7 @@ export async function handleAnswerPostback(
   // reply が実際に成功したときだけフラグを立てる（届いていないのに
   // 「送信済み」になって誰にも届かなくなるのを防ぐ）。
   let augNoticeDelivered = false;
+  let quotaNoticeDelivered = false;
   try {
     const prevXp = (wbStats.xp ?? 0) as number;
     // ワーク経路は正誤を色付きバナーで出すため、本文は見出しなしの
@@ -10565,8 +11282,11 @@ export async function handleAnswerPostback(
       replyMessages.push(nextStepFlex as LineMessage);
     }
     // 最大 4 通（本文 + 解説flex + nextStep flex + おしらせ）= LINE の上限 5 通以内。
+    // おしらせは排他（showQuotaNotice は showAugNotice が false のときだけ true）。
     if (showAugNotice) {
       replyMessages.push({ type: 'text', text: AUG_NOTICE_TEXT });
+    } else if (showQuotaNotice) {
+      replyMessages.push({ type: 'text', text: QUOTA_NOTICE_TEXT });
     }
     await client.replyMessage({
       replyToken,
@@ -10575,6 +11295,10 @@ export async function handleAnswerPostback(
     if (showAugNotice) {
       augNoticeDelivered = true;
       console.log(`[lineWebhook] aug notice delivered via reply uid=${uid}`);
+    }
+    if (showQuotaNotice) {
+      quotaNoticeDelivered = true;
+      console.log(`[lineWebhook] quota notice delivered via reply uid=${uid}`);
     }
   } catch (error) {
     console.error('[lineWebhook] handleAnswer reply failed:', error);
@@ -10616,6 +11340,11 @@ export async function handleAnswerPostback(
         // 既存の write に相乗りさせるので write は増えない。
         ...(augNoticeDelivered
           ? { augNoticeSentAt: FieldValue.serverTimestamp() }
+          : {}),
+        // 2026-08 の配信枠おしらせを reply で届けた印（1人1回にするため）。
+        // これも既存の write に相乗りなので write は増えない。
+        ...(quotaNoticeDelivered
+          ? { quotaNoticeSentAt: FieldValue.serverTimestamp() }
           : {}),
         // ワーク演習中は完走カード（◯／◯問正解・間違えた問題リスト）用に
         // セッションへ結果を積み上げ、次の問題の状態（index 前進等）も相乗りさせる。
@@ -11243,8 +11972,15 @@ export async function selectAndSendQuestion(
         );
         return;
       }
+      // ⚠️ **月間 push 上限（30,000通）の関門**（ユーザー指示 2026-08-17）。
+      //    reply（上の分岐）は配信枠を使わないので対象外。止めるのは push だけ。
+      //    ここは毎日/週1配信・初回1問目・救済配信の**すべてが通る1点**。
+      //    プレミアムは対象外（課金で回収できているので止めない）。
+      const premium = isPremiumActive(userData, Date.now());
+      if (!(await canPush(1, new Date(), { premium }))) return;
       await client.pushMessage({ to: lineUserId, messages: sdkMessages });
-      await recordPushDelivery(pushType);
+      await recordPushDelivery(pushType, 1, premium);
+      notePushSent(1, new Date(), { premium });
     }
   } catch (error) {
     console.error('[lineWebhook] selectAndSendQuestion send failed:', error);
