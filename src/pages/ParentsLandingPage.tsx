@@ -1,27 +1,32 @@
+/**
+ * 保護者向けの案内ページ（ルート `/for-parents`・Web版 www.chatstudy.jp）。
+ *
+ * ## 2026-09-08 に料金まわりを入れ替えた理由
+ * 旧版は「特典 ¥680 → 通常 ¥980・7日間の無料おためし・値上げ後も据え置き」という
+ * 前提だった。オーナー決定でプランは
+ * **「登録した時間に毎日1問がとどく」だけ・月額 ¥480（税込）** に単純化され、
+ * おためし期間・値上げ・価格の据え置き特典は**存在しない**（旧プレミアムは公開されなかった）。
+ *
+ * ## 書くときの原則（正本 = `src/pages/PremiumLandingPage.tsx`）
+ * - ⚠️ **いま無料で使えているものを、有料側に書かない。**「追加で解く」「苦手を復習」
+ *   「じっくり学ぶ」「スタ先生（AI）」は無料。プレミアムの差は「届く回数」だけ。
+ * - ⚠️ 記述採点 / AI強化 / イラスト見放題は**売っていない**。書かない。
+ * - ⚠️ **募集はまだ開いていない。**ここから申し込みへは進ませない。
+ * - デザイン規約（`docs/design-guide.md`）: amber-500 / 背景 #FAF9F7 /
+ *   グラデーション禁止 / 影は shadow-sm まで / indigo・purple 禁止。
+ */
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { usePremiumPromoCountdown } from '../hooks/usePremiumPromoCountdown';
 
-const PROMO_PRICE_YEN = 680;
-const REGULAR_PRICE_YEN = 980;
-const CONTACT_URL = 'https://www.chatstudy.jp/contact';
+/** 月額（税込）。⚠️ 変えたら LP・LIFF・`/legal` も直す。 */
+const PRICE_YEN = 480;
+/** お問い合わせは LIFF Contact に集約（旧 www.chatstudy.jp/contact は 404）。 */
+const CONTACT_URL = 'https://line.chatstudy.jp/liff/contact';
+/** 特定商取引法に基づく表記（`src/App.tsx` の `/legal` = `LegalNoticePage`）。 */
+const LEGAL_URL = 'https://www.chatstudy.jp/legal';
 const DEFAULT_LINE_FRIEND_URL = 'https://line.me/R/ti/p/@chatstudy';
 
-interface BenefitRow {
-  title: string;
-  free: string;
-  premium: string;
-}
-
-const BENEFITS: BenefitRow[] = [
-  { title: '毎日1問配信', free: '○', premium: '○' },
-  { title: '連続記録の確認', free: '○', premium: '○' },
-  { title: '出題範囲設定', free: '○', premium: '○' },
-  { title: '追加で解く（無制限）', free: '—', premium: '○' },
-  { title: '苦手を復習（誤答優先）', free: '—', premium: '○' },
-  { title: 'じっくり学ぶ（解説・カード）', free: '—', premium: '○' },
-  { title: '詳細な成績レポート', free: '簡易のみ', premium: '○' },
-];
+const HEADING_FONT = { fontFamily: "'Zen Maru Gothic', sans-serif" } as const;
 
 interface ParentQA {
   q: string;
@@ -31,11 +36,19 @@ interface ParentQA {
 const PARENT_FAQ: ParentQA[] = [
   {
     q: '料金はいくらですか？',
-    a: `特典期間中は月 ${PROMO_PRICE_YEN.toLocaleString()}円。通常価格は月 ${REGULAR_PRICE_YEN.toLocaleString()}円の予定です。今登録いただいた方は、将来通常価格に値上げ後も月 ${PROMO_PRICE_YEN.toLocaleString()}円のまま継続いただけます。`,
+    a: `プレミアムコースは月額 ${PRICE_YEN.toLocaleString()}円（税込）です。お子さまが選んだ時間に、毎日1問が公式LINEへ届きます。無料のままでも、週1回（月曜）に1問が届きます。`,
+  },
+  {
+    q: '無料でできることは何ですか？',
+    a: '週1回（月曜）に届く1問、「1問解く」でいつでも何問でも、苦手を復習、じっくり学ぶ（暗記カード・4択クイズ）、出題範囲設定、参考書を読む、AI（スタ先生）への質問 — これらはすべて無料です。プレミアムでも中身は変わりません。',
+  },
+  {
+    q: 'プレミアムにすると何が変わりますか？',
+    a: '問題が届く回数だけが変わります。無料は週1回（月曜）で月4〜5問、プレミアムは選んだ時間に毎日1問で月30問ほど届きます。AIの機能に差はつけていません。',
   },
   {
     q: '解約はいつでもできますか？',
-    a: 'はい、いつでも可能です。公式LINEのリッチメニュー「設定・サポート」内のお問い合わせから連絡してください。次回更新日以降は無料プランに戻ります。',
+    a: 'はい、いつでも可能です。解約後は次の請求はありません。解約後も、無料の機能はこれまでどおりお使いいただけます。',
   },
   {
     q: '子どもがどれだけ進めているか親が確認できますか？',
@@ -45,14 +58,9 @@ const PARENT_FAQ: ParentQA[] = [
     q: '領収書／請求書は発行できますか？',
     a: '可能です。お問い合わせフォーム、または公式LINE「設定・サポート」から、宛名と必要事項をお知らせください。',
   },
-  {
-    q: 'もし子どもに合わなかったら？',
-    a: '7日間の無料トライアル中であれば、追加のお支払いは発生しません。何もしなければ自動で無料プランに戻ります。',
-  },
 ];
 
 export function ParentsLandingPage() {
-  const promo = usePremiumPromoCountdown();
   const lineFriendUrl =
     (import.meta.env.VITE_OFFICIAL_LINE_ADD_FRIEND_URL as string | undefined) ||
     DEFAULT_LINE_FRIEND_URL;
@@ -60,7 +68,7 @@ export function ParentsLandingPage() {
   useEffect(() => {
     const prev = document.title;
     document.title =
-      'チャットでスタディ プレミアム｜保護者向けご案内 | 中学生の毎日学習を公式LINEで';
+      'チャットでスタディ｜保護者向けご案内 | 中学生の毎日学習を公式LINEで';
     return () => {
       document.title = prev;
     };
@@ -74,7 +82,7 @@ export function ParentsLandingPage() {
           <p className="text-xs text-white/90 mb-2">保護者の皆さまへ</p>
           <h1
             className="text-2xl font-bold text-white leading-snug"
-            style={{ fontFamily: "'Zen Maru Gothic', sans-serif" }}
+            style={HEADING_FONT}
           >
             お子さまの毎日の学習を
             <br />
@@ -92,66 +100,62 @@ export function ParentsLandingPage() {
           <div className="bg-amber-50 px-5 py-5">
             <h2
               className="text-sm font-bold text-amber-700 mb-2"
-              style={{ fontFamily: "'Zen Maru Gothic', sans-serif" }}
+              style={HEADING_FONT}
             >
-              料金プラン
+              プレミアムコースの料金
             </h2>
-            {promo.isActive ? (
-              <>
-                <div className="flex items-baseline gap-2">
-                  <span
-                    className="text-4xl font-bold text-amber-600"
-                    style={{ fontFamily: "'Zen Maru Gothic', sans-serif" }}
-                  >
-                    ¥{PROMO_PRICE_YEN.toLocaleString()}
-                  </span>
-                  <span className="text-sm text-gray-600">/月（税込）</span>
-                </div>
-                <div className="mt-1">
-                  <span className="text-xs font-bold text-amber-700">
-                    ⏰ 特典終了まで残り{promo.daysRemaining}日
-                  </span>
-                </div>
-                <p className="text-xs text-gray-700 mt-3 leading-relaxed">
-                  今後、対応教科の追加に伴い月額を引き上げる予定です（¥
-                  {REGULAR_PRICE_YEN.toLocaleString()}/月を予定）。特典期間中にご登録いただいた方は、値上げ後も
-                  <span className="font-bold text-amber-700">
-                    {' '}
-                    ずっと月 ¥{PROMO_PRICE_YEN.toLocaleString()}{' '}
-                  </span>
-                  のまま継続いただけます。
-                </p>
-                <p className="text-xs text-gray-500 mt-2">
-                  まずは{' '}
-                  <span className="font-bold">7日間の無料トライアル</span> から
-                </p>
-              </>
-            ) : promo.isExpired ? (
-              <>
-                <div className="flex items-baseline gap-2">
-                  <span
-                    className="text-4xl font-bold text-gray-800"
-                    style={{ fontFamily: "'Zen Maru Gothic', sans-serif" }}
-                  >
-                    ¥{REGULAR_PRICE_YEN.toLocaleString()}
-                  </span>
-                  <span className="text-sm text-gray-600">/月（税込）</span>
-                </div>
-                <p className="text-xs text-gray-500 mt-2">
-                  ※ 早期登録の特典期間は終了しました
-                </p>
-              </>
-            ) : (
-              <div className="flex items-baseline gap-2">
-                <span
-                  className="text-4xl font-bold text-gray-800"
-                  style={{ fontFamily: "'Zen Maru Gothic', sans-serif" }}
-                >
-                  ¥{REGULAR_PRICE_YEN.toLocaleString()}
+            <div className="flex items-baseline gap-2">
+              <span
+                className="text-4xl font-bold text-amber-600"
+                style={HEADING_FONT}
+              >
+                ¥{PRICE_YEN.toLocaleString()}
+              </span>
+              <span className="text-sm text-gray-600">/月（税込）</span>
+            </div>
+            {/* ⚠️ 値ごろ感は「言い換え」まで。「最安」「日本一」は書かない（景表法）。 */}
+            <p className="text-xs text-gray-600 mt-1">1日あたり約16円です。</p>
+            <ul className="mt-4 space-y-2 text-xs text-gray-700 leading-relaxed">
+              <li className="flex gap-2">
+                <span className="text-amber-600">✓</span>
+                <span>
+                  <span className="font-bold">毎日1問がとどきます。</span>
+                  お子さまが選んだ時間（朝6時・朝7時・夕方4時・夕方6時・夜8時）に、公式LINEへ届きます。無料のままでも週1回（月曜）は届きます。
                 </span>
-                <span className="text-sm text-gray-600">/月（税込）</span>
-              </div>
-            )}
+              </li>
+              <li className="flex gap-2">
+                <span className="text-amber-600">✓</span>
+                <span>
+                  <span className="font-bold">いつでも解約できます。</span>
+                  解約後は次の請求はありません。無料の機能はそのままお使いいただけます。
+                </span>
+              </li>
+              <li className="flex gap-2">
+                <span className="text-amber-600">✓</span>
+                <span>
+                  <span className="font-bold">
+                    お支払いは保護者の方のクレジットカード。
+                  </span>
+                  決済は Stripe
+                  を利用し、カード情報を当方で保持することはありません。お子さまだけで契約が完了することはありません。
+                </span>
+              </li>
+            </ul>
+            <p className="text-xs text-gray-500 mt-3">
+              <a
+                href={LEGAL_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline hover:text-gray-700"
+              >
+                特定商取引法に基づく表記
+              </a>
+            </p>
+            {/* ⚠️ 募集前。ここから申し込みへは進ませない（LP・LIFF と同じ扱い）。 */}
+            <p className="text-xs text-gray-600 mt-3 leading-relaxed">
+              ※
+              お申し込みの受付はまだ開始していません。準備ができしだい、公式LINEでお知らせします。
+            </p>
           </div>
         </section>
 
@@ -159,7 +163,7 @@ export function ParentsLandingPage() {
         <section className="mt-4 bg-white rounded-2xl shadow-sm p-5">
           <h2
             className="text-base font-bold text-gray-800 mb-3"
-            style={{ fontFamily: "'Zen Maru Gothic', sans-serif" }}
+            style={HEADING_FONT}
           >
             サービスの特長
           </h2>
@@ -167,7 +171,7 @@ export function ParentsLandingPage() {
             <li className="flex gap-2">
               <span className="text-amber-600">✓</span>
               <span>
-                <span className="font-bold">公式LINE で毎日1問配信。</span>
+                <span className="font-bold">公式LINE に問題が届きます。</span>
                 朝・夕・夜から配信時間を選べます。
               </span>
             </li>
@@ -198,58 +202,54 @@ export function ParentsLandingPage() {
         </section>
 
         {/* 無料・プレミアム比較 */}
+        {/* ⚠️ 差は「届く回数」だけ。無料でできることを有料側に書かない。 */}
         <section className="mt-4 bg-white rounded-2xl shadow-sm p-5">
           <h2
             className="text-base font-bold text-gray-800 mb-3"
-            style={{ fontFamily: "'Zen Maru Gothic', sans-serif" }}
+            style={HEADING_FONT}
           >
             無料 と プレミアム の違い
           </h2>
-          <div className="overflow-hidden rounded-xl border border-gray-100">
-            <div className="grid grid-cols-[1fr_auto_auto] text-xs">
-              <div className="bg-gray-50 px-3 py-2 font-bold text-gray-700">
-                機能
-              </div>
-              <div className="bg-gray-50 px-3 py-2 font-bold text-gray-700 text-center min-w-[64px]">
-                無料
-              </div>
-              <div className="bg-amber-50 px-3 py-2 font-bold text-amber-700 text-center min-w-[80px]">
+          <div className="grid grid-cols-2 gap-3">
+            <div className="rounded-2xl bg-[#FAF9F7] border border-gray-200 px-3 py-4 text-center">
+              <p className="text-xs font-bold text-gray-500 mb-1">無料</p>
+              <p
+                className="text-3xl font-bold text-gray-700"
+                style={HEADING_FONT}
+              >
+                4〜5<span className="text-sm ml-1">問 / 月</span>
+              </p>
+              <p className="text-xs text-gray-600 mt-2 leading-relaxed">
+                週1回（月曜）に届きます
+              </p>
+            </div>
+            <div className="rounded-2xl bg-amber-50 border border-amber-200 px-3 py-4 text-center">
+              <p className="text-xs font-bold text-amber-700 mb-1">
                 プレミアム
-              </div>
-              {BENEFITS.map((row, idx) => (
-                <div key={row.title} className="contents">
-                  <div
-                    className={`px-3 py-2 text-gray-700 ${
-                      idx % 2 === 1 ? 'bg-gray-50/50' : 'bg-white'
-                    }`}
-                  >
-                    {row.title}
-                  </div>
-                  <div
-                    className={`px-3 py-2 text-center text-gray-500 ${
-                      idx % 2 === 1 ? 'bg-gray-50/50' : 'bg-white'
-                    }`}
-                  >
-                    {row.free}
-                  </div>
-                  <div
-                    className={`px-3 py-2 text-center text-amber-700 font-bold ${
-                      idx % 2 === 1 ? 'bg-amber-50/30' : 'bg-amber-50/10'
-                    }`}
-                  >
-                    {row.premium}
-                  </div>
-                </div>
-              ))}
+              </p>
+              <p
+                className="text-3xl font-bold text-amber-600"
+                style={HEADING_FONT}
+              >
+                30<span className="text-sm ml-1">問 / 月</span>
+              </p>
+              <p className="text-xs text-amber-700 mt-2 leading-relaxed">
+                選んだ時間に、毎日1問届きます
+              </p>
             </div>
           </div>
+          <p className="text-xs text-gray-500 leading-relaxed mt-3">
+            ※
+            上の数は「届く問題」の数です。「1問解く」「苦手を復習」「じっくり学ぶ」「AI（スタ先生）への質問」は、
+            どちらのプランでも回数制限なくお使いいただけます。
+          </p>
         </section>
 
         {/* お子さまへのおすすめ方法 */}
         <section className="mt-4 bg-white rounded-2xl shadow-sm p-5">
           <h2
             className="text-base font-bold text-gray-800 mb-3"
-            style={{ fontFamily: "'Zen Maru Gothic', sans-serif" }}
+            style={HEADING_FONT}
           >
             お子さまへの始め方
           </h2>
@@ -265,7 +265,7 @@ export function ParentsLandingPage() {
                 2
               </div>
               <div>
-                学年・教科・配信時間を選ぶと、翌日から毎日1問届きます（無料）。
+                学年・教科・配信時間を選ぶと、週1回（月曜）に1問が届きます（無料）。
               </div>
             </li>
             <li className="flex gap-3">
@@ -273,8 +273,9 @@ export function ParentsLandingPage() {
                 3
               </div>
               <div>
-                プレミアムを試したい時はリッチメニュー「もっと解く」から7日間無料トライアルへ。
-                送信すると7日間の無料トライアルが始まります。
+                毎日届くようにしたくなったら、プレミアムコース（月
+                {PRICE_YEN.toLocaleString()}
+                円・税込）へ。受付を始めましたら、公式LINEでお知らせします。
               </div>
             </li>
           </ol>
@@ -283,7 +284,7 @@ export function ParentsLandingPage() {
             target="_blank"
             rel="noopener noreferrer"
             className="mt-5 block w-full text-center bg-amber-500 hover:bg-amber-600 active:scale-[0.98] transition rounded-full py-3 text-sm font-bold text-white"
-            style={{ fontFamily: "'Zen Maru Gothic', sans-serif" }}
+            style={HEADING_FONT}
           >
             公式LINE を友だち追加する
           </a>
@@ -296,19 +297,19 @@ export function ParentsLandingPage() {
         <section className="mt-4">
           <h2
             className="text-base font-bold text-gray-800 px-1 mb-2"
-            style={{ fontFamily: "'Zen Maru Gothic', sans-serif" }}
+            style={HEADING_FONT}
           >
             よくある質問
           </h2>
           <ul className="space-y-2">
-            {PARENT_FAQ.map((qa, idx) => (
+            {PARENT_FAQ.map((qa) => (
               <li
-                key={idx}
+                key={qa.q}
                 className="bg-white rounded-2xl shadow-sm px-4 py-3"
               >
                 <div
                   className="text-sm font-bold text-gray-800 mb-1"
-                  style={{ fontFamily: "'Zen Maru Gothic', sans-serif" }}
+                  style={HEADING_FONT}
                 >
                   Q. {qa.q}
                 </div>
@@ -330,7 +331,7 @@ export function ParentsLandingPage() {
             target="_blank"
             rel="noopener noreferrer"
             className="mt-3 inline-block bg-white border border-amber-300 text-amber-700 hover:bg-amber-50 active:scale-[0.98] transition rounded-full px-6 py-2 text-sm font-bold"
-            style={{ fontFamily: "'Zen Maru Gothic', sans-serif" }}
+            style={HEADING_FONT}
           >
             お問い合わせフォームを開く
           </a>
@@ -344,6 +345,9 @@ export function ParentsLandingPage() {
           <Link to="/privacy" className="text-xs text-gray-500 underline">
             プライバシーポリシー
           </Link>
+          <a href={LEGAL_URL} className="text-xs text-gray-500 underline">
+            特定商取引法に基づく表記
+          </a>
         </div>
 
         <p className="text-xs text-gray-400 text-center mt-4 leading-relaxed">

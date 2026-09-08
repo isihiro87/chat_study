@@ -1,3 +1,20 @@
+/**
+ * プレミアムコースの申し込み（LIFF `/liff/premium-apply`）。
+ *
+ * ## 2026-09-08 に中身を入れ替えた理由
+ * 旧版は「7日間おためし → 続けるなら ¥680・値上げ後も据え置き」という前提で書かれていた。
+ * オーナー決定でプランは **「登録した時間に毎日1問がとどく」だけ・月額 ¥480（税込）** に
+ * 単純化され、おためし期間・値上げ・価格の据え置き特典は**存在しない**。
+ *
+ * ## いまの造り
+ * - `SIGNUP_OPEN === false` のあいだは **申し込みを受け付けない**。フォームも決済も出さず
+ *   「まだ募集していません」カードだけを見せる（`PremiumLandingPage` と同じ扱い）。
+ * - 契約済み（`plan === 'premium'`）なら「プレミアムコース利用中」。
+ * - 募集を開いたときの導線は残してある: 保護者同意チェック →
+ *   `createStripeCheckoutSession`（`VITE_PREMIUM_CHECKOUT_FN_URL`）→ Stripe Checkout。
+ *   子ども本人が決済できないケース用に「保護者に決済リンクを送る」も残置。
+ * - ファネル計測（`liff_premium_apply_view` ほか）はそのまま。
+ */
 import { useEffect, useMemo, useState } from 'react';
 import { doc, serverTimestamp, setDoc } from 'firebase/firestore/lite';
 import { db } from '../firebase/config';
@@ -6,7 +23,6 @@ import { useLiffAuth } from '../hooks/useLiffAuth';
 import { LoadingScreen } from '../components/common/LoadingScreen';
 import { LiffAuthFailedScreen } from '../components/common/LiffAuthFailedScreen';
 import { logFunnelEvent } from '../utils/funnelEvent';
-import { usePremiumPromoCountdown } from '../hooks/usePremiumPromoCountdown';
 import {
   type ApplicationGrade,
   type ApplicationPreferredHour,
@@ -14,7 +30,21 @@ import {
   type PremiumApplicationSource,
 } from '../types/premium';
 
-/** URL の ?src=... から受け取る Source。値が一致しなければ undefined。 */
+/**
+ * 申し込みの受付を開いているか。
+ *
+ * ⚠️ `false` のあいだはフォーム・決済を一切出さない。開くときは
+ * `PremiumLandingPage.SIGNUP_OPEN` / `LiffPremiumInfoPage.SIGNUP_OPEN` と
+ * `functions` 側の `PREMIUM_SIGNUP_OPEN` を**同時に**切り替えること
+ * （`docs/operations/premium-dormant-inventory.md` の再開チェックリスト）。
+ */
+const SIGNUP_OPEN = false;
+
+/**
+ * URL の ?src=... から受け取る Source。値が一致しなければ 'other'。
+ * ⚠️ `trial-*` / `post-trial-*` は旧おためし導線の名残で、いまは webhook から発火しない。
+ *    受け取っても壊れないよう、型（`PremiumApplicationSource`）に合わせて残置している。
+ */
 const VALID_SOURCES: PremiumApplicationSource[] = [
   'trial-day0',
   'trial-day1',
@@ -43,14 +73,11 @@ function parseSourceParam(value: string | null): PremiumApplicationSource {
 type Plan = 'free' | 'premium';
 type Status =
   | 'loading'
-  // free + trial 未経験。フォームを出さず「まず1問解いてみよう」案内に倒す。
-  | 'no_trial_yet'
-  // trial 中 / trial 切れ。「これからも使い続ける」フォーム → Stripe Checkout 起動。
+  // 申し込める状態（募集中のときだけ意味を持つ）
   | 'ready'
   | 'already_premium'
   | 'submitting'
   | 'error';
-type PlanSource = 'trial' | 'paid' | 'trial_expired' | null;
 
 const GRADE_NUM_TO_LABEL = (g: 1 | 2 | 3 | null): ApplicationGrade | null => {
   if (g === 1) return '中1';
@@ -64,13 +91,15 @@ interface UserProfile {
   grade: ApplicationGrade | null;
   preferredHour: ApplicationPreferredHour | null;
   plan: Plan;
-  planSource: PlanSource;
 }
 
-const PROMO_PRICE_YEN = 680;
+/** 月額（税込）。⚠️ 変えたら LP（`PremiumLandingPage`）と `/legal` も直す。 */
+const PRICE_YEN = 480;
 const CHECKOUT_FN_URL = import.meta.env.VITE_PREMIUM_CHECKOUT_FN_URL as
   | string
   | undefined;
+
+const HEADING_FONT = { fontFamily: "'Zen Maru Gothic', sans-serif" } as const;
 
 const HOUR_LABELS: Record<number, string> = {
   6: '朝6時',
@@ -92,24 +121,11 @@ function buildCheckoutReturnUrl(result: 'success' | 'cancel'): string {
   return url.toString();
 }
 
-/**
- * LIFF プレミアム登録（継続申込）ページ。
- *
- * 認証必須。Firebase Auth 確立後、users/{uid} を読んで plan / planSource を確認:
- * - plan='premium' && planSource='trial'    → 'ready'（「これからも使い続ける」CTA → Stripe Checkout）
- * - plan='premium' && planSource≠'trial'    → 'already_premium'（paid 契約済み）
- * - planSource='trial_expired'              → 'ready'（「もう一度はじめる」CTA → Stripe Checkout）
- * - それ以外（free + trial 未経験）          → 'no_trial_yet'（「まず1問解いてみよう」案内）
- *
- * Phase 4 以降、フォーム送信は trial 中 / 切れユーザーの Stripe Checkout 起動専用。
- * 旧 free → premiumApplications 経路は撤去済み（Phase 1+2 の 1問目自動 trial と二重路を回避）。
- */
 export function LiffPremiumApplyPage() {
   const { user, loading, userDoc, userDocLoaded } = useAuth();
   const { attempted: liffAuthAttempted } = useLiffAuth(
     import.meta.env.VITE_LIFF_ID_PREMIUM_APPLY as string | undefined
   );
-  const promo = usePremiumPromoCountdown();
 
   const [status, setStatus] = useState<Status>('loading');
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -118,7 +134,10 @@ export function LiffPremiumApplyPage() {
   const [parentLink, setParentLink] = useState<string | null>(null);
 
   // URL param: ?parent=true → 保護者経由フラグ、?src=... → 申込経路
-  const urlParams = useMemo(() => new URLSearchParams(window.location.search), []);
+  const urlParams = useMemo(
+    () => new URLSearchParams(window.location.search),
+    []
+  );
   const isParentInitiated = urlParams.get('parent') === 'true';
   const applicationSource = useMemo(
     () => parseSourceParam(urlParams.get('src')),
@@ -133,10 +152,7 @@ export function LiffPremiumApplyPage() {
       parent: isParentInitiated,
     });
 
-    // 申込フォーム途中離脱フォローアップ（D-13）用に premiumApplicationStartedAt を記録。
-    // trialFormAbandonReminder cron が 24h 後に未 submit ユーザーを抽出して push する。
-    // 既に申込済みのユーザーは onPremiumApplicationCreated 側で plan が premium になるため、
-    // ここで重複書き込みしても問題ない（最新時刻に更新される）。
+    // 申込フォーム途中離脱フォローアップ用に premiumApplicationStartedAt を記録。
     void setDoc(
       doc(db, 'users', user.uid),
       {
@@ -167,62 +183,24 @@ export function LiffPremiumApplyPage() {
     const preferredHour =
       (userDoc.preferredHour as ApplicationPreferredHour | null) ?? null;
     const plan: Plan = userDoc.plan;
-    const planSource: PlanSource = userDoc.planSource;
-    setProfile({
-      subject,
-      grade,
-      preferredHour,
-      plan,
-      planSource,
-    });
-    // 4 状態に分岐:
-    //  - plan='premium' && planSource='trial' → trial 中。「これからも使い続ける」UI（Stripe Checkout）
-    //  - plan='premium' && planSource≠'trial' → paid 契約済み。「すでにプレミアム」
-    //  - planSource='trial_expired'            → trial 切れ。「再開する」UI（Stripe Checkout）
-    //  - それ以外（free + 未経験）              → 'no_trial_yet'。「まず1問解いてみよう」案内
-    // Phase 4 で旧 free→premiumApplications 経路は撤去（1問目自動 trial と二重路を回避）。
-    if (plan === 'premium' && planSource === 'trial') {
-      setStatus('ready');
-    } else if (plan === 'premium') {
-      setStatus('already_premium');
-    } else if (planSource === 'trial_expired') {
-      setStatus('ready');
-    } else {
-      setStatus('no_trial_yet');
-    }
+    setProfile({ subject, grade, preferredHour, plan });
+    setStatus(plan === 'premium' ? 'already_premium' : 'ready');
   }, [user, loading, userDoc, userDocLoaded]);
 
-  // 未成年者の単独契約は民法上後で取り消しが可能なため、申込時点で保護者の
+  // 未成年者の単独契約は民法上あとで取り消しが可能なため、申込時点で保護者の
   // 同意を取得したことを明示的に確認する。チェックされるまで submit 不可。
   const [parentConsent, setParentConsent] = useState(false);
 
   const canSubmit = useMemo(() => {
+    if (!SIGNUP_OPEN) return false;
     if (status !== 'ready') return false;
     if (!profile) return false;
-    if (!parentConsent) return false;
-    // Phase 4 以降、ready は trial 中 / 切れのみで成立。両方とも常に submit 可能。
-    return (
-      profile.planSource === 'trial' ||
-      profile.planSource === 'trial_expired'
-    );
+    return parentConsent;
   }, [profile, status, parentConsent]);
 
   const handleSubmit = async () => {
+    if (!SIGNUP_OPEN) return;
     if (!user || !profile) return;
-    const isTrialToPaid = profile.planSource === 'trial';
-    const isTrialExpired = profile.planSource === 'trial_expired';
-    if (!isTrialToPaid && !isTrialExpired) {
-      // Phase 4 以降、ready 状態は trial 中 / 切れのみ。
-      // 念のためのガード。
-      console.error(
-        '[LiffPremiumApplyPage] unexpected submit state',
-        profile
-      );
-      setErrorMessage(
-        '内部エラーが発生しました。しばらくしてからもう一度お試しください。'
-      );
-      return;
-    }
     if (!CHECKOUT_FN_URL) {
       setErrorMessage(
         '決済ページの準備中です。しばらくしてからもう一度お試しください。'
@@ -249,7 +227,7 @@ export function LiffPremiumApplyPage() {
         throw new Error(data.error || 'checkout_session_failed');
       }
       void logFunnelEvent('liff_premium_apply_submit', {
-        applicationType: isTrialToPaid ? 'paid_subscribe' : 'paid_resume',
+        applicationType: 'paid_subscribe',
         source: applicationSource,
         parent: isParentInitiated,
       });
@@ -270,15 +248,13 @@ export function LiffPremiumApplyPage() {
 
   // 保護者に「別端末で決済できるリンク」を発行して共有する。
   // 本人が保護者ではないケース（保護者同意チェック不要）の救済導線。
-  // Stripe Checkout セッションの URL 自体が子の uid に紐づくので、保護者が
-  // 別端末で開いて決済すれば、webhook が子のアカウントを有効化する。
   const handleSendToParent = async () => {
+    if (!SIGNUP_OPEN) return;
     if (!user || !profile) return;
-    if (profile.planSource !== 'trial' && profile.planSource !== 'trial_expired') {
-      return;
-    }
     if (!CHECKOUT_FN_URL) {
-      setErrorMessage('決済ページの準備中です。しばらくしてからお試しください。');
+      setErrorMessage(
+        '決済ページの準備中です。しばらくしてからお試しください。'
+      );
       return;
     }
     setStatus('submitting');
@@ -309,8 +285,8 @@ export function LiffPremiumApplyPage() {
       try {
         if (typeof navigator !== 'undefined' && navigator.share) {
           await navigator.share({
-            title: 'チャットでスタディ プレミアム登録',
-            text: 'お子さまのプレミアム（月¥680）の決済をお願いします。下のリンクから手続きできます。',
+            title: 'チャットでスタディ プレミアムコース',
+            text: `お子さまのプレミアムコース（月${PRICE_YEN.toLocaleString()}円・税込／毎日1問が届く）のお支払いをお願いします。下のリンクから手続きできます。`,
             url: data.url,
           });
         } else if (typeof navigator !== 'undefined' && navigator.clipboard) {
@@ -361,7 +337,7 @@ export function LiffPremiumApplyPage() {
           <div className="max-w-2xl mx-auto px-4 py-6">
             <h1
               className="text-xl font-bold text-white text-center"
-              style={{ fontFamily: "'Zen Maru Gothic', sans-serif" }}
+              style={HEADING_FONT}
             >
               ✨ ご利用ありがとうございます
             </h1>
@@ -371,9 +347,9 @@ export function LiffPremiumApplyPage() {
           <section className="mt-4 bg-white rounded-2xl shadow-sm p-5 text-center">
             <p
               className="text-sm font-bold text-gray-800 mb-2"
-              style={{ fontFamily: "'Zen Maru Gothic', sans-serif" }}
+              style={HEADING_FONT}
             >
-              すでにプレミアムをご利用中です
+              プレミアムコース利用中です
             </p>
             <p className="text-xs text-gray-600 leading-relaxed">
               追加のお手続きは不要です。設定や解約のご相談はリッチメニュー「設定・サポート」からお問い合わせください。
@@ -384,110 +360,53 @@ export function LiffPremiumApplyPage() {
     );
   }
 
-  if (status === 'no_trial_yet') {
-    const handleBackToLine = async () => {
-      try {
-        const liff = (await import('@line/liff')).default;
-        if (typeof liff.closeWindow === 'function') {
-          liff.closeWindow();
-          return;
-        }
-      } catch (err) {
-        console.warn('[LiffPremiumApplyPage] closeWindow failed', err);
-      }
-      window.location.href = 'https://line.me/R/';
-    };
-
+  // ⚠️ 募集前は、フォームも決済も出さない。
+  if (!SIGNUP_OPEN) {
     return (
-      <div className="min-h-screen bg-[#FFF9EE] pb-12">
+      <div className="min-h-screen bg-[#FAF9F7] pb-12">
         <header className="bg-amber-500">
           <div className="max-w-2xl mx-auto px-4 py-7 text-center">
             <h1
               className="text-2xl font-bold text-white leading-snug"
-              style={{ fontFamily: "'Zen Maru Gothic', sans-serif" }}
+              style={HEADING_FONT}
             >
-              📚 まずは1問、
-              <br />
-              解いてみよう
+              プレミアムコース
             </h1>
-            <p className="text-sm text-white/95 mt-3 leading-relaxed">
-              1問解くと、追加問題・暗記カード・四択クイズが
-              <br />
-              そのまま7日間使えるようになります。
+            <p className="text-sm text-white/95 mt-2 leading-relaxed">
+              準備中 — まだ募集していません
             </p>
           </div>
         </header>
         <main className="max-w-2xl mx-auto px-4">
-          <section className="-mt-3 bg-white rounded-2xl shadow-sm p-5 border border-amber-100">
-            <p
-              className="text-sm font-bold text-amber-800 mb-2"
-              style={{ fontFamily: "'Zen Maru Gothic', sans-serif" }}
-            >
-              ✨ ノーリスク・カード登録なし
-            </p>
-            <p className="text-xs text-gray-700 leading-relaxed">
-              公式LINEのトークから1問解いた直後に、機能が自動で7日間ひらきます。
-              <br />
-              7日後はそのまま自動で元に戻るので、安心してお試しください。
-            </p>
-          </section>
           <section className="mt-4 bg-white rounded-2xl shadow-sm p-5">
             <p
-              className="text-sm font-bold text-gray-800 mb-3"
-              style={{ fontFamily: "'Zen Maru Gothic', sans-serif" }}
+              className="text-sm font-bold text-gray-800 mb-2"
+              style={HEADING_FONT}
             >
-              次にやること
+              まだ募集していません
             </p>
-            <ol className="space-y-2 text-sm text-gray-700">
-              <li className="flex gap-2">
-                <span className="flex-shrink-0 w-6 h-6 rounded-full bg-amber-500 text-white text-xs font-bold flex items-center justify-center">
-                  1
-                </span>
-                <span className="leading-relaxed">下のボタンでLINEのトークに戻る</span>
-              </li>
-              <li className="flex gap-2">
-                <span className="flex-shrink-0 w-6 h-6 rounded-full bg-amber-500 text-white text-xs font-bold flex items-center justify-center">
-                  2
-                </span>
-                <span className="leading-relaxed">
-                  毎日1問が届くまで待つ、または「もっと解く」を押してすぐ1問解く
-                </span>
-              </li>
-              <li className="flex gap-2">
-                <span className="flex-shrink-0 w-6 h-6 rounded-full bg-amber-500 text-white text-xs font-bold flex items-center justify-center">
-                  3
-                </span>
-                <span className="leading-relaxed">
-                  1問解いた直後から、7日間お試しが自動でスタート！
-                </span>
-              </li>
-            </ol>
-            <button
-              type="button"
-              onClick={() => void handleBackToLine()}
-              className="mt-5 w-full bg-amber-500 hover:bg-amber-600 active:scale-[0.98] transition rounded-full py-3 text-sm font-bold text-white"
-              style={{ fontFamily: "'Zen Maru Gothic', sans-serif" }}
-            >
-              LINEに戻る
-            </button>
+            <p className="text-xs text-gray-600 leading-relaxed">
+              月{PRICE_YEN.toLocaleString()}
+              円（税込）で、選んだ時間に毎日1問が届くコースを準備しています。
+              受付を始めたら、公式LINEでお知らせします。
+            </p>
+            <p className="text-xs text-gray-600 leading-relaxed mt-2">
+              いまの機能はぜんぶ無料で使えるので、そのまま続けてね。
+            </p>
           </section>
           <p className="text-xs text-gray-400 text-center mt-6 leading-relaxed">
-            学年や教科がまだ未設定の場合は、トーク内の案内に従って設定してください。
+            チャットでスタディ
           </p>
         </main>
       </div>
     );
   }
 
-  // Phase 4 以降、ready 状態は trial 中 / 切れのみ。submit → Stripe Checkout に
-  // window.location.href で遷移するため、'submitted' 状態には到達しない。
   const s = profile!;
   const submitting = status === 'submitting';
-  const isTrialToPaid = s.planSource === 'trial';
-  const isTrialExpired = s.planSource === 'trial_expired';
 
   return (
-    <div className="min-h-screen bg-[#FFF9EE] pb-12">
+    <div className="min-h-screen bg-[#FAF9F7] pb-12">
       <header className="bg-amber-500">
         <div className="max-w-2xl mx-auto px-4 py-6">
           {isParentInitiated && (
@@ -497,101 +416,35 @@ export function LiffPremiumApplyPage() {
           )}
           <h1
             className="text-2xl font-bold text-white text-center leading-snug"
-            style={{ fontFamily: "'Zen Maru Gothic', sans-serif" }}
+            style={HEADING_FONT}
           >
-            {isTrialToPaid
-              ? '✨ これからも使い続ける'
-              : '✨ もう一度はじめる'}
+            ✨ プレミアムコースに申し込む
           </h1>
           <p className="text-xs text-white/90 text-center mt-1">
-            {isTrialToPaid
-              ? '7日間使ってみて気に入ったら、このまま使い続けられます'
-              : 'いつでも再開できます。よかったらこのまま続けてください'}
+            選んだ時間に、毎日1問がとどきます
           </p>
         </div>
       </header>
 
       <main className="max-w-2xl mx-auto px-4 space-y-4 -mt-2">
-        {/* 価格再確認カード */}
+        {/* 価格の確認 */}
         <section className="bg-white rounded-2xl shadow-sm overflow-hidden border border-amber-100">
-          {promo.isActive ? (
-            <div className="bg-amber-50 px-5 py-4">
-              <p
-                className="text-sm font-bold text-amber-700 mb-1"
-                style={{ fontFamily: "'Zen Maru Gothic', sans-serif" }}
+          <div className="px-5 py-4">
+            <div className="flex flex-wrap items-baseline gap-2">
+              <span
+                className="text-4xl font-bold text-amber-600"
+                style={HEADING_FONT}
               >
-                今だけ月額
-              </p>
-              <div className="flex flex-wrap items-baseline gap-2">
-                <span
-                  className="text-4xl font-bold text-amber-600"
-                  style={{ fontFamily: "'Zen Maru Gothic', sans-serif" }}
-                >
-                  ¥{PROMO_PRICE_YEN.toLocaleString()}
-                </span>
-                <span className="text-xs text-gray-600">/月（税込）</span>
-              </div>
-              <p className="text-xs text-amber-700 mt-1 font-bold">
-                ⏰ 特典終了まで残り{promo.daysRemaining}日 /
-                値上げ後も680円のまま継続可能
-              </p>
-              <p className="text-xs text-gray-600 mt-2 leading-relaxed">
-                7日間無料でプレミアムプランを試して、続ける場合だけStripeの月額登録に進みます。
-              </p>
+                ¥{PRICE_YEN.toLocaleString()}
+              </span>
+              <span className="text-xs text-gray-600">/月（税込）</span>
             </div>
-          ) : (
-            <div className="px-5 py-4">
-              <div className="flex flex-wrap items-baseline gap-2">
-                <span className="rounded-full bg-amber-500 px-3 py-1 text-xs font-bold text-white">
-                  今だけ
-                </span>
-                <span
-                  className="text-4xl font-bold text-amber-600"
-                  style={{ fontFamily: "'Zen Maru Gothic', sans-serif" }}
-                >
-                  ¥{PROMO_PRICE_YEN.toLocaleString()}
-                </span>
-                <span className="text-xs text-gray-600">/月（税込）</span>
-              </div>
-              <p className="text-xs text-gray-600 mt-2 leading-relaxed">
-                今後、対応教科の追加に伴い月額を引き上げる予定です。今登録すれば、値上げ後も680円のまま継続いただけます。
-              </p>
-            </div>
-          )}
+            <p className="text-xs text-gray-600 mt-2 leading-relaxed">
+              1日あたり約16円。いつでも解約でき、解約後は次の請求はありません。
+              いま無料で使えている機能は、これからも無料のままです。
+            </p>
+          </div>
         </section>
-
-        {/* trial 中向け補足 */}
-        {isTrialToPaid && (
-          <section className="bg-amber-50 border border-amber-200 rounded-2xl px-4 py-3">
-            <p
-              className="text-sm font-bold text-amber-800"
-              style={{ fontFamily: "'Zen Maru Gothic', sans-serif" }}
-            >
-              今、7日間お試し中です
-            </p>
-            <p className="text-xs text-amber-800 mt-1 leading-relaxed">
-              {CHECKOUT_FN_URL
-                ? 'お試し期間が終わってからこのまま続けるなら、ここから手続きできます。お試し中に二重で課金されることはありません。'
-                : '継続登録の準備中です。準備ができ次第、こちらから手続きできるようになります。'}
-            </p>
-          </section>
-        )}
-
-        {isTrialExpired && (
-          <section className="bg-white rounded-2xl shadow-sm px-4 py-3">
-            <p
-              className="text-sm font-bold text-gray-800"
-              style={{ fontFamily: "'Zen Maru Gothic', sans-serif" }}
-            >
-              お試し期間は終了しています
-            </p>
-            <p className="text-xs text-gray-600 mt-1 leading-relaxed">
-              {CHECKOUT_FN_URL
-                ? 'もう一度はじめる場合は、こちらから手続きできます。'
-                : '継続登録の準備中です。準備ができ次第、こちらから手続きできるようになります。'}
-            </p>
-          </section>
-        )}
 
         {/* 申込内容 */}
         <section className="bg-white rounded-2xl shadow-sm p-5">
@@ -673,15 +526,13 @@ export function LiffPremiumApplyPage() {
             onClick={() => void handleSubmit()}
             disabled={!canSubmit || submitting || !CHECKOUT_FN_URL}
             className="w-full bg-amber-500 hover:bg-amber-600 active:scale-[0.98] transition rounded-full py-3 text-sm font-bold text-white disabled:opacity-50 disabled:cursor-not-allowed"
-            style={{ fontFamily: "'Zen Maru Gothic', sans-serif" }}
+            style={HEADING_FONT}
           >
             {submitting
               ? '送信中...'
               : !CHECKOUT_FN_URL
-                ? '継続登録の受付準備中'
-                : isTrialToPaid
-                  ? 'これからも使い続ける'
-                  : 'もう一度はじめる'}
+                ? 'お申し込みの受付準備中'
+                : `月${PRICE_YEN.toLocaleString()}円で申し込む`}
           </button>
           {!parentConsent && (
             <p className="mt-1 text-[11px] text-gray-400 text-center">
@@ -691,7 +542,7 @@ export function LiffPremiumApplyPage() {
           <p className="text-xs text-gray-400 text-center mt-3 leading-relaxed">
             {CHECKOUT_FN_URL
               ? '次の画面で決済情報を入力します。いつでも解約できます。'
-              : '継続登録の準備ができ次第、こちらから手続きできるようになります。'}
+              : 'お申し込みの準備ができ次第、こちらから手続きできるようになります。'}
           </p>
         </section>
 
@@ -700,7 +551,9 @@ export function LiffPremiumApplyPage() {
           <section className="mt-4">
             <div className="my-2 flex items-center gap-3">
               <div className="flex-1 h-px bg-gray-200" />
-              <span className="text-xs text-gray-400">保護者の方にお願いする場合</span>
+              <span className="text-xs text-gray-400">
+                保護者の方にお願いする場合
+              </span>
               <div className="flex-1 h-px bg-gray-200" />
             </div>
             <p className="text-xs text-gray-500 leading-relaxed mb-2 px-1">
@@ -711,14 +564,15 @@ export function LiffPremiumApplyPage() {
               onClick={() => void handleSendToParent()}
               disabled={submitting}
               className="w-full border border-amber-500 text-amber-600 hover:bg-amber-50 active:scale-[0.98] transition rounded-full py-3 text-sm font-bold disabled:opacity-50"
-              style={{ fontFamily: "'Zen Maru Gothic', sans-serif" }}
+              style={HEADING_FONT}
             >
               {submitting ? '準備中...' : '👨‍👩‍👧 保護者に決済リンクを送る'}
             </button>
             {parentLink && (
               <div className="mt-3 rounded-xl border border-amber-200 bg-amber-50 p-3">
                 <p className="text-xs text-amber-900 leading-relaxed mb-2">
-                  ✅ リンクを発行しました。このリンクを保護者の方に送ってください（LINE・メールなど）。保護者の方が決済すると登録完了です。
+                  ✅
+                  リンクを発行しました。このリンクを保護者の方に送ってください（LINE・メールなど）。保護者の方が決済すると登録完了です。
                 </p>
                 <p className="text-[11px] text-gray-600 break-all bg-white rounded-lg p-2 border border-gray-200 select-all">
                   {parentLink}
