@@ -8492,9 +8492,9 @@ function buildSettingsGuideFlexMessage(deliveryPaused: boolean) {
             height: 'sm' as const,
             action: {
               type: 'postback' as const,
-              label: '🎯 テスト範囲設定',
+              label: '🎯 出題範囲設定',
               data: 'type=scope_start',
-              displayText: '🎯 テスト範囲設定',
+              displayText: '🎯 出題範囲設定',
             },
           },
           {

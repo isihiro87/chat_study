@@ -36,8 +36,28 @@ describe('aiChatPrompt: サービス知識の正本', () => {
   });
 
   it('メニューのボタン名は「出題範囲設定」（テスト範囲設定というボタンは無い）', () => {
-    expect(prompt).toContain('メニューのボタン名は「出題範囲設定」');
+    expect(prompt).toContain('ボタン名は「出題範囲設定」');
     expect(prompt).toContain('「テスト範囲設定」というボタンは無い');
+  });
+
+  /**
+   * 2026-09-09: リッチメニューの左下を「出題範囲設定」→「プレミアム」に差し替えた。
+   * 出題範囲設定は「設定・サポート」カードの中のボタンとしてだけ残っている。
+   * ここが古いままだと、AI は 3,000 人に**もう存在しないメニューボタン**を案内し続ける
+   * （2026-07 に「テスト範囲設定」で同じ事故が起きている）。
+   */
+  it('⚠️ 出題範囲設定は「設定・サポート」の中（メニュー直下のボタンではない）', () => {
+    expect(prompt).toContain(
+      'メニューの「設定・サポート」を開いて「出題範囲設定」'
+    );
+    expect(prompt).not.toContain('メニューの「出題範囲設定」');
+    expect(prompt).not.toContain('メニューの『出題範囲設定』');
+  });
+
+  it('⚠️ リッチメニューは6つで、左下は「プレミアム」', () => {
+    expect(prompt).toContain(
+      '「1問解く」「苦手を復習」「じっくり学ぶ」「プレミアム」「成績・記録」「設定・サポート」'
+    );
   });
 
   it('配信頻度: 初期は毎日→週1回（月曜）', () => {
@@ -103,8 +123,8 @@ describe('aiChatPrompt: サービス知識の正本', () => {
     expect(prompt).not.toContain('https://tsudumon.jp/');
   });
 
-  // 2026-09-08: 有料プランは「プレミアムコース」1つだけ（月480円・毎日1問）。
-  // 値段と内容は答えてよいが、申し込みの受付はまだ開いていない。
+  // 2026-09-09: 有料プランは「プレミアムコース」1つだけ（月480円・毎日1問）。
+  // 申し込みの受付を開放したので、値段・内容・申し込みの流れを答えてよい。
   it('⚠️ プレミアムコースの値段（480円）と内容（毎日1問）は答えてよい', () => {
     expect(prompt).toContain('プレミアムコース');
     expect(prompt).toContain('480');
@@ -113,15 +133,48 @@ describe('aiChatPrompt: サービス知識の正本', () => {
     expect(prompt).toContain('保護者');
   });
 
-  it('⚠️ 申し込みの受付はまだ開いていない（申込方法・決済リンクを案内しない）', () => {
-    // ここが消えると、まだ開いていない受付へ生徒を送り始める。
-    expect(prompt).toContain('受付はまだ');
+  /**
+   * 2026-09-09: リッチメニューの左下に「プレミアム」ボタンを足し、同じ日に
+   * 申し込みの受付を開放した（`SIGNUP_OPEN=true`）。
+   * 「どこで見られるの？」に答えられないと、せっかくのボタンが案内されない。
+   */
+  it('⚠️ メニューの「プレミアム」→案内ページ→「申し込みへ進む」を案内できる', () => {
+    expect(prompt).toContain('メニューに「プレミアム」ボタンがある');
+    expect(prompt).toContain('案内ページ');
+    expect(prompt).toContain('月額480円（税込）');
+    expect(prompt).toContain('申し込みへ進む');
+  });
+
+  it('⚠️ 申し込みの受付は開いている（受付前の古い案内が復活したら落とす）', () => {
+    // ここが古いままだと、いま申し込める生徒に「まだ受け付けていない」と
+    // 誤案内し続ける（3,000人の窓口なので影響が大きい）。
+    expect(prompt).toContain('申し込みの受付は開いている');
+    expect(prompt).not.toContain('受付はまだ');
+    expect(prompt).not.toContain('まだ募集していない');
+    expect(prompt).not.toContain('押しても申し込みはできない');
+    expect(prompt).not.toContain('申し込みの受付はまだ始まっていません');
+    expect(prompt).not.toContain('始まったらこのLINEでお知らせするよ');
+  });
+
+  it('⚠️ 支払いは保護者・解約はいつでも（中学生本人だけでは完了しない）', () => {
+    expect(prompt).toContain('おうちの人');
+    expect(prompt).toContain('中学生本人だけでは申し込みは終わらない');
+    expect(prompt).toContain('おうちの人に見せる');
+    expect(prompt).toContain('解約はいつでもできて、次の請求はない');
+  });
+
+  it('⚠️ AI は決済URL・申込フォームのURLを本文に書かない', () => {
+    // 打ち間違い・にせのリンクを防ぐため、案内はメニュー経由までにとどめる。
     expect(prompt).toContain(
-      '申し込み方法・決済リンク・申し込み先は案内しない'
+      '決済リンク・申し込みフォームのURLを、あなたが本文に書いてはいけない'
     );
-    expect(prompt).toContain('始まったらこのLINEでお知らせするよ');
-    // 開始時期は未定（「来月から」などと約束しない）
-    expect(prompt).toContain('まだ決まっていない');
+    expect(prompt).not.toContain('/liff/premium-apply');
+    expect(prompt).not.toContain('checkout.stripe.com');
+  });
+
+  it('⚠️ 受付中でも押し売りしない（聞かれたら答える）', () => {
+    expect(prompt).toContain('押し売りしない');
+    expect(prompt).toContain('聞かれたら答える');
   });
 
   it('⚠️ 公開されなかった旧プレミアム特典・旧価格を案内しない', () => {
@@ -601,7 +654,7 @@ describe('一問一答: プロンプトの出し入れ（コスト最適化 2026
     });
     // キャラクター・機能案内・操作方法・できないこと・守ること・料金
     expect(scoped).toContain('スタ先生');
-    expect(scoped).toContain('メニューのボタン名は「出題範囲設定」');
+    expect(scoped).toContain('ボタン名は「出題範囲設定」');
     expect(scoped).toContain('実行したフリをしない');
     expect(scoped).toContain('守ること');
     expect(scoped).toContain('いま使える機能は、すべて無料');
@@ -614,12 +667,13 @@ describe('一問一答: プロンプトの出し入れ（コスト最適化 2026
     });
     expect(scoped).not.toContain('別売の問題集「つづもん」について');
     // つづもんブロックが落ちても「終了した」ことだけは残る。
-    // ⚠️ ここに値段や申し込み先を戻さない（つづもんは終了・プレミアムは未募集）。
+    // ⚠️ ここにつづもんの値段や申し込み先を戻さない（つづもんは終了）。
     expect(scoped).toContain('サービスを終了しました');
-    // プレミアムの値段・内容は残す。受付がまだであることも残す。
+    // プレミアムの値段・内容・受付中であることは、この一行だけでも分かる。
     expect(scoped).toContain('月額480円');
     expect(scoped).toContain('毎日1問');
-    expect(scoped).toContain('受付はまだ始まっていません');
+    expect(scoped).toContain('申し込みを受け付けています');
+    expect(scoped).not.toContain('受付はまだ始まっていません');
     expect(scoped).not.toContain('https://tsudumon.jp/');
     // 「下の節を参照」のような宙に浮く参照を残さない
     expect(scoped).not.toContain('下の節を参照');

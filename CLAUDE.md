@@ -173,7 +173,7 @@ Instagram の DM 自動送信フローを復活させる場合は git 履歴か�
 | `/subjects/:subjectId/eras/:eraId` | トピック選択 | `TopicSelectPage` | 時代/単元内のトピック一覧 |
 | `/subjects/:subjectId/eras/:eraId/topics/:topicId` | 学習ページ | `LearningPage` | メイン学習画面（タブ切替） |
 | `/chat/:chatId` | 歴史チャット | `HistoryChatPage` | 対話形式の歴史学習 |
-| `/premium` | プレミアム LP | `PremiumLandingPage` | 有料プラン申込誘導LP（公開）。CTA → `https://line.chatstudy.jp/liff/premium-apply` |
+| `/premium` | プレミアム LP | `PremiumLandingPage` | 有料「プレミアムコース」（**月額480円・税込／登録した時間に毎日1問とどく**）の案内LP（公開）。本体は LIFF `/liff/premium-info` と共有する `src/components/premium/PremiumLanding.tsx`。**募集はまだ開いていない**（`SIGNUP_OPEN=false` のあいだ CTA は「はじまったらLINEでお知らせ」。true にすると `https://line.chatstudy.jp/liff/premium-apply` へ） |
 | `/for-parents` | 保護者向け LP | `ParentsLandingPage` | 保護者向け説明ページ（公開） |
 | `*` | 404ページ | `NotFoundPage` | 存在しないURLのフォールバック |
 
@@ -264,7 +264,7 @@ UIを実装・変更する際は必ず `docs/design-guide.md` を参照するこ
   - ~~`/liff/scope`~~ → **廃止。出題範囲設定は LIFF をやめ通常ブラウザページ `https://line.chatstudy.jp/scope`（`TestRangePage`）に置き換え（2026-06-08）。** 認証は LIFF SDK ではなく既存の LINE Login OAuth（`/welcome?next=/scope` → `/auth/line/callback`）。旧 `/liff/scope` は `/scope` へリダイレクトする後方互換ルートのみ残置。webhook/relaunch の「範囲を設定する」ボタンはこの URL を指す（`TEST_RANGE_SCOPE_URL` / env `LINE_SCOPE_URL` で上書き可）。
   - `https://line.chatstudy.jp/liff/report` (premium 成績・記録 flex の「詳しく見る」)
   - `https://line.chatstudy.jp/liff/settings` (premium 設定・サポート flex の「設定画面を開く」)
-  - `https://line.chatstudy.jp/liff/premium-info` (無料版「もっと解く」flex の「詳細を見る」)
+  - `https://line.chatstudy.jp/liff/premium-info` (LIFF ID `2009587166-k51bH4LC`。**リッチメニュー左下「プレミアム」**〔2026-09-09〜・`?src=richmenu`〕と、無料版「もっと解く」flex の「詳細を見る」から開く。Web の `/premium` と同じ `PremiumLanding` を描画する)
   - `https://line.chatstudy.jp/liff/premium-apply` (LIFF /premium-info の「申込フォームを開く」CTA、および webhook の各 premium-nudge flex の主CTA。申込内容は Firestore `premiumApplications` collection に保存される)
   - `https://line.chatstudy.jp/liff/help` (無料版「使い方」flex の「使い方を詳しく見る」)
   - `https://line.chatstudy.jp/liff/nickname` (旧: 1問目回答後の「ニックネーム教えて」flex から開かれるニックネーム登録ページ。**2026-06 ニックネーム廃止に伴い、この flex を送る経路は webhook に存在しない＝実質廃止**。ページ自体は残置)

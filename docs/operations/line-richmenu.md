@@ -1,4 +1,77 @@
-# LINE リッチメニュー（無料／トライアル／有料）運用手順
+# LINE リッチメニュー 運用手順
+
+## 現行構成（2026-09-09）
+
+**いま本番で動いているのは `default` の1枚だけ**（全ユーザー共通・6ボタン）。
+無料／トライアル／有料の出し分けは **2026-06 のトライアル廃止で終わっている**（下の「旧構成」参照）。
+
+| 項目 | 値 |
+|---|---|
+| JSON 定義 | `data/line-richmenu/default-richmenu.json` |
+| 画像 | `data/line-richmenu/default.jpg`（2500×1686 / 約 520KB） |
+| 画像素材 | `data/line-richmenu/raw/default-source.png`（2500×1686） |
+| 素材の合成 | `scripts/compose-default-richmenu-premium.mts`（左下タイルだけ作り直す） |
+| 退避（旧版） | `data/line-richmenu/archive/default-2026-06.{jpg,…}` |
+| 本番の richMenuId | `richmenu-5d4205ce321a73b15f08470cf578621a`（`state.json`。**プレミアム版はまだ未反映**） |
+
+### 6ボタンの中身
+
+| 位置 | ラベル | アクション |
+|---|---|---|
+| 左上 (0,0) | 1問解く | postback `type=extra_question` |
+| 中上 (833,0) | 苦手を復習 | postback `type=weak_review` |
+| 右上 (1667,0) | じっくり学ぶ | uri `https://liff.line.me/2009587166-LjyCza2c` |
+| **左下 (0,843)** | **プレミアム**（2026-09-09 変更） | uri `https://liff.line.me/2009587166-k51bH4LC?src=richmenu` → `/liff/premium-info` |
+| 中下 (833,843) | 成績・記録 | postback `type=report_summary` |
+| 右下 (1667,843) | 設定・サポート | postback `type=settings_guide` |
+
+> ⚠️ **左下は 2026-09-09 まで「出題範囲設定」（postback `type=test_range_menu`）だった。**
+> 「設定・サポート」カードの中のボタン（postback `type=scope_start`）と**完全に重複**していたうえ、
+> 範囲設定の **99.7% はトーク内 Quick Reply 経由**だったので、メニュー枠をプレミアム案内に明け渡した。
+> **出題範囲設定は「設定・サポート」の中に残っている**（機能は消していない）。
+> AI の案内文言（`functions/src/aiChatPrompt.ts`）と `docs/message-copy-guidelines.md` §3 も同時に直してある。
+
+> ℹ️ **2026-09-09 に申し込みの受付を開放した**（`SIGNUP_OPEN=true`）。左下の「プレミアム」→ 案内ページ（`/liff/premium-info`）の「申し込みへ進む」から `/liff/premium-apply` へ進めて、**その場で申し込める**（支払いは保護者の画面）。AI（`aiChatPrompt.ts`）もこの導線を案内する（決済URLは本文に書かせない）。
+
+### LINE へ反映するコマンド列（**ユーザー承認後に実行**）
+
+`functions/.env` の `LINE_MESSAGING_CHANNEL_ACCESS_TOKEN` が要る。**上から順に、1つずつ結果を確認しながら**流す。
+
+```bash
+cd /path/to/marutto-study
+
+# 0. 画像を作り直したい場合だけ（左下タイルのみ合成 → 2500×1686 / ≤1MB に整形）
+npx tsx scripts/compose-default-richmenu-premium.mts
+npx tsx scripts/prepare-richmenu-images.ts
+
+# 1. 現状確認（LINE 上の richmenu 一覧と state.json）
+npx tsx scripts/manage-line-richmenu.ts list
+
+# 2. 新しい default を作成（state.json に既存エントリがあるので --replace が必須。旧 ID がログに出る）
+npx tsx scripts/manage-line-richmenu.ts create default --replace
+
+# 3. 画像をアップロード
+npx tsx scripts/manage-line-richmenu.ts upload default ./data/line-richmenu/default.jpg
+
+# 4. 全員のデフォルトを新しいメニューに切り替え（ここで実機に反映される）
+npx tsx scripts/manage-line-richmenu.ts set-default default
+
+# 5. 実機で6ボタン・左下「プレミアム」→ /liff/premium-info を確認してから、旧メニューを削除
+npx tsx scripts/manage-line-richmenu.ts delete richmenu-5d4205ce321a73b15f08470cf578621a
+```
+
+- ⚠️ **4 を実行するまで実機は変わらない。** 2〜3 だけなら旧メニューが出たままなので、途中で止めても安全。
+- ⚠️ **5 は 4 のあとで。** 先に消すと、切替までのあいだメニューが出ない。
+- ⚠️ `create default` は state.json に既存エントリがあると **`--replace` なしでは止まる**（旧 ID を握りつぶさないため）。
+- リッチメニューの**中身（areas）は作成後に書き換えられない**。ラベルや URL を変えるたびに、この作成 → アップロード → set-default → 旧 delete を回す。
+
+---
+
+## 旧構成（2026-06 以前・無料／トライアル／有料の出し分け）
+
+> ⚠️ **以下は 2026-06 のトライアル廃止で使わなくなった構成**（`free` / `trial` / `premium` の3枚出し分け）。
+> JSON・画像・`sync-plan` などの仕組みはそのまま残してあるので、有料プランの出し分けを
+> 再開するときの手順として参照する。**いま本番で動いているのは上の `default` 1枚だけ。**
 
 公式LINEに **無料ユーザー用（4ボタン）／トライアル中ユーザー用（6ボタン）／有料ユーザー用（6ボタン）** のリッチメニューを設置し、Messaging API でユーザー単位に出し分けるための運用手順。
 
