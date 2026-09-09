@@ -38,7 +38,7 @@ import {
  * `functions` 側の `PREMIUM_SIGNUP_OPEN` を**同時に**切り替えること
  * （`docs/operations/premium-dormant-inventory.md` の再開チェックリスト）。
  */
-const SIGNUP_OPEN = false;
+const SIGNUP_OPEN = true;
 
 /**
  * URL の ?src=... から受け取る Source。値が一致しなければ 'other'。

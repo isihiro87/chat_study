@@ -28,7 +28,7 @@ import { useAuth } from '../contexts/AuthContext';
  * `PREMIUM_SIGNUP_OPEN` を**同時に**切り替えること
  * （`docs/operations/premium-dormant-inventory.md` の再開チェックリスト）。
  */
-const SIGNUP_OPEN = false;
+const SIGNUP_OPEN = true;
 
 /**
  * 画面の状態。

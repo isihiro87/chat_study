@@ -80,8 +80,8 @@ export function LegalNoticePage() {
                 アカウント内の「設定・サポート」メニューから「お問い合わせ」フォームを開き、解約のご連絡をいただく方法
               </li>
               <li>
-                LIFF
-                設定ページ（line.chatstudy.jp/liff/settings）から解約手続きを行う方法
+                保護者の方が、決済完了ページに記載の Stripe
+                カスタマーポータル（お支払い時のメールアドレスでログイン）から解約手続きを行う方法
               </li>
             </ul>
             <p className="text-xs text-gray-500 mt-2">

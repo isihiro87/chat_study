@@ -47,7 +47,7 @@ import { useAuth } from '../contexts/AuthContext';
  * 開くときは `functions` 側の `PREMIUM_FLOW_ENABLED` と**同時に**切り替えること
  * （`docs/operations/premium-dormant-inventory.md` の再開チェックリスト）。
  */
-const SIGNUP_OPEN = false;
+const SIGNUP_OPEN = true;
 
 /**
  * LINE のブランドカラー（LINE Green）。
