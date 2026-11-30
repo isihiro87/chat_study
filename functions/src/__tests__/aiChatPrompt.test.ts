@@ -714,6 +714,45 @@ describe('一問一答: プロンプトの出し入れ（コスト最適化 2026
   });
 });
 
+describe('一問一答: 学習ノート（中1理科サイト）の案内', () => {
+  const at = (promptText: string) =>
+    buildSystemPrompt(undefined, 'ichimon', { promptText });
+
+  it('お知らせ・サイトの質問でブロックが入り、事実がそろっている', () => {
+    for (const q of [
+      'お知らせのサイトってなに？',
+      '学習ノートって無料？',
+      'おしべの袋の答えなに？',
+      'さっきのメッセージのリンクどれ？',
+    ]) {
+      const p = at(q);
+      expect(p).toContain('新しい学習サイト「学習ノート」');
+      expect(p).toContain('https://ai-tutor2-nine.vercel.app/');
+      expect(p).toContain('中1理科だけを無料でテスト公開中');
+      expect(p).toContain('時期や順番を約束しない');
+      expect(p).toContain('お知らせの約束もしない');
+      expect(p).toContain('名前は本名でなくニックネームでよい');
+    }
+  });
+
+  it('関係ない学習質問では入れない', () => {
+    expect(at('鎌倉幕府はいつできたの？')).not.toContain('学習ノート');
+  });
+
+  it('つづもんBotには入れない', () => {
+    expect(buildSystemPrompt(undefined, 'tsudumon')).not.toContain(
+      'ai-tutor2-nine'
+    );
+  });
+
+  it('作成者の学歴は「東大院に進学（中退）」まで', () => {
+    const p = at('誰が作ってるの？');
+    expect(p).toContain('に進学し（中退）');
+    expect(p).not.toContain('大学院（東大大学院）を出た');
+    expect(p).not.toContain('大学院を出て');
+  });
+});
+
 describe('一問一答: 軽量プロフィール記憶の注入（2026-07-26）', () => {
   it('プロフィールが無ければ何も足さない（未設定の3,000人にトークンを載せない）', () => {
     expect(buildSystemPrompt(undefined)).not.toContain(
