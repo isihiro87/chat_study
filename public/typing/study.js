@@ -683,7 +683,7 @@ function openStartOverlay(){
 function updateReadyText(){
   if(!S.subject) return;
   const flow=currentFlow(), n=playCount(), game=flow===GAME_KEY;
-  $('readyName').textContent = game ? '年表タイムトラベル' : S.subject.name;
+  $('readyName').textContent = S.subject._part ? SUBJECTS[eraOfUnit(cfg.subjectId)].name : S.subject.name;
   $('readyFlow').innerHTML =
     game          ? '西暦57年、弥生時代から出発。60秒で何年まで行ける？<br><b>答えを見ずに打てたら、1問でつぎの時代へ！</b><br>正しいキーを3秒間打てないと答えが出るよ。スペースキーでも表示できます。見て打つと半分だけ進む。' :
     flow==='auto' ? `${n}問。<b>答えを見ながら打つ</b> → <b>かくして打つ</b>` :
@@ -985,7 +985,7 @@ function endGame(){
   $('unitLink').hidden=!link || isWeak;
   if(link){
     $('unitLink').href=location.href.split('#')[0]+'#guide';
-    $('unitLink').textContent=link.textContent+'の一問一答を確認する';
+    $('unitLink').textContent=link.textContent+'の用語一覧を確認する';
   }
   const prevBest=((getStats().byEra||{})[cfg.subjectId]||{}).bestScore||0;
   $('bestBanner').style.display = (!isWeak && !S.subject._mix && prevBest>0 && S.score>prevBest) ? '' : 'none';
@@ -1823,17 +1823,57 @@ const guide=$('guide');
 if(guide.dataset.unit) guide.dataset.title=document.title;
 
 function updatePartSelect(){
-  const id=eraOfUnit(cfg.subjectId), select=$('partSelect');
+  const id=eraOfUnit(cfg.subjectId), picker=$('partPicker');
   const parts=ERA_IDS().includes(id)?eraParts(id):[];
-  select.hidden=!parts.length;
-  select.replaceChildren();
+  picker.open=false;
+  picker.hidden=!parts.length;
+  $('partChoices').replaceChildren();
   if(!parts.length) return;
-  select.add(new Option('全範囲（'+SUBJECTS[id].q.length+'問）',id));
-  for(const part of parts) select.add(new Option(circled(part.idx)+' '+part.title,partKeyOf(id,part.idx)));
-  select.value=cfg.subjectId;
+  function choice(key,label,count){
+    const b=document.createElement('button');
+    b.type='button';
+    b.setAttribute('aria-pressed',String(cfg.subjectId===key));
+    b.innerHTML='<span>'+esc(label)+'</span><small>'+count+'問</small>';
+    if(cfg.subjectId===key) $('partValue').textContent=label;
+    b.onclick=()=>{ startGame(key); picker.querySelector('summary').focus({preventScroll:true}); };
+    $('partChoices').append(b);
+  }
+  choice(id,'全範囲',SUBJECTS[id].q.length);
+  for(const part of parts) choice(partKeyOf(id,part.idx),circled(part.idx)+' '+part.title,part.count);
 }
-$('partSelect').onchange=e=>startGame(e.target.value);
+document.addEventListener('click',e=>{
+  if(!$('partPicker').contains(e.target)) $('partPicker').open=false;
+});
+$('partPicker').addEventListener('keydown',e=>{
+  if(e.key==='Escape' && $('partPicker').open){
+    e.stopPropagation();
+    $('partPicker').open=false;
+    $('partPicker').querySelector('summary').focus();
+  }
+});
 
+// パートは出題と同じ配列を使う。教材の目次順とパート順は単元によって異なる。
+function syncGuide(){
+  const unit=eraOfUnit(cfg.subjectId);
+  if(!units.has(unit) || guide.dataset.unit!==unit) return;
+  const part=!!S.subject._part;
+  const list=guide.querySelector('.terms');
+  if(!list) return;
+  const heading=guide.querySelector('h1');
+  if(!guide.fullList){
+    guide.fullList=list.cloneNode(true);
+    guide.fullHeading=heading.textContent;
+  }
+  $('unitIntro').hidden=part;
+  $('termCount').textContent=S.subject.q.length+'問';
+  heading.textContent=part?S.subject.name+'の用語一覧':guide.fullHeading;
+  if(part){
+    list.innerHTML=S.subject.q.map(([,ans,term])=>{
+      const roman=compileKana(ans).map(u=>u.disp).join('');
+      return '<li><b>'+esc(term||ans)+'</b><span>'+esc(ans)+'</span><span class="r">'+esc(roman)+'</span></li>';
+    }).join('');
+  }else list.replaceWith(guide.fullList.cloneNode(true));
+}
 function setStudyRoute(id){
   const version=++routeVersion;
   const unit=eraOfUnit(id), slug=units.get(unit);
@@ -1858,6 +1898,7 @@ function setStudyRoute(id){
   guide.hidden=!slug;
   if(!slug) return;
   if(guide.dataset.unit===unit){
+    syncGuide();
     if(id===unit) document.title=guide.dataset.title;
     return;
   }
@@ -1867,7 +1908,7 @@ function setStudyRoute(id){
   if(!webRoutes) target.pathname+='index.html';
   const link=document.createElement('a');
   link.href=target.href;
-  link.textContent='この単元の一問一答を開く';
+  link.textContent='この単元の用語一覧を開く';
   guide.append(link);
   fetch(target).then(r=>{
     if(!r.ok) throw Error(r.status);
@@ -1880,6 +1921,8 @@ function setStudyRoute(id){
     guide.replaceChildren(...content.childNodes);
     guide.dataset.unit=unit;
     guide.dataset.title=doc.title;
+    guide.fullList=null;
+    syncGuide();
     if(id===unit) document.title=doc.title;
   }).catch(()=>{}); // Leave the direct link available offline.
 }
@@ -1925,26 +1968,7 @@ window.addEventListener('popstate',()=>{
   restoreRoute();
 });
 guide.addEventListener('click',e=>{
-  const btn=e.target.closest('#toggle');
-  const list=$('list');
-  if(btn){
-    const on=list.classList.toggle('hide');
-    btn.setAttribute('aria-pressed',String(on));
-    btn.textContent=on?'答えをぜんぶ見せる':'答えをかくす';
-    list.querySelectorAll('.a').forEach(a=>{
-      a.classList.remove('open');
-      if(on){a.setAttribute('role','button');a.tabIndex=0;a.setAttribute('aria-expanded','false');}
-      else for(const attr of ['role','tabindex','aria-expanded']) a.removeAttribute(attr);
-    });
-  }
-  const answer=e.target.closest('.a');
-  if(answer && list.classList.contains('hide')) answer.setAttribute('aria-expanded',String(answer.classList.toggle('open')));
-  const a=e.target.closest('a[href^="#"]');
-  if(a){e.preventDefault();document.getElementById(a.hash.slice(1))?.scrollIntoView();}
   if(e.target.closest('.play')) startGame(cfg.subjectId,{now:true});
-});
-guide.addEventListener('keydown',e=>{
-  if(e.target.matches('.a[role="button"]') && (e.key==='Enter'||e.key===' ')){ e.preventDefault(); e.target.click(); }
 });
 /* ---------- 起動 ---------- */
 loadCfg();
