@@ -10,6 +10,19 @@
 <meta name="theme-color" content="#2f7df0">
 <link rel="canonical" href="https://www.chatstudy.jp/typing/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<!-- Google tag (gtag.js)：本体 chatstudy.jp と同じ測定ID -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5QPYB27572"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  (function(){
+    // 管理人の解除コード（?admin=...）は Google に送らない
+    var u = new URL(location.href);
+    u.searchParams.delete('admin');
+    gtag('config', 'G-5QPYB27572', { page_location: u.href });
+  })();
+</script>
 <!-- OGP（LINE・X・Facebook などのリンク共有プレビュー用） -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="タイプでスタディ">
