@@ -1824,10 +1824,16 @@ document.querySelector('base').href=rootUrl.href;
 const webRoutes=/^https?:$/.test(location.protocol);
 const units=new Map(JSON.parse($('unitRoutes').textContent));
 const bySlug=new Map([...units].map(([id,slug])=>[slug,id]));
-const homeTitle='中学歴史タイピング｜用語1,158問を打って覚える無料ゲーム【タイプでスタディ】';
+const description=document.querySelector('meta[name="description"]') || document.head.appendChild(document.createElement('meta'));
+description.name='description';
+const homeTitle=$('title').dataset.homeTitle || document.title;
+const homeDescription=$('title').dataset.homeDescription || description.content;
 let restoring=false, routeVersion=0;
 const guide=$('guide');
-if(guide.dataset.unit) guide.dataset.title=document.title;
+if(guide.dataset.unit){
+  guide.dataset.title=document.title;
+  guide.dataset.description=description.content;
+}
 
 function updatePartSelect(){
   const id=eraOfUnit(cfg.subjectId), picker=$('partPicker');
@@ -1903,10 +1909,12 @@ function setStudyRoute(id){
   document.title=id?(id==='records'?'学習記録':S.subject.name)+'｜中学歴史タイピング｜タイプでスタディ':homeTitle;
   document.querySelector('link[rel=canonical]').href='https://www.chatstudy.jp/typing/'+(slug?slug+'/':'');
   document.querySelector('meta[name=robots]').content=id&&!slug?'noindex,follow':'index,follow';
+  description.content=slug ? '' : homeDescription;
   guide.hidden=!slug;
   if(!slug) return;
   if(guide.dataset.unit===unit){
     syncGuide();
+    description.content=guide.dataset.description;
     if(id===unit) document.title=guide.dataset.title;
     return;
   }
@@ -1929,6 +1937,8 @@ function setStudyRoute(id){
     guide.replaceChildren(...content.childNodes);
     guide.dataset.unit=unit;
     guide.dataset.title=doc.title;
+    guide.dataset.description=doc.querySelector('meta[name="description"]').content;
+    description.content=guide.dataset.description;
     guide.fullList=null;
     syncGuide();
     if(id===unit) document.title=doc.title;

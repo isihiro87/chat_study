@@ -474,3 +474,19 @@ body:has(#play.active:not(.ready)) #openRecordsBtn{display:none}
  body:has(#guide[data-unit]:not([data-unit=""]):not([hidden])) .keyboard-note a{display:none}
  body:has(#guide[data-unit]:not([data-unit=""]):not([hidden])) #play.ready :is(#startBtn,#overlaySettings,#readyFlow){display:none}
 }}
+
+.study-intro,.study-faq{padding:clamp(16px,3vw,24px);font-size:14px;line-height:1.85}
+.study-intro h2,.study-faq h2{font-size:19px;line-height:1.5}
+.study-intro h3{margin:20px 0 4px;font-size:16px;color:#174ea9}
+.study-intro p,.study-intro ul,.study-faq p{margin:0;color:#405372}
+.study-intro kbd{color:#1557af;background:var(--accent-soft);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+.study-intro ul{padding-left:1.4em}
+.study-intro li+li{margin-top:8px}
+.study-intro a{color:#1653b3;text-underline-offset:3px;font-weight:700}
+.study-faq details{border-top:1px solid var(--line)}
+.study-faq summary{display:flex;align-items:center;gap:10px;justify-content:space-between;cursor:pointer;font-weight:700;list-style:none;padding:12px 0}
+.study-faq summary::-webkit-details-marker{display:none}
+.study-faq summary::after{content:'＋';color:var(--accent-d);font-size:18px;line-height:1}
+.study-faq details[open] summary::after{content:'−'}
+.study-faq p{padding-bottom:14px}
+.logo .catch{font-size:clamp(12px,3.8vw,14px)}
