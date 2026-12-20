@@ -36,30 +36,34 @@ if(!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)){gtag('js',new 
   <span>出てくる用語をここで予習しよう！</span>
 </div>
 <p id="unitIntro">冷戦の終結から、平成の日本、現代の課題までの用語です。テスト範囲の最後になりやすく、練習不足で失点しがちなところなので、まとめて確認しておきましょう。</p>
-<ol class="terms">
-<li><b>冷戦</b><span>れいせん</span><span class="r">reisenn</span></li>
-<li><b>ゴルバチョフ</b><span>ごるばちょふ</span><span class="r">gorubachofu</span></li>
-<li><b>ペレストロイカ</b><span>ぺれすとろいか</span><span class="r">peresutoroika</span></li>
-<li><b>ドイツ</b><span>どいつ</span><span class="r">doitsu</span></li>
-<li><b>ソ連</b><span>それん</span><span class="r">sorenn</span></li>
-<li><b>湾岸戦争</b><span>わんがんせんそう</span><span class="r">wangansensou</span></li>
-<li><b>ユーロ</b><span>ゆーろ</span><span class="r">yu-ro</span></li>
-<li><b>アメリカ同時多発テロ</b><span>あめりかどうじたはつてろ</span><span class="r">amerikadoujitahatsutero</span></li>
-<li><b>アフガニスタン戦争</b><span>あふがにすたんせんそう</span><span class="r">afuganisutansensou</span></li>
-<li><b>イラク戦争</b><span>いらくせんそう</span><span class="r">irakusensou</span></li>
-<li><b>バブル経済</b><span>ばぶるけいざい</span><span class="r">baburukeizai</span></li>
-<li><b>バブル崩壊</b><span>ばぶるほうかい</span><span class="r">baburuhoukai</span></li>
-<li><b>細川護熙</b><span>ほそかわもりひろ</span><span class="r">hosokawamorihiro</span></li>
-<li><b>東日本大震災</b><span>ひがしにほんだいしんさい</span><span class="r">higashinihondaishinsai</span></li>
-<li><b>少子化</b><span>しょうしか</span><span class="r">shoushika</span></li>
-<li><b>インターネット</b><span>いんたーねっと</span><span class="r">inta-netto</span></li>
-<li><b>地球温暖化</b><span>ちきゅうおんだんか</span><span class="r">chikyuuondanka</span></li>
-<li><b>温室効果ガス</b><span>おんしつこうかがす</span><span class="r">onshitsukoukagasu</span></li>
-<li><b>京都議定書</b><span>きょうとぎていしょ</span><span class="r">kyoutogiteisho</span></li>
-<li><b>パリ協定</b><span>ぱりきょうてい</span><span class="r">parikyoutei</span></li>
-<li><b>国際テロ</b><span>こくさいてろ</span><span class="r">kokusaitero</span></li>
-<li><b>新型コロナウイルス感染症</b><span>しんがたころなういるすかんせんしょう</span><span class="r">shingatakoronauirusukansenshou</span></li>
-<li><b>北方領土</b><span>ほっぽうりょうど</span><span class="r">hoppouryoudo</span></li>
+<div class="answer-tools">
+  <button id="toggleAnswers" type="button" class="btn" aria-controls="termList" aria-pressed="false">答えをかくす</button>
+  <span>問題を押すと、1問ずつ答えを確認できます</span>
+</div>
+<ol class="terms" id="termList">
+<li><button type="button" class="term-question" aria-expanded="true">1989年のマルタ会談で、アメリカとソ連の首脳が終結を宣言した対立は？</button><div class="term-answer"><b>冷戦</b><span>れいせん</span><span class="r">reisenn</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">ソ連で改革を進め冷戦終結を主導した最後の指導者は？</button><div class="term-answer"><b>ゴルバチョフ</b><span>ごるばちょふ</span><span class="r">gorubachofu</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">ゴルバチョフが進めた政治・経済の改革は？</button><div class="term-answer"><b>ペレストロイカ</b><span>ぺれすとろいか</span><span class="r">peresutoroika</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">1990年に、東西に分かれていたものが再統一された国は？</button><div class="term-answer"><b>ドイツ</b><span>どいつ</span><span class="r">doitsu</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">1991年に解体し、15の共和国に分かれた国は？</button><div class="term-answer"><b>ソ連</b><span>それん</span><span class="r">sorenn</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">1991年、イラクのクウェート侵攻を受けて多国籍軍がイラクを攻撃した戦争は？</button><div class="term-answer"><b>湾岸戦争</b><span>わんがんせんそう</span><span class="r">wangansensou</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">EUで導入された共通通貨は？</button><div class="term-answer"><b>ユーロ</b><span>ゆーろ</span><span class="r">yu-ro</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">2001年9月11日に起きたテロ事件は？</button><div class="term-answer"><b>アメリカ同時多発テロ</b><span>あめりかどうじたはつてろ</span><span class="r">amerikadoujitahatsutero</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">2001年のアメリカ同時多発テロを受けて始まった戦争は？</button><div class="term-answer"><b>アフガニスタン戦争</b><span>あふがにすたんせんそう</span><span class="r">afuganisutansensou</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">2003年にアメリカがイラクのフセイン政権を倒した戦争は？</button><div class="term-answer"><b>イラク戦争</b><span>いらくせんそう</span><span class="r">irakusensou</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">1980年代後半に、株価や地価が異常に高騰した経済現象は？</button><div class="term-answer"><b>バブル経済</b><span>ばぶるけいざい</span><span class="r">baburukeizai</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">1991年に株価・地価が下落し、日本経済が長期不況に陥った出来事は？</button><div class="term-answer"><b>バブル崩壊</b><span>ばぶるほうかい</span><span class="r">baburuhoukai</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">1993年に55年体制を終わらせた首相は？</button><div class="term-answer"><b>細川護熙</b><span>ほそかわもりひろ</span><span class="r">hosokawamorihiro</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">2011年3月11日に発生した東北地方太平洋沖の大地震は？</button><div class="term-answer"><b>東日本大震災</b><span>ひがしにほんだいしんさい</span><span class="r">higashinihondaishinsai</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">出生数が減り続ける現象は？</button><div class="term-answer"><b>少子化</b><span>しょうしか</span><span class="r">shoushika</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">1990年代から急速に普及した世界規模のコンピュータネットワークは？</button><div class="term-answer"><b>インターネット</b><span>いんたーねっと</span><span class="r">inta-netto</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">二酸化炭素などの温室効果ガスで地球の気温が上がる問題は？</button><div class="term-answer"><b>地球温暖化</b><span>ちきゅうおんだんか</span><span class="r">chikyuuondanka</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">地球温暖化の原因となる、熱を閉じ込めるガスは？</button><div class="term-answer"><b>温室効果ガス</b><span>おんしつこうかがす</span><span class="r">onshitsukoukagasu</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">1997年、京都で採択された温室効果ガス削減の国際条約は？</button><div class="term-answer"><b>京都議定書</b><span>きょうとぎていしょ</span><span class="r">kyoutogiteisho</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">2015年に採択された温室効果ガス削減の新たな国際枠組みは？</button><div class="term-answer"><b>パリ協定</b><span>ぱりきょうてい</span><span class="r">parikyoutei</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">2001年以降世界の脅威となっている、組織的な暴力行為は？</button><div class="term-answer"><b>国際テロ</b><span>こくさいてろ</span><span class="r">kokusaitero</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">2019年末から世界的に流行した感染症は？</button><div class="term-answer"><b>新型コロナウイルス感染症</b><span>しんがたころなういるすかんせんしょう</span><span class="r">shingatakoronauirusukansenshou</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">歯舞群島・色丹島・国後島・択捉島の総称は？</button><div class="term-answer"><b>北方領土</b><span>ほっぽうりょうど</span><span class="r">hoppouryoudo</span></div></li>
 </ol>
 <button class="play btn primary" type="button">この範囲でタイピングを始める</button>
 <footer>© タイプでスタディ ・ <a href="privacy.html">プライバシーポリシー</a></footer>

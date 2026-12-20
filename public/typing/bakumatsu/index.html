@@ -36,46 +36,50 @@ if(!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)){gtag('js',new 
   <span>出てくる用語をここで予習しよう！</span>
 </div>
 <p id="unitIntro">ペリーの来航から開国、不平等条約、倒幕運動、江戸幕府の滅亡までの用語です。日米和親条約と日米修好通商条約の違い、大政奉還までの流れを順番に追って覚えましょう。</p>
-<ol class="terms">
-<li><b>ペリー</b><span>ぺりー</span><span class="r">peri-</span></li>
-<li><b>黒船</b><span>くろふね</span><span class="r">kurofune</span></li>
-<li><b>日米和親条約</b><span>にちべいわしんじょうやく</span><span class="r">nichibeiwashinjouyaku</span></li>
-<li><b>日米修好通商条約</b><span>にちべいしゅうこうつうしょうじょうやく</span><span class="r">nichibeishuukoutsuushoujouyaku</span></li>
-<li><b>井伊直弼</b><span>いいなおすけ</span><span class="r">iinaosuke</span></li>
-<li><b>領事裁判権</b><span>りょうじさいばんけん</span><span class="r">ryoujisaibankenn</span></li>
-<li><b>関税自主権</b><span>かんぜいじしゅけん</span><span class="r">kanzeijishukenn</span></li>
-<li><b>安政の五か国条約</b><span>あんせいのごかこくじょうやく</span><span class="r">anseinogokakokujouyaku</span></li>
-<li><b>下田</b><span>しもだ</span><span class="r">shimoda</span></li>
-<li><b>函館</b><span>はこだて</span><span class="r">hakodate</span></li>
-<li><b>横浜</b><span>よこはま</span><span class="r">yokohama</span></li>
-<li><b>浦賀</b><span>うらが</span><span class="r">uraga</span></li>
-<li><b>ハリス</b><span>はりす</span><span class="r">harisu</span></li>
-<li><b>勅許</b><span>ちょっきょ</span><span class="r">chokkyo</span></li>
-<li><b>尊王攘夷</b><span>そんのうじょうい</span><span class="r">sonnnoujoui</span></li>
-<li><b>安政の大獄</b><span>あんせいのたいごく</span><span class="r">anseinotaigoku</span></li>
-<li><b>桜田門外の変</b><span>さくらだもんがいのへん</span><span class="r">sakuradamongainohenn</span></li>
-<li><b>吉田松陰</b><span>よしだしょういん</span><span class="r">yoshidashouinn</span></li>
-<li><b>公武合体</b><span>こうぶがったい</span><span class="r">koubugattai</span></li>
-<li><b>生糸</b><span>きいと</span><span class="r">kiito</span></li>
-<li><b>横浜</b><span>よこはま</span><span class="r">yokohama</span></li>
-<li><b>尊王</b><span>そんのう</span><span class="r">sonnnou</span></li>
-<li><b>攘夷</b><span>じょうい</span><span class="r">joui</span></li>
-<li><b>茶</b><span>ちゃ</span><span class="r">cha</span></li>
-<li><b>イギリス</b><span>いぎりす</span><span class="r">igirisu</span></li>
-<li><b>松下村塾</b><span>しょうかそんじゅく</span><span class="r">shoukasonjuku</span></li>
-<li><b>薩長同盟</b><span>さっちょうどうめい</span><span class="r">sacchoudoumei</span></li>
-<li><b>坂本龍馬</b><span>さかもとりょうま</span><span class="r">sakamotoryouma</span></li>
-<li><b>大政奉還</b><span>たいせいほうかん</span><span class="r">taiseihoukann</span></li>
-<li><b>徳川慶喜</b><span>とくがわよしのぶ</span><span class="r">tokugawayoshinobu</span></li>
-<li><b>王政復古の大号令</b><span>おうせいふっこのだいごうれい</span><span class="r">ouseifukkonodaigourei</span></li>
-<li><b>戊辰戦争</b><span>ぼしんせんそう</span><span class="r">boshinsensou</span></li>
-<li><b>西郷隆盛</b><span>さいごうたかもり</span><span class="r">saigoutakamori</span></li>
-<li><b>大久保利通</b><span>おおくぼとしみち</span><span class="r">ookubotoshimichi</span></li>
-<li><b>高杉晋作</b><span>たかすぎしんさく</span><span class="r">takasugishinsaku</span></li>
-<li><b>木戸孝允</b><span>きどたかよし</span><span class="r">kidotakayoshi</span></li>
-<li><b>薩英戦争</b><span>さつえいせんそう</span><span class="r">satsueisensou</span></li>
-<li><b>下関戦争</b><span>しものせきせんそう</span><span class="r">shimonosekisensou</span></li>
-<li><b>奇兵隊</b><span>きへいたい</span><span class="r">kiheitai</span></li>
+<div class="answer-tools">
+  <button id="toggleAnswers" type="button" class="btn" aria-controls="termList" aria-pressed="false">答えをかくす</button>
+  <span>問題を押すと、1問ずつ答えを確認できます</span>
+</div>
+<ol class="terms" id="termList">
+<li><button type="button" class="term-question" aria-expanded="true">1853年に黒船で浦賀に来航し、開国を要求したアメリカの軍人は？</button><div class="term-answer"><b>ペリー</b><span>ぺりー</span><span class="r">peri-</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">ペリーが率いた蒸気船の呼び名は？</button><div class="term-answer"><b>黒船</b><span>くろふね</span><span class="r">kurofune</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">1854年に日本とアメリカが結んだ、下田・函館を開く条約は？</button><div class="term-answer"><b>日米和親条約</b><span>にちべいわしんじょうやく</span><span class="r">nichibeiwashinjouyaku</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">1858年に井伊直弼が結んだ、不平等な通商条約は？</button><div class="term-answer"><b>日米修好通商条約</b><span>にちべいしゅうこうつうしょうじょうやく</span><span class="r">nichibeishuukoutsuushoujouyaku</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">日米修好通商条約を朝廷の許可なく結んだ大老は？</button><div class="term-answer"><b>井伊直弼</b><span>いいなおすけ</span><span class="r">iinaosuke</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">外国人が日本で罪を犯しても日本の法律で裁けない権利は？</button><div class="term-answer"><b>領事裁判権</b><span>りょうじさいばんけん</span><span class="r">ryoujisaibankenn</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">輸入品にかける税率を自国で決める権利は？</button><div class="term-answer"><b>関税自主権</b><span>かんぜいじしゅけん</span><span class="r">kanzeijishukenn</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">アメリカ・オランダ・ロシア・イギリス・フランスと結んだ不平等条約の総称は？</button><div class="term-answer"><b>安政の五か国条約</b><span>あんせいのごかこくじょうやく</span><span class="r">anseinogokakokujouyaku</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">日米和親条約で開かれた静岡県の港は？</button><div class="term-answer"><b>下田</b><span>しもだ</span><span class="r">shimoda</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">日米和親条約で開かれた北海道の港は？</button><div class="term-answer"><b>函館</b><span>はこだて</span><span class="r">hakodate</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">日米修好通商条約後に最大の貿易港となった港は？</button><div class="term-answer"><b>横浜</b><span>よこはま</span><span class="r">yokohama</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">1853年にペリーが来航した場所は？</button><div class="term-answer"><b>浦賀</b><span>うらが</span><span class="r">uraga</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">日米修好通商条約の交渉にあたったアメリカ総領事は？</button><div class="term-answer"><b>ハリス</b><span>はりす</span><span class="r">harisu</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">天皇の許可のことを何という？</button><div class="term-answer"><b>勅許</b><span>ちょっきょ</span><span class="r">chokkyo</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">天皇を尊び、外国を追い払おうとする運動は？</button><div class="term-answer"><b>尊王攘夷</b><span>そんのうじょうい</span><span class="r">sonnnoujoui</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">井伊直弼が尊王攘夷派を厳しく処罰した事件は？</button><div class="term-answer"><b>安政の大獄</b><span>あんせいのたいごく</span><span class="r">anseinotaigoku</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">1860年、井伊直弼が暗殺された事件は？</button><div class="term-answer"><b>桜田門外の変</b><span>さくらだもんがいのへん</span><span class="r">sakuradamongainohenn</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">安政の大獄で処刑された長州藩の思想家は？</button><div class="term-answer"><b>吉田松陰</b><span>よしだしょういん</span><span class="r">yoshidashouinn</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">幕府と朝廷が協力しようとする政策は？</button><div class="term-answer"><b>公武合体</b><span>こうぶがったい</span><span class="r">koubugattai</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">開港後の日本の主要な輸出品は？</button><div class="term-answer"><b>生糸</b><span>きいと</span><span class="r">kiito</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">開港後に最大の貿易港となった場所は？</button><div class="term-answer"><b>横浜</b><span>よこはま</span><span class="r">yokohama</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">天皇を尊ぶという考え方を何という？</button><div class="term-answer"><b>尊王</b><span>そんのう</span><span class="r">sonnnou</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">外国の勢力を排除しようとする考えは？</button><div class="term-answer"><b>攘夷</b><span>じょうい</span><span class="r">joui</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">生糸とともに開港後の日本の主要な輸出品となった農産物は？</button><div class="term-answer"><b>茶</b><span>ちゃ</span><span class="r">cha</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">開港後、日本の最大の貿易相手国は？</button><div class="term-answer"><b>イギリス</b><span>いぎりす</span><span class="r">igirisu</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">吉田松陰が開いた私塾は？</button><div class="term-answer"><b>松下村塾</b><span>しょうかそんじゅく</span><span class="r">shoukasonjuku</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">1866年、薩摩藩と長州藩が結んだ同盟は？</button><div class="term-answer"><b>薩長同盟</b><span>さっちょうどうめい</span><span class="r">sacchoudoumei</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">薩長同盟を仲介した土佐藩出身の志士は？</button><div class="term-answer"><b>坂本龍馬</b><span>さかもとりょうま</span><span class="r">sakamotoryouma</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">1867年、徳川慶喜が政権を朝廷に返したことは？</button><div class="term-answer"><b>大政奉還</b><span>たいせいほうかん</span><span class="r">taiseihoukann</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">大政奉還を行った江戸幕府最後の将軍は？</button><div class="term-answer"><b>徳川慶喜</b><span>とくがわよしのぶ</span><span class="r">tokugawayoshinobu</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">天皇中心の新政府を作ることを宣言した命令は？</button><div class="term-answer"><b>王政復古の大号令</b><span>おうせいふっこのだいごうれい</span><span class="r">ouseifukkonodaigourei</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">旧幕府軍と新政府軍が戦った内戦は？</button><div class="term-answer"><b>戊辰戦争</b><span>ぼしんせんそう</span><span class="r">boshinsensou</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">倒幕運動の中心となり、戊辰戦争で新政府軍を指揮した薩摩藩出身の人物は？</button><div class="term-answer"><b>西郷隆盛</b><span>さいごうたかもり</span><span class="r">saigoutakamori</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">初代内務卿として明治政府の中心となった薩摩藩出身の人物は？</button><div class="term-answer"><b>大久保利通</b><span>おおくぼとしみち</span><span class="r">ookubotoshimichi</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">長州藩で奇兵隊を組織した志士は？</button><div class="term-answer"><b>高杉晋作</b><span>たかすぎしんさく</span><span class="r">takasugishinsaku</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">桂小五郎の名でも知られ、薩長同盟の交渉を担った長州藩出身の人物は？</button><div class="term-answer"><b>木戸孝允</b><span>きどたかよし</span><span class="r">kidotakayoshi</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">1863年、イギリスと薩摩藩が戦った戦争は？</button><div class="term-answer"><b>薩英戦争</b><span>さつえいせんそう</span><span class="r">satsueisensou</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">1863〜64年に長州藩が外国艦隊と戦った戦争は？</button><div class="term-answer"><b>下関戦争</b><span>しものせきせんそう</span><span class="r">shimonosekisensou</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">高杉晋作が身分に関係なく有志を集めて組織した軍隊は？</button><div class="term-answer"><b>奇兵隊</b><span>きへいたい</span><span class="r">kiheitai</span></div></li>
 </ol>
 <button class="play btn primary" type="button">この範囲でタイピングを始める</button>
 <footer>© タイプでスタディ ・ <a href="privacy.html">プライバシーポリシー</a></footer>

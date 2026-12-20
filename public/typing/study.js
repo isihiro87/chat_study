@@ -300,11 +300,19 @@ function audioCtx(){
   try{ actx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ actx=null; }
   return actx;
 }
+// 音の準備が終わるまで待つ（起動中に鳴らすと、出だしが欠けて違う音に聞こえる）。0.3秒で見切る
+function audioReady(){
+  const ac=cfg.sound ? audioCtx() : null;
+  if(!ac || ac.state==='running') return Promise.resolve();
+  return Promise.race([ac.resume().catch(()=>{}), new Promise(r=>setTimeout(r, 300))]);
+}
+// 最初の操作で起こしておき、スタートを押したときには準備ができているようにする
+for(const ev of ['pointerdown','keydown']) window.addEventListener(ev, ()=>{ audioReady(); }, {once:true, capture:true});
 function beep(freq, dur, type, vol, delay){
   if(!cfg.sound) return;
   const ac=audioCtx(); if(!ac) return;
   if(ac.state==='suspended') ac.resume();
-  const t=ac.currentTime+(delay||0);
+  const t=ac.currentTime+0.015+(delay||0);   // 少し先に予約して、音の立ち上がりが欠けないようにする
   const o=ac.createOscillator(), g=ac.createGain();
   o.type=type||'square'; o.frequency.setValueAtTime(freq, t);
   g.gain.setValueAtTime(0.0001, t);
@@ -405,7 +413,16 @@ function starInfo(id, st){
 }
 function starMap(st){ const m={}; for(const id in TREASURES) m[id]=starInfo(id, st); return m; }
 const starsHtml = n => `<span class="stars" role="img" aria-label="★${n}つ"><b>${'★'.repeat(n)}</b>${'★'.repeat(3-n)}</span>`;
-const treasureImg = i => `<img class="tr${i.stars?'':' locked'}" src="art/${TREASURES[i.id][0]}.webp" alt="" width="60" height="60">`;
+// 5列×4行の宝物画像。単元の並び替えに依存しないよう絵の名前で位置を指定する。
+const TREASURE_SPRITES = 'scroll pyramid dogu pagoda kabuto kinkaku castle chochin steam kurofune gaslamp train gramophone radio plane crane book tower phone'.split(' ');
+function treasureImg({id, stars}){
+  const [key,name]=TREASURES[id];
+  if(stars<2) return '<img class="tr'+(stars?'':' locked')+'" src="art/'+key+'.webp" alt="'+(stars?name:'未獲得')+'" width="60" height="60">';
+  const index=TREASURE_SPRITES.indexOf(key);
+  const label=(stars===2?'銀の':'金の')+name;
+  const pos=(index%5)*25+'% '+Math.floor(index/5)*100/3+'%';
+  return '<span role="img" aria-label="'+label+'" title="'+label+'" class="tr tier-'+stars+'" style="background-position:'+pos+'"></span>';
+}
 // 結果画面：新しい★があればそれを、なければ次の★にいちばん近い時代を見せる
 function renderTreasure(before, after){
   const box=$('treasureBox'), moved=Object.values(after).filter(a=>a.done>before[a.id].done);
@@ -414,14 +431,14 @@ function renderTreasure(before, after){
   const gain=a=>a.stars-before[a.id].stars, left=a=>a.next-a.done;
   moved.sort((a,b)=>gain(b)-gain(a) || left(a)-left(b));
   const a=moved[0], isNew=gain(a)>0, name=TREASURES[a.id][1], others=moved.slice(1).filter(x=>gain(x)>0).length;
-  const t1 = !isNew ? SUBJECTS[a.id].name : before[a.id].stars===0 ? `「${name}」を手に入れた！` : a.stars===3 ? `${SUBJECTS[a.id].name}を全問クリア！` : '★がふえた！';
+  const t1 = !isNew ? SUBJECTS[a.id].name : a.stars===3 ? `全問クリア！「金の${name}」を手に入れた！` : a.stars===2 ? `「銀の${name}」に進化した！` : `「${name}」を手に入れた！`;
   // 次の★が遠いときも近い目標が見えるように、遊んでいる単元の残りを先に出す
   const m=/^part:([^:]+):(\d+)$/.exec(cfg.subjectId), part=m && m[1]===a.id && eraParts(a.id)[+m[2]];
   const ck=getStats().clearedKeys||{}, rest=part ? S.subject.q.filter(q=>!ck[qKey(q)]).length : 0;
   const star=`つぎの★まで ${left(a)}問`;
   const t2 = a.stars===3 ? 'この時代はカンペキ！' : rest ? `あと${rest}問で「${part.title}」クリア！（${star}）`
     : part ? `「${part.title}」をクリア！（${star}）` : `あと${left(a)}問で、つぎの★`;
-  box.className='panel treasure'+(isNew?' is-new':'');
+  box.className='panel treasure'+(isNew?' is-new':'')+(a.stars===2?' silver':'');
   box.innerHTML=treasureImg(a)+`<div class="tx"><div class="t1">${esc(t1)}</div>${starsHtml(a.stars)}
     <span class="st-bar"><span class="st-fill" style="width:${before[a.id].done/a.total*100}%"></span></span>
     <div class="t2">${esc(t2+(others?`（ほかにも★が${others}つ）`:''))}</div></div>`;
@@ -566,47 +583,8 @@ function buildSubjectGrid(){
   const weakCount=Object.values(st.weak||{}).filter(w=>weakNet(w)<0).length;
   const add=(label, fn)=>{ const b=document.createElement('button'); b.type='button'; b.className='btn'; b.textContent=label; b.addEventListener('click', fn); extra.appendChild(b); };
   if(weakCount) add(`にがてを復習（${weakCount}問）`, startWeakPractice);
-  buildMixPicker(st);
 }
 const MIX_KEY='cleared-mix';
-function buildMixPicker(st){
-  const ids=ERA_IDS().filter(id=>eraProgress(id,st).cleared);
-  const choices=$('mixChoices'), btn=$('mixStart');
-  $('mixCount').textContent='（'+ids.length+'時代）';
-  $('mixHelp').hidden=!!ids.length;
-  $('mixControls').hidden=!ids.length;
-  choices.replaceChildren();
-  if(!ids.length) return;
-  const inputs=ids.map(id=>{
-    const label=document.createElement('label'), box=document.createElement('input');
-    box.type='checkbox'; box.checked=true; box.value=id;
-    label.append(box,SUBJECTS[id].name);
-    choices.append(label);
-    return box;
-  });
-  const selection=()=>inputs.filter(box=>box.checked).map(box=>box.value);
-  function update(){
-    const selected=selection();
-    $('mixToggle').textContent=selected.length===ids.length?'選択を解除':'すべて選択';
-    btn.disabled=!selected.length;
-    const count=selected.reduce((n,id)=>n+SUBJECTS[id].q.length,0);
-    btn.textContent=count ? '選んだ範囲から '+Math.min(count,cfg.count)+'問 ▶' : '時代を選んでね';
-  }
-  choices.onchange=update;
-  $('mixToggle').onclick=()=>{
-    const check=selection().length!==ids.length;
-    inputs.forEach(box=>box.checked=check);
-    update();
-  };
-  btn.onclick=()=>{
-    const selected=selection();
-    if(!selected.length) return;
-    SUBJECTS[MIX_KEY]={name:'ランダム練習（'+selected.length+'時代）',mode:'kana',_mix:true, ids:selected,
-      q:selected.flatMap(id=>SUBJECTS[id].q)};
-    startGame(MIX_KEY);
-  };
-  update();
-}
 function renderPeriod(g, st){
   const root=$('subjectGrid'); root.innerHTML='';
   for(const id of g.ids) renderEra(root, id, st);
@@ -699,6 +677,7 @@ function physKey(e){ if(e.ctrlKey||e.metaKey||e.altKey) return ''; return CODE_C
 window.addEventListener('keydown', e=>{
   if(document.querySelector('.modal.show')) return;
   if(S.running){
+    if(e.target.closest?.('#siteHeader') && (e.key==='Enter'||e.code==='Space')) return;
     if(e.target.closest?.('button') && e.key==='Enter') return;
     if($('pauseDialog').open) return;
     if(e.key==='Escape') return;
@@ -744,7 +723,7 @@ function beginPlay(){
   $('startOverlay').style.display='none';
   window.scrollTo(0,0);
   Object.assign(S, {running:true, flow:currentFlow(), score:0, combo:0, maxCombo:0, cleared:0, correct:0, wrong:0,
-    hiddenClear:0, clearedItems:[], keyMisses:{}, cur:null, deckPos:0, skipped:0});
+    hiddenClear:0, clearedItems:[], keyMisses:{}, cur:null, deckPos:0});
   S.review.clear();
   $('homeBtn').textContent=S.flow===GAME_KEY?'← やめる':'Ⅱ 一時停止';
   $('studyActions').hidden=true;
@@ -760,25 +739,33 @@ function beginPlay(){
 }
 
 /* ---------- カウントダウン（3・2・1） ---------- */
-let countdownTimer=null;
+let countdownTimer=null, countdownRun=0;
 function pulse(el){ el.style.animation='none'; void el.offsetWidth; el.style.animation=''; }
 function runCountdown(done){
   const ov=$('countdownOverlay'), num=$('countNum');
-  clearInterval(countdownTimer);
-  // オーディオを先に起こしておく（最初の「3」の音の遅れを防ぐ）
-  try{ const ac=audioCtx(); if(ac && ac.state==='suspended') ac.resume(); }catch(e){}
+  clearTimeout(countdownTimer);
   let n=3;
-  num.className=''; ov.style.display='flex'; num.textContent=n; pulse(num); SFX.count();
-  countdownTimer=setInterval(()=>{
+  num.className=''; num.textContent=''; ov.style.display='flex';
+  const tick=()=>{
     n--;
-    if(n>0){ num.textContent=n; pulse(num); SFX.count(); }
-    else { clearInterval(countdownTimer); countdownTimer=null; ov.style.display='none'; SFX.go(); done(); }
-  }, 650);
+    if(n>0){ num.textContent=n; pulse(num); SFX.count(); countdownTimer=setTimeout(tick, 650); }
+    else { countdownTimer=null; ov.style.display='none'; SFX.go(); done(); }
+  };
+  // 「3」が実際に描かれてから数え始める（描画が遅れた回だけ「3」が短く見えるのを防ぐ）
+  const run=++countdownRun;
+  audioReady().then(()=>{
+    if(run!==countdownRun) return;
+    num.textContent=n; pulse(num); SFX.count();
+    let started=false;
+    const start=()=>{ if(started || run!==countdownRun) return; started=true; countdownTimer=setTimeout(tick, 650); };
+    requestAnimationFrame(()=>requestAnimationFrame(start));
+    setTimeout(start, 150);   // 描画の知らせが来ないときも、ここで数え始める
+  });
 }
 function clearRevealTimer(){ clearTimeout(S.revealTimeout); S.revealTimeout=null; }
 function clearPlayTimers(){
   clearRevealTimer();
-  clearInterval(countdownTimer); countdownTimer=null;
+  clearTimeout(countdownTimer); countdownTimer=null; countdownRun++;
   cancelAnimationFrame(G.raf); G.raf=0;
 }
 
@@ -824,9 +811,7 @@ function renderGuide(){
   const isKana = S.subject.mode==='kana';
   kana.style.display = isKana ? 'flex':'none';
   const revealed = c.revealed>0;
-  $('studyActions').hidden=false;
-  $('skipBtn').hidden=S.flow===GAME_KEY;
-  $('skipBtn').textContent=S.hide?'スキップ':'次へ';
+  $('studyActions').hidden=!S.hide;
   $('revealBtn').hidden=revealed;
   if(isKana){
     if(revealed) kana.innerHTML=`<span class="u">${esc(c.term)}</span>`;
@@ -959,6 +944,15 @@ function flashMiss(){
 /* =========================================================================
    終了・リザルト
    ========================================================================= */
+// 順番通りに進む。ホームの「つづきから」と違い、未出題の残りや過去の成績には左右されない。
+function followingUnit(id){
+  const seq=unitSequence();
+  let index=seq.indexOf(id);
+  if(index<0 && ERA_IDS().includes(id)){
+    seq.forEach((key,i)=>{ if(eraOfUnit(key)===id) index=i; });
+  }
+  return index<0 ? null : seq[index+1] || null;
+}
 let resNext=null;   // 主ボタンの動き
 function endGame(){
   S.running=false; clearPlayTimers();
@@ -979,7 +973,7 @@ function endGame(){
     : rate>=1 ? `${n}問ぜんぶ、答えを見ずにできた！` : `${n}問中 ${knew}問、答えを見ずにできた`;
   $('resLine').textContent = game ? `${S.cleared}問クリア（見ずに打てた ${knew}問） ・ 1分に${kpm}キー`
     : `スコア ${S.score} ・ 打ちまちがい ${S.wrong}回 ・ 1分に${kpm}キー`;
-  $('recallSummary').textContent=(game?'':'答えを見ずに '+Math.round(rate*100)+'% ・ ')+(total?'入力正確率 '+acc+'%':'入力なし')+(S.skipped?' ・ スキップ '+S.skipped+'問':'');
+  $('recallSummary').textContent=(game?'':'答えを見ずに '+Math.round(rate*100)+'% ・ ')+(total?'入力正確率 '+acc+'%':'入力なし');
   const unit=eraOfUnit(isWeak ? weakDrillOrigin : cfg.subjectId);
   const link=[...document.querySelectorAll('#units a')].find(a=>a.dataset.unit===unit);
   $('unitLink').hidden=!link || isWeak;
@@ -998,34 +992,53 @@ function endGame(){
   recordSession({
     subjectId:cfg.subjectId, eraName:S.subject.name, weakDrill:isWeak, perfect, perfectTier:perfect?tierForCount(param):null,
     mode: game?GAME_KEY:(S.flow==='test'?'count':'learn'), param,
-    score:S.score, rank, acc, kpm, skipped:S.skipped, recalled:knew, cleared:S.cleared, maxCombo:S.maxCombo, elapsed,
+    score:S.score, rank, acc, kpm, recalled:knew, cleared:S.cleared, maxCombo:S.maxCombo, elapsed,
     weakItems, clearedItems:S.clearedItems.slice(), keyMisses:Object.assign({}, S.keyMisses)
   });
   renderNewBadges();
   const newStar=renderTreasure(starsBefore, starMap(getStats()));
   $('resArt').src='art/'+(goal||rate>=1 ? 'haru-joy' : newStar ? 'noa-joy' : (game ? S.cleared>=5 : rate>=0.5) ? 'noa-guide' : 'haru-again')+'.webp';
 
-  // ---- 主ボタン：まちがいがあれば復習、なければ次へ ----
+  // 復習・続きの候補がある場合も次の単元に直接進める。
   lastSessionWeak=[...S.review.values()];
-  const pb=$('resPrimaryBtn');
+  const pb=$('resPrimaryBtn'), advance=$('nextUnitBtn');
+  const from=isWeak ? weakDrillOrigin : cfg.subjectId;
+  const regular=ERA_IDS().includes(eraOfUnit(from));
+  const following=game ? null : regular ? followingUnit(from) : nextUnitId(null,getStats());
+  const canContinue=regular && !unitDone(from,getStats());
+  advance.hidden=true;
+  advance.onclick=null;
+  const nextLabel=following ? '<span>次の単元へ →</span><small>'+esc(resolveSubject(following).name)+'</small>' : '';
+  const startNext=()=>startGame(following,{now:true});
   if(game){
     pb.textContent='もう一回';
-    resNext=()=>startGame(cfg.subjectId, {now:true});
-  } else if(lastSessionWeak.length){
-    pb.textContent=`復習する（${lastSessionWeak.length}問）`;
+    resNext=()=>startGame(cfg.subjectId,{now:true});
+  }else if(lastSessionWeak.length){
+    pb.textContent='復習する（'+lastSessionWeak.length+'問）';
     resNext=startSessionWeakPractice;
-  } else {
-    const from=isWeak ? weakDrillOrigin : cfg.subjectId, id=nextUnitId(from, getStats());
-    pb.textContent = id===from ? 'つづきの問題へ' : `つぎへ：${resolveSubject(id).name}`;
-    resNext=()=>startGame(id, {now:true});
+  }else if(canContinue){
+    pb.textContent='この単元の続きへ';
+    resNext=()=>startGame(from,{now:true});
+  }else if(following){
+    pb.innerHTML=nextLabel;
+    resNext=startNext;
+  }else{
+    pb.textContent='最後の単元までクリア！ 時代をえらぶ';
+    resNext=goHome;
   }
+  if(following && resNext!==startNext){
+    advance.hidden=false;
+    advance.innerHTML=nextLabel;
+    advance.onclick=startNext;
+  }
+  $('backBtn').hidden=resNext===goHome;
 
   // 年表タイムトラベルでは「もう一回」が主ボタンなので、横のボタンは復習にする（まちがいがなければ隠す）
   $('againBtn').textContent = game ? '見て打った用語を練習' : 'もう一回';
-  $('againBtn').style.display = (game && !lastSessionWeak.length) ? 'none' : '';
+  $('againBtn').hidden=game && !lastSessionWeak.length;
 
   // ---- ランキング：答えをかくして10問と、年表タイムトラベルが対象 ----
-  const rankable = game ? S.cleared>0 : (S.flow==='test' && !isWeak && !S.subject._mix && param===10 && n===10 && !S.skipped);
+  const rankable = game ? S.cleared>0 : (S.flow==='test' && !isWeak && !S.subject._mix && param===10 && n===10);
   lastResult = rankable ? { name:playerName(), score:S.score, subjectId:cfg.subjectId, era:S.subject.name, mode:game?GAME_KEY:'count', param, acc, kpm, rank } : null;
   const sb=$('submitScoreBtn');
   sb.style.display = (isWeak || S.subject._mix || (game && !rankable) || (!game && S.subject.q.length<10)) ? 'none' : ''; sb.disabled=false;
@@ -1063,21 +1076,17 @@ function resumeStudy(){
   S.startAt+=performance.now()-S.pauseAt;
   armRevealTimer(Math.max(0,S.revealAt-S.pauseAt));
 }
-function skipQuestion(){
-  if(!S.running || !S.cur || $('pauseDialog').open || S.flow===GAME_KEY) return;
-  clearRevealTimer();
-  S.combo=0;
-  if(S.hide){ S.skipped++; addReview(S.cur,'スキップ'); }
-  nextQuestion();
-}
 $('homeBtn').addEventListener('click', ()=>S.flow===GAME_KEY ? goHome() : pauseStudy());
 $('resumeBtn').addEventListener('click', resumeStudy);
 $('pauseDialog').addEventListener('cancel', e=>{ e.preventDefault(); resumeStudy(); });
 $('quitBtn').addEventListener('click', ()=>{ $('pauseDialog').close(); goHome(); });
-$('skipBtn').addEventListener('click', e=>{ e.currentTarget.blur(); skipQuestion(); });
 $('revealBtn').addEventListener('click', revealAnswer);
 document.addEventListener('visibilitychange', ()=>{ if(document.hidden) pauseStudy(); });
-$('readyBackBtn').addEventListener('click', goHome);
+$('siteHeader').addEventListener('click',e=>{
+  if(!e.target.closest('a') || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  goHome();
+});
 $('resPrimaryBtn').addEventListener('click', ()=>{ if(resNext) resNext(); });
 $('againBtn').addEventListener('click', ()=>{
   if(S.flow===GAME_KEY) startSessionWeakPractice();
@@ -1295,7 +1304,7 @@ function recordSession(res){
   // 実績の更新・新規解除の判定
   st.maxCombo = Math.max(st.maxCombo||0, res.maxCombo||0);
   if(res.rank==='S') st.gotS=true;
-  if(res.mode!==GAME_KEY && res.acc>=100 && res.cleared>0 && !res.skipped) st.gotPerfect=true;
+  if(res.mode!==GAME_KEY && res.acc>=100 && res.cleared>0) st.gotPerfect=true;
   if(res.weakDrill) st.didWeak=true;
   st.badges = st.badges||{};
   newBadges=[];
@@ -1303,7 +1312,7 @@ function recordSession(res){
   LS.set(STATS_KEY, st);
   const hist=LS.get(HIST_KEY, []);
   hist.unshift({date:new Date().toISOString(), subjectId:res.subjectId, eraName:res.eraName,
-                mode:res.mode, param:res.param, score:res.score, rank:res.rank, acc:res.acc, kpm:res.kpm, skipped:res.skipped, recalled:res.recalled, cleared:res.cleared});
+                mode:res.mode, param:res.param, score:res.score, rank:res.rank, acc:res.acc, kpm:res.kpm, recalled:res.recalled, cleared:res.cleared});
   LS.set(HIST_KEY, hist.slice(0,100));
   // クラウドにも保存（オンライン設定時のみ・失敗してもプレイには影響しない）
   syncPlayerToCloud();
@@ -1749,7 +1758,7 @@ function renderMyRankCats(){
   }).join('');
   loadBoard();
 }
-function openRecords(){ setStudyRoute('records'); renderRecords(); renderMyRankCats(); show('records'); }
+function openRecords(){ S.running=false; clearPlayTimers(); $('countdownOverlay').style.display='none'; setStudyRoute('records'); renderRecords(); renderMyRankCats(); show('records'); }
 function renderRecords(){
   const st=getStats();
   $('recName').textContent=playerName();
@@ -1806,7 +1815,6 @@ $('boardCatSel').addEventListener('change', e=>{
   loadBoard();
 });
 $('openRecordsBtn').addEventListener('click', openRecords);
-$('recHomeBtn').addEventListener('click', goHome);
 $('editNameBtn').addEventListener('click', ()=> openNameModal(()=>{ renderRecords(); }));
 $('soundBtn').addEventListener('click', toggleSound);
 $('weakDrillBtn').addEventListener('click', startWeakPractice);
@@ -1868,11 +1876,12 @@ function syncGuide(){
   $('termCount').textContent=S.subject.q.length+'問';
   heading.textContent=part?S.subject.name+'の用語一覧':guide.fullHeading;
   if(part){
-    list.innerHTML=S.subject.q.map(([,ans,term])=>{
+    list.innerHTML=S.subject.q.map(([ask,ans,term])=>{
       const roman=compileKana(ans).map(u=>u.disp).join('');
-      return '<li><b>'+esc(term||ans)+'</b><span>'+esc(ans)+'</span><span class="r">'+esc(roman)+'</span></li>';
+      return '<li><button type="button" class="term-question" aria-expanded="true">'+esc(ask)+'</button><div class="term-answer"><b>'+esc(term||ans)+'</b><span>'+esc(ans)+'</span><span class="r">'+esc(roman)+'</span></div></li>';
     }).join('');
   }else list.replaceWith(guide.fullList.cloneNode(true));
+  if($('toggleAnswers').getAttribute('aria-pressed')==='true') setAnswersHidden(true);
 }
 function setStudyRoute(id){
   const version=++routeVersion;
@@ -1947,11 +1956,13 @@ function restoreRoute(){
     }
     if(slug==='random'){
       const wanted=params.get('eras')?.split(',');
-      buildMixPicker(getStats());
-      const boxes=[...$('mixChoices').querySelectorAll('input')];
-      if(wanted) boxes.forEach(b=>b.checked=wanted.includes(units.get(b.value)));
-      if(boxes.some(b=>b.checked)){ $('mixStart').click(); return; }
-      goHome(); $('mixPanel').open=true; $('mixPanel').scrollIntoView(); return;
+      // 以前に保存したランダム練習のURLは引き続き使える。
+      const st=getStats();
+      const ids=ERA_IDS().filter(id=>eraProgress(id,st).cleared && (!wanted || wanted.includes(units.get(id))));
+      if(!ids.length) return goHome();
+      SUBJECTS[MIX_KEY]={name:'ランダム練習（'+ids.length+'時代）',mode:'kana',_mix:true,ids,
+        q:ids.flatMap(id=>SUBJECTS[id].q)};
+      return startGame(MIX_KEY);
     }
     if(units.has(id)){
       const part=params.get('part');
@@ -1967,7 +1978,20 @@ window.addEventListener('popstate',()=>{
   if(currentRoute===location.pathname+location.search) return;
   restoreRoute();
 });
+function maskAnswer(row,hidden){
+  row.querySelector('.term-question').setAttribute('aria-expanded',String(!hidden));
+  row.querySelector('.term-answer').setAttribute('aria-hidden',String(hidden));
+}
+function setAnswersHidden(hidden){
+  const btn=$('toggleAnswers');
+  btn.setAttribute('aria-pressed',String(hidden));
+  btn.textContent=hidden?'答えをすべて見る':'答えをかくす';
+  guide.querySelectorAll('.terms li').forEach(row=>maskAnswer(row,hidden));
+}
 guide.addEventListener('click',e=>{
+  const row=e.target.closest('.terms li');
+  if(row) maskAnswer(row,row.querySelector('.term-question').getAttribute('aria-expanded')==='true');
+  if(e.target.closest('#toggleAnswers')) setAnswersHidden($('toggleAnswers').getAttribute('aria-pressed')!=='true');
   if(e.target.closest('.play')) startGame(cfg.subjectId,{now:true});
 });
 /* ---------- 起動 ---------- */

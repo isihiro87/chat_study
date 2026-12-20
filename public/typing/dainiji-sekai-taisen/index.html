@@ -36,34 +36,38 @@ if(!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)){gtag('js',new 
   <span>出てくる用語をここで予習しよう！</span>
 </div>
 <p id="unitIntro">第二次世界大戦の始まりから、太平洋戦争、戦時下のくらし、終戦までの用語です。開戦から降伏までのできごとを、時間の流れにそって覚えましょう。</p>
-<ol class="terms">
-<li><b>ポーランド侵攻</b><span>ぽーらんどしんこう</span><span class="r">po-randoshinkou</span></li>
-<li><b>枢軸国</b><span>すうじくこく</span><span class="r">suujikukoku</span></li>
-<li><b>連合国</b><span>れんごうこく</span><span class="r">rengoukoku</span></li>
-<li><b>ホロコースト</b><span>ほろこーすと</span><span class="r">horoko-suto</span></li>
-<li><b>アウシュビッツ</b><span>あうしゅびっつ</span><span class="r">aushubittsu</span></li>
-<li><b>太平洋戦争</b><span>たいへいようせんそう</span><span class="r">taiheiyousensou</span></li>
-<li><b>真珠湾攻撃</b><span>しんじゅわんこうげき</span><span class="r">shinjuwankougeki</span></li>
-<li><b>東条英機</b><span>とうじょうひでき</span><span class="r">toujouhideki</span></li>
-<li><b>大東亜共栄圏</b><span>だいとうあきょうえいけん</span><span class="r">daitouakyoueikenn</span></li>
-<li><b>ミッドウェー海戦</b><span>みっどうぇーかいせん</span><span class="r">middowe-kaisenn</span></li>
-<li><b>ガダルカナル</b><span>がだるかなる</span><span class="r">gadarukanaru</span></li>
-<li><b>サイパン島</b><span>さいぱんとう</span><span class="r">saipantou</span></li>
-<li><b>沖縄戦</b><span>おきなわせん</span><span class="r">okinawasenn</span></li>
-<li><b>ひめゆり学徒隊</b><span>ひめゆりがくとたい</span><span class="r">himeyurigakutotai</span></li>
-<li><b>配給制</b><span>はいきゅうせい</span><span class="r">haikyuusei</span></li>
-<li><b>切符制</b><span>きっぷせい</span><span class="r">kippusei</span></li>
-<li><b>学徒出陣</b><span>がくとしゅつじん</span><span class="r">gakutoshutsujinn</span></li>
-<li><b>勤労動員</b><span>きんろうどういん</span><span class="r">kinroudouinn</span></li>
-<li><b>学童疎開</b><span>がくどうそかい</span><span class="r">gakudousokai</span></li>
-<li><b>創氏改名</b><span>そうしかいめい</span><span class="r">soushikaimei</span></li>
-<li><b>皇民化政策</b><span>こうみんかせいさく</span><span class="r">kouminkaseisaku</span></li>
-<li><b>ヤルタ会談</b><span>やるたかいだん</span><span class="r">yarutakaidann</span></li>
-<li><b>ポツダム宣言</b><span>ぽつだむせんげん</span><span class="r">potsudamusengenn</span></li>
-<li><b>広島原爆</b><span>ひろしまげんばく</span><span class="r">hiroshimagenbaku</span></li>
-<li><b>長崎原爆</b><span>ながさきげんばく</span><span class="r">nagasakigenbaku</span></li>
-<li><b>ソ連参戦</b><span>それんさんせん</span><span class="r">sorensansenn</span></li>
-<li><b>玉音放送</b><span>ぎょくおんほうそう</span><span class="r">gyokuonhousou</span></li>
+<div class="answer-tools">
+  <button id="toggleAnswers" type="button" class="btn" aria-controls="termList" aria-pressed="false">答えをかくす</button>
+  <span>問題を押すと、1問ずつ答えを確認できます</span>
+</div>
+<ol class="terms" id="termList">
+<li><button type="button" class="term-question" aria-expanded="true">1939年9月、ドイツが始めた軍事行動は？</button><div class="term-answer"><b>ポーランド侵攻</b><span>ぽーらんどしんこう</span><span class="r">po-randoshinkou</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">第二次世界大戦でドイツ・イタリア・日本など中心国は？</button><div class="term-answer"><b>枢軸国</b><span>すうじくこく</span><span class="r">suujikukoku</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">第二次世界大戦でアメリカ・イギリス・ソ連・中国など反枢軸国は？</button><div class="term-answer"><b>連合国</b><span>れんごうこく</span><span class="r">rengoukoku</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">ナチス・ドイツによるユダヤ人大量虐殺は？</button><div class="term-answer"><b>ホロコースト</b><span>ほろこーすと</span><span class="r">horoko-suto</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">ナチスが作った最大の強制収容所は？</button><div class="term-answer"><b>アウシュビッツ</b><span>あうしゅびっつ</span><span class="r">aushubittsu</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">1941〜45年に日本がアメリカ・イギリスなどと戦った戦争は？</button><div class="term-answer"><b>太平洋戦争</b><span>たいへいようせんそう</span><span class="r">taiheiyousensou</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">1941年12月8日、日本海軍がアメリカ海軍基地を奇襲した攻撃は？</button><div class="term-answer"><b>真珠湾攻撃</b><span>しんじゅわんこうげき</span><span class="r">shinjuwankougeki</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">真珠湾攻撃時の日本の首相は？</button><div class="term-answer"><b>東条英機</b><span>とうじょうひでき</span><span class="r">toujouhideki</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">日本がアジアを欧米から解放すると唱えた構想は？</button><div class="term-answer"><b>大東亜共栄圏</b><span>だいとうあきょうえいけん</span><span class="r">daitouakyoueikenn</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">1942年6月、日本海軍が大敗北を喫した海戦は？</button><div class="term-answer"><b>ミッドウェー海戦</b><span>みっどうぇーかいせん</span><span class="r">middowe-kaisenn</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">1942〜43年、日本軍が太平洋戦争で初めて撤退に追い込まれた南太平洋ソロモン諸島の島は？</button><div class="term-answer"><b>ガダルカナル</b><span>がだるかなる</span><span class="r">gadarukanaru</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">1944年に日本軍が失い、B-29による日本本土爆撃の拠点となった島は？</button><div class="term-answer"><b>サイパン島</b><span>さいぱんとう</span><span class="r">saipantou</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">1945年4〜6月、唯一日本本土で行われた地上戦は？</button><div class="term-answer"><b>沖縄戦</b><span>おきなわせん</span><span class="r">okinawasenn</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">沖縄戦で看護要員として動員された女子学生たちは？</button><div class="term-answer"><b>ひめゆり学徒隊</b><span>ひめゆりがくとたい</span><span class="r">himeyurigakutotai</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">戦時下に米・砂糖・衣料品などを国が割り当てた制度は？</button><div class="term-answer"><b>配給制</b><span>はいきゅうせい</span><span class="r">haikyuusei</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">衣料品や砂糖などを配給するために用いられたチケット制度は？</button><div class="term-answer"><b>切符制</b><span>きっぷせい</span><span class="r">kippusei</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">戦争末期、文系大学生らが繰り上げ卒業で出征したことは？</button><div class="term-answer"><b>学徒出陣</b><span>がくとしゅつじん</span><span class="r">gakutoshutsujinn</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">中学生や女学生も工場で働くようになったことは？</button><div class="term-answer"><b>勤労動員</b><span>きんろうどういん</span><span class="r">kinroudouinn</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">都市の小学生を空襲から守るため地方へ送ったことは？</button><div class="term-answer"><b>学童疎開</b><span>がくどうそかい</span><span class="r">gakudousokai</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">朝鮮人に日本式の姓名を名乗らせた政策は？</button><div class="term-answer"><b>創氏改名</b><span>そうしかいめい</span><span class="r">soushikaimei</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">朝鮮・台湾の人々に日本人化を強要した政策は？</button><div class="term-answer"><b>皇民化政策</b><span>こうみんかせいさく</span><span class="r">kouminkaseisaku</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">1945年2月、米英ソが戦後処理を話し合った会談は？</button><div class="term-answer"><b>ヤルタ会談</b><span>やるたかいだん</span><span class="r">yarutakaidann</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">1945年7月、米英中（後にソ連も）が日本に降伏を勧告した宣言は？</button><div class="term-answer"><b>ポツダム宣言</b><span>ぽつだむせんげん</span><span class="r">potsudamusengenn</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">1945年8月6日に原子爆弾が投下された都市は？</button><div class="term-answer"><b>広島原爆</b><span>ひろしまげんばく</span><span class="r">hiroshimagenbaku</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">1945年8月9日に原子爆弾が投下された都市は？</button><div class="term-answer"><b>長崎原爆</b><span>ながさきげんばく</span><span class="r">nagasakigenbaku</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">1945年8月8日に日ソ中立条約を破棄して日本に攻め込んだソ連の行動は？</button><div class="term-answer"><b>ソ連参戦</b><span>それんさんせん</span><span class="r">sorensansenn</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">昭和天皇が直接ラジオで国民に終戦を伝えた放送は？</button><div class="term-answer"><b>玉音放送</b><span>ぎょくおんほうそう</span><span class="r">gyokuonhousou</span></div></li>
 </ol>
 <button class="play btn primary" type="button">この範囲でタイピングを始める</button>
 <footer>© タイプでスタディ ・ <a href="privacy.html">プライバシーポリシー</a></footer>

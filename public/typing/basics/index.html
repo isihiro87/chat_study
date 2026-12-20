@@ -36,12 +36,16 @@ if(!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)){gtag('js',new 
   <span>出てくる用語をここで予習しよう！</span>
 </div>
 <p id="unitIntro">西暦・紀元前・世紀など、年表を読むときに使う用語を5問で確認します。まずは答えを見ながら打ち、次に答えをかくして挑戦しましょう。</p>
-<ol class="terms">
-<li><b>西暦</b><span>せいれき</span><span class="r">seireki</span></li>
-<li><b>紀元前</b><span>きげんぜん</span><span class="r">kigenzenn</span></li>
-<li><b>紀元後</b><span>きげんご</span><span class="r">kigengo</span></li>
-<li><b>世紀</b><span>せいき</span><span class="r">seiki</span></li>
-<li><b>干支</b><span>えと</span><span class="r">eto</span></li>
+<div class="answer-tools">
+  <button id="toggleAnswers" type="button" class="btn" aria-controls="termList" aria-pressed="false">答えをかくす</button>
+  <span>問題を押すと、1問ずつ答えを確認できます</span>
+</div>
+<ol class="terms" id="termList">
+<li><button type="button" class="term-question" aria-expanded="true">イエスが生まれたと考えられた年を基準にして年を表す方法を何という？</button><div class="term-answer"><b>西暦</b><span>せいれき</span><span class="r">seireki</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">西暦1年より前の時代を表す言い方は？</button><div class="term-answer"><b>紀元前</b><span>きげんぜん</span><span class="r">kigenzenn</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">西暦1年以後の時代を表す言い方は？</button><div class="term-answer"><b>紀元後</b><span>きげんご</span><span class="r">kigengo</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">100年を1つのまとまりとして数える表し方を何という？</button><div class="term-answer"><b>世紀</b><span>せいき</span><span class="r">seiki</span></div></li>
+<li><button type="button" class="term-question" aria-expanded="true">十干と十二支を組み合わせて年を表す方法を何という？</button><div class="term-answer"><b>干支</b><span>えと</span><span class="r">eto</span></div></li>
 </ol>
 <button class="play btn primary" type="button">この範囲でタイピングを始める</button>
 <footer>© タイプでスタディ ・ <a href="privacy.html">プライバシーポリシー</a></footer>
