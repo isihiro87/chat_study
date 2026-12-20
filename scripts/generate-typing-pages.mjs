@@ -151,7 +151,7 @@ ${GA}
 <main id="guide" data-unit="${page.id}">
 <header class="terms-head"><img src="art/book.webp" alt="" width="46" height="36"><h1 tabindex="-1">${esc(page.h)}の用語一覧</h1><span id="termCount">${count}問</span></header>
 <div class="preview-tip">
-  <img src="art/noa-guide.webp" alt="" width="76" height="96">
+  <img src="art/noa-down.webp" alt="" width="76" height="96">
   <span>出てくる用語をここで予習しよう！</span>
 </div>
 <p id="unitIntro">${esc(page.intro)}</p>
