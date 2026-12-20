@@ -1,4 +1,9 @@
 // deploy-bust: 2026-05-25 intro-merge
+import {
+  detectMubistaIntent,
+  hasRecentVideoNotice,
+  isVideoNoticeReaction,
+} from './videoNoticeCore';
 import * as functions from 'firebase-functions/v1';
 import type { messagingApi } from '@line/bot-sdk';
 import { makeLinkToken } from './mubistaSessionCore';
@@ -855,17 +860,6 @@ export const LIFF_UNITS_URL =
 const MUBISTA_BASE_URL =
   process.env.MUBISTA_URL ?? 'https://chatstudy.jp/mubista/';
 
-/** 「ムビスタ」「動画で学びたい」等、授業動画アプリを開きたい意図か。 */
-function isMubistaIntent(text: string): boolean {
-  const t = text.replace(/\s/g, '');
-  if (!t) return false;
-  // 「動画」単体は誤爆しやすいので「動画で/動画を/授業動画」等に限定。
-  return (
-    /ムビスタ|むびすた/.test(t) ||
-    /(授業|授業の)?動画(で|を|が|みたい|見たい|学び|学習)/.test(t)
-  );
-}
-
 /** ムビスタへの本人リンク（署名 link トークン付き）を作る。 */
 function buildMubistaLinkUrl(uid: string): string | null {
   const secret = process.env.MUBISTA_LINK_SECRET || '';
@@ -1147,7 +1141,8 @@ async function handleMessage(event: LineEvent): Promise<void> {
   }
 
   // 「ムビスタ」「動画で学びたい」等 → 授業動画アプリ「ムビスタ」への本人リンクを送る
-  if (isMubistaIntent(text)) {
+  const mubistaIntent = detectMubistaIntent(text);
+  if (mubistaIntent === 'explicit') {
     const uidForLink = buildUid(event);
     if (uidForLink) {
       await handleOpenMubista(uidForLink, replyToken);
@@ -1226,6 +1221,16 @@ async function handleMessage(event: LineEvent): Promise<void> {
       const { db } = await getDb();
       const snap = await db.doc(`users/${uid}`).get();
       userData = snap.data();
+
+      // 「動画が〜」「動画を〜」だけのあいまいな文は、ショートドラマの案内を
+      // 受け取った人ならその感想のことが多いので、ムビスタを返さず AI に任せる。
+      if (
+        mubistaIntent === 'vague' &&
+        !hasRecentVideoNotice(userData?.videoNotice, Date.now())
+      ) {
+        await handleOpenMubista(uid, replyToken);
+        return;
+      }
 
       // ここから先（ワーク採点・AI応答）は時間がかかるので「考え中…」を出す。
       // ⚠️ **代理対応中は出さない。** chat loading は**返信が届いた時点で消える**
@@ -1318,6 +1323,7 @@ async function handleMessage(event: LineEvent): Promise<void> {
       // 「再開」で配信を戻したい明確な意図があるため、8日ゲートをバイパスする。
       if (
         detectRestartIntent(text) &&
+        !isVideoNoticeReaction(text, userData?.videoNotice, Date.now()) &&
         // 24時間以内に「おかえり」を出していたら、もう出さずに AI へ流す。
         // （誤検知したときに同じ人へ延々と出し続けないための歯止め）
         !isRestartWelcomeOnCooldown(userData, new Date()) &&

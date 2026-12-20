@@ -246,6 +246,12 @@ export interface UserDoc {
   /** 配信を再開した日時 */
   deliveryResumedAt?: Timestamp;
 
+  /**
+   * ショートドラマの案内を送った記録（scripts/send-youtube-ab-test.ts が書く）。
+   * これがある人にだけ、AI が案内の中身を知った状態で返事をする。
+   */
+  videoNotice?: { sentAtMs: number };
+
   /** 最終回答日時。`onAnswerCreated` で更新される。 */
   lastAnsweredAt?: Timestamp;
 

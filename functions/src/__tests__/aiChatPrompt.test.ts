@@ -714,6 +714,84 @@ describe('一問一答: プロンプトの出し入れ（コスト最適化 2026
   });
 });
 
+describe('一問一答: ショートドラマの案内を受け取った人の文脈', () => {
+  const HOUR = 3600_000;
+  const at = (hoursAgo: number, bot: 'ichimon' | 'tsudumon' = 'ichimon') =>
+    buildSystemPrompt(
+      {
+        videoNotice: { sentAtMs: Date.now() - hoursAgo * HOUR },
+      } as never,
+      bot,
+      { promptText: 'おもしろかった！' }
+    );
+  const HEAD = '「ショートドラマ」の案内';
+
+  it('案内を受け取っていない人には入れない', () => {
+    expect(
+      buildSystemPrompt(undefined, 'ichimon', { promptText: '動画みたよ' })
+    ).not.toContain(HEAD);
+  });
+
+  it('3本の動画と冬休みの案内を載せる', () => {
+    for (const s of [
+      'xxo60VoRyxs',
+      'hzqNnmjYkoM',
+      'BVZyEzhWYgQ',
+      '冬休み',
+      'UC8wN9G_f_-ndSrKT1oYg_Zg',
+    ]) {
+      expect(at(1)).toContain(s);
+    }
+    // 案内から外した動画を話題にしない
+    expect(at(1)).not.toContain('頭いい奴');
+    expect(at(1)).not.toContain('田中くん');
+  });
+
+  it('48時間は最優先、その後は控えめ、14日を過ぎたら消える', () => {
+    expect(at(1)).toContain('送ったばかりの、とても大事な情報');
+    expect(at(72)).toContain(HEAD);
+    expect(at(72)).not.toContain('送ったばかりの');
+    expect(at(15 * 24)).not.toContain(HEAD);
+  });
+
+  it('つづもんBotには入れない', () => {
+    expect(at(1, 'tsudumon')).not.toContain(HEAD);
+  });
+});
+
+describe('一問一答: タイプでスタディの案内（2026-12 リニューアル）', () => {
+  const p = buildSystemPrompt(undefined, 'ichimon', {
+    promptText: 'タイピングのゲームってなに？',
+  });
+
+  it('いまの遊び方を載せる', () => {
+    for (const s of [
+      '年表タイムトラベル',
+      '西暦57年',
+      '宝物',
+      '全国ランキング',
+      'https://www.chatstudy.jp/typing/',
+    ]) {
+      expect(p).toContain(s);
+    }
+  });
+
+  it('スマホでも用語一覧は見られると案内し、古い説明を残さない', () => {
+    expect(p).toContain('時代別の用語一覧を見られる');
+    expect(p).not.toContain('スマホ・タブレットでは遊べない');
+    expect(p).not.toContain('モードは2つ');
+    expect(p).toContain('という名前は**いまは無い**');
+  });
+
+  it('ゲームの名前だけでも知識が入る', () => {
+    expect(
+      buildSystemPrompt(undefined, 'ichimon', {
+        promptText: 'タイムトラベルって何？',
+      })
+    ).toContain('タイプでスタディ');
+  });
+});
+
 describe('一問一答: 学習ノート（中1理科サイト）の案内', () => {
   const at = (promptText: string) =>
     buildSystemPrompt(undefined, 'ichimon', { promptText });
