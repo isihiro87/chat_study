@@ -431,6 +431,8 @@ body{padding-top:0}
 #siteHeader nav{display:flex;align-items:center;gap:4px;height:var(--header-height);width:min(100% - 36px,780px);margin:auto}
 #siteHeader a{display:flex;align-items:center;gap:8px;color:#1653b3;text-decoration:none;font-weight:800;white-space:nowrap}
 #siteHeader .brand{margin-right:auto;font-size:18px;letter-spacing:.02em}
+#siteHeader .brand-copy{display:grid;gap:2px;line-height:1.15}
+#siteHeader .brand-copy small{font-size:11px;letter-spacing:.06em;color:#506888}
 #siteHeader .btn{padding:8px 10px;font-size:13px;color:#415776;white-space:nowrap}
 #siteHeader .home-link{background:#e8f2ff;border-radius:12px;padding:9px 14px;gap:6px;font-size:14px}
 #siteHeader .home-link:hover{background:#d6e9ff}
@@ -445,6 +447,7 @@ body:has(#play.active:not(.ready)) #openRecordsBtn{display:none}
  #siteHeader{max-width:calc(100% + 24px);margin-bottom:10px}
  #siteHeader nav{width:calc(100% - 20px);gap:2px}
  #siteHeader .brand{font-size:14px;gap:5px;letter-spacing:0}
+ #siteHeader .brand-copy small{font-size:10px}
  #siteHeader img{width:26px;height:26px}
  #siteHeader .btn{font-size:12px;padding:8px 4px}
  #siteHeader .home-link{font-size:12px;padding:8px;gap:4px}
