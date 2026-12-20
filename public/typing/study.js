@@ -1,0 +1,1960 @@
+"use strict";
+/* =========================================================================
+   ローマ字入力エンジン（全問の打鍵可能性を検証済み）
+   ========================================================================= */
+/* @engine-start（単元ページの生成でも使う） */
+const BASE = {
+  'あ':['a'],'い':['i'],'う':['u','wu','whu'],'え':['e'],'お':['o'],
+  'か':['ka','ca'],'き':['ki'],'く':['ku','cu','qu'],'け':['ke'],'こ':['ko','co'],
+  'が':['ga'],'ぎ':['gi'],'ぐ':['gu'],'げ':['ge'],'ご':['go'],
+  'さ':['sa'],'し':['shi','si','ci'],'す':['su'],'せ':['se'],'そ':['so'],
+  'ざ':['za'],'じ':['ji','zi'],'ず':['zu'],'ぜ':['ze'],'ぞ':['zo'],
+  'た':['ta'],'ち':['chi','ti','ci'],'つ':['tsu','tu'],'て':['te'],'と':['to'],
+  'だ':['da'],'ぢ':['di','dzi'],'づ':['du','dzu'],'で':['de'],'ど':['do'],
+  'な':['na'],'に':['ni'],'ぬ':['nu'],'ね':['ne'],'の':['no'],
+  'は':['ha'],'ひ':['hi'],'ふ':['fu','hu'],'へ':['he'],'ほ':['ho'],
+  'ば':['ba'],'び':['bi'],'ぶ':['bu'],'べ':['be'],'ぼ':['bo'],
+  'ぱ':['pa'],'ぴ':['pi'],'ぷ':['pu'],'ぺ':['pe'],'ぽ':['po'],
+  'ま':['ma'],'み':['mi'],'む':['mu'],'め':['me'],'も':['mo'],
+  'や':['ya'],'ゆ':['yu'],'よ':['yo'],
+  'ら':['ra'],'り':['ri'],'る':['ru'],'れ':['re'],'ろ':['ro'],
+  'わ':['wa'],'を':['wo','o'],'ゔ':['vu'],
+  'ぁ':['la','xa'],'ぃ':['li','xi','lyi','xyi'],'ぅ':['lu','xu'],'ぇ':['le','xe','lye','xye'],'ぉ':['lo','xo'],
+  'ゃ':['lya','xya'],'ゅ':['lyu','xyu'],'ょ':['lyo','xyo'],'ゎ':['lwa','xwa'],
+};
+const YOUON_PREFIX = {
+  'き':['ky'],'ぎ':['gy'],'し':['sh','sy'],'じ':['j','jy','zy'],'ち':['ch','ty','cy'],
+  'ぢ':['dy'],'に':['ny'],'ひ':['hy'],'び':['by'],'ぴ':['py'],'み':['my'],'り':['ry'],
+  'ふ':['fy'],'ゔ':['vy'],
+};
+const SMALLY = {'ゃ':'a','ゅ':'u','ょ':'o'};
+const FOREIGN = {
+  'ふぁ':['fa'],'ふぃ':['fi'],'ふぇ':['fe'],'ふぉ':['fo'],'ふゅ':['fyu'],
+  'うぃ':['wi'],'うぇ':['we'],'うぉ':['who'],
+  'ゔぁ':['va'],'ゔぃ':['vi'],'ゔぇ':['ve'],'ゔぉ':['vo'],
+  'てぃ':['thi'],'てゅ':['thu'],'でぃ':['dhi'],'でゅ':['dhu'],
+  'とぅ':['twu'],'どぅ':['dwu'],'ぐぁ':['gwa'],'くぁ':['qa','kwa'],
+  'つぁ':['tsa'],'つぃ':['tsi'],'つぇ':['tse'],'つぉ':['tso'],
+  'いぇ':['ye'],'じぇ':['je','zye'],'ちぇ':['che','tye'],'しぇ':['she','sye'],
+};
+const SMALL_SET = new Set(['ぁ','ぃ','ぅ','ぇ','ぉ','ゃ','ゅ','ょ','ゎ']);
+const uniq = a => [...new Set(a)];
+
+function mergeRomans(k1,k2){
+  let out=[];
+  const key=k1+k2;
+  if(FOREIGN[key]) out.push(...FOREIGN[key]);
+  if(SMALLY[k2] && YOUON_PREFIX[k1]) for(const p of YOUON_PREFIX[k1]) out.push(p+SMALLY[k2]);
+  const a1=BASE[k1]||[], a2=BASE[k2]||[];
+  for(const a of a1) for(const b of a2) out.push(a+b);
+  return uniq(out);
+}
+const canMerge = (k1,k2) => SMALL_SET.has(k2) && !!BASE[k1];
+
+function compileKana(s){
+  const raw=[];
+  for(let i=0;i<s.length;i++){
+    const c=s[i], n=s[i+1];
+    if(c==='ー'){ raw.push({kind:'cho'}); continue; }
+    if(c==='っ'){ raw.push({kind:'sokuon'}); continue; }
+    if(c==='ん'){ raw.push({kind:'n'}); continue; }
+    if(n && canMerge(c,n)){ raw.push({kind:'kana',kana:c+n,romans:mergeRomans(c,n)}); i++; continue; }
+    raw.push({kind:'kana',kana:c,romans:(BASE[c]||[c]).slice()});
+  }
+  const units=[];
+  for(let i=0;i<raw.length;i++){
+    const t=raw[i], next=raw[i+1];
+    if(t.kind==='kana'){
+      units.push({kana:t.kana,romans:t.romans.slice(),disp:t.romans[0]});
+    } else if(t.kind==='cho'){
+      units.push({kana:'ー',romans:['-'],disp:'-'});
+    } else if(t.kind==='sokuon'){
+      let romans=['ltu','xtu','ltsu','xtsu'], disp='tsu';
+      if(next && next.kind==='kana'){
+        const heads=uniq(next.romans.map(r=>r[0]).filter(h=>/[a-z]/.test(h)));
+        const dbl=heads.filter(h=>!'aiueo'.includes(h));
+        if(dbl.length){ romans=uniq([...dbl,...romans]); disp=dbl[0]; }
+      }
+      units.push({kana:'っ',romans,disp});
+    } else if(t.kind==='n'){
+      let romans=['nn','xn'], allowSingle=false;
+      if(next && next.kind==='kana') allowSingle = next.romans.every(r=>!'aiueony'.includes(r[0]));
+      else if(next && next.kind==='sokuon') allowSingle=true;
+      if(allowSingle) romans=['nn','n','xn'];
+      units.push({kana:'ん',romans,disp: allowSingle?'n':'nn'});
+    }
+  }
+  return units;
+}
+function compileRaw(s){
+  return [...s].map(ch => ({kana:'',romans:[ch.toLowerCase()],disp:ch}));
+}
+function compileAnswer(ans, mode){ return mode==='kana' ? compileKana(ans) : compileRaw(ans); }
+
+/* @engine-end */
+
+// 1キー処理: {type:'progress'|'complete'|'carry'|'mistake', buf?}
+function feed(units, idx, buf, key){
+  key=key.toLowerCase();
+  const u=units[idx];
+  const t=buf+key;
+  if(u.romans.some(r=>r.startsWith(t)&&r.length>t.length)) return {type:'progress',buf:t};
+  if(u.romans.includes(t)) return {type:'complete'};
+  if(buf && u.romans.includes(buf)) return {type:'carry'};
+  return {type:'mistake'};
+}
+
+/* =========================================================================
+   科目データ構築（歴史: 時代ごと ＋ おまかせ全時代）
+   ========================================================================= */
+const SUBJECTS_ALL_KEY = 'all-history', PEOPLE_KEY = 'people';
+/* @people-start（単元ページの生成でも使う） */
+// 答えが人名の問題か。問いの終わり方で拾い、人名でないものを除く
+const PERSON_ASK=/(だれ|誰|人物は|将軍は|天皇は|上皇は|皇帝は|王は|女王は|僧は|武将は|武士は|家人は|画家は|作家は|歌人は|俳人は|仏師は|大名は|首相は|大統領は|学者は|者は|家は|人は|医師は|執権は|大臣は|軍人は|老中は)？?$/;
+const NOT_PERSON=new Set(['豪族','東国','郡司','中央集権国家','惣領','琵琶法師','馬借','行商人','問','土倉','酒屋','町衆','ローマ教皇','マゼランの船隊','北条氏','譜代大名','外様大名','両替商','資本家','県令','満州国']);
+function isPersonQuestion(q){ return PERSON_ASK.test(q[0]) && !NOT_PERSON.has(q[2]||q[1]); }
+/* @people-end */
+const SUBJECTS = Object.assign({}, window.HISTORY_SUBJECTS || {});
+// おまかせ（全時代ミックス）
+(function(){
+  if(!window.HISTORY_SUBJECTS) return;
+  const all=[];
+  for(const id in window.HISTORY_SUBJECTS) all.push(...window.HISTORY_SUBJECTS[id].q);
+  SUBJECTS[SUBJECTS_ALL_KEY] = {
+    name:'おまかせ（全時代）', tag:'ALL HISTORY', color:'#ffd34d', big:'全', mode:'kana',
+    hint:'', q:all, _all:true
+  };
+  SUBJECTS[PEOPLE_KEY] = { name:'歴史人物', tag:'PEOPLE', color:'#2f7df0', big:'人', mode:'kana', hint:'', q:all.filter(isPersonQuestion) };
+})();
+
+/* =========================================================================
+   単元の階層（時代区分・学年）— 教材に合わせて編集できます
+   ・ERA_META: 各時代を「時代区分(period)」と「学年(grade)」に対応づけ
+   ・グループ全体（例：古代ぜんぶ）をまとめて出題範囲にできる
+   ========================================================================= */
+const ERA_META = {
+  'history-basics':   {period:'古代', grade:'中1'},
+  'ancient-world':    {period:'古代', grade:'中1'},
+  'japanese-origins': {period:'古代', grade:'中1'},
+  'ancient-state':    {period:'古代', grade:'中1'},
+  'warrior-kamakura': {period:'中世', grade:'中1'},
+  'medieval-world':   {period:'中世', grade:'中1'},
+  'early-modern':     {period:'近世', grade:'中2'},
+  'edo-establishment':{period:'近世', grade:'中2'},
+  'modern-era':       {period:'近代', grade:'中2'},
+  'bakumatsu':        {period:'近代', grade:'中2'},
+  'meiji-early':      {period:'近代', grade:'中2'},
+  'meiji-late':       {period:'近代', grade:'中2'},
+  'ww1-japan':        {period:'近代', grade:'中3'},
+  'taisho-democracy': {period:'近代', grade:'中3'},
+  'showa-crisis':     {period:'近代', grade:'中3'},
+  'ww2-japan':        {period:'近代', grade:'中3'},
+  'postwar-japan':    {period:'現代', grade:'中3'},
+  'cold-war-era':     {period:'現代', grade:'中3'},
+  'modern-world':     {period:'現代', grade:'中3'},
+};
+const PERIOD_ORDER = ['古代','中世','近世','近代','現代'];
+const GRADE_ORDER  = ['中1','中2','中3'];
+const GROUP_COLOR = { '古代':'#c77d3a','中世':'#3a8fc7','近世':'#7d5fc7','近代':'#1aa861','現代':'#e5894d',
+                      '中1':'#2f7df0','中2':'#1aa861','中3':'#e5484d' };
+const GROUP_BIG   = { '古代':'古','中世':'中','近世':'近','近代':'代','現代':'今',
+                      '中1':'1','中2':'2','中3':'3' };
+
+// 年表タイムトラベルの駅。[始まりの年, 短い名前, 時代名, {単元ID:[節番号]（省略＝全部）}]
+// 世界史の単元は年表の順に並べにくいので、ここには入れない（大正・昭和・戦後の単元に含まれるものは出る）
+const STATIONS=[
+  [57,  '弥生','弥生・古墳時代', {'japanese-origins':[1,2]}],
+  [593, '飛鳥','飛鳥時代',       {'ancient-state':[5,6]}],
+  [710, '奈良','奈良時代',       {'ancient-state':[0,3,7]}],
+  [794, '平安','平安時代',       {'ancient-state':[1,2,4], 'warrior-kamakura':[0,4]}],
+  [1185,'鎌倉','鎌倉時代',       {'warrior-kamakura':[1,2,3], 'medieval-world':[3,4]}],
+  [1338,'室町','室町時代',       {'medieval-world':[0,1,2,5,6,7]}],
+  [1573,'桃山','安土桃山時代',   {'early-modern':[2,3,4,5]}],
+  [1603,'江戸','江戸時代',       {'edo-establishment':null}],
+  [1853,'幕末','幕末',           {'bakumatsu':null}],
+  [1868,'明治','明治時代',       {'meiji-early':null, 'meiji-late':null}],
+  [1912,'大正','大正時代',       {'ww1-japan':null, 'taisho-democracy':null}],
+  [1926,'昭和','昭和時代',       {'showa-crisis':null, 'ww2-japan':null}],
+  [1945,'戦後','戦後',           {'postwar-japan':null, 'cold-war-era':null}],
+  [1989,'平成','平成',           {'modern-world':null}],
+  [2019,'令和','令和',           {}],   // ゴール
+];
+const GAME_KEY='nenpyo', GOAL_YEAR=2019;
+const localGame=location.protocol==='file:' || ['localhost','127.0.0.1','[::1]'].includes(location.hostname);
+document.getElementById('gameBtn').hidden=!localGame;
+document.getElementById('gameHelp').hidden=!localGame;
+const stationQuestions = localGame && window.HISTORY_SUBJECTS ? STATIONS.map(([,,,src])=>Object.entries(src).flatMap(([id,secs])=>{
+  const s=window.HISTORY_SUBJECTS[id]; let pos=0;
+  return s.sections.flatMap(([,n],i)=>{ const q=s.q.slice(pos, pos+=n); return !secs||secs.includes(i) ? q : []; });
+}).filter(q=>q[1].length<=9)) : [];   // 長すぎる答えは、運の差になるので出さない
+if(localGame) SUBJECTS[GAME_KEY]={ name:'年表タイムトラベル', tag:'NENPYO', color:'#f0a020', big:'年', mode:'kana', hint:'', _game:true, q:stationQuestions.flat() };
+// 記録の見せかた：年表は「1603年」、ゴールしたら「令和 のこり9秒」（点数はゴールの年＋のこり秒数）
+function scoreText(mode, score){
+  if(mode!==GAME_KEY) return String(score);
+  return score<GOAL_YEAR ? score+'年' : '令和 のこり'+(score-GOAL_YEAR)+'秒';
+}
+
+function eraIdsInOrder(){ return Object.keys(window.HISTORY_SUBJECTS||{}); }
+// 現在の分け方(period/grade)で、グループ→配下の時代ID配列 を返す
+function groupsFor(mode){
+  const order = mode==='grade' ? GRADE_ORDER : PERIOD_ORDER;
+  const key   = mode==='grade' ? 'grade' : 'period';
+  const map={};
+  for(const id of eraIdsInOrder()){
+    const meta=ERA_META[id]; const g = meta ? meta[key] : 'その他';
+    (map[g] || (map[g]=[])).push(id);
+  }
+  const known = order.filter(k=>map[k]&&map[k].length).map(k=>({name:k, ids:map[k]}));
+  if(map['その他']) known.push({name:'その他', ids:map['その他']});
+  return known;
+}
+/* ---------- にがて練習（記録の苦手問題から動的に出題） ---------- */
+function dueItems(st){
+  const today=todayStr();
+  return Object.values(st.weak||{}).filter(w=>weakNet(w)<0 && (!w.dueDate || w.dueDate<=today))
+    .sort((a,b)=>(a.dueDate||'').localeCompare(b.dueDate||'') || weakNet(a)-weakNet(b));
+}
+function buildWeakSubject(limit, dueOnly=false){
+  if(typeof getStats!=='function') return null;
+  const st=getStats();
+  const weak=dueOnly ? dueItems(st) : Object.values(st.weak||{}).filter(w=>weakNet(w)<0).sort((a,b)=>weakNet(a)-weakNet(b)).slice(0, limit||20);
+  if(!weak.length) return null;
+  const q=weak.map(w=>[w.ask, w.ans, w.term||w.ans]);
+  SUBJECTS[WEAK_KEY]={ name:dueOnly?'今日の復習':'にがて練習', _due:dueOnly, tag:'WEAK DRILL', color:'#e5484d', big:'弱',
+    mode:'kana', hint:'まちがえやすい問題を集中練習！', q, _weak:true };
+  return SUBJECTS[WEAK_KEY];
+}
+// 苦手集中モードの「全部をもう一度」で戻る、元の単元（全問の出題対象）
+let weakDrillOrigin=null;
+function startWeakPractice(){
+  if(!buildWeakSubject(20)) return;
+  weakDrillOrigin = lastUnitId();
+  startGame(WEAK_KEY);
+}
+// リザルトの「にがてを集中練習」：その回にまちがえた問題だけを出題
+let lastSessionWeak=[];
+function startSessionWeakPractice(){
+  if(!lastSessionWeak.length) return;
+  // 直前が通常プレイなら、その単元を復習後のもどり先として覚える
+  if(S.subject && S.subject._game) weakDrillOrigin = lastUnitId();
+  else if(!(S.subject && S.subject._weak)) weakDrillOrigin = cfg.subjectId;
+  SUBJECTS[WEAK_KEY]={ name:'今回の復習', tag:'WEAK DRILL', color:'#e5484d', big:'弱',
+    mode:'kana', hint:'', q:lastSessionWeak.map(w=>[w.ask, w.ans, w.term||w.ans]), _weak:true };
+  startGame(WEAK_KEY, {now:true});
+}
+
+/* =========================================================================
+   ゲーム状態・定数
+   ========================================================================= */
+const cfg = { count:10, flow:'auto', sound:true, keyboard:false, subjectId:null };
+const S = {
+  running:false, subject:null, forceTest:false, flow:'auto', hide:false, deck:[], deckPos:0, testTotal:0,
+  score:0, combo:0, maxCombo:0, cleared:0, correct:0, wrong:0, hiddenClear:0,
+  cur:null, review:new Map(), clearedItems:[], keyMisses:{},
+  startAt:0, revealTimeout:null,
+};
+const $ = id => document.getElementById(id);
+const screens = { title:$('title'), play:$('play'), result:$('result'), records:$('records') };
+function show(name){
+  if(document.activeElement) document.activeElement.blur();   // 前の画面のボタンに Enter が効かないように
+  for(const k in screens) screens[k].classList.toggle('active', k===name);
+  window.scrollTo(0,0);
+}
+
+/* ---------- 設定（スタート確認の「設定を変える」だけに置く） ---------- */
+function bindChips(rowId, cb){
+  $(rowId).querySelectorAll('.chip').forEach(c=>c.addEventListener('click', e=>{
+    cb(c); saveCfg(); applyCfgToUI();
+    if(e.detail) c.blur();   // マウスで選んだあとは、Enter ですぐ始められるように
+  }));
+}
+bindChips('countRow', c=>{ cfg.count=+c.dataset.count; });
+bindChips('flowRow', c=>{ cfg.flow=c.dataset.flow; S.forceTest=false; });
+bindChips('kbRow', c=>{ cfg.keyboard = c.dataset.kb==='1'; });
+
+const ALLQ=99999;   // 「全問」を表す問題数
+function saveCfg(){ LS.set(CFG_KEY, {count:cfg.count, flow:cfg.flow, sound:cfg.sound, keyboard:cfg.keyboard}); }
+function loadCfg(){
+  const c=LS.get(CFG_KEY, {})||{};
+  if(c.count===ALLQ) cfg.count=ALLQ;                       // 旧設定の5問・20問は10問に
+  cfg.flow = (c.flow==='test' || (!c.flow && c.hide)) ? 'test' : 'auto';   // 旧「テストモード」は引きつぐ
+  if(typeof c.sound==='boolean') cfg.sound=c.sound;
+  if(typeof c.keyboard==='boolean') cfg.keyboard=c.keyboard;
+}
+function setChipPressed(rowId, attr, val){
+  $(rowId).querySelectorAll('.chip').forEach(x=> x.setAttribute('aria-pressed', String(x.dataset[attr]===String(val))));
+}
+function applyCfgToUI(){
+  setChipPressed('countRow','count', S.forceTest?10:cfg.count);
+  setChipPressed('flowRow','flow', S.forceTest?'test':cfg.flow);
+  setChipPressed('kbRow','kb', cfg.keyboard?'1':'0');
+  updateSoundBtn();
+  applyKbGuide();
+  updateReadyText();
+}
+
+/* ---------- 効果音（WebAudio・軽量シンセ） ---------- */
+let actx=null;
+function audioCtx(){
+  if(actx) return actx;
+  try{ actx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ actx=null; }
+  return actx;
+}
+function beep(freq, dur, type, vol, delay){
+  if(!cfg.sound) return;
+  const ac=audioCtx(); if(!ac) return;
+  if(ac.state==='suspended') ac.resume();
+  const t=ac.currentTime+(delay||0);
+  const o=ac.createOscillator(), g=ac.createGain();
+  o.type=type||'square'; o.frequency.setValueAtTime(freq, t);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(vol||0.06, t+0.006);
+  g.gain.exponentialRampToValueAtTime(0.0001, t+(dur||0.08));
+  o.connect(g); g.connect(ac.destination);
+  o.start(t); o.stop(t+(dur||0.08)+0.03);
+}
+const SFX = {
+  key()   { beep(880, 0.035, 'square', 0.035); },
+  clear() { beep(660,0.08,'triangle',0.08); beep(990,0.10,'triangle',0.08,0.05); },
+  bonus() { beep(880,0.07,'triangle',0.09); beep(1320,0.10,'triangle',0.09,0.06); beep(1760,0.12,'triangle',0.08,0.12); },
+  combo() { beep(1175,0.09,'triangle',0.07); },
+  miss()  { beep(150,0.13,'sawtooth',0.05); },
+  count() { beep(523,0.12,'sine',0.10); },
+  go()    { beep(1047,0.28,'sine',0.12); },
+  timeup(){ beep(392,0.18,'sawtooth',0.09); beep(294,0.30,'sawtooth',0.09,0.16); },
+};
+function updateSoundBtn(){
+  const b=$('soundBtn'); if(!b) return;
+  b.setAttribute('aria-pressed', String(!!cfg.sound));
+  b.textContent = cfg.sound ? '🔊 音' : '🔇 音';
+}
+function toggleSound(){ cfg.sound=!cfg.sound; saveCfg(); updateSoundBtn(); if(cfg.sound) SFX.go(); }
+
+/* ---------- 運指ガイド（オンスクリーンキーボード／タッチタイピング） ---------- */
+const KB_ROWS=[
+  ['q','w','e','r','t','y','u','i','o','p'],
+  ['a','s','d','f','g','h','j','k','l'],
+  ['z','x','c','v','b','n','m'],
+];
+const KEY_FINGER={ q:0,a:0,z:0, w:1,s:1,x:1, e:2,d:2,c:2, r:3,f:3,v:3,t:3,g:3,b:3,
+  y:4,h:4,n:4,u:4,j:4,m:4, i:5,k:5, o:6,l:6, p:7 };
+const FINGER_NAME=['左手 こ指','左手 くすり指','左手 中指','左手 ひとさし指','右手 ひとさし指','右手 中指','右手 くすり指','右手 こ指'];
+const HOME_KEYS=new Set(['a','s','d','f','j','k','l']);
+const keyEls={};
+function buildKeyboard(){
+  const g=$('kbGuide'); if(!g) return;
+  g.innerHTML='';
+  for(const row of KB_ROWS){
+    const r=document.createElement('div'); r.className='krow';
+    for(const k of row){
+      const el=document.createElement('div');
+      el.className='key f'+KEY_FINGER[k]+(HOME_KEYS.has(k)?' home':'');
+      el.textContent=k; keyEls[k]=el; r.appendChild(el);
+    }
+    g.appendChild(r);
+  }
+  const fh=document.createElement('div'); fh.className='fingerhint'; fh.id='fingerHint'; g.appendChild(fh);
+}
+function highlightKey(ch){
+  for(const k in keyEls) keyEls[k].classList.remove('next');
+  const fh=$('fingerHint');
+  if(ch && keyEls[ch]){
+    keyEls[ch].classList.add('next');
+    if(fh) fh.innerHTML = `つぎは <b>${ch.toUpperCase()}</b>（${FINGER_NAME[KEY_FINGER[ch]]}）`;
+  } else if(fh){ fh.textContent=''; }
+}
+function nextExpectedKey(){
+  const c=S.cur; if(!c || c.idx>=c.units.length) return '';
+  const u=c.units[c.idx];
+  const cand=u.romans.find(r=>r.startsWith(c.buf)) || u.disp;
+  return (cand[c.buf.length]||'').toLowerCase();
+}
+function applyKbGuide(){
+  $('kbGuide').style.display = cfg.keyboard ? '' : 'none';
+}
+
+/* ---------- 単元の進みぐあい ---------- */
+const qKey = q => q[0]+'\u0001'+q[1];
+const _eraKeyCache={};
+function eraKeys(id){
+  if(_eraKeyCache[id]) return _eraKeyCache[id];
+  const s=window.HISTORY_SUBJECTS[id];
+  return (_eraKeyCache[id] = s ? s.q.map(qKey) : []);
+}
+const ERA_IDS = ()=>Object.keys(window.HISTORY_SUBJECTS||{});
+function eraProgress(id, st){
+  const keys=eraKeys(id), total=keys.length, ck=(st&&st.clearedKeys)||{};
+  let done=0; for(const k of keys) if(ck[k]) done++;
+  return { done, total, pct: total?Math.round(done/total*100):0, cleared: total>0 && done>=total };
+}
+/* ---------- 宝物と★ ----------
+   答えを見ずにできた用語がふえると★がつく。1つめで宝物が手に入る。
+   1つめは10問（＝1回ぶん）までに必ず届くようにして、最初の1回でごほうびが出る */
+const TREASURES={
+  'history-basics':['scroll','年表の巻物'], 'ancient-world':['pyramid','ピラミッド'], 'japanese-origins':['dogu','土偶'],
+  'ancient-state':['pagoda','五重塔'], 'warrior-kamakura':['kabuto','武士のかぶと'], 'medieval-world':['kinkaku','金閣'],
+  'early-modern':['castle','お城'], 'edo-establishment':['chochin','江戸のちょうちん'], 'modern-era':['steam','蒸気機関'],
+  'bakumatsu':['kurofune','黒船'], 'meiji-early':['gaslamp','ガス灯'], 'meiji-late':['train','蒸気機関車'],
+  'ww1-japan':['plane','飛行機'], 'taisho-democracy':['gramophone','蓄音機'], 'showa-crisis':['radio','ラジオ'],
+  'ww2-japan':['crane','折り鶴'], 'postwar-japan':['book','憲法の本'], 'cold-war-era':['tower','東京タワー'], 'modern-world':['phone','携帯電話'],
+};
+function starGoals(total){ return [Math.min(10, Math.ceil(total/3)), Math.ceil(total*2/3), total]; }
+function starInfo(id, st){
+  const {done,total}=eraProgress(id, st), goals=starGoals(total), stars=goals.filter(g=>done>=g).length;
+  return {id, done, total, stars, next: stars<3 ? goals[stars] : total};
+}
+function starMap(st){ const m={}; for(const id in TREASURES) m[id]=starInfo(id, st); return m; }
+const starsHtml = n => `<span class="stars" role="img" aria-label="★${n}つ"><b>${'★'.repeat(n)}</b>${'★'.repeat(3-n)}</span>`;
+const treasureImg = i => `<img class="tr${i.stars?'':' locked'}" src="art/${TREASURES[i.id][0]}.webp" alt="" width="60" height="60">`;
+// 結果画面：新しい★があればそれを、なければ次の★にいちばん近い時代を見せる
+function renderTreasure(before, after){
+  const box=$('treasureBox'), moved=Object.values(after).filter(a=>a.done>before[a.id].done);
+  box.style.display = moved.length ? '' : 'none';
+  if(!moved.length) return false;
+  const gain=a=>a.stars-before[a.id].stars, left=a=>a.next-a.done;
+  moved.sort((a,b)=>gain(b)-gain(a) || left(a)-left(b));
+  const a=moved[0], isNew=gain(a)>0, name=TREASURES[a.id][1], others=moved.slice(1).filter(x=>gain(x)>0).length;
+  const t1 = !isNew ? SUBJECTS[a.id].name : before[a.id].stars===0 ? `「${name}」を手に入れた！` : a.stars===3 ? `${SUBJECTS[a.id].name}を全問クリア！` : '★がふえた！';
+  // 次の★が遠いときも近い目標が見えるように、遊んでいる単元の残りを先に出す
+  const m=/^part:([^:]+):(\d+)$/.exec(cfg.subjectId), part=m && m[1]===a.id && eraParts(a.id)[+m[2]];
+  const ck=getStats().clearedKeys||{}, rest=part ? S.subject.q.filter(q=>!ck[qKey(q)]).length : 0;
+  const star=`つぎの★まで ${left(a)}問`;
+  const t2 = a.stars===3 ? 'この時代はカンペキ！' : rest ? `あと${rest}問で「${part.title}」クリア！（${star}）`
+    : part ? `「${part.title}」をクリア！（${star}）` : `あと${left(a)}問で、つぎの★`;
+  box.className='panel treasure'+(isNew?' is-new':'');
+  box.innerHTML=treasureImg(a)+`<div class="tx"><div class="t1">${esc(t1)}</div>${starsHtml(a.stars)}
+    <span class="st-bar"><span class="st-fill" style="width:${before[a.id].done/a.total*100}%"></span></span>
+    <div class="t2">${esc(t2+(others?`（ほかにも★が${others}つ）`:''))}</div></div>`;
+  setTimeout(()=>{ const f=box.querySelector('.st-fill'); if(f) f.style.width=a.done/a.total*100+'%'; }, 120);
+  return isNew;
+}
+function tierForCount(count){ return count>=ALLQ?'all':(count===10?'10':null); }
+function partCleared(eraId, part, st){
+  const ck=(st&&st.clearedKeys)||{}, keys=eraKeys(eraId);
+  for(let i=part.from;i<part.to;i++){ if(!ck[keys[i]]) return false; }
+  return true;
+}
+
+/* ---------- パート分割（内容＝セクション単位。最初以外は10〜30問が原則） ---------- */
+const PART_MIN = 10, PART_MAX = 30, PART_TOL = 3;   // 下限/上限/許容誤差（数問）
+const CIRCLED = ['①','②','③','④','⑤','⑥','⑦','⑧','⑨','⑩','⑪','⑫','⑬','⑭'];
+function circled(i){ return CIRCLED[i] || ('('+(i+1)+')'); }
+function partKeyOf(eraId, idx){ return 'part:'+eraId+':'+idx; }
+function eraParts(eraId){
+  const s=window.HISTORY_SUBJECTS[eraId]; if(!s) return [];
+  const secs=s.sections;
+  if(!secs || !secs.length){
+    // セクション情報が無い時のフォールバック（均等割り）
+    const n=s.q.length; if(n<=PART_MAX) return [];
+    const count=Math.ceil(n/PART_MAX), base=Math.floor(n/count), rem=n%count;
+    const out=[]; let a=0;
+    for(let i=0;i<count;i++){ const sz=base+(i<rem?1:0); out.push({idx:i, from:a, to:a+sz, title:'パート'+(i+1)}); a+=sz; }
+    return out;
+  }
+  // セクションを範囲に展開
+  let pos=0; const S=secs.map(arr=>{ const r={name:arr[0], from:pos, to:pos+arr[1], cnt:arr[1]}; pos+=arr[1]; return r; });
+  // 小さいセクションだけ後続と結合し、各かたまりを10〜30問に寄せる（内容の区切りは保つ）
+  const groups=[]; let i=0;
+  while(i<S.length){
+    const g=[S[i]]; let cnt=S[i].cnt; i++;
+    while(cnt<PART_MIN && i<S.length && cnt+S[i].cnt<=PART_MAX+PART_TOL){ g.push(S[i]); cnt+=S[i].cnt; i++; }
+    groups.push(g);
+  }
+  // 末尾が小さすぎる場合は直前に寄せる（先頭は小さくてもよい）
+  const sum=g=>g.reduce((n,x)=>n+x.cnt,0);
+  if(groups.length>=2){
+    const last=groups[groups.length-1], prev=groups[groups.length-2];
+    if(sum(last)<PART_MIN && sum(prev)+sum(last)<=PART_MAX+PART_TOL){ prev.push.apply(prev,last); groups.pop(); }
+  }
+  if(groups.length<=1) return [];   // 1かたまり＝分割不要（時代まるごと）
+  return groups.map((g,idx)=>({
+    idx, from:g[0].from, to:g[g.length-1].to, count:sum(g),
+    title: g.length===1 ? g[0].name : (g[0].name+'〜'+g[g.length-1].name)
+  }));
+}
+function buildPartSubject(eraId, part){
+  const s=window.HISTORY_SUBJECTS[eraId];
+  const key=partKeyOf(eraId, part.idx);
+  SUBJECTS[key]={ name:s.name+' '+circled(part.idx)+'：'+part.title,
+    tag:s.tag+' '+(part.idx+1), color:s.color, big:s.big, mode:'kana',
+    hint:esc(part.title)+'を集中練習！', q:s.q.slice(part.from, part.to), _part:true };
+  return key;
+}
+function startPart(eraId, part){ startGame(buildPartSubject(eraId, part)); }
+
+/* ---------- 単元IDの解決と「つぎの単元」 ---------- */
+// 'part:時代ID:番号' は必要になったときに作る
+function resolveSubject(id){
+  if(!id) return null;
+  if(Object.prototype.hasOwnProperty.call(SUBJECTS, id)) return SUBJECTS[id];
+  const m=/^part:([^:]+):(\d+)$/.exec(id);
+  if(m && Object.prototype.hasOwnProperty.call(window.HISTORY_SUBJECTS, m[1])){
+    const part=eraParts(m[1])[+m[2]];
+    if(part) return SUBJECTS[buildPartSubject(m[1], part)];
+  }
+  return null;
+}
+function unitDone(id, st){
+  const s=resolveSubject(id), ck=st.clearedKeys||{};
+  return !!s && s.q.every(q=>ck[qKey(q)]);
+}
+function unitSequence(){
+  const out=[];
+  for(const id of ERA_IDS()){
+    const parts=eraParts(id);
+    if(parts.length) parts.forEach(p=>out.push(partKeyOf(id, p.idx))); else out.push(id);
+  }
+  return out;
+}
+// まだ残りがあれば同じ単元、終わっていれば次の単元
+function nextUnitId(cur, st){
+  const s=resolveSubject(cur);
+  if(s && !s._weak && !s._all && !s._mix && !unitDone(cur, st)) return cur;
+  const seq=unitSequence();
+  let i=seq.indexOf(cur);
+  if(i<0 && s) seq.forEach((id,n)=>{ if(id.startsWith('part:'+cur+':')) i=n; });   // 時代まるごと→その最後のパート
+  for(let k=1;k<=seq.length;k++){ const id=seq[(i+k)%seq.length]; if(!unitDone(id, st)) return id; }
+  return seq[0];
+}
+function eraOfUnit(id){ const m=/^part:([^:]+):/.exec(id||''); return m ? m[1] : id; }
+function lastUnitId(){
+  const h=LS.get(HIST_KEY, []).find(e=>{ const s=resolveSubject(e.subjectId); return s && !s._weak && !s._game && !s._all && !s._mix; });
+  return h ? h.subjectId : null;
+}
+
+/* ---------- トップ：すぐはじめる・時代タブ・単元 ---------- */
+let curPeriod=null;
+function buildSubjectGrid(){
+  if(!window.HISTORY_SUBJECTS) return;   // データ未読込時はエラー表示を残す
+  const st=getStats(), last=lastUnitId(), quick=nextUnitId(last, st);
+  $('quickStartMain').textContent = last ? '▶ つづきから' : '▶ すぐはじめる';
+  const selected=resolveSubject(quick);
+  $('quickStartSub').textContent = selected.name+' ・ '+Math.min(cfg.count,selected.q.length)+'問';
+  $('quickStartBtn').onclick=()=>startGame(quick);
+
+  const due=dueItems(st);
+  $('dueBtn').hidden=!due.length;
+  $('dueBtn').textContent='今日の復習 ・ '+due.length+'問';
+  $('dueBtn').onclick=()=>{
+    if(!buildWeakSubject(null,true)){ buildSubjectGrid(); return; }
+    weakDrillOrigin=lastUnitId();
+    startGame(WEAK_KEY);
+  };
+  const best=((st.byEra||{})[GAME_KEY]||{}).bestScore||0;
+  if(localGame) $('gameSub').textContent = best ? `自己ベスト ${scoreText(GAME_KEY, best)}` : '弥生時代から出発！ 60秒で何年まで進める？';
+
+  const all=Object.values(starMap(st));
+  $('haul').textContent=`宝物 ${all.filter(a=>a.stars).length}/${all.length}　★ ${all.reduce((n,a)=>n+a.stars,0)}/${all.length*3}`;
+
+  const groups=groupsFor('period');
+  if(!curPeriod){ const m=ERA_META[eraOfUnit(quick)]; curPeriod = m ? m.period : groups[0].name; }
+  const tabs=$('periodTabs'); tabs.innerHTML='';
+  for(const g of groups){
+    const b=document.createElement('button');
+    b.type='button'; b.className='ptab'; b.textContent=g.name;
+    b.setAttribute('aria-pressed', String(g.name===curPeriod));
+    b.addEventListener('click', ()=>{
+      curPeriod=g.name;
+      tabs.querySelectorAll('.ptab').forEach(x=>x.setAttribute('aria-pressed', String(x===b)));
+      renderPeriod(g, getStats());
+    });
+    tabs.appendChild(b);
+  }
+  renderPeriod(groups.find(g=>g.name===curPeriod)||groups[0], st);
+
+  const extra=$('extraRow'); extra.innerHTML='';
+  const weakCount=Object.values(st.weak||{}).filter(w=>weakNet(w)<0).length;
+  const add=(label, fn)=>{ const b=document.createElement('button'); b.type='button'; b.className='btn'; b.textContent=label; b.addEventListener('click', fn); extra.appendChild(b); };
+  if(weakCount) add(`にがてを復習（${weakCount}問）`, startWeakPractice);
+  buildMixPicker(st);
+}
+const MIX_KEY='cleared-mix';
+function buildMixPicker(st){
+  const ids=ERA_IDS().filter(id=>eraProgress(id,st).cleared);
+  const choices=$('mixChoices'), btn=$('mixStart');
+  $('mixCount').textContent='（'+ids.length+'時代）';
+  $('mixHelp').hidden=!!ids.length;
+  $('mixControls').hidden=!ids.length;
+  choices.replaceChildren();
+  if(!ids.length) return;
+  const inputs=ids.map(id=>{
+    const label=document.createElement('label'), box=document.createElement('input');
+    box.type='checkbox'; box.checked=true; box.value=id;
+    label.append(box,SUBJECTS[id].name);
+    choices.append(label);
+    return box;
+  });
+  const selection=()=>inputs.filter(box=>box.checked).map(box=>box.value);
+  function update(){
+    const selected=selection();
+    $('mixToggle').textContent=selected.length===ids.length?'選択を解除':'すべて選択';
+    btn.disabled=!selected.length;
+    const count=selected.reduce((n,id)=>n+SUBJECTS[id].q.length,0);
+    btn.textContent=count ? '選んだ範囲から '+Math.min(count,cfg.count)+'問 ▶' : '時代を選んでね';
+  }
+  choices.onchange=update;
+  $('mixToggle').onclick=()=>{
+    const check=selection().length!==ids.length;
+    inputs.forEach(box=>box.checked=check);
+    update();
+  };
+  btn.onclick=()=>{
+    const selected=selection();
+    if(!selected.length) return;
+    SUBJECTS[MIX_KEY]={name:'ランダム練習（'+selected.length+'時代）',mode:'kana',_mix:true, ids:selected,
+      q:selected.flatMap(id=>SUBJECTS[id].q)};
+    startGame(MIX_KEY);
+  };
+  update();
+}
+function renderPeriod(g, st){
+  const root=$('subjectGrid'); root.innerHTML='';
+  for(const id of g.ids) renderEra(root, id, st);
+}
+// 1つの時代。小さい時代はすぐ開始、大きい時代は中の単元を開く
+function renderEra(root, id, st){
+  const s=SUBJECTS[id], parts=eraParts(id), pr=eraProgress(id, st), info=starInfo(id, st);
+  const card=document.createElement('button');
+  card.type='button'; card.className='era'+(pr.cleared?' is-clear':'');
+  card.innerHTML=treasureImg(info)+`<span class="era-tx"><span class="st-name">${esc(s.name)}${parts.length?'<span class="ex-caret" aria-hidden="true">▾</span>':''}</span>`
+    + `<span class="st-bar"><span class="st-fill" style="width:${pr.pct}%"></span></span>`
+    + `<span class="era-foot">${starsHtml(info.stars)}<span class="st-lv">${pr.cleared?'全問クリア':(pr.done+' / '+pr.total+'問')}</span></span></span>`;
+  root.appendChild(card);
+  if(!parts.length){ card.addEventListener('click', ()=>startGame(id)); return; }
+
+  const panel=document.createElement('div'); panel.className='parts-panel'; panel.hidden=true;
+  for(const part of parts){
+    const b=document.createElement('button'); b.type='button'; b.className='part';
+    b.innerHTML=`<span>${esc(part.title)}</span><span class="st-lv">${partCleared(id, part, st)?'✓ ':''}${part.count||(part.to-part.from)}問</span>`;
+    b.addEventListener('click', ()=>startPart(id, part));
+    panel.appendChild(b);
+  }
+  const all=document.createElement('button'); all.type='button'; all.className='part part-all';
+  all.innerHTML=`<span>${esc(s.name)}の全部から</span><span class="st-lv">${s.q.length}問</span>`;
+  all.addEventListener('click', ()=>startGame(id));
+  panel.appendChild(all);
+  card.setAttribute('aria-expanded','false');
+  card.addEventListener('click', ()=>{
+    const open=panel.hidden;
+    root.querySelectorAll('.parts-panel').forEach(p=>{ p.hidden=true; });
+    root.querySelectorAll('.era[aria-expanded]').forEach(c=>c.setAttribute('aria-expanded','false'));
+    panel.hidden=!open; card.setAttribute('aria-expanded', String(open));
+  });
+  root.appendChild(panel);
+}
+
+/* =========================================================================
+   ゲーム開始フロー
+   ========================================================================= */
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a; }
+
+// opt.test=ランキング用（答えをかくして10問） / opt.now=確認画面をとばす
+function startGame(subjectId, opt){
+  const s=resolveSubject(subjectId); if(!s || (subjectId===GAME_KEY && !localGame)) return;
+  cfg.subjectId=subjectId;
+  S.subject=s; S.forceTest=!!(opt&&opt.test);
+  $('plName').textContent=s.name;
+  setStudyRoute(subjectId);
+  show('play');
+  openStartOverlay();
+  if(opt&&opt.now) beginPlay();
+}
+// 画面をさわって使う端末（キーボードなしの可能性が高い）には、案内を出す
+function isTouchDevice(){
+  try{ return matchMedia('(pointer:coarse)').matches && !matchMedia('(any-pointer:fine)').matches; }
+  catch(e){ return false; }
+}
+function currentFlow(){
+  if(S.subject && S.subject._game) return GAME_KEY;
+  return (S.forceTest || cfg.flow==='test' || (S.subject&&S.subject._weak)) ? 'test' : 'auto';
+}
+function playCount(){ return Math.min(S.forceTest?10:cfg.count, S.subject.q.length); }
+
+/* ---------- スタート確認 ---------- */
+function openStartOverlay(){
+  S.running=false; clearPlayTimers();
+  $('countdownOverlay').style.display='none';
+  $('play').classList.add('ready');
+  updatePartSelect();
+  $('startOverlay').style.display='flex';
+  $('overlaySettings').open=false;
+  applyCfgToUI();
+}
+function updateReadyText(){
+  if(!S.subject) return;
+  const flow=currentFlow(), n=playCount(), game=flow===GAME_KEY;
+  $('readyName').textContent = game ? '年表タイムトラベル' : S.subject.name;
+  $('readyFlow').innerHTML =
+    game          ? '西暦57年、弥生時代から出発。60秒で何年まで行ける？<br><b>答えを見ずに打てたら、1問でつぎの時代へ！</b><br>正しいキーを3秒間打てないと答えが出るよ。スペースキーでも表示できます。見て打つと半分だけ進む。' :
+    flow==='auto' ? `${n}問。<b>答えを見ながら打つ</b> → <b>かくして打つ</b>` :
+                    `${n}問。答えをかくして打とう。<br>正しいキーを7.5秒間打てないと答えが出るよ。スペースキーでも表示できます。`;
+  $('studyOnly').style.display = game ? 'none' : '';
+  $('flowRow').hidden=!!S.subject._weak;
+  $('flowRow').previousElementSibling.hidden=!!S.subject._weak;
+}
+
+/* ---------- キー入力（物理キー e.code なので、日本語入力のオン/オフに関係なく打てる） ---------- */
+const CODE_CHAR={KeyA:'a',KeyB:'b',KeyC:'c',KeyD:'d',KeyE:'e',KeyF:'f',KeyG:'g',KeyH:'h',KeyI:'i',KeyJ:'j',KeyK:'k',KeyL:'l',KeyM:'m',KeyN:'n',KeyO:'o',KeyP:'p',KeyQ:'q',KeyR:'r',KeyS:'s',KeyT:'t',KeyU:'u',KeyV:'v',KeyW:'w',KeyX:'x',KeyY:'y',KeyZ:'z',Minus:'-',Digit0:'0',Digit1:'1',Digit2:'2',Digit3:'3',Digit4:'4',Digit5:'5',Digit6:'6',Digit7:'7',Digit8:'8',Digit9:'9'};
+function physKey(e){ if(e.ctrlKey||e.metaKey||e.altKey) return ''; return CODE_CHAR[e.code]||''; }
+window.addEventListener('keydown', e=>{
+  if(document.querySelector('.modal.show')) return;
+  if(S.running){
+    if(e.target.closest?.('button') && e.key==='Enter') return;
+    if($('pauseDialog').open) return;
+    if(e.key==='Escape') return;
+    if(e.code==='Space' || e.key===' '){ e.preventDefault(); if(!e.repeat) revealAnswer(); return; }
+    const ch=physKey(e);
+    if(!ch) return;
+    e.preventDefault();
+    if(!e.repeat) handleChar(ch);
+    return;
+  }
+  const go = e.key==='Enter' || e.code==='Space' || e.code==='Enter' || e.code==='NumpadEnter';
+  const onControl = e.target && e.target.closest && e.target.closest('button,a,summary,select,input,textarea,#guide');
+  if(screens.play.classList.contains('active')){
+    if(e.key==='Escape'){ e.preventDefault(); goHome(); }
+    else if(go && !e.repeat && !onControl){ e.preventDefault(); beginPlay(); }
+  } else if(screens.result.classList.contains('active')){
+    if(go && !e.repeat && !onControl){ e.preventDefault(); $('resPrimaryBtn').click(); }
+  }
+});
+
+/* ---------- プレイ開始 ---------- */
+// 出題順を作る。auto は10問ずつ「見ながら打つ → 同じ問題をかくして打つ」
+function buildDeck(){
+  if(S.flow===GAME_KEY) return [pickTravelQuestion()];
+  const ck=getStats().clearedKeys||{}, n=playCount();
+  let pool=S.subject._due ? S.subject.q.slice() : shuffle(S.subject.q);
+  if(S.flow!=='test') pool.sort((a,b)=>(ck[qKey(a)]?1:0)-(ck[qKey(b)]?1:0));   // まだの問題を先に
+  pool=pool.slice(0, n);
+  S.testTotal=pool.length;
+  if(S.flow!=='auto') return pool.map((item,i)=>({item, hide:true, pos:i+1, of:pool.length}));
+  const deck=[];
+  for(let i=0;i<pool.length;i+=10){
+    const blk=pool.slice(i,i+10);
+    blk.forEach((item,j)=>deck.push({item, hide:false, pos:j+1, of:blk.length}));
+    shuffle(blk).forEach((item,j)=>deck.push({item, hide:true, pos:j+1, of:blk.length}));
+  }
+  return deck;
+}
+function beginPlay(){
+  if(S.running || !S.subject) return;
+  if(document.activeElement) document.activeElement.blur();
+  $('play').classList.remove('ready');
+  $('startOverlay').style.display='none';
+  window.scrollTo(0,0);
+  Object.assign(S, {running:true, flow:currentFlow(), score:0, combo:0, maxCombo:0, cleared:0, correct:0, wrong:0,
+    hiddenClear:0, clearedItems:[], keyMisses:{}, cur:null, deckPos:0, skipped:0});
+  S.review.clear();
+  $('homeBtn').textContent=S.flow===GAME_KEY?'← やめる':'Ⅱ 一時停止';
+  $('studyActions').hidden=true;
+  if(S.flow===GAME_KEY) initTravel();
+  S.deck=buildDeck();
+  S.hide=S.deck[0].hide;
+  $('nenpyo').style.display = S.flow===GAME_KEY ? '' : 'none';
+  for(const id of ['ask','kanaLine','romanLine','hintLine']) $(id).textContent='';
+  S.firstPlay=(getStats().plays||0)===0;
+  applyKbGuide(); highlightKey('');
+  updateStats();
+  runCountdown(()=>{ S.startAt=performance.now(); if(S.flow===GAME_KEY) startTravelClock(); nextQuestion(); });
+}
+
+/* ---------- カウントダウン（3・2・1） ---------- */
+let countdownTimer=null;
+function pulse(el){ el.style.animation='none'; void el.offsetWidth; el.style.animation=''; }
+function runCountdown(done){
+  const ov=$('countdownOverlay'), num=$('countNum');
+  clearInterval(countdownTimer);
+  // オーディオを先に起こしておく（最初の「3」の音の遅れを防ぐ）
+  try{ const ac=audioCtx(); if(ac && ac.state==='suspended') ac.resume(); }catch(e){}
+  let n=3;
+  num.className=''; ov.style.display='flex'; num.textContent=n; pulse(num); SFX.count();
+  countdownTimer=setInterval(()=>{
+    n--;
+    if(n>0){ num.textContent=n; pulse(num); SFX.count(); }
+    else { clearInterval(countdownTimer); countdownTimer=null; ov.style.display='none'; SFX.go(); done(); }
+  }, 650);
+}
+function clearRevealTimer(){ clearTimeout(S.revealTimeout); S.revealTimeout=null; }
+function clearPlayTimers(){
+  clearRevealTimer();
+  clearInterval(countdownTimer); countdownTimer=null;
+  cancelAnimationFrame(G.raf); G.raf=0;
+}
+
+/* ---------- 出題 ---------- */
+function nextQuestion(){
+  if(S.flow===GAME_KEY){   // 今いる時代から1問ずつ選ぶ
+    if(G.step>=GOAL_STEP){ endGame(); return; }
+    if(S.deckPos){ S.deck=buildDeck(); S.deckPos=0; }
+  } else if(S.deckPos>=S.deck.length){ endGame(); return; }
+  const d=S.deck[S.deckPos++];
+  if(S.hide!==d.hide) S.combo=0;
+  S.hide=d.hide;
+  const [ask, ans, term] = d.item;
+  const units=compileAnswer(ans, S.subject.mode);
+  S.cur={ ask, ans, term:term||ans, units, idx:0, buf:'', revealed: d.hide?0:units.length, missed:false };
+  clearTimeout(missTimer); $('romanLine').classList.remove('bad'); $('stage').classList.remove('shake');
+  $('ask').textContent=ask;
+  // はじめての人には、最初の1問だけ打ちかたを添える
+  $('hintLine').textContent = (S.firstPlay && S.deckPos===1 && S.flow==='auto') ? '緑のローマ字のとおりに、キーボードで打ってみよう' : '';
+  updateStats();
+  armRevealTimer();
+  renderGuide();
+}
+// 出題または最後の正しい打鍵から通常は7.5秒、年表ゲームは3秒で自動表示。
+function revealAnswer(){
+  if(!S.running || !S.hide || !S.cur || S.cur.revealed || $('pauseDialog').open) return;
+  clearRevealTimer();
+  S.cur.revealed=S.cur.units.length;
+  renderGuide();
+}
+const REVEAL_SEC=7.5;
+function armRevealTimer(remaining){
+  clearRevealTimer();
+  if(!S.hide || !S.cur || S.cur.revealed) return;
+  const ms=remaining ?? (S.flow===GAME_KEY ? TRAVEL_REVEAL_SEC : REVEAL_SEC)*1000;
+  S.revealAt=performance.now()+ms;
+  S.revealTimeout=setTimeout(revealAnswer, ms);
+}
+
+function renderGuide(){
+  const c=S.cur; if(!c) return;
+  const kana=$('kanaLine'), roman=$('romanLine');
+  const isKana = S.subject.mode==='kana';
+  kana.style.display = isKana ? 'flex':'none';
+  const revealed = c.revealed>0;
+  $('studyActions').hidden=false;
+  $('skipBtn').hidden=S.flow===GAME_KEY;
+  $('skipBtn').textContent=S.hide?'スキップ':'次へ';
+  $('revealBtn').hidden=revealed;
+  if(isKana){
+    if(revealed) kana.innerHTML=`<span class="u">${esc(c.term)}</span>`;
+    else {
+      // よみを打ち切ったぶんだけ、漢字を左から見せる
+      const term=[...c.term];
+      const head=term.slice(0, Math.floor(term.length*c.idx/c.units.length)).join('');
+      kana.innerHTML = head ? `<span class="u">${esc(head)}</span>` : '';
+    }
+  }
+  // ローマ字：公開前は「打ったところ」と、次の位置の下線だけを見せる（文字数は見せない）
+  roman.innerHTML=c.units.map((u,i)=>{
+    if(i<c.idx) return `<span class="u done">${esc(u.disp)}</span>`;
+    if(i>c.idx) return revealed ? `<span class="u">${esc(u.disp)}</span>` : '';
+    const full = u.disp.startsWith(c.buf) ? u.disp : (u.romans.find(r=>r.startsWith(c.buf)) || u.disp);
+    return `<span class="u cur"><span class="typed">${esc(c.buf)}</span>${revealed ? esc(full.slice(c.buf.length)) : '<span class="caret"> </span>'}</span>`;
+  }).join('');
+  // かくしているときは、キーの案内で答えを教えない
+  if(cfg.keyboard) highlightKey(revealed ? nextExpectedKey() : '');
+}
+const esc = s => String(s==null?'':s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+
+/* ---------- 年表タイムトラベル（60秒ゲーム） ----------
+   ・西暦57年から出発し、今いる時代の用語に答えて年表を進む。着いた西暦が記録になる
+   ・答えを見ずに打てたら1時代ぶん（2歩）、3秒たって出た答えを見て打ったら半分（1歩）進む
+   ・令和まで着いたらゴール。のこり秒数が記録に足される */
+const TRAVEL_SEC=60, TRAVEL_REVEAL_SEC=3, GOAL_STEP=(STATIONS.length-1)*2;
+const G={raf:0, step:0, endAt:0, used:new Set()};
+const stationAt = step => STATIONS[step>>1];
+function yearAt(step){
+  const from=stationAt(step)[0];
+  return step%2 ? Math.round((from+STATIONS[(step>>1)+1][0])/2) : from;
+}
+function initTravel(){ G.step=0; G.endAt=0; G.used.clear(); renderNenpyo(); }
+function startTravelClock(){ G.endAt=performance.now()+TRAVEL_SEC*1000; G.raf=requestAnimationFrame(travelFrame); }
+function travelFrame(now){
+  if(!S.running || S.flow!==GAME_KEY) return;
+  if(now>=G.endAt && G.step<GOAL_STEP){ endGame(); return; }
+  updateStats();
+  G.raf=requestAnimationFrame(travelFrame);
+}
+function pickTravelQuestion(){
+  const all=stationQuestions[G.step>>1], fresh=all.filter(q=>!G.used.has(qKey(q)));
+  const item=shuffle(fresh.length?fresh:all)[0];
+  G.used.add(qKey(item));
+  return {item, hide:true, pos:0, of:0};
+}
+function travelOn(knew){
+  G.step=Math.min(GOAL_STEP, G.step+(knew?2:1));
+  S.score=yearAt(G.step);
+  if(G.step>=GOAL_STEP) S.score+=Math.max(0, Math.floor((G.endAt-performance.now())/1000));
+  renderNenpyo();
+}
+function renderNenpyo(){
+  const here=G.step>>1;
+  const best=((getStats().byEra||{})[GAME_KEY]||{}).bestScore||0;
+  const bestAt=best ? STATIONS.filter(s=>s[0]<=best).length-1 : -1;
+  if(!$('nenpyo').children.length) $('nenpyo').innerHTML=STATIONS.map(s=>`<li>${s[1]}</li>`).join('')+'<img class="runner" src="art/noa-run.webp" alt="">';
+  $('nenpyo').querySelectorAll('li').forEach((li,i)=>{ li.className = i<here?'past':i===here?'here':i===bestAt?'best':''; li.title = i===bestAt?'自己ベスト':''; });
+  $('nenpyo').querySelector('.runner').style.left=(G.step/2+0.5)/STATIONS.length*100+'%';
+}
+
+/* ---------- 入力処理 ---------- */
+function handleChar(ch){
+  const c=S.cur; if(!S.running || !c) return;
+  const expected=nextExpectedKey();
+  const r=feed(c.units, c.idx, c.buf, ch);
+  if(r.type==='progress'){ c.buf=r.buf; S.correct++; SFX.key(); armRevealTimer(); renderGuide(); }
+  else if(r.type==='complete'){
+    S.correct++; SFX.key(); armRevealTimer(); c.idx++; c.buf='';
+    if(c.idx>=c.units.length) onClear(); else renderGuide();
+  }
+  else if(r.type==='carry'){ c.idx++; c.buf=''; handleChar(ch); }
+  else {
+    S.wrong++; c.missed=true; S.combo=0;
+    if(expected && /[a-z-]/.test(expected)) S.keyMisses[expected]=(S.keyMisses[expected]||0)+1;
+    SFX.miss(); updateStats(); shake(); flashMiss();
+  }
+}
+function onClear(){
+  const c=S.cur;
+  clearRevealTimer();
+  if(S.hide){   // 点数と記録は「かくして答える」ときだけ
+    const knew=c.revealed===0, bonus=knew?50:0;
+    if(S.flow===GAME_KEY) travelOn(knew);
+    else S.score+=100+S.combo*12+bonus;
+    S.cleared++;
+    if(knew) S.hiddenClear++; else addReview(c);
+    S.clearedItems.push({key:qKey([c.ask,c.ans]), ask:c.ask, term:c.term, ans:c.ans, knew, missed:!!c.missed});
+    S.combo++; S.maxCombo=Math.max(S.maxCombo, S.combo);
+    if(bonus) SFX.bonus(); else SFX.clear();
+  } else { S.combo++; SFX.clear(); }
+  nextQuestion();
+}
+function addReview(c,reason='答えを見て入力'){
+  const key=qKey([c.ask,c.ans]);
+  if(!S.review.has(key)) S.review.set(key, {key, reason, ask:c.ask, ans:c.ans, term:c.term, mode:S.subject.mode});
+}
+
+function updateStats(){
+  if(S.flow===GAME_KEY){
+    const left=G.endAt ? Math.max(0, G.endAt-performance.now()) : TRAVEL_SEC*1000;
+    $('plPhase').textContent='のこり '+Math.ceil(left/1000)+'秒';
+    $('plPhase').className='phase'+(left<=10000?' is-low':'');
+    $('plPos').textContent='西暦'+yearAt(G.step)+'年';
+    $('combo').style.visibility='visible';
+    $('combo').textContent=stationAt(G.step)[2];
+    $('timebar').style.width=left/(TRAVEL_SEC*10)+'%';
+    return;
+  }
+  const d=S.deck[Math.max(0,S.deckPos-1)]; if(!d) return;
+  $('combo').innerHTML=`<b class="mono">${S.combo}</b> コンボ`;
+  $('combo').style.visibility = S.combo>=2 ? 'visible' : 'hidden';
+  $('plPhase').textContent = d.hide ? 'かくして打つ' : '見ながら打つ';
+  $('plPhase').className='phase'+(d.hide?' is-test':'');
+  $('plPos').textContent=`${d.pos} / ${d.of}`;
+  $('timebar').style.width=((S.deckPos-(S.cur?1:0))/S.deck.length*100)+'%';
+}
+function shake(){
+  const st=$('stage');
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  st.classList.remove('shake'); void st.offsetWidth; st.classList.add('shake');
+}
+let missTimer=null;
+function flashMiss(){
+  const rl=$('romanLine'); rl.classList.add('bad');
+  clearTimeout(missTimer); missTimer=setTimeout(()=>rl.classList.remove('bad'), 220);
+}
+
+/* =========================================================================
+   終了・リザルト
+   ========================================================================= */
+let resNext=null;   // 主ボタンの動き
+function endGame(){
+  S.running=false; clearPlayTimers();
+  SFX.timeup();
+  const game=S.flow===GAME_KEY, isWeak=!!S.subject._weak;
+  const total=S.correct+S.wrong;
+  const acc = total ? (S.wrong ? Math.min(99,Math.round(S.correct/total*100)) : 100) : 0;
+  const elapsed = Math.max(1,(performance.now()-S.startAt)/1000);
+  const kpm = Math.round(S.correct/(elapsed/60));
+  // ランクは「答えを見ずに言えた割合」で決める
+  const knew=S.hiddenClear, n=game?S.cleared:S.testTotal, rate=n?knew/n:0;
+  const rank = game ? stationAt(G.step)[2] : rate>=1?'S':rate>=0.8?'A':rate>=0.5?'B':'C';
+  const goal=game && G.step>=GOAL_STEP, next=game && !goal && STATIONS[(G.step>>1)+1];
+  if(game && !S.cleared) S.score=yearAt(0);
+  $('rank').textContent = game ? yearAt(G.step)+'年' : rank; $('rank').className = game ? 'rank year' : 'rank '+rank;
+  $('rankMsg').textContent = goal ? `令和に到着！ のこり${S.score-GOAL_YEAR}秒でゴール`
+    : game ? `${rank}まで来た！ つぎは${next[2]}（${next[0]}年〜）`
+    : rate>=1 ? `${n}問ぜんぶ、答えを見ずにできた！` : `${n}問中 ${knew}問、答えを見ずにできた`;
+  $('resLine').textContent = game ? `${S.cleared}問クリア（見ずに打てた ${knew}問） ・ 1分に${kpm}キー`
+    : `スコア ${S.score} ・ 打ちまちがい ${S.wrong}回 ・ 1分に${kpm}キー`;
+  $('recallSummary').textContent=(game?'':'答えを見ずに '+Math.round(rate*100)+'% ・ ')+(total?'入力正確率 '+acc+'%':'入力なし')+(S.skipped?' ・ スキップ '+S.skipped+'問':'');
+  const unit=eraOfUnit(isWeak ? weakDrillOrigin : cfg.subjectId);
+  const link=[...document.querySelectorAll('#units a')].find(a=>a.dataset.unit===unit);
+  $('unitLink').hidden=!link || isWeak;
+  if(link){
+    $('unitLink').href=location.href.split('#')[0]+'#guide';
+    $('unitLink').textContent=link.textContent+'の一問一答を確認する';
+  }
+  const prevBest=((getStats().byEra||{})[cfg.subjectId]||{}).bestScore||0;
+  $('bestBanner').style.display = (!isWeak && !S.subject._mix && prevBest>0 && S.score>prevBest) ? '' : 'none';
+  renderReview();
+
+  // ---- 記録 ----
+  const perfect = !game && knew===n, param = game ? TRAVEL_SEC : (S.forceTest?10:cfg.count);
+  const weakItems=[...S.review.values()].map(v=>({key:v.key, ask:v.ask, term:v.term, ans:v.ans}));
+  const starsBefore=starMap(getStats());
+  recordSession({
+    subjectId:cfg.subjectId, eraName:S.subject.name, weakDrill:isWeak, perfect, perfectTier:perfect?tierForCount(param):null,
+    mode: game?GAME_KEY:(S.flow==='test'?'count':'learn'), param,
+    score:S.score, rank, acc, kpm, skipped:S.skipped, recalled:knew, cleared:S.cleared, maxCombo:S.maxCombo, elapsed,
+    weakItems, clearedItems:S.clearedItems.slice(), keyMisses:Object.assign({}, S.keyMisses)
+  });
+  renderNewBadges();
+  const newStar=renderTreasure(starsBefore, starMap(getStats()));
+  $('resArt').src='art/'+(goal||rate>=1 ? 'haru-joy' : newStar ? 'noa-joy' : (game ? S.cleared>=5 : rate>=0.5) ? 'noa-guide' : 'haru-again')+'.webp';
+
+  // ---- 主ボタン：まちがいがあれば復習、なければ次へ ----
+  lastSessionWeak=[...S.review.values()];
+  const pb=$('resPrimaryBtn');
+  if(game){
+    pb.textContent='もう一回';
+    resNext=()=>startGame(cfg.subjectId, {now:true});
+  } else if(lastSessionWeak.length){
+    pb.textContent=`復習する（${lastSessionWeak.length}問）`;
+    resNext=startSessionWeakPractice;
+  } else {
+    const from=isWeak ? weakDrillOrigin : cfg.subjectId, id=nextUnitId(from, getStats());
+    pb.textContent = id===from ? 'つづきの問題へ' : `つぎへ：${resolveSubject(id).name}`;
+    resNext=()=>startGame(id, {now:true});
+  }
+
+  // 年表タイムトラベルでは「もう一回」が主ボタンなので、横のボタンは復習にする（まちがいがなければ隠す）
+  $('againBtn').textContent = game ? '見て打った用語を練習' : 'もう一回';
+  $('againBtn').style.display = (game && !lastSessionWeak.length) ? 'none' : '';
+
+  // ---- ランキング：答えをかくして10問と、年表タイムトラベルが対象 ----
+  const rankable = game ? S.cleared>0 : (S.flow==='test' && !isWeak && !S.subject._mix && param===10 && n===10 && !S.skipped);
+  lastResult = rankable ? { name:playerName(), score:S.score, subjectId:cfg.subjectId, era:S.subject.name, mode:game?GAME_KEY:'count', param, acc, kpm, rank } : null;
+  const sb=$('submitScoreBtn');
+  sb.style.display = (isWeak || S.subject._mix || (game && !rankable) || (!game && S.subject.q.length<10)) ? 'none' : ''; sb.disabled=false;
+  sb.textContent = rankable ? '全国ランキングに登録' : 'ランキングに挑戦（かくして10問）';
+  $('submitNote').textContent=''; $('submitNote').className='submit-note';
+  show('result');
+}
+function renderNewBadges(){
+  const box=$('newBadges');
+  box.style.display = newBadges.length ? '' : 'none';
+  box.textContent = newBadges.length ? 'バッジ獲得：'+newBadges.map(b=>b.icon+' '+b.name).join('、') : '';
+}
+function renderReview(){
+  $('reviewBox').style.display = S.review.size ? '' : 'none';
+  $('reviewList').innerHTML=[...S.review.values()].map(({ask, ans, term, mode, reason})=>{
+    const answer = mode==='kana'
+      ? `<b>${esc(term)}</b>（${esc(ans)}　<span class="rm">${esc(compileKana(ans).map(u=>u.disp).join(''))}</span>）`
+      : `<b>${esc(ans)}</b>`;
+    return `<div class="item"><div class="q"><small>${esc(reason)}</small>　${esc(ask)}</div><div class="a">${answer}</div></div>`;
+  }).join('');
+}
+
+/* ---------- 画面ボタン ---------- */
+$('startBtn').addEventListener('click', beginPlay);
+function pauseStudy(){
+  if(!S.running || !S.cur || S.flow===GAME_KEY || $('pauseDialog').open) return;
+  S.pauseAt=performance.now();
+  clearRevealTimer();
+  $('pauseDialog').showModal();
+}
+function resumeStudy(){
+  if(!$('pauseDialog').open) return;
+  $('pauseDialog').close();
+  $('homeBtn').blur();
+  S.startAt+=performance.now()-S.pauseAt;
+  armRevealTimer(Math.max(0,S.revealAt-S.pauseAt));
+}
+function skipQuestion(){
+  if(!S.running || !S.cur || $('pauseDialog').open || S.flow===GAME_KEY) return;
+  clearRevealTimer();
+  S.combo=0;
+  if(S.hide){ S.skipped++; addReview(S.cur,'スキップ'); }
+  nextQuestion();
+}
+$('homeBtn').addEventListener('click', ()=>S.flow===GAME_KEY ? goHome() : pauseStudy());
+$('resumeBtn').addEventListener('click', resumeStudy);
+$('pauseDialog').addEventListener('cancel', e=>{ e.preventDefault(); resumeStudy(); });
+$('quitBtn').addEventListener('click', ()=>{ $('pauseDialog').close(); goHome(); });
+$('skipBtn').addEventListener('click', e=>{ e.currentTarget.blur(); skipQuestion(); });
+$('revealBtn').addEventListener('click', revealAnswer);
+document.addEventListener('visibilitychange', ()=>{ if(document.hidden) pauseStudy(); });
+$('readyBackBtn').addEventListener('click', goHome);
+$('resPrimaryBtn').addEventListener('click', ()=>{ if(resNext) resNext(); });
+$('againBtn').addEventListener('click', ()=>{
+  if(S.flow===GAME_KEY) startSessionWeakPractice();
+  else startGame(cfg.subjectId, {now:true, test:S.forceTest});
+});
+$('gameBtn').addEventListener('click', ()=>startGame(GAME_KEY));
+$('backBtn').addEventListener('click', goHome);
+function goHome(){
+  S.running=false; clearPlayTimers();
+  $('countdownOverlay').style.display='none';
+  setStudyRoute(null);
+  buildSubjectGrid();
+  renderStreak();
+  show('title');
+}
+
+/* =========================================================================
+   プレイヤーデータ蓄積（localStorage）＋ 全国ランキング
+   ========================================================================= */
+const RC = Object.assign({provider:'local', supabaseUrl:'', supabaseKey:'', table:'rankings',
+  firebaseProjectId:'', firebaseApiKey:'', collection:'rankings', adminNames:[],
+  appId:'', recaptchaSiteKey:'', adminUnlockHash:''}, window.RANKING_CONFIG||{});
+// 手元で確認するときは、本番のランキングや記録に送らない（端末内だけで動く）
+if(localGame) RC.provider='local';
+
+/* ---------- 管理人ロック解除（なりすまし防止） ----------
+   adminNames は「予約語」。一般ユーザーは設定できない（saveNameModalで弾く）。
+   管理人本人は ?admin=（コード）でアクセスすると、その端末で解除フラグが立つ。
+   平文コードはソースに無く、SHA-256 ハッシュで照合する。 */
+const ADMIN_UNLOCK_KEY='tq_admin_unlock_v1';
+function isAdminUnlocked(){ return LS.get(ADMIN_UNLOCK_KEY, 0)===1; }
+async function _sha256hex(s){
+  try{
+    const buf=await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+    return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+  }catch(e){ return ''; }
+}
+(async ()=>{
+  try{
+    const m=/[?&]admin=([^&]+)/.exec(location.search);
+    if(!m || !RC.adminUnlockHash) return;
+    const code=decodeURIComponent(m[1]);
+    const h=await _sha256hex(code);
+    if(h && h===String(RC.adminUnlockHash).toLowerCase()){
+      LS.set(ADMIN_UNLOCK_KEY, 1);
+      try{ alert('管理人モードをこの端末で有効にしました。予約名が使えます。'); }catch(e){}
+    }
+    // URL から admin パラメータを消す（コードが履歴/共有に残らないように）
+    try{ const u=new URL(location.href); u.searchParams.delete('admin'); history.replaceState(null,'',u.toString()); }catch(e){}
+  }catch(e){}
+})();
+// 名前が予約語（管理人名）か。未解除の端末では使用禁止にする。
+function isReservedName(name){
+  const list=Array.isArray(RC.adminNames)?RC.adminNames:[];
+  const n=(name||'').trim();
+  return n!=='' && list.some(a=>String(a).trim()===n);
+}
+// ランキングで「管理人」マークを付ける名前（ranking-config.js の adminNames で設定）
+function isAdminName(name){
+  const list=Array.isArray(RC.adminNames)?RC.adminNames:[];
+  const n=(name||'').trim();
+  return list.some(a=>String(a).trim()===n && n!=='');
+}
+const onlineReady =
+  (RC.provider==='supabase' && !!RC.supabaseUrl && !!RC.supabaseKey) ||
+  (RC.provider==='firebase' && !!RC.firebaseProjectId && !!RC.firebaseApiKey);
+
+/* ---------- App Check（不正書き込み・コスト悪用の抑止） ----------
+   ranking-config.js の recaptchaSiteKey と appId を設定すると有効化。
+   未設定なら完全に無効＝従来どおり書き込めます。
+   Firestore で App Check を「適用（Enforce）」する前に、このコードを本番反映し、
+   App Check の指標が緑（成功）になったのを確認してから適用してください。 */
+let _acReady=false;
+function _loadScript(src){ return new Promise((res,rej)=>{ const s=document.createElement('script'); s.src=src; s.async=true; s.onload=res; s.onerror=rej; document.head.appendChild(s); }); }
+const appCheckInit = (async ()=>{
+  try{
+    if(RC.provider!=='firebase' || !RC.recaptchaSiteKey || !RC.appId || !RC.firebaseApiKey) return;
+    await _loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js');
+    await _loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check-compat.js');
+    if(!window.firebase) return;
+    firebase.initializeApp({ apiKey:RC.firebaseApiKey, projectId:RC.firebaseProjectId, appId:RC.appId });
+    firebase.appCheck().activate(RC.recaptchaSiteKey, true);   // true=トークン自動更新
+    _acReady=true;
+  }catch(e){ /* 読み込み失敗時は素通り（適用OFFなら従来どおり動く） */ }
+})();
+// Firestore REST 各呼び出しに付ける App Check ヘッダ（無効時は空オブジェクト）
+async function appCheckHeader(){
+  try{
+    await appCheckInit;
+    if(!_acReady || !window.firebase || !firebase.appCheck) return {};
+    const t=await firebase.appCheck().getToken(false);
+    return (t && t.token) ? {'X-Firebase-AppCheck': t.token} : {};
+  }catch(e){ return {}; }
+}
+
+const LS = {
+  get(k,d){ try{ const v=localStorage.getItem(k); return v==null? d : JSON.parse(v); }catch(e){ return d; } },
+  set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} },
+};
+const PROFILE_KEY='tq_profile_v1', STATS_KEY='tq_stats_v1', HIST_KEY='tq_history_v1', LBOARD_KEY='tq_localboard_v1', CFG_KEY='tq_cfg_v1', PID_KEY='tq_pid_v1', SETTINGS_OPEN_KEY='tq_settings_open_v1';
+const WEAK_KEY='__weak';
+
+// 端末ごとの匿名ID（クラウド保存のキー。あとから「引き継ぎ」を足すときの土台）
+function getPlayerId(){
+  let id=LS.get(PID_KEY, null);
+  if(!id){
+    id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID()
+       : 'p-'+Date.now().toString(36)+'-'+Math.floor(Math.random()*1e9).toString(36);
+    LS.set(PID_KEY, id);
+  }
+  return id;
+}
+
+function cleanName(name){
+  return String(name||'').replace(/[<>]/g,'').replace(/\s+/g,' ').trim().slice(0,12);
+}
+function getProfile(){ return LS.get(PROFILE_KEY, null); }
+function setProfile(name){
+  const old=getProfile();
+  name=cleanName(name);
+  const p={ name, createdAt: (old&&old.createdAt) || new Date().toISOString() };
+  LS.set(PROFILE_KEY, p); return p;
+}
+function playerName(){ const p=getProfile(); return (p&&p.name) || 'ゲスト'; }
+
+function blankStats(){ return {plays:0, totalTimeSec:0, bestScore:0, lastPlayDate:'', streak:0, maxCombo:0, gotS:false, gotPerfect:false, didWeak:false, byEra:{}, weak:{}, keyStats:{}, clearedKeys:{}, masteredKeys:{}, badges:{}, todayDate:'', todayPlays:0}; }
+function getStats(){ return Object.assign(blankStats(), LS.get(STATS_KEY, {})); }
+
+/* ---------- 実績バッジ ---------- */
+function totalEras(){ return Object.keys(window.HISTORY_SUBJECTS||{}).length; }
+function eraCount(st){ const set=window.HISTORY_SUBJECTS||{}; return Object.keys(st.byEra||{}).filter(k=>k in set).length; }
+const BADGES=[
+  {id:'first',     icon:'🎮', name:'はじめの一歩', desc:'はじめてプレイ',         test:st=>st.plays>=1},
+  {id:'streak3',   icon:'📅', name:'3日れんぞく',  desc:'3日連続でプレイ',        test:st=>st.streak>=3},
+  {id:'streak7',   icon:'🗓️', name:'1週間れんぞく',desc:'7日連続でプレイ',        test:st=>st.streak>=7},
+  {id:'perfect',   icon:'✨', name:'パーフェクト', desc:'正確率100%でクリア',     test:st=>!!st.gotPerfect},
+  {id:'allEra',    icon:'🗾', name:'全時代制覇',   desc:'すべての時代をプレイ',   test:st=>eraCount(st)>=totalEras() && totalEras()>0},
+];
+let newBadges=[];
+function todayStr(){ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function daysBetween(a,b){ return Math.round((new Date(b+'T00:00:00')-new Date(a+'T00:00:00'))/86400000); }
+function addDays(dateStr, days){
+  const d=new Date(dateStr+'T00:00:00'); d.setDate(d.getDate()+days);
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+// にがて度：できた回数 − できなかった回数（にがては負。0以上で にがて卒業）
+function weakNet(w){ return (w.right||0) - (w.wrong||w.count||0); }
+function updateWeakSchedule(st, res){
+  const today=todayStr();
+  const shown=new Set((res.weakItems||[]).map(w=>w.key));   // この回 答えが出てしまった＝できなかった
+  for(const w of res.weakItems||[]){
+    const cur = st.weak[w.key] || {ask:w.ask, term:w.term, ans:w.ans, subjectId:res.subjectId, wrong:0, right:0};
+    cur.term=w.term; cur.ask=w.ask; cur.ans=w.ans; cur.subjectId=res.subjectId;
+    cur.wrong=(cur.wrong!=null?cur.wrong:(cur.count||0))+1;   // できなかった +1（旧countはwrongとみなす）
+    if(cur.right==null) cur.right=0;
+    cur.streak=0; cur.interval=1; // 連続正解リセット
+    delete cur.count;
+    cur.dueDate=addDays(today, 1);
+    cur.lastMissedAt=today;
+    st.weak[w.key]=cur;
+  }
+  for(const c of res.clearedItems||[]){
+    // 答えを見ずに（表示前に）思い出して正解できた＝できた +1・連続正解 +1。
+    // net(できた−できなかった)が0以上、または 3回連続でできたら にがて から除外。
+    if(!c.knew || shown.has(c.key) || !st.weak[c.key]) continue;
+    const cur=st.weak[c.key];
+    if(cur.dueDate && cur.dueDate>today) continue;  // 当日のやり直しでも次回の復習を残す
+    cur.wrong=(cur.wrong!=null?cur.wrong:(cur.count||0));
+    cur.right=(cur.right||0)+1;
+    cur.streak=(cur.streak||0)+1;
+    delete cur.count;
+    if(weakNet(cur)>=0 || cur.streak>=3){ delete st.weak[c.key]; }   // 追いつく or 3連続正解で にがて卒業
+    else { cur.interval=Math.min(14,Math.max(3,(cur.interval||1)*2)); cur.dueDate=addDays(today, cur.interval); st.weak[c.key]=cur; }
+  }
+}
+function recordSession(res){
+  const st=getStats();
+  st.plays++;
+  st.totalTimeSec += Math.round(res.elapsed);
+  st.bestScore = Math.max(st.bestScore, res.score);
+  const t=todayStr();
+  if(st.lastPlayDate){
+    const gap=daysBetween(st.lastPlayDate, t);
+    if(gap===0){/* 同日はそのまま */}
+    else if(gap===1) st.streak++;
+    else st.streak=1;
+  } else st.streak=1;
+  st.lastPlayDate=t;
+  // 今日のもくひょう用：日付が変わったらリセットして当日プレイ数を加算
+  if(st.todayDate!==t){ st.todayDate=t; st.todayPlays=0; }
+  st.todayPlays=(st.todayPlays||0)+1;
+  // にがて練習は時代別成績・にがて集計に混ぜない（プレイ回数/時間/連続日数だけ加算）
+  if(!res.weakDrill && res.subjectId!==MIX_KEY){
+    const e = st.byEra[res.subjectId] || {name:res.eraName, plays:0, bestScore:0, bestAcc:0, totalCleared:0};
+    e.name=res.eraName; e.plays++;
+    e.bestScore=Math.max(e.bestScore,res.score);
+    e.bestAcc=Math.max(e.bestAcc,res.acc);
+    e.totalCleared+=res.cleared;
+    if(res.perfect){ e.perfect=true; if(res.perfectTier){ e.perfectTiers=e.perfectTiers||{}; e.perfectTiers[res.perfectTier]=true; } }
+    st.byEra[res.subjectId]=e;
+  }
+  updateWeakSchedule(st, res);
+  // 各時代の進捗用：一度でも正解した問題のキーを蓄積（どのモードで解いても加算）
+  st.clearedKeys = st.clearedKeys||{};
+  st.masteredKeys = st.masteredKeys||{};
+  for(const it of (res.clearedItems||[])){
+    if(!it || !it.key) continue;
+    st.clearedKeys[it.key]=1;
+    if(it.knew) st.masteredKeys[it.key]=1;   // 攻略＝答えが出る前に入力しきった
+  }
+  st.keyStats=st.keyStats||{};
+  for(const k in (res.keyMisses||{})){
+    st.keyStats[k]=(st.keyStats[k]||0)+res.keyMisses[k];
+  }
+  // 実績の更新・新規解除の判定
+  st.maxCombo = Math.max(st.maxCombo||0, res.maxCombo||0);
+  if(res.rank==='S') st.gotS=true;
+  if(res.mode!==GAME_KEY && res.acc>=100 && res.cleared>0 && !res.skipped) st.gotPerfect=true;
+  if(res.weakDrill) st.didWeak=true;
+  st.badges = st.badges||{};
+  newBadges=[];
+  for(const b of BADGES){ if(!st.badges[b.id] && b.test(st)){ st.badges[b.id]=todayStr(); newBadges.push(b); } }
+  LS.set(STATS_KEY, st);
+  const hist=LS.get(HIST_KEY, []);
+  hist.unshift({date:new Date().toISOString(), subjectId:res.subjectId, eraName:res.eraName,
+                mode:res.mode, param:res.param, score:res.score, rank:res.rank, acc:res.acc, kpm:res.kpm, skipped:res.skipped, recalled:res.recalled, cleared:res.cleared});
+  LS.set(HIST_KEY, hist.slice(0,100));
+  // クラウドにも保存（オンライン設定時のみ・失敗してもプレイには影響しない）
+  syncPlayerToCloud();
+  logSession(res);   // 分析用セッションログを追記（追記専用 sessions コレクション）
+}
+
+/* ---------- ランキング（オンライン＝Supabase または Firebase / 未設定＝端末内） ---------- */
+function saveLocalBoard(entry){
+  const b=LS.get(LBOARD_KEY, []);
+  const ck = (entry.era||'')+'|'+(entry.mode||'')+'|'+(entry.param||0);
+  const row=Object.assign({created_at:new Date().toISOString()}, entry);
+  // 同じカテゴリの自分の記録は1件だけ＝高い方を残して上書き
+  const idx=b.findIndex(x=> ((x.era||'')+'|'+(x.mode||'')+'|'+(x.param||0))===ck);
+  if(idx>=0){ if((entry.score||0) > (b[idx].score||0)) b[idx]=row; }
+  else b.push(row);
+  b.sort((x,y)=>y.score-x.score);
+  LS.set(LBOARD_KEY, b.slice(0,200));
+}
+function localBoard(){
+  return LS.get(LBOARD_KEY, []).slice();
+}
+// ランキングのカテゴリ一致判定（単元 × モード × 秒数/問題数）
+function matchCat(r, f){
+  if(!f) return true;
+  if(f.era!=null   && String(r.era)!==String(f.era)) return false;
+  if(f.mode!=null  && String(r.mode)!==String(f.mode)) return false;
+  if(f.param!=null && Number(r.param)!==Number(f.param)) return false;
+  return true;
+}
+/* --- Supabase (PostgREST) --- */
+async function sbInsert(entry){
+  const r=await fetch(RC.supabaseUrl+'/rest/v1/'+RC.table, {
+    method:'POST',
+    headers:{'apikey':RC.supabaseKey,'Authorization':'Bearer '+RC.supabaseKey,'Content-Type':'application/json','Prefer':'return=minimal'},
+    body: JSON.stringify(entry)
+  });
+  if(!r.ok) throw new Error('HTTP '+r.status);
+}
+async function sbFetch(){
+  // score 降順でまとめて取得 → カテゴリ絞り込みは端末側で行う
+  const url=RC.supabaseUrl+'/rest/v1/'+RC.table+'?select=name,score,subjectId,era,mode,param,acc,kpm,rank,created_at&order=score.desc&limit=500';
+  const r=await fetch(url,{headers:{'apikey':RC.supabaseKey,'Authorization':'Bearer '+RC.supabaseKey}});
+  if(!r.ok) throw new Error('HTTP '+r.status);
+  return await r.json();
+}
+
+/* --- Firebase (Firestore REST API) --- */
+function fbBase(){ return 'https://firestore.googleapis.com/v1/projects/'+RC.firebaseProjectId+'/databases/(default)/documents'; }
+function fbVal(f){
+  if(!f) return undefined;
+  if('stringValue'    in f) return f.stringValue;
+  if('integerValue'   in f) return Number(f.integerValue);
+  if('doubleValue'    in f) return f.doubleValue;
+  if('timestampValue' in f) return f.timestampValue;
+  return undefined;
+}
+function fbRow(doc){ const fl=(doc&&doc.fields)||{}, o={}; for(const k in fl) o[k]=fbVal(fl[k]); return o; }
+// ランキングのドキュメントID＝「プレイヤー×カテゴリ」で固定（1ユーザー1件・自己ベストで上書き）
+function rankDocId(entry){
+  const raw = getPlayerId()+'__'+(entry.subjectId||'')+'__'+(entry.mode||'')+'__'+(entry.param||0);
+  return raw.replace(/[^A-Za-z0-9_-]/g,'_').slice(0,1400);
+}
+async function fbInsert(entry){
+  const fields={
+    name:      {stringValue: String(entry.name||'')},
+    score:     {integerValue: String(entry.score|0)},
+    subjectId: {stringValue: String(entry.subjectId||'')},
+    era:       {stringValue: String(entry.era||'')},
+    mode:      {stringValue: String(entry.mode||'')},
+    param:     {integerValue: String(entry.param|0)},
+    acc:       {integerValue: String(entry.acc|0)},
+    kpm:       {integerValue: String(entry.kpm|0)},
+    rank:      {stringValue: String(entry.rank||'')},
+    created_at:{timestampValue: new Date().toISOString()},
+  };
+  // 固定IDに PATCH（upsert）＝同じ人の同じカテゴリは1件のまま上書き更新
+  const url=fbBase()+'/'+RC.collection+'/'+encodeURIComponent(rankDocId(entry))+'?key='+RC.firebaseApiKey;
+  const r=await fetch(url, {
+    method:'PATCH', headers:Object.assign({'Content-Type':'application/json'}, await appCheckHeader()), body: JSON.stringify({fields})
+  });
+  if(!r.ok) throw new Error('HTTP '+r.status);
+}
+async function fbFetch(filter){
+  // 規模対策：カテゴリ（単元×モード×条件）で絞り、そのカテゴリの上位100件だけ取得。
+  //  これで1回の表示で読む件数が「全体の最大500」→「そのカテゴリ最大100」に減る。
+  //  ※ 複合インデックスが必要（era,mode,param 一致 + score 降順）。未作成時はエラー→端末内表示にフォールバック。
+  const f=filter||{};
+  let structuredQuery;
+  if(f.era){
+    structuredQuery={ from:[{collectionId:RC.collection}],
+      where:{ compositeFilter:{ op:'AND', filters:[
+        {fieldFilter:{field:{fieldPath:'era'},   op:'EQUAL', value:{stringValue:String(f.era)}}},
+        {fieldFilter:{field:{fieldPath:'mode'},  op:'EQUAL', value:{stringValue:String(f.mode||'count')}}},
+        {fieldFilter:{field:{fieldPath:'param'}, op:'EQUAL', value:{integerValue:String(f.param|0)}}},
+      ]}},
+      orderBy:[{field:{fieldPath:'score'}, direction:'DESCENDING'}], limit:100 };
+  } else {
+    structuredQuery={ from:[{collectionId:RC.collection}],
+      orderBy:[{field:{fieldPath:'score'}, direction:'DESCENDING'}], limit:100 };
+  }
+  const r=await fetch(fbBase()+':runQuery?key='+RC.firebaseApiKey, {
+    method:'POST', headers:Object.assign({'Content-Type':'application/json'}, await appCheckHeader()), body: JSON.stringify({structuredQuery})
+  });
+  if(!r.ok) throw new Error('HTTP '+r.status);
+  const data=await r.json();
+  return data.filter(d=>d.document).map(d=>fbRow(d.document));
+}
+
+/* --- 任意のJS値 ↔ Firestore値 の変換（players ドキュメント＝全データ保存用） --- */
+function fbEnc(v){
+  if(v===null || v===undefined) return {nullValue:null};
+  if(typeof v==='boolean') return {booleanValue:v};
+  if(typeof v==='number')  return Number.isInteger(v) ? {integerValue:String(v)} : {doubleValue:v};
+  if(typeof v==='string')  return {stringValue:v};
+  if(Array.isArray(v))     return {arrayValue:{values:v.map(fbEnc)}};
+  if(typeof v==='object'){ const fields={}; for(const k in v) fields[k]=fbEnc(v[k]); return {mapValue:{fields}}; }
+  return {stringValue:String(v)};
+}
+function fbDec(f){
+  if(!f) return undefined;
+  if('nullValue'      in f) return null;
+  if('booleanValue'   in f) return f.booleanValue;
+  if('integerValue'   in f) return Number(f.integerValue);
+  if('doubleValue'    in f) return f.doubleValue;
+  if('stringValue'    in f) return f.stringValue;
+  if('timestampValue' in f) return f.timestampValue;
+  if('arrayValue'     in f) return (f.arrayValue.values||[]).map(fbDec);
+  if('mapValue'       in f){ const o={}, fl=f.mapValue.fields||{}; for(const k in fl) o[k]=fbDec(fl[k]); return o; }
+  return undefined;
+}
+
+/* --- 全データをクラウドへ保存（players/{playerId} に1ドキュメントでupsert） --- */
+let cloudSyncing=false;
+async function syncPlayerToCloud(){
+  if(!(onlineReady && RC.provider==='firebase')) return;   // 現状クラウド保存はFirebaseのみ対応
+  if(cloudSyncing) return; cloudSyncing=true;
+  try{
+    const pid=getPlayerId();
+    const doc={
+      playerId: pid,
+      name:     playerName(),
+      profile:  getProfile() || {},
+      stats:    getStats(),               // プレイ回数/累計時間/連続日数/最高/時代別/にがて
+      history:  LS.get(HIST_KEY, []),     // プレイ履歴（最新100件）
+      updatedAt:new Date().toISOString(),
+    };
+    const fields={}; for(const k in doc) fields[k]=fbEnc(doc[k]);
+    const url=fbBase()+'/players/'+encodeURIComponent(pid)+'?key='+RC.firebaseApiKey;
+    const r=await fetch(url, {method:'PATCH', headers:Object.assign({'Content-Type':'application/json'}, await appCheckHeader()), body: JSON.stringify({fields})});
+    if(!r.ok) throw new Error('HTTP '+r.status);
+  }catch(e){ /* オフライン等。次回プレイ時にまるごと再アップロードされる */ }
+  finally{ cloudSyncing=false; }
+}
+
+/* --- セッションログ（分析用・追記専用 sessions/{自動ID}） ---
+   1プレイ＝1ドキュメント。集計・継続率・単元別の正答率/人気・教材の弱点分析に使う。
+   read不可（rulesで封鎖）＝取り出しは Admin SDK 経由。Spark無料枠で十分（1書き込み/プレイ）。 */
+function envMeta(){
+  try{
+    return {
+      ua: String(navigator.userAgent||'').slice(0,300),
+      lang: String(navigator.language||''),
+      screen: (window.screen ? (screen.width+'x'+screen.height) : ''),
+      referrer: String(document.referrer||'').slice(0,200),
+    };
+  }catch(e){ return {}; }
+}
+async function logSession(res){
+  try{
+    if(!(onlineReady && RC.provider==='firebase')) return;
+    // 問題別の結果（教材の弱点分析用）。端末を識別しない・容量も小さく上限つき。
+    const items=[];
+    for(const c of (res.clearedItems||[])){
+      if(items.length>=60) break;
+      items.push({ t:String(c.term||c.ans||'').slice(0,40), knew:!!c.knew, missed:!!c.missed, revealed:false });
+    }
+    const clearedKeys=new Set((res.clearedItems||[]).map(c=>c.key));
+    for(const w of (res.weakItems||[])){           // 答えが出てしまった＝思い出せなかった問題
+      if(items.length>=60) break;
+      if(clearedKeys.has(w.key)) continue;
+      items.push({ t:String(w.term||w.ans||'').slice(0,40), knew:false, missed:false, revealed:true });
+    }
+    const e=envMeta();
+    const doc={
+      pid: getPlayerId(),
+      date: new Date().toISOString(),
+      subjectId: String(res.subjectId||''),
+      eraName: String(res.eraName||''),
+      mode: String(res.mode||''),
+      param: res.param|0,
+      score: res.score|0,
+      rank: String(res.rank||''),
+      acc: res.acc|0,
+      kpm: res.kpm|0,
+      cleared: res.cleared|0,
+      elapsed: Math.round(res.elapsed||0),
+      maxCombo: res.maxCombo|0,
+      perfect: !!res.perfect,
+      weakDrill: !!res.weakDrill,
+      ua: e.ua||'', lang: e.lang||'', screen: e.screen||'', referrer: e.referrer||'',
+      items: items,
+    };
+    const fields={}; for(const k in doc) fields[k]=fbEnc(doc[k]);
+    // 自動ID（POST）で追記。失敗してもプレイには影響させない。
+    await fetch(fbBase()+'/sessions?key='+RC.firebaseApiKey, {
+      method:'POST', headers:Object.assign({'Content-Type':'application/json'}, await appCheckHeader()),
+      body: JSON.stringify({fields})
+    });
+  }catch(e){ /* 失敗は無視（分析用なのでプレイ体験を優先） */ }
+}
+
+// 全国ランキングに「登録ずみの自己ベスト」をカテゴリ（単元×条件）ごとに端末記録する。
+// rankings は追加専用で重複削除できないため、自己ベスト更新時だけクラウド投稿して
+// ボードが同一プレイヤーの低スコアで埋まる/肥大するのを抑える。
+const SUBMITTED_BEST_KEY='tq_submitted_best_v1';
+function catKeyOf(e){ return `${e.subjectId||''}__${e.mode||''}__${e.param||0}`; }
+function submittedBestMap(){ return LS.get(SUBMITTED_BEST_KEY, {}); }
+async function submitScore(entry){
+  const v=validateRankEntry(entry);
+  if(!v.ok) return {ok:false, online:false, error:v.reason};
+  entry.name=cleanName(entry.name);
+  LS.set('tq_last_submit_at', Date.now());
+  if(onlineReady){
+    const pb=submittedBestMap(), ck=catKeyOf(entry);
+    // 自己ベスト未更新ならクラウド投稿はスキップ（端末内記録だけ残す）
+    if(pb[ck]!=null && (entry.score|0)<=pb[ck]){
+      saveLocalBoard(entry);
+      return {ok:true, online:false, skipped:true, best:pb[ck]};
+    }
+    try{
+      if(RC.provider==='supabase') await sbInsert(entry);
+      else if(RC.provider==='firebase') await fbInsert(entry);
+      saveLocalBoard(entry);   // 自分の記録は端末にも残す
+      pb[ck]=Math.max(pb[ck]||0, entry.score|0); LS.set(SUBMITTED_BEST_KEY, pb);
+      bustBoardCache();        // 登録直後は再取得して自分のスコアを反映
+      return {ok:true, online:true};
+    }catch(e){ saveLocalBoard(entry); return {ok:true, online:false, error:String(e)}; }
+  }
+  saveLocalBoard(entry);
+  return {ok:true, online:false};
+}
+function validateRankEntry(entry){
+  const now=Date.now();
+  const last=LS.get('tq_last_submit_at', 0);
+  if(last && now-last<8000) return {ok:false, reason:'連続投稿は少し待ってください。'};
+  if(!entry || !cleanName(entry.name)) return {ok:false, reason:'名前を入力してください。'};
+  if(!Number.isFinite(entry.score) || entry.score<0 || entry.score>200000) return {ok:false, reason:'スコア値が不正です。'};
+  if(!Number.isFinite(entry.acc) || entry.acc<0 || entry.acc>100) return {ok:false, reason:'正確率が不正です。'};
+  if(!Number.isFinite(entry.kpm) || entry.kpm<0 || entry.kpm>1200) return {ok:false, reason:'KEYS/分が不正です。'};
+  if(!['count',GAME_KEY].includes(entry.mode)) return {ok:false, reason:'条件が不正です。'};
+  return {ok:true};
+}
+// ランキング表示のクライアントキャッシュ（カテゴリ別・短時間）。
+//  カテゴリ切替や数分内の再表示で、同じ内容を何度もサーバから読まないようにする＝読み取り削減。
+let _boardCache={};
+const BOARD_TTL_MS=180000;   // 3分
+function boardCacheKey(f){ return (f&&f.era||'')+'|'+(f&&f.mode||'')+'|'+(f&&f.param||0); }
+function bustBoardCache(){ _boardCache={}; }
+async function fetchBoard(filter){
+  const pick = rows => rows.filter(r=>matchCat(r,filter)).sort((a,b)=>b.score-a.score).slice(0,100);
+  if(onlineReady){
+    const ck=boardCacheKey(filter), c=_boardCache[ck];
+    if(c && (Date.now()-c.t)<BOARD_TTL_MS) return {online:true, rows:c.rows, cached:true};
+    try{
+      const raw = RC.provider==='supabase' ? await sbFetch() : await fbFetch(filter);
+      const rows=pick(raw);
+      _boardCache[ck]={t:Date.now(), rows};
+      return {online:true, rows};
+    }catch(e){ return {online:false, rows: pick(localBoard()), error:String(e)}; }
+  }
+  return {online:false, rows: pick(localBoard())};
+}
+
+/* ---------- 名前とうろくモーダル ---------- */
+let nameModalCb=null;
+// 本名を入れさせないため、未登録時はランダムなニックネームを初期表示する（PII配慮）。
+const NICK_ADJ=['すばやい','げんきな','かしこい','ねっしんな','ゆうかんな','しずかな','たのしい','まじめな','つよい','やさしい','ぴかぴか','きらきら'];
+const NICK_NOUN=['ネコ','イヌ','パンダ','キツネ','タカ','クマ','ウサギ','リス','イルカ','ペンギン','ロボ','ドラゴン','ホシ','カミナリ','ニンジャ','サムライ'];
+function randomNick(){
+  const a=NICK_ADJ[Math.floor(Math.random()*NICK_ADJ.length)];
+  const n=NICK_NOUN[Math.floor(Math.random()*NICK_NOUN.length)];
+  const num=Math.floor(Math.random()*90)+10;
+  return cleanName(a+n+num);
+}
+function openNameModal(cb){
+  nameModalCb=cb||null;
+  const p=getProfile();
+  $('nameInput').value = (p&&p.name) || randomNick();
+  const note=$('nameNote'); if(note){ note.style.display='none'; note.textContent=''; }
+  $('nameModal').classList.add('show');
+  setTimeout(()=>{ $('nameInput').focus(); try{ $('nameInput').select(); }catch(e){} }, 60);
+}
+function saveNameModal(){
+  const v=cleanName($('nameInput').value);
+  const note=$('nameNote');
+  if(!v){ $('nameInput').focus(); return; }
+  // 予約語（管理人名）は、解除済み端末以外は使用不可（なりすまし防止）
+  if(isReservedName(v) && !isAdminUnlocked()){
+    if(note){ note.style.display=''; note.textContent='この名前は使えません。べつの なまえを えらんでね。'; }
+    $('nameInput').focus(); try{ $('nameInput').select(); }catch(e){}
+    return;
+  }
+  if(note){ note.style.display='none'; note.textContent=''; }
+  setProfile(v);
+  $('nameModal').classList.remove('show');
+
+  const cb=nameModalCb; nameModalCb=null; if(cb) cb();
+}
+$('nameSaveBtn').addEventListener('click', saveNameModal);
+$('nameRerollBtn').addEventListener('click', ()=>{ $('nameInput').value=randomNick(); $('nameInput').focus(); try{ $('nameInput').select(); }catch(e){} });
+$('nameInput').addEventListener('keydown', e=>{ if(e.key==='Enter'){ e.preventDefault(); saveNameModal(); } });
+
+/* ---------- ひきつぎ（端末間のデータ移行・クラウド読取なし） ---------- */
+// localStorage の主要キーだけを1つのコードに固めて持ち運ぶ（players の read には依存しない）。
+const TRANSFER_KEYS=[PROFILE_KEY, STATS_KEY, HIST_KEY, PID_KEY, CFG_KEY, SUBMITTED_BEST_KEY];
+function b64enc(s){ return btoa(unescape(encodeURIComponent(s))); }
+function b64dec(s){ return decodeURIComponent(escape(atob(s))); }
+function buildTransferCode(){
+  const d={};
+  for(const k of TRANSFER_KEYS){ const v=localStorage.getItem(k); if(v!=null) d[k]=v; }
+  return 'TS1.'+b64enc(JSON.stringify({v:1, d}));
+}
+function applyTransferCode(code){
+  code=String(code||'').trim();
+  if(!code) return {ok:false, error:'コードが空です。'};
+  if(code.indexOf('TS1.')===0) code=code.slice(4);
+  let obj;
+  try{ obj=JSON.parse(b64dec(code)); }catch(e){ return {ok:false, error:'コードを読み取れません（コピーミスかも）。'}; }
+  if(!obj || typeof obj.d!=='object' || obj.d===null) return {ok:false, error:'コードの形式がちがいます。'};
+  let n=0;
+  for(const k of TRANSFER_KEYS){ if(typeof obj.d[k]==='string'){ localStorage.setItem(k, obj.d[k]); n++; } }
+  if(!n) return {ok:false, error:'取り込めるデータがありませんでした。'};
+  return {ok:true, count:n};
+}
+function openTransfer(mode){
+  const isExport = mode==='export';
+  $('transferTitle').textContent = isExport ? '📤 データを書き出す' : '📥 データを取り込む';
+  $('transferDesc').innerHTML = isExport
+    ? 'この「ひきつぎコード」をコピーして、メモやLINEの自分宛てに保存してね。<br>別の端末の「取り込む」に貼り付けると、きろくを移せます。'
+    : '別の端末で書き出した「ひきつぎコード」を貼り付けて「取り込む」を押してね。<br><b style="color:var(--bad)">いまの端末のきろくは上書きされます。</b>';
+  $('transferImportBtn').style.display = isExport ? 'none' : '';
+  $('transferCopyBtn').style.display   = isExport ? '' : 'none';
+  const ta=$('transferText');
+  ta.readOnly = isExport;
+  ta.value = isExport ? buildTransferCode() : '';
+  $('transferNote').textContent='';
+  $('transferModal').classList.add('show');
+  setTimeout(()=>{ ta.focus(); if(isExport){ try{ ta.select(); }catch(e){} } }, 60);
+}
+$('exportDataBtn').addEventListener('click', ()=>openTransfer('export'));
+$('importDataBtn').addEventListener('click', ()=>openTransfer('import'));
+$('transferCloseBtn').addEventListener('click', ()=>$('transferModal').classList.remove('show'));
+$('transferCopyBtn').addEventListener('click', async ()=>{
+  const ta=$('transferText'); ta.select();
+  try{ await navigator.clipboard.writeText(ta.value); $('transferNote').className='submit-note ok'; $('transferNote').textContent='コピーしました。安全な場所に保存してね。'; }
+  catch(e){ try{ document.execCommand('copy'); $('transferNote').className='submit-note ok'; $('transferNote').textContent='コピーしました。'; }
+            catch(e2){ $('transferNote').className='submit-note ng'; $('transferNote').textContent='コピーできませんでした。手動で選んでコピーしてね。'; } }
+});
+$('transferImportBtn').addEventListener('click', ()=>{
+  if(!confirm('いまの端末のきろくを、貼り付けたコードの内容で上書きします。よろしいですか？')) return;
+  const r=applyTransferCode($('transferText').value);
+  if(!r.ok){ $('transferNote').className='submit-note ng'; $('transferNote').textContent=r.error; return; }
+  $('transferNote').className='submit-note ok'; $('transferNote').textContent='取り込みました。画面を更新します…';
+  setTimeout(()=>location.reload(), 800);
+});
+// 2日以上続いているときだけ、連続日数を出す（きのうまで遊んでいれば有効）
+function renderStreak(){
+  const st=getStats(), alive=st.lastPlayDate && daysBetween(st.lastPlayDate, todayStr())<=1;
+  $('dailyStreak').textContent = (alive && st.streak>=2) ? `${st.streak}日れんぞく` : '';
+}
+
+/* ---------- リザルトのランキング登録 ---------- */
+let lastResult=null;
+$('submitScoreBtn').addEventListener('click', ()=>{
+  if(!lastResult){ startGame(cfg.subjectId, {now:true, test:true}); return; }   // ランキング対象の条件で遊ぶ
+  if(!getProfile()){ openNameModal(doSubmit); return; }
+  doSubmit();
+});
+function condLabel(mode, param){ return mode===GAME_KEY ? '60秒' : (param>=ALLQ) ? '全問' : (mode==='count' ? param+'問' : param+'秒'); }
+async function doSubmit(){
+  if(!lastResult) return;
+  const btn=$('submitScoreBtn'), note=$('submitNote');
+  btn.disabled=true; note.className='submit-note'; note.textContent='登録中…';
+  lastResult.name=playerName();
+  const r=await submitScore(lastResult);
+  if(!r.ok){
+    note.className='submit-note ng'; note.textContent=r.error||'登録できませんでした。';
+    btn.disabled=false; return;
+  }
+  if(r.skipped){
+    note.className='submit-note';
+    note.textContent=`自己ベスト未更新のため全国ランキングはそのまま（自己ベスト ${r.best}点）。今回の記録は端末に保存しました。`;
+    btn.textContent='登録ずみ ✓'; return;
+  }
+  if(!r.online && onlineReady){
+    note.className='submit-note ng'; note.textContent='⚠ 通信に失敗。この端末に保存しました。';
+    btn.textContent='登録ずみ ✓'; return;
+  }
+  // このカテゴリ（単元×条件）の中で何位かを計算して表示
+  const filter={era:lastResult.era, mode:lastResult.mode, param:lastResult.param};
+  const board=await fetchBoard(filter);
+  const cat = `${lastResult.era}・${condLabel(lastResult.mode,lastResult.param)}`;
+  let posText='';
+  if(board.rows.length){
+    const pos = board.rows.filter(x=>x.score>lastResult.score).length + 1;
+    posText = `　${board.online?'🌐全国':'📱端末内'} ${pos}位 / ${board.rows.length}人中`;
+  }
+  note.className='submit-note ok';
+  note.textContent = (board.online?'🎉 全国ランキングに登録！':'登録しました（この端末内）') + `（${cat}）` + posText;
+  btn.textContent='登録ずみ ✓';
+}
+
+/* ---------- きろく＆ランキング画面 ---------- */
+let boardEra='', boardMode='count', boardParam=10;
+let _weakCache=[];   // にがて一覧の表示中データ（克服ボタン用）
+let _rankCats=[];    // 自分が登録済みのランキング区分
+// 自分が登録した（リザルトで登録した）ランキング区分だけを集める
+function myRankCategories(){
+  const me=playerName(), seen={}, cats=[];
+  for(const e of localBoard()){
+    if(e.name!==me) continue;
+    const mode=e.mode||'count';
+    if(mode!=='count' && !(localGame && mode===GAME_KEY)) continue;   // 昔の秒数ランキングは出さない
+    const key=(e.era||'')+'|'+mode+'|'+e.param;
+    if(!seen[key]){ seen[key]=1; cats.push({era:e.era, mode, param:e.param}); }
+  }
+  return cats;
+}
+function renderMyRankCats(){
+  const sel=$('boardCatSel'); if(!sel) return;
+  const cats=_rankCats=myRankCategories();
+  if(!cats.length){
+    sel.innerHTML=''; sel.style.display='none';
+    $('boardScope').textContent='';
+    $('boardList').innerHTML='<p class="board-note">まだ登録していません。遊んだあとの「ランキングに挑戦」から登録できます。</p>';
+    return;
+  }
+  sel.style.display='';
+  if(!cats.some(c=>c.era===boardEra && c.mode===boardMode && +c.param===+boardParam)){ boardEra=cats[0].era; boardMode=cats[0].mode; boardParam=cats[0].param; }
+  sel.innerHTML = cats.map((c,i)=>{
+    const on = (c.era===boardEra && c.mode===boardMode && +c.param===+boardParam);
+    return `<option value="${i}"${on?' selected':''}>${esc(c.era)}・${condLabel(c.mode,c.param)}</option>`;
+  }).join('');
+  loadBoard();
+}
+function openRecords(){ setStudyRoute('records'); renderRecords(); renderMyRankCats(); show('records'); }
+function renderRecords(){
+  const st=getStats();
+  $('recName').textContent=playerName();
+  $('myPlays').textContent=st.plays;
+  $('myStreak').textContent=st.streak+'日';
+  const prog=ERA_IDS().map(id=>({name:SUBJECTS[id].name, p:eraProgress(id, st)}));
+  $('myCleared').textContent=prog.reduce((n,x)=>n+x.p.done, 0);
+  const started=prog.filter(x=>x.p.done>0);
+  $('eraStats').innerHTML = started.length
+    ? started.map(x=>`<div class="era-item"><span class="nm">${esc(x.name)}</span><span class="st-bar"><span class="st-fill" style="width:${x.p.pct}%"></span></span><span class="sc">${x.p.done}/${x.p.total}</span></div>`).join('')
+    : '<p class="board-note">まだ記録がありません。まずは10問やってみよう。</p>';
+  // にがて（できた−できなかった がマイナスのものだけ）
+  const weak=Object.values(st.weak).filter(w=>weakNet(w)<0).sort((a,b)=>weakNet(a)-weakNet(b)).slice(0,10);
+  $('weakStats').innerHTML = weak.length
+    ? weak.map(w=>`<div class="weak-item"><span class="term">${esc(w.term||w.ans)}</span><span class="q">${esc(w.ask)}<br><small>復習日　${esc(w.dueDate || todayStr())}</small></span></div>`).join('')
+    : '<div class="perfect">にがてな用語はありません</div>';
+  $('weakDrillBtn').style.display = weak.length ? '' : 'none';
+  const owned=st.badges||{};
+  $('badgeGrid').innerHTML = BADGES.map(b=>{
+    const has=!!owned[b.id];
+    return `<div class="badge${has?'':' locked'}"><span class="bi">${has?b.icon:'🔒'}</span>`
+      + `<span class="bn">${esc(b.name)}</span><span class="bd">${esc(b.desc)}</span></div>`;
+  }).join('');
+  const keys=Object.entries(st.keyStats||{}).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  $('keyStats').innerHTML = keys.length
+    ? keys.map(([k,n])=>`<div class="weak-item"><span class="term mono">${esc(k.toUpperCase())}</span><span class="q">${esc(keyFingerLabel(k))}</span><span class="ct">${n}回</span></div>`).join('')
+    : '<p class="board-note">まだありません。</p>';
+}
+function keyFingerLabel(k){
+  return KEY_FINGER[k]!=null ? FINGER_NAME[KEY_FINGER[k]] : '記号キー';
+}
+async function loadBoard(){
+  $('boardList').innerHTML='<p class="board-note">読み込み中…</p>';
+  const filter={era:boardEra, mode:boardMode, param:boardParam};
+  const {online, rows} = await fetchBoard(filter);
+  const me=playerName();
+  const scope = online ? '🌐 全国' : (onlineReady ? '📱 端末内（オフライン）' : '📱 端末内');
+  $('boardScope').textContent = `${scope}／${boardEra} ${condLabel(boardMode,boardParam)}`;
+  if(!rows.length){
+    $('boardList').innerHTML='<p class="board-note">この単元・条件ではまだ登録がありません。プレイして「全国ランキングに登録」しよう！</p>';
+    return;
+  }
+  $('boardList').innerHTML = rows.map((r,i)=>{
+    const admin=isAdminName(r.name);
+    const cls='board-row'+(i<3?' top'+(i+1):'')+(r.name===me?' me':'')+(admin?' admin':'');
+    return `<div class="${cls}"><span class="pos">${i+1}</span>`
+      + `<span class="bn">${esc(r.name)}${admin?'<span class="admin-mark">👑管理人</span>':''}</span>`
+      + `<span class="bs">${scoreText(boardMode, r.score)}</span></div>`;
+  }).join('');
+}
+$('boardCatSel').addEventListener('change', e=>{
+  const c=_rankCats[+e.target.value]; if(!c) return;
+  boardEra=c.era; boardMode=c.mode; boardParam=c.param;
+  loadBoard();
+});
+$('openRecordsBtn').addEventListener('click', openRecords);
+$('recHomeBtn').addEventListener('click', goHome);
+$('editNameBtn').addEventListener('click', ()=> openNameModal(()=>{ renderRecords(); }));
+$('soundBtn').addEventListener('click', toggleSound);
+$('weakDrillBtn').addEventListener('click', startWeakPractice);
+
+// Direct links use the same static unit pages as the study guide.
+const rootUrl=new URL('./',document.currentScript.src);
+document.querySelector('base').href=rootUrl.href;
+const webRoutes=/^https?:$/.test(location.protocol);
+const units=new Map([...document.querySelectorAll('#units a')].map(a=>[a.dataset.unit,a.getAttribute('href').split('/')[0]]));
+const bySlug=new Map([...units].map(([id,slug])=>[slug,id]));
+const homeTitle='中学歴史タイピング｜用語1,158問を打って覚える無料ゲーム【タイプでスタディ】';
+let restoring=false, routeVersion=0;
+const guide=$('guide');
+if(guide.dataset.unit) guide.dataset.title=document.title;
+
+function updatePartSelect(){
+  const id=eraOfUnit(cfg.subjectId), select=$('partSelect');
+  const parts=ERA_IDS().includes(id)?eraParts(id):[];
+  select.hidden=!parts.length;
+  select.replaceChildren();
+  if(!parts.length) return;
+  select.add(new Option('全範囲（'+SUBJECTS[id].q.length+'問）',id));
+  for(const part of parts) select.add(new Option(circled(part.idx)+' '+part.title,partKeyOf(id,part.idx)));
+  select.value=cfg.subjectId;
+}
+$('partSelect').onchange=e=>startGame(e.target.value);
+
+function setStudyRoute(id){
+  const version=++routeVersion;
+  const unit=eraOfUnit(id), slug=units.get(unit);
+  let path=slug?slug+'/':'', params=new URLSearchParams();
+  if(slug && id!==unit) params.set('part',String(+id.split(':')[2]+1));
+  if(id==='records') path='records/';
+  if(id===GAME_KEY) path='time-travel/';
+  if(id===MIX_KEY){
+    path='random/';
+    params.set('eras',S.subject.ids.map(k=>units.get(k)).join(','));
+  }
+  if(id===WEAK_KEY) path=S.subject._due?'review/?today=1':'review/';
+  const url=new URL(path,rootUrl);
+  if(params.size) url.search=params.toString();
+  if(webRoutes && (url.pathname!==location.pathname || url.search!==location.search)){
+    history[restoring?'replaceState':'pushState'](null,'',url);
+  }
+  currentRoute=location.pathname+location.search;
+  document.title=id?(id==='records'?'学習記録':S.subject.name)+'｜中学歴史タイピング｜タイプでスタディ':homeTitle;
+  document.querySelector('link[rel=canonical]').href='https://www.chatstudy.jp/typing/'+(slug?slug+'/':'');
+  document.querySelector('meta[name=robots]').content=id&&!slug?'noindex,follow':'index,follow';
+  guide.hidden=!slug;
+  if(!slug) return;
+  if(guide.dataset.unit===unit){
+    if(id===unit) document.title=guide.dataset.title;
+    return;
+  }
+  guide.replaceChildren();
+  guide.dataset.unit='';
+  const target=new URL(slug+'/',rootUrl);
+  if(!webRoutes) target.pathname+='index.html';
+  const link=document.createElement('a');
+  link.href=target.href;
+  link.textContent='この単元の一問一答を開く';
+  guide.append(link);
+  fetch(target).then(r=>{
+    if(!r.ok) throw Error(r.status);
+    return r.text();
+  }).then(html=>{
+    if(version!==routeVersion) return;
+    const doc=new DOMParser().parseFromString(html,'text/html');
+    const content=doc.getElementById('guide');
+    if(content?.dataset.unit!==unit) return;
+    guide.replaceChildren(...content.childNodes);
+    guide.dataset.unit=unit;
+    guide.dataset.title=doc.title;
+    if(id===unit) document.title=doc.title;
+  }).catch(()=>{}); // Leave the direct link available offline.
+}
+
+function restoreRoute(){
+  if(!window.HISTORY_SUBJECTS) return;
+  restoring=true;
+  try{
+    S.running=false;
+    clearPlayTimers();
+    $('pauseDialog').close();
+    $('countdownOverlay').style.display='none';
+    document.querySelectorAll('.modal.show').forEach(m=>m.classList.remove('show'));
+    const params=new URLSearchParams(location.search);
+    const slug=location.pathname.slice(rootUrl.pathname.length).split('/')[0];
+    const id=bySlug.get(slug) || params.get('unit');
+    if(slug==='records') return openRecords();
+    if(localGame && (slug==='time-travel'||id===GAME_KEY)) return startGame(GAME_KEY);
+    if(slug==='review'){
+      const due=params.has('today');
+      if(buildWeakSubject(20,due)){ weakDrillOrigin=lastUnitId(); return startGame(WEAK_KEY); }
+    }
+    if(slug==='random'){
+      const wanted=params.get('eras')?.split(',');
+      buildMixPicker(getStats());
+      const boxes=[...$('mixChoices').querySelectorAll('input')];
+      if(wanted) boxes.forEach(b=>b.checked=wanted.includes(units.get(b.value)));
+      if(boxes.some(b=>b.checked)){ $('mixStart').click(); return; }
+      goHome(); $('mixPanel').open=true; $('mixPanel').scrollIntoView(); return;
+    }
+    if(units.has(id)){
+      const part=params.get('part');
+      const key=part && /^[1-9]\d*$/.test(part)?partKeyOf(id,+part-1):id;
+      return startGame(resolveSubject(key)?key:id);
+    }
+    if(!slug && !id && !params.has('unit') && screens.title.classList.contains('active')) return;
+    goHome();
+  }finally{ restoring=false; }
+}
+let currentRoute=location.pathname+location.search;
+window.addEventListener('popstate',()=>{
+  if(currentRoute===location.pathname+location.search) return;
+  restoreRoute();
+});
+guide.addEventListener('click',e=>{
+  const btn=e.target.closest('#toggle');
+  const list=$('list');
+  if(btn){
+    const on=list.classList.toggle('hide');
+    btn.setAttribute('aria-pressed',String(on));
+    btn.textContent=on?'答えをぜんぶ見せる':'答えをかくす';
+    list.querySelectorAll('.a').forEach(a=>{
+      a.classList.remove('open');
+      if(on){a.setAttribute('role','button');a.tabIndex=0;a.setAttribute('aria-expanded','false');}
+      else for(const attr of ['role','tabindex','aria-expanded']) a.removeAttribute(attr);
+    });
+  }
+  const answer=e.target.closest('.a');
+  if(answer && list.classList.contains('hide')) answer.setAttribute('aria-expanded',String(answer.classList.toggle('open')));
+  const a=e.target.closest('a[href^="#"]');
+  if(a){e.preventDefault();document.getElementById(a.hash.slice(1))?.scrollIntoView();}
+  if(e.target.closest('.play')) startGame(cfg.subjectId,{now:true});
+});
+guide.addEventListener('keydown',e=>{
+  if(e.target.matches('.a[role="button"]') && (e.key==='Enter'||e.key===' ')){ e.preventDefault(); e.target.click(); }
+});
+/* ---------- 起動 ---------- */
+loadCfg();
+buildKeyboard();
+if(isTouchDevice()){ $('touchNote').style.display=''; $('units').open=true; }
+if(!window.HISTORY_SUBJECTS){
+  $('subjectGrid').innerHTML='<p style="color:var(--bad)">問題データ（data-history.js）を読み込めませんでした。</p>';
+} else {
+  buildSubjectGrid();
+}
+renderStreak();
+applyCfgToUI();
+restoreRoute();

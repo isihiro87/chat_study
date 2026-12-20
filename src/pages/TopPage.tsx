@@ -1,6 +1,27 @@
 import { useState, useMemo, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Scroll, Calculator, Languages, Globe, FlaskConical, Lock, ChevronRight, Flame, BookOpen, RotateCcw, ArrowRight, MousePointerClick, MessageCircle, CheckCircle, Search, X, Star, Settings, Clock } from 'lucide-react';
+import {
+  Scroll,
+  Calculator,
+  Languages,
+  Globe,
+  FlaskConical,
+  Keyboard,
+  Lock,
+  ChevronRight,
+  Flame,
+  BookOpen,
+  RotateCcw,
+  ArrowRight,
+  MousePointerClick,
+  MessageCircle,
+  CheckCircle,
+  Search,
+  X,
+  Star,
+  Settings,
+  Clock,
+} from 'lucide-react';
 import { subjects } from '../data/subjects';
 import { getTopic, getEra, allTopics } from '../data/subjects/registry';
 import { useStudyProgress } from '../hooks/useStudyProgress';
@@ -40,7 +61,9 @@ function TopicLinkCard({
       to={`/subjects/${subjectId}/eras/${topic.eraId}/topics/${topic.id}`}
       className="flex items-center gap-3 rounded-xl bg-white p-3 shadow-sm transition-transform active:scale-98"
     >
-      <div className={`flex h-10 w-10 items-center justify-center rounded-full ${iconBg}`}>
+      <div
+        className={`flex h-10 w-10 items-center justify-center rounded-full ${iconBg}`}
+      >
         <Icon className={`h-5 w-5 ${iconColor}`} />
       </div>
       <div className="flex-1 min-w-0">
@@ -79,7 +102,9 @@ export function TopPage() {
   } = useStudyProgress();
 
   const hasProgress = totalStudiedTopics > 0;
-  const lastTopic = lastStudiedTopicId ? getTopic(lastStudiedTopicId) : undefined;
+  const lastTopic = lastStudiedTopicId
+    ? getTopic(lastStudiedTopicId)
+    : undefined;
   const nextTopic = getNextTopicToStudy();
   const reviews = getReviewRecommendations(10);
 
@@ -92,8 +117,12 @@ export function TopPage() {
           const era = getEra(t.eraId);
           return era?.subjectId === subject.id;
         });
-        const completed = subjectTopics.filter((t) => getCompletionStatus(t.id) === 'completed').length;
-        const inProgress = subjectTopics.filter((t) => getCompletionStatus(t.id) === 'in-progress').length;
+        const completed = subjectTopics.filter(
+          (t) => getCompletionStatus(t.id) === 'completed'
+        ).length;
+        const inProgress = subjectTopics.filter(
+          (t) => getCompletionStatus(t.id) === 'in-progress'
+        ).length;
         return {
           id: subject.id,
           name: subject.name,
@@ -105,7 +134,9 @@ export function TopPage() {
       })
       .filter((s) => s.completed > 0 || s.inProgress > 0); // 進捗があるものだけ
   }, [getCompletionStatus]);
-  const [postponeMenuTopicId, setPostponeMenuTopicId] = useState<string | null>(null);
+  const [postponeMenuTopicId, setPostponeMenuTopicId] = useState<string | null>(
+    null
+  );
   const { showSurvey, dismissSurvey } = useSurveyPopup(totalStudiedTopics);
 
   // 検索機能
@@ -125,7 +156,7 @@ export function TopPage() {
       .filter(
         (t) =>
           t.name.toLowerCase().includes(q) ||
-          t.subtitle.toLowerCase().includes(q),
+          t.subtitle.toLowerCase().includes(q)
       )
       .slice(0, 10);
   }, [debouncedQuery]);
@@ -172,7 +203,9 @@ export function TopPage() {
       <div className="mx-auto hidden max-w-md px-4 pt-4 md:block">
         <div className="flex items-center gap-2 rounded-lg border border-amber-100 bg-amber-50 p-3 text-sm text-amber-700">
           <span>📱</span>
-          <span>このアプリはスマホで見やすいように作られています（パソコンでもお使いいただけます）</span>
+          <span>
+            このアプリはスマホで見やすいように作られています（パソコンでもお使いいただけます）
+          </span>
         </div>
       </div>
 
@@ -248,24 +281,51 @@ export function TopPage() {
             <div className="flex justify-between gap-2">
               <div className="flex flex-1 flex-col items-center">
                 <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-full bg-white shadow-sm">
-                  <MousePointerClick className="h-6 w-6 text-amber-500" aria-hidden="true" />
+                  <MousePointerClick
+                    className="h-6 w-6 text-amber-500"
+                    aria-hidden="true"
+                  />
                 </div>
-                <p className="text-center text-xs font-bold text-gray-700">1. えらぶ</p>
-                <p className="text-center text-xs text-gray-500">科目と単元を<br />タップ</p>
+                <p className="text-center text-xs font-bold text-gray-700">
+                  1. えらぶ
+                </p>
+                <p className="text-center text-xs text-gray-500">
+                  科目と単元を
+                  <br />
+                  タップ
+                </p>
               </div>
               <div className="flex flex-1 flex-col items-center">
                 <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-full bg-white shadow-sm">
-                  <MessageCircle className="h-6 w-6 text-amber-500" aria-hidden="true" />
+                  <MessageCircle
+                    className="h-6 w-6 text-amber-500"
+                    aria-hidden="true"
+                  />
                 </div>
-                <p className="text-center text-xs font-bold text-gray-700">2. よむ</p>
-                <p className="text-center text-xs text-gray-500">チャットで<br />かんたん学習</p>
+                <p className="text-center text-xs font-bold text-gray-700">
+                  2. よむ
+                </p>
+                <p className="text-center text-xs text-gray-500">
+                  チャットで
+                  <br />
+                  かんたん学習
+                </p>
               </div>
               <div className="flex flex-1 flex-col items-center">
                 <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-full bg-white shadow-sm">
-                  <CheckCircle className="h-6 w-6 text-amber-500" aria-hidden="true" />
+                  <CheckCircle
+                    className="h-6 w-6 text-amber-500"
+                    aria-hidden="true"
+                  />
                 </div>
-                <p className="text-center text-xs font-bold text-gray-700">3. たしかめる</p>
-                <p className="text-center text-xs text-gray-500">クイズで<br />チェック!</p>
+                <p className="text-center text-xs font-bold text-gray-700">
+                  3. たしかめる
+                </p>
+                <p className="text-center text-xs text-gray-500">
+                  クイズで
+                  <br />
+                  チェック!
+                </p>
               </div>
             </div>
             <p className="mt-3 text-center text-xs text-amber-600">
@@ -301,7 +361,9 @@ export function TopPage() {
                     <h3 className="text-lg font-semibold text-gray-800">
                       {subject.name}
                     </h3>
-                    <p className="text-sm text-gray-500">{subject.description}</p>
+                    <p className="text-sm text-gray-500">
+                      {subject.description}
+                    </p>
                   </div>
                 </Link>
               );
@@ -325,6 +387,27 @@ export function TopPage() {
             );
           })}
         </div>
+
+        {/* 静的ページ（public/typing）なので Link ではなく a で開く */}
+        <h2 className="mb-4 mt-8 text-lg font-semibold text-gray-800">
+          ゲームで覚える
+        </h2>
+        <a
+          href="/typing/"
+          className="flex items-center gap-4 rounded-xl bg-white p-4 shadow-sm transition-transform active:scale-98"
+        >
+          <div className="flex h-14 w-14 items-center justify-center rounded-full bg-primary/10">
+            <Keyboard className="h-7 w-7 text-primary" aria-hidden="true" />
+          </div>
+          <div className="flex-1">
+            <h3 className="text-lg font-semibold text-gray-800">
+              中学歴史タイピング
+            </h3>
+            <p className="text-sm text-gray-500">
+              用語を打って覚える無料ゲーム（パソコン向け）
+            </p>
+          </div>
+        </a>
 
         {/* お気に入りセクション */}
         {bookmarkedTopicIds.length > 0 && (
@@ -355,12 +438,16 @@ export function TopPage() {
           <div className="mt-8 space-y-5">
             {/* がんばりセクション */}
             <div className="rounded-xl bg-white p-4 shadow-sm">
-              <h3 className="mb-3 text-sm font-semibold text-gray-600">がんばり</h3>
+              <h3 className="mb-3 text-sm font-semibold text-gray-600">
+                がんばり
+              </h3>
               <div className="flex gap-3">
                 <div className="flex flex-1 items-center gap-2 rounded-lg bg-amber-50 p-3">
                   <Flame className="h-5 w-5 text-orange-500" />
                   <div>
-                    <p className="text-lg font-bold text-orange-600">{streak}日</p>
+                    <p className="text-lg font-bold text-orange-600">
+                      {streak}日
+                    </p>
                     <p className="text-xs text-orange-400">れんぞく学習</p>
                   </div>
                 </div>
@@ -368,7 +455,10 @@ export function TopPage() {
                   <BookOpen className="h-5 w-5 text-amber-500" />
                   <div>
                     <p className="text-lg font-bold text-amber-600">
-                      {totalStudiedTopics}<span className="text-sm font-normal text-amber-400">/{totalTopics}</span>
+                      {totalStudiedTopics}
+                      <span className="text-sm font-normal text-amber-400">
+                        /{totalTopics}
+                      </span>
                     </p>
                     <p className="text-xs text-amber-400">学習ずみ</p>
                   </div>
@@ -379,12 +469,16 @@ export function TopPage() {
             {/* 教科別の進捗 */}
             {subjectProgress.length > 0 && (
               <div className="rounded-xl bg-white p-4 shadow-sm">
-                <h3 className="mb-3 text-sm font-semibold text-gray-600">教科べつの進み具合</h3>
+                <h3 className="mb-3 text-sm font-semibold text-gray-600">
+                  教科べつの進み具合
+                </h3>
                 <div className="space-y-3">
                   {subjectProgress.map((sp) => (
                     <div key={sp.id}>
                       <div className="mb-1 flex items-center justify-between">
-                        <span className="text-xs font-medium text-gray-700">{sp.name}</span>
+                        <span className="text-xs font-medium text-gray-700">
+                          {sp.name}
+                        </span>
                         <span className="text-xs text-gray-400">
                           {sp.completed}/{sp.total}
                         </span>
@@ -436,23 +530,34 @@ export function TopPage() {
                   const era = getEra(r.topic.eraId);
                   const sid = era?.subjectId ?? 'history';
                   return (
-                    <div key={r.topic.id} className="relative rounded-xl bg-white p-3 shadow-sm">
+                    <div
+                      key={r.topic.id}
+                      className="relative rounded-xl bg-white p-3 shadow-sm"
+                    >
                       <div className="flex items-center gap-3">
                         <div className="flex h-10 w-10 items-center justify-center rounded-full bg-amber-100">
                           <RotateCcw className="h-5 w-5 text-amber-600" />
                         </div>
                         <div className="flex-1 min-w-0">
-                          <p className="text-xs text-gray-500">クイズをもういちど</p>
+                          <p className="text-xs text-gray-500">
+                            クイズをもういちど
+                          </p>
                           <p className="truncate text-sm font-semibold text-gray-800">
                             {r.topic.icon} {r.topic.name}
                           </p>
-                          <p className="text-xs text-gray-400">ベスト: {r.quizBestScore}/{r.quizTotalQuestions}問</p>
+                          <p className="text-xs text-gray-400">
+                            ベスト: {r.quizBestScore}/{r.quizTotalQuestions}問
+                          </p>
                         </div>
                         <div className="flex flex-shrink-0 items-center gap-1">
                           <button
-                            onClick={() => setPostponeMenuTopicId(
-                              postponeMenuTopicId === r.topic.id ? null : r.topic.id,
-                            )}
+                            onClick={() =>
+                              setPostponeMenuTopicId(
+                                postponeMenuTopicId === r.topic.id
+                                  ? null
+                                  : r.topic.id
+                              )
+                            }
                             className="flex h-8 w-8 items-center justify-center rounded-full text-gray-400 hover:bg-gray-100"
                             aria-label="復習を延期"
                           >
@@ -498,14 +603,19 @@ export function TopPage() {
           onClick={() => trackEvent('line_click', 'top_footer')}
           className="mt-6 flex items-center gap-3 rounded-xl border border-gray-200 bg-white p-3"
         >
-          <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full" style={{ backgroundColor: '#06C755' }}>
+          <div
+            className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full"
+            style={{ backgroundColor: '#06C755' }}
+          >
             <svg viewBox="0 0 24 24" className="h-5 w-5 fill-white">
               <path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.627-.63h2.386c.349 0 .63.285.63.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.627-.63.349 0 .631.285.631.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314" />
             </svg>
           </div>
           <div className="flex-1 min-w-0">
             <p className="text-xs font-semibold text-gray-700">公式LINE</p>
-            <p className="text-xs text-gray-400">最新情報・お得な情報をお届け</p>
+            <p className="text-xs text-gray-400">
+              最新情報・お得な情報をお届け
+            </p>
           </div>
           <ChevronRight className="h-4 w-4 flex-shrink-0 text-gray-300" />
         </a>

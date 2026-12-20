@@ -1,14 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://www.chatstudy.jp/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://www.chatstudy.jp/typing/</loc>
-    <lastmod>2026-06-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
+  <url><loc>https://www.chatstudy.jp/</loc></url>
+  <url><loc>https://www.chatstudy.jp/typing/</loc></url>
+  <url><loc>https://www.chatstudy.jp/typing/basics/</loc></url>
+  <url><loc>https://www.chatstudy.jp/typing/kodai-sekai/</loc></url>
+  <url><loc>https://www.chatstudy.jp/typing/jomon-yayoi-kofun/</loc></url>
+  <url><loc>https://www.chatstudy.jp/typing/asuka-nara-heian/</loc></url>
+  <url><loc>https://www.chatstudy.jp/typing/kamakura/</loc></url>
+  <url><loc>https://www.chatstudy.jp/typing/muromachi/</loc></url>
+  <url><loc>https://www.chatstudy.jp/typing/sengoku-azuchi-momoyama/</loc></url>
+  <url><loc>https://www.chatstudy.jp/typing/edo/</loc></url>
+  <url><loc>https://www.chatstudy.jp/typing/sekai-kindai/</loc></url>
+  <url><loc>https://www.chatstudy.jp/typing/bakumatsu/</loc></url>
+  <url><loc>https://www.chatstudy.jp/typing/meiji-ishin/</loc></url>
+  <url><loc>https://www.chatstudy.jp/typing/meiji/</loc></url>
+  <url><loc>https://www.chatstudy.jp/typing/daiichiji-sekai-taisen/</loc></url>
+  <url><loc>https://www.chatstudy.jp/typing/taisho/</loc></url>
+  <url><loc>https://www.chatstudy.jp/typing/showa-senzen/</loc></url>
+  <url><loc>https://www.chatstudy.jp/typing/dainiji-sekai-taisen/</loc></url>
+  <url><loc>https://www.chatstudy.jp/typing/sengo/</loc></url>
+  <url><loc>https://www.chatstudy.jp/typing/reisen/</loc></url>
+  <url><loc>https://www.chatstudy.jp/typing/gendai/</loc></url>
+  <url><loc>https://www.chatstudy.jp/typing/jinbutsu/</loc></url>
 </urlset>

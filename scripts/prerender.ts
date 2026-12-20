@@ -43,9 +43,21 @@ interface SubjectData {
 }
 
 const subjectDataMap: Record<string, SubjectData> = {
-  history: { subject: subjects.find((s) => s.id === 'history')!, eras: historyEras, topics: historyTopics },
-  english: { subject: subjects.find((s) => s.id === 'english')!, eras: englishEras, topics: englishTopics },
-  math: { subject: subjects.find((s) => s.id === 'math')!, eras: mathEras, topics: mathTopics },
+  history: {
+    subject: subjects.find((s) => s.id === 'history')!,
+    eras: historyEras,
+    topics: historyTopics,
+  },
+  english: {
+    subject: subjects.find((s) => s.id === 'english')!,
+    eras: englishEras,
+    topics: englishTopics,
+  },
+  math: {
+    subject: subjects.find((s) => s.id === 'math')!,
+    eras: mathEras,
+    topics: mathTopics,
+  },
 };
 
 // --- HTMLエスケープ ---
@@ -94,7 +106,7 @@ function buildTopPage(): PageData {
     .filter((s) => s.isAvailable)
     .map(
       (s) =>
-        `<li><a href="/subjects/${s.id}/">${esc(s.name)} - ${esc(s.description)}</a></li>`,
+        `<li><a href="/subjects/${s.id}/">${esc(s.name)} - ${esc(s.description)}</a></li>`
     )
     .join('\n');
 
@@ -108,6 +120,8 @@ function buildTopPage(): PageData {
       <p>${esc(DEFAULT_DESC)}</p>
       <h2>科目一覧</h2>
       <ul>${subjectLinks}</ul>
+      <h2>ゲームで覚える</h2>
+      <ul><li><a href="/typing/">中学歴史タイピング「タイプでスタディ」</a></li></ul>
     `,
   };
 }
@@ -151,7 +165,7 @@ function buildEraPage(subjectId: string, era: Era): PageData {
   const topicLinks = topics
     .map(
       (t) =>
-        `<li><a href="/subjects/${subjectId}/eras/${era.id}/topics/${t.id}/">${esc(t.name)} - ${esc(t.subtitle)}</a></li>`,
+        `<li><a href="/subjects/${subjectId}/eras/${era.id}/topics/${t.id}/">${esc(t.name)} - ${esc(t.subtitle)}</a></li>`
     )
     .join('\n');
 
@@ -214,7 +228,10 @@ function buildTopicPage(subjectId: string, era: Era, topic: Topic): PageData {
       { name: 'ホーム', path: '/' },
       { name: subject.name, path: `/subjects/${subjectId}` },
       { name: era.name, path: `/subjects/${subjectId}/eras/${era.id}` },
-      { name: topic.name, path: `/subjects/${subjectId}/eras/${era.id}/topics/${topic.id}` },
+      {
+        name: topic.name,
+        path: `/subjects/${subjectId}/eras/${era.id}/topics/${topic.id}`,
+      },
     ],
     contentHtml: `
       <h1>${esc(topic.name)}</h1>
@@ -235,9 +252,17 @@ function buildChatPage(chat: HistoryChat): PageData {
   for (const item of chat.content.slice(0, 20)) {
     if (item.type === 'narrator') {
       // ルビ注釈(rt/rp)の中身を除去してからHTMLタグを除去（SEO用テキスト抽出）
-      textParts.push(item.text.replace(/<r[tp][^>]*>.*?<\/r[tp]>/g, '').replace(/<[^>]*>/g, ''));
+      textParts.push(
+        item.text
+          .replace(/<r[tp][^>]*>.*?<\/r[tp]>/g, '')
+          .replace(/<[^>]*>/g, '')
+      );
     } else if (item.type === 'message') {
-      textParts.push(item.text.replace(/<r[tp][^>]*>.*?<\/r[tp]>/g, '').replace(/<[^>]*>/g, ''));
+      textParts.push(
+        item.text
+          .replace(/<r[tp][^>]*>.*?<\/r[tp]>/g, '')
+          .replace(/<[^>]*>/g, '')
+      );
     } else if (item.type === 'summary-point') {
       textParts.push(item.text);
     } else if (item.type === 'end') {
@@ -245,7 +270,10 @@ function buildChatPage(chat: HistoryChat): PageData {
     }
   }
 
-  const contentText = textParts.slice(0, 10).map((t) => `<p>${esc(t.substring(0, 200))}</p>`).join('\n');
+  const contentText = textParts
+    .slice(0, 10)
+    .map((t) => `<p>${esc(t.substring(0, 200))}</p>`)
+    .join('\n');
 
   return {
     path: `/chat/${chat.id}`,
@@ -268,7 +296,8 @@ function buildChatPage(chat: HistoryChat): PageData {
 // --- HTML生成 ---
 
 function applyTemplate(template: string, page: PageData): string {
-  const fullTitle = page.path === '/' ? SITE_NAME : `${page.title} | ${SITE_NAME}`;
+  const fullTitle =
+    page.path === '/' ? SITE_NAME : `${page.title} | ${SITE_NAME}`;
   const canonicalUrl = `${BASE_URL}${page.path}`;
   const jsonLd = buildBreadcrumbJsonLd(page.breadcrumbs);
 
@@ -278,44 +307,47 @@ function applyTemplate(template: string, page: PageData): string {
   let html = template;
 
   // <title> を置換
-  html = html.replace(/<title>[^<]*<\/title>/, `<title>${esc(fullTitle)}</title>`);
+  html = html.replace(
+    /<title>[^<]*<\/title>/,
+    `<title>${esc(fullTitle)}</title>`
+  );
 
   // meta description を置換
   html = html.replace(
     /<meta name="description" content="[^"]*"/,
-    `<meta name="description" content="${esc(page.description)}"`,
+    `<meta name="description" content="${esc(page.description)}"`
   );
 
   // OGP tags を置換
   html = html.replace(
     /<meta property="og:title" content="[^"]*"/,
-    `<meta property="og:title" content="${esc(fullTitle)}"`,
+    `<meta property="og:title" content="${esc(fullTitle)}"`
   );
   html = html.replace(
     /<meta property="og:description" content="[^"]*"/,
-    `<meta property="og:description" content="${esc(page.description)}"`,
+    `<meta property="og:description" content="${esc(page.description)}"`
   );
   html = html.replace(
     /<meta property="og:url" content="[^"]*"/,
-    `<meta property="og:url" content="${esc(canonicalUrl)}"`,
+    `<meta property="og:url" content="${esc(canonicalUrl)}"`
   );
 
   // canonical URL を置換
   html = html.replace(
     /<link rel="canonical" href="[^"]*"/,
-    `<link rel="canonical" href="${esc(canonicalUrl)}"`,
+    `<link rel="canonical" href="${esc(canonicalUrl)}"`
   );
 
   // JSON-LD を挿入（</head> の前）
   html = html.replace(
     '</head>',
-    `<script type="application/ld+json">${jsonLd}</script>\n</head>`,
+    `<script type="application/ld+json">${jsonLd}</script>\n</head>`
   );
 
   // <div id="root"></div> 内にnoscriptコンテンツを挿入
   html = html.replace(
     '<div id="root"></div>',
-    `<div id="root"></div>\n${noscriptContent}`,
+    `<div id="root"></div>\n${noscriptContent}`
   );
 
   return html;
@@ -348,7 +380,11 @@ function collectAllPages(): PageData[] {
   }
 
   // チャットページ
-  const allChats = [...getAllHistoryChats(), ...getAllEnglishChats(), ...getAllMathChats()];
+  const allChats = [
+    ...getAllHistoryChats(),
+    ...getAllEnglishChats(),
+    ...getAllMathChats(),
+  ];
   for (const chat of allChats) {
     pages.push(buildChatPage(chat));
   }

@@ -4,14 +4,23 @@
  *
  * 使用方法: npx tsx scripts/generate-sitemap.ts
  */
-import { writeFileSync } from 'fs';
+import { readFileSync, writeFileSync } from 'fs';
 import { resolve } from 'path';
 
 // データを直接importして全ルートを列挙
 import { subjects } from '../src/data/subjects/index.js';
-import { eras as historyEras, allTopics as historyTopics } from '../src/data/subjects/history/eras/index.js';
-import { eras as englishEras, allTopics as englishTopics } from '../src/data/subjects/english/grades/index.js';
-import { eras as mathEras, allTopics as mathTopics } from '../src/data/subjects/math/units/index.js';
+import {
+  eras as historyEras,
+  allTopics as historyTopics,
+} from '../src/data/subjects/history/eras/index.js';
+import {
+  eras as englishEras,
+  allTopics as englishTopics,
+} from '../src/data/subjects/english/grades/index.js';
+import {
+  eras as mathEras,
+  allTopics as mathTopics,
+} from '../src/data/subjects/math/units/index.js';
 import { getAllHistoryChats } from '../src/data/history-chat/index.js';
 import { getAllEnglishChats } from '../src/data/english-chat/index.js';
 import { getAllMathChats } from '../src/data/math-chat/index.js';
@@ -38,7 +47,10 @@ function collectRoutes(): SitemapEntry[] {
   routes.push({ loc: '/premium', priority: '0.7', changefreq: 'monthly' });
 
   // 科目データをまとめる
-  const subjectData: Record<string, { eras: typeof historyEras; topics: typeof historyTopics }> = {
+  const subjectData: Record<
+    string,
+    { eras: typeof historyEras; topics: typeof historyTopics }
+  > = {
     history: { eras: historyEras, topics: historyTopics },
     english: { eras: englishEras, topics: englishTopics },
     math: { eras: mathEras, topics: mathTopics },
@@ -77,7 +89,11 @@ function collectRoutes(): SitemapEntry[] {
   }
 
   // チャットページ
-  const allChats = [...getAllHistoryChats(), ...getAllEnglishChats(), ...getAllMathChats()];
+  const allChats = [
+    ...getAllHistoryChats(),
+    ...getAllEnglishChats(),
+    ...getAllMathChats(),
+  ];
   for (const chat of allChats) {
     routes.push({
       loc: `/chat/${chat.id}`,
@@ -91,18 +107,16 @@ function collectRoutes(): SitemapEntry[] {
 
 function buildSitemapXml(routes: SitemapEntry[]): string {
   const urlEntries = routes
-    .map(
-      (r) => {
-        // trailingSlash: true に合わせて末尾スラッシュを付与（リダイレクト回避）
-        const loc = r.loc.endsWith('/') ? r.loc : `${r.loc}/`;
-        return `  <url>
+    .map((r) => {
+      // trailingSlash: true に合わせて末尾スラッシュを付与（リダイレクト回避）
+      const loc = r.loc.endsWith('/') ? r.loc : `${r.loc}/`;
+      return `  <url>
     <loc>${BASE_URL}${loc}</loc>
     <lastmod>${TODAY}</lastmod>
     <changefreq>${r.changefreq}</changefreq>
     <priority>${r.priority}</priority>
   </url>`;
-      },
-    )
+    })
     .join('\n');
 
   return `<?xml version="1.0" encoding="UTF-8"?>
@@ -113,8 +127,18 @@ ${urlEntries}
 }
 
 const routes = collectRoutes();
-const xml = buildSitemapXml(routes);
+// タイプでスタディ（public/typing の静的ページ）。一覧は scripts/generate-typing-pages.mjs が作る
+const typingUrls: string[] = JSON.parse(
+  readFileSync(
+    resolve(import.meta.dirname, '..', 'public', 'typing', 'pages.json'),
+    'utf-8'
+  )
+);
+const xml = buildSitemapXml(routes).replace(
+  '</urlset>',
+  `${typingUrls.map((url) => `  <url>\n    <loc>${url}</loc>\n  </url>`).join('\n')}\n</urlset>`
+);
 const outputPath = resolve(import.meta.dirname, '..', 'dist', 'sitemap.xml');
 
 writeFileSync(outputPath, xml, 'utf-8');
-console.log(`sitemap.xml generated: ${routes.length} URLs`);
+console.log(`sitemap.xml generated: ${routes.length + typingUrls.length} URLs`);
