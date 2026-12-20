@@ -27,7 +27,7 @@ import { getAllHistoryChats } from '../src/data/history-chat/index.js';
 import { getAllEnglishChats } from '../src/data/english-chat/index.js';
 import { getAllMathChats } from '../src/data/math-chat/index.js';
 
-const BASE_URL = 'https://chatstudy.jp';
+const BASE_URL = 'https://www.chatstudy.jp';
 const SITE_NAME = 'チャットでスタディ';
 const DEFAULT_DESC =
   '中学生向け無料学習サイト。歴史・英語・数学をチャット形式の解説・フラッシュカード・クイズで楽しく学べます。定期テスト対策にも。';

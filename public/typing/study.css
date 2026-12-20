@@ -108,7 +108,6 @@ h1.logo{font-size:inherit; font-weight:inherit;}
 .quick.game .quick-main{font-size:18px;}
 .quick.game .quick-sub{font-size:13px;}
 .touch-note{margin:12px 0 0; padding:11px 14px; border-radius:12px; background:var(--accent-soft); font-size:13px; line-height:1.7; text-align:center;}
-.touch-note a{color:var(--accent-d); font-weight:800;}
 .nenpyo{display:flex; margin:0 0 18px; padding:0; list-style:none;}
 .nenpyo li{flex:1; min-width:0; text-align:center; font-size:12px; font-weight:700; color:var(--sub); white-space:nowrap; position:relative; z-index:0; padding-top:18px;}
 .nenpyo li::before{z-index:-1; content:''; position:absolute; top:6px; left:0; right:0; height:4px; background:#dbe4f1;}
@@ -217,9 +216,6 @@ h1.logo{font-size:inherit; font-weight:inherit;}
 .foot{text-align:center; color:var(--sub); font-size:11px; margin-top:18px;}
 /* 用語一覧 */
 .panel h2.set-title{margin:0;}
-.about-units{display:flex; flex-wrap:wrap; gap:8px; margin:0; padding:14px 18px 18px; list-style:none;}
-.about-units a{display:block; padding:7px 14px; border-radius:999px; background:var(--accent-soft); color:var(--accent-d); font-size:14px; font-weight:700; text-decoration:none;}
-.about-units a:hover{background:#d3e4ff;}
 
 /* ---------- ユーザーバー / きろく / ランキング ---------- */
 .streak{margin-right:auto; font-size:13px; font-weight:800; color:#a86200;}
@@ -469,3 +465,12 @@ body:has(#play.active:not(.ready)) #openRecordsBtn{display:none}
  #siteHeader .brand{font-size:13px}
  #siteHeader .btn{padding:6px 2px}
 }
+
+/* スマホなど（さわる画面だけの端末）：用語一覧を主役にする。練習は一覧の最後のボタンから始められる */
+.keyboard-note{display:none}
+@media (pointer:coarse){@media not all and (any-pointer:fine){
+ .overlay p.keyboard-note{display:block;padding:10px 14px;border-radius:12px;background:#ffe9bd;color:#4a3000;font-size:14px;font-weight:700;line-height:1.7}
+ .keyboard-note a{display:block;color:var(--accent-d)}
+ body:has(#guide[data-unit]:not([data-unit=""]):not([hidden])) .keyboard-note a{display:none}
+ body:has(#guide[data-unit]:not([data-unit=""]):not([hidden])) #play.ready :is(#startBtn,#overlaySettings,#readyFlow){display:none}
+}}

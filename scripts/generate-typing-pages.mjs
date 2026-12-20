@@ -5,7 +5,7 @@
  *
  * public/typing/data-history.js（問題データ）から
  *   - public/typing/{slug}/index.html   … 単元ごとの用語一覧ページ
- *   - public/typing/index.html          … 用語一覧へのリンク（units:start〜end の間だけ）
+ *   - public/typing/index.html          … 単元IDとURLの対応表（unitRoutes）
  *   - public/typing/shell.js           … 単元ページと記録画面で使う共通UI
  *   - public/typing/pages.json          … サイトマップ用のURL一覧
  *   - public/sitemap.xml                … 開発時用の静的サイトマップ
@@ -136,7 +136,7 @@ function render(page) {
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${BASE}og-image.png?v=2">
+<meta property="og:image" content="${BASE}og-image.png?v=3">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
@@ -179,9 +179,11 @@ const built = PAGES.map((page) => {
   return { page, ...r };
 });
 
-// ---- トップの用語一覧リンク ----
-const links = built.map(({ page }) => `        <li><a data-unit="${page.id}" href="${page.slug}/">${esc(page.h.replace(/（.*）/, ''))}</a></li>`).join('\n');
-indexHtml = indexHtml.replace(/(<!-- units:start -->\n)[\s\S]*?(<!-- units:end -->)/, (_, a, b) => `${a}${links}\n${b}`);
+// 単元のURL解決をトップ画面の表示内容から独立させる。
+const routes = JSON.stringify(PAGES.map(({id, slug}) => [id, slug]));
+const routeTag = /<script type="application\/json" id="unitRoutes">.*?<\/script>/;
+if (!routeTag.test(indexHtml)) throw Error('unitRoutes がありません');
+indexHtml = indexHtml.replace(routeTag, `<script type="application/json" id="unitRoutes">${routes}</script>`);
 writeFileSync(indexPath, indexHtml);
 
 // 単元の用語一覧は静的HTML。共通の操作画面は全ページで同じものを読み込む。

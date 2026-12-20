@@ -25,7 +25,7 @@ import { getAllHistoryChats } from '../src/data/history-chat/index.js';
 import { getAllEnglishChats } from '../src/data/english-chat/index.js';
 import { getAllMathChats } from '../src/data/math-chat/index.js';
 
-const BASE_URL = 'https://chatstudy.jp';
+const BASE_URL = 'https://www.chatstudy.jp';
 const TODAY = new Date().toISOString().split('T')[0];
 
 interface SitemapEntry {

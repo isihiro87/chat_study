@@ -29,14 +29,14 @@
 <meta property="og:title" content="中学歴史タイピング｜用語1,158問を打って覚える無料ゲーム【タイプでスタディ】">
 <meta property="og:description" content="中学歴史の用語1,158問を、タイピングしながら覚える無料ゲーム。時代別にえらんで、答えを見ながら打つ→かくして打つの2ステップで暗記。用語一覧や全国ランキングも。登録不要で今すぐ遊べます。">
 <meta property="og:url" content="https://www.chatstudy.jp/typing/">
-<meta property="og:image" content="https://www.chatstudy.jp/typing/og-image.png?v=2">
+<meta property="og:image" content="https://www.chatstudy.jp/typing/og-image.png?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="中学歴史タイピング｜用語1,158問を打って覚える無料ゲーム【タイプでスタディ】">
 <meta name="twitter:description" content="中学歴史の用語1,158問を、タイピングしながら覚える無料ゲーム。時代別にえらんで、答えを見ながら打つ→かくして打つの2ステップで暗記。用語一覧や全国ランキングも。登録不要で今すぐ遊べます。">
-<meta name="twitter:image" content="https://www.chatstudy.jp/typing/og-image.png?v=2">
+<meta name="twitter:image" content="https://www.chatstudy.jp/typing/og-image.png?v=3">
 <!-- 構造化データ（検索結果のリッチ表示用） -->
 <script type="application/ld+json">
 {
@@ -69,6 +69,7 @@
     <a class="home-link" href="./"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M2 11 12 2l10 9M5 9v12h5v-7h4v7h5V9"/></svg>ホーム</a>
   </nav>
 </header>
+<script type="application/json" id="unitRoutes">[["history-basics","basics"],["ancient-world","kodai-sekai"],["japanese-origins","jomon-yayoi-kofun"],["ancient-state","asuka-nara-heian"],["warrior-kamakura","kamakura"],["medieval-world","muromachi"],["early-modern","sengoku-azuchi-momoyama"],["edo-establishment","edo"],["modern-era","sekai-kindai"],["bakumatsu","bakumatsu"],["meiji-early","meiji-ishin"],["meiji-late","meiji"],["ww1-japan","daiichiji-sekai-taisen"],["taisho-democracy","taisho"],["showa-crisis","showa-senzen"],["ww2-japan","dainiji-sekai-taisen"],["postwar-japan","sengo"],["cold-war-era","reisen"],["modern-world","gendai"],["people","jinbutsu"]]</script>
 <div id="app">
   <!-- ============ トップ画面 ============ -->
   <section id="title" class="screen active">
@@ -89,7 +90,7 @@
       <span><span class="quick-main">年表タイムトラベル</span>
       <span class="quick-sub" id="gameSub">弥生時代から出発！ 60秒で何年まで進める？</span></span>
     </button>
-    <p class="touch-note" id="touchNote" style="display:none;">このゲームはキーボードで遊びます。スマホでは<a href="#units">時代ごとの用語一覧</a>を見られます。</p>
+    <p class="touch-note" id="touchNote" style="display:none;">このゲームはキーボードで遊びます。スマホでは時代を選ぶと、練習前に用語を確認できます。</p>
 
     <div class="panel">
       <div class="grid-head"><h2>宝物を集めよう</h2><span class="haul" id="haul"></span></div>
@@ -112,40 +113,8 @@
       </div>
     </details>
 
-    <details class="panel help-d" id="units" open>
-      <summary class="set-head">
-        <h2 class="set-title">時代別の用語一覧</h2>
-        <span class="set-caret" aria-hidden="true">▾</span>
-      </summary>
-      <p style="margin:12px 18px 0;font-size:14px">時代を選ぶと、出てくる用語の読み方とローマ字を確認できます。</p>
-      <ul class="about-units">
-<!-- units:start -->
-        <li><a data-unit="history-basics" href="basics/">歴史の基礎</a></li>
-        <li><a data-unit="ancient-world" href="kodai-sekai/">古代の世界</a></li>
-        <li><a data-unit="japanese-origins" href="jomon-yayoi-kofun/">縄文・弥生・古墳時代</a></li>
-        <li><a data-unit="ancient-state" href="asuka-nara-heian/">飛鳥・奈良・平安時代</a></li>
-        <li><a data-unit="warrior-kamakura" href="kamakura/">鎌倉時代</a></li>
-        <li><a data-unit="medieval-world" href="muromachi/">室町時代</a></li>
-        <li><a data-unit="early-modern" href="sengoku-azuchi-momoyama/">戦国・安土桃山時代</a></li>
-        <li><a data-unit="edo-establishment" href="edo/">江戸時代</a></li>
-        <li><a data-unit="modern-era" href="sekai-kindai/">世界の近代</a></li>
-        <li><a data-unit="bakumatsu" href="bakumatsu/">幕末</a></li>
-        <li><a data-unit="meiji-early" href="meiji-ishin/">明治維新</a></li>
-        <li><a data-unit="meiji-late" href="meiji/">明治時代</a></li>
-        <li><a data-unit="ww1-japan" href="daiichiji-sekai-taisen/">第一次世界大戦</a></li>
-        <li><a data-unit="taisho-democracy" href="taisho/">大正時代</a></li>
-        <li><a data-unit="showa-crisis" href="showa-senzen/">昭和初期</a></li>
-        <li><a data-unit="ww2-japan" href="dainiji-sekai-taisen/">第二次世界大戦</a></li>
-        <li><a data-unit="postwar-japan" href="sengo/">戦後の日本</a></li>
-        <li><a data-unit="cold-war-era" href="reisen/">冷戦と高度経済成長</a></li>
-        <li><a data-unit="modern-world" href="gendai/">現代の世界と日本</a></li>
-        <li><a data-unit="people" href="jinbutsu/">歴史人物</a></li>
-<!-- units:end -->
-      </ul>
-    </details>
-
     <div class="foot">© タイプでスタディ<br>
-      <span>記録はこの端末に保存し、学習の改善のため匿名でも送信します。</span><br>
+      <span>記録はこの端末に保存するほか、学習の改善のため送信します。</span><br>
       <a href="privacy.html">プライバシーポリシー</a></div>
   </section>
 
@@ -193,6 +162,7 @@
           <summary><small>練習範囲</small><span id="partValue"></span></summary>
           <div id="partChoices"></div>
         </details>
+        <p class="keyboard-note">打つ練習には、キーボードが必要です。<a href="./">時代をえらんで用語を見る</a></p>
         <p id="readyFlow"></p>
         <button class="btn primary start-btn" id="startBtn">
           <img src="art/haru-joy.webp" alt="" width="80" height="86">

@@ -975,11 +975,10 @@ function endGame(){
     : `スコア ${S.score} ・ 打ちまちがい ${S.wrong}回 ・ 1分に${kpm}キー`;
   $('recallSummary').textContent=(game?'':'答えを見ずに '+Math.round(rate*100)+'% ・ ')+(total?'入力正確率 '+acc+'%':'入力なし');
   const unit=eraOfUnit(isWeak ? weakDrillOrigin : cfg.subjectId);
-  const link=[...document.querySelectorAll('#units a')].find(a=>a.dataset.unit===unit);
-  $('unitLink').hidden=!link || isWeak;
-  if(link){
+  $('unitLink').hidden=isWeak || !units.has(unit);
+  if(!$('unitLink').hidden){
     $('unitLink').href=location.href.split('#')[0]+'#guide';
-    $('unitLink').textContent=link.textContent+'の用語一覧を確認する';
+    $('unitLink').textContent=SUBJECTS[unit].name+'の用語一覧を確認する';
   }
   const prevBest=((getStats().byEra||{})[cfg.subjectId]||{}).bestScore||0;
   $('bestBanner').style.display = (!isWeak && !S.subject._mix && prevBest>0 && S.score>prevBest) ? '' : 'none';
@@ -1823,7 +1822,7 @@ $('weakDrillBtn').addEventListener('click', startWeakPractice);
 const rootUrl=new URL('./',document.currentScript.src);
 document.querySelector('base').href=rootUrl.href;
 const webRoutes=/^https?:$/.test(location.protocol);
-const units=new Map([...document.querySelectorAll('#units a')].map(a=>[a.dataset.unit,a.getAttribute('href').split('/')[0]]));
+const units=new Map(JSON.parse($('unitRoutes').textContent));
 const bySlug=new Map([...units].map(([id,slug])=>[slug,id]));
 const homeTitle='中学歴史タイピング｜用語1,158問を打って覚える無料ゲーム【タイプでスタディ】';
 let restoring=false, routeVersion=0;
@@ -1997,7 +1996,7 @@ guide.addEventListener('click',e=>{
 /* ---------- 起動 ---------- */
 loadCfg();
 buildKeyboard();
-if(isTouchDevice()){ $('touchNote').style.display=''; $('units').open=true; }
+if(isTouchDevice()) $('touchNote').style.display='';
 if(!window.HISTORY_SUBJECTS){
   $('subjectGrid').innerHTML='<p style="color:var(--bad)">問題データ（data-history.js）を読み込めませんでした。</p>';
 } else {
