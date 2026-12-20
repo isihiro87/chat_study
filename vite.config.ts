@@ -1,7 +1,6 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
-import { ViteImageOptimizer } from 'vite-plugin-image-optimizer';
 import { VitePWA } from 'vite-plugin-pwa';
 import { visualizer } from 'rollup-plugin-visualizer';
 
@@ -9,12 +8,7 @@ export default defineConfig({
   plugins: [
     tailwindcss(),
     react(),
-    ViteImageOptimizer({
-      includePublic: true,
-      png: { quality: 80 },
-      jpeg: { quality: 80 },
-      jpg: { quality: 80 },
-    }),
+    // 画像の圧縮はビルドでは行わない。コミット時に scripts/optimize-images.mjs が1回だけ行う
     VitePWA({
       registerType: 'autoUpdate',
       workbox: {

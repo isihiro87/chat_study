@@ -68,7 +68,8 @@
     "*.{ts,tsx}": [
       "eslint --fix",
       "prettier --write"
-    ]
+    ],
+    "public/**/*.{png,jpg,jpeg}": "node scripts/optimize-images.mjs"
   },
   "dependencies": {
     "@line/liff": "^2.32.0",
