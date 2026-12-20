@@ -28,6 +28,10 @@ import { getAllEnglishChats } from '../src/data/english-chat/index.js';
 import { getAllMathChats } from '../src/data/math-chat/index.js';
 
 const BASE_URL = 'https://www.chatstudy.jp';
+
+/** 本番の転送先（末尾スラッシュ付き）にそろえた正式URL。src/utils/seo.ts と同じ規則 */
+const canonicalOf = (path: string): string =>
+  `${BASE_URL}${path.endsWith('/') ? path : `${path}/`}`;
 const SITE_NAME = 'チャットでスタディ';
 const DEFAULT_DESC =
   '中学生向け無料学習サイト。歴史・英語・数学をチャット形式の解説・フラッシュカード・クイズで楽しく学べます。定期テスト対策にも。';
@@ -82,7 +86,7 @@ function buildBreadcrumbJsonLd(items: BreadcrumbItem[]): string {
     '@type': 'ListItem',
     position: i + 1,
     name: item.name,
-    item: `${BASE_URL}${item.path}`,
+    item: canonicalOf(item.path),
   }));
   return JSON.stringify({
     '@context': 'https://schema.org',
@@ -298,7 +302,7 @@ function buildChatPage(chat: HistoryChat): PageData {
 function applyTemplate(template: string, page: PageData): string {
   const fullTitle =
     page.path === '/' ? SITE_NAME : `${page.title} | ${SITE_NAME}`;
-  const canonicalUrl = `${BASE_URL}${page.path}`;
+  const canonicalUrl = canonicalOf(page.path);
   const jsonLd = buildBreadcrumbJsonLd(page.breadcrumbs);
 
   // noscriptコンテンツ（React未ロード時に表示）

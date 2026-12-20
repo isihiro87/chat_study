@@ -13,8 +13,9 @@ export function buildTitle(pageTitle?: string): string {
   return `${pageTitle} | ${SITE_NAME}`;
 }
 
+/** 本番は `/` なしを `/` 付きへ転送する（vercel.json の trailingSlash）ので、転送先にそろえる */
 export function buildCanonicalUrl(path: string): string {
-  return `${BASE_URL}${path}`;
+  return `${BASE_URL}${path.endsWith('/') ? path : `${path}/`}`;
 }
 
 export function buildBreadcrumbJsonLd(items: BreadcrumbItem[]): string {
