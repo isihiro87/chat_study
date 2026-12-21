@@ -180,7 +180,6 @@ const STATIONS=[
   [2019,'令和','令和',           {}],   // ゴール
 ];
 const GAME_KEY='nenpyo', GOAL_YEAR=2019;
-const localGame=location.protocol==='file:' || ['localhost','127.0.0.1','[::1]'].includes(location.hostname);
 document.getElementById('gameBtn').hidden=!localGame;
 document.getElementById('gameHelp').hidden=!localGame;
 const stationQuestions = localGame && window.HISTORY_SUBJECTS ? STATIONS.map(([,,,src])=>Object.entries(src).flatMap(([id,secs])=>{
@@ -268,7 +267,7 @@ function bindChips(rowId, cb){
     if(e.detail) c.blur();   // マウスで選んだあとは、Enter ですぐ始められるように
   }));
 }
-bindChips('countRow', c=>{ cfg.count=+c.dataset.count; });
+bindChips('countRow', c=>{ cfg.count=+c.dataset.count; if(S.forceTest){ cfg.flow='test'; S.forceTest=false; } });
 bindChips('flowRow', c=>{ cfg.flow=c.dataset.flow; S.forceTest=false; });
 bindChips('kbRow', c=>{ cfg.keyboard = c.dataset.kb==='1'; });
 
@@ -332,9 +331,11 @@ const SFX = {
   timeup(){ beep(392,0.18,'sawtooth',0.09); beep(294,0.30,'sawtooth',0.09,0.16); },
 };
 function updateSoundBtn(){
-  const b=$('soundBtn'); if(!b) return;
-  b.setAttribute('aria-pressed', String(!!cfg.sound));
-  b.textContent = cfg.sound ? '🔊 音' : '🔇 音';
+  // トップ・スタート確認・プレイ中の3か所にある音ボタンを同じ表示にそろえる（アイコンだけ。読み上げは aria-label="音"＋aria-pressed）
+  for(const b of document.querySelectorAll('[data-sound-toggle]')){
+    b.setAttribute('aria-pressed', String(!!cfg.sound));
+    b.textContent = cfg.sound ? '🔊' : '🔇';
+  }
 }
 function toggleSound(){ cfg.sound=!cfg.sound; saveCfg(); updateSoundBtn(); if(cfg.sound) SFX.go(); }
 
@@ -497,7 +498,22 @@ function buildPartSubject(eraId, part){
     hint:esc(part.title)+'を集中練習！', q:s.q.slice(part.from, part.to), _part:true };
   return key;
 }
-function startPart(eraId, part){ startGame(buildPartSubject(eraId, part)); }
+function clearSelection(){
+  $('quickStartBtn').hidden=true;
+  $('subjectGrid').querySelectorAll('[aria-pressed="true"]').forEach(b=>b.setAttribute('aria-pressed','false'));
+}
+function chooseUnit(id,button){
+  if(window.typingStudyOnly) return startGame(id);
+  clearSelection();
+  const selected=resolveSubject(id), bar=$('quickStartBtn');
+  button.setAttribute('aria-pressed','true');
+  $('quickStartMain').textContent=selected.name;
+  $('quickStartSub').textContent='歴史 ・ '+Math.min(cfg.count,selected.q.length)+'問';
+  bar.hidden=false;
+  bar.onclick=()=>startGame(id);
+  if(button.getBoundingClientRect().bottom>bar.getBoundingClientRect().top-12) button.scrollIntoView({block:'center'});
+  if(button.matches(':focus-visible')) bar.focus({preventScroll:true});
+}
 
 /* ---------- 単元IDの解決と「つぎの単元」 ---------- */
 // 'part:時代ID:番号' は必要になったときに作る
@@ -544,11 +560,6 @@ let curPeriod=null;
 function buildSubjectGrid(){
   if(!window.HISTORY_SUBJECTS) return;   // データ未読込時はエラー表示を残す
   const st=getStats(), last=lastUnitId(), quick=nextUnitId(last, st);
-  $('quickStartMain').textContent = last ? '▶ つづきから' : '▶ すぐはじめる';
-  const selected=resolveSubject(quick);
-  $('quickStartSub').textContent = selected.name+' ・ '+Math.min(cfg.count,selected.q.length)+'問';
-  $('quickStartBtn').onclick=()=>startGame(quick);
-
   const due=dueItems(st);
   $('dueBtn').hidden=!due.length;
   $('dueBtn').textContent='今日の復習 ・ '+due.length+'問';
@@ -586,33 +597,38 @@ function buildSubjectGrid(){
 }
 const MIX_KEY='cleared-mix';
 function renderPeriod(g, st){
+  clearSelection();
   const root=$('subjectGrid'); root.innerHTML='';
-  for(const id of g.ids) renderEra(root, id, st);
+  const recommended=nextUnitId(lastUnitId(),st);
+  for(const id of g.ids) renderEra(root, id, st, recommended);
 }
 // 1つの時代。小さい時代はすぐ開始、大きい時代は中の単元を開く
-function renderEra(root, id, st){
+function renderEra(root, id, st, recommended){
   const s=SUBJECTS[id], parts=eraParts(id), pr=eraProgress(id, st), info=starInfo(id, st);
   const card=document.createElement('button');
   card.type='button'; card.className='era'+(pr.cleared?' is-clear':'');
   card.innerHTML=treasureImg(info)+`<span class="era-tx"><span class="st-name">${esc(s.name)}${parts.length?'<span class="ex-caret" aria-hidden="true">▾</span>':''}</span>`
     + `<span class="st-bar"><span class="st-fill" style="width:${pr.pct}%"></span></span>`
     + `<span class="era-foot">${starsHtml(info.stars)}<span class="st-lv">${pr.cleared?'全問クリア':(pr.done+' / '+pr.total+'問')}</span></span></span>`;
+  if(id===eraOfUnit(recommended) && !pr.cleared) card.classList.add('suggested');
   root.appendChild(card);
-  if(!parts.length){ card.addEventListener('click', ()=>startGame(id)); return; }
+  if(!parts.length){ card.addEventListener('click', ()=>chooseUnit(id,card)); return; }
 
   const panel=document.createElement('div'); panel.className='parts-panel'; panel.hidden=true;
   for(const part of parts){
     const b=document.createElement('button'); b.type='button'; b.className='part';
     b.innerHTML=`<span>${esc(part.title)}</span><span class="st-lv">${partCleared(id, part, st)?'✓ ':''}${part.count||(part.to-part.from)}問</span>`;
-    b.addEventListener('click', ()=>startPart(id, part));
+    if(partKeyOf(id,part.idx)===recommended && !pr.cleared) b.classList.add('suggested');
+    b.addEventListener('click', ()=>chooseUnit(buildPartSubject(id,part),b));
     panel.appendChild(b);
   }
   const all=document.createElement('button'); all.type='button'; all.className='part part-all';
   all.innerHTML=`<span>${esc(s.name)}の全部から</span><span class="st-lv">${s.q.length}問</span>`;
-  all.addEventListener('click', ()=>startGame(id));
+  all.addEventListener('click', ()=>chooseUnit(id,all));
   panel.appendChild(all);
   card.setAttribute('aria-expanded','false');
   card.addEventListener('click', ()=>{
+    clearSelection();
     const open=panel.hidden;
     root.querySelectorAll('.parts-panel').forEach(p=>{ p.hidden=true; });
     root.querySelectorAll('.era[aria-expanded]').forEach(c=>c.setAttribute('aria-expanded','false'));
@@ -637,11 +653,6 @@ function startGame(subjectId, opt){
   openStartOverlay();
   if(opt&&opt.now) beginPlay();
 }
-// 画面をさわって使う端末（キーボードなしの可能性が高い）には、案内を出す
-function isTouchDevice(){
-  try{ return matchMedia('(pointer:coarse)').matches && !matchMedia('(any-pointer:fine)').matches; }
-  catch(e){ return false; }
-}
 function currentFlow(){
   if(S.subject && S.subject._game) return GAME_KEY;
   return (S.forceTest || cfg.flow==='test' || (S.subject&&S.subject._weak)) ? 'test' : 'auto';
@@ -664,34 +675,32 @@ function updateReadyText(){
   $('readyName').textContent = S.subject._part ? SUBJECTS[eraOfUnit(cfg.subjectId)].name : S.subject.name;
   $('readyFlow').innerHTML =
     game          ? '西暦57年、弥生時代から出発。60秒で何年まで行ける？<br><b>答えを見ずに打てたら、1問でつぎの時代へ！</b><br>正しいキーを3秒間打てないと答えが出るよ。スペースキーでも表示できます。見て打つと半分だけ進む。' :
-    flow==='auto' ? `${n}問。<b>答えを見ながら打つ</b> → <b>かくして打つ</b>` :
-                    `${n}問。答えをかくして打とう。<br>正しいキーを7.5秒間打てないと答えが出るよ。スペースキーでも表示できます。`;
-  $('studyOnly').style.display = game ? 'none' : '';
-  $('flowRow').hidden=!!S.subject._weak;
-  $('flowRow').previousElementSibling.hidden=!!S.subject._weak;
+    n+'問';
+  $('countRow').hidden=game;
+  $('flowRow').hidden=game || !!S.subject._weak;
 }
 
 /* ---------- キー入力（物理キー e.code なので、日本語入力のオン/オフに関係なく打てる） ---------- */
 const CODE_CHAR={KeyA:'a',KeyB:'b',KeyC:'c',KeyD:'d',KeyE:'e',KeyF:'f',KeyG:'g',KeyH:'h',KeyI:'i',KeyJ:'j',KeyK:'k',KeyL:'l',KeyM:'m',KeyN:'n',KeyO:'o',KeyP:'p',KeyQ:'q',KeyR:'r',KeyS:'s',KeyT:'t',KeyU:'u',KeyV:'v',KeyW:'w',KeyX:'x',KeyY:'y',KeyZ:'z',Minus:'-',Digit0:'0',Digit1:'1',Digit2:'2',Digit3:'3',Digit4:'4',Digit5:'5',Digit6:'6',Digit7:'7',Digit8:'8',Digit9:'9'};
 function physKey(e){ if(e.ctrlKey||e.metaKey||e.altKey) return ''; return CODE_CHAR[e.code]||''; }
 window.addEventListener('keydown', e=>{
-  if(document.querySelector('.modal.show')) return;
+  if(window.typingStudyOnly || document.querySelector('.modal.show')) return;
   if(S.running){
     if(e.target.closest?.('#siteHeader') && (e.key==='Enter'||e.code==='Space')) return;
     if(e.target.closest?.('button') && e.key==='Enter') return;
-    if($('pauseDialog').open) return;
-    if(e.key==='Escape') return;
+    if($('pauseDialog').open && e.key!=='Escape') return;
+    if(e.key==='Escape'){ e.preventDefault(); if(!e.repeat) restartUnit(); return; }
     if(e.code==='Space' || e.key===' '){ e.preventDefault(); if(!e.repeat) revealAnswer(); return; }
     const ch=physKey(e);
     if(!ch) return;
     e.preventDefault();
-    if(!e.repeat) handleChar(ch);
+    if(!e.repeat && S.cur){ S.session.observe(e); handleChar(ch); }
     return;
   }
   const go = e.key==='Enter' || e.code==='Space' || e.code==='Enter' || e.code==='NumpadEnter';
   const onControl = e.target && e.target.closest && e.target.closest('button,a,summary,select,input,textarea,#guide');
   if(screens.play.classList.contains('active')){
-    if(e.key==='Escape'){ e.preventDefault(); goHome(); }
+    if(e.key==='Escape' && !e.repeat){ e.preventDefault(); goHome(); }
     else if(go && !e.repeat && !onControl){ e.preventDefault(); beginPlay(); }
   } else if(screens.result.classList.contains('active')){
     if(go && !e.repeat && !onControl){ e.preventDefault(); $('resPrimaryBtn').click(); }
@@ -699,7 +708,7 @@ window.addEventListener('keydown', e=>{
 });
 
 /* ---------- プレイ開始 ---------- */
-// 出題順を作る。auto は10問ずつ「見ながら打つ → 同じ問題をかくして打つ」
+// 保存済み設定の auto は「見て打つ」の1回分。
 function buildDeck(){
   if(S.flow===GAME_KEY) return [pickTravelQuestion()];
   const ck=getStats().clearedKeys||{}, n=playCount();
@@ -707,16 +716,10 @@ function buildDeck(){
   if(S.flow!=='test') pool.sort((a,b)=>(ck[qKey(a)]?1:0)-(ck[qKey(b)]?1:0));   // まだの問題を先に
   pool=pool.slice(0, n);
   S.testTotal=pool.length;
-  if(S.flow!=='auto') return pool.map((item,i)=>({item, hide:true, pos:i+1, of:pool.length}));
-  const deck=[];
-  for(let i=0;i<pool.length;i+=10){
-    const blk=pool.slice(i,i+10);
-    blk.forEach((item,j)=>deck.push({item, hide:false, pos:j+1, of:blk.length}));
-    shuffle(blk).forEach((item,j)=>deck.push({item, hide:true, pos:j+1, of:blk.length}));
-  }
-  return deck;
+  return pool.map((item,i)=>({item, hide:S.flow==='test', pos:i+1, of:pool.length}));
 }
-function beginPlay(){
+function beginPlay(retest){
+  if(window.typingStudyOnly) return;
   if(S.running || !S.subject) return;
   if(document.activeElement) document.activeElement.blur();
   $('play').classList.remove('ready');
@@ -725,10 +728,13 @@ function beginPlay(){
   Object.assign(S, {running:true, flow:currentFlow(), score:0, combo:0, maxCombo:0, cleared:0, correct:0, wrong:0,
     hiddenClear:0, clearedItems:[], keyMisses:{}, cur:null, deckPos:0});
   S.review.clear();
-  $('homeBtn').textContent=S.flow===GAME_KEY?'← やめる':'Ⅱ 一時停止';
+  S.session=new TypingSession();
   $('studyActions').hidden=true;
   if(S.flow===GAME_KEY) initTravel();
-  S.deck=buildDeck();
+  if(retest===true){
+    S.flow='test';
+    S.deck=shuffle(S.deck).map((d,i)=>({...d,hide:true,pos:i+1}));
+  }else S.deck=buildDeck();
   S.hide=S.deck[0].hide;
   $('nenpyo').style.display = S.flow===GAME_KEY ? '' : 'none';
   for(const id of ['ask','kanaLine','romanLine','hintLine']) $(id).textContent='';
@@ -895,14 +901,14 @@ function onClear(){
   const c=S.cur;
   clearRevealTimer();
   if(S.hide){   // 点数と記録は「かくして答える」ときだけ
-    const knew=c.revealed===0, bonus=knew?50:0;
+    const knew=c.revealed===0;
     if(S.flow===GAME_KEY) travelOn(knew);
-    else S.score+=100+S.combo*12+bonus;
+
     S.cleared++;
     if(knew) S.hiddenClear++; else addReview(c);
     S.clearedItems.push({key:qKey([c.ask,c.ans]), ask:c.ask, term:c.term, ans:c.ans, knew, missed:!!c.missed});
     S.combo++; S.maxCombo=Math.max(S.maxCombo, S.combo);
-    if(bonus) SFX.bonus(); else SFX.clear();
+    if(knew) SFX.bonus(); else SFX.clear();
   } else { S.combo++; SFX.clear(); }
   nextQuestion();
 }
@@ -925,7 +931,7 @@ function updateStats(){
   const d=S.deck[Math.max(0,S.deckPos-1)]; if(!d) return;
   $('combo').innerHTML=`<b class="mono">${S.combo}</b> コンボ`;
   $('combo').style.visibility = S.combo>=2 ? 'visible' : 'hidden';
-  $('plPhase').textContent = d.hide ? 'かくして打つ' : '見ながら打つ';
+  $('plPhase').textContent = d.hide ? 'かくして打つ' : '見て打つ';
   $('plPhase').className='phase'+(d.hide?' is-test':'');
   $('plPos').textContent=`${d.pos} / ${d.of}`;
   $('timebar').style.width=((S.deckPos-(S.cur?1:0))/S.deck.length*100)+'%';
@@ -964,7 +970,9 @@ function endGame(){
   const kpm = Math.round(S.correct/(elapsed/60));
   // ランクは「答えを見ずに言えた割合」で決める
   const knew=S.hiddenClear, n=game?S.cleared:S.testTotal, rate=n?knew/n:0;
-  const rank = game ? stationAt(G.step)[2] : rate>=1?'S':rate>=0.8?'A':rate>=0.5?'B':'C';
+  const outcome=typingResult(S.flow==='test',knew,n,acc,kpm);
+  if(!game) S.score=outcome.score;
+  const rank = game ? stationAt(G.step)[2] : outcome.rank;
   const goal=game && G.step>=GOAL_STEP, next=game && !goal && STATIONS[(G.step>>1)+1];
   if(game && !S.cleared) S.score=yearAt(0);
   $('rank').textContent = game ? yearAt(G.step)+'年' : rank; $('rank').className = game ? 'rank year' : 'rank '+rank;
@@ -972,31 +980,39 @@ function endGame(){
     : game ? `${rank}まで来た！ つぎは${next[2]}（${next[0]}年〜）`
     : rate>=1 ? `${n}問ぜんぶ、答えを見ずにできた！` : `${n}問中 ${knew}問、答えを見ずにできた`;
   $('resLine').textContent = game ? `${S.cleared}問クリア（見ずに打てた ${knew}問） ・ 1分に${kpm}キー`
-    : `スコア ${S.score} ・ 打ちまちがい ${S.wrong}回 ・ 1分に${kpm}キー`;
-  $('recallSummary').textContent=(game?'':'答えを見ずに '+Math.round(rate*100)+'% ・ ')+(total?'入力正確率 '+acc+'%':'入力なし');
+    : `${S.score}点 ・ ミス ${S.wrong}回 ・ ${kpm}打/分`;
+  $('recallSummary').textContent=total?'正確さ '+acc+'%':'入力なし';
+  const practice=S.flow==='auto';
+  if(practice){
+    $('rankMsg').textContent=n+'問、見て打てた！';
+  }
   const unit=eraOfUnit(isWeak ? weakDrillOrigin : cfg.subjectId);
   $('unitLink').hidden=isWeak || !units.has(unit);
   if(!$('unitLink').hidden){
     $('unitLink').href=location.href.split('#')[0]+'#guide';
     $('unitLink').textContent=SUBJECTS[unit].name+'の用語一覧を確認する';
   }
-  const prevBest=((getStats().byEra||{})[cfg.subjectId]||{}).bestScore||0;
-  $('bestBanner').style.display = (!isWeak && !S.subject._mix && prevBest>0 && S.score>prevBest) ? '' : 'none';
+  const mode=game?GAME_KEY:outcome.mode;
+  const bestKey=mode+'-'+(game?TRAVEL_SEC:n);
+  const counted=!S.session.excluded;
+  const prevBest=getStats().byEra[cfg.subjectId]?.bests?.[bestKey]||0;
+  $('bestBanner').style.display = (counted && !isWeak && !S.subject._mix && prevBest>0 && S.score>prevBest) ? '' : 'none';
   renderReview();
 
   // ---- 記録 ----
   const perfect = !game && knew===n, param = game ? TRAVEL_SEC : (S.forceTest?10:cfg.count);
   const weakItems=[...S.review.values()].map(v=>({key:v.key, ask:v.ask, term:v.term, ans:v.ans}));
   const starsBefore=starMap(getStats());
-  recordSession({
+  newBadges=[];
+  if(counted) recordSession({
     subjectId:cfg.subjectId, eraName:S.subject.name, weakDrill:isWeak, perfect, perfectTier:perfect?tierForCount(param):null,
-    mode: game?GAME_KEY:(S.flow==='test'?'count':'learn'), param,
+    mode, param, bestKey,
     score:S.score, rank, acc, kpm, recalled:knew, cleared:S.cleared, maxCombo:S.maxCombo, elapsed,
     weakItems, clearedItems:S.clearedItems.slice(), keyMisses:Object.assign({}, S.keyMisses)
   });
   renderNewBadges();
   const newStar=renderTreasure(starsBefore, starMap(getStats()));
-  $('resArt').src='art/'+(goal||rate>=1 ? 'haru-joy' : newStar ? 'noa-joy' : (game ? S.cleared>=5 : rate>=0.5) ? 'noa-guide' : 'haru-again')+'.webp';
+  $('resArt').src='art/'+(practice||goal||rate>=1 ? 'haru-joy' : newStar ? 'noa-joy' : (game ? S.cleared>=5 : rate>=0.5) ? 'noa-guide' : 'haru-again')+'.webp';
 
   // 復習・続きの候補がある場合も次の単元に直接進める。
   lastSessionWeak=[...S.review.values()];
@@ -1009,7 +1025,10 @@ function endGame(){
   advance.onclick=null;
   const nextLabel=following ? '<span>次の単元へ →</span><small>'+esc(resolveSubject(following).name)+'</small>' : '';
   const startNext=()=>startGame(following,{now:true});
-  if(game){
+  if(practice){
+    pb.textContent='同じ問題をかくして打つ';
+    resNext=()=>{ show('play'); beginPlay(true); };
+  }else if(game){
     pb.textContent='もう一回';
     resNext=()=>startGame(cfg.subjectId,{now:true});
   }else if(lastSessionWeak.length){
@@ -1036,13 +1055,13 @@ function endGame(){
   $('againBtn').textContent = game ? '見て打った用語を練習' : 'もう一回';
   $('againBtn').hidden=game && !lastSessionWeak.length;
 
-  // ---- ランキング：答えをかくして10問と、年表タイムトラベルが対象 ----
-  const rankable = game ? S.cleared>0 : (S.flow==='test' && !isWeak && !S.subject._mix && param===10 && n===10);
-  lastResult = rankable ? { name:playerName(), score:S.score, subjectId:cfg.subjectId, era:S.subject.name, mode:game?GAME_KEY:'count', param, acc, kpm, rank } : null;
+  // 通常の単元はモードと問題数ごとに集計。
+  const rankable = counted && (game ? S.cleared>0 : (!isWeak && !S.subject._mix && n>0));
+  lastResult = rankable ? { name:playerName(), score:S.score, subjectId:cfg.subjectId, era:S.subject.name, mode, param:game?param:n, acc, kpm, rank } : null;
   const sb=$('submitScoreBtn');
-  sb.style.display = (isWeak || S.subject._mix || (game && !rankable) || (!game && S.subject.q.length<10)) ? 'none' : ''; sb.disabled=false;
-  sb.textContent = rankable ? '全国ランキングに登録' : 'ランキングに挑戦（かくして10問）';
-  $('submitNote').textContent=''; $('submitNote').className='submit-note';
+  sb.style.display = rankable ? '' : 'none'; sb.disabled=false;
+  sb.textContent = (onlineReady?'全国':'端末内')+'ランキングに登録';
+  $('submitNote').textContent=counted?'':uncountedMessage; $('submitNote').className='submit-note';
   show('result');
 }
 function renderNewBadges(){
@@ -1061,7 +1080,15 @@ function renderReview(){
 }
 
 /* ---------- 画面ボタン ---------- */
-$('startBtn').addEventListener('click', beginPlay);
+function restartUnit(){
+  if(!S.running) return;
+  if($('pauseDialog').open) $('pauseDialog').close();
+  if(S.flow==='test' && !S.forceTest && !S.subject._weak) cfg.flow='test';
+  openStartOverlay();
+  $('startBtn').focus({preventScroll:true});
+}
+$('restartBtn').addEventListener('click', restartUnit);
+$('startBtn').addEventListener('click', ()=>beginPlay());
 function pauseStudy(){
   if(!S.running || !S.cur || S.flow===GAME_KEY || $('pauseDialog').open) return;
   S.pauseAt=performance.now();
@@ -1075,7 +1102,7 @@ function resumeStudy(){
   S.startAt+=performance.now()-S.pauseAt;
   armRevealTimer(Math.max(0,S.revealAt-S.pauseAt));
 }
-$('homeBtn').addEventListener('click', ()=>S.flow===GAME_KEY ? goHome() : pauseStudy());
+$('homeBtn').addEventListener('click', goHome);
 $('resumeBtn').addEventListener('click', resumeStudy);
 $('pauseDialog').addEventListener('cancel', e=>{ e.preventDefault(); resumeStudy(); });
 $('quitBtn').addEventListener('click', ()=>{ $('pauseDialog').close(); goHome(); });
@@ -1083,12 +1110,14 @@ $('revealBtn').addEventListener('click', revealAnswer);
 document.addEventListener('visibilitychange', ()=>{ if(document.hidden) pauseStudy(); });
 $('siteHeader').addEventListener('click',e=>{
   if(!e.target.closest('a') || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  if(e.target.closest('.subject-tab:not([aria-current])')) return;   // 県庁所在地・英単語へはふつうにページ移動する
   e.preventDefault();
   goHome();
 });
 $('resPrimaryBtn').addEventListener('click', ()=>{ if(resNext) resNext(); });
 $('againBtn').addEventListener('click', ()=>{
   if(S.flow===GAME_KEY) startSessionWeakPractice();
+  else if(S.flow==='test'){ show('play'); beginPlay(true); }
   else startGame(cfg.subjectId, {now:true, test:S.forceTest});
 });
 $('gameBtn').addEventListener('click', ()=>startGame(GAME_KEY));
@@ -1105,112 +1134,6 @@ function goHome(){
 /* =========================================================================
    プレイヤーデータ蓄積（localStorage）＋ 全国ランキング
    ========================================================================= */
-const RC = Object.assign({provider:'local', supabaseUrl:'', supabaseKey:'', table:'rankings',
-  firebaseProjectId:'', firebaseApiKey:'', collection:'rankings', adminNames:[],
-  appId:'', recaptchaSiteKey:'', adminUnlockHash:''}, window.RANKING_CONFIG||{});
-// 手元で確認するときは、本番のランキングや記録に送らない（端末内だけで動く）
-if(localGame) RC.provider='local';
-
-/* ---------- 管理人ロック解除（なりすまし防止） ----------
-   adminNames は「予約語」。一般ユーザーは設定できない（saveNameModalで弾く）。
-   管理人本人は ?admin=（コード）でアクセスすると、その端末で解除フラグが立つ。
-   平文コードはソースに無く、SHA-256 ハッシュで照合する。 */
-const ADMIN_UNLOCK_KEY='tq_admin_unlock_v1';
-function isAdminUnlocked(){ return LS.get(ADMIN_UNLOCK_KEY, 0)===1; }
-async function _sha256hex(s){
-  try{
-    const buf=await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
-    return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
-  }catch(e){ return ''; }
-}
-(async ()=>{
-  try{
-    const m=/[?&]admin=([^&]+)/.exec(location.search);
-    if(!m || !RC.adminUnlockHash) return;
-    const code=decodeURIComponent(m[1]);
-    const h=await _sha256hex(code);
-    if(h && h===String(RC.adminUnlockHash).toLowerCase()){
-      LS.set(ADMIN_UNLOCK_KEY, 1);
-      try{ alert('管理人モードをこの端末で有効にしました。予約名が使えます。'); }catch(e){}
-    }
-    // URL から admin パラメータを消す（コードが履歴/共有に残らないように）
-    try{ const u=new URL(location.href); u.searchParams.delete('admin'); history.replaceState(null,'',u.toString()); }catch(e){}
-  }catch(e){}
-})();
-// 名前が予約語（管理人名）か。未解除の端末では使用禁止にする。
-function isReservedName(name){
-  const list=Array.isArray(RC.adminNames)?RC.adminNames:[];
-  const n=(name||'').trim();
-  return n!=='' && list.some(a=>String(a).trim()===n);
-}
-// ランキングで「管理人」マークを付ける名前（ranking-config.js の adminNames で設定）
-function isAdminName(name){
-  const list=Array.isArray(RC.adminNames)?RC.adminNames:[];
-  const n=(name||'').trim();
-  return list.some(a=>String(a).trim()===n && n!=='');
-}
-const onlineReady =
-  (RC.provider==='supabase' && !!RC.supabaseUrl && !!RC.supabaseKey) ||
-  (RC.provider==='firebase' && !!RC.firebaseProjectId && !!RC.firebaseApiKey);
-
-/* ---------- App Check（不正書き込み・コスト悪用の抑止） ----------
-   ranking-config.js の recaptchaSiteKey と appId を設定すると有効化。
-   未設定なら完全に無効＝従来どおり書き込めます。
-   Firestore で App Check を「適用（Enforce）」する前に、このコードを本番反映し、
-   App Check の指標が緑（成功）になったのを確認してから適用してください。 */
-let _acReady=false;
-function _loadScript(src){ return new Promise((res,rej)=>{ const s=document.createElement('script'); s.src=src; s.async=true; s.onload=res; s.onerror=rej; document.head.appendChild(s); }); }
-const appCheckInit = (async ()=>{
-  try{
-    if(RC.provider!=='firebase' || !RC.recaptchaSiteKey || !RC.appId || !RC.firebaseApiKey) return;
-    await _loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js');
-    await _loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check-compat.js');
-    if(!window.firebase) return;
-    firebase.initializeApp({ apiKey:RC.firebaseApiKey, projectId:RC.firebaseProjectId, appId:RC.appId });
-    firebase.appCheck().activate(RC.recaptchaSiteKey, true);   // true=トークン自動更新
-    _acReady=true;
-  }catch(e){ /* 読み込み失敗時は素通り（適用OFFなら従来どおり動く） */ }
-})();
-// Firestore REST 各呼び出しに付ける App Check ヘッダ（無効時は空オブジェクト）
-async function appCheckHeader(){
-  try{
-    await appCheckInit;
-    if(!_acReady || !window.firebase || !firebase.appCheck) return {};
-    const t=await firebase.appCheck().getToken(false);
-    return (t && t.token) ? {'X-Firebase-AppCheck': t.token} : {};
-  }catch(e){ return {}; }
-}
-
-const LS = {
-  get(k,d){ try{ const v=localStorage.getItem(k); return v==null? d : JSON.parse(v); }catch(e){ return d; } },
-  set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} },
-};
-const PROFILE_KEY='tq_profile_v1', STATS_KEY='tq_stats_v1', HIST_KEY='tq_history_v1', LBOARD_KEY='tq_localboard_v1', CFG_KEY='tq_cfg_v1', PID_KEY='tq_pid_v1', SETTINGS_OPEN_KEY='tq_settings_open_v1';
-const WEAK_KEY='__weak';
-
-// 端末ごとの匿名ID（クラウド保存のキー。あとから「引き継ぎ」を足すときの土台）
-function getPlayerId(){
-  let id=LS.get(PID_KEY, null);
-  if(!id){
-    id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID()
-       : 'p-'+Date.now().toString(36)+'-'+Math.floor(Math.random()*1e9).toString(36);
-    LS.set(PID_KEY, id);
-  }
-  return id;
-}
-
-function cleanName(name){
-  return String(name||'').replace(/[<>]/g,'').replace(/\s+/g,' ').trim().slice(0,12);
-}
-function getProfile(){ return LS.get(PROFILE_KEY, null); }
-function setProfile(name){
-  const old=getProfile();
-  name=cleanName(name);
-  const p={ name, createdAt: (old&&old.createdAt) || new Date().toISOString() };
-  LS.set(PROFILE_KEY, p); return p;
-}
-function playerName(){ const p=getProfile(); return (p&&p.name) || 'ゲスト'; }
-
 function blankStats(){ return {plays:0, totalTimeSec:0, bestScore:0, lastPlayDate:'', streak:0, maxCombo:0, gotS:false, gotPerfect:false, didWeak:false, byEra:{}, weak:{}, keyStats:{}, clearedKeys:{}, masteredKeys:{}, badges:{}, todayDate:'', todayPlays:0}; }
 function getStats(){ return Object.assign(blankStats(), LS.get(STATS_KEY, {})); }
 
@@ -1281,6 +1204,9 @@ function recordSession(res){
   if(!res.weakDrill && res.subjectId!==MIX_KEY){
     const e = st.byEra[res.subjectId] || {name:res.eraName, plays:0, bestScore:0, bestAcc:0, totalCleared:0};
     e.name=res.eraName; e.plays++;
+    e.bests=e.bests||{};
+    const category=res.bestKey;
+    e.bests[category]=Math.max(e.bests[category]||0,res.score);
     e.bestScore=Math.max(e.bestScore,res.score);
     e.bestAcc=Math.max(e.bestAcc,res.acc);
     e.totalCleared+=res.cleared;
@@ -1288,12 +1214,12 @@ function recordSession(res){
     st.byEra[res.subjectId]=e;
   }
   updateWeakSchedule(st, res);
-  // 各時代の進捗用：一度でも正解した問題のキーを蓄積（どのモードで解いても加算）
+  // 各時代の進捗用：一度でも正解した問題のキーを蓄積（答えを見ずに入力できたとき）
   st.clearedKeys = st.clearedKeys||{};
   st.masteredKeys = st.masteredKeys||{};
   for(const it of (res.clearedItems||[])){
     if(!it || !it.key) continue;
-    st.clearedKeys[it.key]=1;
+    if(it.knew) st.clearedKeys[it.key]=1;
     if(it.knew) st.masteredKeys[it.key]=1;   // 攻略＝答えが出る前に入力しきった
   }
   st.keyStats=st.keyStats||{};
@@ -1316,108 +1242,6 @@ function recordSession(res){
   // クラウドにも保存（オンライン設定時のみ・失敗してもプレイには影響しない）
   syncPlayerToCloud();
   logSession(res);   // 分析用セッションログを追記（追記専用 sessions コレクション）
-}
-
-/* ---------- ランキング（オンライン＝Supabase または Firebase / 未設定＝端末内） ---------- */
-function saveLocalBoard(entry){
-  const b=LS.get(LBOARD_KEY, []);
-  const ck = (entry.era||'')+'|'+(entry.mode||'')+'|'+(entry.param||0);
-  const row=Object.assign({created_at:new Date().toISOString()}, entry);
-  // 同じカテゴリの自分の記録は1件だけ＝高い方を残して上書き
-  const idx=b.findIndex(x=> ((x.era||'')+'|'+(x.mode||'')+'|'+(x.param||0))===ck);
-  if(idx>=0){ if((entry.score||0) > (b[idx].score||0)) b[idx]=row; }
-  else b.push(row);
-  b.sort((x,y)=>y.score-x.score);
-  LS.set(LBOARD_KEY, b.slice(0,200));
-}
-function localBoard(){
-  return LS.get(LBOARD_KEY, []).slice();
-}
-// ランキングのカテゴリ一致判定（単元 × モード × 秒数/問題数）
-function matchCat(r, f){
-  if(!f) return true;
-  if(f.era!=null   && String(r.era)!==String(f.era)) return false;
-  if(f.mode!=null  && String(r.mode)!==String(f.mode)) return false;
-  if(f.param!=null && Number(r.param)!==Number(f.param)) return false;
-  return true;
-}
-/* --- Supabase (PostgREST) --- */
-async function sbInsert(entry){
-  const r=await fetch(RC.supabaseUrl+'/rest/v1/'+RC.table, {
-    method:'POST',
-    headers:{'apikey':RC.supabaseKey,'Authorization':'Bearer '+RC.supabaseKey,'Content-Type':'application/json','Prefer':'return=minimal'},
-    body: JSON.stringify(entry)
-  });
-  if(!r.ok) throw new Error('HTTP '+r.status);
-}
-async function sbFetch(){
-  // score 降順でまとめて取得 → カテゴリ絞り込みは端末側で行う
-  const url=RC.supabaseUrl+'/rest/v1/'+RC.table+'?select=name,score,subjectId,era,mode,param,acc,kpm,rank,created_at&order=score.desc&limit=500';
-  const r=await fetch(url,{headers:{'apikey':RC.supabaseKey,'Authorization':'Bearer '+RC.supabaseKey}});
-  if(!r.ok) throw new Error('HTTP '+r.status);
-  return await r.json();
-}
-
-/* --- Firebase (Firestore REST API) --- */
-function fbBase(){ return 'https://firestore.googleapis.com/v1/projects/'+RC.firebaseProjectId+'/databases/(default)/documents'; }
-function fbVal(f){
-  if(!f) return undefined;
-  if('stringValue'    in f) return f.stringValue;
-  if('integerValue'   in f) return Number(f.integerValue);
-  if('doubleValue'    in f) return f.doubleValue;
-  if('timestampValue' in f) return f.timestampValue;
-  return undefined;
-}
-function fbRow(doc){ const fl=(doc&&doc.fields)||{}, o={}; for(const k in fl) o[k]=fbVal(fl[k]); return o; }
-// ランキングのドキュメントID＝「プレイヤー×カテゴリ」で固定（1ユーザー1件・自己ベストで上書き）
-function rankDocId(entry){
-  const raw = getPlayerId()+'__'+(entry.subjectId||'')+'__'+(entry.mode||'')+'__'+(entry.param||0);
-  return raw.replace(/[^A-Za-z0-9_-]/g,'_').slice(0,1400);
-}
-async function fbInsert(entry){
-  const fields={
-    name:      {stringValue: String(entry.name||'')},
-    score:     {integerValue: String(entry.score|0)},
-    subjectId: {stringValue: String(entry.subjectId||'')},
-    era:       {stringValue: String(entry.era||'')},
-    mode:      {stringValue: String(entry.mode||'')},
-    param:     {integerValue: String(entry.param|0)},
-    acc:       {integerValue: String(entry.acc|0)},
-    kpm:       {integerValue: String(entry.kpm|0)},
-    rank:      {stringValue: String(entry.rank||'')},
-    created_at:{timestampValue: new Date().toISOString()},
-  };
-  // 固定IDに PATCH（upsert）＝同じ人の同じカテゴリは1件のまま上書き更新
-  const url=fbBase()+'/'+RC.collection+'/'+encodeURIComponent(rankDocId(entry))+'?key='+RC.firebaseApiKey;
-  const r=await fetch(url, {
-    method:'PATCH', headers:Object.assign({'Content-Type':'application/json'}, await appCheckHeader()), body: JSON.stringify({fields})
-  });
-  if(!r.ok) throw new Error('HTTP '+r.status);
-}
-async function fbFetch(filter){
-  // 規模対策：カテゴリ（単元×モード×条件）で絞り、そのカテゴリの上位100件だけ取得。
-  //  これで1回の表示で読む件数が「全体の最大500」→「そのカテゴリ最大100」に減る。
-  //  ※ 複合インデックスが必要（era,mode,param 一致 + score 降順）。未作成時はエラー→端末内表示にフォールバック。
-  const f=filter||{};
-  let structuredQuery;
-  if(f.era){
-    structuredQuery={ from:[{collectionId:RC.collection}],
-      where:{ compositeFilter:{ op:'AND', filters:[
-        {fieldFilter:{field:{fieldPath:'era'},   op:'EQUAL', value:{stringValue:String(f.era)}}},
-        {fieldFilter:{field:{fieldPath:'mode'},  op:'EQUAL', value:{stringValue:String(f.mode||'count')}}},
-        {fieldFilter:{field:{fieldPath:'param'}, op:'EQUAL', value:{integerValue:String(f.param|0)}}},
-      ]}},
-      orderBy:[{field:{fieldPath:'score'}, direction:'DESCENDING'}], limit:100 };
-  } else {
-    structuredQuery={ from:[{collectionId:RC.collection}],
-      orderBy:[{field:{fieldPath:'score'}, direction:'DESCENDING'}], limit:100 };
-  }
-  const r=await fetch(fbBase()+':runQuery?key='+RC.firebaseApiKey, {
-    method:'POST', headers:Object.assign({'Content-Type':'application/json'}, await appCheckHeader()), body: JSON.stringify({structuredQuery})
-  });
-  if(!r.ok) throw new Error('HTTP '+r.status);
-  const data=await r.json();
-  return data.filter(d=>d.document).map(d=>fbRow(d.document));
 }
 
 /* --- 任意のJS値 ↔ Firestore値 の変換（players ドキュメント＝全データ保存用） --- */
@@ -1523,68 +1347,6 @@ async function logSession(res){
   }catch(e){ /* 失敗は無視（分析用なのでプレイ体験を優先） */ }
 }
 
-// 全国ランキングに「登録ずみの自己ベスト」をカテゴリ（単元×条件）ごとに端末記録する。
-// rankings は追加専用で重複削除できないため、自己ベスト更新時だけクラウド投稿して
-// ボードが同一プレイヤーの低スコアで埋まる/肥大するのを抑える。
-const SUBMITTED_BEST_KEY='tq_submitted_best_v1';
-function catKeyOf(e){ return `${e.subjectId||''}__${e.mode||''}__${e.param||0}`; }
-function submittedBestMap(){ return LS.get(SUBMITTED_BEST_KEY, {}); }
-async function submitScore(entry){
-  const v=validateRankEntry(entry);
-  if(!v.ok) return {ok:false, online:false, error:v.reason};
-  entry.name=cleanName(entry.name);
-  LS.set('tq_last_submit_at', Date.now());
-  if(onlineReady){
-    const pb=submittedBestMap(), ck=catKeyOf(entry);
-    // 自己ベスト未更新ならクラウド投稿はスキップ（端末内記録だけ残す）
-    if(pb[ck]!=null && (entry.score|0)<=pb[ck]){
-      saveLocalBoard(entry);
-      return {ok:true, online:false, skipped:true, best:pb[ck]};
-    }
-    try{
-      if(RC.provider==='supabase') await sbInsert(entry);
-      else if(RC.provider==='firebase') await fbInsert(entry);
-      saveLocalBoard(entry);   // 自分の記録は端末にも残す
-      pb[ck]=Math.max(pb[ck]||0, entry.score|0); LS.set(SUBMITTED_BEST_KEY, pb);
-      bustBoardCache();        // 登録直後は再取得して自分のスコアを反映
-      return {ok:true, online:true};
-    }catch(e){ saveLocalBoard(entry); return {ok:true, online:false, error:String(e)}; }
-  }
-  saveLocalBoard(entry);
-  return {ok:true, online:false};
-}
-function validateRankEntry(entry){
-  const now=Date.now();
-  const last=LS.get('tq_last_submit_at', 0);
-  if(last && now-last<8000) return {ok:false, reason:'連続投稿は少し待ってください。'};
-  if(!entry || !cleanName(entry.name)) return {ok:false, reason:'名前を入力してください。'};
-  if(!Number.isFinite(entry.score) || entry.score<0 || entry.score>200000) return {ok:false, reason:'スコア値が不正です。'};
-  if(!Number.isFinite(entry.acc) || entry.acc<0 || entry.acc>100) return {ok:false, reason:'正確率が不正です。'};
-  if(!Number.isFinite(entry.kpm) || entry.kpm<0 || entry.kpm>1200) return {ok:false, reason:'KEYS/分が不正です。'};
-  if(!['count',GAME_KEY].includes(entry.mode)) return {ok:false, reason:'条件が不正です。'};
-  return {ok:true};
-}
-// ランキング表示のクライアントキャッシュ（カテゴリ別・短時間）。
-//  カテゴリ切替や数分内の再表示で、同じ内容を何度もサーバから読まないようにする＝読み取り削減。
-let _boardCache={};
-const BOARD_TTL_MS=180000;   // 3分
-function boardCacheKey(f){ return (f&&f.era||'')+'|'+(f&&f.mode||'')+'|'+(f&&f.param||0); }
-function bustBoardCache(){ _boardCache={}; }
-async function fetchBoard(filter){
-  const pick = rows => rows.filter(r=>matchCat(r,filter)).sort((a,b)=>b.score-a.score).slice(0,100);
-  if(onlineReady){
-    const ck=boardCacheKey(filter), c=_boardCache[ck];
-    if(c && (Date.now()-c.t)<BOARD_TTL_MS) return {online:true, rows:c.rows, cached:true};
-    try{
-      const raw = RC.provider==='supabase' ? await sbFetch() : await fbFetch(filter);
-      const rows=pick(raw);
-      _boardCache[ck]={t:Date.now(), rows};
-      return {online:true, rows};
-    }catch(e){ return {online:false, rows: pick(localBoard()), error:String(e)}; }
-  }
-  return {online:false, rows: pick(localBoard())};
-}
-
 /* ---------- 名前とうろくモーダル ---------- */
 let nameModalCb=null;
 // 本名を入れさせないため、未登録時はランダムなニックネームを初期表示する（PII配慮）。
@@ -1686,11 +1448,11 @@ function renderStreak(){
 /* ---------- リザルトのランキング登録 ---------- */
 let lastResult=null;
 $('submitScoreBtn').addEventListener('click', ()=>{
-  if(!lastResult){ startGame(cfg.subjectId, {now:true, test:true}); return; }   // ランキング対象の条件で遊ぶ
+  if(!lastResult) return;
   if(!getProfile()){ openNameModal(doSubmit); return; }
   doSubmit();
 });
-function condLabel(mode, param){ return mode===GAME_KEY ? '60秒' : (param>=ALLQ) ? '全問' : (mode==='count' ? param+'問' : param+'秒'); }
+function condLabel(mode, param){return mode===GAME_KEY?'60秒':rankingLabel(mode,param);}
 async function doSubmit(){
   if(!lastResult) return;
   const btn=$('submitScoreBtn'), note=$('submitNote');
@@ -1717,7 +1479,7 @@ async function doSubmit(){
   let posText='';
   if(board.rows.length){
     const pos = board.rows.filter(x=>x.score>lastResult.score).length + 1;
-    posText = `　${board.online?'🌐全国':'📱端末内'} ${pos}位 / ${board.rows.length}人中`;
+    posText = pos>100 ? '　上位100位圏外' : `　${board.online?'🌐全国':'📱端末内'} ${pos}位`;
   }
   note.className='submit-note ok';
   note.textContent = (board.online?'🎉 全国ランキングに登録！':'登録しました（この端末内）') + `（${cat}）` + posText;
@@ -1734,7 +1496,7 @@ function myRankCategories(){
   for(const e of localBoard()){
     if(e.name!==me) continue;
     const mode=e.mode||'count';
-    if(mode!=='count' && !(localGame && mode===GAME_KEY)) continue;   // 昔の秒数ランキングは出さない
+    if(!['count','copy-v1','recall-v1'].includes(mode) && !(localGame && mode===GAME_KEY)) continue;   // 昔の秒数ランキングは出さない
     const key=(e.era||'')+'|'+mode+'|'+e.param;
     if(!seen[key]){ seen[key]=1; cats.push({era:e.era, mode, param:e.param}); }
   }
@@ -1803,7 +1565,7 @@ async function loadBoard(){
   $('boardList').innerHTML = rows.map((r,i)=>{
     const admin=isAdminName(r.name);
     const cls='board-row'+(i<3?' top'+(i+1):'')+(r.name===me?' me':'')+(admin?' admin':'');
-    return `<div class="${cls}"><span class="pos">${i+1}</span>`
+    return `<div class="${cls}"><span class="pos">${placeAt(rows,i)}</span>`
       + `<span class="bn">${esc(r.name)}${admin?'<span class="admin-mark">👑管理人</span>':''}</span>`
       + `<span class="bs">${scoreText(boardMode, r.score)}</span></div>`;
   }).join('');
@@ -1815,7 +1577,8 @@ $('boardCatSel').addEventListener('change', e=>{
 });
 $('openRecordsBtn').addEventListener('click', openRecords);
 $('editNameBtn').addEventListener('click', ()=> openNameModal(()=>{ renderRecords(); }));
-$('soundBtn').addEventListener('click', toggleSound);
+// プレイ中に押してもキー入力が続けられるよう、押したらフォーカスを外す
+for(const b of document.querySelectorAll('[data-sound-toggle]')) b.addEventListener('click', e=>{ toggleSound(); e.currentTarget.blur(); });
 $('weakDrillBtn').addEventListener('click', startWeakPractice);
 
 // Direct links use the same static unit pages as the study guide.
@@ -2006,7 +1769,7 @@ guide.addEventListener('click',e=>{
 /* ---------- 起動 ---------- */
 loadCfg();
 buildKeyboard();
-if(isTouchDevice()) $('touchNote').style.display='';
+if(window.typingStudyOnly) $('touchNote').style.display='';
 if(!window.HISTORY_SUBJECTS){
   $('subjectGrid').innerHTML='<p style="color:var(--bad)">問題データ（data-history.js）を読み込めませんでした。</p>';
 } else {
