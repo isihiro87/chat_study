@@ -9,6 +9,7 @@
   const data = JSON.parse($('drillData').textContent);
   const R = window.TDS_ROMAJI;
   const REVEAL_SEC = 7.5;
+  const REVEAL_MISSES = 3;   // かくしているとき、3回続けてまちがえたら答えを出す
   const STORE_KEY = 'tds-drill-v1';
 
   /* ---------- 記録（この端末だけ） ---------- */
@@ -312,7 +313,7 @@
     if (!first && ++S.k >= S.list.length) return finish();
     const it = current();
     S.units = EN ? R.compileRaw(it.ans) : R.compileKana(it.ans);
-    S.u = 0; S.buf = ''; S.revealed = !S.hide; S.lookedNow = false;
+    S.u = 0; S.buf = ''; S.revealed = !S.hide; S.lookedNow = false; S.missRun = 0;
     $('ask').textContent = it.ask;
     $('askNote').textContent = it.note || '';
     $('term').textContent = S.hide ? '' : it.term;
@@ -362,11 +363,13 @@
       if (nu && nu.romans.some((r) => r.startsWith(ch))) { advance(); handleChar(ch); return; }
     }
     S.miss++;
+    if (++S.missRun >= REVEAL_MISSES) reveal();
     const box = $('answerBox');
     box.classList.remove('ng'); void box.offsetWidth; box.classList.add('ng');
   }
 
   function ok() {
+    S.missRun = 0;
     if (S.u >= S.units.length) return complete();
     render();
     armReveal();

@@ -786,7 +786,7 @@ function nextQuestion(){
   S.hide=d.hide;
   const [ask, ans, term] = d.item;
   const units=compileAnswer(ans, S.subject.mode);
-  S.cur={ ask, ans, term:term||ans, units, idx:0, buf:'', revealed: d.hide?0:units.length, missed:false };
+  S.cur={ ask, ans, term:term||ans, units, idx:0, buf:'', revealed: d.hide?0:units.length, missed:false, missRun:0 };
   clearTimeout(missTimer); $('romanLine').classList.remove('bad'); $('stage').classList.remove('shake');
   $('ask').textContent=ask;
   // はじめての人には、最初の1問だけ打ちかたを添える
@@ -796,13 +796,14 @@ function nextQuestion(){
   renderGuide();
 }
 // 出題または最後の正しい打鍵から通常は7.5秒、年表ゲームは3秒で自動表示。
+// かくしているとき、3回続けてまちがえても答えを出す。
 function revealAnswer(){
   if(!S.running || !S.hide || !S.cur || S.cur.revealed || $('pauseDialog').open) return;
   clearRevealTimer();
   S.cur.revealed=S.cur.units.length;
   renderGuide();
 }
-const REVEAL_SEC=7.5;
+const REVEAL_SEC=7.5, REVEAL_MISSES=3;
 function armRevealTimer(remaining){
   clearRevealTimer();
   if(!S.hide || !S.cur || S.cur.revealed) return;
@@ -885,9 +886,9 @@ function handleChar(ch){
   const c=S.cur; if(!S.running || !c) return;
   const expected=nextExpectedKey();
   const r=feed(c.units, c.idx, c.buf, ch);
-  if(r.type==='progress'){ c.buf=r.buf; S.correct++; SFX.key(); armRevealTimer(); renderGuide(); }
+  if(r.type==='progress'){ c.buf=r.buf; c.missRun=0; S.correct++; SFX.key(); armRevealTimer(); renderGuide(); }
   else if(r.type==='complete'){
-    S.correct++; SFX.key(); armRevealTimer(); c.idx++; c.buf='';
+    c.missRun=0; S.correct++; SFX.key(); armRevealTimer(); c.idx++; c.buf='';
     if(c.idx>=c.units.length) onClear(); else renderGuide();
   }
   else if(r.type==='carry'){ c.idx++; c.buf=''; handleChar(ch); }
@@ -895,6 +896,7 @@ function handleChar(ch){
     S.wrong++; c.missed=true; S.combo=0;
     if(expected && /[a-z-]/.test(expected)) S.keyMisses[expected]=(S.keyMisses[expected]||0)+1;
     SFX.miss(); updateStats(); shake(); flashMiss();
+    if(++c.missRun>=REVEAL_MISSES) revealAnswer();
   }
 }
 function onClear(){
