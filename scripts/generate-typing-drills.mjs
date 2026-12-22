@@ -192,6 +192,8 @@ const NAV = [
 ];
 // ヘッダー左上（○○タイピング）はそのゲームのはじめへ、右上の「ホーム」はゲーム一覧（/typing/top/）へ。
 // 地図は日本地図・世界地図それぞれのページがはじめ（GAME_TOP に無いときは今のページ）
+// SNS で共有したときの画像（scripts/generate-typing-og.mjs で作る）。歴史は public/typing/og-image.png
+const OG_IMAGE = { kenchou: () => 'kenchou', eitango: () => 'eitango', kokki: () => 'kokki', chizu: (path) => (path.includes('/sekai/') ? 'sekai' : 'nihon') };
 const GAME_TOP = { kenchou: '/typing/kenchou/', eitango: '/typing/eitango/', kokki: '/typing/kokki/' };
 const BRAND = { kenchou: '県庁所在地タイピング', eitango: '英単語タイピング', kokki: '国旗タイピング', chizu: '地図タイピング' };
 // 一覧の見出しと、プレイ画面の案内。教科ごとにちがう文
@@ -221,7 +223,9 @@ function page({ path, nav, title, description, h1, catch: lead, crumbs, data, li
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${SITE}/typing/og-image.png?v=3">
+<meta property="og:image" content="${SITE}/typing/og/${OG_IMAGE[nav] ? OG_IMAGE[nav](path) : 'top'}.png?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${json(ld)}</script>${faqLd}
@@ -608,7 +612,9 @@ for (const g of GRADES) {
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${SITE}/typing/og-image.png?v=3">
+<meta property="og:image" content="${SITE}/typing/og/top.png?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 ${ld.map((o) => `<script type="application/ld+json">${json(o)}</script>`).join('\n')}
