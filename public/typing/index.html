@@ -57,21 +57,21 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="study.css">
+<link rel="stylesheet" href="study.css?v=4">
 <link rel="stylesheet" href="selection.css">
 </head>
 <body>
 <script>const base=document.createElement("base");base.href=new URL("./",location.href);document.head.append(base);</script>
 <header id="siteHeader">
   <nav aria-label="メインメニュー">
-    <a href="/typing/top/" class="brand" aria-label="タイプでスタディのトップ（ゲーム一覧）へ"><img src="favicon.svg" width="32" height="32" alt=""><span class="brand-copy">歴史タイピング<small>タイプでスタディ</small></span></a>
+    <a href="/typing/" class="brand" aria-label="歴史タイピングのはじめへ"><img src="favicon.svg" width="32" height="32" alt=""><span class="brand-copy">歴史タイピング<small>タイプでスタディ</small></span></a>
     <a class="subject-tab" href="/typing/" aria-current="page">歴史</a>
     <a class="subject-tab" href="/typing/kenchou/">県庁所在地</a>
     <a class="subject-tab" href="/typing/eitango/">英単語</a>
     <a class="subject-tab" href="/typing/kokki/">国旗</a>
-    <a class="subject-tab" href="/typing/chizu/">地図</a>
+    <a class="subject-tab" href="/typing/chizu/nihon/">地図</a>
     <button class="btn ghost" id="openRecordsBtn">📊 きろく</button>
-    <a class="home-link" href="./"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M2 11 12 2l10 9M5 9v12h5v-7h4v7h5V9"/></svg>ホーム</a>
+    <a class="home-link" href="/typing/top/" aria-label="タイピングゲーム一覧へ"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M2 11 12 2l10 9M5 9v12h5v-7h4v7h5V9"/></svg>ホーム</a>
   </nav>
 </header>
 <script type="application/json" id="unitRoutes">[["history-basics","basics"],["ancient-world","kodai-sekai"],["japanese-origins","jomon-yayoi-kofun"],["ancient-state","asuka-nara-heian"],["warrior-kamakura","kamakura"],["medieval-world","muromachi"],["early-modern","sengoku-azuchi-momoyama"],["edo-establishment","edo"],["modern-era","sekai-kindai"],["bakumatsu","bakumatsu"],["meiji-early","meiji-ishin"],["meiji-late","meiji"],["ww1-japan","daiichiji-sekai-taisen"],["taisho-democracy","taisho"],["showa-crisis","showa-senzen"],["ww2-japan","dainiji-sekai-taisen"],["postwar-japan","sengo"],["cold-war-era","reisen"],["modern-world","gendai"],["people","jinbutsu"]]</script>
@@ -113,7 +113,7 @@
       </summary>
       <div class="help">
         ・答えをローマ字で打ちます。<b>shi</b> でも <b>si</b> でもOK。日本語入力はオンでもオフでも遊べます。<br>
-        ・「見て打つ」と「かくして打つ」を選べます。「見て打つ」の結果から同じ問題で「かくして打つ」に挑戦できます。正しいキーを7.5秒間打てないときや、3回続けてまちがえたときも、答えが出ます。「わからない」かスペースキーですぐに表示することもできます。<br>
+        ・「見て打つ」と「かくして打つ」を選べます。「見て打つ」の結果から同じ問題で「かくして打つ」に挑戦できます。1問ごとの時間（答えの長さに合わせて8秒から）がなくなったときや、3回続けてまちがえたときも、答えが出ます。「わからない」かスペースキーですぐに表示することもできます。<br>
         ・答えを見て入力した問題は、翌日から「今日の復習」に出ます。<br>
         ・見ずに打てた用語がふえると、<b>宝物</b>と<b>★</b>が手に入ります。<br>
         <span id="gameHelp" hidden>・<b>年表タイムトラベル</b>は、見ずに打てたら1問でつぎの時代へ。見て打つと半分だけ進みます。</span>
@@ -163,8 +163,8 @@
         <li><a href="/typing/kenchou/">県庁所在地タイピング<small>47都道府県</small></a></li>
         <li><a href="/typing/eitango/">中学英単語タイピング<small>中1〜中3</small></a></li>
         <li><a href="/typing/kokki/">国旗タイピング<small>世界の79か国</small></a></li>
-        <li><a href="/typing/chizu/">日本地図タイピング<small>47都道府県の場所</small></a></li>
-        <li><a href="/typing/chizu/sekai/">世界地図タイピング<small>79か国の場所</small></a></li>
+        <li><a href="/typing/chizu/nihon/">日本地図タイピング<small>47都道府県の場所</small></a></li>
+        <li><a href="/typing/chizu/sekai/">世界地図タイピング<small>197か国の場所</small></a></li>
         <li><a href="/typing/top/">タイピングゲーム一覧<small>すべてのゲーム</small></a></li>
       </ul>
     </section>
@@ -181,7 +181,7 @@
       </details>
       <details>
         <summary>答えがわからないときは？</summary>
-        <p>「わからない」を押すか、スペースキーを押すと答えが出ます。正しいキーを7.5秒間打てなかったときや、3回続けてまちがえたときも、自動で答えが表示されます。</p>
+        <p>「わからない」を押すか、スペースキーを押すと答えが出ます。1問ごとの時間（答えの長さに合わせて8秒から。短い答えほど短い）がなくなったときや、3回続けてまちがえたときも、自動で答えが表示されます。のこり時間は「わからない」の上のバーでわかります。</p>
       </details>
       <details>
         <summary>全国ランキングにはどうやって参加しますか？</summary>
@@ -218,6 +218,7 @@
       </div>
       <div class="hintline" id="hintLine"></div>
       <div class="study-actions" id="studyActions" hidden>
+        <div class="reveal-time" title="のこり時間。なくなると答えが出ます"><i id="revealBar"></i></div>
         <button class="btn" id="revealBtn" aria-keyshortcuts="Space">わからない（スペース）</button>
       </div>
       <dialog id="pauseDialog">
@@ -400,6 +401,6 @@
 <script src="ranking-config.js"></script>
 <script src="device.js"></script>
 <script src="ranking.js?v=5"></script>
-<script src="study.js?v=6"></script>
+<script src="study.js?v=9"></script>
 </body>
 </html>

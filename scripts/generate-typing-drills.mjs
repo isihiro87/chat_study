@@ -182,19 +182,22 @@ for (const g of GRADES) {
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const json = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
 
-const CSS_V = 12;
+const CSS_V = 24;
 const NAV = [
   ['history', '/typing/', '歴史'],
   ['kenchou', '/typing/kenchou/', '県庁所在地'],
   ['eitango', '/typing/eitango/', '英単語'],
   ['kokki', '/typing/kokki/', '国旗'],
-  ['chizu', '/typing/chizu/', '地図'],
+  ['chizu', '/typing/chizu/nihon/', '地図'],
 ];
+// ヘッダー左上（○○タイピング）はそのゲームのはじめへ、右上の「ホーム」はゲーム一覧（/typing/top/）へ。
+// 地図は日本地図・世界地図それぞれのページがはじめ（GAME_TOP に無いときは今のページ）
+const GAME_TOP = { kenchou: '/typing/kenchou/', eitango: '/typing/eitango/', kokki: '/typing/kokki/' };
 const BRAND = { kenchou: '県庁所在地タイピング', eitango: '英単語タイピング', kokki: '国旗タイピング', chizu: '地図タイピング' };
 // 一覧の見出しと、プレイ画面の案内。教科ごとにちがう文
 const LIST_WORD = { kenchou: '県庁所在地', eitango: '英単語', kokki: '国旗', chizu: '場所' };
 
-function page({ path, nav, title, description, h1, catch: lead, crumbs, data, listHtml, extraPanel = '', speak = false, about = '', faq = [], switcher = '' }) {
+function page({ path, nav, title, description, h1, catch: lead, crumbs, data, listHtml, extraPanel = '', speak = false, about = '', faq = [], switcher = '', listNote = '問題を押すと、1問ずつ答えを確認できます' }) {
   const url = SITE + path;
   const brandName = BRAND[nav];
   const faqLd = faq.length ? `\n<script type="application/ld+json">${json({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, ans]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: ans.replace(/<[^>]+>/g, '') } })) })}</script>` : '';
@@ -233,9 +236,9 @@ if(!/^(localhost|127\\.0\\.0\\.1|\\[::1\\])$/.test(location.hostname)){gtag('js'
 </head>
 <body class="subj-${nav}">
 <header id="siteHeader"><nav aria-label="メインメニュー">
-  <a class="brand" href="/typing/top/" aria-label="タイプでスタディのトップ（ゲーム一覧）へ"><img src="/typing/favicon.svg" width="32" height="32" alt=""><span class="brand-copy">${esc(brandName)}<small>タイプでスタディ</small></span></a>
+  <a class="brand" href="${GAME_TOP[nav] || path}" aria-label="${esc(brandName)}のはじめへ"><img src="/typing/favicon.svg" width="32" height="32" alt=""><span class="brand-copy">${esc(brandName)}<small>タイプでスタディ</small></span></a>
 ${NAV.map(([k, href, label]) => `  <a class="subject-tab" href="${href}"${k === nav ? ' aria-current="page"' : ''}>${label}</a>`).join('\n')}
-  <a class="home-link" href="${path}"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M2 11 12 2l10 9M5 9v12h5v-7h4v7h5V9"/></svg>ホーム</a>
+  <a class="home-link" href="/typing/top/" aria-label="タイピングゲーム一覧へ"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M2 11 12 2l10 9M5 9v12h5v-7h4v7h5V9"/></svg>ホーム</a>
 </nav></header>
 <div class="wrap">
 <section id="home">
@@ -274,7 +277,7 @@ ${extraPanel}
   <section class="panel lesson-preview">
     <header class="preview-head"><img src="/typing/art/book.webp" width="46" height="36" alt=""><h2 id="previewName">${LIST_WORD[nav]}の一覧</h2><span id="previewCount"></span></header>
     <div class="preview-tip"><img src="/typing/art/noa-point.webp" alt="" width="76" height="96"><span>出てくる${LIST_WORD[nav]}をここで学習しよう！</span></div>
-    <div class="list-tools"><button id="toggleAnswers" type="button" class="btn" aria-pressed="false" aria-controls="termList">答えをかくす</button><span>問題を押すと、1問ずつ答えを確認できます</span></div>
+    <div class="list-tools">${nav === 'chizu' ? '' : '<button id="toggleAnswers" type="button" class="btn" aria-pressed="false" aria-controls="termList">答えをかくす</button>'}<span>${esc(listNote)}</span></div>
     <div id="termList">${listHtml}</div>
   </section>
 ${about}${faq.length ? `\n  <section class="panel faq"><h2>よくある質問</h2>\n${faq.map(([q, ans]) => `    <details><summary>${esc(q)}</summary><p>${ans}</p></details>`).join('\n')}\n  </section>` : ''}
@@ -327,7 +330,7 @@ ${nav === 'kokki' ? '    <img class="ask-flag" id="askFlag" alt="" width="240" h
 <script src="/typing/ranking.js?v=5"></script>
 <script src="/typing/device.js"></script>
 <script src="/typing/romaji.js"></script>
-<script src="/typing/drill.js?v=11"></script>
+<script src="/typing/drill.js?v=23"></script>
 </body>
 </html>
 `;
@@ -346,9 +349,9 @@ const tilesPanel = `  <section class="panel map-panel"><div class="head-row"><h2
 const FAQ_COMMON = [
   ['無料で遊べますか？', 'はい。会員登録なしで、すべての問題を練習できます。学習の進み具合はこの端末に保存します。'],
   ['スマホでも練習できますか？', 'スマホでは範囲を選び、一覧で「答えをかくす」を押すと、答えを思い出す練習ができます。'],
-  ['答えがわからないときは？', '「わからない」を押すか、スペースキーを押すと答えが出ます。正しいキーを7.5秒間打てなかったときや、3回続けてまちがえたときも、自動で答えが表示されます。答えを見た問題は、結果画面の「おぼえなおす」に出ます。'],
+  ['答えがわからないときは？', '「わからない」を押すか、スペースキーを押すと答えが出ます。1問ごとの時間（答えの長さに合わせて8秒から）がなくなったときや、3回続けてまちがえたときも、自動で答えが表示されます。のこり時間はバーでわかります。答えを見た問題は、結果画面の「おぼえなおす」に出ます。'],
 ];
-const OTHER = (except) => [['/typing/top/', 'タイピングゲーム一覧'], ['/typing/', '歴史タイピング（中学歴史の用語1,158問）'], ['/typing/kenchou/', '県庁所在地タイピング'], ['/typing/eitango/', '中学英単語タイピング'], ['/typing/kokki/', '国旗タイピング'], ['/typing/chizu/', '日本地図タイピング'], ['/typing/chizu/sekai/', '世界地図タイピング']]
+const OTHER = (except) => [['/typing/top/', 'タイピングゲーム一覧'], ['/typing/', '歴史タイピング（中学歴史の用語1,158問）'], ['/typing/kenchou/', '県庁所在地タイピング'], ['/typing/eitango/', '中学英単語タイピング'], ['/typing/kokki/', '国旗タイピング'], ['/typing/chizu/nihon/', '日本地図タイピング'], ['/typing/chizu/sekai/', '世界地図タイピング']]
   .filter(([h]) => h !== except).map(([h, t]) => `<a href="${h}">${t}</a>`).join('');
 const aboutPanel = (heading, body, except) => `  <section class="panel about"><h2>${esc(heading)}</h2>\n${body}\n    <h3>ほかのタイピング</h3><div class="links">${OTHER(except)}</div>\n  </section>`;
 
@@ -461,25 +464,27 @@ ${flagItems.filter((it) => it.group === r).map((it) => `<tr data-id="${it.id}"><
     id: 'mw-' + code, code, ask: '色のついた国は？', ans: yomi, term: name, map: code, view: viewOf(code), note: region, group: region, short: name,
   }));
   const groupSets = (items, groups) => groups.map((g, k) => ({ id: 'r' + k, name: g, items: items.map((it, i) => (it.group === g ? i : -1)).filter((i) => i >= 0) }));
-  const listOf = (items, groups, head) => groups.map((g) => `<table class="terms"><caption>${esc(g)}</caption><thead><tr><th scope="col">${head}</th><th scope="col">よみ</th></tr></thead><tbody>
-${items.filter((it) => it.group === g).map((it) => `<tr data-id="${it.id}"><td>${esc(it.term)}</td><td class="a">${esc(it.ans)}</td></tr>`).join('\n')}
-</tbody></table>`).join('\n');
-  const switcher = (here) => `    <nav class="map-switch" aria-label="地図をえらぶ">${[['/typing/chizu/', '日本地図', '47都道府県'], ['/typing/chizu/sekai/', '世界地図', `${sekaiItems.length}か国`]]
+  // 一覧は地図が主役: 練習する範囲の場所を地図にぬり、押すと名前が出る（drill.js renderMapPreview）。
+  // 名前のボタンは地図の下に。押すと地図の場所が光る。地図は押すまで名前が出ないので「答えをかくす」は付けない
+  const listOf = (items, groups) => `<div class="map-preview" id="mapPreview"></div>
+<p class="map-caption" id="mapCaption" aria-live="polite">地図の色のついた場所を押すと、名前が出ます</p>
+<div class="place-chips">${groups.map((g) => `<div class="chip-group"><h3>${esc(g)}</h3><ul>${items.filter((it) => it.group === g).map((it) => `<li data-id="${it.id}"><button type="button">${esc(it.term)}</button></li>`).join('')}</ul></div>`).join('\n')}</div>`;
+  const switcher = (here) => `    <nav class="map-switch" aria-label="地図をえらぶ">${[['/typing/chizu/nihon/', '日本地図', '47都道府県'], ['/typing/chizu/sekai/', '世界地図', `${sekaiItems.length}か国`]]
     .map(([href, label, sub]) => `<a href="${href}"${href === here ? ' aria-current="page"' : ''}><strong>${label}</strong><small>${sub}</small></a>`).join('')}</nav>\n`;
   const bookPanel = (heading, note) => `  <section class="panel map-panel"><div class="head-row"><h2>${heading}</h2><span id="tileCount"></span></div>
     <p style="margin:0 0 6px; font-size:13px; color:var(--sub);">${note}</p>
     <div class="map-key"><span>未達成</span><span>1回</span><span>2回</span><span>3回</span><span>5回以上</span></div>
     <div id="mapBook"></div><div id="regionScores"></div></section>`;
-  const common = { nav: 'chizu' };
+  const common = { nav: 'chizu', listNote: '地図の色のついた場所を押すと、名前が出ます。名前を思い出してから押してみよう' };
 
-  write('/typing/chizu/', page({
-    path: '/typing/chizu/', ...common,
+  write('/typing/chizu/nihon/', page({
+    path: '/typing/chizu/nihon/', ...common,
     title: '日本地図タイピング｜47都道府県の場所を地図で覚える無料ゲーム',
     description: '日本地図で色のついた都道府県の名前を、ローマ字で打って覚える無料タイピングゲーム。地方ごとに練習でき、答えを見ずに打てた都道府県から白地図に色がついていきます。登録不要。',
     h1: '日本地図タイピング', catch: '色のついた都道府県の名前を打とう（47都道府県）',
-    crumbs: [['日本地図タイピング', SITE + '/typing/chizu/']],
+    crumbs: [['日本地図タイピング', SITE + '/typing/chizu/nihon/']],
     data: { subject: 'chizu-nihon', mode: 'kana', title: '日本地図', listSuffix: 'の都道府県', sets: [...groupSets(nihonItems, REGIONS), { id: 'all', name: '全国47', items: nihonItems.map((_, i) => i) }], items: nihonItems, groups: groupSets(nihonItems, REGIONS), views: { nihon: { ...viewsFor(nihonItems).nihon, zoom: [560, 470] } }, mapVersion },
-    switcher: switcher('/typing/chizu/'),
+    switcher: switcher('/typing/chizu/nihon/'),
     extraPanel: bookPanel('白地図をぬろう', '答えを見ずに打てた都道府県に色がつきます。何回も打つと色が濃くなります。地方の全部に色がついたら制覇！'),
     about: aboutPanel('都道府県の場所の覚え方', `    <p>都道府県は、名前だけでなく<b>地図のどこにあるか</b>まで覚えると、地理の問題で迷わなくなります。地図で色のついた場所を見て、名前を打ちましょう。</p>
     <ul>
@@ -487,10 +492,10 @@ ${items.filter((it) => it.group === g).map((it) => `<tr data-id="${it.id}"><td>$
       <li><b>海に面していない県</b>: 栃木・群馬・埼玉・山梨・長野・岐阜・滋賀・奈良の8県は、地図で見ると内陸にあるのがよくわかります。</li>
       <li><b>見ずに打てたら白地図に色がつく</b>: 全国47を塗りつぶせるか挑戦してみましょう。</li>
     </ul>
-    <p>県庁所在地もいっしょに覚えたいときは、<a href="/typing/kenchou/">県庁所在地タイピング</a>で練習できます。</p>`, '/typing/chizu/'),
+    <p>県庁所在地もいっしょに覚えたいときは、<a href="/typing/kenchou/">県庁所在地タイピング</a>で練習できます。</p>`, '/typing/chizu/nihon/'),
     faq: [['「県」まで打つ必要はありますか？', 'いいえ。「長野県」なら nagano、「大阪府」なら oosaka のように、県・府・都をつけずに打ちます。北海道だけは hokkaidou と打ちます。'],
       ['北方領土は地図にのっていますか？', 'はい。日本の教科書と同じく、北方領土（択捉島・国後島・色丹島・歯舞群島）は北海道として色をつけています。'], ...FAQ_COMMON],
-    listHtml: listOf(nihonItems, REGIONS, '都道府県'),
+    listHtml: listOf(nihonItems, REGIONS),
   }));
 
   write('/typing/chizu/sekai/', page({
@@ -498,7 +503,7 @@ ${items.filter((it) => it.group === g).map((it) => `<tr data-id="${it.id}"><td>$
     title: `世界地図タイピング｜世界の国${sekaiItems.length}か国の場所を地図で覚える無料ゲーム`,
     description: `世界地図で色のついた国の名前を、ローマ字で打って覚える無料タイピングゲーム。世界の${sekaiItems.length}か国ぜんぶを、東アジア・西ヨーロッパなど10の地域ごとに練習できます。打てた国から白地図に色がつきます。登録不要。`,
     h1: '世界地図タイピング', catch: `色のついた国の名前を打とう（${sekaiItems.length}か国）`,
-    crumbs: [['日本地図タイピング', SITE + '/typing/chizu/'], ['世界地図タイピング', SITE + '/typing/chizu/sekai/']],
+    crumbs: [['日本地図タイピング', SITE + '/typing/chizu/nihon/'], ['世界地図タイピング', SITE + '/typing/chizu/sekai/']],
     data: { subject: 'chizu-sekai', mode: 'kana', title: '世界地図', listSuffix: 'の国', sets: [commonSet(sekaiItems), ...groupSets(sekaiItems, FLAG_REGIONS), { id: 'all', name: `ぜんぶ（${sekaiItems.length}か国）`, items: sekaiItems.map((_, i) => i) }], items: sekaiItems, groups: groupSets(sekaiItems, FLAG_REGIONS), views: viewsFor(sekaiItems), mapVersion },
     switcher: switcher('/typing/chizu/sekai/'),
     extraPanel: bookPanel('白地図をぬろう', '答えを見ずに打てた国に色がつきます。何回も打つと色が濃くなります。'),
@@ -510,7 +515,7 @@ ${items.filter((it) => it.group === g).map((it) => `<tr data-id="${it.id}"><td>$
     </ul>`, '/typing/chizu/sekai/'),
     faq: [['どの国が出ますか？', `世界の${sekaiItems.length}か国ぜんぶです。国旗タイピングと同じ国です。はじめての人は、中学の地理でよく出る${COMMON.size}か国のセットから始めましょう。`], ['ぜんぶで何か国ですか？', '197か国です。日本が国として認めている195か国に、日本と北朝鮮を加えました。台湾やパレスチナは、日本が国として数えていないので入れていません。'],
       ['地図はどの資料をもとにしていますか？', 'Natural Earth という地図データ（パブリックドメイン）から作りました。北方領土は日本、クリミア半島はウクライナとして描いています。'], ...FAQ_COMMON],
-    listHtml: listOf(sekaiItems, FLAG_REGIONS, '国名'),
+    listHtml: listOf(sekaiItems, FLAG_REGIONS),
   }));
 }
 
@@ -572,7 +577,7 @@ for (const g of GRADES) {
     { href: '/typing/eitango/', img: 'eitango', name: '英単語タイピング', count: `${totalWords.toLocaleString()}語`, text: '意味を見てつづりを打つ。発音つき。', subs: GRADES.map((g) => [`/typing/eitango/${g.slug}/`, g.name]) },
     { href: '/typing/kenchou/', img: 'kenchou', name: '県庁所在地タイピング', count: '47都道府県', text: '都道府県から県庁所在地を打つ。地方ごとに練習。', subs: [] },
     { href: '/typing/kokki/', img: 'kokki', name: '国旗タイピング', count: `${flagItems.length}か国`, text: '国旗を見て国名を打つ。国旗ずかんつき。', subs: [] },
-    { href: '/typing/chizu/', img: 'chizu', name: '日本地図タイピング', count: '47都道府県', text: '地図で色のついた都道府県を打つ。', subs: [] },
+    { href: '/typing/chizu/nihon/', img: 'chizu', name: '日本地図タイピング', count: '47都道府県', text: '地図で色のついた都道府県を打つ。', subs: [] },
     { href: '/typing/chizu/sekai/', img: 'sekai', name: '世界地図タイピング', count: `${flagItems.length}か国`, text: '地図で色のついた国を打つ。白地図をぬろう。', subs: [] },
   ];
   const faq = [
@@ -640,6 +645,53 @@ ${g.subs.length ? `      <div class="game-subs">${g.subs.map(([h, t]) => `<a hre
 ${faq.map(([q, ans]) => `    <details><summary>${esc(q)}</summary><p>${esc(ans)}</p></details>`).join('\n')}
   </section>
   <div class="foot">© タイプでスタディ<br>学習の進み具合はこの端末に保存します。<a href="/typing/privacy.html">プライバシーポリシー</a></div>
+</div>
+</body>
+</html>
+`);
+}
+
+/* ---------- /typing/chizu/: 日本地図と世界地図をえらぶだけのページ ----------
+   日本地図は /typing/chizu/nihon/ にある。/typing/chizu/ に来た人がどちらかを選べるように。
+   中身が薄いので検索には出さない（noindex・サイトマップにも入れない） */
+{
+  const cards = [
+    { href: '/typing/chizu/nihon/', img: 'chizu', name: '日本地図タイピング', count: '47都道府県', text: '地図で色のついた都道府県を打つ。地方ごとに練習。' },
+    { href: '/typing/chizu/sekai/', img: 'sekai', name: '世界地図タイピング', count: `${flagItems.length}か国`, text: '地図で色のついた国を打つ。白地図をぬろう。' },
+  ];
+  const dir = resolve(TYPING, 'chizu');
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(resolve(dir, 'index.html'), `<!DOCTYPE html>
+<!-- 自動生成: scripts/generate-typing-drills.mjs（直接編集しない） -->
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,follow">
+<title>地図タイピング｜日本地図・世界地図をえらぶ｜タイプでスタディ</title>
+<link rel="icon" href="/typing/favicon.svg" type="image/svg+xml">
+<script async src="https://www.googletagmanager.com/gtag/js?id=${GA}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+if(!/^(localhost|127\\.0\\.0\\.1|\\[::1\\])$/.test(location.hostname)){gtag('js',new Date());gtag('config','${GA}');}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/typing/drill.css?v=${CSS_V}">
+</head>
+<body class="subj-top">
+<header id="siteHeader"><nav aria-label="メインメニュー">
+  <a class="brand" href="/typing/top/" aria-label="タイプでスタディのトップへ"><img src="/typing/favicon.svg" width="32" height="32" alt=""><span class="brand-copy">タイプでスタディ<small>勉強タイピング</small></span></a>
+${NAV.map(([id, href, label]) => `  <a class="subject-tab" href="${href}"${id === 'chizu' ? ' aria-current="page"' : ''}>${label}</a>`).join('\n')}
+</nav></header>
+<div class="wrap top-wrap">
+  <div class="logo"><h1>地図タイピング</h1><p>どちらの地図で練習する？</p></div>
+  <ul class="game-grid map-choice">
+${cards.map((g) => `    <li class="game-card">
+      <a class="game-main" href="${g.href}"><img src="/typing/art/top-${g.img}.webp" alt="" width="72" height="72">
+        <span class="game-text"><strong>${esc(g.name)}</strong><span class="game-count">${esc(g.count)}</span><span class="game-desc">${esc(g.text)}</span></span></a>
+    </li>`).join('\n')}
+  </ul>
+  <div class="foot">© タイプでスタディ<br><a href="/typing/top/">タイピングゲーム一覧へ</a></div>
 </div>
 </body>
 </html>

@@ -519,3 +519,21 @@ body:has(#play.active:not(.ready)) #openRecordsBtn{display:none}
 #flowRow,#countRow{width:min(100%,430px)}
 :is(#flowRow,#countRow)[hidden],.study-only :is(#flowRow,#countRow){display:none}
 :is(#flowRow,#countRow) .chip{flex:1;padding:10px 5px}
+
+/* かくして打つときの、1問ごとののこり時間（study.js armRevealTimer） */
+.reveal-time{height:6px;width:min(320px,80%);margin:0 auto 8px;background:#e3ecf8;border-radius:99px;overflow:hidden}
+#revealBar{display:block;height:100%;width:100%;background:var(--accent);border-radius:99px}
+#studyActions:has(#revealBtn[hidden]) .reveal-time{visibility:hidden}
+/* 用語一覧の「覚えた」チェック */
+#guide .answer-tools{flex-wrap:wrap}
+.known-tools{display:flex;align-items:center;gap:14px;flex-basis:100%;font-size:13px;color:#52647d}
+.known-tools label{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--ink);cursor:pointer}
+.known-tools input{width:18px;height:18px;accent-color:#1fa89a}
+#knownCount{font-weight:700}
+#guide .terms li{display:grid;grid-template-columns:1fr auto;align-items:center}
+#guide .terms li .term-answer{grid-column:1/-1}
+#guide .known-btn{font:inherit;font-size:11px;font-weight:700;padding:3px 9px;margin-right:12px;border-radius:999px;border:1.5px solid #c9d8e8;background:#fff;color:#6b7f99;cursor:pointer;white-space:nowrap}
+#guide .known-btn[aria-pressed=true]{border-color:#1fa89a;background:#1fa89a;color:#fff}
+#guide .known-btn[aria-pressed=true]::before{content:'✓ '}
+#guide .terms li.known{background:#e8f6f3}
+#guide .terms.only-unknown li.known{display:none}

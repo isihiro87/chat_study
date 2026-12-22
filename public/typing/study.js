@@ -768,7 +768,10 @@ function runCountdown(done){
     setTimeout(start, 150);   // 描画の知らせが来ないときも、ここで数え始める
   });
 }
-function clearRevealTimer(){ clearTimeout(S.revealTimeout); S.revealTimeout=null; }
+function clearRevealTimer(){
+  clearTimeout(S.revealTimeout); S.revealTimeout=null;
+  const bar=$('revealBar'); if(bar){ bar.style.width=getComputedStyle(bar).width; bar.style.transition='none'; }   // 一時停止中はその場で止める
+}
 function clearPlayTimers(){
   clearRevealTimer();
   clearTimeout(countdownTimer); countdownTimer=null; countdownRun++;
@@ -795,21 +798,31 @@ function nextQuestion(){
   armRevealTimer();
   renderGuide();
 }
-// 出題または最後の正しい打鍵から通常は7.5秒、年表ゲームは3秒で自動表示。
+// かくして打つときの制限時間（1問ごと）。考える時間4秒＋1キーあたり0.9秒（1分に約67キー）。
+// 中学生の平均は1分に約23字（文部科学省 情報活用能力調査 R4・漢字かなまじりの視写）なので、
+// それよりゆとりを持たせ、ふつうの中学生が思い出して打ち切れる長さにしている。最低8秒、0.5秒きざみ
+// 年表ゲームだけは、最後の正しい打鍵から3秒（急いで進むゲームなので）。
 // かくしているとき、3回続けてまちがえても答えを出す。
 function revealAnswer(){
   if(!S.running || !S.hide || !S.cur || S.cur.revealed || $('pauseDialog').open) return;
   clearRevealTimer();
+  $('revealBar').style.width='0';
   S.cur.revealed=S.cur.units.length;
   renderGuide();
 }
-const REVEAL_SEC=7.5, REVEAL_MISSES=3;
+const REVEAL_MISSES=3;
+const revealSecOf=(units)=>Math.max(8, Math.ceil((4+0.9*units.reduce((n,u)=>n+u.disp.length,0))*2)/2);
 function armRevealTimer(remaining){
   clearRevealTimer();
   if(!S.hide || !S.cur || S.cur.revealed) return;
-  const ms=remaining ?? (S.flow===GAME_KEY ? TRAVEL_REVEAL_SEC : REVEAL_SEC)*1000;
+  const total=(S.flow===GAME_KEY ? TRAVEL_REVEAL_SEC : revealSecOf(S.cur.units))*1000;
+  const ms=remaining ?? total;
   S.revealAt=performance.now()+ms;
   S.revealTimeout=setTimeout(revealAnswer, ms);
+  // 残り時間のバー（のこりから0まで、一定の速さで減る）
+  const bar=$('revealBar');
+  bar.style.transition='none'; bar.style.width=(ms/total*100)+'%'; void bar.offsetWidth;
+  bar.style.transition='width '+(ms/1000)+'s linear'; bar.style.width='0';
 }
 
 function renderGuide(){
@@ -886,9 +899,9 @@ function handleChar(ch){
   const c=S.cur; if(!S.running || !c) return;
   const expected=nextExpectedKey();
   const r=feed(c.units, c.idx, c.buf, ch);
-  if(r.type==='progress'){ c.buf=r.buf; c.missRun=0; S.correct++; SFX.key(); armRevealTimer(); renderGuide(); }
+  if(r.type==='progress'){ c.buf=r.buf; c.missRun=0; S.correct++; SFX.key(); if(S.flow===GAME_KEY) armRevealTimer(); renderGuide(); }
   else if(r.type==='complete'){
-    c.missRun=0; S.correct++; SFX.key(); armRevealTimer(); c.idx++; c.buf='';
+    c.missRun=0; S.correct++; SFX.key(); if(S.flow===GAME_KEY) armRevealTimer(); c.idx++; c.buf='';
     if(c.idx>=c.units.length) onClear(); else renderGuide();
   }
   else if(r.type==='carry'){ c.idx++; c.buf=''; handleChar(ch); }
@@ -1112,7 +1125,8 @@ $('revealBtn').addEventListener('click', revealAnswer);
 document.addEventListener('visibilitychange', ()=>{ if(document.hidden) pauseStudy(); });
 $('siteHeader').addEventListener('click',e=>{
   if(!e.target.closest('a') || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-  if(e.target.closest('.subject-tab:not([aria-current]),.brand')) return;   // ほかの教科・トップ（ゲーム一覧）へはふつうにページ移動する
+  // ほかの教科と右上の「ホーム」（ゲーム一覧）へはふつうにページ移動する。左上の「歴史タイピング」と今の教科のタブは、歴史のはじめの画面へ
+  if(e.target.closest('.subject-tab:not([aria-current]),.home-link')) return;
   e.preventDefault();
   goHome();
 });
@@ -1652,6 +1666,44 @@ function syncGuide(){
     }).join('');
   }else list.replaceWith(guide.fullList.cloneNode(true));
   if($('toggleAnswers').getAttribute('aria-pressed')==='true') setAnswersHidden(true);
+  decorateKnown();
+}
+// 用語一覧の「覚えた」チェック（この端末に保存）。「覚えていないものだけ表示」で覚えた用語をかくす。
+// キーは単元＋用語名（パート表示でも全範囲表示でも同じ用語は同じ印になる）
+const KNOWN_KEY='tds-history-known-v1';
+const knownStore=()=>{ try{ return JSON.parse(localStorage.getItem(KNOWN_KEY))||{}; }catch(e){ return {}; } };
+const knownKeyOf=row=>(guide.dataset.unit||'')+':'+(row.querySelector('.term-answer b')?.textContent||'');
+function decorateKnown(){
+  const list=guide.querySelector('.terms');
+  if(!list) return;
+  const store=knownStore();
+  if(!$('knownTools')){
+    const tools=guide.querySelector('.answer-tools');
+    if(!tools) return;
+    const box=document.createElement('div');
+    box.id='knownTools'; box.className='known-tools';
+    box.innerHTML='<label><input type="checkbox" id="onlyUnknown"> 覚えていないものだけ表示</label><span id="knownCount"></span>';
+    tools.appendChild(box);
+    $('onlyUnknown').addEventListener('change',()=>updateKnown());
+  }
+  list.querySelectorAll('li').forEach(row=>{
+    if(!row.querySelector('.known-btn')){
+      const b=document.createElement('button');
+      b.type='button'; b.className='known-btn'; b.textContent='覚えた';
+      row.insertBefore(b,row.querySelector('.term-answer'));
+    }
+    const on=!!store[knownKeyOf(row)];
+    row.querySelector('.known-btn').setAttribute('aria-pressed',String(on));
+    row.classList.toggle('known',on);
+  });
+  updateKnown();
+}
+function updateKnown(){
+  const list=guide.querySelector('.terms');
+  if(!list || !$('knownCount')) return;
+  list.classList.toggle('only-unknown',$('onlyUnknown').checked);
+  const rows=[...list.querySelectorAll('li')];
+  $('knownCount').textContent='覚えた '+rows.filter(r=>r.classList.contains('known')).length+' / '+rows.length;
 }
 function setStudyRoute(id){
   const version=++routeVersion;
@@ -1763,6 +1815,15 @@ function setAnswersHidden(hidden){
   guide.querySelectorAll('.terms li').forEach(row=>maskAnswer(row,hidden));
 }
 guide.addEventListener('click',e=>{
+  const kb=e.target.closest('.known-btn');
+  if(kb){
+    const row=kb.closest('li'), on=kb.getAttribute('aria-pressed')!=='true', store=knownStore();
+    kb.setAttribute('aria-pressed',String(on)); row.classList.toggle('known',on);
+    if(on) store[knownKeyOf(row)]=1; else delete store[knownKeyOf(row)];
+    try{ localStorage.setItem(KNOWN_KEY,JSON.stringify(store)); }catch(err){}
+    updateKnown();
+    return;
+  }
   const row=e.target.closest('.terms li');
   if(row) maskAnswer(row,row.querySelector('.term-question').getAttribute('aria-expanded')==='true');
   if(e.target.closest('#toggleAnswers')) setAnswersHidden($('toggleAnswers').getAttribute('aria-pressed')!=='true');

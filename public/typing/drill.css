@@ -319,3 +319,66 @@ body.subj-top::before{background-color:#ccebfd; background-image:url(/typing/art
 .ask-map .zoom-box{fill:none;stroke:#ef5b5b;stroke-width:2.5;vector-effect:non-scaling-stroke}
 .ask-map .inset-frame{fill:#cfe9fb;stroke:#ef5b5b;stroke-width:2.5;vector-effect:non-scaling-stroke}
 .ask-map .inset-label{font-size:30px;font-weight:800;fill:#b23b3b;paint-order:stroke;stroke:#fff;stroke-width:5px}
+
+/* 地図ページの一覧（地図が主役）。drill.js renderMapPreview */
+.map-preview{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:8px}
+.preview-map{background:#cfe9fb;border-radius:12px;overflow:hidden}
+.preview-map svg{display:block;width:100%;height:auto;max-height:420px}
+.preview-map .sea,.rv-map .sea{fill:#cfe9fb}
+.preview-map path,.rv-map path{fill:#e9eef3;stroke:#9fb2c6;stroke-width:.8;vector-effect:non-scaling-stroke}
+.preview-map path.in{fill:#ffe6a8;stroke:#c08a2a;cursor:pointer}
+.preview-map path.in:hover{fill:#ffcf66}
+.preview-map path.on,.rv-map path.on{fill:#f59e0b;stroke:#9a4a06}
+.preview-map .spot{fill:transparent;stroke:#e0923a;stroke-width:2;vector-effect:non-scaling-stroke;cursor:pointer}
+.map-caption{text-align:center;font-size:20px;font-weight:800;min-height:1.7em;margin:8px 0 4px;color:#1653b3}
+.map-caption small{font-size:14px;color:var(--sub);margin-left:6px}
+.place-chips .chip-group h3{font-size:13px;margin:10px 0 4px;color:var(--sub)}
+.place-chips ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:5px}
+.place-chips button{font:inherit;font-size:13px;font-weight:700;padding:3px 10px;border:2px solid var(--line);border-radius:10px;background:var(--panel2);cursor:pointer;color:inherit}
+.place-chips li.on button,.place-chips button:hover{border-color:var(--accent)}
+/* おぼえなおす: 地図の問題は小さい地図で */
+.rv-map{width:120px;height:84px;flex:none;border-radius:8px;overflow:hidden;background:#cfe9fb}
+.rv-map svg{display:block;width:100%;height:100%}
+.rv-map .mark{fill:none;stroke:#ef5b5b;stroke-width:2;vector-effect:non-scaling-stroke}
+.review li:has(.rv-map){align-items:center;justify-content:flex-start;gap:16px}
+.review li:has(.rv-map) .rv-term{font-size:16px}
+.preview-map .spot.on{stroke:#ef5b5b;stroke-width:3.5}
+.preview-cell{min-width:0}
+.map-caption.small{font-size:16px;margin:4px 0 0;min-height:1.6em}
+/* 日本地図: 左下のすみに載せた沖縄県の枠 */
+.inset-line{fill:none;stroke:#7d93ab;stroke-width:1.2;vector-effect:non-scaling-stroke}
+/* 日本地図は縦長なので、高さを多めに取り、左右のあきも海の色でうめて横いっぱいに見せる */
+.ask-map[data-view="nihon"]{max-width:none;width:fit-content}
+.ask-map[data-view="nihon"] svg{width:auto;max-width:100%;height:clamp(340px,calc(100vh - 460px),540px)}   /* 打つ欄が画面の下にはみ出さない高さ */
+.oki-bg{fill:#cfe9fb}
+/* /typing/chizu/ の地図えらび: 2枚だけなので大きめに */
+.map-choice{grid-template-columns:repeat(2,minmax(0,320px));justify-content:center}
+/* 国旗の一覧は、1行に1つではなくカードを横に並べる（国旗の下に国名） */
+table.terms.flags,.terms.flags tbody{display:block}
+.terms.flags:not([hidden]){display:block}
+.terms.flags[hidden]{display:none}
+.terms.flags thead{display:none}
+.terms.flags tbody{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
+.terms.flags tr{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--panel2);border-radius:12px;padding:10px 6px}
+.terms.flags tr[hidden]{display:none}
+.terms.flags td,.terms.flags td:first-child,.terms.flags td.a{display:block;width:auto;padding:0;background:none;border-radius:0;text-align:center}
+.terms.flags td.a{font-size:13px;line-height:1.35;min-height:1.35em}
+.terms.flags img.flag{height:40px;width:auto;max-width:96px}
+.terms.flags td.a,.masked .terms.flags td.a{padding:0 6px;border-radius:6px}   /* かくす・見せるで幅が変わると長い国名の折り返しが変わり、カードの高さがずれる */
+@media(max-width:560px){.terms.flags tbody{grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px}.terms.flags img.flag{height:34px}}
+/* 一覧の「覚えた」チェック */
+.known-tools{display:flex;align-items:center;gap:14px;margin:0 0 10px;font-size:13px;color:#536785;flex-wrap:wrap}
+.known-tools label{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--text);cursor:pointer}
+.known-tools input{width:18px;height:18px;accent-color:#1fa89a}
+#knownCount{font-weight:700}
+.known-btn{font:inherit;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;border:1.5px solid #c9d8e8;background:#fff;color:#6b7f99;cursor:pointer}
+.known-btn[aria-pressed="true"]{border-color:#1fa89a;background:#1fa89a;color:#fff}
+.known-btn[aria-pressed="true"]:before{content:'✓ '}
+.terms.flags td.known-cell{margin-top:2px}
+.terms.flags tr.known{background:#e8f6f3}
+.only-unknown tr.known{display:none!important}
+.only-unknown table.all-known{display:none!important}
+.terms td.known-cell{width:1%;white-space:nowrap;vertical-align:middle;border-radius:0 12px 12px 0}
+.terms tr:has(.known-cell) td.a{border-radius:0}
+.terms tr.known td{background:#e8f6f3}
+.terms.flags tr.known td{background:none}

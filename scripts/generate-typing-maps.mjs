@@ -27,7 +27,7 @@ if (!WORLD_ATLAS || !NE_ADMIN1) throw new Error('WORLD_ATLAS と NE_ADMIN1 を�
 
 // 地図の範囲 [西, 東, 南, 北]（経度・緯度）。オセアニアは日付変更線をまたぐので東経に直して描く
 const VIEWS = {
-  nihon: [122, 149.2, 24, 45.9],
+  nihon: [128.2, 149.1, 26.85, 45.7],   // 下は鹿児島県の与論島（27.0°N）のすぐ下まで。沖縄県は右下のすみに枠で載せる（下の OKINAWA_INSET）
   east: [72, 150, -11, 54],
   south: [38, 110, -1, 56],
   west: [24, 64, 11, 44],
@@ -106,6 +106,46 @@ if (prefs.length !== 47) throw new Error('都道府県が47ではありません
   const islands = admin1.filter((f) => f.props.adm0_a3 === 'RUS').flatMap((f) => f.rings).filter((r) => inBox(centerOf(r), NORTHERN_TERRITORIES));
   hokkaido.rings.push(...islands);
   console.log('日本: 北方領土の島', islands.length, 'つを北海道に入れた');
+}
+// Natural Earth は奄美群島（鹿児島県）を沖縄県に入れているので、鹿児島県へもどす。
+// 与論島・沖永良部島・徳之島・奄美大島・喜界島（東経128.3度より東・北緯26.95度より北）。
+// 伊平屋島（127.97°E）・硫黄鳥島（128.23°E）は沖縄県なのでこの線で分かれる
+{
+  const oki = prefs.find((q) => q.code === 'jp-47'), kago = prefs.find((q) => q.code === 'jp-46');
+  const amami = oki.rings.filter((r) => { const [lon, lat] = centerOf(r); return lon >= 128.3 && lat >= 26.95; });
+  oki.rings = oki.rings.filter((r) => !amami.includes(r));
+  kago.rings.push(...amami);
+  console.log('日本: 奄美群島の島', amami.length, 'つを鹿児島県へ');
+}
+// 沖縄県は、右下のすみ（太平洋のあいているところ）へ載せ、枠で囲む。
+// こうすると日本全体を大きく1枚に入れられる。大東諸島は、沖縄本島・先島諸島のすぐ右にならべる
+const OKINAWA_INSET = { scale: 1, pad: 8 };
+let okinawaFrame = null;
+{
+  const [w, e, , n] = VIEWS.nihon;
+  const k = WIDTH / (e - w), top = merc(n), deg = 180 / Math.PI;
+  const fwd = ([lon, lat]) => [(lon - w) * k, (top - merc(lat)) * deg * k];
+  const inv = ([x, y]) => [x / k + w, (2 * Math.atan(Math.exp(top - y / (deg * k))) - Math.PI / 2) * deg];
+  const H = (top - merc(VIEWS.nihon[2])) * deg * k;
+  const oki = prefs.find((q) => q.code === 'jp-47');
+  const groups = [oki.rings.filter((r) => centerOf(r)[0] < 130), oki.rings.filter((r) => centerOf(r)[0] >= 130)];
+  const bbox = (rings) => { const pts = rings.flat().map(fwd); return [Math.min(...pts.map((q) => q[0])), Math.min(...pts.map((q) => q[1])), Math.max(...pts.map((q) => q[0])), Math.max(...pts.map((q) => q[1]))]; };
+  const S = OKINAWA_INSET.scale, P = OKINAWA_INSET.pad;
+  const [mx0, my0, mx1, my1] = bbox(groups[0]);
+  const daito = groups[1].length ? bbox(groups[1]) : null;
+  const total = (mx1 - mx0) * S + (daito ? P + (daito[2] - daito[0]) * S : 0);
+  const L = WIDTH - P * 2 - total;            // 右下のすみ
+  const ox = L - mx0 * S, oy = H - P * 2 - my1 * S;
+  const moved = groups[0].map((ring) => ring.map((q) => { const [x, y] = fwd(q); return inv([x * S + ox, y * S + oy]); }));
+  let frameTop = H - P * 2 - (my1 - my0) * S;
+  if (daito) {   // 大東諸島: 本島のすぐ右・同じ高さのまま
+    const ex = L + (mx1 - mx0) * S + P - daito[0] * S;
+    moved.push(...groups[1].map((ring) => ring.map((q) => { const [x, y] = fwd(q); return inv([x * S + ex, y * S + oy]); })));
+    frameTop = Math.min(frameTop, daito[1] * S + oy);
+  }
+  oki.rings = moved;
+  okinawaFrame = [L - P, frameTop - P, total + P * 2, H - P - (frameTop - P)].map((v) => Math.round(v * 2) / 2);
+  console.log('日本: 沖縄県を右下のすみへ（枠', okinawaFrame.join(','), '）');
 }
 
 // ツバルは world-atlas（1:50m）に無いので、1:10m の州・県データの形を使う
@@ -192,7 +232,8 @@ function build(view, shapes) {
     }
   }
   const H = Math.round(h);
-  writeFileSync(resolve(OUT, view + '.svg'), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${WIDTH} ${H}"><clipPath id="clip-${view}"><rect width="${WIDTH}" height="${H}"/></clipPath><rect class="sea" width="${WIDTH}" height="${H}"/><g class="land" clip-path="url(#clip-${view})">${body}</g></svg>\n`);
+  const frame = view === 'nihon' && okinawaFrame ? `<rect class="inset-line" x="${okinawaFrame[0]}" y="${okinawaFrame[1]}" width="${okinawaFrame[2]}" height="${okinawaFrame[3]}"/>` : '';
+  writeFileSync(resolve(OUT, view + '.svg'), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${WIDTH} ${H}"><clipPath id="clip-${view}"><rect width="${WIDTH}" height="${H}"/></clipPath><rect class="sea" width="${WIDTH}" height="${H}"/>${frame}<g class="land" clip-path="url(#clip-${view})">${body}</g></svg>\n`);
   return { w: WIDTH, h: H, marks };
 }
 

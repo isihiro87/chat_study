@@ -8,7 +8,10 @@
   const $ = (id) => document.getElementById(id);
   const data = JSON.parse($('drillData').textContent);
   const R = window.TDS_ROMAJI;
-  const REVEAL_SEC = 7.5;
+  // かくして打つときの制限時間（1問ごと）。考える時間4秒＋1キーあたり0.9秒（1分に約67キー）。
+  // 中学生の平均は1分に約23字（文部科学省 情報活用能力調査 R4・漢字かなまじりの視写）なので、
+  // それよりゆとりを持たせ、ふつうの中学生が思い出して打ち切れる長さにしている。最低8秒、0.5秒きざみ
+  const revealSecOf = (units) => Math.max(8, Math.ceil((4 + 0.9 * units.reduce((n, u) => n + u.disp.length, 0)) * 2) / 2);
   const REVEAL_MISSES = 3;   // かくしているとき、3回続けてまちがえたら答えを出す
   const STORE_KEY = 'tds-drill-v1';
 
@@ -78,6 +81,7 @@
       for (const i of selected.items) {
         const it = D.items[i];
         const row = t.tBodies[0].insertRow();
+        row.dataset.id = it.id;
         row.insertCell().textContent = it.ask + (it.note ? '（' + it.note + '）' : '');
         const answer = row.insertCell();
         answer.className = 'a';
@@ -208,6 +212,45 @@
   const mapCache = {};
   const mapSvg = (view) => (mapCache[view] ||= fetch('/typing/maps/' + view + '.svg?v=' + (D.mapVersion || '')).then((res) => (res.ok ? res.text() : Promise.reject(new Error(res.status)))));
   const levelOf = (id) => { const c = records()[id]?.c || 0; return c >= 5 ? 4 : Math.min(c, 3); };
+  // 場所の中心がぜんぶ入る範囲（まわりに少し余白）。形の外わくではなく中心で測る
+  // （東京都は小笠原諸島まで入っていて、外わくだと南に長くなりすぎる）
+  // 沖縄県は日本地図の左下に枠で載せているので、沖縄が入る回は枠ごと入れる
+  function cropAround(items, V, svg) {
+    const pts = items.map((it) => V.marks[it.map]).filter(Boolean);
+    // ほとんど全部が出る回（全国など）は地図全体をそのまま見せる
+    if (pts.length >= Object.keys(V.marks).length * 0.9) return '0 0 ' + V.w + ' ' + V.h;
+    // 沖縄県（右下の枠の中）は範囲の計算に入れない。入れると九州・沖縄で九州が小さくなる。
+    // 枠が切り取りからはみ出すときは、あとで okinawaInset が切り取りの右下に小さく載せなおす
+    if (svg?.querySelector('.inset-line') && items.some((it) => it.map !== 'jp-47')) {
+      const i = pts.indexOf(V.marks['jp-47']);
+      if (i >= 0) pts.splice(i, 1);
+    }
+    const x0 = Math.min(...pts.map((q) => q[0])), y0 = Math.min(...pts.map((q) => q[1]));
+    const x1 = Math.max(...pts.map((q) => q[0])), y1 = Math.max(...pts.map((q) => q[1]));
+    const pad = 60 + Math.max(x1 - x0, y1 - y0) * 0.15;
+    const w = Math.min(V.w, x1 - x0 + pad * 2), h = Math.min(V.h, y1 - y0 + pad * 2);
+    const x = Math.max(0, Math.min(V.w - w, (x0 + x1 - w) / 2)), y = Math.max(0, Math.min(V.h - h, (y0 + y1 - h) / 2));
+    return [x, y, w, h].map((v) => Math.round(v)).join(' ');
+  }
+  // 日本地図の切り取りに沖縄の枠が入りきらないとき、枠の中身を切り取りの右下へ縮めて写す
+  function okinawaInset(svg, crop, wanted) {
+    svg.querySelector('.oki-inset')?.remove();
+    const frame = svg.querySelector('.inset-line');
+    if (!frame || !wanted) return;
+    const [x, y, w, h] = crop.split(' ').map(Number);
+    const [fx, fy, fw, fh] = ['x', 'y', 'width', 'height'].map((k) => +frame.getAttribute(k));
+    if (fx >= x && fy >= y && fx + fw <= x + w && fy + fh <= y + h) return;   // 入っている
+    const k = Math.min(1, (w * 0.34) / fw, (h * 0.34) / fh), m = Math.min(w, h) * 0.02;
+    const tx = x + w - fw * k - m, ty = y + h - fh * k - m;
+    const NS = 'http://www.w3.org/2000/svg';
+    const g = document.createElementNS(NS, 'g');
+    g.setAttribute('class', 'oki-inset');
+    g.setAttribute('transform', 'translate(' + tx + ' ' + ty + ') scale(' + k + ') translate(' + -fx + ' ' + -fy + ')');
+    const bg = frame.cloneNode(); bg.setAttribute('class', 'inset-line oki-bg'); g.appendChild(bg);
+    const oki = svg.querySelector('.land [data-id="jp-47"]');
+    if (oki) g.appendChild(oki.cloneNode(true));
+    svg.appendChild(g);
+  }
   let mapToken = 0;
   function showAskMap(it) {
     const box = $('askMap');
@@ -227,10 +270,10 @@
       svg.querySelector('.zoom-box')?.remove();
       const NS = 'http://www.w3.org/2000/svg';
       const el = (name, attrs, parent) => { const e = document.createElementNS(NS, name); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
-      if (view.zoom) {   // 日本地図は、答えのまわりを大きく見せる
-        const [zw, zh] = view.zoom;
-        const x = Math.max(0, Math.min(view.w - zw, cx - zw / 2)), y = Math.max(0, Math.min(view.h - zh, cy - zh / 2));
-        svg.setAttribute('viewBox', x + ' ' + y + ' ' + zw + ' ' + zh);
+      if (view.zoom) {   // 日本地図: この回に出る都道府県がぜんぶ入る範囲で固定する（問題ごとに地図が動くと見づらい）
+        if (S.mapCropFor !== S.list) { S.mapCropFor = S.list; S.mapCrop = cropAround(S.list.map((i) => D.items[i]).filter((x) => x.view === it.view), view, svg); }
+        svg.setAttribute('viewBox', S.mapCrop);
+        okinawaInset(svg, S.mapCrop, S.list.some((i) => D.items[i].map === 'jp-47'));
         return;
       }
       svg.setAttribute('viewBox', '0 0 ' + view.w + ' ' + view.h);
@@ -251,6 +294,109 @@
       el('circle', { class: 'mark', cx, cy, r: Math.max(zw * 0.08, 4) }, inner);
       el('text', { class: 'inset-label', x: ix + iw * 0.04, y: iy + ih * 0.12 }, inset).textContent = '拡大図';
     }).catch(() => { if (token === mapToken) box.textContent = '地図を読みこめませんでした。ページを開きなおしてください。'; });
+  }
+
+  // 地図ページの一覧: 練習する範囲の場所を地図にぬる。押すと名前が出る
+  // （地図は押すまで名前が出ないので、このページには「答えをかくす」が無い）
+  let previewPick = null;
+  function renderMapPreview(selected) {
+    const box = $('mapPreview');
+    const items = selected.items.map((i) => D.items[i]);
+    const views = [...new Set(items.map((it) => it.view))];
+    box.replaceChildren();
+    previewPick = null;
+    // 地図が何枚もあるとき（「ぜんぶ」など）は、名前を押した地図のすぐ下に出す（下にまとめると地図から遠くなる）
+    const many = views.length > 1;
+    $('mapCaption').hidden = many;
+    $('mapCaption').textContent = '地図の色のついた場所を押すと、名前が出ます';
+    for (const view of views) {
+      const fig = document.createElement('div');
+      fig.className = 'preview-map'; fig.dataset.view = view;
+      const cell = document.createElement('div');
+      cell.className = 'preview-cell';
+      cell.appendChild(fig);
+      if (many) { const cap = document.createElement('p'); cap.className = 'map-caption small'; cap.setAttribute('aria-live', 'polite'); cell.appendChild(cap); }
+      box.appendChild(cell);
+      mapSvg(view).then((text) => {
+        fig.innerHTML = text;
+        const svg = fig.querySelector('svg');
+        const mine = items.filter((it) => it.view === view);
+        for (const it of mine) {
+          const path = svg.querySelector('[data-id="' + it.map + '"]');
+          if (path) { path.classList.add('in'); path.dataset.item = it.id; }
+        }
+        if (D.views[view].zoom) {   // 日本地図は、えらんだ地方のまわりだけを大きく
+          const crop = cropAround(mine, D.views[view], svg);
+          svg.setAttribute('viewBox', crop);
+          okinawaInset(svg, crop, mine.some((it) => it.map === 'jp-47'));
+        }
+        // 小さい国は、押しやすいように丸をつける（丸を押しても選べる）
+        for (const it of mine) {
+          const [cx, cy, r] = D.views[view].marks[it.map] || [];
+          if (!r) continue;
+          const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          c.setAttribute('class', 'spot'); c.setAttribute('cx', cx); c.setAttribute('cy', cy); c.setAttribute('r', r * 0.7);
+          c.dataset.item = it.id;
+          svg.appendChild(c);
+        }
+      }).catch(() => { fig.textContent = '地図を読みこめませんでした'; });
+    }
+  }
+  function pickPreview(id) {
+    const it = D.items.find((x) => x.id === id);
+    if (!it) return;
+    for (const el of document.querySelectorAll('#mapPreview .on, #termList .chip-group .on')) el.classList.remove('on');
+    const path = document.querySelector('#mapPreview .preview-map[data-view="' + it.view + '"] [data-id="' + it.map + '"]');
+    if (path) { path.classList.add('on'); path.parentNode.appendChild(path); }
+    document.querySelector('#mapPreview .preview-map[data-view="' + it.view + '"] .oki-inset [data-id="' + it.map + '"]')?.classList.add('on');
+    document.querySelector('#mapPreview .spot[data-item="' + id + '"]')?.classList.add('on');
+    document.querySelector('#termList .chip-group li[data-id="' + id + '"]')?.classList.add('on');
+    const fig = document.querySelector('#mapPreview .preview-map[data-view="' + it.view + '"]');
+    const cap = fig?.parentNode.querySelector('.map-caption') || $('mapCaption');
+    for (const other of document.querySelectorAll('#mapPreview .map-caption')) if (other !== cap) other.textContent = '';
+    cap.replaceChildren(document.createTextNode(it.term + ' '), Object.assign(document.createElement('small'), { textContent: it.ans }));
+    previewPick = id;
+  }
+  if ($('mapPreview')) {
+    $('mapPreview').addEventListener('click', (e) => { const id = e.target.closest('[data-item]')?.dataset.item; if (id) pickPreview(id); });
+    $('termList').addEventListener('click', (e) => {
+      const id = e.target.closest('.chip-group li[data-id]')?.dataset.id;
+      if (id) { pickPreview(id); const it = D.items.find((x) => x.id === id); (document.querySelector('#mapPreview .preview-map[data-view="' + it.view + '"]') || $('mapPreview')).scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+    });
+  }
+
+  // おぼえなおす: 地図の問題は、文字の問題文のかわりに答えのまわりの小さい地図を出す。
+  // 地図は大きいので、画面に入ってからかく
+  const thumbObserver = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { thumbObserver.unobserve(e.target); drawThumb(e.target); }
+  }, { rootMargin: '200px' }) : null;
+  function mapThumb(it) {
+    const fig = document.createElement('div');
+    fig.className = 'rv-map'; fig.dataset.item = it.id;
+    fig.setAttribute('role', 'img'); fig.setAttribute('aria-label', it.term + 'の場所');
+    if (thumbObserver) thumbObserver.observe(fig); else drawThumb(fig);
+    return fig;
+  }
+  function drawThumb(fig) {
+    const it = D.items.find((x) => x.id === fig.dataset.item);
+    mapSvg(it.view).then((text) => {
+      fig.innerHTML = text;
+      const svg = fig.querySelector('svg'), view = D.views[it.view];
+      const path = svg.querySelector('[data-id="' + it.map + '"]');
+      path.classList.add('on'); path.parentNode.appendChild(path);
+      // 答えの形の2.5倍（小さすぎるときは地図の3割・大きくても5割5分）を、地図からはみ出さないように切りとる
+      const b = path.getBBox(), [cx, cy, r] = view.marks[it.map];
+      // 大きすぎる形（東京都は小笠原諸島まで入る・ロシアなど）は地図の55％まで
+      const w = Math.min(view.w * 0.55, Math.max(b.width * 2.5, b.height * 2.5 * 10 / 7, view.w * 0.3)), h = w * 0.7;
+      const x = Math.max(0, Math.min(view.w - w, cx - w / 2)), y = Math.max(0, Math.min(view.h - h, cy - h / 2));
+      svg.setAttribute('viewBox', [x, y, w, h].join(' '));
+      svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+      if (r) {
+        const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        c.setAttribute('class', 'mark'); c.setAttribute('cx', cx); c.setAttribute('cy', cy); c.setAttribute('r', w * 0.09);
+        svg.appendChild(c);
+      }
+    }).catch(() => { fig.textContent = it.ask; });
   }
 
   // 白地図: 見ずに打てた場所を、打てた回数で濃くぬる
@@ -361,8 +507,64 @@
   });
 
   $('termList').addEventListener('click', e => {
+    if (e.target.closest('.known-btn')) return;
     if ($('termList').classList.contains('masked')) e.target.closest('tbody tr')?.classList.toggle('shown');
   });
+
+  // 一覧の「覚えた」チェック。この端末に保存し、「覚えていないものだけ表示」で覚えたものをかくせる。
+  // 行に問題のIDを付ける: 国旗は生成時に付いている。県庁所在地は都道府県名、英単語は単元の表の順番から
+  {
+    const byName = new Map(D.items.map((it) => [it.ask.split('の')[0], it.id]));
+    $('termList').querySelectorAll('table:not(.dynamic)').forEach((t, ti) => {
+      [...t.tBodies[0].rows].forEach((row, j) => {
+        if (row.dataset.id) return;
+        const id = EN ? D.items[D.sets[ti]?.items[j]]?.id : byName.get(row.cells[0].textContent);
+        if (id) row.dataset.id = id;
+      });
+    });
+  }
+  const known = () => (store.known ||= {});
+  const knownRows = () => [...$('termList').querySelectorAll('tbody tr[data-id]')];
+  function addKnownButton(row) {
+    if (row.querySelector('.known-btn')) return;
+    const td = document.createElement('td');
+    td.className = 'known-cell';
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'known-btn'; b.textContent = '覚えた';
+    const on = !!known()[row.dataset.id];
+    b.setAttribute('aria-pressed', String(on));
+    row.classList.toggle('known', on);
+    td.appendChild(b); row.appendChild(td);
+  }
+  function updateKnownCount() {
+    if (!$('knownCount')) return;
+    const rows = knownRows();
+    rows.forEach(addKnownButton);
+    const shown = rows.filter((row) => !row.hidden && !row.closest('table').hidden);
+    $('knownCount').textContent = '覚えた ' + shown.filter((row) => known()[row.dataset.id]).length + ' / ' + shown.length;
+    const only = $('termList').classList.contains('only-unknown');
+    for (const table of $('termList').querySelectorAll('table')) {
+      table.classList.toggle('all-known', only && ![...table.tBodies[0].rows].some((row) => !row.hidden && !row.classList.contains('known')));
+    }
+  }
+  if (knownRows().length || EN) {
+    knownRows().forEach(addKnownButton);
+    const box = document.createElement('div');
+    box.className = 'known-tools';
+    box.innerHTML = '<label><input type="checkbox" id="onlyUnknown"> 覚えていないものだけ表示</label><span id="knownCount"></span>';
+    document.querySelector('.list-tools').after(box);
+    $('onlyUnknown').addEventListener('change', (e) => { $('termList').classList.toggle('only-unknown', e.target.checked); updateKnownCount(); });
+    $('termList').addEventListener('click', (e) => {
+      const b = e.target.closest('.known-btn');
+      if (!b) return;
+      const row = b.closest('tr'), on = b.getAttribute('aria-pressed') !== 'true';
+      b.setAttribute('aria-pressed', String(on));
+      row.classList.toggle('known', on);
+      if (on) known()[row.dataset.id] = 1; else delete known()[row.dataset.id];
+      save();
+      updateKnownCount();
+    });
+  }
 
   /* ---------- 画面切りかえ ---------- */
   const screens = { home: $('home'), play: $('play'), result: $('result') };
@@ -370,7 +572,7 @@
     if (!setId) return;
     updateStartLabel();
     const selected = setById(setId);
-    if (EN) renderPreview();
+    if (EN) { renderPreview(); updateKnownCount(); }
     else {
       const names = new Set(selected.items.map(i => D.items[i].ask.split('の')[0]));
       const ids = new Set(selected.items.map(i => D.items[i].id));
@@ -378,9 +580,15 @@
         for (const row of table.tBodies[0].rows) row.hidden = row.dataset.id ? !ids.has(row.dataset.id) : !names.has(row.cells[0].textContent);
         table.hidden = !table.querySelector('tbody tr:not([hidden])');
       }
+      for (const group of document.querySelectorAll('#termList .chip-group')) {
+        for (const li of group.querySelectorAll('li[data-id]')) li.hidden = !ids.has(li.dataset.id);
+        group.hidden = !group.querySelector('li:not([hidden])');
+      }
+      if (D.views) renderMapPreview(selected);
+      updateKnownCount();
     }
     $('previewName').textContent = selected.name + (EN ? 'の英単語一覧' : D.listSuffix || 'の' + TITLE);
-    if (toggle.getAttribute('aria-pressed') === 'true') toggle.click();
+    if (toggle?.getAttribute('aria-pressed') === 'true') toggle.click();
     $('previewCount').textContent = selected.items.length + '問';
     $('ready').hidden = false;
     document.body.dataset.screen = 'ready';
@@ -451,8 +659,9 @@
     bar.style.transition = 'none'; bar.style.width = '100%';
     if (S.revealed) { bar.style.width = '0'; return; }
     void bar.offsetWidth;
-    bar.style.transition = `width ${REVEAL_SEC}s linear`; bar.style.width = '0';
-    S.timer = setTimeout(reveal, REVEAL_SEC * 1000);
+    const sec = revealSecOf(S.units);
+    bar.style.transition = `width ${sec}s linear`; bar.style.width = '0';
+    S.timer = setTimeout(reveal, sec * 1000);
   }
 
   function reveal() {
@@ -492,7 +701,6 @@
     S.missRun = 0;
     if (S.u >= S.units.length) return complete();
     render();
-    armReveal();
   }
 
   function advance() { S.units[S.u].done = S.buf; S.u++; S.buf = ''; }
@@ -670,6 +878,7 @@
         img.className = 'flag'; img.src = '/typing/flags/' + it.flag + '.svg'; img.alt = it.term + 'の国旗'; flagSize(img, it, 28, 64);
         li.querySelector('.rv-ask').replaceChildren(img);
       }
+      if (it.view) li.querySelector('.rv-ask').replaceChildren(mapThumb(it));
       li.querySelector('.rv-term').textContent = it.term === it.ans ? it.ans : `${it.term}（${it.ans}）`;
       list.appendChild(li);
     }
