@@ -42,7 +42,7 @@
   const TITLE = D.title || '県庁所在地';   // ランキングや見出しに出す教科名
   const isCleared = (id) => records()[id]?.c > 0 || (EN && store.s.eitango?.[id]?.c > 0);
 
-  const prefs = Object.assign({ count: 10, flow: 'auto', speak: true }, store.p);
+  const prefs = Object.assign({ count: 10, flow: 'auto' }, store.p);
   const remaining = s => s.items.filter(i => !isCleared(D.items[i].id));
   const recommended = () => D.sets.find(s => s.id !== 'all' && remaining(s).length) || D.sets[0];
   const needed = () => Math.max(0, Math.ceil(D.items.length * 0.75) - D.items.filter(it => isCleared(it.id)).length);
@@ -470,8 +470,6 @@
       b.classList.toggle('on', b.dataset.flow === prefs.flow);
       b.setAttribute('aria-pressed', String(b.dataset.flow === prefs.flow));
     }
-    const sp = $('speakBtn');
-    if (sp) { sp.setAttribute('aria-pressed', prefs.speak ? 'true' : 'false'); sp.textContent = prefs.speak ? '🔊 発音あり' : '🔈 発音なし'; }
   }
 
   function updateStartLabel() {
@@ -496,7 +494,6 @@
     store.p = prefs; save(); syncChips(); updateStartLabel();
     if (e.detail) (f || c).blur();
   });
-  if ($('speakBtn')) $('speakBtn').addEventListener('click', () => { prefs.speak = !prefs.speak; store.p = prefs; save(); syncChips(); });
 
   // 一覧の「答えをかくす」
   const toggle = $('toggleAnswers');
@@ -753,20 +750,10 @@
       if (!S.lookedNow) S.recalled.add(it.id);
       S.pending.push({ id: it.id, looked: S.lookedNow, t: Date.now() });
     }
-    if (EN && prefs.speak) speak(it.ans);
     $('term').textContent = it.term; $('term').hidden = it.term === it.ans;
     nextQuestion(false);
   }
 
-  function speak(word) {
-    try {
-      if (!('speechSynthesis' in window)) return;
-      speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(word);
-      u.lang = 'en-US'; u.rate = 0.9;
-      speechSynthesis.speak(u);
-    } catch (e) { /* 読み上げ非対応 */ }
-  }
 
   function esc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]); }
 
@@ -1006,7 +993,6 @@
     commitProgress();
     S.running = false;
     clearTimeout(S.timer);
-    if (EN && prefs.speak) window.speechSynthesis?.cancel();
     prefs.flow = S.hide ? 'test' : 'auto';
     syncChips();
     show('home');

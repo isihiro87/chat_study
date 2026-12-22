@@ -504,6 +504,8 @@ function clearSelection(){
 }
 function chooseUnit(id,button){
   if(window.typingStudyOnly) return startGame(id);
+  // 選んである単元をもう一度押したら、そのままスタート画面へ
+  if(button.getAttribute('aria-pressed')==='true') return startGame(id);
   clearSelection();
   const selected=resolveSubject(id), bar=$('quickStartBtn');
   button.setAttribute('aria-pressed','true');
@@ -1756,12 +1758,14 @@ function setStudyRoute(id){
   link.href=target.href;
   link.textContent='この単元の用語一覧を開く';
   guide.append(link);
-  fetch(target).then(r=>{
-    if(!r.ok) throw Error(r.status);
-    return r.text();
-  }).then(html=>{
+  // 「/単元/」で単元ページが返らないサーバー（手元の確認用など）では index.html をつけて取り直す
+  const getPage=u=>fetch(u).then(r=>{ if(!r.ok) throw Error(r.status); return r.text(); })
+    .then(html=>new DOMParser().parseFromString(html,'text/html'));
+  getPage(target).then(doc=>{
+    if(doc.getElementById('guide') || target.pathname.endsWith('index.html')) return doc;
+    return getPage(new URL('index.html',target));
+  }).then(doc=>{
     if(version!==routeVersion) return;
-    const doc=new DOMParser().parseFromString(html,'text/html');
     const content=doc.getElementById('guide');
     if(content?.dataset.unit!==unit) return;
     guide.replaceChildren(...content.childNodes);

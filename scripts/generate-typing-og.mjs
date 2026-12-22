@@ -93,7 +93,7 @@ const pages = [
     foot: 'ぜんぶ無料・登録なし ／ 中学の勉強を、ローマ字で打って覚えよう',
   },
   { file: 'kenchou', art: 'kenchou', title: '県庁所在地タイピング', lead: '47都道府県の県庁所在地を打って覚える', sample: async () => qa('愛媛県の県庁所在地は？', '松山市', 'matsuyama'), foot: FOOT },
-  { file: 'eitango', art: 'eitango', title: '中学英単語タイピング', lead: '中1〜中3の英単語1,031語・発音つき', sample: async () => qa('「美しい」を英語で', 'beautiful', '', 320), foot: FOOT },
+  { file: 'eitango', art: 'eitango', title: '中学英単語タイピング', lead: '中1〜中3の英単語1,031語のつづりを打つ', sample: async () => qa('「美しい」を英語で', 'beautiful', '', 320), foot: FOOT },
   {
     file: 'kokki', art: 'kokki', title: '国旗タイピング', lead: '世界197か国の国旗を見て国名を打つ',
     sample: async () => {

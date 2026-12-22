@@ -385,15 +385,10 @@ body:has(#play.active:not(.ready)) #guide{display:none}
 #toggleAnswers[aria-pressed=true]{background:var(--accent-d);border-color:var(--accent-d);color:white}
 #toggleAnswers{width:10em;padding-inline:8px}
 #guide .term-question{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;text-align:left;cursor:pointer;font:inherit;font-size:15px;padding:13px 16px;color:var(--ink);font-weight:700;border:0;background:none}
-#guide .term-question::after{content:'答えを見る';width:6em;text-align:right;font-size:12px;color:var(--accent-d);flex:none}
-#guide .term-question[aria-expanded=true]::after{content:'かくす'}
 #guide .term-question:focus-visible{outline:2px solid var(--accent-d);outline-offset:-3px;border-radius:8px}
 #guide .term-answer{cursor:pointer}
-#guide .term-answer[aria-hidden=true]>*{
-  color:transparent!important;user-select:none;forced-color-adjust:none;
-  background:#e0eafb radial-gradient(circle,#7897c2 2.6px,transparent 3px) left center / 12px 1lh round round;
-  border-radius:6px;
-}
+/* かくしている答えは何も出さない（高さはそのまま＝押しても一覧がずれない） */
+#guide .term-answer[aria-hidden=true]>*{visibility:hidden;user-select:none}
 #guide .term-answer{display:flex;gap:6px 14px;align-items:center;flex-wrap:wrap;padding:0 16px 13px}
 #guide .term-answer b{font-size:17px;color:#143f86}
 .tr.tier-2,.tr.tier-3{display:block;background-size:500% 400%;background-repeat:no-repeat}

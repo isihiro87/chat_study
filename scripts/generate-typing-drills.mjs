@@ -264,7 +264,6 @@ ${NAV.map(([k, href, label]) => `  <a class="subject-tab" href="${href}"${k === 
       <img src="/typing/art/haru-joy.webp" alt="" width="84" height="90">
       <span>スタート<small>Enter でもOK</small></span>
     </button>
-    ${speak ? '<div class="opts"><button type="button" class="chip" id="speakBtn" aria-pressed="true">🔊 発音あり</button></div>' : ''}
   </section>
   <p class="touch-note">スマホでは「答えをかくす」で復習できます。タイピングはパソコンで遊んでね。</p>
   <div class="panel choice-panel">
@@ -335,7 +334,7 @@ ${nav === 'kokki' ? '    <img class="ask-flag" id="askFlag" alt="" width="240" h
 <script src="/typing/ranking.js?v=5"></script>
 <script src="/typing/device.js"></script>
 <script src="/typing/romaji.js"></script>
-<script src="/typing/drill.js?v=29"></script>
+<script src="/typing/drill.js?v=30"></script>
 </body>
 </html>
 `;
@@ -537,15 +536,15 @@ for (const g of GRADES) {
   write(path, page({
     path, nav: 'eitango',
     title: `${g.name}英単語タイピング｜${g.name}で習う英単語${g.items.length}語をスペルで覚える`,
-    description: `${g.name}の英単語${g.items.length}語を、日本語の意味を見てスペルで打つ無料タイピングゲーム。答えをかくすと文字数だけが見えるので、つづりを思い出す練習になります。発音の読み上げつき・一覧つき・登録不要。`,
+    description: `${g.name}の英単語${g.items.length}語を、日本語の意味を見てスペルで打つ無料タイピングゲーム。答えをかくすと文字数だけが見えるので、つづりを思い出す練習になります。一覧つき・登録不要。`,
     h1: `${g.name}英単語タイピング`, catch: `意味を見て、英語のつづりを打とう（${g.items.length}語）`,
     crumbs: [['中学英単語タイピング', SITE + '/typing/eitango/'], [`${g.name}英単語タイピング`, SITE + path]],
     data: courses.find(c => c.grade === g.slug),
     speak: true,
     listHtml: tables.join('\n'),
     about: aboutPanel(`${g.name}英単語タイピングについて`, `    <p>${g.name}の英語で習う単語・熟語${g.items.length}語を、${g.lessons.length}の単元に分けてあります。単元は「${g.lessons.slice(0, 3).map((l) => esc(l.name)).join('」「')}」など。授業で習ったところを選んで練習しましょう。</p>
-    <p>日本語の意味を見て、英語のつづりを打ちます。「見て打つ」のあと、同じ問題で「かくして打つ」に挑戦できるので、<b>読めるだけでなく書ける</b>ようになります。打ち終わると発音が流れるので、つづりと音をいっしょに覚えられます。</p>`, '/typing/eitango/'),
-    faq: [['大文字と小文字は区別しますか？', 'しません。New Zealand なども、すべて小文字で打ってOKです。'], ['発音を消せますか？', 'はい。「発音あり」のボタンを押すと、発音なしにできます。'], ...FAQ_COMMON],
+    <p>日本語の意味を見て、英語のつづりを打ちます。「見て打つ」のあと、同じ問題で「かくして打つ」に挑戦できるので、<b>読めるだけでなく書ける</b>ようになります。</p>`, '/typing/eitango/'),
+    faq: [['大文字と小文字は区別しますか？', 'しません。New Zealand なども、すべて小文字で打ってOKです。'], ...FAQ_COMMON],
   }));
 }
 
@@ -554,7 +553,7 @@ for (const g of GRADES) {
   write('/typing/eitango/', page({
     path: '/typing/eitango/', nav: 'eitango',
     title: `中学英単語タイピング｜中1〜中3の英単語${totalWords.toLocaleString()}語をスペルで覚える無料ゲーム`,
-    description: `中学で習う英単語${totalWords.toLocaleString()}語を、日本語の意味を見てスペルで打つ無料タイピングゲーム。学年別・単元別に練習でき、答えをかくすと文字数だけが見えます。発音の読み上げつき・登録不要。`,
+    description: `中学で習う英単語${totalWords.toLocaleString()}語を、日本語の意味を見てスペルで打つ無料タイピングゲーム。学年別・単元別に練習でき、答えをかくすと文字数だけが見えます。登録不要。`,
     h1: '中学英単語タイピング', catch: `意味を見て、英語のつづりを打とう（中1〜中3・${totalWords.toLocaleString()}語）`,
     crumbs: [['中学英単語タイピング', SITE + '/typing/eitango/']],
     data: { courses },
@@ -579,7 +578,7 @@ for (const g of GRADES) {
   const description = `中学の勉強をローマ字で打って覚える無料タイピングゲームの一覧です。歴史の用語1,158問、中学英単語${totalWords.toLocaleString()}語、47都道府県の県庁所在地、世界${flagItems.length}か国の国旗、日本地図・世界地図。登録不要で、すぐに遊べます。`;
   const GAMES = [
     { href: '/typing/', img: 'rekishi', name: '歴史タイピング', count: '1,158問', text: '中学歴史の用語を時代順に。縄文から現代まで20単元。', subs: [['/typing/jomon-yayoi-kofun/', '縄文・弥生'], ['/typing/edo/', '江戸'], ['/typing/meiji/', '明治'], ['/typing/jinbutsu/', '歴史人物']] },
-    { href: '/typing/eitango/', img: 'eitango', name: '英単語タイピング', count: `${totalWords.toLocaleString()}語`, text: '意味を見てつづりを打つ。発音つき。', subs: GRADES.map((g) => [`/typing/eitango/${g.slug}/`, g.name]) },
+    { href: '/typing/eitango/', img: 'eitango', name: '英単語タイピング', count: `${totalWords.toLocaleString()}語`, text: '意味を見てつづりを打つ。', subs: GRADES.map((g) => [`/typing/eitango/${g.slug}/`, g.name]) },
     { href: '/typing/kenchou/', img: 'kenchou', name: '県庁所在地タイピング', count: '47都道府県', text: '都道府県から県庁所在地を打つ。地方ごとに練習。', subs: [] },
     { href: '/typing/kokki/', img: 'kokki', name: '国旗タイピング', count: `${flagItems.length}か国`, text: '国旗を見て国名を打つ。国旗ずかんつき。', subs: [] },
     { href: '/typing/chizu/nihon/', img: 'chizu', name: '日本地図タイピング', count: '47都道府県', text: '地図で色のついた都道府県を打つ。', subs: [] },

@@ -144,7 +144,7 @@ ${GA}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="study.css?v=8"><link rel="stylesheet" href="selection.css">
+<link rel="stylesheet" href="study.css?v=9"><link rel="stylesheet" href="selection.css">
 </head>
 <body>
 <div id="shell"></div>
@@ -171,7 +171,7 @@ ${scripts}
 ` };
 }
 
-const scripts = '<script src="device.js"></script><script src="shell.js"></script><script src="data-history.js"></script><script src="ranking-config.js"></script><script src="ranking.js?v=5"></script><script src="study.js?v=13"></script>';
+const scripts = '<script src="device.js"></script><script src="shell.js"></script><script src="data-history.js"></script><script src="ranking-config.js"></script><script src="ranking.js?v=5"></script><script src="study.js?v=15"></script>';
 const built = PAGES.map((page) => {
   const r = render(page);
   mkdirSync(resolve(TYPING, page.slug), { recursive: true });
@@ -184,10 +184,9 @@ const routes = JSON.stringify(PAGES.map(({id, slug}) => [id, slug]));
 const routeTag = /<script type="application\/json" id="unitRoutes">.*?<\/script>/;
 if (!routeTag.test(indexHtml)) throw Error('unitRoutes がありません');
 indexHtml = indexHtml.replace(routeTag, `<script type="application/json" id="unitRoutes">${routes}</script>`);
-// トップ下部の「時代別の用語一覧」リンク（内部リンク。検索エンジンが単元ページを見つけやすくする）
+// トップ下部の「時代別の用語一覧」リンク。2026-12-22 に枠ごと削除（目印があるときだけ書き換える）
 const eraLinks = /<!-- @era-links-start -->[\s\S]*?<!-- @era-links-end -->/;
-if (!eraLinks.test(indexHtml)) throw Error('index.html に @era-links の目印がありません');
-indexHtml = indexHtml.replace(eraLinks, `<!-- @era-links-start -->\n${built.map((b) => `        <li><a href="${b.page.slug}/">${b.page.h}<small>${b.count}問</small></a></li>`).join('\n')}\n        <!-- @era-links-end -->`);
+if (eraLinks.test(indexHtml)) indexHtml = indexHtml.replace(eraLinks, `<!-- @era-links-start -->\n${built.map((b) => `        <li><a href="${b.page.slug}/">${b.page.h}<small>${b.count}問</small></a></li>`).join('\n')}\n        <!-- @era-links-end -->`);
 writeFileSync(indexPath, indexHtml);
 
 // 単元の用語一覧は静的HTML。共通の操作画面は全ページで同じものを読み込む。
@@ -206,7 +205,7 @@ for (const [slug, title] of Object.entries({records:'学習記録',random:'ラ�
 <title>${title}｜中学歴史タイピング</title>
 <meta name="robots" content="noindex,follow">
 <link rel="canonical" href="${BASE}">
-<link rel="stylesheet" href="study.css?v=8"><link rel="stylesheet" href="selection.css"><link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="study.css?v=9"><link rel="stylesheet" href="selection.css"><link rel="icon" href="favicon.svg">
 </head><body><div id="shell"></div><main id="guide" hidden></main>
 ${scripts}
 </body></html>
