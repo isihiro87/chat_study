@@ -335,7 +335,7 @@ ${nav === 'kokki' ? '    <img class="ask-flag" id="askFlag" alt="" width="240" h
 <script src="/typing/ranking.js?v=5"></script>
 <script src="/typing/device.js"></script>
 <script src="/typing/romaji.js"></script>
-<script src="/typing/drill.js?v=31"></script>
+<script src="/typing/drill.js?v=32"></script>
 </body>
 </html>
 `;

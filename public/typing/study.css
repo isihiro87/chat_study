@@ -552,3 +552,7 @@ body:has(#play.active:not(.ready)) #openRecordsBtn{display:none}
 /* 時代タブごとのカードのまとまり（並びは #subjectGrid のグリッドのまま） */
 .period-group{display:contents}
 .period-group[hidden]{display:none}
+/* 全範囲は、その時代のパートを全部クリアしてから */
+.part.is-locked,#partChoices button:disabled{cursor:not-allowed;color:#8a97ab;background:#f3f5f8}
+.part.is-locked:hover{border-color:var(--line)}
+#partChoices button:disabled:hover{background:#f3f5f8}

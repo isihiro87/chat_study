@@ -144,7 +144,7 @@ ${GA}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="study.css?v=12"><link rel="stylesheet" href="selection.css">
+<link rel="stylesheet" href="study.css?v=13"><link rel="stylesheet" href="selection.css">
 </head>
 <body>
 <div id="shell"></div>
@@ -179,7 +179,7 @@ function otherUnits(page) {
     : `<li><a href="/typing/${p.slug}/">${esc(p.h)}</a></li>`).join('');
   return `<nav class="other-units" aria-label="ほかの時代の用語一覧"><span class="ou-label">ほかの時代：</span><ul>${items}</ul></nav>`;
 }
-const scripts = '<script src="device.js"></script><script src="shell.js"></script><script src="data-history.js"></script><script src="ranking-config.js"></script><script src="ranking.js?v=5"></script><script src="study.js?v=17"></script>';
+const scripts = '<script src="device.js"></script><script src="shell.js"></script><script src="data-history.js"></script><script src="ranking-config.js"></script><script src="ranking.js?v=5"></script><script src="study.js?v=19"></script>';
 const built = PAGES.map((page) => {
   const r = render(page);
   mkdirSync(resolve(TYPING, page.slug), { recursive: true });
@@ -213,7 +213,7 @@ for (const [slug, title] of Object.entries({records:'学習記録',random:'ラ�
 <title>${title}｜中学歴史タイピング</title>
 <meta name="robots" content="noindex,follow">
 <link rel="canonical" href="${BASE}">
-<link rel="stylesheet" href="study.css?v=12"><link rel="stylesheet" href="selection.css"><link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="study.css?v=13"><link rel="stylesheet" href="selection.css"><link rel="icon" href="favicon.svg">
 </head><body><div id="shell"></div><main id="guide" hidden></main>
 ${scripts}
 </body></html>

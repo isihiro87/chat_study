@@ -957,7 +957,7 @@
     $('againBtn').focus();
   }
 
-  function quit() { if (S.counting) { stopCountdown(); S.committed = true; } if (S.running) commitProgress(); S.running = false; clearTimeout(S.timer); setId = null; renderSets(); updateStartLabel(); renderTiles(); show('home'); }
+  function quit() { if (S.counting) { stopCountdown(); S.committed = true; } if (S.running) commitProgress(); S.running = false; clearTimeout(S.timer); renderSets(); updateStartLabel(); renderTiles(); show('home'); if (setId) prepare(); } // やめたら、えらんでいた範囲のスタート画面へ
 
   /* ---------- キー入力 ---------- */
   const CODE_CHAR = { Minus: '-', Period: '.', Quote: "'", Space: ' ' };
