@@ -13,6 +13,9 @@ export default defineConfig({
       registerType: 'autoUpdate',
       workbox: {
         globPatterns: ['**/*.{js,css,html,ico,svg,webp,woff,woff2}'],
+        // /typing（タイプでスタディ）と /mubista はSWで先読み保存しない。保存すると公開しても
+        // 一度来た人には古いページが出続ける（2026-12-22 に /typing で数日前の版が出ていた）
+        globIgnores: ['**/node_modules/**/*', 'typing/**', 'mubista/**'],
         // 静的同梱した /typing（外部タイピングアプリ）と、/mubista（Firebase Hosting へ
         // プロキシする外部の授業動画アプリ「ムビスタ」）はSWのSPAフォールバックで奪わない
         navigateFallbackDenylist: [/^\/typing\//, /^\/mubista\//],
