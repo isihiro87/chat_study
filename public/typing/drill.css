@@ -55,7 +55,7 @@ a{color:var(--accent-d);}
 .touch-note{display:none; margin:10px 0 0; padding:10px 12px; border-radius:12px; background:var(--accent-soft); color:var(--accent-d); font-size:13px; font-weight:700;}
 .study-only .touch-note{display:block;}
 .study-only :is(#startBtn,.opts,#gradeReview,.flow-switch,#readyFlow){display:none}
-.study-only .panel:has(#tiles){display:none}
+.study-only .panel:has(#tiles,#flagBook,#mapBook){display:none}
 
 /* セット */
 .set-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:8px;}
@@ -164,13 +164,15 @@ a{color:var(--accent-d);}
 body::before{content:''; position:fixed; inset:0; z-index:-1; background:var(--bg) center bottom/100% 100% no-repeat;}
 body.subj-kenchou::before{background-color:#c3e7fc; background-image:url(/typing/art/bg-kenchou.webp);}
 body.subj-eitango::before{background-color:#bae5fc; background-image:url(/typing/art/bg-eitango.webp);}
+body.subj-chizu::before{background-color:#b9e3fb; background-image:url(/typing/art/bg-kokki.webp);}
+body.subj-kokki::before{background-color:#b9e3fb; background-image:url(/typing/art/bg-kokki.webp);}
 @media(max-aspect-ratio:6/5){body::before{background-size:auto 100%;}}
 
 
 /* 範囲選択とスタート画面 */
 [hidden],.study-only #prepareBtn{display:none!important}
 [data-screen="ready"] #home>:is(.logo,.grades,#prepareBtn,.touch-note,.map-panel,.faq,.about),
-[data-screen="ready"].subj-kenchou #home>.choice-panel,
+[data-screen="ready"]:is(.subj-kenchou,.subj-kokki,.subj-chizu) #home>.choice-panel,
 [data-screen="ready"] .choice-panel>:is(h2,#gradeProgress,.grades),
 [data-screen="ready"] .lesson-menu,
 body:not([data-screen="ready"]) .lesson-preview,[data-screen="ready"] #home>.choice-panel{display:none}
@@ -246,3 +248,74 @@ body:not([data-screen="ready"]) .lesson-preview,[data-screen="ready"] #home>.cho
 #play .topbar .nm{flex:1;text-align:center}
 #play .topbar .btn{flex:none}
 .set-grid .set.on{box-shadow:0 3px 0 #1f5fd0}
+
+/* 国旗 */
+/* 国旗は本当の縦横比のまま。わくは四角で囲まず、形に沿った影で縁どる（ネパールは四角でないため） */
+.ask-flag{display:block;max-width:70vw;height:auto;margin:0 auto 12px;filter:drop-shadow(0 0 1px #1c3a5c88) drop-shadow(0 2px 4px #1c4d8a30)}
+img.flag{vertical-align:middle;filter:drop-shadow(0 0 1px #1c3a5c88)}
+.terms.flags td:first-child{width:72px;text-align:center}
+.terms.flags td.a{vertical-align:middle}
+#reviewList .rv-ask img.flag{margin-right:4px}
+#flagBook{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:8px;background:#edf8ff;border-radius:16px;padding:12px;margin:12px 0}
+.book-flag{display:grid;place-items:center;height:46px;padding:4px;border-radius:8px;background:#fff;box-shadow:0 0 0 2px #d6e4f0}
+.book-flag img{display:block;max-width:100%;height:auto;filter:drop-shadow(0 0 1px #1c3a5c88)}
+.book-flag[data-level="0"] img{filter:grayscale(1) drop-shadow(0 0 1px #1c3a5c88);opacity:.28}
+.book-flag[data-level="1"]{box-shadow:0 0 0 2px #57d3c6}
+.book-flag[data-level="2"]{box-shadow:0 0 0 3px #1fa89a}
+.book-flag[data-level="3"]{box-shadow:0 0 0 3px #127eb2}
+.book-flag[data-level="4"]{box-shadow:0 0 0 3px #254ebc;background:#fff6d6}
+.flag-panel .map-key span:before{background:#fff;box-shadow:0 0 0 2px #d6e4f0}
+.flag-panel .map-key span:nth-child(2):before{background:#fff;box-shadow:0 0 0 2px #57d3c6}
+.flag-panel .map-key span:nth-child(3):before{background:#fff;box-shadow:0 0 0 2px #1fa89a}
+.flag-panel .map-key span:nth-child(4):before{background:#fff;box-shadow:0 0 0 2px #127eb2}
+.flag-panel .map-key span:nth-child(5):before{box-shadow:0 0 0 2px #254ebc;background:#fff6d6}
+@media(max-width:560px){#flagBook{grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;padding:8px}}
+
+/* 地図 */
+.map-switch{display:flex;gap:8px;margin:0 0 14px}
+.map-switch a{flex:1;display:grid;gap:2px;justify-items:center;padding:10px;border-radius:14px;border:2px solid var(--line);background:#fff;color:inherit;text-decoration:none;font-weight:800}
+.map-switch a small{font-weight:600;color:var(--sub);font-size:12px}
+.map-switch a[aria-current="page"]{border-color:var(--accent);background:#fff6e0}
+.ask-map,.book-map{border-radius:14px;overflow:hidden}
+.ask-map .sea,.book-map .sea{fill:#cfe9fb}
+.ask-map{margin:0 auto 12px;max-width:640px}
+.ask-map svg{display:block;width:100%;height:min(44vh,400px)}
+.book-map svg{display:block;width:100%;height:auto}
+.ask-map svg,.book-map svg{border-radius:14px}
+.ask-map path,.book-map path{fill:#f3f6f9;stroke:#8aa0b8;stroke-width:.8;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.ask-map path.on{fill:#f59e0b;stroke:#9a4a06;stroke-width:1.6}
+.ask-map .mark{fill:none;stroke:#ef5b5b;stroke-width:3;vector-effect:non-scaling-stroke}
+#mapBook{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin:12px 0}
+.book-map path:not([data-level]){fill:#dde4ec}
+.book-map path[data-level="0"]{fill:#fff}
+.book-map path[data-level="1"]{fill:#b1f2de}
+.book-map path[data-level="2"]{fill:#57d3c6}
+.book-map path[data-level="3"]{fill:#127eb2}
+.book-map path[data-level="4"]{fill:#254ebc}
+.subj-chizu #mapBook:has(>:only-child){grid-template-columns:1fr}
+.subj-chizu .book-map[data-view="nihon"]{max-width:520px;width:100%;margin:0 auto}
+
+/* タイピングのトップ（/typing/top/・各ゲームへの入口）。1画面になるべく多く並べる */
+body.subj-top::before{background-color:#ccebfd; background-image:url(/typing/art/bg-keys.webp);}
+.top-wrap{max-width:1120px}
+.subj-top .logo{margin:10px 0 0}
+.game-grid{list-style:none; margin:14px 0 0; padding:0; display:grid; grid-template-columns:repeat(6,1fr); gap:10px;}
+@media(max-width:960px){.game-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:600px){.game-grid{grid-template-columns:repeat(2,1fr)}}
+.game-card{display:flex; flex-direction:column; background:var(--panel); border:2px solid var(--line); border-radius:var(--radius); box-shadow:0 8px 22px rgba(33,50,78,.06); overflow:hidden; transition:border-color .15s, transform .15s;}
+.game-card:hover{border-color:var(--accent); transform:translateY(-2px);}
+.game-main{display:flex; flex-direction:column; align-items:center; text-align:center; gap:6px; padding:12px 10px 8px; color:inherit; text-decoration:none; flex:1;}
+.game-main img{width:72px; height:72px; flex:none; border-radius:16px;}
+.game-text{display:grid; gap:4px; justify-items:center;}
+.game-text strong{font-size:15px; font-weight:800; color:#1653b3; line-height:1.3;}
+.game-count{white-space:nowrap; font-size:11px; font-weight:800; color:#7a4a00; background:#fff1d0; border-radius:999px; padding:1px 9px;}
+.game-desc{font-size:12px; line-height:1.6; color:#405372;}
+.game-subs{display:flex; flex-wrap:wrap; justify-content:center; gap:4px; padding:0 8px 10px;}
+.game-subs a{font-size:12px; font-weight:700; padding:2px 8px; border:2px solid var(--line); border-radius:9px; background:var(--panel2); text-decoration:none;}
+.game-subs a:hover{border-color:var(--accent);}
+@media(max-width:520px){.game-desc{display:none}}
+
+/* 世界地図の小さい国: 地図全体＋すみの拡大図（drill.js showAskMap） */
+.ask-map .zoom-box{fill:none;stroke:#ef5b5b;stroke-width:2.5;vector-effect:non-scaling-stroke}
+.ask-map .inset-frame{fill:#cfe9fb;stroke:#ef5b5b;stroke-width:2.5;vector-effect:non-scaling-stroke}
+.ask-map .inset-label{font-size:30px;font-weight:800;fill:#b23b3b;paint-order:stroke;stroke:#fff;stroke-width:5px}

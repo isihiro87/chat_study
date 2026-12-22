@@ -1112,7 +1112,7 @@ $('revealBtn').addEventListener('click', revealAnswer);
 document.addEventListener('visibilitychange', ()=>{ if(document.hidden) pauseStudy(); });
 $('siteHeader').addEventListener('click',e=>{
   if(!e.target.closest('a') || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-  if(e.target.closest('.subject-tab:not([aria-current])')) return;   // 県庁所在地・英単語へはふつうにページ移動する
+  if(e.target.closest('.subject-tab:not([aria-current]),.brand')) return;   // ほかの教科・トップ（ゲーム一覧）へはふつうにページ移動する
   e.preventDefault();
   goHome();
 });

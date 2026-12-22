@@ -171,7 +171,7 @@ ${scripts}
 ` };
 }
 
-const scripts = '<script src="device.js"></script><script src="shell.js"></script><script src="data-history.js"></script><script src="ranking-config.js"></script><script src="ranking.js?v=5"></script><script src="study.js?v=5"></script>';
+const scripts = '<script src="device.js"></script><script src="shell.js"></script><script src="data-history.js"></script><script src="ranking-config.js"></script><script src="ranking.js?v=5"></script><script src="study.js?v=6"></script>';
 const built = PAGES.map((page) => {
   const r = render(page);
   mkdirSync(resolve(TYPING, page.slug), { recursive: true });

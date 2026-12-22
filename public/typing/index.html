@@ -64,10 +64,12 @@
 <script>const base=document.createElement("base");base.href=new URL("./",location.href);document.head.append(base);</script>
 <header id="siteHeader">
   <nav aria-label="メインメニュー">
-    <a href="./" class="brand" aria-label="歴史タイピング（タイプでスタディ）のトップへ"><img src="favicon.svg" width="32" height="32" alt=""><span class="brand-copy">歴史タイピング<small>タイプでスタディ</small></span></a>
+    <a href="/typing/top/" class="brand" aria-label="タイプでスタディのトップ（ゲーム一覧）へ"><img src="favicon.svg" width="32" height="32" alt=""><span class="brand-copy">歴史タイピング<small>タイプでスタディ</small></span></a>
     <a class="subject-tab" href="/typing/" aria-current="page">歴史</a>
     <a class="subject-tab" href="/typing/kenchou/">県庁所在地</a>
     <a class="subject-tab" href="/typing/eitango/">英単語</a>
+    <a class="subject-tab" href="/typing/kokki/">国旗</a>
+    <a class="subject-tab" href="/typing/chizu/">地図</a>
     <button class="btn ghost" id="openRecordsBtn">📊 きろく</button>
     <a class="home-link" href="./"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M2 11 12 2l10 9M5 9v12h5v-7h4v7h5V9"/></svg>ホーム</a>
   </nav>
@@ -160,6 +162,10 @@
       <ul class="era-links other">
         <li><a href="/typing/kenchou/">県庁所在地タイピング<small>47都道府県</small></a></li>
         <li><a href="/typing/eitango/">中学英単語タイピング<small>中1〜中3</small></a></li>
+        <li><a href="/typing/kokki/">国旗タイピング<small>世界の79か国</small></a></li>
+        <li><a href="/typing/chizu/">日本地図タイピング<small>47都道府県の場所</small></a></li>
+        <li><a href="/typing/chizu/sekai/">世界地図タイピング<small>79か国の場所</small></a></li>
+        <li><a href="/typing/top/">タイピングゲーム一覧<small>すべてのゲーム</small></a></li>
       </ul>
     </section>
 
@@ -394,6 +400,6 @@
 <script src="ranking-config.js"></script>
 <script src="device.js"></script>
 <script src="ranking.js?v=5"></script>
-<script src="study.js?v=5"></script>
+<script src="study.js?v=6"></script>
 </body>
 </html>

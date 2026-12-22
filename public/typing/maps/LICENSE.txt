@@ -1,0 +1,3 @@
+地図は Natural Earth ( https://www.naturalearthdata.com/ ) のデータから作っています（パブリックドメイン）。
+世界地図は world-atlas ( https://github.com/topojson/world-atlas ) を通して使っています。
+日本の教科書にあわせ、北方領土は日本、クリミアはウクライナとして描いています。

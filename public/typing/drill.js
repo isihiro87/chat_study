@@ -1,5 +1,5 @@
 /*
- * タイプでスタディ — 歴史以外のタイピング（県庁所在地・英単語）共通のゲーム
+ * タイプでスタディ — 歴史以外のタイピング（県庁所在地・英単語・国旗・地図）共通のゲーム
  * ページの <script type="application/json" id="drillData"> を読んで動く。
  * ローマ字の判定は romaji.js（study.js から生成）を使う。歴史の study.js とは独立。
  */
@@ -36,6 +36,7 @@
   const EN = D.mode === 'en';
   const records = () => (store.s[D.subject] ||= {});
   const save = () => { try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (e) { /* 容量不足などは無視 */ } };
+  const TITLE = D.title || '県庁所在地';   // ランキングや見出しに出す教科名
   const isCleared = (id) => records()[id]?.c > 0 || (EN && store.s.eitango?.[id]?.c > 0);
 
   const prefs = Object.assign({ count: 10, flow: 'auto', speak: true }, store.p);
@@ -168,7 +169,122 @@
     [0,46,45],
     [47],
   ];
+  // 国旗は国ごとに縦横比がちがう（日本 3:2・スイス 1:1・カタール 28:11）。高さ h・幅 w の枠に、比率を保って収める
+  function flagSize(img, it, h, w) {
+    const ratio = it.ratio || 1.5;
+    const height = Math.min(h, w / ratio);
+    img.width = Math.round(height * ratio); img.height = Math.round(height);
+  }
+
+  // 国旗ずかん: 全部の国旗を並べ、見ずに打てた回数でわくを濃くする
+  function renderBook() {
+    const box = $('flagBook');
+    box.replaceChildren();
+    for (const it of D.items) {
+      const count = records()[it.id]?.c || 0;
+      const card = document.createElement('span');
+      card.className = 'book-flag';
+      card.dataset.level = count >= 5 ? 4 : Math.min(count, 3);
+      const img = document.createElement('img');
+      img.src = '/typing/flags/' + it.flag + '.svg'; img.alt = ''; img.loading = 'lazy'; flagSize(img, it, 34, 50);
+      card.append(img);
+      card.title = count ? it.term + ' ・ 見ずに打てた ' + count + '回' : '？？？';
+      card.setAttribute('aria-label', card.title);
+      box.appendChild(card);
+    }
+    const scores = $('regionScores');
+    scores.replaceChildren();
+    for (const g of D.groups) {
+      const n = g.items.filter(i => isCleared(D.items[i].id)).length;
+      const label = document.createElement('span');
+      label.textContent = g.name + (n === g.items.length ? ' ★コンプリート！' : ' ' + n + '/' + g.items.length);
+      scores.appendChild(label);
+    }
+    $('tileCount').textContent = D.items.filter(it => isCleared(it.id)).length + '/' + D.items.length;
+  }
+
+  /* ---------- 地図（地図タイピング） ---------- */
+  // 地図は public/typing/maps/{view}.svg。場所は <path data-id="…">。一度読んだら使い回す
+  const mapCache = {};
+  const mapSvg = (view) => (mapCache[view] ||= fetch('/typing/maps/' + view + '.svg?v=' + (D.mapVersion || '')).then((res) => (res.ok ? res.text() : Promise.reject(new Error(res.status)))));
+  const levelOf = (id) => { const c = records()[id]?.c || 0; return c >= 5 ? 4 : Math.min(c, 3); };
+  let mapToken = 0;
+  function showAskMap(it) {
+    const box = $('askMap');
+    if (!box) return;
+    const token = ++mapToken;
+    mapSvg(it.view).then((text) => {
+      if (token !== mapToken) return;   // 次の問題に進んでいたら描かない
+      if (box.dataset.view !== it.view) { box.innerHTML = text; box.dataset.view = it.view; }
+      const svg = box.querySelector('svg');
+      svg.querySelector('.on')?.classList.remove('on');
+      svg.querySelector('.mark')?.remove();
+      const path = svg.querySelector('[data-id="' + it.map + '"]');
+      path.classList.add('on');
+      path.parentNode.appendChild(path);   // となりの国の線に隠れないよう、いちばん上に描く
+      const view = D.views[it.view], [cx, cy, r] = view.marks[it.map];
+      svg.querySelector('.inset')?.remove();
+      svg.querySelector('.zoom-box')?.remove();
+      const NS = 'http://www.w3.org/2000/svg';
+      const el = (name, attrs, parent) => { const e = document.createElementNS(NS, name); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
+      if (view.zoom) {   // 日本地図は、答えのまわりを大きく見せる
+        const [zw, zh] = view.zoom;
+        const x = Math.max(0, Math.min(view.w - zw, cx - zw / 2)), y = Math.max(0, Math.min(view.h - zh, cy - zh / 2));
+        svg.setAttribute('viewBox', x + ' ' + y + ' ' + zw + ' ' + zh);
+        return;
+      }
+      svg.setAttribute('viewBox', '0 0 ' + view.w + ' ' + view.h);
+      if (!r) return;
+      // 小さい国: 地図全体はそのまま（どのあたりかがわかるように）、すみに教科書のような「拡大図」を出す。
+      // 地図には、拡大した範囲を四角で示す。拡大図は答えと反対側のすみに置いて、答えを隠さない
+      const AREA = 0.1, INSET = 0.4;   // 拡大する範囲（地図の幅に対する割合）と、拡大図の大きさ
+      const zw = view.w * AREA, zh = view.h * AREA;
+      const zx = Math.max(0, Math.min(view.w - zw, cx - zw / 2)), zy = Math.max(0, Math.min(view.h - zh, cy - zh / 2));
+      el('rect', { class: 'zoom-box', x: zx, y: zy, width: zw, height: zh }, svg);
+      const iw = view.w * INSET, ih = view.h * INSET, pad = view.w * 0.015;
+      const ix = cx > view.w / 2 ? pad : view.w - iw - pad, iy = cy > view.h / 2 ? pad : view.h - ih - pad;
+      const inset = el('g', { class: 'inset' }, svg);
+      el('rect', { class: 'inset-frame', x: ix, y: iy, width: iw, height: ih }, inset);
+      const inner = el('svg', { x: ix, y: iy, width: iw, height: ih, viewBox: zx + ' ' + zy + ' ' + zw + ' ' + zh }, inset);
+      el('rect', { class: 'sea', x: zx, y: zy, width: zw, height: zh }, inner);
+      inner.appendChild(svg.querySelector('.land').cloneNode(true));
+      el('circle', { class: 'mark', cx, cy, r: Math.max(zw * 0.08, 4) }, inner);
+      el('text', { class: 'inset-label', x: ix + iw * 0.04, y: iy + ih * 0.12 }, inset).textContent = '拡大図';
+    }).catch(() => { if (token === mapToken) box.textContent = '地図を読みこめませんでした。ページを開きなおしてください。'; });
+  }
+
+  // 白地図: 見ずに打てた場所を、打てた回数で濃くぬる
+  function renderMapBook() {
+    const box = $('mapBook');
+    const paint = () => {
+      for (const it of D.items) {
+        const path = box.querySelector('.book-map[data-view="' + it.view + '"] [data-id="' + it.map + '"]');
+        if (path) path.dataset.level = levelOf(it.id);
+      }
+    };
+    if (!box.children.length) {
+      for (const view of Object.keys(D.views)) {
+        const fig = document.createElement('div');
+        fig.className = 'book-map'; fig.dataset.view = view;
+        box.appendChild(fig);
+        mapSvg(view).then((text) => { fig.innerHTML = text; paint(); }).catch(() => { fig.textContent = '地図を読みこめませんでした'; });
+      }
+    }
+    paint();
+    const scores = $('regionScores');
+    scores.replaceChildren();
+    for (const g of D.groups) {
+      const n = g.items.filter(i => isCleared(D.items[i].id)).length;
+      const label = document.createElement('span');
+      label.textContent = g.name + (n === g.items.length ? ' ★制覇！' : ' ' + n + '/' + g.items.length);
+      scores.appendChild(label);
+    }
+    $('tileCount').textContent = D.items.filter(it => isCleared(it.id)).length + '/' + D.items.length;
+  }
+
   function renderTiles() {
+    if ($('mapBook')) return renderMapBook();
+    if ($('flagBook')) return renderBook();
     const box = $('tiles');
     if (!box || !D.tiles) return;
     box.replaceChildren();
@@ -216,7 +332,7 @@
     const lesson = EN && s.id !== 'all';
     $('prepareBtn').hidden = !setId || window.typingStudyOnly;
     if (!setId) return;
-    $('chosenLesson').textContent = lesson ? D.label + ' ・ 単元' + (D.sets.indexOf(s) + 1) : EN ? '学年のまとめ' : '県庁所在地';
+    $('chosenLesson').textContent = lesson ? D.label + ' ・ 単元' + (D.sets.indexOf(s) + 1) : EN ? '学年のまとめ' : TITLE;
     $('startSub').textContent = s.name + '・' + n + '問';
     $('readyLabel').textContent = window.typingStudyOnly ? '予習・復習' : lesson ? D.label + ' ・ 単元' + (D.sets.indexOf(s) + 1) : 'タイピング練習';
     $('readyName').textContent = s.name;
@@ -257,12 +373,13 @@
     if (EN) renderPreview();
     else {
       const names = new Set(selected.items.map(i => D.items[i].ask.split('の')[0]));
+      const ids = new Set(selected.items.map(i => D.items[i].id));
       for (const table of document.querySelectorAll('#termList table')) {
-        for (const row of table.tBodies[0].rows) row.hidden = !names.has(row.cells[0].textContent);
+        for (const row of table.tBodies[0].rows) row.hidden = row.dataset.id ? !ids.has(row.dataset.id) : !names.has(row.cells[0].textContent);
         table.hidden = !table.querySelector('tbody tr:not([hidden])');
       }
     }
-    $('previewName').textContent = selected.name + (EN ? 'の英単語一覧' : 'の県庁所在地');
+    $('previewName').textContent = selected.name + (EN ? 'の英単語一覧' : D.listSuffix || 'の' + TITLE);
     if (toggle.getAttribute('aria-pressed') === 'true') toggle.click();
     $('previewCount').textContent = selected.items.length + '問';
     $('ready').hidden = false;
@@ -315,6 +432,9 @@
     S.units = EN ? R.compileRaw(it.ans) : R.compileKana(it.ans);
     S.u = 0; S.buf = ''; S.revealed = !S.hide; S.lookedNow = false; S.missRun = 0;
     $('ask').textContent = it.ask;
+    const flag = $('askFlag');
+    if (it.view) showAskMap(it);
+    if (flag) { flag.hidden = !it.flag; if (it.flag) { flag.src = '/typing/flags/' + it.flag + '.svg'; flagSize(flag, it, 170, 300); } }
     $('askNote').textContent = it.note || '';
     $('term').textContent = S.hide ? '' : it.term;
     $('term').hidden = !!S.hide || it.term === it.ans;
@@ -440,7 +560,7 @@
   let rankingEntry = null;
   function setupRanking(outcome, scope, acc, kpm) {
     const index = D.sets.indexOf(scope);
-    const era = EN ? (scope.id === 'all' ? '英単語 ' + scope.name : '英単語 ' + D.label + ' 単元' + (index + 1) + ' ' + scope.name) : '県庁所在地 ' + scope.name;
+    const era = EN ? (scope.id === 'all' ? '英単語 ' + scope.name : '英単語 ' + D.label + ' 単元' + (index + 1) + ' ' + scope.name) : TITLE + ' ' + scope.name;
     rankingEntry = { ...outcome, subjectId: D.subject + '-' + scope.id, era, param: S.list.length, acc, kpm };
     $('rankingTitle').textContent = (onlineReady ? '全国' : '端末内') + 'ランキング ・ ' + rankingLabel(outcome.mode, S.list.length);
     $('rankEntries').replaceChildren();
@@ -545,6 +665,11 @@
       const li = document.createElement('li');
       li.innerHTML = '<span class="rv-ask"></span><b class="rv-term"></b>';
       li.querySelector('.rv-ask').textContent = it.ask;
+      if (it.flag) {
+        const img = document.createElement('img');
+        img.className = 'flag'; img.src = '/typing/flags/' + it.flag + '.svg'; img.alt = it.term + 'の国旗'; flagSize(img, it, 28, 64);
+        li.querySelector('.rv-ask').replaceChildren(img);
+      }
       li.querySelector('.rv-term').textContent = it.term === it.ans ? it.ans : `${it.term}（${it.ans}）`;
       list.appendChild(li);
     }
