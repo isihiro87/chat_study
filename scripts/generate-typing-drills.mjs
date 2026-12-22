@@ -182,7 +182,7 @@ for (const g of GRADES) {
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const json = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
 
-const CSS_V = 24;
+const CSS_V = 28;
 const NAV = [
   ['history', '/typing/', '歴史'],
   ['kenchou', '/typing/kenchou/', '県庁所在地'],
@@ -197,7 +197,7 @@ const BRAND = { kenchou: '県庁所在地タイピング', eitango: '英単語�
 // 一覧の見出しと、プレイ画面の案内。教科ごとにちがう文
 const LIST_WORD = { kenchou: '県庁所在地', eitango: '英単語', kokki: '国旗', chizu: '場所' };
 
-function page({ path, nav, title, description, h1, catch: lead, crumbs, data, listHtml, extraPanel = '', speak = false, about = '', faq = [], switcher = '', listNote = '問題を押すと、1問ずつ答えを確認できます' }) {
+function page({ path, nav, title, description, h1, catch: lead, crumbs, data, listHtml, extraPanel = '', speak = false, about = '', faq = [], switcher = '', listNote = '' }) {
   const url = SITE + path;
   const brandName = BRAND[nav];
   const faqLd = faq.length ? `\n<script type="application/ld+json">${json({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, ans]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: ans.replace(/<[^>]+>/g, '') } })) })}</script>` : '';
@@ -277,7 +277,7 @@ ${extraPanel}
   <section class="panel lesson-preview">
     <header class="preview-head"><img src="/typing/art/book.webp" width="46" height="36" alt=""><h2 id="previewName">${LIST_WORD[nav]}の一覧</h2><span id="previewCount"></span></header>
     <div class="preview-tip"><img src="/typing/art/noa-point.webp" alt="" width="76" height="96"><span>出てくる${LIST_WORD[nav]}をここで学習しよう！</span></div>
-    <div class="list-tools">${nav === 'chizu' ? '' : '<button id="toggleAnswers" type="button" class="btn" aria-pressed="false" aria-controls="termList">答えをかくす</button>'}<span>${esc(listNote)}</span></div>
+    <div class="list-tools">${nav === 'chizu' ? '' : '<button id="toggleAnswers" type="button" class="btn" aria-pressed="false" aria-controls="termList">答えをかくす</button><span class="mask-hint">' + (nav === 'kokki' ? '国旗を押すと国名が出ます' : '問題を押すと答えが出ます') + '</span>'}${listNote ? `<span>${esc(listNote)}</span>` : ''}</div>
     <div id="termList">${listHtml}</div>
   </section>
 ${about}${faq.length ? `\n  <section class="panel faq"><h2>よくある質問</h2>\n${faq.map(([q, ans]) => `    <details><summary>${esc(q)}</summary><p>${ans}</p></details>`).join('\n')}\n  </section>` : ''}
@@ -330,7 +330,7 @@ ${nav === 'kokki' ? '    <img class="ask-flag" id="askFlag" alt="" width="240" h
 <script src="/typing/ranking.js?v=5"></script>
 <script src="/typing/device.js"></script>
 <script src="/typing/romaji.js"></script>
-<script src="/typing/drill.js?v=23"></script>
+<script src="/typing/drill.js?v=25"></script>
 </body>
 </html>
 `;

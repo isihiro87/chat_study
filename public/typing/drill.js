@@ -140,6 +140,8 @@
         }
       }
       b.addEventListener('click', () => {
+        // もう選んである範囲をもう一度押したら、スタートボタンを押したのと同じ（スタート画面へ）
+        if (setId === s.id && !window.typingStudyOnly) return prepare();
         setId = s.id;
         for (const button of document.querySelectorAll('.set')) {
           button.classList.toggle('on', button === b);
@@ -530,7 +532,7 @@
     const td = document.createElement('td');
     td.className = 'known-cell';
     const b = document.createElement('button');
-    b.type = 'button'; b.className = 'known-btn'; b.textContent = '覚えた';
+    b.type = 'button'; b.className = 'known-btn'; b.title = '覚えた'; b.setAttribute('aria-label', '覚えた');
     const on = !!known()[row.dataset.id];
     b.setAttribute('aria-pressed', String(on));
     row.classList.toggle('known', on);

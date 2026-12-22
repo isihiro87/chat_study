@@ -537,3 +537,9 @@ body:has(#play.active:not(.ready)) #openRecordsBtn{display:none}
 #guide .known-btn[aria-pressed=true]::before{content:'✓ '}
 #guide .terms li.known{background:#e8f6f3}
 #guide .terms.only-unknown li.known{display:none}
+/* 「覚えた」は小さな丸いチェック */
+#guide .known-btn{font:inherit;margin-right:14px;width:22px;height:22px;padding:0;border-radius:50%;border:1.5px solid #cfdbe8;background:#fff;color:#c3d0de;cursor:pointer;display:inline-grid;place-items:center;font-size:12px;font-weight:800;line-height:1;flex:none}#guide .known-btn::before{content:"✓"}#guide .known-btn:hover{border-color:#1fa89a;color:#1fa89a}#guide .known-btn[aria-pressed="true"]{border-color:#1fa89a;background:#1fa89a;color:#fff}#guide .known-btn[aria-pressed="true"]::before{content:"✓"}
+
+/* 「答えをかくす」中だけ、押すと答えが出ることを書く */
+#guide .answer-tools .mask-hint{display:none}
+#guide .answer-tools:has(#toggleAnswers[aria-pressed="true"]) .mask-hint{display:inline}

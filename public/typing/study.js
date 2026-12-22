@@ -1689,7 +1689,7 @@ function decorateKnown(){
   list.querySelectorAll('li').forEach(row=>{
     if(!row.querySelector('.known-btn')){
       const b=document.createElement('button');
-      b.type='button'; b.className='known-btn'; b.textContent='覚えた';
+      b.type='button'; b.className='known-btn'; b.title='覚えた'; b.setAttribute('aria-label','覚えた');
       row.insertBefore(b,row.querySelector('.term-answer'));
     }
     const on=!!store[knownKeyOf(row)];

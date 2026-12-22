@@ -382,3 +382,16 @@ table.terms.flags,.terms.flags tbody{display:block}
 .terms tr:has(.known-cell) td.a{border-radius:0}
 .terms tr.known td{background:#e8f6f3}
 .terms.flags tr.known td{background:none}
+/* 「覚えた」は文字のボタンではなく小さな丸いチェックに（一覧のじゃまにならないように） */
+.known-btn{font:inherit;width:22px;height:22px;padding:0;border-radius:50%;border:1.5px solid #cfdbe8;background:#fff;color:#c3d0de;cursor:pointer;display:inline-grid;place-items:center;font-size:12px;font-weight:800;line-height:1;flex:none}.known-btn::before{content:"✓"}.known-btn:hover{border-color:#1fa89a;color:#1fa89a}.known-btn[aria-pressed="true"]{border-color:#1fa89a;background:#1fa89a;color:#fff}.known-btn[aria-pressed="true"]::before{content:"✓"}
+.terms.flags tr{position:relative}
+.terms.flags td.known-cell{position:absolute;top:5px;right:5px;margin:0}
+.terms td.known-cell{padding-left:4px;padding-right:10px}
+.terms.flags tr{padding-top:24px}
+.terms.flags td.known-cell{top:4px;right:4px}
+.terms.flags .known-btn{width:19px;height:19px;font-size:11px}
+/* 「答えをかくす」中だけ、押すと答えが出ることを書く */
+.list-tools .mask-hint{display:none}
+.list-tools:has(#toggleAnswers[aria-pressed="true"]) .mask-hint{display:inline}
+/* 表の一覧用の幅（1%）と余白が国旗カードにもかかって、チェックがカードの外へはみ出していた */
+.terms.flags td.known-cell{width:auto;padding:0;line-height:0}
