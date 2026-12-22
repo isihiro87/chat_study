@@ -322,6 +322,7 @@ ${nav === 'kokki' ? '    <img class="ask-flag" id="askFlag" alt="" width="240" h
     <form id="rankForm">
       <input id="rankName" maxlength="12" required placeholder="ニックネーム" aria-label="ニックネーム" autocomplete="off">
       <button class="btn" id="registerRank" type="submit">ランキングに登録</button>
+      <button class="btn" id="viewRank" type="button">ランキングを見る</button>
     </form>
     <p id="rankNotice" role="status"></p>
     <ol id="rankEntries"></ol>
@@ -334,7 +335,7 @@ ${nav === 'kokki' ? '    <img class="ask-flag" id="askFlag" alt="" width="240" h
 <script src="/typing/ranking.js?v=5"></script>
 <script src="/typing/device.js"></script>
 <script src="/typing/romaji.js"></script>
-<script src="/typing/drill.js?v=30"></script>
+<script src="/typing/drill.js?v=31"></script>
 </body>
 </html>
 `;

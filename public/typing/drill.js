@@ -800,6 +800,7 @@
     $('rankingTitle').textContent = (onlineReady ? '全国' : '端末内') + 'ランキング ・ ' + rankingLabel(outcome.mode, S.list.length);
     $('rankEntries').replaceChildren();
     $('registerRank').disabled = false;
+    $('viewRank').disabled = false;
     $('rankName').value = getProfile()?.name || '';
     $('rankNotice').textContent = onlineReady ? '公開用のニックネームを入力してね。本名は使わないでね。' : 'この端末にのみ記録します。';
   }
@@ -830,12 +831,31 @@
     note.textContent = result.error ? '通信できなかったので端末に保存しました。' :
       result.skipped ? '登録済みの自己ベストは' + result.best + '点です。' :
       where + ' ・ ' + (place > 100 ? '上位100位圏外' : place + '位');
+    showTop(board);
+  });
+
+  // 登録しなくても、いまの条件のランキング（上位10人）を見られる
+  function showTop(board) {
+    const list = $('rankEntries');
+    list.replaceChildren();
     board.rows.slice(0, 10).forEach((row,i) => {
       const li = document.createElement('li');
       li.value = placeAt(board.rows,i);
       li.textContent = row.name + ' ・ ' + row.score + '点';
-      $('rankEntries').appendChild(li);
+      list.appendChild(li);
     });
+  }
+  $('viewRank').addEventListener('click', async () => {
+    const entry = rankingEntry;
+    if (!entry) return;
+    $('viewRank').disabled = true;
+    const board = await fetchBoard(entry);
+    if (entry !== rankingEntry) return;
+    $('viewRank').disabled = false;
+    showTop(board);
+    const where = board.online ? '全国' : '端末内';
+    if (!board.rows.length) $('rankNotice').textContent = where + 'ランキングには、この条件の登録がまだありません。1番乗りしよう！';
+    else $('rankNotice').textContent = where + 'ランキングの上位' + Math.min(10, board.rows.length) + '人 ・ あなたは' + entry.score + '点';
   });
 
   // 途中から自動入力が混ざった場合も、先に解いた分を含めて除外する。
