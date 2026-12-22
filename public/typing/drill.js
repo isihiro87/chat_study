@@ -510,7 +510,11 @@
 
   $('termList').addEventListener('click', e => {
     if (e.target.closest('.known-btn')) return;
-    if ($('termList').classList.contains('masked')) e.target.closest('tbody tr')?.classList.toggle('shown');
+    if (!$('termList').classList.contains('masked')) return;
+    e.target.closest('tbody tr')?.classList.toggle('shown');
+    // 見えている問題の答えをぜんぶ出したら、「答えをかくす」中をおわりにする（ボタンも「答えをかくす」にもどる）
+    const rows = [...$('termList').querySelectorAll('tbody tr')].filter((row) => row.offsetParent !== null);
+    if (rows.length && rows.every((row) => row.classList.contains('shown')) && toggle) toggle.click();
   });
 
   // 一覧の「覚えた」チェック。この端末に保存し、「覚えていないものだけ表示」で覚えたものをかくせる。
@@ -553,9 +557,21 @@
     knownRows().forEach(addKnownButton);
     const box = document.createElement('div');
     box.className = 'known-tools';
-    box.innerHTML = '<label><input type="checkbox" id="onlyUnknown"> 覚えていないものだけ表示</label><span id="knownCount"></span>';
+    box.innerHTML = '<label><input type="checkbox" id="onlyUnknown"> 覚えていないものだけ表示</label><span id="knownCount"></span><button type="button" class="known-reset" id="knownReset">リセット</button>';
     document.querySelector('.list-tools').after(box);
     $('onlyUnknown').addEventListener('change', (e) => { $('termList').classList.toggle('only-unknown', e.target.checked); updateKnownCount(); });
+    // 「リセット」: いま一覧に出ている範囲の「覚えた」をぜんぶ外す
+  {
+    $('knownReset').addEventListener('click', () => {
+      for (const row of knownRows().filter((r) => !r.hidden && !r.closest('table').hidden)) {
+        delete known()[row.dataset.id];
+        row.classList.remove('known');
+        row.querySelector('.known-btn')?.setAttribute('aria-pressed', 'false');
+      }
+      save();
+      updateKnownCount();
+    });
+  }
     $('termList').addEventListener('click', (e) => {
       const b = e.target.closest('.known-btn');
       if (!b) return;
@@ -631,7 +647,29 @@
     $('plSet').textContent = s.name;
     $('plPhase').textContent = hide ? 'かくして打つ' : '見て打つ';
     $('plPhase').className = 'phase ' + (hide ? 'hide' : 'see');
-    nextQuestion(true);
+    runCountdown(() => { S.t0 = performance.now(); nextQuestion(true); });
+  }
+
+  // スタートの前に 3・2・1（歴史タイピングと同じ間隔）。数えている間はキーを受けつけない
+  function runCountdown(done) {
+    const box = $('countdown'), num = $('countNum');
+    let n = 3;
+    S.counting = true;
+    box.hidden = false;
+    const show1 = () => { num.textContent = n; num.style.animation = 'none'; void num.offsetWidth; num.style.animation = ''; };
+    show1();
+    const tick = () => {
+      if (--n > 0) { show1(); S.cdTimer = setTimeout(tick, 650); return; }
+      stopCountdown();
+      done();
+    };
+    S.cdTimer = setTimeout(tick, 650);
+  }
+  function stopCountdown() {
+    if (!S.counting) return;
+    clearTimeout(S.cdTimer);
+    S.counting = false;
+    $('countdown').hidden = true;
   }
 
   function current() { return D.items[S.list[S.k]]; }
@@ -833,6 +871,7 @@
   // ページを離れる場合も通常プレイの解答済み分を残す。
   window.addEventListener('pagehide', () => {
     if (!S.running) return;
+    if (S.counting) { stopCountdown(); S.committed = true; }
     commitProgress();
     S.running = false;
     clearTimeout(S.timer);
@@ -911,7 +950,7 @@
     $('againBtn').focus();
   }
 
-  function quit() { if (S.running) commitProgress(); S.running = false; clearTimeout(S.timer); setId = null; renderSets(); updateStartLabel(); renderTiles(); show('home'); }
+  function quit() { if (S.counting) { stopCountdown(); S.committed = true; } if (S.running) commitProgress(); S.running = false; clearTimeout(S.timer); setId = null; renderSets(); updateStartLabel(); renderTiles(); show('home'); }
 
   /* ---------- キー入力 ---------- */
   const CODE_CHAR = { Minus: '-', Period: '.', Quote: "'", Space: ' ' };
@@ -930,6 +969,7 @@
     if (window.typingStudyOnly || e.target.closest?.('form')) return;
     if (S.running) {
       if (e.key === 'Escape') { e.preventDefault(); if (!e.repeat) restartUnit(); return; }
+      if (S.counting) { if (e.key.length === 1 || e.code === 'Space') e.preventDefault(); return; }
       if (e.target.closest && e.target.closest('button') && e.key === 'Enter') return;
       const unit = S.units && S.units[S.u];
       const spaceIsChar = EN && unit && unit.romans.includes(' ');
@@ -962,6 +1002,7 @@
   $('startBtn').addEventListener('click', () => start());
   function restartUnit() {
     if (!S.running) return;
+    if (S.counting) { stopCountdown(); S.committed = true; }   // まだ1問も出ていない
     commitProgress();
     S.running = false;
     clearTimeout(S.timer);

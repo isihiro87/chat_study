@@ -395,3 +395,12 @@ table.terms.flags,.terms.flags tbody{display:block}
 .list-tools:has(#toggleAnswers[aria-pressed="true"]) .mask-hint{display:inline}
 /* 表の一覧用の幅（1%）と余白が国旗カードにもかかって、チェックがカードの外へはみ出していた */
 .terms.flags td.known-cell{width:auto;padding:0;line-height:0}
+/* 「覚えた」のリセット */
+.known-reset{font:inherit;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;border:1.5px solid #cfdbe8;background:#fff;color:#6b7f99;cursor:pointer}
+.known-reset:hover{border-color:#e07a5f;color:#c4553a}
+/* スタート前の 3・2・1 */
+.stage{position:relative}
+.countdown{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;background:var(--panel);border-radius:var(--radius)}
+.countdown[hidden]{display:none}
+#countNum{font-size:clamp(56px,12vw,96px);font-weight:800;color:var(--accent);animation:cdpop .42s ease}
+@keyframes cdpop{0%{opacity:0;transform:scale(.5)}40%{opacity:1;transform:scale(1.15)}100%{opacity:1;transform:scale(1)}}

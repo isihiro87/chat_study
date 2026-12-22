@@ -543,3 +543,6 @@ body:has(#play.active:not(.ready)) #openRecordsBtn{display:none}
 /* 「答えをかくす」中だけ、押すと答えが出ることを書く */
 #guide .answer-tools .mask-hint{display:none}
 #guide .answer-tools:has(#toggleAnswers[aria-pressed="true"]) .mask-hint{display:inline}
+/* 「覚えた」のリセット */
+#guide .known-reset{font:inherit;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;border:1.5px solid #cfdbe8;background:#fff;color:#6b7f99;cursor:pointer}
+#guide .known-reset:hover{border-color:#e07a5f;color:#c4553a}

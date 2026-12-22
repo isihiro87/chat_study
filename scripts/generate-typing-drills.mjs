@@ -182,7 +182,7 @@ for (const g of GRADES) {
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const json = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
 
-const CSS_V = 28;
+const CSS_V = 31;
 const NAV = [
   ['history', '/typing/', '歴史'],
   ['kenchou', '/typing/kenchou/', '県庁所在地'],
@@ -289,6 +289,7 @@ ${about}${faq.length ? `\n  <section class="panel faq"><h2>よくある質問</h
   <div class="playbar"><span class="phase" id="plPhase"></span><span class="pos mono" id="plPos"></span></div>
   <div class="timewrap"><div id="timebar"></div></div>
   <div class="stage">
+    <div class="countdown" id="countdown" hidden><span id="countNum"></span></div>
 ${nav === 'kokki' ? '    <img class="ask-flag" id="askFlag" alt="" width="240" height="180" hidden>\n' : ''}${nav === 'chizu' ? '    <div class="ask-map" id="askMap" aria-hidden="true"></div>\n' : ''}    <div class="ask" id="ask" aria-live="polite"></div>
     <div class="ask-note" id="askNote"></div>
     <div class="term" id="term"></div>
@@ -330,7 +331,7 @@ ${nav === 'kokki' ? '    <img class="ask-flag" id="askFlag" alt="" width="240" h
 <script src="/typing/ranking.js?v=5"></script>
 <script src="/typing/device.js"></script>
 <script src="/typing/romaji.js"></script>
-<script src="/typing/drill.js?v=25"></script>
+<script src="/typing/drill.js?v=29"></script>
 </body>
 </html>
 `;

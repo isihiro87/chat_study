@@ -1682,9 +1682,22 @@ function decorateKnown(){
     if(!tools) return;
     const box=document.createElement('div');
     box.id='knownTools'; box.className='known-tools';
-    box.innerHTML='<label><input type="checkbox" id="onlyUnknown"> 覚えていないものだけ表示</label><span id="knownCount"></span>';
+    box.innerHTML='<label><input type="checkbox" id="onlyUnknown"> 覚えていないものだけ表示</label><span id="knownCount"></span><button type="button" class="known-reset" id="knownReset">リセット</button>';
     tools.appendChild(box);
     $('onlyUnknown').addEventListener('change',()=>updateKnown());
+    // 「リセット」: この一覧（単元・パート）の「覚えた」をぜんぶ外す
+  {
+    $('knownReset').addEventListener('click', () => {
+      const store=knownStore();
+      guide.querySelectorAll('.terms li').forEach(row=>{
+        delete store[knownKeyOf(row)];
+        row.classList.remove('known');
+        row.querySelector('.known-btn')?.setAttribute('aria-pressed','false');
+      });
+      try{ localStorage.setItem(KNOWN_KEY,JSON.stringify(store)); }catch(err){}
+      updateKnown();
+    });
+  }
   }
   list.querySelectorAll('li').forEach(row=>{
     if(!row.querySelector('.known-btn')){
@@ -1825,7 +1838,14 @@ guide.addEventListener('click',e=>{
     return;
   }
   const row=e.target.closest('.terms li');
-  if(row) maskAnswer(row,row.querySelector('.term-question').getAttribute('aria-expanded')==='true');
+  if(row){
+    maskAnswer(row,row.querySelector('.term-question').getAttribute('aria-expanded')==='true');
+    // 答えをかくしている間に、見えている用語の答えをぜんぶ出したら、ボタンを「答えをかくす」にもどす
+    if($('toggleAnswers').getAttribute('aria-pressed')==='true'){
+      const rows=[...guide.querySelectorAll('.terms li')].filter(r=>r.offsetParent!==null);
+      if(rows.length && rows.every(r=>r.querySelector('.term-question').getAttribute('aria-expanded')==='true')) setAnswersHidden(false);
+    }
+  }
   if(e.target.closest('#toggleAnswers')) setAnswersHidden($('toggleAnswers').getAttribute('aria-pressed')!=='true');
   if(e.target.closest('.play')) startGame(cfg.subjectId,{now:true});
 });
