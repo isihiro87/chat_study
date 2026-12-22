@@ -56,7 +56,7 @@ h1.logo{font-size:inherit; font-weight:inherit;}
 .ptab{flex:1 1 0; padding:11px 2px; border:0; border-radius:10px; background:var(--panel2); color:var(--ink); font-family:inherit; font-size:15px; font-weight:700; cursor:pointer;}
 .ptab[aria-pressed="true"]{background:var(--accent-d); color:#fff;}
 #subjectGrid{display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:10px;}
-.era{display:flex; flex-direction:column; gap:7px; text-align:left; padding:13px 14px; border:1px solid var(--line); border-radius:14px; background:#fff; color:var(--ink); font-family:inherit; cursor:pointer; transition:border-color .12s;}
+.era{text-decoration:none; display:flex; flex-direction:column; gap:7px; text-align:left; padding:13px 14px; border:1px solid var(--line); border-radius:14px; background:#fff; color:var(--ink); font-family:inherit; cursor:pointer; transition:border-color .12s;}
 .era:hover,.part:hover{border-color:var(--accent);}
 .era[aria-expanded="true"]{border-color:var(--accent); background:var(--accent-soft);}
 .st-name{display:flex; justify-content:space-between; font-size:15px; font-weight:800; line-height:1.3;}
@@ -541,3 +541,14 @@ body:has(#play.active:not(.ready)) #openRecordsBtn{display:none}
 /* 「覚えた」のリセット */
 #guide .known-reset{font:inherit;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;border:1.5px solid #cfdbe8;background:#fff;color:#6b7f99;cursor:pointer}
 #guide .known-reset:hover{border-color:#e07a5f;color:#c4553a}
+/* 単元ページの下の「ほかの時代」（検索エンジン向けの単元リンク。目立たせない小さな文字） */
+#guide .other-units{margin-top:22px;font-size:12px;line-height:1.9;color:var(--sub)}
+#guide .other-units ul{display:inline;list-style:none;margin:0;padding:0}
+#guide .other-units li{display:inline}
+#guide .other-units li+li::before{content:" ・ ";color:#b7c3d4}
+#guide .other-units a{color:#52647d}
+#guide .other-units a:hover{color:var(--accent-d)}
+#guide .other-units [aria-current]{font-weight:700;color:var(--ink)}
+/* 時代タブごとのカードのまとまり（並びは #subjectGrid のグリッドのまま） */
+.period-group{display:contents}
+.period-group[hidden]{display:none}

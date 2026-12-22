@@ -598,23 +598,41 @@ function buildSubjectGrid(){
   if(weakCount) add(`にがてを復習（${weakCount}問）`, startWeakPractice);
 }
 const MIX_KEY='cleared-mix';
+// 全部の時代のカードを描いて、えらんだタブ以外はかくす。
+// 最初のHTMLに全単元へのリンクがそろうので、タブを押さない検索エンジンも各単元ページをたどれる。
 function renderPeriod(g, st){
   clearSelection();
   const root=$('subjectGrid'); root.innerHTML='';
   const recommended=nextUnitId(lastUnitId(),st);
-  for(const id of g.ids) renderEra(root, id, st, recommended);
+  for(const group of groupsFor('period')){
+    const box=document.createElement('div');
+    box.className='period-group'; box.hidden=group.name!==g.name;
+    root.appendChild(box);
+    for(const id of group.ids) renderEra(box, id, st, recommended);
+  }
 }
+// 時代カードのリンク先（/typing/単元/）。Ctrl や中ボタンで押したときは、ふつうのリンクとして別タブで開く
+let _unitSlugs=null;
+function unitHref(id){
+  _unitSlugs ||= new Map(JSON.parse(document.getElementById('unitRoutes')?.textContent||'[]'));
+  const slug=_unitSlugs.get(id);
+  return slug ? '/typing/'+slug+'/' : '#';
+}
+const newTabClick=e=>e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0;
 // 1つの時代。小さい時代はすぐ開始、大きい時代は中の単元を開く
 function renderEra(root, id, st, recommended){
   const s=SUBJECTS[id], parts=eraParts(id), pr=eraProgress(id, st), info=starInfo(id, st);
-  const card=document.createElement('button');
-  card.type='button'; card.className='era'+(pr.cleared?' is-clear':'');
+  // カードは本物のリンク（検索エンジンが単元ページをたどれるように）。ふつうに押したときはこれまでどおりその場で選ぶ
+  const card=document.createElement('a');
+  card.href=unitHref(id); card.setAttribute('role','button');
+  card.className='era'+(pr.cleared?' is-clear':'');
+  card.addEventListener('keydown', e=>{ if(e.key===' '){ e.preventDefault(); card.click(); } });
   card.innerHTML=treasureImg(info)+`<span class="era-tx"><span class="st-name">${esc(s.name)}${parts.length?'<span class="ex-caret" aria-hidden="true">▾</span>':''}</span>`
     + `<span class="st-bar"><span class="st-fill" style="width:${pr.pct}%"></span></span>`
     + `<span class="era-foot">${starsHtml(info.stars)}<span class="st-lv">${pr.cleared?'全問クリア':(pr.done+' / '+pr.total+'問')}</span></span></span>`;
   if(id===eraOfUnit(recommended) && !pr.cleared) card.classList.add('suggested');
   root.appendChild(card);
-  if(!parts.length){ card.addEventListener('click', ()=>chooseUnit(id,card)); return; }
+  if(!parts.length){ card.addEventListener('click', e=>{ if(newTabClick(e)) return; e.preventDefault(); chooseUnit(id,card); }); return; }
 
   const panel=document.createElement('div'); panel.className='parts-panel'; panel.hidden=true;
   for(const part of parts){
@@ -629,11 +647,13 @@ function renderEra(root, id, st, recommended){
   all.addEventListener('click', ()=>chooseUnit(id,all));
   panel.appendChild(all);
   card.setAttribute('aria-expanded','false');
-  card.addEventListener('click', ()=>{
+  card.addEventListener('click', e=>{
+    if(newTabClick(e)) return;
+    e.preventDefault();
     clearSelection();
     const open=panel.hidden;
-    root.querySelectorAll('.parts-panel').forEach(p=>{ p.hidden=true; });
-    root.querySelectorAll('.era[aria-expanded]').forEach(c=>c.setAttribute('aria-expanded','false'));
+    $('subjectGrid').querySelectorAll('.parts-panel').forEach(p=>{ p.hidden=true; });
+    $('subjectGrid').querySelectorAll('.era[aria-expanded]').forEach(c=>c.setAttribute('aria-expanded','false'));
     panel.hidden=!open; card.setAttribute('aria-expanded', String(open));
   });
   root.appendChild(panel);

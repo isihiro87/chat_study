@@ -422,7 +422,7 @@ ${flagItems.filter((it) => it.group === r).map((it) => `<tr data-id="${it.id}"><
   write('/typing/kokki/', page({
     path: '/typing/kokki/', nav: 'kokki',
     title: `国旗タイピング｜世界の国旗${flagItems.length}か国を見て国名を打つ無料ゲーム`,
-    description: `世界の国旗を見て、国名をローマ字で打つ無料タイピングゲーム。世界の${flagItems.length}か国ぜんぶの国旗を、東アジア・西ヨーロッパなど10の地域ごとに練習できます。中学の地理でよく出る国だけのセットもあります。「にている国旗」セットや、打てた国旗が色づく国旗ずかんつき。登録不要。`,
+    description: `世界の国旗を見て、国名をローマ字で打つ無料タイピングゲーム。世界の${flagItems.length}か国ぜんぶの国旗を、東アジア・西ヨーロッパなど10の地域ごとに練習できます。地理でよく出る国や「にている国旗」のセット、打てた国旗が色づく国旗ずかんつき。登録不要。`,
     h1: '国旗タイピング', catch: `国旗を見て、国の名前を打とう（${flagItems.length}か国）`,
     crumbs: [['国旗タイピング', SITE + '/typing/kokki/']],
     data: { subject: 'kokki', mode: 'kana', title: '国旗', listSuffix: 'の国旗一覧', sets, items: flagItems, groups: FLAG_REGIONS.map((r) => ({ name: r, items: flagItems.map((it, i) => (it.group === r ? i : -1)).filter((i) => i >= 0) })) },
@@ -575,7 +575,7 @@ for (const g of GRADES) {
 {
   const path = '/typing/top/';
   const url = SITE + path;
-  const title = '勉強タイピングゲーム一覧｜中学生向け無料（歴史・英単語・県庁所在地・国旗・地図）｜タイプでスタディ';
+  const title = '中学生の勉強タイピング｜歴史・英単語・国旗・地図｜タイプでスタディ';
   const description = `中学の勉強をローマ字で打って覚える無料タイピングゲームの一覧です。歴史の用語1,158問、中学英単語${totalWords.toLocaleString()}語、47都道府県の県庁所在地、世界${flagItems.length}か国の国旗、日本地図・世界地図。登録不要で、すぐに遊べます。`;
   const GAMES = [
     { href: '/typing/', img: 'rekishi', name: '歴史タイピング', count: '1,158問', text: '中学歴史の用語を時代順に。縄文から現代まで20単元。', subs: [['/typing/jomon-yayoi-kofun/', '縄文・弥生'], ['/typing/edo/', '江戸'], ['/typing/meiji/', '明治'], ['/typing/jinbutsu/', '歴史人物']] },

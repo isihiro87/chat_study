@@ -144,7 +144,7 @@ ${GA}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="study.css?v=9"><link rel="stylesheet" href="selection.css">
+<link rel="stylesheet" href="study.css?v=12"><link rel="stylesheet" href="selection.css">
 </head>
 <body>
 <div id="shell"></div>
@@ -163,6 +163,7 @@ ${GA}
 ${list}
 </ol>
 <button class="play btn primary" type="button">この範囲でタイピングを始める</button>
+${otherUnits(page)}
 <footer>© タイプでスタディ ・ <a href="privacy.html">プライバシーポリシー</a></footer>
 </main>
 ${scripts}
@@ -171,7 +172,14 @@ ${scripts}
 ` };
 }
 
-const scripts = '<script src="device.js"></script><script src="shell.js"></script><script src="data-history.js"></script><script src="ranking-config.js"></script><script src="ranking.js?v=5"></script><script src="study.js?v=15"></script>';
+// 単元ページどうしのリンク。検索エンジンが20単元をたどれるように静的HTMLで置く（トップの「時代別の用語一覧」は2026-12-22に削除）
+function otherUnits(page) {
+  const items = PAGES.map((p) => p.id === page.id
+    ? `<li><span aria-current="page">${esc(p.h)}</span></li>`
+    : `<li><a href="/typing/${p.slug}/">${esc(p.h)}</a></li>`).join('');
+  return `<nav class="other-units" aria-label="ほかの時代の用語一覧"><span class="ou-label">ほかの時代：</span><ul>${items}</ul></nav>`;
+}
+const scripts = '<script src="device.js"></script><script src="shell.js"></script><script src="data-history.js"></script><script src="ranking-config.js"></script><script src="ranking.js?v=5"></script><script src="study.js?v=17"></script>';
 const built = PAGES.map((page) => {
   const r = render(page);
   mkdirSync(resolve(TYPING, page.slug), { recursive: true });
@@ -205,7 +213,7 @@ for (const [slug, title] of Object.entries({records:'学習記録',random:'ラ�
 <title>${title}｜中学歴史タイピング</title>
 <meta name="robots" content="noindex,follow">
 <link rel="canonical" href="${BASE}">
-<link rel="stylesheet" href="study.css?v=9"><link rel="stylesheet" href="selection.css"><link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="study.css?v=12"><link rel="stylesheet" href="selection.css"><link rel="icon" href="favicon.svg">
 </head><body><div id="shell"></div><main id="guide" hidden></main>
 ${scripts}
 </body></html>
