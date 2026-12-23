@@ -1,3 +1,4 @@
+import { plainLabel } from '../src/utils/ruby.js';
 /**
  * プリレンダリングスクリプト
  * ビルド後に実行し、全ルートの静的HTMLファイルを生成する
@@ -34,7 +35,7 @@ const canonicalOf = (path: string): string =>
   `${BASE_URL}${path.endsWith('/') ? path : `${path}/`}`;
 const SITE_NAME = 'チャットでスタディ';
 const DEFAULT_DESC =
-  '中学生向け無料学習サイト。歴史・英語・数学をチャット形式の解説・フラッシュカード・クイズで楽しく学べます。定期テスト対策にも。';
+  '数学・英語・理科・社会の練習問題と解説付きプリント。学年や単元から選んで、チャット解説・一問一答・タイピングで定期テスト対策。';
 
 const DIST_DIR = resolve(import.meta.dirname, '..', 'dist');
 
@@ -67,7 +68,7 @@ const subjectDataMap: Record<string, SubjectData> = {
 // --- HTMLエスケープ ---
 
 function esc(text: string): string {
-  return text
+  return plainLabel(text)
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
@@ -85,7 +86,7 @@ function buildBreadcrumbJsonLd(items: BreadcrumbItem[]): string {
   const listItems = items.map((item, i) => ({
     '@type': 'ListItem',
     position: i + 1,
-    name: item.name,
+    name: plainLabel(item.name),
     item: canonicalOf(item.path),
   }));
   return JSON.stringify({
@@ -116,15 +117,17 @@ function buildTopPage(): PageData {
 
   return {
     path: '/',
-    title: SITE_NAME,
+    title: '中学生の無料練習問題・プリントとチャット解説',
     description: DEFAULT_DESC,
     breadcrumbs: [{ name: 'ホーム', path: '/' }],
     contentHtml: `
-      <h1>${esc(SITE_NAME)} - 中学生のためのスマホ学習サイト</h1>
+      <h1>${esc(SITE_NAME)} - 中学生の無料学習サイト</h1>
       <p>${esc(DEFAULT_DESC)}</p>
       <h2>科目一覧</h2>
       <ul>${subjectLinks}</ul>
-      <h2>ゲームで覚える</h2>
+      <h2><a href="/practice/">中学生の練習問題・無料プリント</a></h2>
+      <p><a href="/practice/history/">中学歴史の一問一答</a>・<a href="/practice/geography/">中学地理の練習問題</a>・<a href="/practice/math/">数学</a>・<a href="/practice/science/">理科</a>・<a href="/practice/english/">英語</a></p>
+      <h2><a href="/practice/chats/">チャット解説一覧</a></h2><a href="/for-parents/">保護者の方へ</a>・<a href="/premium/">プレミアムコース</a><h2>ゲームで覚える</h2>
       <ul><li><a href="/typing/">中学歴史タイピング「タイプでスタディ」</a></li></ul>
     `,
   };
@@ -175,7 +178,7 @@ function buildEraPage(subjectId: string, era: Era): PageData {
 
   return {
     path: `/subjects/${subjectId}/eras/${era.id}`,
-    title: `${era.name} - ${subject.name}`,
+    title: `${era.name}の単元一覧 - ${subject.name}`,
     description: `${era.name}（${era.period}）のトピックをチャット解説・フラッシュカード・クイズで学べます。中学${subject.name}の定期テスト対策に。`,
     breadcrumbs: [
       { name: 'ホーム', path: '/' },
@@ -276,7 +279,7 @@ function buildChatPage(chat: HistoryChat): PageData {
 
   const contentText = textParts
     .slice(0, 10)
-    .map((t) => `<p>${esc(t.substring(0, 200))}</p>`)
+    .map((t) => `<p>${esc(plainLabel(t).substring(0, 200))}</p>`)
     .join('\n');
 
   return {
@@ -300,8 +303,7 @@ function buildChatPage(chat: HistoryChat): PageData {
 // --- HTML生成 ---
 
 function applyTemplate(template: string, page: PageData): string {
-  const fullTitle =
-    page.path === '/' ? SITE_NAME : `${page.title} | ${SITE_NAME}`;
+  const fullTitle = `${page.title} | ${SITE_NAME}`;
   const canonicalUrl = canonicalOf(page.path);
   const jsonLd = buildBreadcrumbJsonLd(page.breadcrumbs);
 
@@ -336,6 +338,15 @@ function applyTemplate(template: string, page: PageData): string {
     `<meta property="og:url" content="${esc(canonicalUrl)}"`
   );
 
+  html = html
+    .replace(
+      /<meta name="twitter:title" content="[^"]*"/,
+      '<meta name="twitter:title" content="' + esc(fullTitle) + '"'
+    )
+    .replace(
+      /<meta name="twitter:description" content="[^"]*"/,
+      '<meta name="twitter:description" content="' + esc(page.description) + '"'
+    );
   // canonical URL を置換
   html = html.replace(
     /<link rel="canonical" href="[^"]*"/,
@@ -364,6 +375,57 @@ function collectAllPages(): PageData[] {
 
   // トップページ
   pages.push(buildTopPage());
+  const guides = [
+    [
+      '/for-parents',
+      '保護者の方へ｜中学生の家庭学習と公式LINE',
+      'チャットでスタディの学習方法と公式LINEのご案内です。ご家庭での復習や定期テストに向けた教材の使い方をご確認ください。',
+      '/premium/',
+      'プレミアムコースのご案内',
+    ],
+    [
+      '/premium',
+      'プレミアムコース',
+      '選んだ時間に毎日1問を公式LINEへお届けするプレミアムコースのご案内です。無料の教材も引き続きご利用いただけます。',
+      '/for-parents/',
+      '保護者の方へ',
+    ],
+    [
+      '/subjects/science',
+      '理科 - 中学理科',
+      '中学理科の生物・化学・物理・地学を学年別に学べます。重要な用語を覚えて、確認問題で理解を確かめましょう。',
+      '/practice/science/',
+      '理科の一問一答と練習問題',
+    ],
+    [
+      '/subjects/geography',
+      '地理 - 中学地理',
+      '中学地理で学ぶ世界の地域や日本の各地方を学び、地形や気候、産業の特色を復習しましょう。',
+      '/practice/geography/',
+      '地理の一問一答と練習問題',
+    ],
+  ];
+  for (const [path, title, description, href, label] of guides) {
+    pages.push({
+      path,
+      title,
+      description,
+      breadcrumbs: [
+        { name: 'ホーム', path: '/' },
+        { name: title, path },
+      ],
+      contentHtml:
+        '<h1>' +
+        esc(title) +
+        '</h1><p>' +
+        esc(description) +
+        '</p><a href="' +
+        href +
+        '">' +
+        esc(label) +
+        '</a>',
+    });
+  }
 
   for (const subjectId of Object.keys(subjectDataMap)) {
     const data = subjectDataMap[subjectId];

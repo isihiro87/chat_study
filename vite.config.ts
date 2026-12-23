@@ -18,7 +18,11 @@ export default defineConfig({
         globIgnores: ['**/node_modules/**/*', 'typing/**', 'mubista/**'],
         // 静的同梱した /typing（外部タイピングアプリ）と、/mubista（Firebase Hosting へ
         // プロキシする外部の授業動画アプリ「ムビスタ」）はSWのSPAフォールバックで奪わない
-        navigateFallbackDenylist: [/^\/typing\//, /^\/mubista\//],
+        navigateFallbackDenylist: [
+          /^\/practice(?:\/|$)/,
+          /^\/typing\//,
+          /^\/mubista\//,
+        ],
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024, // 3MB
         runtimeCaching: [
           {

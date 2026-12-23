@@ -127,6 +127,15 @@ ${urlEntries}
 }
 
 const routes = collectRoutes();
+const practicePaths: string[] = JSON.parse(
+  readFileSync(
+    resolve(import.meta.dirname, '..', 'dist/practice/paths.json'),
+    'utf8'
+  )
+);
+for (const loc of practicePaths) {
+  routes.push({ loc, priority: '0.7', changefreq: 'monthly' });
+}
 // タイプでスタディ（public/typing の静的ページ）。一覧は scripts/generate-typing-pages.mjs が作る
 const typingUrls: string[] = JSON.parse(
   readFileSync(

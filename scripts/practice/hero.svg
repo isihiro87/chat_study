@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 270">
+<ellipse cx="214" cy="240" rx="156" ry="12" fill="#a9e7dc"/>
+<g fill="none" stroke="#16395a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<path stroke="#54bfae" stroke-width="2" stroke-dasharray="5 7" d="M14 175C-4 56 148 74 87 37S23 139 259 50Q388 1 411 132"/>
+<path fill="#ffce4f" d="M88 105Q70 96 55 106L32 94 41 120 35 145 60 135Q79 149 99 129Z" opacity="0"/>
+<path d="M137 178Q79 212 53 166M273 159Q348 217 362 139"/>
+<path fill="#fff" d="M59 177Q33 176 30 148Q31 140 39 150Q37 130 46 139L53 151Q59 137 63 145L62 164Z"/>
+<path d="M183 192L165 228M243 192L257 227" stroke-width="8"/>
+<path fill="#ffba43" d="M175 238H126Q117 217 154 218Q177 215 175 238M249 238H299Q302 219 270 218Q246 214 249 238"/>
+<g transform="rotate(-6 210 140)">
+<path fill="#15b89e" d="M88 86L201 100 318 82 334 211Q257 200 214 225Q161 202 83 212Z"/>
+<path fill="white" d="M93 78L204 90 313 72 323 200Q260 190 214 213Q165 191 93 202Z"/>
+<path fill="#fffef6" d="M104 64Q160 53 211 86Q252 51 305 61L312 187Q266 179 214 209Q168 182 102 190Z"/>
+<path d="M211 86L214 202" stroke="#b0d7d3"/>
+<path fill="#ff7662" d="M263 60V111L275 98 286 106 285 58Z"/>
+<path d="M162 121V131M249 121V131" stroke-width="10"/>
+<path d="M190 144Q207 172 224 144Z" fill="#ff806c"/>
+<path d="M137 141H150M261 141H274" stroke="#ffa998" stroke-width="9"/>
+<path fill="#244a74" d="M123 48V76Q160 62 194 79L196 48Z"/>
+<path fill="#365d8a" d="M82 40L157 13 235 42 161 65Z"/>
+<path d="M157 39L107 50V76" stroke="#ffbd44"/>
+<path fill="#ffc54e" d="M106 71L98 90 115 89Z"/>
+</g>
+<g transform="rotate(27 365 127)">
+<path fill="#ffd054" d="M350 60H380V174L365 207 350 174Z"/>
+<path fill="#ff8573" d="M350 79V56Q350 46 360 46H370Q380 46 380 56V79Z"/>
+<path fill="white" d="M350 71H380V83H350ZM350 174L365 207 380 174Z"/>
+<path d="M365 92V162" stroke="#fa973d"/>
+<path d="M361 198H369L365 207Z" fill="#173657"/>
+</g>
+<path fill="white" d="M341 163Q326 145 346 130Q356 122 367 131Q375 139 366 140Q377 149 365 152Q365 166 341 163Z"/>
+<path fill="#ffcf47" stroke-width="3" d="M55 40Q59 62 76 64Q59 68 55 88Q52 68 34 64Q52 60 55 40ZM323 11Q325 25 339 27Q325 32 323 44Q318 29 307 27Q319 25 323 11ZM379 191Q381 206 395 208Q381 211 379 227Q376 212 362 208Q377 205 379 191Z"/>
+<path stroke="#ff8861" stroke-width="6" d="M266 28L272 10M284 35L297 21M64 209L48 223M77 219L71 236"/>
+</g></svg>

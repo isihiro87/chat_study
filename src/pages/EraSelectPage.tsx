@@ -1,3 +1,4 @@
+import { plainLabel } from '../utils/ruby';
 import { useState, useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ChevronRight, Check, Clock, Shuffle } from 'lucide-react';
@@ -18,8 +19,11 @@ export function EraSelectPage() {
   const { subjectId } = useParams<{ subjectId: string }>();
   const subject = subjectId ? getSubject(subjectId) : undefined;
   const { userProfile } = useAuth();
-  const [selectedGrade, setSelectedGrade] = useState(() => userProfile.grade ?? 1);
-  const { getEraProgress, getCompletionStatus, getTopicProgress } = useStudyProgress();
+  const [selectedGrade, setSelectedGrade] = useState(
+    () => userProfile.grade ?? 1
+  );
+  const { getEraProgress, getCompletionStatus, getTopicProgress } =
+    useStudyProgress();
 
   // 学年切り替え時にスクロール位置をリセット
   useEffect(() => {
@@ -57,7 +61,15 @@ export function EraSelectPage() {
           { name: subject.name, path: `/subjects/${subjectId}` },
         ]}
       />
-      <Header title={subject.name} subtitle={subjectId === 'history' ? '学びたい時代をえらぼう' : '学びたい単元をえらぼう'} showBack />
+      <Header
+        title={subject.name}
+        subtitle={
+          subjectId === 'history'
+            ? '学びたい時代をえらぼう'
+            : '学びたい単元をえらぼう'
+        }
+        showBack
+      />
 
       <main className="mx-auto max-w-md px-4 py-4">
         {/* 学年タブ */}
@@ -96,7 +108,9 @@ export function EraSelectPage() {
             </div>
             <div className="flex-1">
               <h3 className="font-bold">まとめクイズ</h3>
-              <p className="text-sm text-white/80">範囲をえらんでランダム出題</p>
+              <p className="text-sm text-white/80">
+                範囲をえらんでランダム出題
+              </p>
             </div>
             <ChevronRight className="h-5 w-5 text-white/60" />
           </Link>
@@ -108,7 +122,8 @@ export function EraSelectPage() {
             {directTopics.map((topic) => {
               const status = getCompletionStatus(topic.id);
               const tp = getTopicProgress(topic.id);
-              const hasQuizScore = tp.quizBestScore !== null && tp.quizTotalQuestions !== null;
+              const hasQuizScore =
+                tp.quizBestScore !== null && tp.quizTotalQuestions !== null;
 
               return (
                 <Link
@@ -120,8 +135,12 @@ export function EraSelectPage() {
                     {topic.icon}
                   </div>
                   <div className="flex-1">
-                    <h3 className="font-semibold text-gray-800">{topic.name}</h3>
-                    <p className="text-sm text-gray-500">{topic.subtitle}</p>
+                    <h3 className="font-semibold text-gray-800">
+                      {plainLabel(topic.name)}
+                    </h3>
+                    <p className="text-sm text-gray-500">
+                      {plainLabel(topic.subtitle)}
+                    </p>
                     {hasQuizScore && (
                       <p className="mt-0.5 text-xs text-amber-500 font-medium">
                         Q: {tp.quizBestScore}/{tp.quizTotalQuestions}
@@ -148,7 +167,8 @@ export function EraSelectPage() {
           <div className="space-y-3">
             {filteredEras.map((era) => {
               const progress = getEraProgress(era.id);
-              const allDone = progress.completed === progress.total && progress.total > 0;
+              const allDone =
+                progress.completed === progress.total && progress.total > 0;
 
               return (
                 <Link
@@ -167,7 +187,7 @@ export function EraSelectPage() {
                     <div className="flex h-7 w-7 items-center justify-center rounded-full bg-emerald-500">
                       <Check className="h-4 w-4 text-white" />
                     </div>
-                  ) : (progress.completed > 0 || progress.inProgress > 0) ? (
+                  ) : progress.completed > 0 || progress.inProgress > 0 ? (
                     <span className="rounded-full bg-amber-50 px-2.5 py-1 text-xs font-bold text-amber-600">
                       {progress.completed}/{progress.total}
                     </span>
@@ -182,7 +202,11 @@ export function EraSelectPage() {
 
         {filteredEras.length === 0 && (
           <div className="py-12 text-center">
-            <p className="text-gray-500">{subjectId === 'history' ? '時代がありません' : '単元がありません'}</p>
+            <p className="text-gray-500">
+              {subjectId === 'history'
+                ? '時代がありません'
+                : '単元がありません'}
+            </p>
           </div>
         )}
       </main>

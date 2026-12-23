@@ -34,3 +34,10 @@ export function rubyToParenthesized(text: string): string {
     (_m, base: string, reading: string) => `${base}（${reading}）`
   );
 }
+
+// Labels and metadata must contain only the base text, even for HTML-style ruby.
+export function plainLabel(text: string): string {
+  return stripRuby(text)
+    .replace(/<r[tp]\b[^>]*>[\s\S]*?<\/r[tp]>/gi, '')
+    .replace(/<\/?(?:ruby|rt|rp|rb)\b[^>]*>/gi, '');
+}

@@ -1,3 +1,4 @@
+import { plainLabel } from '../utils/ruby';
 import { Link, useParams } from 'react-router-dom';
 import { ChevronRight, Check, Clock } from 'lucide-react';
 import { Header } from '../components/common/Header';
@@ -7,11 +8,15 @@ import { getSubject } from '../data/subjects';
 import { useStudyProgress } from '../hooks/useStudyProgress';
 
 export function TopicSelectPage() {
-  const { subjectId, eraId } = useParams<{ subjectId: string; eraId: string }>();
+  const { subjectId, eraId } = useParams<{
+    subjectId: string;
+    eraId: string;
+  }>();
   const era = eraId ? getEra(eraId) : undefined;
   const subject = subjectId ? getSubject(subjectId) : undefined;
   const topics = eraId ? getTopicsByEra(eraId) : [];
-  const { getCompletionStatus, getTopicProgress, getEraProgress } = useStudyProgress();
+  const { getCompletionStatus, getTopicProgress, getEraProgress } =
+    useStudyProgress();
 
   if (!era || !subjectId) {
     return (
@@ -22,12 +27,15 @@ export function TopicSelectPage() {
   }
 
   const eraProgress = eraId ? getEraProgress(eraId) : null;
-  const allCompleted = eraProgress && eraProgress.completed === eraProgress.total && eraProgress.total > 0;
+  const allCompleted =
+    eraProgress &&
+    eraProgress.completed === eraProgress.total &&
+    eraProgress.total > 0;
 
   return (
     <div className="min-h-screen bg-gray-50">
       <SEOHead
-        title={`${era.name} - ${subject?.name ?? '学習'}`}
+        title={`${era.name}の単元一覧 - ${subject?.name ?? '学習'}`}
         description={`${era.name}（${era.period}）のトピックを動画・フラッシュカード・クイズで学べます。`}
         path={`/subjects/${subjectId}/eras/${eraId}`}
         breadcrumbs={[
@@ -68,7 +76,8 @@ export function TopicSelectPage() {
           {topics.map((topic) => {
             const status = getCompletionStatus(topic.id);
             const tp = getTopicProgress(topic.id);
-            const hasQuizScore = tp.quizBestScore !== null && tp.quizTotalQuestions !== null;
+            const hasQuizScore =
+              tp.quizBestScore !== null && tp.quizTotalQuestions !== null;
 
             return (
               <Link
@@ -80,9 +89,13 @@ export function TopicSelectPage() {
                   {topic.icon}
                 </div>
                 <div className="flex-1">
-                  <h3 className="font-semibold text-gray-800">{topic.name}</h3>
+                  <h3 className="font-semibold text-gray-800">
+                    {plainLabel(topic.name)}
+                  </h3>
                   <div className="flex items-center gap-2">
-                    <p className="text-sm text-gray-500">{topic.subtitle}</p>
+                    <p className="text-sm text-gray-500">
+                      {plainLabel(topic.subtitle)}
+                    </p>
                   </div>
                   {hasQuizScore && (
                     <p className="mt-0.5 text-xs text-amber-500 font-medium">

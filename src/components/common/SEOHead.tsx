@@ -1,3 +1,4 @@
+import { plainLabel } from '../../utils/ruby';
 import { useEffect } from 'react';
 import {
   SITE_NAME,
@@ -49,9 +50,14 @@ function setJsonLd(json: string) {
   el.textContent = json;
 }
 
-export function SEOHead({ title, description, path, breadcrumbs }: SEOHeadProps) {
-  const fullTitle = buildTitle(title);
-  const desc = description || DEFAULT_DESCRIPTION;
+export function SEOHead({
+  title,
+  description,
+  path,
+  breadcrumbs,
+}: SEOHeadProps) {
+  const fullTitle = plainLabel(buildTitle(title));
+  const desc = plainLabel(description || DEFAULT_DESCRIPTION);
   const canonicalUrl = buildCanonicalUrl(path);
 
   useEffect(() => {
@@ -60,7 +66,7 @@ export function SEOHead({ title, description, path, breadcrumbs }: SEOHeadProps)
     setMetaTag('description', desc);
 
     // OGP
-    const ogImage = `${BASE_URL}/images/og-image.png`;
+    const ogImage = `${BASE_URL}/practice/share.png`;
     setMetaTag('og:title', fullTitle, true);
     setMetaTag('og:description', desc, true);
     setMetaTag('og:type', 'website', true);
@@ -80,7 +86,11 @@ export function SEOHead({ title, description, path, breadcrumbs }: SEOHeadProps)
 
     // JSON-LD
     if (breadcrumbs && breadcrumbs.length > 0) {
-      setJsonLd(buildBreadcrumbJsonLd(breadcrumbs));
+      setJsonLd(
+        buildBreadcrumbJsonLd(
+          breadcrumbs.map((item) => ({ ...item, name: plainLabel(item.name) }))
+        )
+      );
     }
   }, [fullTitle, desc, canonicalUrl, breadcrumbs]);
 

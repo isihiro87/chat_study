@@ -112,7 +112,7 @@ export function HistoryChatPage() {
   return (
     <>
       <SEOHead
-        title={`${chat.title} - 歴史チャット`}
+        title={`${chat.title} - チャット学習`}
         description={`${chat.title}（${chat.subtitle}）をチャット形式で楽しく学べます。`}
         path={`/chat/${chatId}`}
         breadcrumbs={[

@@ -9,7 +9,10 @@ import { resolve, relative, dirname } from 'node:path';
 
 const SRC_DIR = resolve(import.meta.dirname, '../src');
 const SUBJECTS_DIR = resolve(SRC_DIR, 'data/subjects');
-const OUTPUT_FILE = resolve(SRC_DIR, 'data/generated/topic-registry.generated.ts');
+const OUTPUT_FILE = resolve(
+  SRC_DIR,
+  'data/generated/topic-registry.generated.ts'
+);
 
 interface TopicMetaRaw {
   id: string;
@@ -42,8 +45,8 @@ function findTopicFiles(dir: string): string[] {
       const full = resolve(d, entry);
       if (statSync(full).isDirectory()) {
         walk(full);
-      } else if (entry === 'index.ts' && d.includes('/topics/')) {
-        const parts = d.split('/');
+      } else if (entry === 'index.ts') {
+        const parts = d.split(/[\\/]/);
         const topicsIdx = parts.lastIndexOf('topics');
         if (topicsIdx >= 0 && topicsIdx === parts.length - 2) {
           results.push(full);
@@ -109,7 +112,15 @@ function extractEras(filePath: string): EraMetaRaw[] {
     const order = extractNumberField(block, 'order');
     const grade = extractNumberField(block, 'grade');
 
-    if (id && subjectId && name && subtitle && period && icon && order !== null) {
+    if (
+      id &&
+      subjectId &&
+      name &&
+      subtitle &&
+      period &&
+      icon &&
+      order !== null
+    ) {
       eras.push({ id, subjectId, name, subtitle, period, icon, order, grade });
     }
   }
@@ -162,7 +173,18 @@ function main() {
       // no chat.ts
     }
 
-    metas.push({ id, eraId, name, subtitle, icon, order, chatId, hasExamples, indexPath, chatPath });
+    metas.push({
+      id,
+      eraId,
+      name,
+      subtitle,
+      icon,
+      order,
+      chatId,
+      hasExamples,
+      indexPath,
+      chatPath,
+    });
   }
 
   // Generate output
@@ -189,7 +211,9 @@ function main() {
   ];
 
   for (const e of eras) {
-    lines.push(`  { id: ${JSON.stringify(e.id)}, subjectId: ${JSON.stringify(e.subjectId)}, name: ${JSON.stringify(e.name)}, subtitle: ${JSON.stringify(e.subtitle)}, period: ${JSON.stringify(e.period)}, icon: ${JSON.stringify(e.icon)}, order: ${e.order}, grade: ${e.grade ?? 'undefined'} },`);
+    lines.push(
+      `  { id: ${JSON.stringify(e.id)}, subjectId: ${JSON.stringify(e.subjectId)}, name: ${JSON.stringify(e.name)}, subtitle: ${JSON.stringify(e.subtitle)}, period: ${JSON.stringify(e.period)}, icon: ${JSON.stringify(e.icon)}, order: ${e.order}, grade: ${e.grade ?? 'undefined'} },`
+    );
   }
   lines.push('];');
   lines.push('');
@@ -197,19 +221,27 @@ function main() {
   lines.push('// All topic metadata (lightweight, no content)');
   lines.push('export const topicMetas: TopicMeta[] = [');
   for (const m of metas) {
-    lines.push(`  { id: ${JSON.stringify(m.id)}, eraId: ${JSON.stringify(m.eraId)}, name: ${JSON.stringify(m.name)}, subtitle: ${JSON.stringify(m.subtitle)}, icon: ${JSON.stringify(m.icon)}, order: ${m.order}, chatId: ${m.chatId ? JSON.stringify(m.chatId) : 'null'}, hasExamples: ${m.hasExamples} },`);
+    lines.push(
+      `  { id: ${JSON.stringify(m.id)}, eraId: ${JSON.stringify(m.eraId)}, name: ${JSON.stringify(m.name)}, subtitle: ${JSON.stringify(m.subtitle)}, icon: ${JSON.stringify(m.icon)}, order: ${m.order}, chatId: ${m.chatId ? JSON.stringify(m.chatId) : 'null'}, hasExamples: ${m.hasExamples} },`
+    );
   }
   lines.push('];');
   lines.push('');
 
   // Content loaders
-  lines.push('// Lazy content loaders (dynamic import, not loaded until called)');
-  lines.push('export const contentLoaders: Record<string, () => Promise<TopicContent>> = {');
+  lines.push(
+    '// Lazy content loaders (dynamic import, not loaded until called)'
+  );
+  lines.push(
+    'export const contentLoaders: Record<string, () => Promise<TopicContent>> = {'
+  );
   for (const m of metas) {
     const content = readFileSync(resolve(outputDir, m.indexPath), 'utf-8');
     const exportMatch = content.match(/export\s+const\s+(\w+)\s*:\s*Topic/);
     if (exportMatch) {
-      lines.push(`  ${JSON.stringify(m.id)}: () => import(${JSON.stringify(m.indexPath)}).then(m => m.${exportMatch[1]}.content),`);
+      lines.push(
+        `  ${JSON.stringify(m.id)}: () => import(${JSON.stringify(m.indexPath)}).then(m => m.${exportMatch[1]}.content),`
+      );
     }
   }
   lines.push('};');
@@ -217,25 +249,33 @@ function main() {
 
   // Chat loaders
   lines.push('// Lazy chat loaders (dynamic import, not loaded until called)');
-  lines.push('export const chatLoaders: Record<string, () => Promise<HistoryChat>> = {');
+  lines.push(
+    'export const chatLoaders: Record<string, () => Promise<HistoryChat>> = {'
+  );
   for (const m of metas) {
     if (m.chatId && m.chatPath) {
       const chatContent = readFileSync(resolve(outputDir, m.chatPath), 'utf-8');
-      const chatExportMatch = chatContent.match(/export\s+const\s+(\w+)\s*:\s*HistoryChat/);
+      const chatExportMatch = chatContent.match(
+        /export\s+const\s+(\w+)\s*:\s*HistoryChat/
+      );
       if (chatExportMatch) {
-        lines.push(`  ${JSON.stringify(m.chatId)}: () => import(${JSON.stringify(m.chatPath)}).then(m => m.${chatExportMatch[1]}),`);
+        lines.push(
+          `  ${JSON.stringify(m.chatId)}: () => import(${JSON.stringify(m.chatPath)}).then(m => m.${chatExportMatch[1]}),`
+        );
       }
     }
   }
   lines.push('};');
   lines.push('');
 
-  writeFileSync(OUTPUT_FILE, lines.join('\n') + '\n');
+  writeFileSync(OUTPUT_FILE, lines.join('\n'));
   console.log(`Generated ${OUTPUT_FILE}`);
   console.log(`  Eras: ${eras.length}`);
   console.log(`  Topics: ${metas.length}`);
   console.log(`  Content loaders: ${metas.length}`);
-  console.log(`  Chat loaders: ${metas.filter(m => m.chatId && m.chatPath).length}`);
+  console.log(
+    `  Chat loaders: ${metas.filter((m) => m.chatId && m.chatPath).length}`
+  );
 }
 
 main();
