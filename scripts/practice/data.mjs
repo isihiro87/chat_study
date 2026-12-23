@@ -71,6 +71,10 @@ for (const subject of ['math', 'english', 'science', 'history', 'geography']) {
     data.push({
       order: t.order,
       chapter: path.split(/[\\/]/).slice(0, -1).join('/'),
+      deck:
+        subject === 'english'
+          ? t.flashcards.map((c) => [rich(c.back), rich(c.front)])
+          : cards,
       cards,
       era,
       subject,

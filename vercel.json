@@ -73,7 +73,7 @@
       "destination": "https://mubista.web.app/:path*"
     },
     {
-      "source": "/((?!assets/|typing|practice|tsudumon|mubista|api/|sitemap\\.xml|robots\\.txt).*)",
+      "source": "/((?!assets/|typing|practice|game/|flashcards/|tsudumon|mubista|api/|sitemap\\.xml|robots\\.txt).*)",
       "destination": "/index.html"
     }
   ]

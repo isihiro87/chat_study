@@ -35,7 +35,7 @@ const canonicalOf = (path: string): string =>
   `${BASE_URL}${path.endsWith('/') ? path : `${path}/`}`;
 const SITE_NAME = 'チャットでスタディ';
 const DEFAULT_DESC =
-  '数学・英語・理科・社会の練習問題と解説付きプリント。学年や単元から選んで、チャット解説・一問一答・タイピングで定期テスト対策。';
+  '中学1〜3年の数学・英語・理科・社会を単元別に学べる無料教材。解説付き練習問題と印刷用プリント、暗記カード、一問一答、4択クイズ、タイピングで定期テスト対策ができます。';
 
 const DIST_DIR = resolve(import.meta.dirname, '..', 'dist');
 
@@ -83,6 +83,14 @@ interface BreadcrumbItem {
 }
 
 function buildBreadcrumbJsonLd(items: BreadcrumbItem[]): string {
+  if (items.length === 1 && items[0].path === '/')
+    return JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: SITE_NAME,
+      url: canonicalOf('/'),
+      inLanguage: 'ja',
+    });
   const listItems = items.map((item, i) => ({
     '@type': 'ListItem',
     position: i + 1,
@@ -128,7 +136,7 @@ function buildTopPage(): PageData {
       <h2><a href="/practice/">中学生の練習問題・無料プリント</a></h2>
       <p><a href="/practice/history/">中学歴史の一問一答</a>・<a href="/practice/geography/">中学地理の練習問題</a>・<a href="/practice/math/">数学</a>・<a href="/practice/science/">理科</a>・<a href="/practice/english/">英語</a></p>
       <h2><a href="/practice/chats/">チャット解説一覧</a></h2><a href="/for-parents/">保護者の方へ</a>・<a href="/premium/">プレミアムコース</a><h2>ゲームで覚える</h2>
-      <ul><li><a href="/typing/">中学歴史タイピング「タイプでスタディ」</a></li></ul>
+      <ul><li><a href="/flashcards/">社会・理科・英語の暗記カード</a></li><li><a href="/game/">中学生の勉強ゲーム・4択クイズ</a></li><li><a href="/typing/">中学歴史タイピング「タイプでスタディ」</a></li></ul>
     `,
   };
 }
@@ -148,8 +156,8 @@ function buildSubjectPage(subjectId: string): PageData {
 
   return {
     path: `/subjects/${subjectId}`,
-    title: `${subject.name} - 中学${subject.name}`,
-    description: `中学${subject.name}を動画・フラッシュカード・クイズで楽しく学べます。定期テスト対策に最適。`,
+    title: `中学${subject.name}の単元一覧と学習教材`,
+    description: `中学${subject.name}の単元を一覧から選べます。解説で要点をつかみ、暗記カードと確認クイズで定期テストの復習をしましょう。`,
     breadcrumbs: [
       { name: 'ホーム', path: '/' },
       { name: subject.name, path: `/subjects/${subjectId}` },
@@ -179,7 +187,7 @@ function buildEraPage(subjectId: string, era: Era): PageData {
   return {
     path: `/subjects/${subjectId}/eras/${era.id}`,
     title: `${era.name}の単元一覧 - ${subject.name}`,
-    description: `${era.name}（${era.period}）のトピックをチャット解説・フラッシュカード・クイズで学べます。中学${subject.name}の定期テスト対策に。`,
+    description: `${era.name}（${era.period}）の単元一覧。学習したいテーマを選んで、解説・暗記カード・クイズで復習できます。`,
     breadcrumbs: [
       { name: 'ホーム', path: '/' },
       { name: subject.name, path: `/subjects/${subjectId}` },
@@ -229,7 +237,7 @@ function buildTopicPage(subjectId: string, era: Era, topic: Topic): PageData {
 
   return {
     path: `/subjects/${subjectId}/eras/${era.id}/topics/${topic.id}`,
-    title: `${topic.name} - ${subject.name}`,
+    title: `${topic.name}の解説と確認クイズ｜中学${subject.name}`,
     description: `${topic.name}（${topic.subtitle}）をチャット解説・フラッシュカード・クイズで学べます。中学${subject.name}の定期テスト対策に。`,
     breadcrumbs: [
       { name: 'ホーム', path: '/' },
@@ -284,8 +292,8 @@ function buildChatPage(chat: HistoryChat): PageData {
 
   return {
     path: `/chat/${chat.id}`,
-    title: `${chat.title} - チャット学習`,
-    description: `${chat.title}（${chat.subtitle}）をチャット形式で楽しく学べます。中学生向け無料学習サイト。`,
+    title: `${chat.title}｜中学生向けチャット解説`,
+    description: `${chat.title}（${chat.subtitle}）をチャット形式で楽しく学べます。`,
     breadcrumbs: [
       { name: 'ホーム', path: '/' },
       { name: chat.title, path: `/chat/${chat.id}` },
@@ -356,7 +364,7 @@ function applyTemplate(template: string, page: PageData): string {
   // JSON-LD を挿入（</head> の前）
   html = html.replace(
     '</head>',
-    `<script type="application/ld+json">${jsonLd}</script>\n</head>`
+    `<script id="seo-jsonld" type="application/ld+json">${jsonLd}</script>\n</head>`
   );
 
   // <div id="root"></div> 内にnoscriptコンテンツを挿入

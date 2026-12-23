@@ -1,0 +1,341 @@
+#activity [hidden] {
+  display: none;
+}
+#activity {
+  padding-bottom: 36px;
+  overflow-wrap: anywhere;
+}
+.play-hero,
+.course-head,
+.setup,
+.status,
+.group-head,
+#dock,
+#result-actions,
+#review-actions,
+.jump,
+.tool-links {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.play-hero,
+.course-head {
+  background: #e1f5ef;
+  border-radius: 26px;
+  padding: clamp(18px, 4vw, 44px);
+  flex-wrap: nowrap;
+  justify-content: space-between;
+}
+[data-mode='game'] :is(.play-hero, .course-head) {
+  background: #fff1ce;
+}
+#activity svg {
+  width: 25%;
+  max-width: 240px;
+  flex: none;
+}
+#activity small {
+  font-weight: bold;
+  color: var(--accent);
+}
+#activity h1 {
+  font-size: clamp(22px, 3.3vw, 36px);
+  line-height: 1.5;
+  margin: 6px 0;
+}
+#activity :is(.subjects, .topics),
+#choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+}
+#activity .topics {
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+}
+#activity :is(.subjects, .topics, .tool-links) a,
+.sample,
+.setup,
+.face,
+.miss {
+  display: grid;
+  background: white;
+  padding: 20px;
+  gap: 8px;
+  border-radius: 18px;
+  border: 1px solid #dde6e9;
+  box-shadow: 0 3px 0 #19344109;
+}
+#activity .subjects b {
+  background: var(--pale);
+  color: var(--accent);
+  width: 44px;
+  text-align: center;
+  font-size: 24px;
+  border-radius: 14px;
+}
+#activity :is(.subjects, .topics, .tool-links) a:hover,
+#activity .row:target {
+  border-color: var(--accent);
+  box-shadow: 0 3px 0 var(--accent);
+}
+#activity :is(.subjects, .topics) strong {
+  font-size: 19px;
+}
+#activity :is(.subjects span, .topics p) {
+  font-size: 14px;
+  color: #526478;
+}
+#activity .tool-links a {
+  flex: 1 1 200px;
+  font-weight: bold;
+}
+.tool-links,
+.sample,
+.group-head,
+.setup,
+#resume,
+#result-actions,
+.miss {
+  margin: 20px 0;
+}
+#activity .setup {
+  display: flex;
+}
+#activity .switch {
+  display: flex;
+  background: #eef2f5;
+  border-radius: 15px;
+  padding: 4px;
+}
+#activity .switch button {
+  flex: auto;
+  background: transparent;
+  border: none;
+  padding: 10px;
+}
+#activity .switch [aria-pressed='true'] {
+  color: white;
+  background: #193d55;
+}
+#activity select {
+  border: 1px solid #ced9df;
+  padding: 10px;
+  border-radius: 10px;
+  background: white;
+  font: inherit;
+}
+#activity .launch,
+#activity .resume {
+  background: #00776c;
+  color: white;
+  border: none;
+  box-shadow: 0 3px 0 #005249;
+  padding: 13px 22px;
+  font-size: 16px;
+}
+#activity #begin {
+  flex: 1 1 225px;
+}
+#review-actions:empty,
+#message:empty {
+  display: none;
+}
+#review-actions {
+  width: 100%;
+}
+.jump a {
+  background: var(--pale);
+  color: var(--accent);
+  border-radius: 12px;
+  font-weight: bold;
+  padding: 8px 15px;
+}
+.group-head,
+.status {
+  justify-content: space-between;
+}
+.group-head h3 {
+  margin: 0;
+}
+#activity .row {
+  text-align: left;
+  align-items: flex-start;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+}
+#activity .row span {
+  margin: 0;
+}
+#session {
+  max-width: 760px;
+  margin: auto;
+}
+#activity progress {
+  accent-color: #008779;
+  width: 100%;
+  height: 10px;
+  margin: 15px 0;
+}
+#activity .face {
+  display: grid;
+  width: 100%;
+  padding: clamp(16px, 4vw, 36px);
+  text-align: left;
+  min-height: 210px;
+  font-size: clamp(18px, 2.4vw, 23px);
+  font-weight: bold;
+  align-content: center;
+  gap: 18px;
+  transform: none;
+}
+#activity .face small {
+  display: block;
+  font-size: 14px;
+}
+#activity .face img {
+  max-width: 100%;
+  margin: auto;
+  max-height: 275px;
+}
+#activity .answer {
+  border-top: 2px dashed #cde2dc;
+  padding-top: 16px;
+  color: #00675c;
+  font-size: 1.2em;
+}
+#card[aria-expanded='false'] .answer {
+  visibility: hidden;
+}
+#dock {
+  position: fixed;
+  z-index: 5;
+  inset: auto 0 0;
+  width: min(760px, 92%);
+  margin: auto;
+  background: #faf9f7;
+  padding: 12px 0 calc(16px + env(safe-area-inset-bottom));
+  box-shadow: 0 -10px 14px #faf9f7;
+  flex-wrap: nowrap;
+}
+#session:has(#dock) {
+  padding-bottom: calc(100px + env(safe-area-inset-bottom));
+}
+#activity #dock button {
+  box-sizing: border-box;
+  height: 56px;
+  padding: 0 3px;
+  line-height: 1.25;
+  transform: none;
+}
+#card {
+  scroll-margin-bottom: 105px;
+}
+#activity:has(#dock) ~ *,
+body:has(#dock) footer {
+  display: none;
+}
+
+#dock button {
+  flex: 1;
+  padding: 14px 4px;
+  font-size: 16px;
+}
+#activity .unknown,
+#choices .wrong {
+  background: #ffede6;
+  color: #9c361b;
+  border-color: #efa589;
+}
+#choices {
+  margin: 18px 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+#choices button {
+  font-size: 17px;
+  min-height: 65px;
+}
+#choices .correct {
+  background: #d5f6e9;
+  border-color: #00776c;
+  color: #005249;
+}
+#feedback .launch {
+  margin-top: 16px;
+  width: 100%;
+}
+@media (max-width: 600px) {
+  #activity svg {
+    display: none;
+  }
+  #activity .switch {
+    width: 100%;
+  }
+  #choices {
+    grid-template-columns: 1fr;
+  }
+  #choices button {
+    min-height: 48px;
+  }
+  .status {
+    font-size: 14px;
+    gap: 6px;
+  }
+  .status strong {
+    flex: 1;
+  }
+  .status button {
+    padding: 7px;
+  }
+  #activity .subjects {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  #activity .subjects a {
+    padding: 14px;
+  }
+  #activity .face {
+    min-height: 270px;
+  }
+}
+
+#paper-cards {
+  display: none;
+}
+@media print {
+  .printing :is(#browse, #session, .crumb, footer, header) {
+    display: none !important;
+  }
+  .printing #paper-cards {
+    display: block;
+  }
+  #paper-cards section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border: 1px dashed #555;
+    break-inside: avoid;
+  }
+  #paper-cards section div {
+    display: grid;
+    place-content: center;
+    min-height: 43mm;
+    padding: 4mm;
+  }
+  #paper-cards section div + div {
+    border-left: 1px dotted #777;
+  }
+}
+
+.sample article + article {
+  border-top: 1px solid var(--edge);
+  padding-top: 16px;
+}
+.sample article a {
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 700;
+}
+.sample img {
+  max-width: 100%;
+}

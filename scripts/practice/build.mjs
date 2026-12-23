@@ -1,3 +1,4 @@
+import { buildActivities } from './activities.mjs';
 import { buildQA } from './qa.mjs';
 import fs from 'node:fs';
 import { buildReview } from './review.mjs';
@@ -62,6 +63,8 @@ const pick = (s) => topics.filter((t) => t.subject === s);
 const nav = subjects.map((s) => `<a href="${hub(s)}">${names[s]}</a>`).join('');
 fs.mkdirSync('dist' + root, { recursive: true });
 for (const f of [
+  'activity.js',
+  'activity.css',
   'hero.svg',
   'style.css',
   'app.js',
@@ -86,15 +89,19 @@ await sharp('scripts/practice/hero.svg', { density: 240 })
   .flatten({ background: '#e4faf4' })
   .png()
   .toFile('dist/practice/share.png');
-function page(path, title, desc, body, s, t) {
+function page(path, title, desc, body, s, t, trail) {
   if (paths.includes(path)) throw Error(path);
   paths.push(path);
-  const crumbs = [
+  const crumbs = trail ?? [
     ['/', 'ホーム'],
     [root, '練習問題'],
     ...(s ? [[hub(s), names[s]]] : path !== root ? [[path, title]] : []),
     ...(t ? [[path, t.title]] : []),
   ];
+  const image =
+    base +
+    '/practice/' +
+    (t && materials[t.slug] ? materials[t.slug] + '.webp' : 'share.png');
   const meta = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -113,10 +120,18 @@ function page(path, title, desc, body, s, t) {
         url: base + path,
         description: desc,
         inLanguage: 'ja',
+        image,
+        isPartOf: {
+          '@type': 'WebSite',
+          name: 'チャットでスタディ',
+          url: base + '/',
+        },
         ...(t
           ? {
               educationalLevel: '中学校',
-              learningResourceType: '練習問題',
+              learningResourceType: t.cards.length
+                ? ['練習問題', '一問一答']
+                : '練習問題',
               about: names[s],
             }
           : {}),
@@ -127,8 +142,8 @@ function page(path, title, desc, body, s, t) {
   fs.writeFileSync(
     'dist' + path + 'index.html',
     `<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${esc(title)}｜チャットでスタディ</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${base + path}"><meta property="og:image" content="https://www.chatstudy.jp/practice/${t && materials[t.slug] ? materials[t.slug] + '.webp' : 'share.png'}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${base + path}"><link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/practice/style.css"><script defer src="/practice/app.js"></script><script type="application/ld+json">${JSON.stringify(meta).replaceAll('<', '\\u003c')}</script></head>
-<body><header><div><a href="/" class="logo"><b>•••</b>チャットでスタディ</a><nav><a href="/practice/">練習問題</a>${s ? nav.replace('href="' + hub(s) + '"', 'aria-current="page" href="' + hub(s) + '"') : nav}</nav><a href="/typing/" class="type">⌨ タイピング</a></div></header>
+<title>${esc(title)}｜チャットでスタディ</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${base + path}"><meta property="og:image" content="${image}"><meta property="og:site_name" content="チャットでスタディ"><meta property="og:type" content="website"><meta property="og:locale" content="ja_JP"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${image}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${base + path}"><link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/practice/style.css">${trail ? '<link rel="stylesheet" href="/practice/activity.css"><script defer src="/practice/activity.js"></script>' : '<script defer src="/practice/app.js"></script>'}<script type="application/ld+json">${JSON.stringify(meta).replaceAll('<', '\\u003c')}</script></head>
+<body><header><div><a href="/" class="logo"><b>•••</b>チャットでスタディ</a><nav><a href="/practice/">練習問題</a>${trail ? '<a href="/flashcards/">暗記カード</a><a href="/game/">勉強ゲーム</a>' : s ? nav.replace('href="' + hub(s) + '"', 'aria-current="page" href="' + hub(s) + '"') : nav}</nav><a href="/typing/" class="type">⌨ タイピング</a></div></header>
 <main class="${s || ''}">${
       path !== root
         ? `<div class="crumb">${crumbs
@@ -137,7 +152,7 @@ function page(path, title, desc, body, s, t) {
             .join('')}${esc(crumbs.at(-1)[1])}</div>`
         : ''
     }${body}</main>
-<footer><a href="/practice/qa/">一問一答</a>　<a href="/practice/chats/">チャット解説</a>　<a href="/">チャットでスタディ</a>　<a href="/practice/">練習問題一覧</a>　<a href="/typing/">タイプでスタディ</a><br><a href="/for-parents/">保護者の方へ</a>　<a href="/premium/">プレミアムコース</a></footer></body></html>`
+<footer><a href="/flashcards/">暗記カード</a>　<a href="/game/">勉強ゲーム</a>　<a href="/practice/qa/">一問一答</a>　<a href="/practice/chats/">チャット解説</a>　<a href="/">チャットでスタディ</a>　<a href="/practice/">練習問題一覧</a>　<a href="/typing/">タイプでスタディ</a><br><a href="/for-parents/">保護者の方へ</a>　<a href="/premium/">プレミアムコース</a></footer></body></html>`
   );
 }
 const renderQuestion = ([q, opts, idx, why, img, level], i) =>
@@ -286,7 +301,7 @@ page(
   '中学生の無料練習問題・プリント｜数学・英語・理科・社会',
   `中学の数学・英語・理科・歴史・地理を全${topics.length}単元から検索。解説付きの問題をその場で採点し、間違えた問題を復習。問題と解答の印刷にも対応。`,
   `<div class="hero"><div><small>中学 1〜3 年　／　全 ${count(topics)} 問</small><h1>中学生の<span>練習問題</span></h1><p>その場で採点。解説付きで印刷も無料。</p>${search}</div><img src="/practice/hero.svg" width="430" height="270" alt=""></div>
-${results}<div id="recent" hidden></div><a class="qa-entry" href="/practice/qa/"><strong>中学社会・理科の一問一答</strong><span>重要語句を復習　→</span></a><section><h2>教科から探す</h2><div class="tiles">${school}</div><div class="shortcuts">${[1, 2, 3].map((n) => `<a href="/practice/grade${n}/">中${n}の問題　›</a>`).join('')}</div></section>
+${results}<div id="recent" hidden></div><a class="qa-entry" href="/practice/qa/"><strong>中学社会・理科の一問一答</strong><span>重要語句を復習　→</span></a><div class="tool-links"><a href="/flashcards/">暗記カード　›<small>めくって覚えて、翌日に復習</small></a><a href="/game/">勉強ゲーム　›<small>4択クイズ・60秒チャレンジ</small></a></div><section><h2>教科から探す</h2><div class="tiles">${school}</div><div class="shortcuts">${[1, 2, 3].map((n) => `<a href="/practice/grade${n}/">中${n}の問題　›</a>`).join('')}</div></section>
 <section><h2>定期テスト対策</h2><div class="tool-links"><a href="/practice/chats/">チャットで復習　›<small>歴史・英語・数学の解説一覧</small></a><a href="/typing/">タイピングで暗記　›<small>パソコンで用語を練習</small></a><a href="/practice/test/">確認テストを作る　›<small>単元・難易度・問題数を選択</small></a><a href="/practice/plan/">1週間の学習計画表　›<small>予定を記入して印刷</small></a></div><div class="rows">${featured.map(card).join('')}<a class="row game" href="/typing/"><small>パソコンで挑戦</small><strong>歴史タイピング</strong><span>⌨　›</span></a></div><div class="methods"><a href="/practice/social/">社会の一問一答</a><a href="/practice/qa/#science">理科の一問一答</a><a href="/practice/math/math-g3-factoring-formulas/#drill">因数分解ドリル</a><a href="/practice/science/sci1-solution-properties/#calc">濃度計算機</a></div></section>`
 );
 fs.writeFileSync(
@@ -413,20 +428,21 @@ for (const s of subjects) {
     page(
       url(t),
       title,
-      `${level}${names[s]}「${name}」の練習問題${t.qs.length}問。${t.sub.replace(/。$/, '')}。答えと解説を確認しながら学習でき、問題プリントを無料で印刷できます。`,
+      `${level}${names[s]}「${name}」の${t.cards.length ? '一問一答' + t.cards.length + '問と' : ''}練習問題${t.qs.length}問。${t.sub.replace(/。$/, '')}。答えと解説を確認しながら学習でき、問題プリントを無料で印刷できます。`,
       `<article class="${s}"><small>${level}${names[s]}　／　全${t.qs.length}問</small><h1>${esc(name)}</h1><p>${esc(t.sub)}</p>
- ${s === 'math' ? `<p class="guide"><a href="/practice/math/grade${level.at(-1)}/#s${chapters[Number(level.at(-1)) - 1].indexOf(chapter(t))}">${level}数学・${chapter(t)}の問題一覧へ →</a></p>` : ''}<div class="actions"><a href="#quiz">練習問題へ ↓</a>${t.cards.length ? '<a href="#cards">一問一答</a>' : ''}${typing ? `<a href="/typing/${typing}/">タイピング</a>` : ''}${chat}<button data-print="sheet">問題を印刷</button><button data-print="key">解答を印刷</button></div>
+ ${s === 'math' ? `<p class="guide"><a href="/practice/math/grade${level.at(-1)}/#s${chapters[Number(level.at(-1)) - 1].indexOf(chapter(t))}">${level}数学・${chapter(t)}の問題一覧へ →</a></p>` : ''}<div class="actions"><a href="#quiz">練習問題へ ↓</a>${t.cards.length ? '<a href="#cards">一問一答</a>' : ''}${t.deck?.length ? `<a href="/flashcards/${s}/#${t.slug}">暗記カード</a>` : ''}${typing ? `<a href="/typing/${typing}/">タイピング</a>` : ''}${chat}<button data-print="sheet">問題を印刷</button><button data-print="key">解答を印刷</button></div>
  ${t.slug === 'sci1-solution-properties' ? `<aside id="calc"><h2>質量パーセント濃度の求め方</h2>溶質の質量 ÷ 溶液全体の質量 × 100<br>水と食塩を合わせた重さで割るのがポイントです。<p><label>水 <input type="number" min="0" value="90"> g</label> ＋ <label>食塩 <input type="number" min="0" value="10"> g</label></p><output></output></aside>` : ''}
  ${t.slug === 'math-g3-factoring-formulas' ? `<section id="drill"><h2>因数分解の解き方</h2><p>x² ＋ 5x ＋ 6 なら、足して 5、かけて 6 になる整数を探します。2 と 3 なので、答えは (x＋2)(x＋3) です。</p><h3>何度でも練習</h3><div id="expression"></div><div class="opts"></div><output aria-live="polite"></output><button id="another">別の問題</button></section>` : ''}
  ${lesson(t)}<div class="studybar" id="questions"><h2 id="quiz">練習問題</h2><button id="mode" aria-pressed="false">1問ずつ解く</button></div><div class="score"><output aria-live="polite"></output><button id="retry" disabled>間違いを解き直す</button><button id="reset">最初から</button></div>
  ${t.qs.map(renderQuestion).join('')}
  <div id="step" hidden><button id="prev">前の問題</button><span></span><button id="next">次の問題</button></div><div id="done" hidden></div>
- ${t.cards.length ? `<section id="cards"><h2>${esc(t.title)}の一問一答</h2><div class="actions"><button id="shuffleCards">順番を混ぜる</button><button id="hideCards">答えをすべて隠す</button><a href="/practice/qa/">他の単元へ</a></div>${t.cards.map(([q, a]) => `<details><summary>${q}</summary><strong>${a}</strong></details>`).join('')}</section>` : ''}
- <section class="related"><div class="tool-links"><a href="/practice/test/?unit=${url(t)}">この範囲で確認テストを作る　›</a><a href="/practice/plan/">1週間の計画表　›</a></div><h2>続けて解く</h2><div class="rows">${related.map(card).join('')}</div><p><a href="${hub(s)}">${names[s]}の単元一覧へ →</a></p></section></article>`,
+ ${t.cards.length ? `<section id="cards"><h2>${esc(t.title)}の一問一答</h2><div class="actions"><button id="shuffleCards">順番を混ぜる</button><button id="hideCards">答えをすべて表示</button><a href="/practice/qa/">他の単元へ</a></div>${t.cards.map(([q, a]) => `<details><summary>${q}</summary><strong>${a}</strong></details>`).join('')}</section>` : ''}
+ <section class="related"><div class="tool-links"><a href="/game/${s}/#${t.slug}">この単元で4択クイズ　›</a>${t.deck?.length ? `<a href="/flashcards/${s}/#${t.slug}">暗記カードで復習　›</a>` : ''}<a href="/practice/test/?unit=${url(t)}">この範囲で確認テストを作る　›</a><a href="/practice/plan/">1週間の計画表　›</a></div><h2>続けて解く</h2><div class="rows">${related.map(card).join('')}</div><p><a href="${hub(s)}">${names[s]}の単元一覧へ →</a></p></section></article>`,
       s,
       t
     );
   }
 }
+buildActivities({ page, topics, names, esc, url });
 fs.writeFileSync('dist/practice/paths.json', JSON.stringify(paths));
 console.log('Practice pages:', paths.length);

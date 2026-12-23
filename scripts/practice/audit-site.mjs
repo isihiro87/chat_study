@@ -46,7 +46,7 @@ for (const path of paths) {
   if (/<meta[^>]+noindex/i.test(html)) fail('noindex');
   const data = [
     ...html.matchAll(
-      /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g
+      /<script[^>]* type="application\/ld\+json">([\s\S]*?)<\/script>/g
     ),
   ];
   if (!data.length) fail('missing structured data');

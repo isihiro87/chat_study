@@ -14,7 +14,12 @@ import { FlashcardDeck } from '../components/learning/FlashcardDeck';
 import { QuizView } from '../components/learning/QuizView';
 import { ChatContainer } from '../components/history-chat/ChatContainer';
 import { Header } from '../components/common/Header';
-import { getTopic, loadChat, loadTopicContent, getEra } from '../data/subjects/registry';
+import {
+  getTopic,
+  loadChat,
+  loadTopicContent,
+  getEra,
+} from '../data/subjects/registry';
 import { getSubject } from '../data/subjects';
 import { SEOHead } from '../components/common/SEOHead';
 import { saveQuizAttempt, saveFlashcardSession } from '../firebase/firestore';
@@ -53,18 +58,26 @@ export function LearningPage() {
   const [activeTab, setActiveTabRaw] = useState<TabType>(() => {
     if (topicId) {
       const saved = sessionStorage.getItem(`activeTab:${topicId}`);
-      if (saved === 'chat' || saved === 'flashcard' || saved === 'quiz' || saved === 'video') {
+      if (
+        saved === 'chat' ||
+        saved === 'flashcard' ||
+        saved === 'quiz' ||
+        saved === 'video'
+      ) {
         return saved;
       }
     }
     return topic?.chatId ? 'chat' : 'flashcard';
   });
-  const setActiveTab = useCallback((tab: TabType) => {
-    setActiveTabRaw(tab);
-    if (topicId) {
-      sessionStorage.setItem(`activeTab:${topicId}`, tab);
-    }
-  }, [topicId]);
+  const setActiveTab = useCallback(
+    (tab: TabType) => {
+      setActiveTabRaw(tab);
+      if (topicId) {
+        sessionStorage.setItem(`activeTab:${topicId}`, tab);
+      }
+    },
+    [topicId]
+  );
   const [cardProgress, setCardProgress] = useState({ current: 1, total: 1 });
   const [quizProgress, setQuizProgress] = useState({ current: 1, total: 1 });
   const [chatProgress, setChatProgress] = useState({ current: 0, total: 1 });
@@ -143,7 +156,9 @@ export function LearningPage() {
   // 前後トピックのプリフェッチ（メインコンテンツ読み込み後）
   useEffect(() => {
     if (isLoading || loadError) return;
-    const prefetchIds = [prevTopic?.id, nextTopic?.id].filter(Boolean) as string[];
+    const prefetchIds = [prevTopic?.id, nextTopic?.id].filter(
+      Boolean
+    ) as string[];
     prefetchIds.forEach((id) => {
       const t = getTopic(id);
       if (t) {
@@ -170,10 +185,16 @@ export function LearningPage() {
   const topicNavigation = useMemo(() => {
     return {
       prev: prevTopic
-        ? { name: prevTopic.name, path: `/subjects/${subjectId}/eras/${prevTopic.eraId}/topics/${prevTopic.id}` }
+        ? {
+            name: prevTopic.name,
+            path: `/subjects/${subjectId}/eras/${prevTopic.eraId}/topics/${prevTopic.id}`,
+          }
         : null,
       next: nextTopic
-        ? { name: nextTopic.name, path: `/subjects/${subjectId}/eras/${nextTopic.eraId}/topics/${nextTopic.id}` }
+        ? {
+            name: nextTopic.name,
+            path: `/subjects/${subjectId}/eras/${nextTopic.eraId}/topics/${nextTopic.id}`,
+          }
         : null,
     };
   }, [subjectId, prevTopic, nextTopic]);
@@ -190,8 +211,12 @@ export function LearningPage() {
 
   // クイズ・フラッシュカード進行中のページ離脱確認
   const isInProgress =
-    (activeTab === 'quiz' && quizProgress.current > 1 && quizProgress.current <= quizProgress.total) ||
-    (activeTab === 'flashcard' && cardProgress.current > 1 && cardProgress.current <= cardProgress.total);
+    (activeTab === 'quiz' &&
+      quizProgress.current > 1 &&
+      quizProgress.current <= quizProgress.total) ||
+    (activeTab === 'flashcard' &&
+      cardProgress.current > 1 &&
+      cardProgress.current <= cardProgress.total);
   useEffect(() => {
     if (!isInProgress) return;
     const handler = (e: BeforeUnloadEvent) => {
@@ -201,20 +226,29 @@ export function LearningPage() {
     return () => window.removeEventListener('beforeunload', handler);
   }, [isInProgress]);
 
-  const handleCardProgressChange = useCallback((current: number, total: number) => {
-    setCardProgress({ current, total });
-  }, []);
+  const handleCardProgressChange = useCallback(
+    (current: number, total: number) => {
+      setCardProgress({ current, total });
+    },
+    []
+  );
 
-  const handleQuizProgressChange = useCallback((current: number, total: number) => {
-    setQuizProgress({ current, total });
-    if (current === 1) {
-      setQuizNewBest(false);
-    }
-  }, []);
+  const handleQuizProgressChange = useCallback(
+    (current: number, total: number) => {
+      setQuizProgress({ current, total });
+      if (current === 1) {
+        setQuizNewBest(false);
+      }
+    },
+    []
+  );
 
-  const handleChatProgressChange = useCallback((current: number, total: number) => {
-    setChatProgress({ current, total });
-  }, []);
+  const handleChatProgressChange = useCallback(
+    (current: number, total: number) => {
+      setChatProgress({ current, total });
+    },
+    []
+  );
 
   const handleChatComplete = useCallback(() => {
     if (topicId) markChatRead(topicId);
@@ -228,7 +262,17 @@ export function LearningPage() {
   }, [topicId, markFlashcardCompleted]);
 
   const handleFlashcardCompleteWithDetails = useCallback(
-    (data: { totalCards: number; firstRoundRemembered: number; firstRoundTotal: number; reviewRounds: number; cardResults: { cardId: string; rememberedCount: number; againCount: number }[] }) => {
+    (data: {
+      totalCards: number;
+      firstRoundRemembered: number;
+      firstRoundTotal: number;
+      reviewRounds: number;
+      cardResults: {
+        cardId: string;
+        rememberedCount: number;
+        againCount: number;
+      }[];
+    }) => {
       if (!topicId || !subjectId || !eraId) return;
       saveFlashcardSession({
         topicId,
@@ -237,7 +281,7 @@ export function LearningPage() {
         ...data,
       });
     },
-    [topicId, subjectId, eraId],
+    [topicId, subjectId, eraId]
   );
 
   const handleQuizComplete = useCallback(
@@ -256,7 +300,7 @@ export function LearningPage() {
         }
       }
     },
-    [topicId, subjectId, era?.grade, updateQuizScore],
+    [topicId, subjectId, era?.grade, updateQuizScore]
   );
 
   const handleQuizCompleteWithDifficulties = useCallback(
@@ -265,11 +309,18 @@ export function LearningPage() {
         updateQuizScore(topicId, score, total, difficulties);
       }
     },
-    [topicId, updateQuizScore],
+    [topicId, updateQuizScore]
   );
 
   const handleQuizCompleteWithDetails = useCallback(
-    (data: { score: number; total: number; answers: (number | null)[]; timings: number[]; questions: { id: string; correctIndex: number }[]; difficulties: string[] }) => {
+    (data: {
+      score: number;
+      total: number;
+      answers: (number | null)[];
+      timings: number[];
+      questions: { id: string; correctIndex: number }[];
+      difficulties: string[];
+    }) => {
       if (!topicId || !subjectId || !eraId) return;
       saveQuizAttempt({
         topicId,
@@ -287,7 +338,7 @@ export function LearningPage() {
         })),
       });
     },
-    [topicId, subjectId, eraId],
+    [topicId, subjectId, eraId]
   );
 
   if (!topic) {
@@ -357,9 +408,12 @@ export function LearningPage() {
           <ArrowLeft className="h-6 w-6 text-gray-600" />
         </button>
         <div className="flex-1 min-w-0">
-          <h1 className="truncate text-lg font-bold text-gray-800">{topic.name}</h1>
+          <h1 className="truncate text-lg font-bold text-gray-800">
+            {topic.name}
+          </h1>
           <p className="truncate text-xs text-gray-400">
-            {subject?.name}{era ? ` › ${era.name}` : ''}
+            {subject?.name}
+            {era ? ` › ${era.name}` : ''}
           </p>
         </div>
         <div className="flex-shrink-0 rounded-full bg-primary/10 px-3 py-1 text-sm font-medium text-primary">
@@ -369,9 +423,13 @@ export function LearningPage() {
           <button
             onClick={() => toggleBookmark(topicId)}
             className="ml-2 flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full hover:bg-gray-100 active:bg-gray-200"
-            aria-label={isBookmarked(topicId) ? 'お気に入りから削除' : 'お気に入りに追加'}
+            aria-label={
+              isBookmarked(topicId) ? 'お気に入りから削除' : 'お気に入りに追加'
+            }
           >
-            <Star className={`h-5 w-5 ${isBookmarked(topicId) ? 'fill-amber-500 text-amber-500' : 'text-gray-400'}`} />
+            <Star
+              className={`h-5 w-5 ${isBookmarked(topicId) ? 'fill-amber-500 text-amber-500' : 'text-gray-400'}`}
+            />
           </button>
         )}
         <button
@@ -386,9 +444,10 @@ export function LearningPage() {
   );
 
   // チャットの進捗率
-  const chatProgressPercent = chatProgress.total > 0
-    ? Math.round((chatProgress.current / chatProgress.total) * 100)
-    : 0;
+  const chatProgressPercent =
+    chatProgress.total > 0
+      ? Math.round((chatProgress.current / chatProgress.total) * 100)
+      : 0;
 
   // 戻るボタン付きヘッダーのJSX（チャット用：読了時間・進捗表示あり）
   const chatHeader = (
@@ -402,15 +461,17 @@ export function LearningPage() {
           <ArrowLeft className="h-6 w-6 text-gray-600" />
         </button>
         <div className="flex-1 min-w-0">
-          <h1 className="truncate text-lg font-bold text-gray-800">{topic.name}</h1>
+          <h1 className="truncate text-lg font-bold text-gray-800">
+            {topic.name}
+          </h1>
           <p className="truncate text-xs text-gray-400">
-            {subject?.name}{era ? ` › ${era.name}` : ''}
+            {subject?.name}
+            {era ? ` › ${era.name}` : ''}
           </p>
         </div>
         {chatEstimatedMinutes > 0 && (
           <span className="flex items-center gap-1 rounded-full bg-gray-100 px-2.5 py-1 text-xs font-medium text-gray-600">
-            <Clock className="h-3 w-3" />
-            約{chatEstimatedMinutes}分
+            <Clock className="h-3 w-3" />約{chatEstimatedMinutes}分
           </span>
         )}
         <button
@@ -443,14 +504,19 @@ export function LearningPage() {
   return (
     <>
       <SEOHead
-        title={`${topic.name} - ${subject?.name ?? '学習'}`}
+        title={`${topic.name}の解説と確認クイズ｜中学${subject?.name ?? '学習'}`}
         description={`${topic.name}（${topic.subtitle}）をチャット解説・フラッシュカード・クイズで学べます。中学${subject?.name ?? ''}の定期テスト対策に。`}
         path={`/subjects/${subjectId}/eras/${eraId}/topics/${topicId}`}
         breadcrumbs={[
           { name: 'ホーム', path: '/' },
           { name: subject?.name ?? '', path: `/subjects/${subjectId}` },
-          ...(era ? [{ name: era.name, path: `/subjects/${subjectId}/eras/${eraId}` }] : []),
-          { name: topic.name, path: `/subjects/${subjectId}/eras/${eraId}/topics/${topicId}` },
+          ...(era
+            ? [{ name: era.name, path: `/subjects/${subjectId}/eras/${eraId}` }]
+            : []),
+          {
+            name: topic.name,
+            path: `/subjects/${subjectId}/eras/${eraId}/topics/${topicId}`,
+          },
         ]}
       />
       {/* チャットタブ（常にマウント、display制御で表示切替） */}
@@ -460,21 +526,25 @@ export function LearningPage() {
           style={{ display: activeTab === 'chat' ? 'flex' : 'none' }}
         >
           {chatHeader}
-          {showAiImageNotice && subjectId && AI_IMAGE_NOTICE_SUBJECTS.has(subjectId) && (
-            <div className="flex items-center gap-2 bg-amber-50 px-4 py-2 text-xs text-amber-700">
-              <span className="flex-1">AIが画像を作ってることがあるよ。間違ってることもあるから、もしおかしいと思ったら調べてみてね！</span>
-              <button
-                onClick={() => {
-                  setShowAiImageNotice(false);
-                  localStorage.setItem('ai_image_notice_dismissed', '1');
-                }}
-                className="flex-shrink-0 rounded-full p-1 hover:bg-amber-100"
-                aria-label="閉じる"
-              >
-                <X className="h-3.5 w-3.5" />
-              </button>
-            </div>
-          )}
+          {showAiImageNotice &&
+            subjectId &&
+            AI_IMAGE_NOTICE_SUBJECTS.has(subjectId) && (
+              <div className="flex items-center gap-2 bg-amber-50 px-4 py-2 text-xs text-amber-700">
+                <span className="flex-1">
+                  AIが画像を作ってることがあるよ。間違ってることもあるから、もしおかしいと思ったら調べてみてね！
+                </span>
+                <button
+                  onClick={() => {
+                    setShowAiImageNotice(false);
+                    localStorage.setItem('ai_image_notice_dismissed', '1');
+                  }}
+                  className="flex-shrink-0 rounded-full p-1 hover:bg-amber-100"
+                  aria-label="閉じる"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            )}
           <ChatContainer
             key={`${topicId}-${contentKey}`}
             chat={chat}
@@ -503,7 +573,15 @@ export function LearningPage() {
             onProgressChange={handleCardProgressChange}
             onComplete={handleFlashcardComplete}
             onCompleteWithDetails={handleFlashcardCompleteWithDetails}
-            chatGPTInfo={subjectId ? { subjectId, topicName: topic.name, topicSubtitle: topic.subtitle } : undefined}
+            chatGPTInfo={
+              subjectId
+                ? {
+                    subjectId,
+                    topicName: topic.name,
+                    topicSubtitle: topic.subtitle,
+                  }
+                : undefined
+            }
             subjectId={subjectId}
             topicId={topicId}
             resumeMode={resumeMode}
@@ -527,7 +605,15 @@ export function LearningPage() {
             onCompleteWithDetails={handleQuizCompleteWithDetails}
             isNewBest={quizNewBest}
             navigation={topicNavigation}
-            chatGPTInfo={subjectId ? { subjectId, topicName: topic.name, topicSubtitle: topic.subtitle } : undefined}
+            chatGPTInfo={
+              subjectId
+                ? {
+                    subjectId,
+                    topicName: topic.name,
+                    topicSubtitle: topic.subtitle,
+                  }
+                : undefined
+            }
             subjectId={subjectId}
             topicId={topicId}
             resumeMode={resumeMode}
@@ -549,7 +635,9 @@ export function LearningPage() {
       {/* 初回オンボーディングバナー */}
       {showOnboarding && (
         <div className="fixed bottom-16 left-0 right-0 z-30 flex items-center justify-between bg-amber-50 px-4 py-2.5 text-xs text-amber-700 shadow-sm">
-          <span>下のタブで「チャット解説」「フラッシュカード」「クイズ」を切り替えられます</span>
+          <span>
+            下のタブで「チャット解説」「フラッシュカード」「クイズ」を切り替えられます
+          </span>
           <button
             onClick={() => {
               setShowOnboarding(false);

@@ -167,7 +167,7 @@ export function TopPage() {
       <SEOHead
         path="/"
         title="中学生の無料練習問題・プリントとチャット解説"
-        description="数学・英語・理科・社会の練習問題と解説付きプリント。学年や単元から選んで、チャット解説・一問一答・タイピングで定期テスト対策。"
+        description="中学1〜3年の数学・英語・理科・社会を単元別に学べる無料教材。解説付き練習問題と印刷用プリント、暗記カード、一問一答、4択クイズ、タイピングで定期テスト対策ができます。"
         breadcrumbs={[{ name: 'ホーム', path: '/' }]}
       />
       <header className="relative bg-white px-4 py-6 shadow-sm">
@@ -237,6 +237,22 @@ export function TopPage() {
                 中{n} の問題
               </a>
             ))}
+          </div>
+          <div className="mt-3 grid grid-cols-2 gap-2 text-center font-bold">
+            <a
+              className="rounded-xl border border-sky-200 bg-sky-50 px-2 py-3 text-sky-900 hover:bg-sky-100"
+              href="/flashcards/"
+            >
+              暗記カード
+              <span className="block text-xs font-normal">めくって覚える</span>
+            </a>
+            <a
+              className="rounded-xl border border-orange-200 bg-orange-50 px-2 py-3 text-orange-900 hover:bg-orange-100"
+              href="/game/"
+            >
+              勉強ゲーム
+              <span className="block text-xs font-normal">4択クイズに挑戦</span>
+            </a>
           </div>
           <a
             href="/practice/qa/"

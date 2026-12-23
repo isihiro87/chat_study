@@ -1,7 +1,7 @@
 export const SITE_NAME = 'チャットでスタディ';
 export const BASE_URL = 'https://www.chatstudy.jp';
 export const DEFAULT_DESCRIPTION =
-  '中学生向け無料学習サイト。歴史・英語・数学をチャット形式の解説・フラッシュカード・クイズで楽しく学べます。定期テスト対策にも。';
+  '中学1〜3年の数学・英語・理科・社会を単元別に学べる無料教材。解説付き練習問題と印刷用プリント、暗記カード、一問一答、4択クイズ、タイピングで定期テスト対策ができます。';
 
 export interface BreadcrumbItem {
   name: string;
@@ -19,6 +19,14 @@ export function buildCanonicalUrl(path: string): string {
 }
 
 export function buildBreadcrumbJsonLd(items: BreadcrumbItem[]): string {
+  if (items.length === 1 && items[0].path === '/')
+    return JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: SITE_NAME,
+      url: buildCanonicalUrl('/'),
+      inLanguage: 'ja',
+    });
   const listItems = items.map((item, index) => ({
     '@type': 'ListItem',
     position: index + 1,

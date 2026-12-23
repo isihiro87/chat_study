@@ -53,8 +53,8 @@ export function EraSelectPage() {
   return (
     <div className="min-h-screen bg-gray-50">
       <SEOHead
-        title={`${subject.name} - 中学${subject.name}`}
-        description={`中学${subject.name}を動画・フラッシュカード・クイズで楽しく学べます。`}
+        title={`中学${subject.name}の単元一覧と学習教材`}
+        description={`中学${subject.name}の単元を一覧から選べます。解説で要点をつかみ、暗記カードと確認クイズで定期テストの復習をしましょう。`}
         path={`/subjects/${subjectId}`}
         breadcrumbs={[
           { name: 'ホーム', path: '/' },

@@ -329,9 +329,22 @@ if ($('#drill')) {
 
 if ($('#cards')) {
   const cards = [...document.querySelectorAll('#cards details')];
-  $('#hideCards').onclick = () => cards.forEach((card) => (card.open = false));
+  const toggleCards = $('#hideCards');
+  const anyOpen = () => cards.some((card) => card.open);
+  function updateToggle() {
+    toggleCards.textContent = anyOpen()
+      ? '答えをすべて隠す'
+      : '答えをすべて表示';
+  }
+  function setOpen(open) {
+    cards.forEach((card) => (card.open = open));
+    updateToggle();
+  }
+  toggleCards.onclick = () => setOpen(!anyOpen());
+  cards.forEach((card) => card.addEventListener('toggle', updateToggle));
+  updateToggle();
   $('#shuffleCards').onclick = () => {
-    $('#hideCards').click();
+    setOpen(false);
     for (let i = cards.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [cards[i], cards[j]] = [cards[j], cards[i]];

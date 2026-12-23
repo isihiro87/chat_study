@@ -36,7 +36,7 @@ export function TopicSelectPage() {
     <div className="min-h-screen bg-gray-50">
       <SEOHead
         title={`${era.name}の単元一覧 - ${subject?.name ?? '学習'}`}
-        description={`${era.name}（${era.period}）のトピックを動画・フラッシュカード・クイズで学べます。`}
+        description={`${era.name}（${era.period}）の単元一覧。学習したいテーマを選んで、解説・暗記カード・クイズで復習できます。`}
         path={`/subjects/${subjectId}/eras/${eraId}`}
         breadcrumbs={[
           { name: 'ホーム', path: '/' },
