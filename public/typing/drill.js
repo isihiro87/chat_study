@@ -194,7 +194,7 @@
       const img = document.createElement('img');
       img.src = '/typing/flags/' + it.flag + '.svg'; img.alt = ''; img.loading = 'lazy'; flagSize(img, it, 34, 50);
       card.append(img);
-      card.title = count ? it.term + ' ・ 見ずに打てた ' + count + '回' : '？？？';
+      card.title = count ? (it.country ? it.country + '：' : '') + it.term + ' ・ 見ずに打てた ' + count + '回' : '？？？';
       card.setAttribute('aria-label', card.title);
       box.appendChild(card);
     }
@@ -923,8 +923,9 @@
       li.querySelector('.rv-ask').textContent = it.ask;
       if (it.flag) {
         const img = document.createElement('img');
-        img.className = 'flag'; img.src = '/typing/flags/' + it.flag + '.svg'; img.alt = it.term + 'の国旗'; flagSize(img, it, 28, 64);
-        li.querySelector('.rv-ask').replaceChildren(img);
+        img.className = 'flag'; img.src = '/typing/flags/' + it.flag + '.svg'; img.alt = (it.country || it.term) + 'の国旗'; flagSize(img, it, 28, 64);
+        if (it.country) li.querySelector('.rv-ask').prepend(img);
+        else li.querySelector('.rv-ask').replaceChildren(img);
       }
       if (it.view) li.querySelector('.rv-ask').replaceChildren(mapThumb(it));
       li.querySelector('.rv-term').textContent = it.term === it.ans ? it.ans : `${it.term}（${it.ans}）`;

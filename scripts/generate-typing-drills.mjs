@@ -1,10 +1,11 @@
 /**
- * タイプでスタディの「歴史以外」のページを生成する（県庁所在地・中学英単語・国旗）
+ * タイプでスタディの「歴史以外」のページを生成する（県庁所在地・中学英単語・国旗・世界の首都・地図）
  *
  *   node scripts/generate-typing-drills.mjs
  *
  * 書き出すもの:
  *   - public/typing/romaji.js            … study.js のローマ字判定（@engine-start〜end）を切り出したもの
+ *   - public/typing/shuto/index.html     … 世界の首都タイピング
  *   - public/typing/kenchou/index.html    … 県庁所在地タイピング
  *   - public/typing/eitango/index.html    … 中学英単語タイピング（入口）
  *   - public/typing/eitango/chu{1,2,3}/index.html … 学年別
@@ -16,6 +17,7 @@
  */
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
+import { capitalItems } from './lib/capitals.mjs';
 import { AREAS, COMMON, COUNTRIES as WORLD } from './lib/countries.mjs';
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -182,22 +184,23 @@ for (const g of GRADES) {
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const json = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
 
-const CSS_V = 31;
+const CSS_V = 32;
 const NAV = [
   ['history', '/typing/', '歴史'],
   ['kenchou', '/typing/kenchou/', '県庁所在地'],
   ['eitango', '/typing/eitango/', '英単語'],
   ['kokki', '/typing/kokki/', '国旗'],
+  ['shuto', '/typing/shuto/', '世界の首都'],
   ['chizu', '/typing/chizu/nihon/', '地図'],
 ];
 // ヘッダー左上（○○タイピング）はそのゲームのはじめへ、右上の「ホーム」はゲーム一覧（/typing/top/）へ。
 // 地図は日本地図・世界地図それぞれのページがはじめ（GAME_TOP に無いときは今のページ）
 // SNS で共有したときの画像（scripts/generate-typing-og.mjs で作る）。歴史は public/typing/og-image.png
-const OG_IMAGE = { kenchou: () => 'kenchou', eitango: () => 'eitango', kokki: () => 'kokki', chizu: (path) => (path.includes('/sekai/') ? 'sekai' : 'nihon') };
-const GAME_TOP = { kenchou: '/typing/kenchou/', eitango: '/typing/eitango/', kokki: '/typing/kokki/' };
-const BRAND = { kenchou: '県庁所在地タイピング', eitango: '英単語タイピング', kokki: '国旗タイピング', chizu: '地図タイピング' };
+const OG_IMAGE = { shuto: () => 'shuto', kenchou: () => 'kenchou', eitango: () => 'eitango', kokki: () => 'kokki', chizu: (path) => (path.includes('/sekai/') ? 'sekai' : 'nihon') };
+const GAME_TOP = { shuto: '/typing/shuto/', kenchou: '/typing/kenchou/', eitango: '/typing/eitango/', kokki: '/typing/kokki/' };
+const BRAND = { shuto: '世界の首都タイピング', kenchou: '県庁所在地タイピング', eitango: '英単語タイピング', kokki: '国旗タイピング', chizu: '地図タイピング' };
 // 一覧の見出しと、プレイ画面の案内。教科ごとにちがう文
-const LIST_WORD = { kenchou: '県庁所在地', eitango: '英単語', kokki: '国旗', chizu: '場所' };
+const LIST_WORD = { shuto: '首都', kenchou: '県庁所在地', eitango: '英単語', kokki: '国旗', chizu: '場所' };
 
 function page({ path, nav, title, description, h1, catch: lead, crumbs, data, listHtml, extraPanel = '', speak = false, about = '', faq = [], switcher = '', listNote = '' }) {
   const url = SITE + path;
@@ -293,7 +296,7 @@ ${about}${faq.length ? `\n  <section class="panel faq"><h2>よくある質問</h
   <div class="timewrap"><div id="timebar"></div></div>
   <div class="stage">
     <div class="countdown" id="countdown" hidden><span id="countNum"></span></div>
-${nav === 'kokki' ? '    <img class="ask-flag" id="askFlag" alt="" width="240" height="180" hidden>\n' : ''}${nav === 'chizu' ? '    <div class="ask-map" id="askMap" aria-hidden="true"></div>\n' : ''}    <div class="ask" id="ask" aria-live="polite"></div>
+${['kokki', 'shuto'].includes(nav) ? '    <img class="ask-flag" id="askFlag" alt="" width="240" height="180" hidden>\n' : ''}${nav === 'chizu' ? '    <div class="ask-map" id="askMap" aria-hidden="true"></div>\n' : ''}    <div class="ask" id="ask" aria-live="polite"></div>
     <div class="ask-note" id="askNote"></div>
     <div class="term" id="term"></div>
     <div class="answerbox" id="answerBox"><div class="kana-line" id="kanaLine"></div><div class="roman-line" id="romanLine"></div></div>
@@ -335,7 +338,7 @@ ${nav === 'kokki' ? '    <img class="ask-flag" id="askFlag" alt="" width="240" h
 <script src="/typing/ranking.js?v=5"></script>
 <script src="/typing/device.js"></script>
 <script src="/typing/romaji.js"></script>
-<script src="/typing/drill.js?v=32"></script>
+<script src="/typing/drill.js?v=33"></script>
 </body>
 </html>
 `;
@@ -356,7 +359,7 @@ const FAQ_COMMON = [
   ['スマホでも練習できますか？', 'スマホでは範囲を選び、一覧で「答えをかくす」を押すと、答えを思い出す練習ができます。'],
   ['答えがわからないときは？', '「わからない」を押すか、スペースキーを押すと答えが出ます。1問ごとの時間（答えの長さに合わせて8秒から）がなくなったときや、3回続けてまちがえたときも、自動で答えが表示されます。のこり時間はバーでわかります。答えを見た問題は、結果画面の「おぼえなおす」に出ます。'],
 ];
-const OTHER = (except) => [['/typing/top/', 'タイピングゲーム一覧'], ['/typing/', '歴史タイピング（中学歴史の用語1,158問）'], ['/typing/kenchou/', '県庁所在地タイピング'], ['/typing/eitango/', '中学英単語タイピング'], ['/typing/kokki/', '国旗タイピング'], ['/typing/chizu/nihon/', '日本地図タイピング'], ['/typing/chizu/sekai/', '世界地図タイピング']]
+const OTHER = (except) => [['/typing/top/', 'タイピングゲーム一覧'], ['/typing/', '歴史タイピング（中学歴史の用語1,158問）'], ['/typing/kenchou/', '県庁所在地タイピング'], ['/typing/eitango/', '中学英単語タイピング'], ['/typing/kokki/', '国旗タイピング'], ['/typing/shuto/', '世界の首都タイピング'], ['/typing/chizu/nihon/', '日本地図タイピング'], ['/typing/chizu/sekai/', '世界地図タイピング']]
   .filter(([h]) => h !== except).map(([h, t]) => `<a href="${h}">${t}</a>`).join('');
 const aboutPanel = (heading, body, except) => `  <section class="panel about"><h2>${esc(heading)}</h2>\n${body}\n    <h3>ほかのタイピング</h3><div class="links">${OTHER(except)}</div>\n  </section>`;
 
@@ -398,6 +401,55 @@ function write(path, html) {
     faq: [['県名と県庁所在地の名前がちがうのはいくつですか？', '18です（札幌・盛岡・仙台・水戸・宇都宮・前橋・さいたま・横浜・金沢・甲府・名古屋・津・大津・神戸・松江・高松・松山・那覇）。東京都の都庁所在地は「東京」として数えていません。'],
       ['「市」まで打つ必要はありますか？', 'いいえ。「金沢」なら kanazawa のように、市の名前だけを打ちます。'], ...FAQ_COMMON],
     listHtml: tables.join('\n'),
+  }));
+}
+
+// 世界の首都
+{
+  const items = capitalItems(flagItems);
+  const groups = FLAG_REGIONS.map(name => ({
+    name, items: items.flatMap((it, i) => it.group === name ? [i] : []),
+  }));
+  const subset = (id, name, codes) => ({
+    id, name, items: codes.split(' ').map(code => {
+      const i = items.findIndex(it => it.code === code);
+      if (i < 0) throw new Error('未登録の国コード: ' + code);
+      return i;
+    }),
+  });
+  const sets = [
+    subset('first', 'はじめの10か国', 'jp cn kr gb fr de it us eg au'),
+    commonSet(items),
+    subset('tricky', 'まちがえやすい首都', 'ca au br tr us nz in ae za ch ma ng pk vn mm kz'),
+    ...groups.map((group, i) => ({ ...group, id: AREAS[i][0] })),
+    { id: 'all', name: `ぜんぶ（${items.length}か国）`, items: items.map((_, i) => i) },
+  ];
+  const tables = groups.map(g => `<table class="terms capitals"><caption>${esc(g.name)}</caption><thead><tr><th scope="col">国名</th><th scope="col">首都</th></tr></thead><tbody>
+${g.items.map(i => {
+    const it = items[i];
+    const label = it.ask === it.country + 'の首都は？' ? it.country : it.ask;
+    return `<tr data-id="${it.id}"><td><img class="flag" src="/typing/flags/${it.code}.svg" alt="" width="36" height="24" loading="lazy">${esc(label)}</td><td class="a">${esc(it.term)}<small>${esc(it.ans)}</small></td></tr>`;
+  }).join('\n')}
+</tbody></table>`);
+  const path = '/typing/shuto/';
+  write(path, page({
+    path, nav: 'shuto',
+    title: `世界の首都タイピング｜国名と国旗から首都を覚える無料ゲーム・${items.length}か国`,
+    description: `国名と国旗を見て首都をローマ字で打つ無料タイピングゲーム。世界${items.length}か国の首都を地域別に練習できます。首都一覧はスマホでも答えをかくして復習できます。登録不要。`,
+    h1: '世界の首都タイピング', catch: `国名と国旗を見て、首都を打とう（${items.length}か国）`,
+    crumbs: [['世界の首都タイピング', SITE + path]],
+    data: { subject: 'shuto', mode: 'kana', title: '世界の首都', listSuffix: 'の首都一覧', sets, items, groups },
+    listHtml: tables.join('\n'),
+    extraPanel: `  <section class="panel map-panel flag-panel"><div class="head-row"><h2>首都を覚えた国</h2><span id="tileCount"></span></div>
+    <p>答えを見ずに打てると、その国の国旗に色がつきます。</p>
+    <div id="flagBook"></div><div id="regionScores"></div></section>`,
+    about: aboutPanel('まちがえやすい世界の首都', `    <p>オーストラリアの首都はキャンベラ、カナダはオタワ、ブラジルはブラジリアです。シドニーやトロント、リオデジャネイロと区別して覚えましょう。</p>
+    <p>国の位置が気になったら、<a href="/typing/chizu/sekai/">世界地図タイピング</a>で場所も確認できます。</p>`, path),
+    faq: [
+      ['首都が複数ある国はどう答えますか？', '問題文をヒントにしてください。南アフリカは行政の中心のプレトリア、ボリビアは憲法上の首都スクレを出題します。'],
+      ['長い首都名はどう打ちますか？', '中点「・」は打たず、長音「ー」はハイフンで打ちます。ワシントンD.C.は「わしんとん」までで正解です。'],
+      ...FAQ_COMMON,
+    ],
   }));
 }
 
@@ -576,12 +628,13 @@ for (const g of GRADES) {
   const path = '/typing/top/';
   const url = SITE + path;
   const title = '中学生の勉強タイピング｜歴史・英単語・国旗・地図｜タイプでスタディ';
-  const description = `中学の勉強をローマ字で打って覚える無料タイピングゲームの一覧です。歴史の用語1,158問、中学英単語${totalWords.toLocaleString()}語、47都道府県の県庁所在地、世界${flagItems.length}か国の国旗、日本地図・世界地図。登録不要で、すぐに遊べます。`;
+  const description = `中学の勉強をローマ字で打って覚える無料タイピングゲームの一覧です。歴史の用語1,158問、中学英単語${totalWords.toLocaleString()}語、47都道府県の県庁所在地、世界${flagItems.length}か国の国旗と首都、日本地図・世界地図。登録不要で、すぐに遊べます。`;
   const GAMES = [
     { href: '/typing/', img: 'rekishi', name: '歴史タイピング', count: '1,158問', text: '中学歴史の用語を時代順に。縄文から現代まで20単元。', subs: [['/typing/jomon-yayoi-kofun/', '縄文・弥生'], ['/typing/edo/', '江戸'], ['/typing/meiji/', '明治'], ['/typing/jinbutsu/', '歴史人物']] },
     { href: '/typing/eitango/', img: 'eitango', name: '英単語タイピング', count: `${totalWords.toLocaleString()}語`, text: '意味を見てつづりを打つ。', subs: GRADES.map((g) => [`/typing/eitango/${g.slug}/`, g.name]) },
     { href: '/typing/kenchou/', img: 'kenchou', name: '県庁所在地タイピング', count: '47都道府県', text: '都道府県から県庁所在地を打つ。地方ごとに練習。', subs: [] },
     { href: '/typing/kokki/', img: 'kokki', name: '国旗タイピング', count: `${flagItems.length}か国`, text: '国旗を見て国名を打つ。国旗ずかんつき。', subs: [] },
+    { href: '/typing/shuto/', img: 'shuto', name: '世界の首都タイピング', count: `${flagItems.length}か国`, text: '国名と国旗を見て首都を打つ。地域ごとに練習。', subs: [] },
     { href: '/typing/chizu/nihon/', img: 'chizu', name: '日本地図タイピング', count: '47都道府県', text: '地図で色のついた都道府県を打つ。', subs: [] },
     { href: '/typing/chizu/sekai/', img: 'sekai', name: '世界地図タイピング', count: `${flagItems.length}か国`, text: '地図で色のついた国を打つ。白地図をぬろう。', subs: [] },
   ];
@@ -663,6 +716,7 @@ ${faq.map(([q, ans]) => `    <details><summary>${esc(q)}</summary><p>${esc(ans)}
    中身が薄いので検索には出さない（noindex・サイトマップにも入れない） */
 {
   const cards = [
+    { href: '/typing/shuto/', img: 'shuto', name: '世界の首都タイピング', count: `${flagItems.length}か国`, text: '国名と国旗を見て首都を打つ。地域ごとに練習。', subs: [] },
     { href: '/typing/chizu/nihon/', img: 'chizu', name: '日本地図タイピング', count: '47都道府県', text: '地図で色のついた都道府県を打つ。地方ごとに練習。' },
     { href: '/typing/chizu/sekai/', img: 'sekai', name: '世界地図タイピング', count: `${flagItems.length}か国`, text: '地図で色のついた国を打つ。白地図をぬろう。' },
   ];

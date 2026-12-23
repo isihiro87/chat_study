@@ -4,7 +4,7 @@
  *
  *   node scripts/generate-typing-og.mjs
  *
- * 出力: public/typing/og/{top,kenchou,eitango,kokki,nihon,sekai}.png
+ * 出力: public/typing/og/{top,kenchou,eitango,kokki,shuto,nihon,sekai}.png
  * （歴史は今までの public/typing/og-image.png のまま）
  *
  * - 絵はトップページのカードと同じ codex 生成の絵（public/typing/art/top-*.webp）
@@ -92,6 +92,7 @@ const pages = [
     },
     foot: 'ぜんぶ無料・登録なし ／ 中学の勉強を、ローマ字で打って覚えよう',
   },
+  { file: 'shuto', art: 'shuto', title: '世界の首都タイピング', lead: '世界197か国の国名と国旗を見て首都を打つ', sample: async () => qa('カナダの首都は？', 'オタワ', 'otawa'), foot: FOOT },
   { file: 'kenchou', art: 'kenchou', title: '県庁所在地タイピング', lead: '47都道府県の県庁所在地を打って覚える', sample: async () => qa('愛媛県の県庁所在地は？', '松山市', 'matsuyama'), foot: FOOT },
   { file: 'eitango', art: 'eitango', title: '中学英単語タイピング', lead: '中1〜中3の英単語1,031語のつづりを打つ', sample: async () => qa('「美しい」を英語で', 'beautiful', '', 320), foot: FOOT },
   {
@@ -141,6 +142,7 @@ const pages = [
 ];
 
 for (const p of pages) {
+  if (process.argv[2] && process.argv[2] !== p.file) continue;
   const svg = frame({ art: await artUri(p.art), title: p.title, lead: p.lead, sample: await p.sample(), foot: p.foot });
   await sharp(Buffer.from(svg)).png({ compressionLevel: 9 }).toFile(resolve(OUT, `${p.file}.png`));
   console.log('og:', p.file);
