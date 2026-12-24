@@ -218,7 +218,7 @@ function buildWeakSubject(limit, dueOnly=false){
   const st=getStats();
   const weak=dueOnly ? dueItems(st) : Object.values(st.weak||{}).filter(w=>weakNet(w)<0).sort((a,b)=>weakNet(a)-weakNet(b)).slice(0, limit||20);
   if(!weak.length) return null;
-  const q=weak.map(w=>[w.ask, w.ans, w.term||w.ans]);
+  const q=weak.map(w=>[w.ask, currentReading.get(w.ans)||w.ans, w.term||w.ans]);
   SUBJECTS[WEAK_KEY]={ name:dueOnly?'今日の復習':'にがて練習', _due:dueOnly, tag:'WEAK DRILL', color:'#e5484d', big:'弱',
     mode:'kana', hint:'まちがえやすい問題を集中練習！', q, _weak:true };
   return SUBJECTS[WEAK_KEY];
@@ -383,7 +383,15 @@ function applyKbGuide(){
 }
 
 /* ---------- 単元の進みぐあい ---------- */
-const qKey = q => q[0]+'\u0001'+q[1];
+// 読みの訂正後も既存のクリア・苦手記録と同じキーを使う。
+const previousReadings = new Map([
+  ['てつせいのうぐ','てっせいのうぐ'],
+  ['ねんぎょうじ','としぎょうじ'],
+  ['ひらつからいちょう','ひらつからいてう'],
+  ['きたさとしばさぶろう','きたざとしばさぶろう'],
+]);
+const currentReading = new Map([...previousReadings].map(([now,old])=>[old,now]));
+const qKey = q => q[0]+'\u0001'+(previousReadings.get(q[1]) || q[1]);
 const _eraKeyCache={};
 function eraKeys(id){
   if(_eraKeyCache[id]) return _eraKeyCache[id];
@@ -931,10 +939,25 @@ function renderNenpyo(){
 }
 
 /* ---------- 入力処理 ---------- */
+const alternateReadings = new Map([
+  ['きたさとしばさぶろう','きたざとしばさぶろう'],
+  ['なかつぎぼうえき','ちゅうけいぼうえき'],
+  ['ひらつからいちょう','ひらつからいてう'], // 表記どおりの入力も許可
+]);
+function feedReading(c,ch){
+  const result=feed(c.units,c.idx,c.buf,ch);
+  if(result.type!=='mistake' || !alternateReadings.has(c.ans)) return result;
+  // 確定したかなを変えずに別読みが成立するときだけ切り替える。
+  const alt=compileKana(alternateReadings.get(c.ans));
+  if(!alt[c.idx] || c.units.slice(0,c.idx).some((u,i)=>u.kana!==alt[i].kana)) return result;
+  const next=feed(alt,c.idx,c.buf,ch);
+  if(next.type!=='mistake') c.units=alt;
+  return next;
+}
 function handleChar(ch){
   const c=S.cur; if(!S.running || !c) return;
   const expected=nextExpectedKey();
-  const r=feed(c.units, c.idx, c.buf, ch);
+  const r=feedReading(c,ch);
   if(r.type==='progress'){ c.buf=r.buf; c.missRun=0; S.correct++; SFX.key(); if(S.flow===GAME_KEY) armRevealTimer(); renderGuide(); }
   else if(r.type==='complete'){
     c.missRun=0; S.correct++; SFX.key(); if(S.flow===GAME_KEY) armRevealTimer(); c.idx++; c.buf='';
@@ -1549,7 +1572,7 @@ function myRankCategories(){
   for(const e of localBoard()){
     if(e.name!==me) continue;
     const mode=e.mode||'count';
-    if(!['count','copy-v1','recall-v1'].includes(mode) && !(localGame && mode===GAME_KEY)) continue;   // 昔の秒数ランキングは出さない
+    if(!['count','copy-v1','recall-v1','copy-v2','recall-v2'].includes(mode) && !(localGame && mode===GAME_KEY)) continue;   // 昔の秒数ランキングは出さない
     const key=(e.era||'')+'|'+mode+'|'+e.param;
     if(!seen[key]){ seen[key]=1; cats.push({era:e.era, mode, param:e.param}); }
   }
@@ -1719,6 +1742,24 @@ function decorateKnown(){
   if(!$('knownTools')){
     const tools=guide.querySelector('.answer-tools');
     if(!tools) return;
+    const mix=document.createElement('button');
+    mix.type='button'; mix.className='btn'; mix.id='shuffleTerms';
+    mix.textContent='順番シャッフル';
+    mix.setAttribute('aria-controls','termList');
+    mix.onclick=()=>{
+      const current=guide.querySelector('.terms');
+      const rows=[...current.children];
+      const visible=rows.filter(row=>row.offsetParent!==null);
+      if(visible.length<2) return;
+      const mixed=shuffle(visible);
+      if(mixed[0]===visible[0]) mixed.push(mixed.shift());
+      const order=rows.map(row=>row.offsetParent===null?row:mixed.shift());
+      current.replaceChildren(...order);
+      current.scrollTop=0;
+      const delta=current.getBoundingClientRect().top-tools.getBoundingClientRect().bottom;
+      if(delta < -1) window.scrollBy(0,delta);
+    };
+    $('toggleAnswers').after(mix);
     const box=document.createElement('div');
     box.id='knownTools'; box.className='known-tools';
     box.innerHTML='<label><input type="checkbox" id="onlyUnknown"> 覚えていないものだけ表示</label><span id="knownCount"></span><button type="button" class="known-reset" id="knownReset">リセット</button>';
@@ -1756,6 +1797,7 @@ function updateKnown(){
   list.classList.toggle('only-unknown',$('onlyUnknown').checked);
   const rows=[...list.querySelectorAll('li')];
   $('knownCount').textContent='覚えた '+rows.filter(r=>r.classList.contains('known')).length+' / '+rows.length;
+  syncAnswers();
 }
 function setStudyRoute(id){
   const version=++routeVersion;
@@ -1864,10 +1906,17 @@ function maskAnswer(row,hidden){
   row.querySelector('.term-answer').setAttribute('aria-hidden',String(hidden));
 }
 function setAnswersHidden(hidden){
+  setAnswerButton(hidden);
+  guide.querySelectorAll('.terms li').forEach(row=>maskAnswer(row,hidden));
+}
+function setAnswerButton(hidden){
   const btn=$('toggleAnswers');
   btn.setAttribute('aria-pressed',String(hidden));
   btn.textContent=hidden?'答えをすべて見る':'答えをかくす';
-  guide.querySelectorAll('.terms li').forEach(row=>maskAnswer(row,hidden));
+}
+function syncAnswers(){
+  const rows=[...guide.querySelectorAll('.terms li')].filter(r=>r.offsetParent!==null);
+  if(rows.length) setAnswerButton(rows.some(r=>r.querySelector('.term-question').getAttribute('aria-expanded')==='false'));
 }
 guide.addEventListener('click',e=>{
   const kb=e.target.closest('.known-btn');
@@ -1882,11 +1931,7 @@ guide.addEventListener('click',e=>{
   const row=e.target.closest('.terms li');
   if(row){
     maskAnswer(row,row.querySelector('.term-question').getAttribute('aria-expanded')==='true');
-    // 答えをかくしている間に、見えている用語の答えをぜんぶ出したら、ボタンを「答えをかくす」にもどす
-    if($('toggleAnswers').getAttribute('aria-pressed')==='true'){
-      const rows=[...guide.querySelectorAll('.terms li')].filter(r=>r.offsetParent!==null);
-      if(rows.length && rows.every(r=>r.querySelector('.term-question').getAttribute('aria-expanded')==='true')) setAnswersHidden(false);
-    }
+    syncAnswers();
   }
   if(e.target.closest('#toggleAnswers')) setAnswersHidden($('toggleAnswers').getAttribute('aria-pressed')!=='true');
   if(e.target.closest('.play')) startGame(cfg.subjectId,{now:true});

@@ -223,7 +223,9 @@ body:not([data-screen="ready"]) .lesson-preview,[data-screen="ready"] #home>.cho
 .preview-tip img{object-fit:contain;align-self:end;margin-top:-5px}
 .preview-tip span{position:relative;padding:10px 16px;background:white;border-radius:18px;font-weight:800;color:#70430b}
 .preview-tip span:before{content:"";position:absolute;left:-9px;top:calc(50% - 7px);border:7px solid transparent;border-right:10px solid white;border-left:0}
-.list-tools{justify-content:flex-start;color:#536785;font-size:13px}
+.list-tools{justify-content:flex-start;flex-wrap:wrap;color:#536785;font-size:13px}
+.list-tools #shuffleTerms{background:white}
+#termList table:has(tbody:empty),#termList .chip-group:has(ul:empty){display:none}
 .list-tools button{flex:none;border-color:#b4d3ff;background:var(--accent-soft);color:var(--accent-d)}
 .terms caption{display:none}
 .terms{border-collapse:separate;border-spacing:0 6px}

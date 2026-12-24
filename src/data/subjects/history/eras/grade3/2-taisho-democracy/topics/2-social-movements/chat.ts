@@ -106,7 +106,7 @@ export const socialMovementsChat: HistoryChat = {
     },
     {
       type: 'narrator',
-      text: '<ruby>女性<rp>(</rp><rt>じょせい</rt><rp>)</rp></ruby>の<ruby>権利<rp>(</rp><rt>けんり</rt><rp>)</rp></ruby>を求める運動も<ruby>活発<rp>(</rp><rt>かっぱつ</rt><rp>)</rp></ruby>になりました。<strong><span class="keyword"><ruby>平塚<rp>(</rp><rt>ひらつか</rt><rp>)</rp></ruby>らいてう</span></strong>は「<ruby>元始<rp>(</rp><rt>げんし</rt><rp>)</rp></ruby>、女性は<ruby>太陽<rp>(</rp><rt>たいよう</rt><rp>)</rp></ruby>であった」と<ruby>宣言<rp>(</rp><rt>せんげん</rt><rp>)</rp></ruby>し、<strong><span class="keyword"><ruby>新婦人協会<rp>(</rp><rt>しんふじんきょうかい</rt><rp>)</rp></ruby></span></strong>を<ruby>設立<rp>(</rp><rt>せつりつ</rt><rp>)</rp></ruby>して女性の<ruby>政治参加<rp>(</rp><rt>せいじさんか</rt><rp>)</rp></ruby>を求めました。',
+      text: '<ruby>女性<rp>(</rp><rt>じょせい</rt><rp>)</rp></ruby>の<ruby>権利<rp>(</rp><rt>けんり</rt><rp>)</rp></ruby>を求める運動も<ruby>活発<rp>(</rp><rt>かっぱつ</rt><rp>)</rp></ruby>になりました。<strong><span class="keyword"><ruby>平塚らいてう<rp>(</rp><rt>ひらつからいちょう</rt><rp>)</rp></ruby></span></strong>は「<ruby>元始<rp>(</rp><rt>げんし</rt><rp>)</rp></ruby>、女性は<ruby>太陽<rp>(</rp><rt>たいよう</rt><rp>)</rp></ruby>であった」と<ruby>宣言<rp>(</rp><rt>せんげん</rt><rp>)</rp></ruby>し、<strong><span class="keyword"><ruby>新婦人協会<rp>(</rp><rt>しんふじんきょうかい</rt><rp>)</rp></ruby></span></strong>を<ruby>設立<rp>(</rp><rt>せつりつ</rt><rp>)</rp></ruby>して女性の<ruby>政治参加<rp>(</rp><rt>せいじさんか</rt><rp>)</rp></ruby>を求めました。',
     },
     {
       type: 'message',
@@ -163,7 +163,7 @@ export const socialMovementsChat: HistoryChat = {
         { letter: 'D', text: '津田梅子', correct: false },
       ],
       explanation:
-        '<strong>正解はC「<ruby>平塚<rp>(</rp><rt>ひらつか</rt><rp>)</rp></ruby>らいてう」</strong>です。「<ruby>元始<rp>(</rp><rt>げんし</rt><rp>)</rp></ruby>、<ruby>女性<rp>(</rp><rt>じょせい</rt><rp>)</rp></ruby>は<ruby>太陽<rp>(</rp><rt>たいよう</rt><rp>)</rp></ruby>であった」と<ruby>宣言<rp>(</rp><rt>せんげん</rt><rp>)</rp></ruby>し、女性の<ruby>政治参加<rp>(</rp><rt>せいじさんか</rt><rp>)</rp></ruby>を求める運動を<ruby>展開<rp>(</rp><rt>てんかい</rt><rp>)</rp></ruby>しました。',
+        '<strong>正解はC「<ruby>平塚らいてう<rp>(</rp><rt>ひらつからいちょう</rt><rp>)</rp></ruby>」</strong>です。「<ruby>元始<rp>(</rp><rt>げんし</rt><rp>)</rp></ruby>、<ruby>女性<rp>(</rp><rt>じょせい</rt><rp>)</rp></ruby>は<ruby>太陽<rp>(</rp><rt>たいよう</rt><rp>)</rp></ruby>であった」と<ruby>宣言<rp>(</rp><rt>せんげん</rt><rp>)</rp></ruby>し、女性の<ruby>政治参加<rp>(</rp><rt>せいじさんか</rt><rp>)</rp></ruby>を求める運動を<ruby>展開<rp>(</rp><rt>てんかい</rt><rp>)</rp></ruby>しました。',
     },
     {
       type: 'end',
@@ -171,7 +171,7 @@ export const socialMovementsChat: HistoryChat = {
         '<strong><ruby>労働争議<rp>(</rp><rt>ろうどうそうぎ</rt><rp>)</rp></ruby></strong>・<strong><ruby>小作争議<rp>(</rp><rt>こさくそうぎ</rt><rp>)</rp></ruby></strong>が各地で発生、<strong>メーデー</strong>も始まった',
         '<strong><ruby>日本労働総同盟<rp>(</rp><rt>にほんろうどうそうどうめい</rt><rp>)</rp></ruby></strong>・<strong><ruby>日本農民組合<rp>(</rp><rt>にほんのうみんくみあい</rt><rp>)</rp></ruby></strong>が<ruby>結成<rp>(</rp><rt>けっせい</rt><rp>)</rp></ruby>された',
         '<strong><ruby>全国水平社<rp>(</rp><rt>ぜんこくすいへいしゃ</rt><rp>)</rp></ruby></strong>が<ruby>結成<rp>(</rp><rt>けっせい</rt><rp>)</rp></ruby>され、<strong><ruby>水平社宣言<rp>(</rp><rt>すいへいしゃせんげん</rt><rp>)</rp></ruby></strong>が発表された',
-        '<strong><ruby>平塚<rp>(</rp><rt>ひらつか</rt><rp>)</rp></ruby>らいてう</strong>が<strong><ruby>新婦人協会<rp>(</rp><rt>しんふじんきょうかい</rt><rp>)</rp></ruby></strong>を<ruby>設立<rp>(</rp><rt>せつりつ</rt><rp>)</rp></ruby>し<ruby>女性解放<rp>(</rp><rt>じょせいかいほう</rt><rp>)</rp></ruby>を<ruby>訴<rp>(</rp><rt>うった</rt><rp>)</rp></ruby>えた',
+        '<strong><ruby>平塚らいてう<rp>(</rp><rt>ひらつからいちょう</rt><rp>)</rp></ruby></strong>が<strong><ruby>新婦人協会<rp>(</rp><rt>しんふじんきょうかい</rt><rp>)</rp></ruby></strong>を<ruby>設立<rp>(</rp><rt>せつりつ</rt><rp>)</rp></ruby>し<ruby>女性解放<rp>(</rp><rt>じょせいかいほう</rt><rp>)</rp></ruby>を<ruby>訴<rp>(</rp><rt>うった</rt><rp>)</rp></ruby>えた',
         '<strong><ruby>治安維持法<rp>(</rp><rt>ちあんいじほう</rt><rp>)</rp></ruby></strong>で<ruby>社会主義<rp>(</rp><rt>しゃかいしゅぎ</rt><rp>)</rp></ruby>運動が<ruby>弾圧<rp>(</rp><rt>だんあつ</rt><rp>)</rp></ruby>された',
       ],
     },

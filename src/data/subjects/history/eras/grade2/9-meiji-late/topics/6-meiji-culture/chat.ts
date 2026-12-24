@@ -129,7 +129,7 @@ export const meijiCultureChat: HistoryChat = {
       side: 'left',
       characterId: 'teacher',
       expression: 'excited',
-      text: '<span data-tooltip="千円札の肖像にもなっている世界的な細菌学者"><strong><span class="keyword"><ruby>北里柴三郎<rp>(</rp><rt>きたざとしばさぶろう</rt><rp>)</rp></ruby></span></strong></span>は<ruby>破傷風<rp>(</rp><rt>はしょうふう</rt><rp>)</rp></ruby>の<ruby>治療法<rp>(</rp><rt>ちりょうほう</rt><rp>)</rp></ruby>を<ruby>発見<rp>(</rp><rt>はっけん</rt><rp>)</rp></ruby>して、<strong><span class="keyword"><ruby>野口英世<rp>(</rp><rt>のぐちひでよ</rt><rp>)</rp></ruby></span></strong>は<ruby>黄熱病<rp>(</rp><rt>おうねつびょう</rt><rp>)</rp></ruby>を<ruby>研究<rp>(</rp><rt>けんきゅう</rt><rp>)</rp></ruby>して、世界で大<ruby>活躍<rp>(</rp><rt>かつやく</rt><rp>)</rp></ruby>したんだよ！',
+      text: '<span data-tooltip="千円札の肖像にもなっている世界的な細菌学者"><strong><span class="keyword"><ruby>北里柴三郎<rp>(</rp><rt>きたさとしばさぶろう</rt><rp>)</rp></ruby></span></strong></span>は<ruby>破傷風<rp>(</rp><rt>はしょうふう</rt><rp>)</rp></ruby>の<ruby>治療法<rp>(</rp><rt>ちりょうほう</rt><rp>)</rp></ruby>を<ruby>発見<rp>(</rp><rt>はっけん</rt><rp>)</rp></ruby>して、<strong><span class="keyword"><ruby>野口英世<rp>(</rp><rt>のぐちひでよ</rt><rp>)</rp></ruby></span></strong>は<ruby>黄熱病<rp>(</rp><rt>おうねつびょう</rt><rp>)</rp></ruby>を<ruby>研究<rp>(</rp><rt>けんきゅう</rt><rp>)</rp></ruby>して、世界で大<ruby>活躍<rp>(</rp><rt>かつやく</rt><rp>)</rp></ruby>したんだよ！',
     },
     {
       type: 'message',
@@ -152,7 +152,7 @@ export const meijiCultureChat: HistoryChat = {
         { letter: 'D', text: '野口英世', correct: false },
       ],
       explanation:
-        '<strong>正解はA「<ruby>北里柴三郎<rp>(</rp><rt>きたざとしばさぶろう</rt><rp>)</rp></ruby>」</strong>です。<ruby>千円札<rp>(</rp><rt>せんえんさつ</rt><rp>)</rp></ruby>の<ruby>肖像<rp>(</rp><rt>しょうぞう</rt><rp>)</rp></ruby>にもなっている世界的な<ruby>細菌<rp>(</rp><rt>さいきん</rt><rp>)</rp></ruby>学者です。',
+        '<strong>正解はA「<ruby>北里柴三郎<rp>(</rp><rt>きたさとしばさぶろう</rt><rp>)</rp></ruby>」</strong>です。<ruby>千円札<rp>(</rp><rt>せんえんさつ</rt><rp>)</rp></ruby>の<ruby>肖像<rp>(</rp><rt>しょうぞう</rt><rp>)</rp></ruby>にもなっている世界的な<ruby>細菌<rp>(</rp><rt>さいきん</rt><rp>)</rp></ruby>学者です。',
     },
     {
       type: 'end',
@@ -160,7 +160,7 @@ export const meijiCultureChat: HistoryChat = {
         '<ruby>岡倉天心<rp>(</rp><rt>おかくらてんしん</rt><rp>)</rp></ruby>・<strong><ruby>黒田清輝<rp>(</rp><rt>くろだせいき</rt><rp>)</rp></ruby></strong>・<strong><ruby>滝廉太郎<rp>(</rp><rt>たきれんたろう</rt><rp>)</rp></ruby></strong>の<ruby>芸術<rp>(</rp><rt>げいじゅつ</rt><rp>)</rp></ruby>',
         '<strong><ruby>夏目漱石<rp>(</rp><rt>なつめそうせき</rt><rp>)</rp></ruby></strong>「<ruby>吾輩<rp>(</rp><rt>わがはい</rt><rp>)</rp></ruby>は<ruby>猫<rp>(</rp><rt>ねこ</rt><rp>)</rp></ruby>である」、<strong><ruby>森鷗外<rp>(</rp><rt>もりおうがい</rt><rp>)</rp></ruby></strong>「<ruby>舞姫<rp>(</rp><rt>まいひめ</rt><rp>)</rp></ruby>」',
         '<strong><ruby>正岡子規<rp>(</rp><rt>まさおかしき</rt><rp>)</rp></ruby></strong>の<ruby>俳句<rp>(</rp><rt>はいく</rt><rp>)</rp></ruby>・<ruby>短歌<rp>(</rp><rt>たんか</rt><rp>)</rp></ruby><ruby>革新<rp>(</rp><rt>かくしん</rt><rp>)</rp></ruby>',
-        '<strong><ruby>北里柴三郎<rp>(</rp><rt>きたざとしばさぶろう</rt><rp>)</rp></ruby></strong>・<strong><ruby>野口英世<rp>(</rp><rt>のぐちひでよ</rt><rp>)</rp></ruby></strong>の科学的<ruby>業績<rp>(</rp><rt>ぎょうせき</rt><rp>)</rp></ruby>',
+        '<strong><ruby>北里柴三郎<rp>(</rp><rt>きたさとしばさぶろう</rt><rp>)</rp></ruby></strong>・<strong><ruby>野口英世<rp>(</rp><rt>のぐちひでよ</rt><rp>)</rp></ruby></strong>の科学的<ruby>業績<rp>(</rp><rt>ぎょうせき</rt><rp>)</rp></ruby>',
       ],
     },
   ],

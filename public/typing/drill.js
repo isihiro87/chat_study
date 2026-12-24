@@ -497,21 +497,58 @@
 
   // 一覧の「答えをかくす」
   const toggle = $('toggleAnswers');
-  if (toggle) toggle.addEventListener('click', () => {
-    const on = toggle.getAttribute('aria-pressed') !== 'true';
+  // 複数の地域を含むときは見出しを一時的にまとめ、選択範囲全体で混ぜる。
+  let restoreList = null;
+  const mix = document.createElement('button');
+  mix.type = 'button';
+  mix.id = 'shuffleTerms';
+  mix.className = 'btn';
+  mix.textContent = '順番シャッフル';
+  mix.setAttribute('aria-controls', 'termList');
+  document.querySelector('.list-tools')?.insertBefore(mix, toggle?.nextSibling || null);
+  mix.addEventListener('click', () => {
+    const list = $('termList');
+    const groups = [...list.querySelectorAll('tbody, .chip-group ul')].filter(g => g.offsetParent !== null);
+    const rows = groups.flatMap(g => [...g.children]).filter(row => row.offsetParent !== null);
+    if (rows.length < 2) return;
+    if (!restoreList) {
+      const originals = groups.map(g => [g, [...g.children]]);
+      const labels = groups.map(g => g.parentElement.querySelector('caption, h3')).filter(Boolean);
+      const titles = labels.map(el => el.textContent);
+      if (groups.length > 1) {
+        labels.forEach(el => { el.textContent = $('previewName').textContent; });
+        for (const g of groups.slice(1)) groups[0].append(...g.children);
+      }
+      restoreList = () => {
+        originals.forEach(([g,items]) => g.replaceChildren(...items));
+        labels.forEach((el,i) => { el.textContent = titles[i]; });
+        restoreList = null;
+      };
+    }
+    const first = rows[0];
+    shuffle(rows);
+    if (rows[0] === first) rows.push(rows.shift());
+    groups[0].append(...rows);
+    list.scrollTop = 0;
+  });
+  function setAnswersHidden(on) {
     toggle.setAttribute('aria-pressed', on ? 'true' : 'false');
     toggle.textContent = on ? '答えを見せる' : '答えをかくす';
     $('termList').classList.toggle('masked', on);
     for (const row of $('termList').querySelectorAll('tr.shown')) row.classList.remove('shown');
-  });
+  }
+  if (toggle) toggle.addEventListener('click', () => setAnswersHidden(toggle.getAttribute('aria-pressed') !== 'true'));
+  function syncAnswers() {
+    if (!toggle || !$('termList').classList.contains('masked')) return;
+    const rows = [...$('termList').querySelectorAll('tbody tr')].filter(row => row.offsetParent !== null);
+    if (rows.length && rows.every(row => row.classList.contains('shown'))) setAnswersHidden(false);
+  }
 
   $('termList').addEventListener('click', e => {
     if (e.target.closest('.known-btn')) return;
     if (!$('termList').classList.contains('masked')) return;
     e.target.closest('tbody tr')?.classList.toggle('shown');
-    // 見えている問題の答えをぜんぶ出したら、「答えをかくす」中をおわりにする（ボタンも「答えをかくす」にもどる）
-    const rows = [...$('termList').querySelectorAll('tbody tr')].filter((row) => row.offsetParent !== null);
-    if (rows.length && rows.every((row) => row.classList.contains('shown')) && toggle) toggle.click();
+    syncAnswers();
   });
 
   // 一覧の「覚えた」チェック。この端末に保存し、「覚えていないものだけ表示」で覚えたものをかくせる。
@@ -540,6 +577,7 @@
     td.appendChild(b); row.appendChild(td);
   }
   function updateKnownCount() {
+    syncAnswers();
     if (!$('knownCount')) return;
     const rows = knownRows();
     rows.forEach(addKnownButton);
@@ -585,6 +623,7 @@
   const screens = { home: $('home'), play: $('play'), result: $('result') };
   function prepare() {
     if (!setId) return;
+    restoreList?.();
     updateStartLabel();
     const selected = setById(setId);
     if (EN) { renderPreview(); updateKnownCount(); }
@@ -641,7 +680,7 @@
       keys: 0, miss: 0, t0: performance.now(), recalled: new Set(),
     });
     show('play');
-    $('plSet').textContent = s.name;
+    $('plSet').textContent = D.subject === 'kokki' ? '国旗' : s.name;
     $('plPhase').textContent = hide ? 'かくして打つ' : '見て打つ';
     $('plPhase').className = 'phase ' + (hide ? 'hide' : 'see');
     runCountdown(() => { S.t0 = performance.now(); nextQuestion(true); });
@@ -680,7 +719,8 @@
     const flag = $('askFlag');
     if (it.view) showAskMap(it);
     if (flag) { flag.hidden = !it.flag; if (it.flag) { flag.src = '/typing/flags/' + it.flag + '.svg'; flagSize(flag, it, 170, 300); } }
-    $('askNote').textContent = it.note || '';
+    $('askNote').textContent = D.subject === 'kokki' ? '' : it.note || '';
+    $('askNote').hidden = !$('askNote').textContent;
     $('term').textContent = S.hide ? '' : it.term;
     $('term').hidden = !!S.hide || it.term === it.ans;
     const total = S.list.length;

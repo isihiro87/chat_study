@@ -31,16 +31,17 @@ const uncountedMessage = '自動入力の可能性があるため、この回は
 // 各教科のスコアとランキング。旧 count の記録とは分ける。
 function typingResult(hidden, recalled, total, acc, kpm) {
   const rate = total ? recalled / total : 0;
-  const score = hidden
-    ? Math.round(950 * rate + acc / 2)
-    : Math.round(8 * acc + Math.min(200, kpm / 2));
+  // 正しい打鍵数/分を基準に、正確さと自力で答えた割合を反映する。
+  const speedScore = 5 * kpm * (acc / 100) ** 2;
+  const score = Math.round(speedScore * (hidden ? .25 + .75 * rate : 1));
   const rank = hidden
     ? (rate === 1 ? 'S' : rate >= .8 ? 'A' : rate >= .5 ? 'B' : 'C')
-    : (score >= 950 ? 'S' : score >= 800 ? 'A' : score >= 600 ? 'B' : 'C');
-  return { mode: hidden ? 'recall-v1' : 'copy-v1', score, rank };
+    : (score >= 1000 ? 'S' : score >= 750 ? 'A' : score >= 500 ? 'B' : 'C');
+  return { mode: hidden ? 'recall-v2' : 'copy-v2', score, rank };
 }
 function rankingLabel(mode,n) {
-  return (mode === 'copy-v1' ? '見て打つ' : mode === 'recall-v1' ? 'かくして打つ' : '旧ランキング') + '・' + n + '問';
+  const labels={'copy-v2':'見て打つ','recall-v2':'かくして打つ','copy-v1':'見て打つ（旧）','recall-v1':'かくして打つ（旧）'};
+  return (labels[mode] || '旧ランキング') + '・' + n + '問';
 }
 function placeAt(rows,i) {
   while(i > 0 && rows[i-1].score === rows[i].score) i--;
@@ -296,7 +297,7 @@ function validateRankEntry(entry){
   if(!Number.isFinite(entry.score) || entry.score<0 || entry.score>200000) return {ok:false, reason:'スコア値が不正です。'};
   if(!Number.isFinite(entry.acc) || entry.acc<0 || entry.acc>100) return {ok:false, reason:'正確率が不正です。'};
   if(!Number.isFinite(entry.kpm) || entry.kpm<0 || entry.kpm>1200) return {ok:false, reason:'KEYS/分が不正です。'};
-  if(!['count','nenpyo','copy-v1','recall-v1'].includes(entry.mode)) return {ok:false, reason:'条件が不正です。'};
+  if(!['count','nenpyo','copy-v1','recall-v1','copy-v2','recall-v2'].includes(entry.mode)) return {ok:false, reason:'条件が不正です。'};
   return {ok:true};
 }
 // ランキング表示のクライアントキャッシュ（カテゴリ別・短時間）。

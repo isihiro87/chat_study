@@ -95,7 +95,7 @@ export const meijiCulture: Topic = {
       },
       {
         id: 'fc8',
-        front: '{北里柴三郎|きたざとしばさぶろう}',
+        front: '{北里柴三郎|きたさとしばさぶろう}',
         back: '破傷風の治療法を発見した細菌学者は？',
         explanation: '世界的に活躍した日本の科学者。',
         difficulty: 'standard',
@@ -189,8 +189,7 @@ export const meijiCulture: Topic = {
       questions: [
         {
           id: 'q1',
-          question:
-            '「吾輩は猫である」「坊っちゃん」を書いた作家は？',
+          question: '「吾輩は猫である」「坊っちゃん」を書いた作家は？',
           options: ['森鷗外', '正岡子規', '夏目漱石', '二葉亭四迷'],
           correctIndex: 2,
           explanation:
@@ -208,8 +207,7 @@ export const meijiCulture: Topic = {
         },
         {
           id: 'q3',
-          question:
-            '破傷風の治療法を発見した世界的な細菌学者は？',
+          question: '破傷風の治療法を発見した世界的な細菌学者は？',
           options: ['野口英世', '北里柴三郎', '長岡半太郎', '福沢諭吉'],
           correctIndex: 1,
           explanation:
@@ -218,8 +216,7 @@ export const meijiCulture: Topic = {
         },
         {
           id: 'q4',
-          question:
-            'フェノロサとともに日本の伝統美術を再評価した人物は？',
+          question: 'フェノロサとともに日本の伝統美術を再評価した人物は？',
           options: ['黒田清輝', '横山大観', '滝廉太郎', '岡倉天心'],
           correctIndex: 3,
           explanation:
@@ -228,18 +225,15 @@ export const meijiCulture: Topic = {
         },
         {
           id: 'q5',
-          question:
-            '「荒城の月」「花」を作曲した音楽家は？',
+          question: '「荒城の月」「花」を作曲した音楽家は？',
           options: ['黒田清輝', '滝廉太郎', '正岡子規', '岡倉天心'],
           correctIndex: 1,
-          explanation:
-            '滝廉太郎は日本人の心に響く西洋音楽の名曲を作りました。',
+          explanation: '滝廉太郎は日本人の心に響く西洋音楽の名曲を作りました。',
           difficulty: 'standard',
         },
         {
           id: 'q6',
-          question:
-            '黄熱病の研究で知られ、千円札の肖像にもなった医学者は？',
+          question: '黄熱病の研究で知られ、千円札の肖像にもなった医学者は？',
           options: ['野口英世', '北里柴三郎', '長岡半太郎', '志賀潔'],
           correctIndex: 0,
           explanation:
@@ -269,8 +263,7 @@ export const meijiCulture: Topic = {
           question: '赤痢菌を発見した科学者は？',
           options: ['野口英世', '北里柴三郎', '志賀潔', '長岡半太郎'],
           correctIndex: 2,
-          explanation:
-            '志賀潔は北里柴三郎の研究所で赤痢菌を発見しました。',
+          explanation: '志賀潔は北里柴三郎の研究所で赤痢菌を発見しました。',
           difficulty: 'standard',
         },
         {
