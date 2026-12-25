@@ -351,10 +351,10 @@ function practiceSize(course, title) {
     return 15;
   }
   // 国内は北海道・東北から九州・沖縄、世界は東アジアからオセアニアの順。
-  const flagPart = /^kokki-(common|world)-(\d+)$/.exec(course);
+  const flagPart = /^kokki-common-(\d+)$/.exec(course);
   if (flagPart) {
-    const counts = flagPart[1] === 'common' ? [32,28,23,21] : [24,21,19,17,16,15,13,12,10,9];
-    return counts[Number(flagPart[2]) - 1] ?? 14;
+    const counts = [32,28,23,21];
+    return counts[Number(flagPart[1]) - 1] ?? 14;
   }
   const region = /^(kenchou|chizu-nihon|kokki|chizu-sekai)-r(\d+)(?:-([12]))?$/.exec(course);
   if (region) {

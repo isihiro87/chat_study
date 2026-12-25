@@ -552,11 +552,6 @@ ${g.items.map(i => {
     id: id + '-' + (i + 1), name: name + ' ' + (i + 1),
     items: items.slice(i * size, (i + 1) * size),
   }));
-  // 地域順の国を順繰りに配り、毎回同じ組み合わせで全世界を復習できるようにする。
-  const world = Array.from({ length: Math.ceil(flagItems.length / maxCountries) }, (_, i) => ({
-    id: 'world-' + (i + 1), name: '世界ミックス ' + (i + 1), items: [],
-  }));
-  flagItems.forEach((_, i) => world[i % world.length].items.push(i));
   const regional = regions.flatMap(r => {
     if (r.items.length <= maxCountries) return [r];
     if (r.name === '北アメリカ・中米・カリブ海') {
@@ -568,14 +563,15 @@ ${g.items.map(i => {
     }
     return parts(r.id, r.name, r.items, Math.ceil(r.items.length / 2));
   });
-  regional[0].heading = '地域別';
-  world[0].heading = '世界ミックス（全' + flagItems.length + 'か国）';
+  const commonParts = parts('common', 'よく出る国', common, maxCountries);
+  commonParts[0].heading = 'よく出る国';
   const sets = [
-    ...parts('common', 'よく出る国', common, maxCountries),
+    ...regional,
     { id: 'similar', name: 'にている国旗', items: SIMILAR.flat().map(byCode) },
-    ...regional, ...world,
+    { id: 'all', name: `世界ミックス（${flagItems.length}か国）`, items: flagItems.map((_, i) => i) },
+    ...commonParts,
   ];
-  if (sets.some(s => !s.items.length || s.items.length > maxCountries || s.items.some(i => !flagItems[i]))) {
+  if (sets.some(s => !s.items.length || (s.id !== 'all' && s.items.length > maxCountries) || s.items.some(i => !flagItems[i]))) {
     throw Error('国旗の単元は1〜20か国にしてください');
   }
   const flagImg = (it) => `<img class="flag" src="/typing/flags/${it.flag}.svg" alt="${esc(it.term)}の国旗" width="${Math.round(32 * it.ratio)}" height="32" loading="lazy">`;
@@ -603,7 +599,7 @@ ${flagItems.filter((it) => it.group === r).map((it) => `<tr data-id="${it.id}"><
       <li><b>北ヨーロッパの国旗</b>: ノルウェー・アイスランド・デンマーク・スウェーデン・フィンランドは、どれも十字が左寄りです（スカンディナビア十字）。</li>
     </ul>
     <p>「にている国旗」のセットでは、${esc(similarText)} をまとめて練習できます。まずは見て打ち、次は国名をかくして、国旗だけで思い出せるか試しましょう。地理の授業や定期テストで出てくる国から覚えるのがおすすめです。</p>`, '/typing/kokki/'),
-    faq: [['何か国の国旗がありますか？', `世界の${flagItems.length}か国ぜんぶです。1単元は最大20か国です。はじめての人は「よく出る国 1」から始めましょう。世界ミックスでは全${world.length}単元で世界中の国旗を練習できます。`], ['ぜんぶで何か国ですか？', '197か国です。日本が国として認めている195か国に、日本と北朝鮮を加えました。台湾やパレスチナは、日本が国として数えていないので入れていません。'],
+    faq: [['何か国の国旗がありますか？', `世界の${flagItems.length}か国ぜんぶです。世界ミックスは全${flagItems.length}か国、ほかの単元は最大20か国です。はじめての人は「よく出る国 1」から始めましょう。地域別の全${regional.length}単元で世界中の国旗を練習できます。`], ['ぜんぶで何か国ですか？', '197か国です。日本が国として認めている195か国に、日本と北朝鮮を加えました。台湾やパレスチナは、日本が国として数えていないので入れていません。'],
       ['国名は正式な名前で打ちますか？', 'いいえ。「アメリカ」「イギリス」のように、ふだん使う名前で打ちます。'], ...FAQ_COMMON],
     listHtml: tables.join('\n'),
   }));
