@@ -239,7 +239,9 @@ function startSessionWeakPractice(){
   else if(!(S.subject && S.subject._weak)) weakDrillOrigin = cfg.subjectId;
   SUBJECTS[WEAK_KEY]={ name:'今回の復習', tag:'WEAK DRILL', color:'#e5484d', big:'弱',
     mode:'kana', hint:'', q:lastSessionWeak.map(w=>[w.ask, w.ans, w.term||w.ans]), _weak:true };
-  startGame(WEAK_KEY, {now:true});
+  // 復習を繰り返しても、最初に出題した問題と順番を残す。
+  const original=S.original || {id:cfg.subjectId, subject:S.subject, test:S.forceTest, deck:S.deck};
+  startGame(WEAK_KEY, {now:true, original});
 }
 
 /* =========================================================================
@@ -690,12 +692,13 @@ function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.flo
 function startGame(subjectId, opt){
   const s=resolveSubject(subjectId); if(!s || (subjectId===GAME_KEY && !localGame)) return;
   cfg.subjectId=subjectId;
+  S.original=opt?.original || null;
   S.subject=s; S.forceTest=!!(opt&&opt.test);
   $('plName').textContent=s.name;
   setStudyRoute(subjectId);
   show('play');
   openStartOverlay();
-  if(opt&&opt.now) beginPlay();
+  if(opt&&opt.now) beginPlay(false, opt.deck);
 }
 function currentFlow(){
   if(S.subject && S.subject._game) return GAME_KEY;
@@ -762,7 +765,7 @@ function buildDeck(){
   S.testTotal=pool.length;
   return pool.map((item,i)=>({item, hide:S.flow==='test', pos:i+1, of:pool.length}));
 }
-function beginPlay(retest){
+function beginPlay(retest, originalDeck){
   if(window.typingStudyOnly) return;
   if(S.running || !S.subject) return;
   if(document.activeElement) document.activeElement.blur();
@@ -775,7 +778,11 @@ function beginPlay(retest){
   S.session=new TypingSession();
   $('studyActions').hidden=true;
   if(S.flow===GAME_KEY) initTravel();
-  if(retest===true){
+  if(originalDeck && S.flow!==GAME_KEY){
+    S.flow='test';
+    S.deck=originalDeck;
+    S.testTotal=S.deck.length;
+  }else if(retest===true){
     S.flow='test';
     S.deck=shuffle(S.deck).map((d,i)=>({...d,hide:true,pos:i+1}));
   }else S.deck=buildDeck();
@@ -1128,6 +1135,11 @@ function endGame(){
   // 年表タイムトラベルでは「もう一回」が主ボタンなので、横のボタンは復習にする（まちがいがなければ隠す）
   $('againBtn').textContent = game ? '見て打った用語を練習' : 'もう一回';
   $('againBtn').hidden=game && !lastSessionWeak.length;
+  $('retryAllBtn').hidden=!S.original;
+  if(S.original){
+    $('retryAllBtn').textContent=S.original.subject._game ? '年表タイムトラベルをはじめから' : '全'+S.original.deck.length+'問をはじめから';
+    $('againBtn').textContent='復習した'+n+'問をもう一回';
+  }
 
   // 通常の単元はモードと問題数ごとに集計。
   const rankable = counted && (game ? S.cleared>0 : (!isWeak && !S.subject._mix && n>0));
@@ -1195,6 +1207,12 @@ $('siteHeader').addEventListener('click',e=>{
   goHome();
 });
 $('resPrimaryBtn').addEventListener('click', ()=>{ if(resNext) resNext(); });
+$('retryAllBtn').addEventListener('click', ()=>{
+  const original=S.original;
+  if(!original) return;
+  if(original.id===WEAK_KEY) SUBJECTS[WEAK_KEY]=original.subject;
+  startGame(original.id, {now:true, test:original.test, deck:original.deck});
+});
 $('againBtn').addEventListener('click', ()=>{
   if(S.flow===GAME_KEY) startSessionWeakPractice();
   else if(S.flow==='test'){ show('play'); beginPlay(true); }

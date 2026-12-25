@@ -260,6 +260,7 @@ ${['kokki', 'shuto'].includes(nav) ? '    <img class="ask-flag" id="askFlag" alt
     <div class="result-btns">
       <button type="button" class="btn primary" id="tryHidden" hidden>同じ問題をかくして打つ</button>
       ${speak ? '<button type="button" class="btn primary" id="nextLesson"></button>' : ''}
+      <button type="button" class="btn primary" id="retryAllBtn" hidden></button>
       <button type="button" class="btn${speak ? '' : ' primary'}" id="againBtn">もう一回</button>
       <button type="button" class="btn" id="retryMissBtn">まちがえた問題だけ</button>
       <button type="button" class="btn" id="homeBtn">${speak ? "単元をえらぶ" : "範囲をえらぶ"}</button>
@@ -282,7 +283,7 @@ ${['kokki', 'shuto'].includes(nav) ? '    <img class="ask-flag" id="askFlag" alt
 <script src="/typing/ranking.js?v=12"></script>
 <script src="/typing/device.js"></script>
 <script src="/typing/romaji.js"></script>
-<script src="/typing/drill.js?v=43"></script>
+<script src="/typing/drill.js?v=46"></script>
 </body>
 </html>
 `;

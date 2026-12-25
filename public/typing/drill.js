@@ -755,14 +755,14 @@
     return unique.concat(rest).slice(0, n);
   }
 
-  function start(indices, hide = prefs.flow === "test") {
+  function start(indices, hide = prefs.flow === "test", original = null) {
     if (window.typingStudyOnly || S.running || !setId) return;
     const s = setById(setId);
     if (reviewRemaining(s) || (EN && s.id === 'all' && needed())) return;
     const session = new TypingSession();
     const list = indices || pick(s.items, Math.min(prefs.count, s.items.length));
     Object.assign(S, {
-      running: true, hide, k: 0, list, session, pending: [], committed: false,
+      running: true, hide, k: 0, list, original, session, pending: [], committed: false,
       keys: 0, miss: 0, t0: performance.now(), recalled: new Set(),
     });
     show('play');
@@ -923,15 +923,17 @@
     }
     let kana = '', roman = '';
     S.units.forEach((u, i) => {
+      // 「うぇ」「きゃ」も、伏せ字はローマ字の入力単位ではなく、かな1文字につき1つ。
+      const label = hideRest && i >= S.u ? '・'.repeat(u.kana.length) : esc(u.kana);
       if (i < S.u) {
-        kana += `<span class="typed">${esc(u.kana)}</span>`;
+        kana += `<span class="typed">${label}</span>`;
         roman += `<span class="typed">${esc(u.done || u.disp)}</span>`;
       } else if (i === S.u) {
         const cand = u.romans.find((r) => r.startsWith(S.buf)) || u.disp;
-        kana += `<span class="cur">${hideRest ? '・' : esc(u.kana)}</span>`;
+        kana += `<span class="cur">${label}</span>`;
         roman += `<span class="typed">${esc(S.buf)}</span>` + (hideRest ? '' : `<span class="rest">${esc(cand.slice(S.buf.length))}</span>`);
       } else {
-        kana += hideRest ? '<span class="rest">・</span>' : `<span class="rest">${esc(u.kana)}</span>`;
+        kana += `<span class="rest">${label}</span>`;
         if (!hideRest) roman += `<span class="rest">${esc(u.disp)}</span>`;
       }
     });
@@ -1077,7 +1079,11 @@
     }
     $('reviewBox').hidden = !miss.length;
     $('retryMissBtn').hidden = !miss.length;
-    $('retryMissBtn').onclick = () => start(miss, true);
+    $('retryMissBtn').onclick = () => start(miss, true, S.original || S.list);
+    $('retryAllBtn').hidden = !S.original;
+    if (S.original) $('retryAllBtn').textContent = '全' + S.original.length + '問をはじめから';
+    $('againBtn').textContent = S.original ? '復習した' + S.list.length + '問をもう一回' : 'もう一回';
+    $('againBtn').classList.toggle('primary', !EN && !S.original);
     if (!S.session.excluded) ga('drill_finish', { subject: D.subject, set: setId, count: S.list.length, mode: S.hide ? "test" : "practice", recalled, acc, kpm });
     renderSets(); renderTiles();
     show('result');
@@ -1143,15 +1149,16 @@
       e.preventDefault();
       if (!$('ready').hidden) start();
       else if (!screens.home.hidden) prepare();
-      else if (!screens.result.hidden) start(S.list, S.hide);
+      else if (!screens.result.hidden) $('againBtn').click();
     }
   });
 
   $('prepareBtn').addEventListener('click', prepare);
-  $('backToSets').addEventListener('click', () => {
+  function returnToSets() {
     show('home');
-    document.querySelector('.set.on')?.focus();
-  });
+    document.querySelector('.set.on')?.focus({ preventScroll: true });
+  }
+  $('backToSets').addEventListener('click', returnToSets);
   $('startBtn').addEventListener('click', () => start());
   function restartUnit() {
     if (!S.running) return;
@@ -1168,8 +1175,9 @@
   $('quitBtn').addEventListener('click', quit);
   $('revealBtn').addEventListener('click', (e) => { e.currentTarget.blur(); reveal(); });
   $('tryHidden').addEventListener('click', () => start(D.ordered ? S.list.slice() : shuffle(S.list.slice()), true));
-  $('againBtn').addEventListener('click', () => start(S.list, S.hide));
-  $('homeBtn').addEventListener('click', quit);
+  $('retryAllBtn').addEventListener('click', () => start(S.original, true));
+  $('againBtn').addEventListener('click', () => start(S.list, S.hide, S.original));
+  $('homeBtn').addEventListener('click', returnToSets);
 
   renderSets(); renderTiles(); syncChips(); updateStartLabel(); show('home');
 })();
