@@ -728,7 +728,7 @@ function updateReadyText(){
 const CODE_CHAR={KeyA:'a',KeyB:'b',KeyC:'c',KeyD:'d',KeyE:'e',KeyF:'f',KeyG:'g',KeyH:'h',KeyI:'i',KeyJ:'j',KeyK:'k',KeyL:'l',KeyM:'m',KeyN:'n',KeyO:'o',KeyP:'p',KeyQ:'q',KeyR:'r',KeyS:'s',KeyT:'t',KeyU:'u',KeyV:'v',KeyW:'w',KeyX:'x',KeyY:'y',KeyZ:'z',Minus:'-',Digit0:'0',Digit1:'1',Digit2:'2',Digit3:'3',Digit4:'4',Digit5:'5',Digit6:'6',Digit7:'7',Digit8:'8',Digit9:'9'};
 function physKey(e){ if(e.ctrlKey||e.metaKey||e.altKey) return ''; return CODE_CHAR[e.code]||''; }
 window.addEventListener('keydown', e=>{
-  if(window.typingStudyOnly || document.querySelector('.modal.show')) return;
+  if(window.typingStudyOnly || document.querySelector('.modal.show') || $('gameMenu')?.getClientRects().length) return;
   if(S.running){
     if(e.target.closest?.('#siteHeader') && (e.key==='Enter'||e.code==='Space')) return;
     if(e.target.closest?.('button') && e.key==='Enter') return;
@@ -1132,6 +1132,7 @@ function endGame(){
   // 通常の単元はモードと問題数ごとに集計。
   const rankable = counted && (game ? S.cleared>0 : (!isWeak && !S.subject._mix && n>0));
   lastResult = rankable ? { name:playerName(), score:S.score, subjectId:cfg.subjectId, era:S.subject.name, mode, param:game?param:n, acc, kpm, rank } : null;
+  $('submitNote-practice')?.remove();
   const sb=$('submitScoreBtn');
   sb.style.display = rankable ? '' : 'none'; sb.disabled=false;
   sb.textContent = (onlineReady?'全国':'端末内')+'ランキングに登録';
@@ -1183,10 +1184,13 @@ $('pauseDialog').addEventListener('cancel', e=>{ e.preventDefault(); resumeStudy
 $('quitBtn').addEventListener('click', ()=>{ $('pauseDialog').close(); goHome(); });
 $('revealBtn').addEventListener('click', revealAnswer);
 document.addEventListener('visibilitychange', ()=>{ if(document.hidden) pauseStudy(); });
+if(location.pathname.startsWith('/typing/jinbutsu/')){
+  document.querySelector('#gameMenu [aria-current]')?.removeAttribute('aria-current');
+  document.querySelector('#gameMenu a[href="/typing/jinbutsu/"]')?.setAttribute('aria-current','page');
+}
 $('siteHeader').addEventListener('click',e=>{
   if(!e.target.closest('a') || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-  // ほかの教科と右上の「ホーム」（ゲーム一覧）へはふつうにページ移動する。左上の「歴史タイピング」と今の教科のタブは、歴史のはじめの画面へ
-  if(e.target.closest('.subject-tab:not([aria-current]),.home-link')) return;
+  if(!e.target.closest('.brand')) return;
   e.preventDefault();
   goHome();
 });
@@ -1533,12 +1537,15 @@ async function doSubmit(){
   if(!lastResult) return;
   const btn=$('submitScoreBtn'), note=$('submitNote');
   btn.disabled=true; note.className='submit-note'; note.textContent='登録中…';
-  lastResult.name=playerName();
-  const r=await submitScore(lastResult);
+  const entry=lastResult;
+  entry.name=playerName();
+  const r=await submitScore(entry);
+  if(entry!==lastResult) return;
   if(!r.ok){
     note.className='submit-note ng'; note.textContent=r.error||'登録できませんでした。';
     btn.disabled=false; return;
   }
+  renderPractice(note,entry.subjectId,entry.mode,entry.param,entry.score);
   if(r.skipped){
     note.className='submit-note';
     note.textContent=`自己ベスト未更新のため全国ランキングはそのまま（自己ベスト ${r.best}点）。今回の記録は端末に保存しました。`;
@@ -1551,6 +1558,7 @@ async function doSubmit(){
   // このカテゴリ（単元×条件）の中で何位かを計算して表示
   const filter={era:lastResult.era, mode:lastResult.mode, param:lastResult.param};
   const board=await fetchBoard(filter);
+  if(entry!==lastResult) return;
   const cat = `${lastResult.era}・${condLabel(lastResult.mode,lastResult.param)}`;
   let posText='';
   if(board.rows.length){
@@ -1578,13 +1586,20 @@ function myRankCategories(){
   }
   return cats;
 }
+function renderPractice(anchor,subjectId,mode,param,score){
+  const travel=mode===GAME_KEY;
+  showPracticeBoard(anchor,subjectId,mode,param,score,
+    travel ? [16,15,14,13,12,11,10,9,8,7,6,5,4,2].map(yearAt) : null,
+    travel ? value => scoreText(mode,value) : undefined, resolveSubject(subjectId)?.name);
+}
 function renderMyRankCats(){
+  $('boardScope-practice')?.remove();
   const sel=$('boardCatSel'); if(!sel) return;
   const cats=_rankCats=myRankCategories();
   if(!cats.length){
     sel.innerHTML=''; sel.style.display='none';
     $('boardScope').textContent='';
-    $('boardList').innerHTML='<p class="board-note">まだ登録していません。遊んだあとの「ランキングに挑戦」から登録できます。</p>';
+    $('boardList').innerHTML='<p class="board-note">プレイ後にスコアを登録すると、ここで順位を確認できます。</p>';
     return;
   }
   sel.style.display='';
@@ -1630,7 +1645,18 @@ function keyFingerLabel(k){
 async function loadBoard(){
   $('boardList').innerHTML='<p class="board-note">読み込み中…</p>';
   const filter={era:boardEra, mode:boardMode, param:boardParam};
+  $('boardScope-practice')?.remove();
+  const own=localBoard().find(r=>r.name===playerName() && matchCat(r,filter));
+  if(!own){
+    $('boardList').replaceChildren();
+    return;
+  }
+  if(['copy-v2','recall-v2',GAME_KEY].includes(boardMode)){
+    renderPractice($('boardScope'), own.subjectId||own.era, boardMode, boardParam, own.score);
+  }
   const {online, rows} = await fetchBoard(filter);
+  if(own.name!==playerName()) return;
+  if(!matchCat(filter,{era:boardEra,mode:boardMode,param:boardParam})) return;
   const me=playerName();
   const scope = online ? '🌐 全国' : (onlineReady ? '📱 端末内（オフライン）' : '📱 端末内');
   $('boardScope').textContent = `${scope}／${boardEra} ${condLabel(boardMode,boardParam)}`;

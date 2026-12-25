@@ -1,0 +1,275 @@
+.lab {
+  --blue: #164379;
+  --deep: #132f4b;
+  color: var(--deep);
+  max-width: 1000px;
+  margin: 16px auto 52px;
+  line-height: 1.8;
+}
+.lab h1 {
+  font-size: clamp(23px, 4vw, 34px);
+  margin: 4px 0 10px;
+  line-height: 1.45;
+  letter-spacing: 0.01em;
+}
+.lab h2 {
+  font-size: 22px;
+  line-height: 1.6;
+  margin: 28px 0 12px;
+  scroll-margin-top: 30px;
+}
+.lab .kicker,
+.lab a,
+.lab summary {
+  color: var(--accent);
+  font-weight: bold;
+}
+.lab-links,
+.lab .compare,
+.lab .choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 10px 0 20px;
+}
+.lab-links a,
+.lab aside,
+.lab details {
+  padding: 18px 22px;
+  border: 1px solid #dbe3eb;
+  border-radius: 16px;
+  background: white;
+}
+.lab-links a {
+  border-left: 5px solid var(--accent);
+  font-size: 17px;
+  color: var(--deep);
+}
+.lab-links a:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+.lab-links small {
+  display: block;
+  color: #546275;
+  font-weight: normal;
+  font-size: 14px;
+  margin-top: 6px;
+}
+.lab aside {
+  background: #fff8de;
+  border-color: #f7e4a8;
+  margin: 24px 0;
+}
+.lab .lab-tabs,
+.lab .buttons,
+.lab .pool,
+.lab .formula,
+.lab .eq {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 14px 0;
+}
+.lab .lab-tabs {
+  justify-content: start;
+}
+.lab .lab-tabs a {
+  background: #fff;
+  border: 1px solid #cedfdd;
+  border-radius: 24px;
+  padding: 5px 16px;
+}
+#work {
+  padding: clamp(14px, 4vw, 32px);
+  background: #fff;
+  box-shadow: 0 6px 24px #1939540a;
+  border: 1px solid #dbe3eb;
+  border-top: 5px solid var(--accent);
+  border-radius: 20px;
+  margin: 20px 0;
+  text-align: center;
+}
+#work h2 {
+  font-size: clamp(18px, 3vw, 23px);
+  margin: 12px 0 18px;
+}
+#work h3 {
+  font-size: 17px;
+  margin: 10px 0;
+}
+#work .counter {
+  color: var(--accent);
+  font-weight: bold;
+  font-size: 14px;
+}
+#work progress {
+  height: 9px;
+  width: 100%;
+  accent-color: var(--accent);
+}
+#work button,
+#work input,
+#work select {
+  padding: 10px 14px;
+  border-radius: 11px;
+  border: 1px solid #c1d0df;
+  color: var(--deep);
+  background: white;
+  max-width: 100%;
+  font: inherit;
+  font-weight: bold;
+  min-height: 46px;
+}
+#work input {
+  border: 1px solid #8ba4ba;
+  max-width: 100%;
+  text-align: center;
+  accent-color: var(--accent);
+}
+#work input[inputmode] {
+  width: 94px;
+}
+#work input[type='range'],
+#work input[type='search'] {
+  width: 100%;
+}
+#work button.primary,
+#work button:enabled:hover {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+#work button:disabled {
+  opacity: 0.55;
+}
+#work .correct:disabled {
+  opacity: 1;
+  background: #d6f8eb;
+  color: #075740;
+  border-color: #24ad88;
+}
+#work [hidden],
+.lab [hidden] {
+  display: none !important;
+}
+#work form {
+  display: block;
+  background: none;
+  margin: 0;
+  padding: 0;
+  font-size: 18px;
+}
+#work canvas,
+#work img {
+  display: block;
+  margin: 12px auto;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+}
+#work img {
+  height: 230px;
+  object-fit: contain;
+}
+#work .tray,
+.lab [role='status']:not(:empty) {
+  border-radius: 12px;
+  padding: 16px;
+  margin: 16px 0;
+  font-weight: bold;
+  background: #f0f5fb;
+  overflow-wrap: anywhere;
+}
+#work .bad {
+  background: #fff1dd;
+  color: #883500;
+}
+#work .good {
+  background: #ddf8ec;
+  color: #005543;
+}
+#work .formula input,
+#work .eq input {
+  width: 58px;
+  padding: 8px 4px;
+  margin-right: 4px;
+}
+#work .formula label,
+#work .eq label {
+  white-space: nowrap;
+}
+.lab table {
+  width: 100%;
+  font-size: 15px;
+  border-collapse: collapse;
+  margin: 16px auto;
+}
+.lab td,
+.lab th {
+  border: 1px solid #d6e1e9;
+  padding: 7px 3px;
+  text-align: center;
+}
+.lab th {
+  background: #f0f5fb;
+}
+.lab details {
+  overflow: auto;
+}
+.lab .sources {
+  font-size: 14px;
+}
+#events article {
+  display: grid;
+  grid-template-columns: 90px 1fr 1fr;
+  gap: 10px;
+  background: white;
+  border-bottom: 1px solid #e4e9ef;
+  padding: 12px;
+}
+#events article b {
+  color: var(--accent);
+}
+@media (max-width: 660px) {
+  .lab-links,
+  .lab .compare {
+    grid-template-columns: 1fr;
+  }
+  .lab .choices {
+    gap: 7px;
+  }
+  #work button {
+    padding: 9px 7px;
+    font-size: 15px;
+  }
+  #events article {
+    grid-template-columns: 72px 1fr;
+  }
+  #events span {
+    grid-column: 2;
+  }
+  #work .eq {
+    gap: 5px;
+  }
+  #work .eq input {
+    width: 44px;
+  }
+  .lab details {
+    padding: 10px;
+  }
+  .lab .formula {
+    gap: 5px;
+  }
+  .lab table {
+    font-size: 13px;
+  }
+  #work .formula input {
+    width: 40px;
+  }
+  #work input[inputmode] {
+    width: 72px;
+  }
+}

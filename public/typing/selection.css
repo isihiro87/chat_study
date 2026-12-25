@@ -25,3 +25,76 @@
 
 #subjectGrid .suggested:not([aria-pressed="true"]){border-color:#efa928;background:#fff6d5}
 #subjectGrid .suggested .st-name::before,#subjectGrid .part.suggested span:first-child::before{content:'★ おすすめ';display:block;font-size:11px;color:#8a4a00}
+
+/* 全教科共通の練習ランキング */
+.practice-ranking{margin:14px auto;text-align:left}
+.practice-ranking summary{cursor:pointer;font-weight:800;color:#15549d}
+.practice-ranking p{margin:6px 0;font-weight:700}
+.practice-ranking small{display:inline-block;font-size:11px;font-weight:600;color:#536785;background:#eff4fa;border-radius:6px;padding:2px 6px}
+.practice-ranking>div.gap{display:block;border:0;color:#71839b;padding:0 20px}
+.practice-ranking>button{display:block;margin:10px auto 0;padding:8px 14px;border-radius:10px;border:1px solid #cfe3ff;background:#edf5ff;color:#15549d;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.practice-ranking>div{display:grid;grid-template-columns:3em 1fr auto;align-items:center;padding:6px 10px;font-size:14px;font-variant-numeric:tabular-nums;border-bottom:1px solid #e2eaf5}
+.practice-ranking>div.personal{background:#d9f6ee;color:#065f50;border-radius:8px;font-weight:800}
+
+/* 元素記号は周期表と同じく、原子番号・記号・元素名をひとまとまりで表示 */
+.subj-genso .preview-tip{margin:10px 0 14px}
+.subj-genso .preview-tip img{width:50px;height:64px}
+.subj-genso .preview-tip span{padding:6px 12px;font-size:14px}
+.subj-genso .terms{display:block}
+.subj-genso .terms thead{display:none}
+.subj-genso .terms tbody{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
+.subj-genso .terms tr{
+  position:relative;display:flex;flex-direction:column-reverse;align-items:center;
+  justify-content:center;gap:4px;min-height:94px;padding:16px 4px 9px;
+  background:#f4f8ff;border:1px solid #d4e3f8;border-radius:14px;
+}
+.subj-genso .terms tr::before{
+  content:attr(data-atomic-number);position:absolute;left:9px;top:7px;
+  color:#536a8b;font:700 12px/1.5 Arial,sans-serif;
+}
+.subj-genso .terms tr.known{background:#e9f9f5;border-color:#9eddd2}
+.subj-genso .terms tr td{width:100%;text-align:center;background:none;padding:0;font-weight:700;line-height:1.35}
+.subj-genso .terms tr td.a{font:700 31px/1.2 Arial,sans-serif;letter-spacing:.02em;color:#1c59b6}
+.subj-genso .terms tr td.known-cell{position:absolute;right:6px;top:6px;width:auto;line-height:0}
+.subj-genso .terms .known-btn{width:24px;height:24px}
+.subj-genso .masked tr:not(.shown) td.a{font-size:0}
+.subj-genso .masked tr:not(.shown) td.a::after{content:"?";font:700 31px/1.2 Arial,sans-serif;color:#768eaf}
+.subj-genso .masked tr:hover{border-color:#719ee0}
+@media(max-width:760px){.subj-genso .terms tbody{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:615px){.subj-genso .terms tbody{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:470px){.subj-genso .terms tbody{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* 教科ごとに折り返し、項目が増えたときはメニュー内だけをスクロール */
+#siteHeader .game-switch{
+  display:flex;align-items:center;gap:7px;white-space:nowrap;cursor:pointer;
+  font:inherit;font-size:14px;font-weight:800;color:#1653b3;background:#edf5ff;
+  border:1px solid #cfe3ff;border-radius:12px;padding:9px 13px;margin-right:6px;
+}
+#siteHeader .game-switch:hover,#siteHeader:has(#gameMenu:popover-open) .game-switch{background:#dcecff}
+#gameMenu{
+  position:fixed;inset:calc(var(--header-height) + 6px) max(10px,50% - 390px) auto auto;
+  margin:0;width:min(380px,100vw - 20px);max-height:calc(100dvh - var(--header-height) - 20px);
+  overflow:auto;overscroll-behavior:contain;padding:6px 16px;background:white;color:#21324e;
+  border:1px solid #d5e5fa;border-radius:16px;box-shadow:0 10px 32px #183d712b;text-align:left;
+}
+#gameMenu:not(:popover-open){display:none}
+#gameMenu section{padding:10px 0;border-bottom:1px solid #e2ebf6;display:block}
+#gameMenu strong{font-size:12px;color:#536785}
+#gameMenu section div{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px}
+#siteHeader #gameMenu a{padding:8px 12px;font-size:14px;border-radius:9px;background:#f1f6ff}
+#siteHeader #gameMenu a:hover{background:#dfeeff}
+#siteHeader #gameMenu a[aria-current]{background:#205ec2;color:white}
+#siteHeader #gameMenu .menu-all{background:none;justify-content:center;padding:12px}
+@media(max-width:600px){
+  #siteHeader .game-switch{font-size:12px;padding:8px;gap:4px;margin-right:2px}
+  #siteHeader .game-switch span span,#siteHeader nav>.home-link{display:none}
+}
+@media(max-width:365px){
+  #siteHeader .brand img,#siteHeader .game-switch svg{display:none}
+  #siteHeader .brand{font-size:12px}
+}
+
+@supports not selector(:popover-open){
+  #siteHeader #gameMenu,#siteHeader .game-switch{display:none}
+  #siteHeader nav>.home-link{display:flex}
+}

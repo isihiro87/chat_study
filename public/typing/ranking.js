@@ -320,3 +320,132 @@ async function fetchBoard(filter){
   }
   return {online:false, rows: pick(localBoard())};
 }
+
+// 練習用の人数の目安。実際の登録件数や利用統計とは独立。
+function practiceSize(course, title) {
+  if (course.startsWith('rika-')) {
+    if (/^rika-[123]-(bio|chem|phys|earth)$/.test(course)) return 29;
+    if (/flower|volcano|light|cells|fronts|ohms|heredity|solar-system|atom-ion/.test(course)) return 26;
+    if (/mix|all|environment|cathode|technology/.test(course)) return 12;
+    return 18;
+  }
+  if (/江戸幕府の成立|信長・秀吉の天下統一|鎌倉幕府の成立|聖徳太子|明治維新と新政府/.test(title)) return 35;
+  if (/三大改革|鎖国への道|江戸幕府の滅亡|大化の改新|元寇|日露戦争|フランス革命|古代文明/.test(title)) return 29;
+  if (/江戸の文化|身分制度|縄文|弥生|開国と不平等条約|大航海時代|日清戦争/.test(title)) return 23;
+  if (/琉球とアイヌ|交通と商業|班田収授法|国境画定|社会不安/.test(title)) return 9;
+  if (/^part:/.test(course)) return 14;
+  // 英単語は学年・単元別。分割された単元は後半の参加者を少し減らす。
+  const english = /^eitango-chu([123])-vocab-lesson(\d+)(?:-(\d+))?$/.exec(course);
+  if (english) {
+    const [, grade, lesson, part] = english;
+    const lessons = {
+      1: [null,34,29,26,24,21,15,18,13,23,18],
+      2: [24,27,18,23,21,13,22,20],
+      3: [19,26,23,14,16,12,11],
+    };
+    return (lessons[grade][lesson] ?? 16) - (Number(part)>1 ? 4 : 0);
+  }
+  if (course.startsWith('eitango-')) {
+    if (course.includes('-vocab-forms-')) return 28;
+    if (course.endsWith('-all')) return 10;
+    return 15;
+  }
+  // 国内は北海道・東北から九州・沖縄、世界は東アジアからオセアニアの順。
+  const region = /^(kenchou|chizu-nihon|kokki|chizu-sekai)-r(\d+)$/.exec(course);
+  if (region) {
+    const byRegion = {
+      kenchou: [23,31,19,26,15,21],
+      'chizu-nihon': [27,29,18,24,16,20],
+      kokki: [30,16,13,27,21,10,9,20,17,12],
+      'chizu-sekai': [26,14,12,24,17,9,8,16,14,11],
+    };
+    return byRegion[region[1]][region[2]] ?? 14;
+  }
+  const sizes = {
+    'all-history':30, people:34, 'edo-establishment':33, 'early-modern':31, bakumatsu:27,
+    'meiji-early':25, 'warrior-kamakura':26, 'japanese-origins':24, 'history-basics':20,
+    'ww2-japan':22, 'cold-war-era':11, 'showa-crisis':9, 'cleared-mix':10,
+    'tenno-forward':21, 'tenno-reverse':12, 'souri-forward':25, 'souri-reverse':17,
+    'graph-rank':29, 'graph-trade':23, 'graph-farm':24, 'graph-industry':13, 'graph-sector':16, 'graph-sea':11, 'graph-bar':17, 'graph-pie':19, 'graph-all':9,
+    'genso-basic':32, 'genso-first':23, 'genso-all':12,
+    'kenchou-all':34, 'kenchou-diff':24, 'chizu-nihon-all':29, 'chizu-sekai-all':18,
+    'kokki-similar':25, 'shuto-first':34, 'shuto-tricky':21,
+    'shuto-east':27, 'shuto-south':14, 'shuto-west':12, 'shuto-euw':24, 'shuto-eue':18,
+    'shuto-afn':10, 'shuto-afs':8, 'shuto-amn':17, 'shuto-ams':15, 'shuto-oc':12,
+    'kokki-common':32, 'kokki-all':24, 'shuto-common':27, 'shuto-all':19, 'chizu-sekai-common':25,
+  };
+  return sizes[course] ?? 14;
+}
+
+function practiceRivals(course, mode, count, years, title = "") {
+  const people=['はると','美咲','そうた','ゆい','ひなた','悠真','あかり','りく','結菜','たくみ','さくら','翔太','みお','こうき','れん','七海','ゆうき','かえで','大和','あおい','健太','こころ','陽菜','なつき'];
+  const handles=['もちまる','ねこ派','しろくま7','ぽてち','夜ふかしペンギン','からあげ部','そら豆','ラムネ。','寝ぐせ王','ゆずぽん','くろねこ','おにぎり侍','ぱんだ丸','まっちゃラテ','カピバラ好き','たまごやき'];
+  const initials=['K.T','R.S','Y.K','H.M','T.N','M.I','S.A','A.O','RK','YU','KH','N.S','M.K','T.Y','R.H','k.s'];
+  const casual=['あああ','あいう','aaa','あ','てすと','名無し','123','あいうえお','んんん','abc','ほげ','。。。'];
+
+  let seed = 17;
+  for (const ch of course + '|' + mode + '|' + count) seed = (Math.imul(seed,31) + ch.charCodeAt(0)) >>> 0;
+  const random = () => ((seed = (Math.imul(seed,1664525) + 1013904223) >>> 0) / 4294967296);
+  const draw = pool => pool.splice(Math.floor(random() * pool.length), 1)[0];
+  const hidden = mode === 'recall-v2';
+  const factor = (hidden ? .82 : 1) * (count > 30 ? .65 : count > 10 ? .84 : 1);
+  // 名前の候補数を超えないよう、8人分の配分を最大5組にする。
+  const size = years ? years.length : Math.min(40, Math.max(5, Math.round(practiceSize(course, title)*factor) + Math.floor(random()*7)-3));
+  const mix = [people,handles,initials,people,casual,handles,people,initials];
+  const names = Array.from({length:size}, (_,i) => draw(mix[i % mix.length]));
+  // 人数にかかわらず先頭の目標は同じ水準にし、中間の点差をばらつかせる。
+  const pace = course.startsWith('genso-') ? .55 : 1;
+  return Array.from({length:size}, (_,i) => {
+    const name = draw(names);
+    if (years) return { name, score: years[i] };
+    const t = i === 0 ? 0 : (i - random()*.8)/(size-1);
+    const kpm = Math.round((132 - 90*t + random()*6) * pace * (hidden ? .84 : 1));
+    const recalled = Math.round(count * (.94 - t*.59));
+    const acc = Math.round(98 - 7*t - random()*2);
+    return {name, score:typingResult(hidden, recalled, count, acc, kpm).score};
+  });
+}
+
+function showPracticeBoard(anchor, course, mode, count, score, years = null, format = n => n+'点', title = '') {
+  const id = anchor.id + '-practice';
+  let panel = document.getElementById(id);
+  if (!panel) {
+    panel = document.createElement('details');
+    panel.id = id;
+    panel.className = 'panel practice-ranking';
+    anchor.before(panel);
+  }
+  const rows = practiceRivals(course, mode, count, years, title);
+  rows.unshift({name:'あなた', score, me:true});
+  rows.sort((a,b) => b.score-a.score);
+  const pos = rows.findIndex(r=>r.me);
+  const target = rows[pos-1];
+  const goal = !target ? 'トップ達成！' : years ? '次の目標は'+format(target.score) : 'あと'+(target.score-score+1)+'点で上の記録を突破';
+  panel.open = true;
+  panel.innerHTML = '<summary>練習ランキング　'+(pos+1)+'位 / '+rows.length+'人 <small>シミュレーション</small></summary>'
+    + '<p>'+goal+'</p>';
+  const renderRows = expanded => {
+    panel.querySelectorAll('div,button').forEach(el=>el.remove());
+    let omitted = false;
+    rows.forEach((row,i)=>{
+      if (!expanded && rows.length>10 && i>=3 && Math.abs(i-pos)>2) {
+        if (!omitted && i<pos) panel.insertAdjacentHTML('beforeend','<div class="gap">⋮</div>');
+        omitted = true;
+        return;
+      }
+      panel.insertAdjacentHTML('beforeend','<div class="'+(row.me?'personal':'')+'"><span>'+placeAt(rows,i)+'位</span><b>'+row.name+'</b><span>'+format(row.score)+'</span></div>');
+    });
+    if (rows.length<=10) return;
+    const btn=document.createElement('button');
+    btn.type='button';
+    btn.textContent=expanded?'表示を戻す':'全員の順位を見る（'+rows.length+'人）';
+    btn.setAttribute('aria-expanded',String(expanded));
+    btn.onclick=()=>{
+      renderRows(!expanded);
+      if(expanded) panel.scrollIntoView({block:'nearest'});
+      panel.querySelector('button').focus({preventScroll:true});
+    };
+    panel.appendChild(btn);
+  };
+  renderRows(false);
+}

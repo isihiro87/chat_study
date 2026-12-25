@@ -37,12 +37,13 @@
   }
   let D = data.courses ? initialCourse(data.courses) : data;
   const EN = D.mode === 'en';
+  const raw = EN || D.mode === 'symbol';
   const records = () => (store.s[D.subject] ||= {});
   const save = () => { try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (e) { /* 容量不足などは無視 */ } };
   const TITLE = D.title || '県庁所在地';   // ランキングや見出しに出す教科名
   const isCleared = (id) => records()[id]?.c > 0 || (EN && store.s.eitango?.[id]?.c > 0);
 
-  const prefs = Object.assign({ count: 10, flow: 'auto' }, store.p);
+  const prefs = Object.assign({ count: D.ordered ? 99999 : 10, flow: 'auto' }, D.ordered ? store.orderPrefs : store.p);
   const remaining = s => s.items.filter(i => !isCleared(D.items[i].id));
   const recommended = () => D.sets.find(s => s.id !== 'all' && remaining(s).length) || D.sets[0];
   const needed = () => Math.max(0, Math.ceil(D.items.length * 0.75) - D.items.filter(it => isCleared(it.id)).length);
@@ -92,6 +93,40 @@
     list.scrollTop = 0;
   }
 
+  const science = D.subject === 'rika';
+  let year = 1, field = '生物';
+  const reviewGoal = 30;
+  // 見て打つ・かくして打つのどちらでも、単元で入力し終えた問題を一度だけ数える。
+  function reviewRemaining(set) {
+    if (!science || !set.review) return 0;
+    const stats = records();
+    const mixes = D.sets.filter(s => s.review && s.grade && (!set.grade || s.grade === set.grade));
+    return mixes.reduce((left, mix) => {
+      const played = mix.items.filter(i => {
+        const rec = stats[D.items[i].id];
+        return rec && (rec.typed || rec.c || rec.l);
+      }).length;
+      return left + Math.max(0, Math.min(reviewGoal,mix.items.length) - played);
+    }, 0);
+  }
+  if (science) {
+    document.querySelector('.science-filter').addEventListener('click', e => {
+      const btn = e.target.closest('button');
+      if (!btn) return;
+      year = Number(btn.dataset.year || year);
+      field = btn.dataset.field || field;
+      if (field === '環境' && year !== 3) field = '生物';
+      setId = null;
+      updateStartLabel();
+      renderSets();
+    });
+  }
+  function scienceGroup(s) {
+    if (s.field === '総復習') return field === '総復習';
+    if (s.grade !== year) return false;
+    return field === '総復習' ? s.review : s.field === field;
+  }
+
   function renderSets() {
     const box = $('setGrid');
     box.innerHTML = '';
@@ -114,8 +149,22 @@
       if (left) review.textContent = '🔒 あと' + left + '語で「' + D.label + 'ぜんぶ」に挑戦！（75％で解放）';
       updateStartLabel();
     }
+    if (science) {
+      for (const b of document.querySelectorAll('#scienceGrades button')) b.setAttribute('aria-pressed', String(+b.dataset.year === year));
+      for (const b of document.querySelectorAll('#scienceFields button')) {
+        b.hidden = b.dataset.field === '環境' && year !== 3;
+        b.setAttribute('aria-pressed', String(b.dataset.field === field));
+      }
+    }
+    if (science && field === '総復習') {
+      const help = document.createElement('p');
+      help.className = 'review-help';
+      help.textContent = '各学年で異なる' + reviewGoal + '問を打ち終えると、その学年の総復習ができます。3学年すべてで達成すると全学年ミックスも開きます。「見て打つ」「かくして打つ」のどちらでもOK！';
+      box.appendChild(help);
+    }
     const suggested = EN && recommended();
     for (const [index, s] of D.sets.entries()) {
+      if (science && !scienceGroup(s)) continue;
       const review = EN && s.id === 'all';
       if (review && needed()) continue;
       const done = s.items.filter((i) => isCleared(D.items[i].id)).length;
@@ -125,6 +174,23 @@
       b.setAttribute('aria-pressed', s.id === setId ? 'true' : 'false');
       b.innerHTML = `<span class="set-name"></span><span class="set-meta">${done}/${s.items.length}</span>`;
       b.querySelector('.set-name').textContent = s.name;
+      if (D.ordered) b.querySelector('.set-meta').textContent = '第' + (s.items[0]+1) + '代 → 第' + (s.items.at(-1)+1) + '代';
+      if (science) {
+        const tag = document.createElement('span');
+        tag.className = 'science-tag';
+        const left = reviewRemaining(s);
+        b.disabled = left > 0;
+        tag.textContent = left ? '🔒 あと' + left + '問' : s.field;
+        b.prepend(tag);
+        b.dataset.field = s.field;
+        b.querySelector('.set-name').textContent = field === '総復習' ? s.name : s.name.split('・').slice(1).join('・');
+        const meta = b.querySelector('.set-meta');
+        meta.textContent = '見ずに正解 ' + done + ' / ' + s.items.length + '問';
+        if (left) {
+          const grades = s.grade ? [s.grade] : [1,2,3];
+          meta.textContent = grades.map(g => '中' + g + ' ' + (reviewGoal - reviewRemaining(setById(g+'-mix'))) + '/' + reviewGoal).join('　');
+        }
+      }
       if (EN && !review) {
         const badge = document.createElement('span');
         badge.className = 'lesson-number';
@@ -479,6 +545,7 @@
     $('prepareBtn').hidden = !setId || window.typingStudyOnly;
     if (!setId) return;
     $('chosenLesson').textContent = lesson ? D.label + ' ・ 単元' + (D.sets.indexOf(s) + 1) : EN ? '学年のまとめ' : TITLE;
+    if (science || D.subject === 'graph') $('countRow').hidden = s.items.length <= 10;
     $('startSub').textContent = s.name + '・' + n + '問';
     $('readyLabel').textContent = window.typingStudyOnly ? '予習・復習' : lesson ? D.label + ' ・ 単元' + (D.sets.indexOf(s) + 1) : 'タイピング練習';
     $('readyName').textContent = s.name;
@@ -491,7 +558,7 @@
     if (c) { prefs.count = Number(c.dataset.count); }
     else if (f) { prefs.flow = f.dataset.flow; }
     else return;
-    store.p = prefs; save(); syncChips(); updateStartLabel();
+    store[D.ordered ? 'orderPrefs' : 'p'] = prefs; save(); syncChips(); updateStartLabel();
     if (e.detail) (f || c).blur();
   });
 
@@ -505,7 +572,7 @@
   mix.className = 'btn';
   mix.textContent = '順番シャッフル';
   mix.setAttribute('aria-controls', 'termList');
-  document.querySelector('.list-tools')?.insertBefore(mix, toggle?.nextSibling || null);
+  if (!D.ordered) document.querySelector('.list-tools')?.insertBefore(mix, toggle?.nextSibling || null);
   mix.addEventListener('click', () => {
     const list = $('termList');
     const groups = [...list.querySelectorAll('tbody, .chip-group ul')].filter(g => g.offsetParent !== null);
@@ -560,6 +627,7 @@
         if (row.dataset.id) return;
         const id = EN ? D.items[D.sets[ti]?.items[j]]?.id : byName.get(row.cells[0].textContent);
         if (id) row.dataset.id = id;
+        if (D.mode === 'symbol') row.dataset.atomicNumber = String(j + 1);
       });
     });
   }
@@ -626,6 +694,12 @@
     restoreList?.();
     updateStartLabel();
     const selected = setById(setId);
+    if (reviewRemaining(selected)) return;
+    if (D.ordered) {
+      const body = $('termList').querySelector('tbody');
+      const rows = new Map([...body.rows].map(row => [row.dataset.id, row]));
+      body.append(...selected.items.map(i => rows.get(D.items[i].id)));
+    }
     if (EN) { renderPreview(); updateKnownCount(); }
     else {
       const names = new Set(selected.items.map(i => D.items[i].ask.split('の')[0]));
@@ -651,6 +725,7 @@
   }
 
   function show(name) {
+    clearTimeout(S.hintTimer);
     $('ready').hidden = true;
     for (const k in screens) screens[k].hidden = k !== name;
     document.body.dataset.screen = name;
@@ -664,15 +739,26 @@
 
   // まだ見ずに打てていない問題を先に出す
   function pick(indices, n) {
+    if (D.ordered) return indices.slice(0, n);
     const fresh = shuffle(indices.filter((i) => !isCleared(D.items[i].id)));
     const old = shuffle(indices.filter((i) => isCleared(D.items[i].id)));
-    return fresh.concat(old).slice(0, n);
+    const order = fresh.concat(old);
+    if (!science || n === indices.length) return order.slice(0, n);
+    // 同じ答えの出題を避ける。
+    const seen = new Set(), unique = [], rest = [];
+    for (const i of order) {
+      const ans = D.items[i].ans;
+      (seen.has(ans) ? rest : unique).push(i);
+      seen.add(ans);
+      if (unique.length === n) return unique;
+    }
+    return unique.concat(rest).slice(0, n);
   }
 
   function start(indices, hide = prefs.flow === "test") {
     if (window.typingStudyOnly || S.running || !setId) return;
     const s = setById(setId);
-    if (EN && s.id === 'all' && needed()) return;
+    if (reviewRemaining(s) || (EN && s.id === 'all' && needed())) return;
     const session = new TypingSession();
     const list = indices || pick(s.items, Math.min(prefs.count, s.items.length));
     Object.assign(S, {
@@ -710,17 +796,37 @@
 
   function current() { return D.items[S.list[S.k]]; }
 
+  function graphCopy(it) {
+    return document.querySelector('#termList [data-id="' + it.id + '"] .geo-chart').cloneNode(true);
+  }
+
   function nextQuestion(first) {
+    clearTimeout(S.hintTimer);
     if (!first && ++S.k >= S.list.length) return finish();
     const it = current();
-    S.units = EN ? R.compileRaw(it.ans) : R.compileKana(it.ans);
+    S.units = raw ? R.compileRaw(it.ans) : R.compileKana(it.ans);
     S.u = 0; S.buf = ''; S.revealed = !S.hide; S.lookedNow = false; S.missRun = 0;
     $('ask').textContent = it.ask;
+    if (D.subject === 'graph') $('ask').prepend(graphCopy(it));
     const flag = $('askFlag');
     if (it.view) showAskMap(it);
     if (flag) { flag.hidden = !it.flag; if (it.flag) { flag.src = '/typing/flags/' + it.flag + '.svg'; flagSize(flag, it, 170, 300); } }
-    $('askNote').textContent = D.subject === 'kokki' ? '' : it.note || '';
-    $('askNote').hidden = !$('askNote').textContent;
+    if (D.mode === 'symbol' && S.k) {
+      const prev = D.items[S.list[S.k-1]];
+      $('plSet').textContent = '✓ ' + prev.ask + ' → ' + prev.ans;
+    }
+    const note = $('askNote');
+    const graph = D.subject === 'graph';
+    note.hidden = D.subject === 'kokki' || !it.note || (graph && !S.hide);
+    note.textContent = note.hidden ? '' : it.note;
+    if (graph && !note.hidden) {
+      // 折り返しも含めて出題時に高さを確定し、5秒後は表示だけ切り替える。
+      note.style.visibility = 'hidden';
+      note.textContent = 'ヒント　' + it.note;
+      S.hintTimer = setTimeout(() => {
+        note.style.visibility = 'visible';
+      }, 5000);
+    }
     $('term').textContent = S.hide ? '' : it.term;
     $('term').hidden = !!S.hide || it.term === it.ans;
     const total = S.list.length;
@@ -789,6 +895,8 @@
     if (S.hide) {
       if (!S.lookedNow) S.recalled.add(it.id);
       S.pending.push({ id: it.id, looked: S.lookedNow, t: Date.now() });
+    } else if (science) {
+      S.pending.push({ id: it.id, t: Date.now() });
     }
     $('term').textContent = it.term; $('term').hidden = it.term === it.ans;
     nextQuestion(false);
@@ -800,7 +908,7 @@
   // 答えの表示。かくすラウンドで答えを見ていないときは、打った分だけ見せる
   function render() {
     const hideRest = !S.revealed;
-    if (EN) {
+    if (raw) {
       let h = '';
       S.units.forEach((u, i) => {
         const ch = u.disp === ' ' ? '&nbsp;' : esc(u.disp);
@@ -838,9 +946,8 @@
     const era = EN ? (scope.id === 'all' ? '英単語 ' + scope.name : '英単語 ' + D.label + ' 単元' + (index + 1) + ' ' + scope.name) : TITLE + ' ' + scope.name;
     rankingEntry = { ...outcome, subjectId: D.subject + '-' + scope.id, era, param: S.list.length, acc, kpm };
     $('rankingTitle').textContent = (onlineReady ? '全国' : '端末内') + 'ランキング ・ ' + rankingLabel(outcome.mode, S.list.length);
-    $('rankEntries').replaceChildren();
     $('registerRank').disabled = false;
-    $('viewRank').disabled = false;
+    $('rankName').readOnly = false;
     $('rankName').value = getProfile()?.name || '';
     $('rankNotice').textContent = onlineReady ? '公開用のニックネームを入力してね。本名は使わないでね。' : 'この端末にのみ記録します。';
   }
@@ -864,6 +971,9 @@
       return;
     }
     setProfile(name);
+    $('rankName').readOnly = true;
+    note.textContent = '登録ずみ ✓　順位を確認中…';
+    showPracticeBoard($('reviewBox'), entry.subjectId, entry.mode, entry.param, entry.score);
     const board = await fetchBoard(entry);
     if (entry !== rankingEntry) return;
     const place = 1 + board.rows.filter(r => r.score > entry.score).length;
@@ -874,7 +984,6 @@
     showTop(board);
   });
 
-  // 登録しなくても、いまの条件のランキング（上位10人）を見られる
   function showTop(board) {
     const list = $('rankEntries');
     list.replaceChildren();
@@ -885,19 +994,6 @@
       list.appendChild(li);
     });
   }
-  $('viewRank').addEventListener('click', async () => {
-    const entry = rankingEntry;
-    if (!entry) return;
-    $('viewRank').disabled = true;
-    const board = await fetchBoard(entry);
-    if (entry !== rankingEntry) return;
-    $('viewRank').disabled = false;
-    showTop(board);
-    const where = board.online ? '全国' : '端末内';
-    if (!board.rows.length) $('rankNotice').textContent = where + 'ランキングには、この条件の登録がまだありません。1番乗りしよう！';
-    else $('rankNotice').textContent = where + 'ランキングの上位' + Math.min(10, board.rows.length) + '人 ・ あなたは' + entry.score + '点';
-  });
-
   // 途中から自動入力が混ざった場合も、先に解いた分を含めて除外する。
   function commitProgress() {
     if (S.session.excluded || S.committed) return;
@@ -907,7 +1003,8 @@
     if (!EN && !S.pending.length) return;
     for (const {id, looked, t} of S.pending) {
       const rec = (records()[id] ||= { c: 0, l: 0 });
-      if (looked) rec.l++;
+      if (looked === undefined) rec.typed = true;
+      else if (looked) rec.l++;
       else rec.c++;
       rec.t = t;
     }
@@ -945,9 +1042,15 @@
       $('resMain').textContent = S.list.length + '問';
       $('resMsg').textContent = '次は同じ問題で、答えを思い出そう！';
     }
+    if (D.mode === 'symbol') {
+      const last = D.items[S.list[S.list.length-1]];
+      $('resStats').textContent += ' ・ 最後の問題　' + last.ask + ' → ' + last.ans;
+    }
     const outcome = typingResult(S.hide, recalled, S.list.length, acc, kpm);
     $('resScore').textContent = outcome.rank + '  ・  ' + outcome.score + '点';
     const scope = setById(setId);
+    $('reviewBox-practice')?.remove();
+    $('rankEntries').replaceChildren();
     const eligible = !S.session.excluded && (S.list.length === scope.items.length || S.list.length === 10);
     if (S.session.excluded) $('resMsg').textContent = uncountedMessage;
     $('drillRanking').hidden = !eligible;
@@ -961,6 +1064,7 @@
       const li = document.createElement('li');
       li.innerHTML = '<span class="rv-ask"></span><b class="rv-term"></b>';
       li.querySelector('.rv-ask').textContent = it.ask;
+      if (D.subject === 'graph') li.querySelector('.rv-ask').prepend(graphCopy(it));
       if (it.flag) {
         const img = document.createElement('img');
         img.className = 'flag'; img.src = '/typing/flags/' + it.flag + '.svg'; img.alt = (it.country || it.term) + 'の国旗'; flagSize(img, it, 28, 64);
@@ -1008,13 +1112,14 @@
   function keyChar(e) {
     if (e.ctrlKey || e.metaKey || e.altKey) return '';
     // 英語は e.key（JIS配列の ' など）を優先。日本語入力中は物理キーで判定
-    if (EN && e.key && e.key.length === 1 && /[ -~]/.test(e.key)) return e.key.toLowerCase();
+    if (raw && e.key && e.key.length === 1 && /[ -~]/.test(e.key)) return e.key.toLowerCase();
     if (e.code === 'Digit7' && e.shiftKey && EN) return "'";
     return CODE_CHAR[e.code] || '';
   }
 
   window.addEventListener('keydown', (e) => {
-    if (window.typingStudyOnly || e.target.closest?.('form')) return;
+    if (window.typingStudyOnly || e.target.closest?.('form') || $('gameMenu')?.getClientRects().length) return;
+    if (e.target.closest?.('#siteHeader') && (e.key === 'Enter' || e.code === 'Space')) return;
     if (S.running) {
       if (e.key === 'Escape') { e.preventDefault(); if (!e.repeat) restartUnit(); return; }
       if (S.counting) { if (e.key.length === 1 || e.code === 'Space') e.preventDefault(); return; }
@@ -1062,7 +1167,7 @@
   $('restartBtn').addEventListener('click', restartUnit);
   $('quitBtn').addEventListener('click', quit);
   $('revealBtn').addEventListener('click', (e) => { e.currentTarget.blur(); reveal(); });
-  $('tryHidden').addEventListener('click', () => start(shuffle(S.list.slice()), true));
+  $('tryHidden').addEventListener('click', () => start(D.ordered ? S.list.slice() : shuffle(S.list.slice()), true));
   $('againBtn').addEventListener('click', () => start(S.list, S.hide));
   $('homeBtn').addEventListener('click', quit);
 

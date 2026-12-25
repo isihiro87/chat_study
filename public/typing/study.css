@@ -487,12 +487,6 @@ body:has(#play.active:not(.ready)) #openRecordsBtn{display:none}
 .logo .catch{font-size:clamp(12px,3.8vw,14px)}
 
 /* 教科の切りかえ（ヘッダー。歴史・県庁所在地・英単語で共通。drill.css にも同じ指定がある）と、トップ下部のリンク一覧 */
-#siteHeader .subject-tab{align-self:stretch;padding:0 9px;font-size:13px;color:#415776}
-#siteHeader .subject-tab:hover{color:#1653b3}
-#siteHeader .subject-tab[aria-current="page"]{color:#1653b3;box-shadow:inset 0 -3px 0 var(--accent)}
-#siteHeader .brand+.subject-tab{margin-left:0}
-@media(min-width:701px) and (max-width:810px){#siteHeader .subject-tab{padding:0 4px;font-size:12px}}
-@media(max-width:700px){#siteHeader .subject-tab{display:none}}
 .study-links{padding:clamp(16px,3vw,24px)}
 .study-links h2{font-size:17px;line-height:1.5}
 .study-links h2+.era-links{margin-top:4px}

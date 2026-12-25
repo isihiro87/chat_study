@@ -8,7 +8,7 @@
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#2f7df0">
 <link rel="canonical" href="https://www.chatstudy.jp/typing/">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon.png">
 <!-- Google tag (gtag.js)：本体 chatstudy.jp と同じ測定ID -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-5QPYB27572"></script>
 <script>
@@ -58,19 +58,23 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="study.css?v=13">
-<link rel="stylesheet" href="selection.css">
+<link rel="stylesheet" href="selection.css?v=3">
 </head>
 <body>
 <script>const base=document.createElement("base");base.href=new URL("./",location.href);document.head.append(base);</script>
 <header id="siteHeader">
   <nav aria-label="メインメニュー">
     <a href="/typing/" class="brand" aria-label="歴史タイピングのはじめへ"><img src="favicon.svg" width="32" height="32" alt=""><span class="brand-copy">歴史タイピング<small>タイプでスタディ</small></span></a>
-    <a class="subject-tab" href="/typing/" aria-current="page">歴史</a>
-    <a class="subject-tab" href="/typing/kenchou/">県庁所在地</a>
-    <a class="subject-tab" href="/typing/eitango/">英単語</a>
-    <a class="subject-tab" href="/typing/kokki/">国旗</a>
-    <a class="subject-tab" href="/typing/shuto/">世界の首都</a>
-    <a class="subject-tab" href="/typing/chizu/nihon/">地図</a>
+    <!-- game-menu --><button type="button" class="game-switch" popovertarget="gameMenu">
+    <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M1 1h8v8H1zM11 1h8v8h-8zM1 11h8v8H1zM11 11h8v8h-8z"/></svg>
+    <span>ゲーム<span>を選ぶ</span></span>
+  </button>
+  <div id="gameMenu" popover aria-label="ゲームを選ぶ">
+    <section><strong>社会・地理</strong><div><a href="/typing/kenchou/">県庁所在地</a><a href="/typing/shuto/">世界の首都</a><a href="/typing/kokki/">国旗</a><a href="/typing/chizu/nihon/">日本地図</a><a href="/typing/chizu/sekai/">世界地図</a><a href="/typing/graph/">地理グラフ</a></div></section>
+    <section><strong>社会・歴史</strong><div><a href="/typing/" aria-current="page">歴史</a><a href="/typing/jinbutsu/">歴史人物</a><a href="/typing/tenno/">歴代天皇</a><a href="/typing/souri/">歴代総理大臣</a></div></section>
+    <section><strong>英語</strong><div><a href="/typing/eitango/">英単語</a></div></section>
+    <section><strong>理科</strong><div><a href="/typing/rika/">理科の一問一答</a><a href="/typing/genso/">元素記号</a></div></section>
+  </div><!-- end-game-menu -->
     <button class="btn ghost" id="openRecordsBtn">📊 きろく</button>
     <a class="home-link" href="/typing/top/" aria-label="タイピングゲーム一覧へ"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M2 11 12 2l10 9M5 9v12h5v-7h4v7h5V9"/></svg>ホーム</a>
   </nav>
@@ -365,7 +369,7 @@
 <!-- 全国ランキングの接続せってい（別ファイル・キーを貼るだけ） -->
 <script src="ranking-config.js"></script>
 <script src="device.js"></script>
-<script src="ranking.js?v=5"></script>
-<script src="study.js?v=19"></script>
+<script src="ranking.js?v=9"></script>
+<script src="study.js?v=23"></script>
 </body>
 </html>

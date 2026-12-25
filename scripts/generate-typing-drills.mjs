@@ -15,6 +15,7 @@
  * ゲーム本体は public/typing/drill.js / drill.css（手書き）。歴史の study.js には手を入れない。
  * 英単語の原本: data/content/english/vocabulary/（読み取りのみ）
  */
+import { gameMenu } from './lib/typing-menu.mjs';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { capitalItems } from './lib/capitals.mjs';
@@ -134,23 +135,17 @@ for (const g of GRADES) {
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const json = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
 
-const CSS_V = 32;
-const NAV = [
-  ['history', '/typing/', '歴史'],
-  ['kenchou', '/typing/kenchou/', '県庁所在地'],
-  ['eitango', '/typing/eitango/', '英単語'],
-  ['kokki', '/typing/kokki/', '国旗'],
-  ['shuto', '/typing/shuto/', '世界の首都'],
-  ['chizu', '/typing/chizu/nihon/', '地図'],
-];
+const CSS_V = 38;
 // ヘッダー左上（○○タイピング）はそのゲームのはじめへ、右上の「ホーム」はゲーム一覧（/typing/top/）へ。
 // 地図は日本地図・世界地図それぞれのページがはじめ（GAME_TOP に無いときは今のページ）
 // SNS で共有したときの画像（scripts/generate-typing-og.mjs で作る）。歴史は public/typing/og-image.png
 const OG_IMAGE = { shuto: () => 'shuto', kenchou: () => 'kenchou', eitango: () => 'eitango', kokki: () => 'kokki', chizu: (path) => (path.includes('/sekai/') ? 'sekai' : 'nihon') };
 const GAME_TOP = { shuto: '/typing/shuto/', kenchou: '/typing/kenchou/', eitango: '/typing/eitango/', kokki: '/typing/kokki/' };
-const BRAND = { shuto: '世界の首都タイピング', kenchou: '県庁所在地タイピング', eitango: '英単語タイピング', kokki: '国旗タイピング', chizu: '地図タイピング' };
+import { graphItems, graphSets, chart, source } from './lib/typing-graphs.mjs';
+import { emperors, premiers } from './lib/typing-leaders.mjs';
+const BRAND = { tenno:'歴代天皇タイピング', souri:'歴代総理大臣タイピング', graph: '地理グラフタイピング', rika: '理科タイピング', genso: '元素記号タイピング', shuto: '世界の首都タイピング', kenchou: '県庁所在地タイピング', eitango: '英単語タイピング', kokki: '国旗タイピング', chizu: '地図タイピング' };
 // 一覧の見出しと、プレイ画面の案内。教科ごとにちがう文
-const LIST_WORD = { shuto: '首都', kenchou: '県庁所在地', eitango: '英単語', kokki: '国旗', chizu: '場所' };
+const LIST_WORD = { tenno:'歴代天皇', souri:'歴代総理大臣', graph: '地理グラフ', rika: '理科用語', genso: '元素記号', shuto: '首都', kenchou: '県庁所在地', eitango: '英単語', kokki: '国旗', chizu: '場所' };
 
 function page({ path, nav, title, description, h1, catch: lead, crumbs, data, listHtml, extraPanel = '', speak = false, about = '', faq = [], switcher = '', listNote = '' }) {
   const url = SITE + path;
@@ -170,7 +165,7 @@ function page({ path, nav, title, description, h1, catch: lead, crumbs, data, li
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${url}">
-<link rel="icon" href="/typing/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="タイプでスタディ">
 <meta property="og:title" content="${esc(title)}">
@@ -189,12 +184,12 @@ if(!/^(localhost|127\\.0\\.0\\.1|\\[::1\\])$/.test(location.hostname)){gtag('js'
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/typing/drill.css?v=${CSS_V}">
-<link rel="stylesheet" href="/typing/selection.css">
+<link rel="stylesheet" href="/typing/selection.css?v=3">
 </head>
 <body class="subj-${nav}">
 <header id="siteHeader"><nav aria-label="メインメニュー">
   <a class="brand" href="${GAME_TOP[nav] || path}" aria-label="${esc(brandName)}のはじめへ"><img src="/typing/favicon.svg" width="32" height="32" alt=""><span class="brand-copy">${esc(brandName)}<small>タイプでスタディ</small></span></a>
-${NAV.map(([k, href, label]) => `  <a class="subject-tab" href="${href}"${k === nav ? ' aria-current="page"' : ''}>${label}</a>`).join('\n')}
+${gameMenu(path)}
   <a class="home-link" href="/typing/top/" aria-label="タイピングゲーム一覧へ"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M2 11 12 2l10 9M5 9v12h5v-7h4v7h5V9"/></svg>ホーム</a>
 </nav></header>
 <div class="wrap">
@@ -220,7 +215,7 @@ ${NAV.map(([k, href, label]) => `  <a class="subject-tab" href="${href}"${k === 
   </section>
   <p class="touch-note">スマホでは「答えをかくす」で復習できます。タイピングはパソコンで遊んでね。</p>
   <div class="panel choice-panel">
-${switcher}    ${speak ? '<h2>単元をえらぶ</h2><p id="gradeProgress"></p>' : '<h2>練習する範囲をえらぶ</h2><div class="set-grid" id="setGrid"></div>'}
+${switcher}    ${speak ? '<h2>単元をえらぶ</h2><p id="gradeProgress"></p>' : '<h2>' + (data.ordered ? '打つ順番をえらぶ' : '練習する範囲をえらぶ') + '</h2><div class="set-grid" id="setGrid"></div>'}
     ${speak ? `<nav class="grades" aria-label="学年をえらぶ">${GRADES.map(g => `<a href="/typing/eitango/${g.slug}/" data-grade="${g.slug}"><strong>${g.name}</strong><small>${g.lessons.length}単元</small></a>`).join('')}</nav>` : ''}
     ${speak ? '<div class="lesson-menu"><div class="set-grid lessons" id="setGrid"></div><div id="gradeReview"></div></div>' : ''}
   </div>
@@ -251,7 +246,7 @@ ${['kokki', 'shuto'].includes(nav) ? '    <img class="ask-flag" id="askFlag" alt
     <div class="term" id="term"></div>
     <div class="answerbox" id="answerBox"><div class="kana-line" id="kanaLine"></div><div class="roman-line" id="romanLine"></div></div>
     <div class="study-actions"><button type="button" class="btn" id="revealBtn">わからない（スペース）</button></div>
-    <p class="help-line">${speak ? '英語のつづりを打とう。大文字・小文字はどちらでもOK。' : 'ローマ字で打とう。shi でも si でもOK。日本語入力はオンでもオフでも遊べます。'} Esc でスタート画面に戻れます。</p>
+    <p class="help-line">${nav === 'genso' ? '元素記号を半角英字で打とう。Na は na でもOK。' : speak ? '英語のつづりを打とう。大文字・小文字はどちらでもOK。' : 'ローマ字で打とう。shi でも si でもOK。日本語入力はオンでもオフでも遊べます。'} Esc でスタート画面に戻れます。</p>
   </div>
 </section>
 
@@ -275,7 +270,6 @@ ${['kokki', 'shuto'].includes(nav) ? '    <img class="ask-flag" id="askFlag" alt
     <form id="rankForm">
       <input id="rankName" maxlength="12" required placeholder="ニックネーム" aria-label="ニックネーム" autocomplete="off">
       <button class="btn" id="registerRank" type="submit">ランキングに登録</button>
-      <button class="btn" id="viewRank" type="button">ランキングを見る</button>
     </form>
     <p id="rankNotice" role="status"></p>
     <ol id="rankEntries"></ol>
@@ -285,10 +279,10 @@ ${['kokki', 'shuto'].includes(nav) ? '    <img class="ask-flag" id="askFlag" alt
 </div>
 <script type="application/json" id="drillData">${json(data)}</script>
 <script src="/typing/ranking-config.js"></script>
-<script src="/typing/ranking.js?v=5"></script>
+<script src="/typing/ranking.js?v=12"></script>
 <script src="/typing/device.js"></script>
 <script src="/typing/romaji.js"></script>
-<script src="/typing/drill.js?v=33"></script>
+<script src="/typing/drill.js?v=43"></script>
 </body>
 </html>
 `;
@@ -309,7 +303,7 @@ const FAQ_COMMON = [
   ['スマホでも練習できますか？', 'スマホでは範囲を選び、一覧で「答えをかくす」を押すと、答えを思い出す練習ができます。'],
   ['答えがわからないときは？', '「わからない」を押すか、スペースキーを押すと答えが出ます。1問ごとの時間（答えの長さに合わせて8秒から）がなくなったときや、3回続けてまちがえたときも、自動で答えが表示されます。のこり時間はバーでわかります。答えを見た問題は、結果画面の「おぼえなおす」に出ます。'],
 ];
-const OTHER = (except) => [['/typing/top/', 'タイピングゲーム一覧'], ['/typing/', '歴史タイピング（中学歴史の用語1,158問）'], ['/typing/kenchou/', '県庁所在地タイピング'], ['/typing/eitango/', '中学英単語タイピング'], ['/typing/kokki/', '国旗タイピング'], ['/typing/shuto/', '世界の首都タイピング'], ['/typing/chizu/nihon/', '日本地図タイピング'], ['/typing/chizu/sekai/', '世界地図タイピング']]
+const OTHER = (except) => [['/typing/top/', 'タイピングゲーム一覧'], ['/typing/', '歴史タイピング（中学歴史の用語1,158問）'], ['/typing/rika/', '理科タイピング'], ['/typing/genso/', '元素記号タイピング'], ['/typing/tenno/', BRAND.tenno], ['/typing/souri/', BRAND.souri], ['/typing/graph/', '地理グラフタイピング'], ['/typing/kenchou/', '県庁所在地タイピング'], ['/typing/eitango/', '中学英単語タイピング'], ['/typing/kokki/', '国旗タイピング'], ['/typing/shuto/', '世界の首都タイピング'], ['/typing/chizu/nihon/', '日本地図タイピング'], ['/typing/chizu/sekai/', '世界地図タイピング']]
   .filter(([h]) => h !== except).map(([h, t]) => `<a href="${h}">${t}</a>`).join('');
 const aboutPanel = (heading, body, except) => `  <section class="panel about"><h2>${esc(heading)}</h2>\n${body}\n    <h3>ほかのタイピング</h3><div class="links">${OTHER(except)}</div>\n  </section>`;
 
@@ -319,6 +313,146 @@ function write(path, html) {
   mkdirSync(dir, { recursive: true });
   writeFileSync(resolve(dir, 'index.html'), html.replace(/[ \t]+$/gm, ''));
   written.push(SITE + path);
+}
+
+let scienceCount;
+// 中学理科。元教材への依存なしで再生成できるよう、設問とよみを一緒に管理する。
+// 参考: ai-tutor2/data/{science-upper-workbooks,flash-review-science,science-data}.js
+// insta-short1/datas/science/grade{1,2,3}/**/4choice/*FourChoiceData.tsx
+{
+  const details = JSON.parse(readFileSync(resolve(REPO, 'scripts/lib/typing-science-lessons.json'), 'utf8'));
+  const path = '/typing/rika/';
+  const items = [], sets = [];
+  for (const grade of [1,2,3]) {
+    const gradeItems = [];
+    for (const unit of details.filter(u => u.grade === grade)) {
+      const indices = [];
+      for (const [ask, term, ans] of unit.questions) {
+        if (!ask || !term || !/^[ぁ-んー]+$/.test(ans)) throw Error('理科の読みを確認: ' + ask);
+        const it = { id: unit.id + '-' + term, ask, term, ans };
+        indices.push(items.length);
+        items.push(it);
+      }
+      gradeItems.push(...indices);
+      sets.push({ id: unit.id, name: '中' + grade + '・' + unit.title, field: unit.field, grade, items: indices });
+    }
+    sets.push({ id: grade + '-mix', name: '中' + grade + '・全分野', field: 'まとめ', review: true, grade, items: gradeItems });
+  }
+  sets.push({ id:'all', name:'全学年ミックス', field:'総復習', review:true, items:items.map((_,i)=>i) });
+  if (new Set(items.map(it=>it.id)).size !== items.length) throw Error('理科の問題IDが重複しています');
+  const rows = items.map(it => {
+    return `<tr data-id="${esc(it.id)}"><td>${esc(it.ask)}</td><td class="a">${esc(it.term)}<small>${esc(it.ans)}</small></td></tr>`;
+  });
+  if (new Set(items.map(it=>it.ask)).size !== items.length) throw Error('理科の設問が重複しています');
+  for (const set of sets) {
+    if (set.items.length < 8) throw Error('理科の問題数が8問未満です: ' + set.name);
+  }
+  scienceCount = items.length;
+  write(path, page({
+    path, nav:'rika', title:'理科タイピング｜中1・中2・中3の重要語句を一問一答で練習',
+    description:`中学理科の生物・化学・物理・地学を全${items.length}問で復習。問題文を読み、答えをローマ字で入力する無料ゲームです。`,
+    h1:'理科タイピング', catch:`中1〜中3の重要語句を一問一答で練習 ・ 全${items.length.toLocaleString('ja-JP')}問`,
+    switcher:`<div class="science-filter">
+      <div id="scienceGrades" role="group" aria-label="学年">${[1,2,3].map(g=>`<button type="button" data-year="${g}">中${g}</button>`).join('')}</div>
+      <div id="scienceFields" role="group" aria-label="分野">${['生物','化学','物理','地学','環境','総復習'].map(f=>`<button type="button" data-field="${f}">${f}</button>`).join('')}</div>
+    </div>`,
+    crumbs:[['理科タイピング', SITE + path]],
+    data:{subject:'rika', mode:'kana', title:'理科', listSuffix:'の重要語句', items, sets},
+    listHtml:`<table class="terms"><thead><tr><th>問題</th><th>答え・よみ</th></tr></thead><tbody>${rows.join('\n')}</tbody></table>`,
+    about:aboutPanel('理科の用語を覚えるコツ', '<p>問題文を読んで、答えを声に出してみよう。名前が似ている「道管」と「師管」は、何が通るかを比べると覚えやすいよ。</p>', path),
+    faq:FAQ_COMMON,
+  }));
+}
+
+// 元素記号
+{
+  // 原子番号順。復習でも同じ問題キーを使う。
+  const elements = `
+  水素:H ヘリウム:He
+  リチウム:Li ベリリウム:Be ホウ素:B 炭素:C 窒素:N 酸素:O フッ素:F ネオン:Ne
+  ナトリウム:Na マグネシウム:Mg アルミニウム:Al ケイ素:Si リン:P 硫黄:S 塩素:Cl アルゴン:Ar
+  カリウム:K カルシウム:Ca スカンジウム:Sc チタン:Ti バナジウム:V クロム:Cr マンガン:Mn 鉄:Fe コバルト:Co ニッケル:Ni 銅:Cu 亜鉛:Zn ガリウム:Ga ゲルマニウム:Ge ヒ素:As セレン:Se 臭素:Br クリプトン:Kr
+  ルビジウム:Rb ストロンチウム:Sr イットリウム:Y ジルコニウム:Zr ニオブ:Nb モリブデン:Mo テクネチウム:Tc ルテニウム:Ru ロジウム:Rh パラジウム:Pd 銀:Ag カドミウム:Cd インジウム:In スズ:Sn アンチモン:Sb テルル:Te ヨウ素:I キセノン:Xe
+  セシウム:Cs バリウム:Ba ランタン:La セリウム:Ce プラセオジム:Pr ネオジム:Nd プロメチウム:Pm サマリウム:Sm ユウロピウム:Eu ガドリニウム:Gd テルビウム:Tb ジスプロシウム:Dy ホルミウム:Ho エルビウム:Er ツリウム:Tm イッテルビウム:Yb ルテチウム:Lu
+  ハフニウム:Hf タンタル:Ta タングステン:W レニウム:Re オスミウム:Os イリジウム:Ir 白金:Pt 金:Au 水銀:Hg タリウム:Tl 鉛:Pb ビスマス:Bi ポロニウム:Po アスタチン:At ラドン:Rn
+  フランシウム:Fr ラジウム:Ra アクチニウム:Ac トリウム:Th プロトアクチニウム:Pa ウラン:U ネプツニウム:Np プルトニウム:Pu アメリシウム:Am キュリウム:Cm バークリウム:Bk カリホルニウム:Cf アインスタイニウム:Es フェルミウム:Fm メンデレビウム:Md ノーベリウム:No ローレンシウム:Lr
+  ラザホージウム:Rf ドブニウム:Db シーボーギウム:Sg ボーリウム:Bh ハッシウム:Hs マイトネリウム:Mt ダームスタチウム:Ds レントゲニウム:Rg コペルニシウム:Cn ニホニウム:Nh フレロビウム:Fl モスコビウム:Mc リバモリウム:Lv テネシン:Ts オガネソン:Og
+  `.trim().split(/\s+/).map(pair=>pair.split(':'));
+  const elementCourses = [
+    ['basic','基本20元素', [1,2,6,7,8,11,12,13,14,15,16,17,19,20,26,29,30,47,79,80].map(n=>elements[n-1])],
+    ['first','原子番号1〜20',elements.slice(0,20)],
+    ['all','全118元素',elements]
+  ];
+
+  const items = elements.map(([ask, ans], i) => ({
+    id: 'element-' + (i + 1), ask, ans, term: ans, note: '原子番号 ' + (i + 1),
+  }));
+  const sets = elementCourses.map(([id, name, rows]) => ({
+    id, name, items: rows.map(row => elements.indexOf(row)),
+  }));
+  const path = '/typing/genso/';
+  write(path, page({
+    path, nav: 'genso', title: '元素記号タイピング｜中学理科の基本20元素から全118元素まで',
+    description: '水素はH、鉄はFe。元素名を見て元素記号を入力する無料タイピングゲーム。基本20元素、原子番号1〜20、全118元素の3コースと暗記用の一覧つき。',
+    h1: '元素記号タイピング', catch: '元素名を見て記号を打とう！　鉄 → Fe（fe でもOK）',
+    crumbs: [['元素記号タイピング', SITE + path]],
+    data: { subject: 'genso', title: '元素記号', mode: 'symbol', listSuffix: 'の元素記号一覧', sets, items },
+    listHtml: table('原子番号順', ['元素名', '元素記号'], elements.map(([name,symbol]) => [name,symbol])),
+    about: aboutPanel('元素記号の書き方', '<p>最初の文字は大文字、2文字目は小文字です。例えば、炭素は C、カルシウムは Ca、銅は Cu です。ゲームでは小文字でも打てます。ノートに書くときは大文字と小文字を区別しましょう。</p>', path),
+    faq: FAQ_COMMON,
+  }));
+}
+
+{
+  const path = '/typing/graph/'
+  const rows = graphItems.map(it => `<tr data-id="${it.id}"><td>${chart(it)}${esc(it.ask)}<small>${esc(it.note)}</small></td><td class="a">${esc(it.term)}<small>${esc(it.ans)}</small></td></tr>`)
+  write(path,page({
+    path,nav:'graph',title:'地理グラフタイピング｜農産物の県別ランキング・日本の輸出入',
+    description:'都道府県の生産量ランキングや円グラフ・棒グラフを読み取り、農産物や貿易相手国、工業地域の名前をローマ字で答えよう。',
+    h1:'地理グラフタイピング',catch:'割合から品目や地域を当てよう！　全'+graphItems.length+'問',
+    crumbs:[['地理グラフタイピング',SITE+path]],
+    data:{subject:'graph',mode:'kana',title:'地理グラフ',listSuffix:'の資料一覧',sets:graphSets,items:graphItems.map(({id,ask,term,ans,note})=>({id,ask,term,ans,note}))},
+    listHtml:`<table class="terms"><thead><tr><th>資料と問題</th><th>答え</th></tr></thead><tbody>${rows.join('')}</tbody></table>`,
+    about:aboutPanel('グラフの読み方',`<p>最初に年と単位を確認しよう。県別ランキングは生産量の上位と全国に占める割合を示しています。工業の種類当てでは「機械」「化学」「金属」「食料品」「繊維」から選び、「工業」をつけずに打ちます。地域を比べる棒グラフでは、各地域の工業出荷額がそれぞれ100％です。グラフの「その他」は表示した項目以外の合計です。</p><p>日本の貿易は<a href="${source}">財務省の2024年貿易統計資料</a>、2025年の果実は<a href="https://www.maff.go.jp/j/tokei/kouhyou/sakumotu/sakkyou_kazyu/">農林水産省の果樹生産出荷統計</a>、その他の農水産物・工業は地理ワークと新ワーク掲載の2017〜2019年、2021年の統計をもとに作成。2025年の割合は整数に丸めた値で、同率は同じ順位です。品目名は一部短くしています。</p><p><a href="/practice/lab/climate/">雨温図の都市当てにも挑戦</a></p>`,path),faq:FAQ_COMMON,
+  }))
+}
+
+// 歴代順の2コースは、同じ代の学習記録を共有する。
+for (const [nav, names] of [['tenno', emperors], ['souri', premiers]]) {
+  const imperial = nav === 'tenno';
+  const path = '/typing/' + nav + '/';
+  const title = LIST_WORD[nav];
+  const items = names.map(([n, name, ans, year], index) => {
+    if (n !== index+1 || !name || !/^[ぁ-んー]+$/.test(ans) || (!imperial && !year)) {
+      throw Error(title+' 第'+(index+1)+'代のデータを確認してください');
+    }
+    const term = !imperial ? name : n === 125 ? '上皇陛下（明仁）' : n === 126 ? '今上天皇（徳仁）' : name+'天皇';
+    const ask = '第'+n+'代'+(imperial ? ' 天皇' : ' 内閣総理大臣');
+    return {id:nav+'-'+n, ask, term, ans, note:year ? year+'年就任' : ''};
+  });
+  const order = items.map((_,i)=>i);
+  const sets = [
+    {id:'forward',name:'昔から進む',items:order},
+    {id:'reverse',name:'今からさかのぼる',items:order.slice().reverse()},
+  ];
+  const span = names[0][1]+(imperial?'天皇':'')+'から'+(imperial?'今上天皇':names.at(-1)[1])+'までの全'+items.length+'代';
+  const guide = imperial
+    ? '「神武天皇」は「じんむ」のように「天皇」を省いて打ちます。第125代は「あきひと」、第126代は「なるひと」と入力します。'
+    : '姓と名の間にスペースを入れずに打ちます。同じ人が続けて就任した場合も、代ごとに入力します。';
+  const reference = imperial
+    ? '<a href="https://www.kunaicho.go.jp/learn/about/kosei/keizu.html">宮内庁の天皇系図</a>'
+    : '<a href="https://www.kantei.go.jp/jp/rekidainaikaku/index.html">首相官邸の歴代内閣</a>';
+  const rows = items.map(it=>`<tr data-id="${it.id}"><td>${it.ask}${it.note?'<small>　'+it.note+'</small>':''}</td><td class="a">${it.term}<small>${it.ans}</small></td></tr>`);
+  write(path,page({
+    path, nav, title: BRAND[nav]+'｜'+span,
+    description:span+'をローマ字で順番に入力。初代から、または最新の代から逆順で練習できる無料ゲーム。読み方つきの一覧もあります。',
+    h1:BRAND[nav],catch:span+(imperial?'。「天皇」を省いて入力。':'。姓名を続けて入力。'),
+    crumbs:[[BRAND[nav],SITE+path]],
+    data:{subject:nav,title,mode:'kana',ordered:true,listSuffix:'・代数順の一覧',sets,items},
+    listHtml:'<table class="terms"><thead><tr><th>代数'+(imperial?'':'・就任年')+'</th><th>名前・入力するよみ</th></tr></thead><tbody>'+rows.join('')+'</tbody></table>',
+    about:aboutPanel('入力のしかた', '<p>'+guide+'</p><p>代数は'+reference+'に合わせ、漢字は一部を新字体で表示しています。</p>',path),
+    faq: FAQ_COMMON,
+  }));
 }
 
 // 県庁所在地
@@ -577,16 +711,21 @@ for (const g of GRADES) {
 {
   const path = '/typing/top/';
   const url = SITE + path;
-  const title = '中学生の勉強タイピング｜歴史・英単語・国旗・地図｜タイプでスタディ';
-  const description = `中学の勉強をローマ字で打って覚える無料タイピングゲームの一覧です。歴史の用語1,158問、中学英単語${totalWords.toLocaleString()}語、47都道府県の県庁所在地、世界${flagItems.length}か国の国旗と首都、日本地図・世界地図。登録不要で、すぐに遊べます。`;
+  const title = '中学生の勉強タイピング｜地理・歴史・英語・理科｜タイプでスタディ';
+  const description = `中学の勉強をローマ字で打って覚える無料タイピングゲームの一覧です。47都道府県の県庁所在地、世界${flagItems.length}か国の国旗と首都、日本地図・世界地図、歴史の用語1,158問、中学英単語${totalWords.toLocaleString()}語、理科${scienceCount}問、元素記号118問。登録不要で、すぐに遊べます。`;
   const GAMES = [
-    { href: '/typing/', img: 'rekishi', name: '歴史タイピング', count: '1,158問', text: '中学歴史の用語を時代順に。縄文から現代まで20単元。', subs: [['/typing/jomon-yayoi-kofun/', '縄文・弥生'], ['/typing/edo/', '江戸'], ['/typing/meiji/', '明治'], ['/typing/jinbutsu/', '歴史人物']] },
-    { href: '/typing/eitango/', img: 'eitango', name: '英単語タイピング', count: `${totalWords.toLocaleString()}語`, text: '意味を見てつづりを打つ。', subs: GRADES.map((g) => [`/typing/eitango/${g.slug}/`, g.name]) },
     { href: '/typing/kenchou/', img: 'kenchou', name: '県庁所在地タイピング', count: '47都道府県', text: '都道府県から県庁所在地を打つ。地方ごとに練習。', subs: [] },
     { href: '/typing/kokki/', img: 'kokki', name: '国旗タイピング', count: `${flagItems.length}か国`, text: '国旗を見て国名を打つ。国旗ずかんつき。', subs: [] },
     { href: '/typing/shuto/', img: 'shuto', name: '世界の首都タイピング', count: `${flagItems.length}か国`, text: '国名と国旗を見て首都を打つ。地域ごとに練習。', subs: [] },
     { href: '/typing/chizu/nihon/', img: 'chizu', name: '日本地図タイピング', count: '47都道府県', text: '地図で色のついた都道府県を打つ。', subs: [] },
     { href: '/typing/chizu/sekai/', img: 'sekai', name: '世界地図タイピング', count: `${flagItems.length}か国`, text: '地図で色のついた国を打つ。白地図をぬろう。', subs: [] },
+    { href: '/typing/graph/', img: 'kenchou', name: '地理グラフタイピング', count: graphItems.length+'問', text: '農産物の県別ランキングや日本の輸出入を読み取ろう。', subs: [] },
+    { href: '/typing/', img: 'rekishi', name: '歴史タイピング', count: '1,158問', text: '中学歴史の用語を時代順に。縄文から現代まで20単元。', subs: [['/typing/jomon-yayoi-kofun/', '縄文・弥生'], ['/typing/edo/', '江戸'], ['/typing/meiji/', '明治'], ['/typing/jinbutsu/', '歴史人物']] },
+    { href: '/typing/tenno/', img: 'scroll', art:'scroll', name: BRAND.tenno, count: emperors.length+'代', text:'神武天皇から順番に。今上天皇から逆順にも挑戦。', subs: [] },
+    { href: '/typing/souri/', img: 'book', art:'book', name: BRAND.souri, count: premiers.length+'代', text:'初代から、または現在から。歴代首相の名前を打とう。', subs: [] },
+    { href: '/typing/eitango/', img: 'eitango', name: '英単語タイピング', count: `${totalWords.toLocaleString()}語`, text: '意味を見てつづりを打つ。', subs: GRADES.map((g) => [`/typing/eitango/${g.slug}/`, g.name]) },
+    { href: '/typing/rika/', img: 'rika', name: '理科タイピング', count: scienceCount.toLocaleString('ja-JP') + '問', text: '中1〜中3の理科。一問一答で重要語句を復習。', subs: [] },
+    { href: '/typing/genso/', img: 'genso', name: '元素記号タイピング', count: '118元素', text: '元素名から記号を打つ。まずは基本の20元素から。', subs: [] },
   ];
   const faq = [
     ['無料で遊べますか？', 'はい。会員登録なしで、すべてのタイピングゲームを無料で遊べます。学習の進み具合は、使っている端末に保存します。'],
@@ -609,7 +748,7 @@ for (const g of GRADES) {
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${url}">
-<link rel="icon" href="/typing/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="タイプでスタディ">
 <meta property="og:title" content="${esc(title)}">
@@ -628,18 +767,18 @@ if(!/^(localhost|127\\.0\\.0\\.1|\\[::1\\])$/.test(location.hostname)){gtag('js'
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/typing/drill.css?v=${CSS_V}">
-<link rel="stylesheet" href="/typing/selection.css">
+<link rel="stylesheet" href="/typing/selection.css?v=3">
 </head>
 <body class="subj-top">
 <header id="siteHeader"><nav aria-label="メインメニュー">
   <a class="brand" href="${path}" aria-label="タイプでスタディのトップへ"><img src="/typing/favicon.svg" width="32" height="32" alt=""><span class="brand-copy">タイプでスタディ<small>勉強タイピング</small></span></a>
-${NAV.map(([, href, label]) => `  <a class="subject-tab" href="${href}">${label}</a>`).join('\n')}
+${gameMenu(path)}
 </nav></header>
 <div class="wrap top-wrap">
   <div class="logo"><h1>勉強タイピング</h1><p>中学の勉強を、ローマ字で打って覚えよう。ぜんぶ無料・登録なしで遊べます。</p></div>
   <ul class="game-grid">
 ${GAMES.map((g) => `    <li class="game-card">
-      <a class="game-main" href="${g.href}"><img src="/typing/art/top-${g.img}.webp" alt="" width="72" height="72">
+      <a class="game-main" href="${g.href}"><img src="/typing/art/${g.art || 'top-'+g.img}.webp" alt="" width="72" height="72">
         <span class="game-text"><strong>${esc(g.name)}</strong><span class="game-count">${esc(g.count)}</span><span class="game-desc">${esc(g.text)}</span></span></a>
 ${g.subs.length ? `      <div class="game-subs">${g.subs.map(([h, t]) => `<a href="${h}">${esc(t)}</a>`).join('')}</div>\n` : ''}    </li>`).join('\n')}
   </ul>
@@ -680,7 +819,7 @@ ${faq.map(([q, ans]) => `    <details><summary>${esc(q)}</summary><p>${esc(ans)}
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex,follow">
 <title>地図タイピング｜日本地図・世界地図をえらぶ｜タイプでスタディ</title>
-<link rel="icon" href="/typing/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon.png">
 <script async src="https://www.googletagmanager.com/gtag/js?id=${GA}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
 if(!/^(localhost|127\\.0\\.0\\.1|\\[::1\\])$/.test(location.hostname)){gtag('js',new Date());gtag('config','${GA}');}</script>
@@ -688,11 +827,12 @@ if(!/^(localhost|127\\.0\\.0\\.1|\\[::1\\])$/.test(location.hostname)){gtag('js'
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/typing/drill.css?v=${CSS_V}">
+<link rel="stylesheet" href="/typing/selection.css?v=3">
 </head>
 <body class="subj-top">
 <header id="siteHeader"><nav aria-label="メインメニュー">
   <a class="brand" href="/typing/top/" aria-label="タイプでスタディのトップへ"><img src="/typing/favicon.svg" width="32" height="32" alt=""><span class="brand-copy">タイプでスタディ<small>勉強タイピング</small></span></a>
-${NAV.map(([id, href, label]) => `  <a class="subject-tab" href="${href}"${id === 'chizu' ? ' aria-current="page"' : ''}>${label}</a>`).join('\n')}
+${gameMenu('/typing/chizu/')}
 </nav></header>
 <div class="wrap top-wrap">
   <div class="logo"><h1>地図タイピング</h1><p>どちらの地図で練習する？</p></div>

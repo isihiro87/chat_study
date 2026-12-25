@@ -11,6 +11,7 @@
  *   - public/sitemap.xml                … 開発時用の静的サイトマップ
  * を作る。トップ画面のHTML・問題データ・下の PAGES を変えたら再実行する。
  */
+import { gameMenu } from './lib/typing-menu.mjs';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -67,6 +68,8 @@ const PAGES = [
 // ---- 問題データと、study.js にあるローマ字エンジン・人物判定を読む ----
 const indexPath = resolve(TYPING, 'index.html');
 let indexHtml = readFileSync(indexPath, 'utf8').replaceAll('\r\n','\n');
+indexHtml = indexHtml.replace(/<!-- game-menu -->[^]*?<!-- end-game-menu -->/, () =>
+  '<!-- game-menu -->' + gameMenu('/typing/') + '<!-- end-game-menu -->');
 const engine = readFileSync(resolve(TYPING,'study.js'),'utf8');
 const between = (a, b) => {
   const i = engine.indexOf(a), j = engine.indexOf(b, i);
@@ -130,7 +133,7 @@ function render(page) {
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${url}">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="タイプでスタディ">
 <meta property="og:title" content="${esc(title)}">
@@ -144,7 +147,7 @@ ${GA}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="study.css?v=13"><link rel="stylesheet" href="selection.css">
+<link rel="stylesheet" href="study.css?v=13"><link rel="stylesheet" href="selection.css?v=3">
 </head>
 <body>
 <div id="shell"></div>
@@ -179,7 +182,7 @@ function otherUnits(page) {
     : `<li><a href="/typing/${p.slug}/">${esc(p.h)}</a></li>`).join('');
   return `<nav class="other-units" aria-label="ほかの時代の用語一覧"><span class="ou-label">ほかの時代：</span><ul>${items}</ul></nav>`;
 }
-const scripts = '<script src="device.js"></script><script src="shell.js"></script><script src="data-history.js"></script><script src="ranking-config.js"></script><script src="ranking.js?v=5"></script><script src="study.js?v=19"></script>';
+const scripts = '<script src="device.js"></script><script src="shell.js?v=3"></script><script src="data-history.js"></script><script src="ranking-config.js"></script><script src="ranking.js?v=9"></script><script src="study.js?v=23"></script>';
 const built = PAGES.map((page) => {
   const r = render(page);
   mkdirSync(resolve(TYPING, page.slug), { recursive: true });
@@ -213,7 +216,7 @@ for (const [slug, title] of Object.entries({records:'学習記録',random:'ラ�
 <title>${title}｜中学歴史タイピング</title>
 <meta name="robots" content="noindex,follow">
 <link rel="canonical" href="${BASE}">
-<link rel="stylesheet" href="study.css?v=13"><link rel="stylesheet" href="selection.css"><link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="study.css?v=13"><link rel="stylesheet" href="selection.css?v=3"><link rel="icon" type="image/png" sizes="96x96" href="/favicon.png">
 </head><body><div id="shell"></div><main id="guide" hidden></main>
 ${scripts}
 </body></html>
