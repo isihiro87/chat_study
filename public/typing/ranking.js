@@ -351,7 +351,12 @@ function practiceSize(course, title) {
     return 15;
   }
   // 国内は北海道・東北から九州・沖縄、世界は東アジアからオセアニアの順。
-  const region = /^(kenchou|chizu-nihon|kokki|chizu-sekai)-r(\d+)$/.exec(course);
+  const flagPart = /^kokki-(common|world)-(\d+)$/.exec(course);
+  if (flagPart) {
+    const counts = flagPart[1] === 'common' ? [32,28,23,21] : [24,21,19,17,16,15,13,12,10,9];
+    return counts[Number(flagPart[2]) - 1] ?? 14;
+  }
+  const region = /^(kenchou|chizu-nihon|kokki|chizu-sekai)-r(\d+)(?:-([12]))?$/.exec(course);
   if (region) {
     const byRegion = {
       kenchou: [23,31,19,26,15,21],
@@ -359,7 +364,7 @@ function practiceSize(course, title) {
       kokki: [30,16,13,27,21,10,9,20,17,12],
       'chizu-sekai': [26,14,12,24,17,9,8,16,14,11],
     };
-    return byRegion[region[1]][region[2]] ?? 14;
+    return (byRegion[region[1]][region[2]] ?? 14) - (region[3] === '2' ? 2 : 0);
   }
   const sizes = {
     'all-history':30, people:34, 'edo-establishment':33, 'early-modern':31, bakumatsu:27,

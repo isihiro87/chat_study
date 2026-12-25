@@ -481,3 +481,5 @@ table.terms.flags,.terms.flags tbody{display:block}
 
 #backToSettings{display:block;background:transparent;border:0;color:#536681;font:inherit;font-size:14px;padding:10px 8px;cursor:pointer}
 #backToSettings:hover,#backToSettings:focus-visible{text-decoration:underline}
+
+.set-grid .set-heading{grid-column:1/-1;margin:10px 0 0;font-size:15px}

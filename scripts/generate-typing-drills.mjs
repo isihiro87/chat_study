@@ -135,7 +135,7 @@ for (const g of GRADES) {
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const json = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
 
-const CSS_V = 39;
+const CSS_V = 40;
 // ヘッダー左上（○○タイピング）はそのゲームのはじめへ、右上の「ホーム」はゲーム一覧（/typing/top/）へ。
 // 地図は日本地図・世界地図それぞれのページがはじめ（GAME_TOP に無いときは今のページ）
 // SNS で共有したときの画像（scripts/generate-typing-og.mjs で作る）。歴史は public/typing/og-image.png
@@ -281,10 +281,10 @@ ${['kokki', 'shuto'].includes(nav) ? '    <img class="ask-flag" id="askFlag" alt
 </div>
 <script type="application/json" id="drillData">${json(data)}</script>
 <script src="/typing/ranking-config.js"></script>
-<script src="/typing/ranking.js?v=12"></script>
+<script src="/typing/ranking.js?v=13"></script>
 <script src="/typing/device.js"></script>
 <script src="/typing/romaji.js"></script>
-<script src="/typing/drill.js?v=47"></script>
+<script src="/typing/drill.js?v=48"></script>
 </body>
 </html>
 `;
@@ -542,12 +542,42 @@ ${g.items.map(i => {
 // 国旗
 {
   const byCode = (code) => flagItems.findIndex((it) => it.flag === code);
+  const maxCountries = 20;
+  const common = commonSet(flagItems).items;
+  const regions = FLAG_REGIONS.map((name, k) => ({
+    id: 'r' + k, name,
+    items: flagItems.flatMap((it, i) => it.group === name ? [i] : []),
+  }));
+  const parts = (id, name, items, size) => Array.from({ length: Math.ceil(items.length / size) }, (_, i) => ({
+    id: id + '-' + (i + 1), name: name + ' ' + (i + 1),
+    items: items.slice(i * size, (i + 1) * size),
+  }));
+  // 地域順の国を順繰りに配り、毎回同じ組み合わせで全世界を復習できるようにする。
+  const world = Array.from({ length: Math.ceil(flagItems.length / maxCountries) }, (_, i) => ({
+    id: 'world-' + (i + 1), name: '世界ミックス ' + (i + 1), items: [],
+  }));
+  flagItems.forEach((_, i) => world[i % world.length].items.push(i));
+  const regional = regions.flatMap(r => {
+    if (r.items.length <= maxCountries) return [r];
+    if (r.name === '北アメリカ・中米・カリブ海') {
+      const caribbean = r.items.findIndex(i => flagItems[i].flag === 'cu');
+      return [
+        { id: r.id + '-1', name: '北アメリカ・中米', items: r.items.slice(0, caribbean) },
+        { id: r.id + '-2', name: 'カリブ海', items: r.items.slice(caribbean) },
+      ];
+    }
+    return parts(r.id, r.name, r.items, Math.ceil(r.items.length / 2));
+  });
+  regional[0].heading = '地域別';
+  world[0].heading = '世界ミックス（全' + flagItems.length + 'か国）';
   const sets = [
-    commonSet(flagItems),
-    ...FLAG_REGIONS.map((r, k) => ({ id: 'r' + k, name: r, items: flagItems.map((it, i) => (it.group === r ? i : -1)).filter((i) => i >= 0) })),
+    ...parts('common', 'よく出る国', common, maxCountries),
     { id: 'similar', name: 'にている国旗', items: SIMILAR.flat().map(byCode) },
-    { id: 'all', name: `ぜんぶ（${flagItems.length}か国）`, items: flagItems.map((_, i) => i) },
+    ...regional, ...world,
   ];
+  if (sets.some(s => !s.items.length || s.items.length > maxCountries || s.items.some(i => !flagItems[i]))) {
+    throw Error('国旗の単元は1〜20か国にしてください');
+  }
   const flagImg = (it) => `<img class="flag" src="/typing/flags/${it.flag}.svg" alt="${esc(it.term)}の国旗" width="${Math.round(32 * it.ratio)}" height="32" loading="lazy">`;
   const tables = FLAG_REGIONS.map((r) => `<table class="terms flags"><caption>${esc(r)}</caption><thead><tr><th scope="col">国旗</th><th scope="col">国名</th></tr></thead><tbody>
 ${flagItems.filter((it) => it.group === r).map((it) => `<tr data-id="${it.id}"><td>${flagImg(it)}</td><td class="a">${esc(it.term)}</td></tr>`).join('\n')}
@@ -563,7 +593,7 @@ ${flagItems.filter((it) => it.group === r).map((it) => `<tr data-id="${it.id}"><
     description: `世界の国旗を見て、国名をローマ字で打つ無料タイピングゲーム。世界の${flagItems.length}か国ぜんぶの国旗を、東アジア・西ヨーロッパなど10の地域ごとに練習できます。地理でよく出る国や「にている国旗」のセット、打てた国旗が色づく国旗ずかんつき。登録不要。`,
     h1: '国旗タイピング', catch: `国旗を見て、国の名前を打とう（${flagItems.length}か国）`,
     crumbs: [['国旗タイピング', SITE + '/typing/kokki/']],
-    data: { subject: 'kokki', mode: 'kana', title: '国旗', listSuffix: 'の国旗一覧', sets, items: flagItems, groups: FLAG_REGIONS.map((r) => ({ name: r, items: flagItems.map((it, i) => (it.group === r ? i : -1)).filter((i) => i >= 0) })) },
+    data: { subject: 'kokki', mode: 'kana', title: '国旗', listSuffix: 'の国旗一覧', sets, items: flagItems, groups: regions },
     extraPanel: bookPanel,
     about: aboutPanel('国旗の覚え方', `    <p>国旗は、色の並びがにているものが多くあります。<b>にている国旗をならべて、ちがいを1つ見つける</b>と覚えやすくなります。</p>
     <ul>
@@ -573,7 +603,7 @@ ${flagItems.filter((it) => it.group === r).map((it) => `<tr data-id="${it.id}"><
       <li><b>北ヨーロッパの国旗</b>: ノルウェー・アイスランド・デンマーク・スウェーデン・フィンランドは、どれも十字が左寄りです（スカンディナビア十字）。</li>
     </ul>
     <p>「にている国旗」のセットでは、${esc(similarText)} をまとめて練習できます。まずは見て打ち、次は国名をかくして、国旗だけで思い出せるか試しましょう。地理の授業や定期テストで出てくる国から覚えるのがおすすめです。</p>`, '/typing/kokki/'),
-    faq: [['何か国の国旗がありますか？', `世界の${flagItems.length}か国ぜんぶです。10の地域に分けて練習できます。はじめての人は、中学の地理でよく出る${COMMON.size}か国のセットから始めましょう。`], ['ぜんぶで何か国ですか？', '197か国です。日本が国として認めている195か国に、日本と北朝鮮を加えました。台湾やパレスチナは、日本が国として数えていないので入れていません。'],
+    faq: [['何か国の国旗がありますか？', `世界の${flagItems.length}か国ぜんぶです。1単元は最大20か国です。はじめての人は「よく出る国 1」から始めましょう。世界ミックスでは全${world.length}単元で世界中の国旗を練習できます。`], ['ぜんぶで何か国ですか？', '197か国です。日本が国として認めている195か国に、日本と北朝鮮を加えました。台湾やパレスチナは、日本が国として数えていないので入れていません。'],
       ['国名は正式な名前で打ちますか？', 'いいえ。「アメリカ」「イギリス」のように、ふだん使う名前で打ちます。'], ...FAQ_COMMON],
     listHtml: tables.join('\n'),
   }));

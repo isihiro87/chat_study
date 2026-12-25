@@ -165,6 +165,12 @@
     const suggested = EN && recommended();
     for (const [index, s] of D.sets.entries()) {
       if (science && !scienceGroup(s)) continue;
+      if (s.heading) {
+        const heading = document.createElement('h3');
+        heading.className = 'set-heading';
+        heading.textContent = s.heading;
+        box.appendChild(heading);
+      }
       const review = EN && s.id === 'all';
       if (review && needed()) continue;
       const done = s.items.filter((i) => isCleared(D.items[i].id)).length;
