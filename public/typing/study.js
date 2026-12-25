@@ -1220,6 +1220,13 @@ $('againBtn').addEventListener('click', ()=>{
 });
 $('gameBtn').addEventListener('click', ()=>startGame(GAME_KEY));
 $('backBtn').addEventListener('click', goHome);
+$('backToSettings').addEventListener('click', ()=>{
+  const original=S.original;
+  if(original?.id===WEAK_KEY) SUBJECTS[WEAK_KEY]=original.subject;
+  if(S.flow==='test' && !(original?.subject || S.subject)._weak) cfg.flow='test';
+  startGame(original?.id || cfg.subjectId, {test:original?.test ?? S.forceTest});
+  $('startBtn').focus({preventScroll:true});
+});
 function goHome(){
   S.running=false; clearPlayTimers();
   $('countdownOverlay').style.display='none';

@@ -1178,6 +1178,12 @@
   $('retryAllBtn').addEventListener('click', () => start(S.original, true));
   $('againBtn').addEventListener('click', () => start(S.list, S.hide, S.original));
   $('homeBtn').addEventListener('click', returnToSets);
+  $('backToSettings').addEventListener('click', () => {
+    prefs.flow = S.hide ? 'test' : 'auto';
+    syncChips();
+    show('home');
+    prepare();
+  });
 
   renderSets(); renderTiles(); syncChips(); updateStartLabel(); show('home');
 })();

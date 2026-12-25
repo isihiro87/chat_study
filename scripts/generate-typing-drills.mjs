@@ -135,7 +135,7 @@ for (const g of GRADES) {
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const json = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
 
-const CSS_V = 38;
+const CSS_V = 39;
 // ヘッダー左上（○○タイピング）はそのゲームのはじめへ、右上の「ホーム」はゲーム一覧（/typing/top/）へ。
 // 地図は日本地図・世界地図それぞれのページがはじめ（GAME_TOP に無いときは今のページ）
 // SNS で共有したときの画像（scripts/generate-typing-og.mjs で作る）。歴史は public/typing/og-image.png
@@ -251,6 +251,7 @@ ${['kokki', 'shuto'].includes(nav) ? '    <img class="ask-flag" id="askFlag" alt
 </section>
 
 <section id="result" hidden>
+  <button type="button" id="backToSettings" aria-label="問題数・モードの選択に戻る">← 戻る</button>
   <div class="panel result-main">
     <div id="resLabel">見ずに打てた</div>
     <div class="big mono" id="resMain"></div>
@@ -283,7 +284,7 @@ ${['kokki', 'shuto'].includes(nav) ? '    <img class="ask-flag" id="askFlag" alt
 <script src="/typing/ranking.js?v=12"></script>
 <script src="/typing/device.js"></script>
 <script src="/typing/romaji.js"></script>
-<script src="/typing/drill.js?v=46"></script>
+<script src="/typing/drill.js?v=47"></script>
 </body>
 </html>
 `;

@@ -552,3 +552,6 @@ body:has(#play.active:not(.ready)) #openRecordsBtn{display:none}
 .part.is-locked,#partChoices button:disabled{cursor:not-allowed;color:#8a97ab;background:#f3f5f8}
 .part.is-locked:hover{border-color:var(--line)}
 #partChoices button:disabled:hover{background:#f3f5f8}
+
+#backToSettings{display:block;background:transparent;border:0;color:#536681;font:inherit;font-size:14px;padding:10px 8px;cursor:pointer}
+#backToSettings:hover,#backToSettings:focus-visible{text-decoration:underline}
