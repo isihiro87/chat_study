@@ -27,6 +27,26 @@ for (const path of paths) {
   JSON.parse(html.match(/application\/ld\+json">(.+?)<\/script>/)[1]);
   for (const [, url] of html.matchAll(/(?:href|src)="(\/[^"]+)"/g))
     links.add(url);
+  if (path.startsWith('/practice/terms/') && path !== '/practice/terms/') {
+    const rows = html.match(/<li>/g) || [];
+    assert.ok(
+      rows.length > 0 && html.includes('全' + rows.length + '件'),
+      path
+    );
+    assert.ok(!html.includes('undefined'), path);
+    if (path.endsWith('/kenchou/'))
+      assert.match(html, /香川県<\/span><strong>高松市/);
+    for (const [, anchor, quiz] of html.matchAll(
+      /<section id="([^"]+)"><h2>.*?<\/h2><a class="check-unit" href="([^"]+)"/g
+    )) {
+      const detail = read('.' + quiz + 'index.html');
+      assert.ok(
+        detail.includes('href="' + path + '#' + anchor + '"') ||
+          detail.includes('href="' + path + '"'),
+        quiz
+      );
+    }
+  }
   if (path.startsWith('/practice/qa/')) {
     const rows = [
       ...html.matchAll(

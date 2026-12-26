@@ -44,6 +44,7 @@ export function buildQA({
   eras,
   chatIds,
   chatId,
+  references,
 }) {
   const library = root + 'cards/';
   const categories = Object.entries(subjects);
@@ -75,6 +76,10 @@ export function buildQA({
   function publish(path, title, desc, trail, body, kind = 'catalog') {
     if (paths.includes(path)) throw Error(path);
     paths.push(path);
+    const reference = references.get(path);
+    const lookup = reference
+      ? `<a class="archive lookup-link" href="${reference.href}">${escape(reference.title)}　›</a>`
+      : '';
     const canonical = site + path;
     const crumbs = [['チャットでスタディ', '/'], home, ...trail];
     const ld = {
@@ -117,7 +122,7 @@ export function buildQA({
 <meta property="og:title" content="${escape(title)}"><meta property="og:description" content="${escape(desc)}"><meta property="og:url" content="${canonical}"><meta property="og:type" content="website"><meta property="og:locale" content="ja_JP"><meta property="og:site_name" content="クイズでスタディ"><meta property="og:image" content="${site}/practice/share.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.png"><link rel="stylesheet" href="${root}quiz.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap">
 <script type="application/ld+json">${JSON.stringify(ld).replaceAll('<', '\\u003c')}</script>${kind === 'play' ? '<script defer src="/typing/ranking-config.js"></script><script defer src="/typing/item-stats.js"></script>' : ''}<link rel="stylesheet" href="/typing/mix.css"><script defer src="/typing/mix.js"></script><script defer src="${root}quiz.js?v=2"></script></head>
-<body class="${kind}">${menu}<main>${bread}${body}</main><footer><a href="${root}">一問一答トップ</a><a href="/typing/top/">タイプでスタディ</a><a href="/practice/">練習問題</a><a href="/">チャットでスタディ</a></footer></body></html>`
+<body class="${kind}">${menu}<main>${bread}${body}${lookup}</main><footer><a href="/practice/terms/">用語一覧</a><a href="${root}">一問一答トップ</a><a href="/typing/top/">タイプでスタディ</a><a href="/practice/">練習問題</a><a href="/">チャットでスタディ</a></footer></body></html>`
     );
   }
   const subjectPath = (s) => root + 'subject/' + s + '/';
@@ -149,6 +154,7 @@ export function buildQA({
     ) +
       tabs('') +
       cards(games) +
+      '<a class="archive" href="/practice/terms/">重要用語・英単語を一覧で見る　›</a>' +
       archive,
     'top'
   );
@@ -164,7 +170,10 @@ export function buildQA({
         list.map((g) => visuals[g.slug][1]).join('、') +
         'の範囲から、テストに向けて苦手な単元を4択で復習できます。',
       [[n, path]],
-      hero(n + 'の一問一答', '練習する内容を選ぼう') + tabs(s) + cards(list),
+      hero(n + 'の一問一答', '練習する内容を選ぼう') +
+        tabs(s) +
+        cards(list) +
+        `<a class="archive" href="/practice/terms/#${s}">${n}の一覧で復習　›</a>`,
       'subject'
     );
   }

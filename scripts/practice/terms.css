@@ -1,0 +1,128 @@
+.reference {
+  margin: 28px auto;
+  overflow-wrap: anywhere;
+}
+.reference [hidden] {
+  display: none !important;
+}
+.reference a {
+  color: #00695f;
+  font-weight: bold;
+}
+.reference a:hover {
+  text-decoration: underline;
+}
+.reference nav {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.reference nav a,
+.check-unit {
+  display: inline-block;
+  background: #def4ed;
+  padding: 7px 14px;
+  border-radius: 14px;
+  font-size: 14px;
+}
+.reference section,
+#lookup {
+  scroll-margin-top: 80px;
+}
+#lookup {
+  margin: 22px 0;
+}
+#lookup label {
+  display: block;
+  font-weight: bold;
+}
+#lookup input {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 12px;
+}
+.reference ul,
+.shelf {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 265px), 1fr));
+  gap: 10px;
+  list-style: none;
+  padding: 0;
+}
+.reference li,
+.shelf a {
+  padding: 14px 18px;
+  background: white;
+  border-radius: 14px;
+  border: 1px solid var(--edge);
+}
+.reference li strong,
+.reference li span,
+.reference small {
+  display: block;
+}
+.reference strong {
+  font-size: 18px;
+}
+.reference small {
+  color: #495d70;
+}
+.reference small {
+  font-size: 14px;
+}
+.reference img {
+  object-fit: contain;
+  vertical-align: middle;
+}
+.shelf {
+  margin-bottom: 12px;
+}
+
+#lookup button {
+  display: block;
+  margin-top: 8px;
+  background: white;
+  border-radius: 12px;
+  padding: 6px 12px;
+  border: 1px solid #00776c;
+  color: #00695f;
+}
+@media print {
+  header,
+  footer,
+  .crumb,
+  #lookup,
+  .reference a,
+  .reference nav {
+    display: none !important;
+  }
+  body {
+    background: white;
+  }
+  .reference {
+    margin: 0;
+  }
+  .reference ul {
+    display: block;
+    columns: 2;
+    margin: 0;
+  }
+  .reference li {
+    break-inside: avoid;
+    border: none;
+    padding: 4px;
+    font-size: 10pt;
+    border-bottom: 1px solid #bbb;
+  }
+  .reference strong {
+    font-size: 11pt;
+  }
+  .reference section {
+    margin: 10px 0;
+  }
+  .reference h2 {
+    break-after: avoid;
+    font-size: 14pt;
+  }
+}

@@ -111,8 +111,9 @@ function render(page) {
   const secs = sectionsOf(page);
   const count = secs.reduce((n, [, q]) => n + q.length, 0);
   const url = `${BASE}${page.slug}/`;
-  const title = `${page.h}の用語一覧｜中学歴史タイピング 全${count}問`;
-  const desc = `中学歴史「${page.h}」のタイピング練習、全${count}問。${secs.slice(0,3).map(([name])=>name).join("・")}の用語を、読み方とローマ字つきで確認。スマホで予習でき、PCでは無料でタイピング練習ができます。`;
+  const people = page.slug === 'jinbutsu';
+  const title = people ? '中学歴史の人物一覧｜読み方・主な業績と歴史人物タイピング' : `${page.h}の用語一覧｜中学歴史タイピング 全${count}問`;
+  const desc = people ? `中学歴史の人物を古代から現代まで時代順に掲載。何をした人か、名前の読み方とローマ字を確認し、答えを隠して全${count}問を復習できます。` : `中学歴史「${page.h}」のタイピング練習、全${count}問。${secs.slice(0,3).map(([name])=>name).join("・")}の用語を、読み方とローマ字つきで確認。スマホで予習でき、PCでは無料でタイピング練習ができます。`;
   const jsonLd = {
     '@context': 'https://schema.org', '@type': 'BreadcrumbList',
     itemListElement: [
@@ -161,12 +162,12 @@ ${GA}
 <body>
 <div id="shell"></div>
 <main id="guide" data-unit="${page.id}" data-parts="${esc(JSON.stringify(parts.map(p=>p.title)))}">
-<header class="terms-head"><img src="art/book.webp" alt="" width="46" height="36"><h1 tabindex="-1">${esc(page.h)}の用語一覧</h1><span id="termCount">${count}問</span></header>
+<header class="terms-head"><img src="art/book.webp" alt="" width="46" height="36"><h1 tabindex="-1">${people ? '中学歴史の人物一覧' : esc(page.h)+'の用語一覧'}</h1><span id="termCount">${count}問</span></header>
 <div class="preview-tip">
   <img src="art/noa-point.webp" alt="" width="76" height="96">
   <span>出てくる用語をここで学習しよう！</span>
 </div>
-<p id="unitIntro">${esc(page.intro)}</p>
+<p id="unitIntro">${esc(page.intro)}</p>${people ? '\n<p class="other-units"><a href="/practice/qa/history/jinbutsu/">歴史人物の一問一答</a>　<a href="/practice/terms/history/">時代別の重要用語一覧</a></p>' : ''}
 <div class="answer-tools">
   <button id="toggleAnswers" type="button" class="btn" aria-controls="termList" aria-pressed="false">答えをかくす</button>
   <span class="mask-hint">問題を押すと答えが出ます</span>

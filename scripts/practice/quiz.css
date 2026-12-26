@@ -1128,3 +1128,7 @@ progress::-webkit-progress-value {
 .status .right:last-child {
   color: #09834c;
 }
+
+#stage:not([hidden]) ~ .lookup-link {
+  display: none;
+}

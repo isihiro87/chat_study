@@ -41,7 +41,10 @@ function historyUnits() {
     const slug = new URL(url).pathname.split('/')[2];
     if (!slug || drills.has(url)) return [];
     const source = html(slug);
-    const name = source.match(/<title>(.*?)の用語一覧/)[1];
+    const name =
+      slug === 'jinbutsu'
+        ? '歴史人物'
+        : source.match(/<title>(.*?)の用語一覧/)[1];
     const decode = (s) =>
       s
         .replaceAll('&quot;', '"')
@@ -297,7 +300,9 @@ export function buildChoices({ topics, esc }) {
         '問。' +
         (pictures.size
           ? '資料を見て答えを選びましょう。'
-          : '「' + unit.items[0].ask + '」などを出題。') +
+          : '出題例は「' +
+            unit.items[0].ask.replace(/^「(.*?)」/, '『$1』') +
+            '」です。') +
         'スマホで1問ずつ解き、間違えた問題だけ復習できます。';
       Object.assign(unit, { path, title, questions, desc });
     }
