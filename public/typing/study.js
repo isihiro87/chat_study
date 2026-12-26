@@ -269,6 +269,7 @@ function bindChips(rowId, cb){
     if(e.detail) c.blur();   // マウスで選んだあとは、Enter ですぐ始められるように
   }));
 }
+const chooseCount = addCountShortcut($('backBtn'));
 const syncCounts = setupTypingCounts($('countRow'));
 bindChips('countRow', c=>{ cfg.count=+c.dataset.count; if(S.forceTest){ cfg.flow='test'; S.forceTest=false; } });
 bindChips('flowRow', c=>{ cfg.flow=c.dataset.flow; S.forceTest=false; });
@@ -1165,6 +1166,8 @@ function endGame(){
   // 年表タイムトラベルでは「もう一回」が主ボタンなので、横のボタンは復習にする（まちがいがなければ隠す）
   $('againBtn').textContent = game ? '見て打った用語を練習' : 'もう一回';
   $('againBtn').hidden=game && !lastSessionWeak.length;
+  const range = S.original?.subject || S.subject;
+  chooseCount.hidden = !!range._game || range.q.length <= 10;
   $('retryAllBtn').hidden=!S.original;
   if(S.original){
     $('retryAllBtn').textContent=S.original.subject._game ? '年表タイムトラベルをはじめから' : '全'+S.original.deck.length+'問をはじめから';

@@ -577,6 +577,7 @@
     $('tileCount').textContent = D.items.filter(it => isCleared(it.id)).length + '/47';
   }
 
+  const chooseCount = addCountShortcut($('homeBtn'));
   const syncCounts = setupTypingCounts($('countRow'));
   function syncChips() {
     for (const b of document.querySelectorAll('[data-flow]')) {
@@ -1194,6 +1195,7 @@
     $('reviewBox').hidden = !miss.length;
     $('retryMissBtn').hidden = !miss.length;
     $('retryMissBtn').onclick = () => start(miss, true, S.original || S.list);
+    chooseCount.hidden = $('countRow').hidden;
     $('retryAllBtn').hidden = !S.original;
     if (S.original) $('retryAllBtn').textContent = '全' + S.original.length + '問をはじめから';
     $('againBtn').textContent = S.original ? '復習した' + S.list.length + '問をもう一回' : 'もう一回';

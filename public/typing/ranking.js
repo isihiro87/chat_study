@@ -92,6 +92,20 @@ function setupTypingCounts(row) {
     row.hidden = size <= 10;
   };
 }
+// The result shortcut shares the existing back action, including retry context.
+function addCountShortcut(before) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'btn';
+  button.id = 'chooseCount';
+  button.textContent = '問題数を選ぶ';
+  button.addEventListener('click', () => {
+    document.getElementById('backToSettings').click();
+    document.querySelector('#countRow [aria-pressed="true"]')?.focus();
+  });
+  before.before(button);
+  return button;
+}
 function typingResult(hidden, recalled, total, acc, kpm) {
   const rate = total ? recalled / total : 0;
   // 正しい打鍵数/分を基準に、正確さと自力で答えた割合を反映する。

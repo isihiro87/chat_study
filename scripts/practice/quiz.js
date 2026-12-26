@@ -270,11 +270,13 @@
     stage.hidden = false;
     bank.open = false;
     bank.hidden = !end;
-    $('#restart').hidden = false;
+    const canChooseCount = end && scope().length > 5;
+    $('#restart').hidden = canChooseCount;
     if (end) {
       const wrong = misses();
       stage.innerHTML = `<div class="result"><img src="/typing/art/${wrong.length ? 'noa-guide' : 'noa-joy'}.webp" alt=""><h2 tabindex="-1">${wrong.length ? 'おつかれさま！' : '全問正解！'}</h2><p><strong>${good}</strong> / ${count} 問正解</p>${wrong.length ? `<button class="primary" data-action="retry">間違えた ${wrong.length} 問だけ解き直す</button>` : ''}
-        <button class="${wrong.length ? 'secondary' : 'primary'}" data-action="all">全${scope().length}問を最初からやり直す</button></div>
+        <button class="${wrong.length ? 'secondary' : 'primary'}" data-action="all">全${scope().length}問を最初からやり直す</button>
+        ${canChooseCount ? '<button class="secondary" data-action="count">問題数を選ぶ</button>' : ''}</div>
         <section class="review"><h3>今回の問題を復習（全${count}問）</h3><label><input type="checkbox" id="onlyWrong">間違えた問題だけ表示（${wrong.length}問）</label><p id="perfect" hidden>間違えた問題はありません。</p>${ids
           .map((i, j) => {
             const item = rows[i],
@@ -328,6 +330,15 @@
       session.screen =
         session.answers.length === session.ids.length ? 'result' : 'question';
       show();
+    }
+    if (b.dataset.action === 'count') {
+      const previous = $('input[name=count]:checked')?.value;
+      prepare();
+      const selected = [...document.querySelectorAll('input[name=count]')].find(
+        (input) => input.value === previous
+      );
+      if (selected) selected.checked = true;
+      $('input[name=count]:checked').focus({ preventScroll: true });
     }
     if (b.dataset.action === 'retry') start(misses(), true);
     if (b.dataset.action === 'all') start();
