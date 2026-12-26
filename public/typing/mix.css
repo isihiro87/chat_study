@@ -1,0 +1,127 @@
+.mix-open {
+  display: block;
+  max-width: 100%;
+  margin: 10px auto 14px;
+  padding: 10px 18px;
+  background: #eff6ff;
+  color: #165ab3;
+  border: 1px solid #9ec7ff;
+  box-shadow: 0 2px #b4d6ff;
+  border-radius: 24px;
+  font: 700 14px/1.5 system-ui;
+  cursor: pointer;
+}
+.unit-mix {
+  box-sizing: border-box;
+  width: min(550px, 94vw);
+  max-height: 88dvh;
+  border: 0;
+  border-radius: 22px;
+  padding: 20px;
+  background: white;
+  color: #203f67;
+  box-shadow: 0 10px 45px #122f6440;
+  margin: auto;
+  text-align: left;
+}
+.unit-mix[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.unit-mix::backdrop {
+  background: #102e5d70;
+}
+.unit-mix form {
+  display: flex;
+  align-items: center;
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  font-size: 21px;
+}
+.unit-mix form button {
+  border: 0;
+  background: #eef5ff;
+  color: #24588a;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  font-size: 22px;
+  cursor: pointer;
+}
+.unit-mix p,
+.mix-label {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #435f81;
+  margin: 0;
+}
+.mix-items {
+  overflow: auto;
+  padding: 6px 2px;
+  display: grid;
+  gap: 7px;
+  font-size: 14px;
+  overscroll-behavior: contain;
+}
+.mix-items label {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 9px;
+  border: 1px solid #d5e2f4;
+  padding: 10px;
+  border-radius: 12px;
+  cursor: pointer;
+  text-align: left;
+}
+.mix-items label:has(:checked) {
+  border-color: #438bff;
+  background: #edf5ff;
+}
+.mix-items input {
+  width: 19px;
+  height: 19px;
+  accent-color: #1566df;
+}
+.mix-items small {
+  font-size: 12px;
+  white-space: nowrap;
+}
+.unit-mix footer {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: white;
+  font-size: 14px;
+  text-align: center;
+  color: #224b82;
+}
+.unit-mix footer div {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+.unit-mix footer button {
+  font: 700 15px/1.4 system-ui;
+  flex: 1;
+  color: white;
+  border: 0;
+  background: #246ee4;
+  border-radius: 12px;
+  padding: 13px 0;
+  cursor: pointer;
+}
+.unit-mix footer button + button {
+  background: #047a75;
+}
+.unit-mix footer button:disabled {
+  background: #e4eaf3;
+  color: #5a6a82;
+  cursor: default;
+}
+.mix-label {
+  max-height: 80px;
+  overflow: auto;
+}

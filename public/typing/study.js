@@ -738,6 +738,7 @@ function updateReadyText(){
   $('readyFlow').innerHTML =
     game          ? '西暦57年、弥生時代から出発。60秒で何年まで行ける？<br><b>答えを見ずに打てたら、1問でつぎの時代へ！</b><br>正しいキーを3秒間打てないと答えが出るよ。スペースキーでも表示できます。見て打つと半分だけ進む。' :
     n+'問';
+  if(S.subject.mixNames){const label=document.createElement('div');label.className='mix-label';label.textContent=S.subject.mixNames;$('readyFlow').append(label);}
   $('countRow').hidden=game;
   $('flowRow').hidden=game || !!S.subject._weak;
 }
@@ -808,6 +809,8 @@ function beginPlay(retest, originalDeck){
   S.firstPlay=(getStats().plays||0)===0;
   applyKbGuide(); highlightKey('');
   updateStats();
+  if(!S.subject._weak&&!S.subject._mix)
+    S.session.begin(cfg.subjectId,S.flow===GAME_KEY?GAME_KEY:S.flow==='test'?'recall-v2':'copy-v2',S.flow===GAME_KEY?TRAVEL_SEC:S.testTotal);
   runCountdown(()=>{ S.startAt=performance.now(); if(S.flow===GAME_KEY) startTravelClock(); nextQuestion(); });
 }
 
@@ -1070,7 +1073,7 @@ function endGame(){
   const game=S.flow===GAME_KEY, isWeak=!!S.subject._weak;
   const total=S.correct+S.wrong;
   const acc = total ? (S.wrong ? Math.min(99,Math.round(S.correct/total*100)) : 100) : 0;
-  const elapsed = Math.max(1,(performance.now()-S.startAt)/1000);
+  const elapsed = Math.max(1,Math.round(performance.now()-S.startAt)/1000);
   const kpm = Math.round(S.correct/(elapsed/60));
   // ランクは「答えを見ずに言えた割合」で決める
   const knew=S.hiddenClear, n=game?S.cleared:S.testTotal, rate=n?knew/n:0;
@@ -1098,8 +1101,10 @@ function endGame(){
   }
   const mode=game?GAME_KEY:outcome.mode;
   const bestKey=mode+'-'+(game?TRAVEL_SEC:n);
+  const candidate={score:S.score,subjectId:cfg.subjectId,era:S.subject.name,mode,param:game?TRAVEL_SEC:n,acc,kpm,rank};
+  S.session.finish(candidate,S.correct,S.wrong,knew,game?S.cleared:n,elapsed);
   const counted=!S.session.excluded;
-  S.metrics?.finish('history/'+cfg.subjectId,isWeak||!!S.original,!counted);
+  S.metrics?.finish('history/'+cfg.subjectId,isWeak||!!S.original||!!S.subject._mix,!counted);
   const prevBest=getStats().byEra[cfg.subjectId]?.bests?.[bestKey]||0;
   $('bestBanner').style.display = (counted && !isWeak && !S.subject._mix && prevBest>0 && S.score>prevBest) ? '' : 'none';
   renderReview();
@@ -1167,7 +1172,7 @@ function endGame(){
 
   // 通常の単元はモードと問題数ごとに集計。
   const rankable = counted && (game ? S.cleared>0 : (!isWeak && !S.subject._mix && n>0));
-  lastResult = rankable ? { name:playerName(), score:S.score, subjectId:cfg.subjectId, era:S.subject.name, mode, param:game?param:n, acc, kpm, rank } : null;
+  lastResult = rankable ? {name:playerName(),...candidate} : null;
   $('submitNote-practice')?.remove();
   const sb=$('submitScoreBtn');
   sb.style.display = rankable ? '' : 'none'; sb.disabled=false;
@@ -1593,7 +1598,7 @@ async function doSubmit(){
   btn.disabled=true; note.className='submit-note'; note.textContent='登録中…';
   const entry=lastResult;
   entry.name=playerName();
-  const r=await submitScore(entry);
+  const r=await submitScore(entry,S.session);
   if(entry!==lastResult) return;
   if(!r.ok){
     note.className='submit-note ng'; note.textContent=r.error||'登録できませんでした。';
@@ -1889,8 +1894,8 @@ function setStudyRoute(id){
   if(id==='records') path='records/';
   if(id===GAME_KEY) path='time-travel/';
   if(id===MIX_KEY){
-    path='random/';
-    params.set('eras',S.subject.ids.map(k=>units.get(k)).join(','));
+    if(S.subject.mixQuery)params=new URLSearchParams(S.subject.mixQuery);
+    else{path='random/';params.set('eras',S.subject.ids.map(k=>units.get(k)).join(','));}
   }
   if(id===WEAK_KEY) path=S.subject._due?'review/?today=1':'review/';
   const url=new URL(path,rootUrl);
@@ -2030,4 +2035,16 @@ if(!window.HISTORY_SUBJECTS){
 }
 renderStreak();
 applyCfgToUI();
-restoreRoute();
+window.startTypingMix=(selected,mixQuery)=>{
+ const questions=new Map();
+ for(const set of selected){
+    const [slug,part]=set.unit.split(':');
+    const era=bySlug.get(slug);
+    const subject=resolveSubject(part?partKeyOf(era,Number(part)-1):era);
+    for(const q of subject.q)questions.set(q[0],q);
+ }
+ if(!questions.size)throw Error('単元データ不一致');
+ SUBJECTS[MIX_KEY]={name:'まとめて復習（'+selected.length+'単元）',mode:'kana',_mix:true,mixQuery,mixNames:selected.map(s=>s.name).join(' ／ '),q:[...questions.values()]};
+ startGame(MIX_KEY);
+};
+if(!new URLSearchParams(location.search).has('mix'))restoreRoute();

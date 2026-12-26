@@ -1,29 +1,71 @@
 'use strict';
-// 1プレイの入力間隔のみ集計する。キーの内容・時刻は保存も送信もしない。
-class TypingSession {
-  constructor() {
-    this.excluded = navigator.webdriver === true;
-    this.previous = null;
-    this.gaps = [];
+// A round starts during the countdown. Only totals are sent, never typed text.
+function rankPeriod(gaps) {
+  if(gaps.length!==48 || gaps.reduce((sum,n)=>sum+n,0)<1200)return false;
+  // Also catch repeating multi-key macros, allowing a little clock jitter.
+  for(let period=1;period<=8;period++){
+    let same=0;
+    for(let i=period;i<gaps.length;i++)
+      if(Math.abs(gaps[i]-gaps[i-period])<=2)same++;
+    if(same>=gaps.length-period-1)return true;
   }
-
-  observe(event) {
-    if (this.excluded) return;
-    if (!event.isTrusted) {
-      this.excluded = true;
-      return;
+  return false;
+}
+function runFields(values) {
+ return Object.fromEntries(Object.entries(values).map(([k,v])=>[k,typeof v==='number'?{integerValue:String(v)}:{stringValue:v}]));
+}
+function runWrite(id,fields,stamp){
+ return {update:{name:fbBase().split('/v1/')[1]+'/rankRuns/'+id,fields:runFields(fields)},
+ updateTransforms:[{fieldPath:stamp,setToServerValue:'REQUEST_TIME'}],
+ currentDocument:{exists:stamp==='finished'}};
+}
+async function rankCommit(writes){
+ const r=await fetch(fbBase()+':commit?key='+RC.firebaseApiKey,{
+ method:'POST',headers:{'Content-Type':'application/json',...await appCheckHeader()},
+ body:JSON.stringify({writes})
+ });
+ if(!r.ok)throw Error('HTTP '+r.status);
+}
+class TypingSession {
+  constructor(){
+    this.excluded=navigator.webdriver===true;
+    this.previous=null;this.gaps=[];this.keys=0;
+  }
+  begin(subjectId,mode,param){
+    if(this.excluded||this.scope)return;
+    this.scope={subjectId,mode,param};
+    if(onlineReady && RC.provider==='firebase' && crypto.randomUUID){
+      this.id=crypto.randomUUID();
+      this.opening=rankCommit([runWrite(this.id,this.scope,'started')]).then(()=>true,()=>false);
     }
-    const now = event.timeStamp;
-    const gap = this.previous === null ? null : now - this.previous;
-    this.previous = now;
-    if (gap === null || gap < 0) return;
-    // 単発の同時押しや短い連打は判定しない。
+  }
+  observe(event){
+    if(this.excluded)return;
+    if(!event.isTrusted || navigator.webdriver || this.result){
+      this.excluded=true;return;
+    }
+    this.keys++;
+    const now=event.timeStamp;
+    const gap=this.previous===null?null:now-this.previous;
+    this.previous=now;
+    if(gap===null||gap<0)return;
     this.gaps.push(gap);
-    if (this.gaps.length > 32) this.gaps.shift();
-    const recent = this.gaps.slice(-16);
-    const burst = recent.length === 16 && recent.reduce((a,b) => a+b, 0) < 320;
-    const clockwork = this.gaps.length === 32 && Math.max(...this.gaps) - Math.min(...this.gaps) <= 3;
-    if (burst || clockwork) this.excluded = true;
+    if(this.gaps.length>48)this.gaps.shift();
+    const recent=this.gaps.slice(-16);
+    if((recent.length===16 && recent.reduce((a,b)=>a+b,0)<320)|| (this.gaps.length>=32 && Math.max(...this.gaps.slice(-32))-Math.min(...this.gaps.slice(-32))<=3) ||rankPeriod(this.gaps))
+      this.excluded=true;
+  }
+  finish(entry,correct,misses,recalled,completed,seconds){
+    if(this.excluded||!entry||!this.scope||this.result)return;
+    if(this.keys!==correct+misses||this.keys===0||entry.kpm>1200||
+        Object.entries(this.scope).some(([k,v])=>entry[k]!==v)){
+      this.excluded=true;return;
+    }
+    this.summary={correct,misses,recalled,completed,millis:Math.round(seconds*1000)};
+    this.result=Object.freeze({...entry});
+  }
+  matches(entry){
+    return !this.excluded && this.result && Object.keys(this.result).every(k=>k==='name'||entry[k]===this.result[k]);
   }
 }
 const uncountedMessage = '自動入力の可能性があるため、この回は記録されません。';
@@ -150,11 +192,11 @@ const creatorInit=(async()=>{
 
 // Only the private proof receives the token. Rules require the same atomic write
 // and server timestamp for any creator profile or ranking change.
-async function writeCreatorDocument(path,fields){
+async function writeCreatorDocument(path,fields,checks=[]){
   await creatorInit;
   if(!creatorReady)throw Error('管理人の認証が必要です。');
   const base=fbBase().split('/v1/')[1]+'/';
-  const writes=[
+  const writes=[...checks,
     {update:{name:base+'creatorPrivate/proof',fields:{token:{stringValue:await browserCredential((await creatorKey()).key)}}},
       updateTransforms:[{fieldPath:'at',setToServerValue:'REQUEST_TIME'}]},
     {update:{name:base+path,fields}}
@@ -249,7 +291,7 @@ function rankDocId(entry){
   const raw = getPlayerId()+'__'+(entry.subjectId||'')+'__'+(entry.mode||'')+'__'+(entry.param||0);
   return raw.replace(/[^A-Za-z0-9_-]/g,'_').slice(0,1400);
 }
-async function fbInsert(entry){
+async function fbInsert(entry,session){
   const fields={
     name:      {stringValue: String(entry.name||'')},
     score:     {integerValue: String(entry.score|0)},
@@ -262,13 +304,12 @@ async function fbInsert(entry){
     rank:      {stringValue: String(entry.rank||'')},
     created_at:{timestampValue: new Date().toISOString()},
   };
-  // 固定IDに PATCH（upsert）＝同じ人の同じカテゴリは1件のまま上書き更新
-  if(entry.name===CREATOR_NAME)return writeCreatorDocument(RC.collection+'/'+rankDocId(entry),fields);
-  const url=fbBase()+'/'+RC.collection+'/'+encodeURIComponent(rankDocId(entry))+'?key='+RC.firebaseApiKey;
-  const r=await fetch(url, {
-    method:'PATCH', headers:Object.assign({'Content-Type':'application/json'}, await appCheckHeader()), body: JSON.stringify({fields})
-  });
-  if(!r.ok) throw new Error('HTTP '+r.status);
+  const doc=rankDocId(entry);
+  fields.runId={stringValue:session.id};
+  const finish=runWrite(session.id,{...session.summary,doc},'finished');
+  const path=RC.collection+'/'+doc;
+  if(entry.name===CREATOR_NAME)return writeCreatorDocument(path,fields,[finish]);
+  await rankCommit([finish,{update:{name:fbBase().split('/v1/')[1]+'/'+path,fields}}]);
 }
 async function fbFetch(filter){
   // 規模対策：カテゴリ（単元×モード×条件）で絞り、そのカテゴリの上位100件だけ取得。
@@ -303,7 +344,11 @@ async function fbFetch(filter){
 const SUBMITTED_BEST_KEY='tq_submitted_best_v1';
 function catKeyOf(e){ return `${e.subjectId||''}__${e.mode||''}__${e.param||0}`; }
 function submittedBestMap(){ return LS.get(SUBMITTED_BEST_KEY, {}); }
-async function submitScore(entry){
+async function submitScore(entry,session){
+  if(!(session instanceof TypingSession)||!session.matches(entry))
+    return {ok:false,online:false,error:uncountedMessage};
+  if(onlineReady && RC.provider==='firebase' && !await session.opening)
+    return {ok:false,online:false,error:'プレイ開始を確認できませんでした。通信環境を確認してもう一度プレイしてください。'};
   await creatorInit;
   const v=validateRankEntry(entry);
   if(!v.ok) return {ok:false, online:false, error:v.reason};
@@ -318,12 +363,12 @@ async function submitScore(entry){
     }
     try{
       if(RC.provider==='supabase') await sbInsert(entry);
-      else if(RC.provider==='firebase') await fbInsert(entry);
+      else if(RC.provider==='firebase') await fbInsert(entry,session);
       saveLocalBoard(entry);   // 自分の記録は端末にも残す
       pb[ck]=Math.max(pb[ck]||0, entry.score|0); LS.set(SUBMITTED_BEST_KEY, pb);
       bustBoardCache();        // 登録直後は再取得して自分のスコアを反映
       return {ok:true, online:true};
-    }catch(e){ if(entry.name===CREATOR_NAME)return {ok:false,online:false,error:'管理人の登録に失敗しました。認証と通信状況を確認してください。'}; saveLocalBoard(entry); return {ok:true, online:false, error:String(e)}; }
+    }catch(e){ if(String(e).includes('HTTP 403'))return {ok:false,online:false,error:'記録を確認できないため、ランキングには登録されませんでした。'}; if(entry.name===CREATOR_NAME)return {ok:false,online:false,error:'管理人の登録に失敗しました。認証と通信状況を確認してください。'}; saveLocalBoard(entry); return {ok:true, online:false, error:String(e)}; }
   }
   saveLocalBoard(entry);
   return {ok:true, online:false};

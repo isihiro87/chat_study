@@ -308,12 +308,12 @@ ${['kokki', 'shuto'].includes(nav) ? '    <img class="ask-flag" id="askFlag" alt
 </div>
 <script type="application/json" id="drillData">${json(data)}</script>
 <script src="/typing/ranking-config.js"></script>
-<script src="/typing/item-stats.js"></script><script src="/typing/ranking.js?v=14"></script>
+<link rel="stylesheet" href="/typing/mix.css"><script defer src="/typing/mix.js"></script><script src="/typing/item-stats.js"></script><script src="/typing/ranking.js?v=15"></script>
 <script src="/typing/device.js"></script>
 <script src="/typing/romaji.js"></script>
 <script src="/typing/review-timing.js?v=1"></script>
-<script src="/typing/drill.js?v=58"></script>
-<script defer src="/typing/recommend.js?v=1"></script>
+<script src="/typing/drill.js?v=59"></script>
+<script defer src="/typing/recommend.js?v=2"></script>
 </body>
 </html>
 `;
@@ -959,7 +959,7 @@ ${faq.map(([q, ans]) => `    <details><summary>${esc(q)}</summary><p>${esc(ans)}
   <div class="foot">© タイプでスタディ<br>学習の進み具合はこの端末に保存します。<a href="/typing/privacy.html">プライバシーポリシー</a></div>
 </div>
 <script src="/typing/device.js"></script>
-<script defer src="/typing/recommend.js?v=1"></script>
+<script defer src="/typing/recommend.js?v=2"></script>
 </body>
 </html>
 `);
@@ -1010,7 +1010,7 @@ ${cards.map((g) => `    <li class="game-card">
   <div class="foot">© タイプでスタディ<br><a href="/typing/top/">タイピングゲーム一覧へ</a></div>
 </div>
 <script src="/typing/device.js"></script>
-<script defer src="/typing/recommend.js?v=1"></script>
+<script defer src="/typing/recommend.js?v=2"></script>
 </body>
 </html>
 `);

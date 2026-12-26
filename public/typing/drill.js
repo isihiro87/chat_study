@@ -93,12 +93,13 @@
   const ga = (name, params) => { try { if (window.gtag) window.gtag('event', name, params); } catch (e) { /* noop */ } };
 
   /* ---------- ホーム画面 ---------- */
-  function setById(id) { return D.sets.find((s) => s.id === id) || D.sets[0]; }
+  let composite;
+  function setById(id) { if(composite&&id===composite.id)return composite;return D.sets.find((s) => s.id === id) || D.sets[0]; }
 
   function renderPreview() {
     const list = $('termList');
     const selected = setById(setId);
-    const index = data.lessonId ? 0 : D.sets.indexOf(selected);
+    const index = composite ? -1 : data.lessonId ? 0 : D.sets.indexOf(selected);
     // 学年別ページでは生成済みの表を利用。入口とまとめ復習では選択範囲から作る。
     const tables = list.querySelectorAll('table:not(.dynamic)');
     list.querySelector('.dynamic')?.remove();
@@ -618,7 +619,7 @@
     const s = setById(setId);
     const pool = matchingItems(s);
     const n = Math.min(prefs.count, pool.length);
-    const lesson = EN && s.id !== 'all';
+    const lesson = EN && !composite && s.id !== 'all';
     $('prepareBtn').hidden = !setId || window.typingStudyOnly;
     if (!setId) return;
     $('chosenLesson').textContent = lesson ? D.label + ' ・ 単元' + (D.sets.indexOf(s) + 1) : EN ? '学年のまとめ' : TITLE;
@@ -856,6 +857,8 @@
       running: true, hide, k: 0, list, original, session, metrics:window.itemStats?.typing(), pending: [], committed: false,
       keys: 0, miss: 0, t0: performance.now(), recalled: new Set(),
     });
+    if(!composite&&(list.length===s.items.length||list.length===10))
+      session.begin(D.subject+'-'+s.id,hide?'recall-v2':'copy-v2',list.length);
     show('play');
     $('plSet').textContent = D.subject === 'kokki' ? '国旗' : s.name;
     $('plPhase').textContent = hide ? 'かくして打つ' : '見て打つ';
@@ -1048,10 +1051,13 @@
   }
 
   let rankingEntry = null;
-  function setupRanking(outcome, scope, acc, kpm) {
+  function makeEntry(outcome, scope, acc, kpm) {
     const index = D.sets.indexOf(scope);
     const era = EN ? (sentences ? '英文法 ' : '英単語 ') + (scope.id === 'all' ? scope.name : D.label + ' 単元' + (index + 1) + ' ' + scope.name) : TITLE + ' ' + scope.name;
-    rankingEntry = { ...outcome, subjectId: D.subject + '-' + scope.id, era, param: S.list.length, acc, kpm };
+    return { ...outcome, subjectId: D.subject + '-' + scope.id, era, param: S.list.length, acc, kpm };
+  }
+  function setupRanking(outcome, scope, acc, kpm) {
+    rankingEntry=makeEntry(outcome,scope,acc,kpm);
     $('rankingTitle').textContent = (onlineReady ? '全国' : '端末内') + 'ランキング ・ ' + rankingLabel(outcome.mode, S.list.length);
     $('registerRank').disabled = false;
     $('rankName').readOnly = false;
@@ -1070,7 +1076,7 @@
       return;
     }
     $('registerRank').disabled = true;
-    const result = await submitScore({...entry, name});
+    const result = await submitScore({...entry, name},S.session);
     if (entry !== rankingEntry) return;
     if (!result.ok) {
       $('registerRank').disabled = false;
@@ -1105,7 +1111,7 @@
   }
   // 途中から自動入力が混ざった場合も、先に解いた分を含めて除外する。
   function commitProgress() {
-    if (S.session.excluded || S.committed) return;
+    if (composite || S.session.excluded || S.committed) return;
     S.committed = true;
     ga('drill_start', { subject: D.subject, set: setId, count: S.list.length });
     if (EN) store[gradeKey] = D.grade;
@@ -1138,11 +1144,9 @@
   });
 
   function finish() {
-    S.metrics?.finish([D.subject,D.grade,setId].filter(Boolean).join('/'),!!S.original,S.session.excluded);
-    commitProgress();
     S.running = false;
     clearTimeout(S.timer);
-    const sec = Math.max(1, (performance.now() - S.t0) / 1000);
+    const sec = Math.max(1, Math.round(performance.now() - S.t0) / 1000);
     const hiddenRound = S.hide ? S.list : [];
     const recalled = hiddenRound.filter((i) => S.recalled.has(D.items[i].id)).length;
     const acc = S.miss ? Math.min(99, Math.round(100 * S.keys / (S.keys + S.miss))) : 100;
@@ -1163,9 +1167,12 @@
     const outcome = typingResult(S.hide, recalled, S.list.length, acc, kpm);
     $('resScore').textContent = outcome.rank + '  ・  ' + outcome.score + '点';
     const scope = setById(setId);
+    S.session.finish(makeEntry(outcome,scope,acc,kpm),S.keys,S.miss,recalled,S.list.length,sec);
+    S.metrics?.finish([D.subject,D.grade,setId].filter(Boolean).join('/'),!!(S.original||composite),S.session.excluded);
+    commitProgress();
     $('reviewBox-practice')?.remove();
     $('rankEntries').replaceChildren();
-    const eligible = !S.session.excluded && (S.list.length === scope.items.length || S.list.length === 10);
+    const eligible = !composite && !S.session.excluded && (S.list.length === scope.items.length || S.list.length === 10);
     if (S.session.excluded) $('resMsg').textContent = uncountedMessage;
     $('drillRanking').hidden = !eligible;
     rankingEntry = null;
@@ -1204,7 +1211,7 @@
       $('tryHidden').focus();
       return;
     }
-    if (!S.session.excluded && EN && setId !== 'all') {
+    if (!composite && !S.session.excluded && EN && setId !== 'all') {
       const currentSet = setById(setId);
       const rest = matchingItems(currentSet).filter(i => !isCleared(D.items[i].id));
       const next = rest.length ? currentSet : recommended();
@@ -1274,6 +1281,7 @@
 
   $('prepareBtn').addEventListener('click', prepare);
   function returnToSets() {
+    if(composite){location.assign(location.pathname);return}
     if (data.lessonId) { location.assign(data.back); return; }
     show('home');
     document.querySelector('.set.on')?.focus({ preventScroll: true });
@@ -1305,6 +1313,19 @@
     prepare();
   });
 
+  window.startTypingMix=selected=>{
+    const ids=new Set(selected.flatMap(s=>s.ids));
+    if(data.courses)D={...D,items:data.courses.flatMap(c=>c.items)};
+    const items=D.items.flatMap((it,i)=>ids.delete(it.id)?[i]:[]);
+    if(ids.size||!items.length)throw Error('単元データ不一致');
+    setId='custom-mix';
+    composite={id:setId,items,name:'まとめて復習（'+selected.length+'単元）'};
+    const labels=document.createElement('div');
+    labels.className='mix-label';
+    labels.textContent=selected.map(s=>s.name).join(' ／ ');
+    $('readyName').after(labels);
+    prepare();
+  };
   renderSets(); renderTiles(); syncChips(); updateStartLabel(); show('home');
   if (data.lessonId) {
     setId = data.lessonId;

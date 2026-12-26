@@ -10,6 +10,7 @@
     '<small>スマホにおすすめ</small><strong>一問一答を4択で解く →</strong>';
   header.after(link);
   window.updateQuizLink = () => {
+    if(window.qaMixLink && location.search.includes('mix=')){link.href=window.qaMixLink;return;}
     const path = location.pathname
       .replace(/^\/typing\//, '')
       .replace(/index\.html$/, '')

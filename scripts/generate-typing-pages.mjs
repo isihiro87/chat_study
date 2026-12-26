@@ -191,7 +191,7 @@ function otherUnits(page) {
     : `<li><a href="/typing/${p.slug}/">${esc(p.h)}</a></li>`).join('');
   return `<nav class="other-units" aria-label="ほかの時代の用語一覧"><span class="ou-label">ほかの時代：</span><ul>${items}</ul></nav>`;
 }
-const scripts = '<script src="device.js"></script><script defer src="/typing/recommend.js?v=1"></script><script src="shell.js?v=5"></script><script src="data-history.js"></script><script src="ranking-config.js"></script><script src="/typing/item-stats.js"></script><script src="ranking.js?v=14"></script><script src="review-timing.js?v=1"></script><script src="study.js?v=29"></script>';
+const scripts = '<script src="device.js"></script><script defer src="/typing/recommend.js?v=2"></script><script src="shell.js?v=5"></script><script src="data-history.js"></script><script src="ranking-config.js"></script><link rel="stylesheet" href="/typing/mix.css"><script defer src="/typing/mix.js"></script><script src="/typing/item-stats.js"></script><script src="ranking.js?v=15"></script><script src="review-timing.js?v=1"></script><script src="study.js?v=30"></script>';
 const built = PAGES.map((page) => {
   const r = render(page);
   mkdirSync(resolve(TYPING, page.slug), { recursive: true });

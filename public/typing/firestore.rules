@@ -68,9 +68,53 @@ service cloud.firestore {
     }
 
     // rankings の1件が、クライアント(fbInsert)が書く想定スキーマに厳密一致するか検証。
-    function isValidRanking(d) {
-      return d.keys().hasOnly(['name','score','subjectId','era','mode','param','acc','kpm','rank','created_at'])
-          && d.keys().hasAll(['name','score','subjectId','era','mode','param','acc','kpm','rank','created_at'])
+    // One start per run, recorded before the countdown. Finish and score must commit together.
+    match /rankRuns/{id} {
+      allow create: if id.matches('[a-f0-9-]{36}')
+        && request.resource.data.keys().hasOnly(['subjectId','mode','param','started'])
+        && request.resource.data.started == request.time
+        && request.resource.data.subjectId is string && request.resource.data.subjectId.size() <= 64
+        && request.resource.data.mode in ['recall-v2','copy-v2','nenpyo']
+        && request.resource.data.param is int && request.resource.data.param > 0 && request.resource.data.param <= 5000;
+      allow update: if resource.data.keys().hasAll(['started'])
+        && request.resource.data.keys().hasOnly(['finished','doc','correct','misses','recalled','completed','millis'])
+        && request.resource.data.finished == request.time
+        && request.resource.data.doc is string && request.resource.data.doc.size()<=1400 && request.resource.data.doc.matches('[a-zA-Z0-9_-]+')
+        && getAfter(/databases/$(database)/documents/rankings/$(request.resource.data.doc)).data.runId == id;
+    }
+    function travelScore(d,r) {
+      let years=[57,325,593,652,710,752,794,990,1185,1262,1338,1456,1573,1588,1603,1728,1853,1861,1868,1890,1912,1919,1926,1936,1945,1967,1989,2004,2019];
+      let step=r.completed+r.recalled;
+      return d.param==60 && step<=29 &&
+        (step<28 ? (r.millis>=59990 && d.score==years[step]) :
+          (d.score>=2019 && d.score<=2079 && math.abs((d.score-2019)*1000+r.millis-60000)<=1010));
+    }
+    function scoreMatches(d,r) {
+      let rate=d.mode=='copy-v2'?1.0:r.recalled*1.0 / r.completed;
+      let expected=5*d.kpm*d.acc*d.acc*(0.25+0.75*rate) / 10000.0;
+      return d.mode=='nenpyo' ? travelScore(d,r) :
+        (d.param==r.completed && math.abs(d.score-expected)<=0.500001);
+    }
+    function verifiedRun(d,doc) {
+      let path=/databases/$(database)/documents/rankRuns/$(d.runId);
+      let begin=get(path).data;
+      let r=getAfter(path).data;
+      let pct=math.round(r.correct*100.0 / (r.correct+r.misses));
+      return begin.mode==d.mode && begin.subjectId==d.subjectId && begin.param==d.param
+        && r.finished==request.time && r.doc==doc
+        && r.millis is int && r.millis>=1000 && request.time-begin.started<duration.value(3,'h')
+        && request.time-begin.started>=duration.value(r.millis-200,'ms')
+        && r.completed is int && r.completed>0 && r.completed<=5000
+        && r.recalled is int && r.recalled>=0 && r.recalled<=r.completed
+        && r.correct is int && r.correct>=r.completed && r.correct<=500000
+        && r.misses is int && r.misses>=0 && r.misses<=500000
+        && d.kpm<=1200 && math.abs(d.kpm-r.correct*60000.0 / r.millis)<=0.501
+        && d.acc== (r.misses==0?100:(pct>=100?99:pct))
+        && scoreMatches(d,r);
+    }
+    function isValidRanking(d,doc) {
+      return d.keys().hasOnly(['name','score','subjectId','era','mode','param','acc','kpm','rank','created_at','runId'])
+          && d.keys().hasAll(['name','score','subjectId','era','mode','param','acc','kpm','rank','created_at','runId'])
           && d.name is string       && d.name.size() > 0 && d.name.size() <= 32
           && validName(d.name)
           && d.subjectId is string  && d.subjectId.size() <= 64
@@ -81,7 +125,7 @@ service cloud.firestore {
           && d.param is int         && d.param >= 0 && d.param <= 100000
           && d.acc   is int         && d.acc   >= 0 && d.acc   <= 100
           && d.kpm   is int         && d.kpm   >= 0 && d.kpm   <= 2000
-          && d.created_at is timestamp;
+          && d.created_at is timestamp && d.runId is string && d.runId.matches('[a-f0-9-]{36}') && verifiedRun(d,doc);
     }
 
     // players の1ドキュメント（端末の全データ）を軽く検証。
@@ -104,8 +148,8 @@ service cloud.firestore {
     match /rankings/{doc} {
       allow read: if true;          // リーダーボード表示に必要
       allow delete: if false;
-      allow create: if isValidRanking(request.resource.data);
-      allow update: if isValidRanking(request.resource.data) && mayReplace()
+      allow create: if isValidRanking(request.resource.data,doc);
+      allow update: if isValidRanking(request.resource.data,doc) && mayReplace()
                     && request.resource.data.score >= resource.data.score;
     }
 

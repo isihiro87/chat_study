@@ -1,4 +1,4 @@
-(() => {
+(async () => {
   const $ = (s) => document.querySelector(s);
   const menu = $('.menu');
   document.addEventListener('click', (e) => {
@@ -13,8 +13,19 @@
   const setup = $('#setup');
   const stage = $('#stage');
   if (!stage) return;
-  const range = $('#range');
   const bank = $('#bank');
+  const mix = window.studyMix;
+  if (mix?.wanted) {
+    try {
+      await mix.quizBank(bank);
+    } catch {
+      stage.hidden = false;
+      stage.textContent =
+        '選択した単元を読み込めませんでした。単元を選び直してください。';
+      return;
+    }
+  }
+  const range = $('#range');
   const rows = Array.from(bank.querySelectorAll('article'), (article) => {
     const fragment = article.cloneNode(true);
     const answers = [...fragment.querySelectorAll('li')].map(
@@ -41,7 +52,11 @@
     }
   };
   const key = () =>
-    'study-quiz:1:' + location.pathname + ':' + (range?.value || 'all');
+    'study-quiz:1:' +
+    location.pathname +
+    (mix?.wanted ? '?mix=' + mix.wanted : '') +
+    ':' +
+    (range?.value || 'all');
   const scope = () =>
     rows.flatMap((r, i) =>
       !range?.value || r.part === range.value ? [i] : []
@@ -81,6 +96,10 @@
       old.session.ids.every((i) => ids.includes(i))
     ) {
       session = old.session;
+      session.answers.forEach((a, j) => {
+        const row = rows[session.ids[j]];
+        if (row?.correct === a) mix?.mark(row.id);
+      });
       prepare();
       return;
     }
@@ -116,6 +135,7 @@
   function prepare() {
     clearTimeout(advanceTimer);
     advanceTimer = undefined;
+    if ($('.mix-open')) $('.mix-open').hidden = false;
     stage.hidden = true;
     stage.replaceChildren();
     setup.hidden = false;
@@ -167,6 +187,7 @@
   function choose(index) {
     if (session.screen !== 'question' || advanceTimer !== undefined) return;
     const item = rows[session.ids[session.answers.length]];
+    if (index === item.correct) mix?.mark(item.id);
     const metrics = window.itemStats;
     if (metrics) {
       const attempts = (session.attempts ??= []);
@@ -183,7 +204,9 @@
       });
       if (session.answers.length + 1 === session.ids.length) {
         metrics.save(
-          location.pathname.slice('/practice/qa/'.length, -1),
+          mix?.wanted
+            ? 'review/mix'
+            : location.pathname.slice('/practice/qa/'.length, -1),
           session.review,
           attempts
         );
@@ -236,6 +259,7 @@
       number = answers.length + (judged ? 0 : 1);
     const good = score();
     const bar = `<div class="status"><span>${review ? '解き直し　' : ''}第 <b>${number}</b> 問 / ${count}問</span><span role="status">${session.continuous ? '解答済み　' + answers.length : '正解　' + good}問</span></div><progress aria-label="解答済み" value="${answers.length}" max="${count}"></progress>`;
+    if ($('.mix-open')) $('.mix-open').hidden = true;
     setup.hidden = true;
     if (range) range.parentElement.hidden = true;
     stage.hidden = false;

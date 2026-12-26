@@ -304,5 +304,36 @@ export function buildChoices({ topics, esc }) {
     catalog.push({ slug, label, subject, path: home, units });
   }
   console.log('4択出題数', total, '既存の選択肢を利用', reused);
+  // IDs track cumulative mastery. Correct indices recover previously saved quizzes.
+  const mixDir = 'dist/typing/mix-catalog';
+  fs.mkdirSync(mixDir, { recursive: true });
+  for (const { slug, units } of catalog) {
+    const sets = units.flatMap((u) => {
+      if (u.id === 'all' || u.id.endsWith('/all') || /^\d-mix$/.test(u.id))
+        return [];
+      const names = u.parts?.length ? u.parts : [u.name];
+      return names
+        .map((name, i) => {
+          const part = u.parts?.length ? String(i + 1) : '';
+          const items = u.items.filter((it) => !part || it.part === part);
+          const unit = u.id + (part ? ':' + part : '');
+          return {
+            unit,
+            name: part ? u.name + '・' + name : name,
+            path: u.path,
+            ids: items.map((it) => it.id || it.ask),
+            correct: u.questions
+              .filter((_, j) => !part || u.items[j].part === part)
+              .map((html) => html.match(/data-index="(\d)"/)[1])
+              .join(''),
+          };
+        })
+        .filter((s) => s.ids.length);
+    });
+    fs.writeFileSync(
+      mixDir + '/' + slug.replace('/', '-') + '.json',
+      JSON.stringify(sets)
+    );
+  }
   return catalog;
 }
