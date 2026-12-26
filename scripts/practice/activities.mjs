@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { seatQuiz } from './geo-options.mjs';
 import { PREFS } from '../lib/prefectures.mjs';
 
 const elements =
@@ -55,16 +56,10 @@ export function buildActivities({ page, topics, names, esc, url }) {
       '都道府県・県庁所在地',
       'geography',
       '都道府県名から県庁所在地を思い出そう。',
-      pairs(
-        PREFS.map(([p, , c]) => [p, p === '東京都' ? '新宿区' : c]),
-        (n) =>
-          n === '東京都'
-            ? '東京都庁のある区は？'
-            : n +
-              'の' +
-              (n === '北海道' ? '道' : n.endsWith('府') ? '府' : '県') +
-              '庁所在地は？'
-      ),
+      PREFS.map(([name])=>{
+ const {question,answer,wrong,note}=seatQuiz(name)
+ return [question,[answer,...wrong],0,answer+'です。'+note]
+}),
     ],
   ];
   for (const game of [false, true]) {

@@ -156,6 +156,18 @@
     return field === '総復習' ? s.review : s.field === field;
   }
 
+  function timingFor(set) {
+    const saved = store.timing?.[D.subject]?.[set.id];
+    if (saved) return saved;
+    // 旧記録には範囲の解答率がないので、最後に練習した日のみを使う。
+    if (D.ordered || set.id === 'all' || set.id.endsWith('-mix')) return;
+    const seen = set.items.map(i => {
+      const id = D.items[i].id;
+      const rec = records()[id] || (EN && store.s.eitango?.[id]);
+      return rec && !rec.range && rec.t;
+    }).filter(Boolean);
+    if (seen.length) return reviewTiming.record(null, 0, 0, Math.max(...seen));
+  }
   function renderSets() {
     const box = $('setGrid');
     box.innerHTML = '';
@@ -200,6 +212,7 @@
         heading.textContent = s.heading;
         box.appendChild(heading);
       }
+      const timing = timingFor(s);
       const review = EN && s.id === 'all';
       if (review && needed()) continue;
       const done = s.items.filter((i) => isCleared(D.items[i].id)).length;
@@ -232,7 +245,7 @@
         badge.className = 'lesson-number';
         badge.textContent = String(index + 1).padStart(2, '0');
         b.prepend(badge);
-        if (s === suggested && done < s.items.length) {
+        if (s === suggested && done < s.items.length && !timing) {
           b.classList.add('suggested');
           const flag = document.createElement('span');
           flag.className = 'suggestion';
@@ -257,9 +270,10 @@
         }
         if (b.matches(':focus-visible')) bar.focus({preventScroll:true});
       });
+      reviewTiming.mark(b, timing);
       (review ? $('gradeReview') : box).appendChild(b);
     }
-
+    reviewTiming.guide(box);
   }
 
   // 都道府県コードを地図状に配置。0 は海。
@@ -1047,7 +1061,7 @@
     if (!entry || $('registerRank').disabled) return;
     const name = cleanName($('rankName').value);
     const note = $('rankNotice');
-    if (!name || (isReservedName(name) && !isAdminUnlocked())) {
+    if (!name || !canRegisterName(name)) {
       note.textContent = '別のニックネームを入力してください。';
       return;
     }
@@ -1079,7 +1093,9 @@
     board.rows.slice(0, 10).forEach((row,i) => {
       const li = document.createElement('li');
       li.value = placeAt(board.rows,i);
-      li.textContent = row.name + ' ・ ' + row.score + '点';
+      if (isAdminName(row.name)) li.innerHTML = CREATOR_NAME + CREATOR_BADGE;
+      else li.textContent = row.name;
+      li.append(' ・ ' + row.score + '点');
       list.appendChild(li);
     });
   }
@@ -1089,13 +1105,17 @@
     S.committed = true;
     ga('drill_start', { subject: D.subject, set: setId, count: S.list.length });
     if (EN) store[gradeKey] = D.grade;
-    if (!EN && !S.pending.length) return;
+    if (S.k >= S.list.length && !S.original) {
+      const ranges = ((store.timing ||= {})[D.subject] ||= {});
+      ranges[setId] = reviewTiming.record(ranges[setId], S.recalled.size, S.list.length);
+    } else if (!EN && !S.pending.length) return;
     for (const {id, looked, t} of S.pending) {
       const rec = (records()[id] ||= { c: 0, l: 0 });
       if (looked === undefined) rec.typed = true;
       else if (looked) rec.l++;
       else rec.c++;
       rec.t = t;
+      rec.range = setId;
     }
     S.pending.length = 0;
     save();

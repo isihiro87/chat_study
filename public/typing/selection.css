@@ -98,3 +98,22 @@
   #siteHeader #gameMenu,#siteHeader .game-switch{display:none}
   #siteHeader nav>.home-link{display:flex}
 }
+
+/* 復習の目安。枠線は選択状態とおすすめの表示用に残す。 */
+[data-review="fresh"]{--review-text:#146744;--review-bg:#dff7eb;--review-dot:#1b9a62}
+[data-review="soon"]{--review-text:#835000;--review-bg:#fff0be;--review-dot:#e49700}
+[data-review="due"]{--review-text:#ac3039;--review-bg:#ffe5e7;--review-dot:#df4652}
+.review-chip{display:flex;align-items:center;gap:5px;width:fit-content;border-radius:12px;padding:3px 8px;font:700 12px/1.35 'M PLUS Rounded 1c',sans-serif;color:var(--review-text);background:var(--review-bg);white-space:nowrap}
+.review-chip:before{content:'';width:7px;height:7px;background:var(--review-dot);border-radius:50%}
+.part .review-chip,#partChoices .review-chip{margin-top:4px}
+.set[data-review]:not(.on):not(.suggested),.era[data-review]:not(.suggested):not([aria-pressed=true]),.part[data-review]:not(.suggested):not([aria-pressed=true]){
+ background-image:linear-gradient(to right,var(--review-dot) 4px,transparent 4px)}
+.review-guide{margin:9px auto;color:#455774;font-size:12px;text-align:left;line-height:1.7}
+.review-guide summary{width:fit-content;margin-left:auto;cursor:pointer;font-weight:700}
+.review-guide p{margin:4px 0}
+.review-guide b:nth-child(1){color:#146744}
+.review-guide b:nth-child(2){color:#835000}
+.review-guide b:nth-child(3){color:#ac3039}
+#gradeReview .set[data-review]{flex-wrap:wrap}
+
+.creator-mark{display:inline-block;margin-left:5px;padding:1px 6px;font-size:11px;font-weight:800;line-height:1.55;color:#704300;background:#ffedb8;border-radius:9px;vertical-align:middle;white-space:nowrap}

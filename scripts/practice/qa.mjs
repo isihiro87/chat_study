@@ -1,42 +1,319 @@
-export function buildQA({ page, topics, names, url, esc, choices }) {
-  const list = topics.filter((t) => t.cards.length);
-  const groups = ['history', 'geography', 'science'];
-  const total = list.reduce((n, t) => n + t.cards.length, 0);
-  const block = (s) => {
-    const units = list.filter((t) => t.subject === s);
-    return `<section id="${s}"><h2>中学${names[s]}の一問一答</h2>${[
-      ...new Set(units.map((t) => t.group)),
-    ]
+import fs from 'node:fs';
+const root = '/practice/qa/';
+const site = 'https://www.chatstudy.jp';
+const art = '/typing/art/';
+const escape = (s) =>
+  String(s)
+    .replaceAll('&', '&amp;')
+    .replaceAll('"', '&quot;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;');
+const subjects = {
+  geography: '地理',
+  history: '歴史',
+  english: '英語',
+  science: '理科',
+};
+const visuals = {
+  kenchou: ['top-kenchou', '県庁所在地', '都道府県から都市を選ぼう'],
+  shuto: ['top-shuto', '世界の首都', '国名から首都を選ぼう'],
+  kokki: ['top-kokki', '国旗', '国旗を見て国名を当てよう'],
+  'chizu/nihon': ['top-chizu', '日本地図', '色のついた都道府県は？'],
+  'chizu/sekai': ['top-sekai', '世界地図', '世界地図から国名を当てよう'],
+  graph: ['book', '地理グラフ', '農産物・貿易・工業を読み取ろう'],
+  history: ['top-rekishi', '歴史', '時代別に重要語句を確認'],
+  people: ['kabuto', '歴史人物', '業績から人物を当てよう'],
+  tenno: ['scroll', '歴代天皇', '初代から順番に覚えよう'],
+  souri: ['gaslamp', '歴代総理大臣', '就任順と名前を確認'],
+  eitango: ['top-eitango', '英単語', '日本語に合う英単語を選ぼう'],
+  grammar: ['book', '英文法', '日本語訳に合う例文を選ぼう'],
+  rika: ['top-rika', '理科', '学年・分野別に用語を確認'],
+  genso: ['top-genso', '元素記号', '元素の名前から記号を選ぼう'],
+};
+const icon = (id, size = 72) =>
+  `<img src="${art}${visuals[id][0]}.webp" alt="" width="${size}" height="${size}">`;
+const home = ['一問一答', root];
+const tile = (path, name, count, extra = '') =>
+  `<a class="lesson" href="${path}">${extra}<strong>${escape(name)}</strong><small>${count}</small></a>`;
+
+export function buildQA({
+  topics,
+  url,
+  choices,
+  paths,
+  eras,
+  chatIds,
+  chatId,
+}) {
+  const library = root + 'cards/';
+  const categories = Object.entries(subjects);
+  const games = choices.flatMap((g) =>
+    g.slug === 'history'
+      ? [
+          g,
+          {
+            slug: 'people',
+            subject: 'history',
+            path: g.path + 'jinbutsu/',
+            units: [g.units.find((u) => u.id === 'jinbutsu')],
+          },
+        ]
+      : [g]
+  );
+  const nav = categories
+    .map(
+      ([s, label]) =>
+        `<div><b>${label}</b>${games
+          .filter((g) => g.subject === s)
+          .map((g) => `<a href="${g.path}">${visuals[g.slug][1]}</a>`)
+          .join('')}</div>`
+    )
+    .join('');
+  const menu = `<header><nav><a class="brand" href="${root}"><i aria-hidden="true">Q</i><span>クイズでスタディ<small>中学生の一問一答</small></span></a><details class="menu"><summary>クイズを選ぶ</summary><div>${nav}</div></details><a class="typing" href="/typing/top/"><img src="/typing/favicon.svg" width="21" height="21" alt="タイピング"><span>タイピング</span></a></nav></header>`;
+  for (const file of ['quiz.css', 'quiz.js'])
+    fs.copyFileSync(new URL(file, import.meta.url), 'dist' + root + file);
+  function publish(path, title, desc, trail, body, kind = 'catalog') {
+    if (paths.includes(path)) throw Error(path);
+    paths.push(path);
+    const canonical = site + path;
+    const crumbs = [['チャットでスタディ', '/'], home, ...trail];
+    const ld = {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: crumbs.map(([name, link], i) => ({
+            '@type': 'ListItem',
+            position: i + 1,
+            name,
+            item: site + link,
+          })),
+        },
+        {
+          '@type': kind === 'play' ? 'LearningResource' : 'CollectionPage',
+          url: canonical,
+          name: title,
+          description: desc,
+          inLanguage: 'ja',
+          isAccessibleForFree: true,
+          ...(kind === 'play'
+            ? { learningResourceType: '4択クイズ', educationalLevel: '中学校' }
+            : {}),
+        },
+      ],
+    };
+    const bread = trail.length
+      ? `<nav class="bread" aria-label="パンくず">${crumbs
+          .slice(1, -1)
+          .map(([n, p]) => `<a href="${p}">${escape(n)}</a>`)
+          .join('')}<span>${escape(trail.at(-1)[0])}</span></nav>`
+      : '';
+    fs.mkdirSync('dist' + path, { recursive: true });
+    fs.writeFileSync(
+      'dist' + path + 'index.html',
+      `<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>${escape(title)}｜クイズでスタディ</title><meta name="description" content="${escape(desc)}"><link rel="canonical" href="${canonical}">
+<meta property="og:title" content="${escape(title)}"><meta property="og:description" content="${escape(desc)}"><meta property="og:url" content="${canonical}"><meta property="og:type" content="website"><meta property="og:locale" content="ja_JP"><meta property="og:site_name" content="クイズでスタディ"><meta property="og:image" content="${site}/practice/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.png"><link rel="stylesheet" href="${root}quiz.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap">
+<script type="application/ld+json">${JSON.stringify(ld).replaceAll('<', '\\u003c')}</script><script defer src="${root}quiz.js"></script></head>
+<body class="${kind}">${menu}<main>${bread}${body}</main><footer><a href="${root}">一問一答トップ</a><a href="/typing/top/">タイプでスタディ</a><a href="/practice/">練習問題</a><a href="/">チャットでスタディ</a></footer></body></html>`
+    );
+  }
+  const subjectPath = (s) => root + 'subject/' + s + '/';
+  const tabs = (active) =>
+    `<nav class="tabs" aria-label="教科を選ぶ">${[['', 'すべて'], ...categories].map(([s, name]) => `<a id="${s || 'all'}" ${active === s ? 'aria-current="page"' : ''} href="${s ? subjectPath(s) : root}">${name}</a>`).join('')}</nav>`;
+  const cards = (list) =>
+    `<div class="games">${list
+      .map((g) => {
+        const [, name, desc] = visuals[g.slug];
+        const count = new Set(
+          g.units
+            .filter((u) => g.slug !== 'history' || u.id !== 'jinbutsu')
+            .flatMap((u) => u.items)
+        ).size;
+        return `<a class="game ${g.subject}" href="${g.path}"><span>${subjects[g.subject]}</span>${icon(g.slug)}<strong>${name}</strong><small>${count.toLocaleString('ja-JP')}問</small><p>${desc}</p></a>`;
+      })
+      .join('')}</div>`;
+  const hero = (title, text) =>
+    `<div class="hero"><h1>${escape(title)}</h1><p>${text}</p></div>`;
+  const archive = `<a class="archive" href="${library}">答えを隠して覚える　暗記カードへ →</a>`;
+  publish(
+    root,
+    '中学生の一問一答｜地理・歴史・英語・理科の4択クイズ',
+    '中学生の定期テスト対策に、地理・歴史・英語・理科の一問一答を単元別に練習。スマホで無料の4択クイズに挑戦し、間違えた問題だけを復習できます。',
+    [],
+    hero(
+      '中学生の一問一答',
+      '4択クイズで定期テスト対策！　間違えた問題だけ、もう一度。'
+    ) +
+      tabs('') +
+      cards(games) +
+      archive,
+    'top'
+  );
+  for (const [s, n] of categories) {
+    const path = subjectPath(s),
+      list = games.filter((g) => g.subject === s);
+    publish(
+      path,
+      '中学' + n + 'の一問一答｜分野から選ぶ4択クイズ',
+      '中学' +
+        n +
+        'の一問一答。' +
+        list.map((g) => visuals[g.slug][1]).join('、') +
+        'の範囲から、テストに向けて苦手な単元を4択で復習できます。',
+      [[n, path]],
+      hero(n + 'の一問一答', '練習する内容を選ぼう') + tabs(s) + cards(list),
+      'subject'
+    );
+  }
+  for (const { slug, subject, label, path, units } of choices) {
+    const trail = [
+      [subjects[subject], subjectPath(subject)],
+      [
+        slug === 'history'
+          ? '時代別'
+          : slug === 'rika'
+            ? '学年別'
+            : visuals[slug][1],
+        path,
+      ],
+    ];
+    const groupTitle = label + 'の一問一答';
+    const grades = ['chu1', 'chu2', 'chu3'].filter((k) =>
+      units.some((u) => u.grade === k)
+    );
+    const gradeName = (k) => '中' + k.at(-1);
+    const gradePath = (k) => path + k + '/';
+    const heading = (n, sub) =>
+      `<div class="caption">${icon(slug, 64)}<div><h1>${escape(n)}</h1><p>${sub}</p></div></div>`;
+    const list = (items) =>
+      `<div class="lessons">${items.map((u) => tile(u.path, u.name, u.items.length + '問')).join('')}</div>`;
+    const sections = (items) =>
+      [...new Set(items.map((u) => u.field))]
+        .map(
+          (f) =>
+            (f ? '<h2>' + escape(f) + '</h2>' : '') +
+            list(items.filter((u) => u.field === f))
+        )
+        .join('');
+    const gradeMenu = grades
       .map(
         (g) =>
-          `<h3>${g}</h3><div class="rows math-list">${units
-            .filter((t) => t.group === g)
-            .map(
-              (t) =>
-                `<a class="row ${s}" href="${url(t)}#cards"><strong>${esc(t.title)}</strong><span>${t.cards.length}問　›</span></a>`
-            )
-            .join('')}</div>`
+          `<a id="${g}" href="${gradePath(g)}"><b>${gradeName(g)}</b>${units.filter((u) => u.grade === g).length}単元　›</a>`
       )
-      .join('')}</section>`;
-  };
-  page(
-    '/practice/qa/',
-    '中学生の一問一答｜地理・歴史・英語・理科の4択クイズ',
-    `地理・歴史・英語・理科の一問一答を単元別の4択クイズで練習。社会と理科は暗記カードも全${total.toLocaleString('ja-JP')}問収録。時代や学年、単元を選んで答えを隠して復習できます。`,
-    `<h1>中学生の一問一答</h1><p>単元を選んで4択クイズに挑戦。間違えた問題だけ、もう一度解けます。</p><h2>教科別の4択クイズ</h2>${choices}<h2>社会・理科の暗記カード</h2><p>全${total.toLocaleString('ja-JP')}問。単元を選んで、問題をタップすると答えが開きます。</p><div class="shortcuts">${groups.map((s) => `<a href="#${s}">${names[s]}　↓</a>`).join('')}</div>
- <h2>まずは1問</h2><div class="rows">${groups
-   .map((s) => {
-     const t =
-       list.find(
-         (t) =>
-           t.subject === s &&
-           ['03-yayoi-era', 'geo1-earth-shape', 'sci1-flower-seed'].includes(
-             t.slug
-           )
-       ) || list.find((t) => t.subject === s);
-     const [q, a] = t.cards[0];
-     return `<div class="qa-example ${s}"><small>${names[s]}・${esc(t.title)}</small><details><summary>${q}</summary><strong>${a}</strong></details><a href="${url(t)}#cards">この単元を続ける →</a></div>`;
-   })
-   .join('')}</div>${groups.map(block).join('')}`
+      .join('');
+    publish(
+      path,
+      groupTitle + '｜単元別4択クイズ',
+      groupTitle +
+        'を' +
+        units.length +
+        'の範囲から選んで練習。' +
+        units
+          .slice(0, 3)
+          .map((u) => u.name)
+          .join('、') +
+        'などを収録。',
+      trail,
+      heading(
+        groupTitle,
+        grades.length ? '学年を選ぼう' : '練習する範囲を選ぼう'
+      ) +
+        (grades.length
+          ? '<div class="grades">' +
+            gradeMenu +
+            '</div>' +
+            list(units.filter((u) => !grades.includes(u.grade)))
+          : sections(units))
+    );
+    for (const g of grades) {
+      const set = units.filter((u) => u.grade === g);
+      const name = gradeName(g) + label.replace(/^中学/, '') + 'の一問一答';
+      publish(
+        gradePath(g),
+        name + '｜単元別4択クイズ',
+        name +
+          'を' +
+          set.length +
+          '単元収録。' +
+          set
+            .slice(0, 3)
+            .map((u) => u.name)
+            .join('、') +
+          'など、授業の範囲に合わせて復習できます。',
+        [...trail, [gradeName(g), gradePath(g)]],
+        heading(name, '練習する単元を選ぼう') + sections(set)
+      );
+    }
+    for (const unit of units) {
+      const { grade, parts, questions, desc, title, name, typing } = unit;
+      const graded = grades.includes(grade);
+      const back = graded ? gradePath(grade) : path;
+      const picker = parts?.length
+        ? `<label class="range">範囲<select id="range"><option value="">時代全体（${unit.items.length}問）</option>${parts.map((p, i) => `<option value="${i + 1}">${i + 1}. ${escape(p)}（${unit.items.filter((it) => Number(it.part) === i + 1).length}問）</option>`).join('')}</select></label>`
+        : '';
+      const related = topics.filter(
+        (t) =>
+          t.subject === subject &&
+          chatIds.has(chatId(t)) &&
+          ((slug === 'history' && eras[t.era - 1] === unit.id) ||
+            (slug === 'grammar' &&
+              t.slug === 'eng-' + unit.id.split('/').at(-1)))
+      );
+      const explain = related.length
+        ? `<details class="explore"><summary>この範囲をチャットで学ぶ</summary>${related.map((t) => `<a href="/chat/${chatId(t)}/">${escape(t.title)}　›</a>`).join('')}</details>`
+        : '';
+      const body = `<div class="quiz-heading">${icon(slug, 42)}<h1>${escape(title)}の一問一答</h1></div>${picker}
+    <section id="setup" hidden>
+      <div class="greeting"><img src="/typing/art/noa-guide.webp" width="86" height="88" alt=""><span>4つの中から答えを選ぼう！</span></div>
+      <fieldset><legend>問題数</legend><div id="counts"></div></fieldset>
+      <fieldset><legend>出題順</legend><div><label><input type="radio" name="order" value="sequence" ${['tenno', 'souri'].includes(slug) ? 'checked' : ''}><span>順番どおり</span></label><label><input type="radio" name="order" value="random" ${['tenno', 'souri'].includes(slug) ? '' : 'checked'}><span>ランダム</span></label></div></fieldset>
+      <fieldset class="pace"><legend>解き方</legend><div><label><input type="radio" name="pace" value="continuous" checked><span>続けて問題を解く</span></label><label><input type="radio" name="pace" value="each"><span>一問ずつ答えを確認する</span></label></div></fieldset>
+      <button class="primary" id="begin">スタート　▶</button><button class="secondary" id="resume" hidden></button>
+    </section>
+    <div id="stage" hidden></div>
+    <div class="below"><a href="${back}">‹ 単元を選ぶ</a><button id="restart" hidden>設定に戻る</button><a href="${typing}">タイピングで練習</a></div>
+    <details id="bank"><summary>問題と答えの一覧（全${questions.length}問）</summary>${questions.join('\n')}</details>${explain}`;
+      publish(
+        unit.path,
+        title +
+          'の一問一答｜' +
+          subjects[subject] +
+          '・4択' +
+          questions.length +
+          '問',
+        desc,
+        [
+          ...trail,
+          ...(graded ? [[gradeName(grade), back]] : []),
+          [name, unit.path],
+        ],
+        body,
+        'play'
+      );
+    }
+  }
+  const cardsByTopic = topics.filter((t) => t.cards.length);
+  const grouped = ['geography', 'history', 'science']
+    .map(
+      (s) =>
+        '<h2>' +
+        subjects[s] +
+        '</h2><div class="lessons">' +
+        cardsByTopic
+          .filter((t) => t.subject === s)
+          .map((t) => tile(url(t) + '#cards', t.title, t.cards.length + '枚'))
+          .join('') +
+        '</div>'
+    )
+    .join('');
+  publish(
+    library,
+    '中学社会・理科の暗記カード｜単元別の一問一答',
+    '中学地理・歴史・理科の重要語句を暗記カードで復習。問題を読んで、答えをタップして確認できます。',
+    [['暗記カード', library]],
+    hero('社会・理科の暗記カード', 'タップして答えを確認しよう') + grouped
   );
 }

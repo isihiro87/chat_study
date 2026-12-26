@@ -618,16 +618,27 @@ function buildSubjectGrid(){
 const MIX_KEY='cleared-mix';
 // 全部の時代のカードを描いて、えらんだタブ以外はかくす。
 // 最初のHTMLに全単元へのリンクがそろうので、タブを押さない検索エンジンも各単元ページをたどれる。
+function previousTimings(st){
+  const timings={};
+  for(const entry of LS.get(HIST_KEY,[])){
+    if(!entry.subjectId || !entry.date || timings[entry.subjectId]) continue;
+    timings[entry.subjectId]=reviewTiming.record(null,entry.recalled,entry.cleared,entry.date);
+  }
+  for(const [id,era] of Object.entries(st.byEra||{})) if(era.timing) timings[id]=era.timing;
+  return timings;
+}
 function renderPeriod(g, st){
   clearSelection();
   const root=$('subjectGrid'); root.innerHTML='';
+  const timings=previousTimings(st);
   const recommended=nextUnitId(lastUnitId(),st);
   for(const group of groupsFor('period')){
     const box=document.createElement('div');
     box.className='period-group'; box.hidden=group.name!==g.name;
     root.appendChild(box);
-    for(const id of group.ids) renderEra(box, id, st, recommended);
+    for(const id of group.ids) renderEra(box, id, st, recommended, timings);
   }
+  reviewTiming.guide(root);
 }
 // 時代カードのリンク先（/typing/単元/）。Ctrl や中ボタンで押したときは、ふつうのリンクとして別タブで開く
 let _unitSlugs=null;
@@ -638,7 +649,7 @@ function unitHref(id){
 }
 const newTabClick=e=>e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0;
 // 1つの時代。小さい時代はすぐ開始、大きい時代は中の単元を開く
-function renderEra(root, id, st, recommended){
+function renderEra(root, id, st, recommended, timings){
   const s=SUBJECTS[id], parts=eraParts(id), pr=eraProgress(id, st), info=starInfo(id, st);
   // カードは本物のリンク（検索エンジンが単元ページをたどれるように）。ふつうに押したときはこれまでどおりその場で選ぶ
   const card=document.createElement('a');
@@ -648,7 +659,9 @@ function renderEra(root, id, st, recommended){
   card.innerHTML=treasureImg(info)+`<span class="era-tx"><span class="st-name">${esc(s.name)}${parts.length?'<span class="ex-caret" aria-hidden="true">▾</span>':''}</span>`
     + `<span class="st-bar"><span class="st-fill" style="width:${pr.pct}%"></span></span>`
     + `<span class="era-foot">${starsHtml(info.stars)}<span class="st-lv">${pr.cleared?'全問クリア':(pr.done+' / '+pr.total+'問')}</span></span></span>`;
-  if(id===eraOfUnit(recommended) && !pr.cleared) card.classList.add('suggested');
+  const first=reviewTiming.earliest([timings[id], ...parts.map(p=>timings[partKeyOf(id,p.idx)])]);
+  if(!first && id===eraOfUnit(recommended) && !pr.cleared) card.classList.add('suggested');
+  reviewTiming.mark(card,first,card.querySelector('.era-tx'));
   root.appendChild(card);
   if(!parts.length){ card.addEventListener('click', e=>{ if(newTabClick(e)) return; e.preventDefault(); chooseUnit(id,card); }); return; }
 
@@ -656,8 +669,9 @@ function renderEra(root, id, st, recommended){
   for(const part of parts){
     const b=document.createElement('button'); b.type='button'; b.className='part';
     b.innerHTML=`<span>${esc(part.title)}</span><span class="st-lv">${partCleared(id, part, st)?'✓ ':''}${part.count||(part.to-part.from)}問</span>`;
-    if(partKeyOf(id,part.idx)===recommended && !pr.cleared) b.classList.add('suggested');
+    if(!timings[partKeyOf(id,part.idx)] && partKeyOf(id,part.idx)===recommended && !pr.cleared) b.classList.add('suggested');
     b.addEventListener('click', ()=>chooseUnit(buildPartSubject(id,part),b));
+    reviewTiming.mark(b,timings[partKeyOf(id,part.idx)],b.firstElementChild);
     panel.appendChild(b);
   }
   const all=document.createElement('button'); all.type='button'; all.className='part part-all';
@@ -669,6 +683,7 @@ function renderEra(root, id, st, recommended){
     all.disabled=true; all.classList.add('is-locked');
     all.innerHTML=`<span>🔒 ${esc(s.name)}の全部から</span><span class="st-lv">パートを全部クリアで解放</span>`;
   }
+  if(pr.cleared) reviewTiming.mark(all,timings[id],all.firstElementChild);
   panel.appendChild(all);
   card.setAttribute('aria-expanded','false');
   card.addEventListener('click', e=>{
@@ -1312,6 +1327,7 @@ function recordSession(res){
   if(!res.weakDrill && res.subjectId!==MIX_KEY){
     const e = st.byEra[res.subjectId] || {name:res.eraName, plays:0, bestScore:0, bestAcc:0, totalCleared:0};
     e.name=res.eraName; e.plays++;
+    e.timing=reviewTiming.record(e.timing,res.recalled,res.cleared);
     e.bests=e.bests||{};
     const category=res.bestKey;
     e.bests[category]=Math.max(e.bests[category]||0,res.score);
@@ -1391,6 +1407,8 @@ async function syncPlayerToCloud(){
       updatedAt:new Date().toISOString(),
     };
     const fields={}; for(const k in doc) fields[k]=fbEnc(doc[k]);
+    if(!canRegisterName(doc.name))return;
+    if(doc.name===CREATOR_NAME){await writeCreatorDocument('players/'+pid, fields);return;}
     const url=fbBase()+'/players/'+encodeURIComponent(pid)+'?key='+RC.firebaseApiKey;
     const r=await fetch(url, {method:'PATCH', headers:Object.assign({'Content-Type':'application/json'}, await appCheckHeader()), body: JSON.stringify({fields})});
     if(!r.ok) throw new Error('HTTP '+r.status);
@@ -1479,7 +1497,7 @@ function saveNameModal(){
   const note=$('nameNote');
   if(!v){ $('nameInput').focus(); return; }
   // 予約語（管理人名）は、解除済み端末以外は使用不可（なりすまし防止）
-  if(isReservedName(v) && !isAdminUnlocked()){
+  if(!canRegisterName(v)){
     if(note){ note.style.display=''; note.textContent='この名前は使えません。べつの なまえを えらんでね。'; }
     $('nameInput').focus(); try{ $('nameInput').select(); }catch(e){}
     return;
@@ -1557,7 +1575,7 @@ function renderStreak(){
 let lastResult=null;
 $('submitScoreBtn').addEventListener('click', ()=>{
   if(!lastResult) return;
-  if(!getProfile()){ openNameModal(doSubmit); return; }
+  if(!getProfile() || !canRegisterName(playerName())){ openNameModal(doSubmit); return; }
   doSubmit();
 });
 function condLabel(mode, param){return mode===GAME_KEY?'60秒':rankingLabel(mode,param);}
@@ -1696,7 +1714,7 @@ async function loadBoard(){
     const admin=isAdminName(r.name);
     const cls='board-row'+(i<3?' top'+(i+1):'')+(r.name===me?' me':'')+(admin?' admin':'');
     return `<div class="${cls}"><span class="pos">${placeAt(rows,i)}</span>`
-      + `<span class="bn">${esc(r.name)}${admin?'<span class="admin-mark">👑管理人</span>':''}</span>`
+      + `<span class="bn">${admin?CREATOR_NAME+CREATOR_BADGE:esc(r.name)}</span>`
       + `<span class="bs">${scoreText(boardMode, r.score)}</span></div>`;
   }).join('');
 }
@@ -1735,6 +1753,7 @@ function updatePartSelect(){
   picker.hidden=!parts.length;
   $('partChoices').replaceChildren();
   if(!parts.length) return;
+  const timings=previousTimings(getStats());
   function choice(key,label,count,locked){
     const b=document.createElement('button');
     b.type='button';
@@ -1743,6 +1762,7 @@ function updatePartSelect(){
     b.innerHTML='<span>'+esc(label)+'</span><small>'+count+'問</small>';
     if(cfg.subjectId===key) $('partValue').textContent=label;
     b.onclick=()=>{ startGame(key); picker.querySelector('summary').focus({preventScroll:true}); };
+    reviewTiming.mark(b,timings[key],b.firstElementChild);
     $('partChoices').append(b);
   }
   const locked=allRangeLocked(id);

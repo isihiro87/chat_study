@@ -107,18 +107,9 @@ function initQuiz(custom = false) {
         ? record[i].choice
         : null
     );
-    const range = $('#qaRange');
     const indices = qs.map((_, i) => i);
-    const scope = () =>
-      range?.value
-        ? indices.filter((i) => qs[i].dataset.part === range.value)
-        : indices;
-    if (range) range.value = location.hash.match(/^#part-(\d+)$/)?.[1] || '';
-    let active = scope(),
-      one =
-        read('practice:one') ??
-        (location.pathname.startsWith('/practice/qa/') ||
-          matchMedia('(max-width:680px)').matches),
+    let active = indices,
+      one = read('practice:one') ?? matchMedia('(max-width:680px)').matches,
       pos = 0;
     const unanswered = active.findIndex((i) => answers[i] == null);
     if (unanswered >= 0) pos = unanswered;
@@ -202,9 +193,7 @@ function initQuiz(custom = false) {
         b.setAttribute('aria-pressed', j === choice);
       });
       q.querySelector('summary').textContent = !state
-        ? location.pathname.startsWith('/practice/qa/')
-          ? '答え'
-          : '答えと解説'
+        ? '答えと解説'
         : state === 'ok'
           ? '正解！'
           : '不正解　答えを確認しよう';
@@ -230,28 +219,6 @@ function initQuiz(custom = false) {
       if (one) pos = Math.max(0, first);
       show(true);
     };
-    if (range) {
-      const applyRange = () => {
-        active = scope();
-        pos = Math.max(
-          0,
-          active.findIndex((i) => answers[i] == null)
-        );
-        show();
-      };
-      range.onchange = () => {
-        history.replaceState(
-          null,
-          '',
-          location.pathname + (range.value ? '#part-' + range.value : '')
-        );
-        applyRange();
-      };
-      window.addEventListener('hashchange', () => {
-        range.value = location.hash.match(/^#part-(\d+)$/)?.[1] || '';
-        applyRange();
-      });
-    }
     $('#prev').onclick = () => {
       pos--;
       show(true);
@@ -275,11 +242,11 @@ function initQuiz(custom = false) {
     };
     $('#reset').onclick = () => {
       if (
-        scope().some((i) => answers[i] != null) &&
+        indices.some((i) => answers[i] != null) &&
         !confirm('この単元の解答を消して、最初から解きますか？')
       )
         return;
-      active = scope();
+      active = indices;
       pos = 0;
       active.forEach((i) => (answers[i] = null));
       active.forEach((i) => render(i, false));

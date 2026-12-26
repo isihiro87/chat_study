@@ -258,7 +258,7 @@ export function TopPage() {
             href="/practice/qa/"
             className="mt-3 flex items-center justify-between rounded-xl bg-teal-700 p-3 font-bold text-white hover:bg-teal-800"
           >
-            社会・理科の一問一答 <ChevronRight aria-hidden="true" />
+            地理・歴史・英語・理科の一問一答 <ChevronRight aria-hidden="true" />
           </a>
           <a
             href="/typing/top/"

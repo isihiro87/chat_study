@@ -191,7 +191,7 @@ if(!/^(localhost|127\\.0\\.0\\.1|\\[::1\\])$/.test(location.hostname)){gtag('js'
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/typing/drill.css?v=${CSS_V}">
-<link rel="stylesheet" href="/typing/selection.css?v=3">
+<link rel="stylesheet" href="/typing/selection.css?v=4">
 </head>
 <body class="subj-${nav}">
   <noscript><style>body:not([data-screen]) .lesson-preview{display:block}.list-tools,.preview-tip,.lesson-menu,#ready>:not(h1){display:none}</style><p>ゲームにはJavaScriptが必要です。学習用の一覧はそのまま読めます。</p></noscript>
@@ -311,7 +311,8 @@ ${['kokki', 'shuto'].includes(nav) ? '    <img class="ask-flag" id="askFlag" alt
 <script src="/typing/ranking.js?v=13"></script>
 <script src="/typing/device.js"></script>
 <script src="/typing/romaji.js"></script>
-<script src="/typing/drill.js?v=56"></script>
+<script src="/typing/review-timing.js?v=1"></script>
+<script src="/typing/drill.js?v=57"></script>
 <script defer src="/typing/recommend.js?v=1"></script>
 </body>
 </html>
@@ -929,7 +930,7 @@ if(!/^(localhost|127\\.0\\.0\\.1|\\[::1\\])$/.test(location.hostname)){gtag('js'
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/typing/drill.css?v=${CSS_V}">
-<link rel="stylesheet" href="/typing/selection.css?v=3">
+<link rel="stylesheet" href="/typing/selection.css?v=4">
 </head>
 <body class="subj-top">
 <header id="siteHeader"><nav aria-label="メインメニュー">
@@ -991,7 +992,7 @@ if(!/^(localhost|127\\.0\\.0\\.1|\\[::1\\])$/.test(location.hostname)){gtag('js'
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/typing/drill.css?v=${CSS_V}">
-<link rel="stylesheet" href="/typing/selection.css?v=3">
+<link rel="stylesheet" href="/typing/selection.css?v=4">
 </head>
 <body class="subj-top">
 <header id="siteHeader"><nav aria-label="メインメニュー">

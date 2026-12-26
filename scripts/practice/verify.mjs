@@ -27,29 +27,61 @@ for (const path of paths) {
   JSON.parse(html.match(/application\/ld\+json">(.+?)<\/script>/)[1]);
   for (const [, url] of html.matchAll(/(?:href|src)="(\/[^"]+)"/g))
     links.add(url);
+  if (path.startsWith('/practice/qa/')) {
+    const rows = [
+      ...html.matchAll(
+        /<article[^>]*data-index="(\d+)">.*?<ol>(.*?)<\/ol><details><summary>答え<\/summary><strong>(.*?)<\/strong>/gs
+      ),
+    ];
+    if (html.includes('id="bank"'))
+      assert.ok(
+        rows.length > 0 &&
+          rows.length === (html.match(/<article/g) || []).length,
+        path
+      );
+    if (rows.length) {
+      assert.match(html, /name="pace" value="continuous" checked/, path);
+      assert.match(html, /name="pace" value="each"/, path);
+    }
+    for (const [, index, list, answer] of rows) {
+      const options = [...list.matchAll(/<li>(.*?)<\/li>/gs)].map((m) => m[1]);
+      assert.equal(options.length, 4, path);
+      assert.equal(new Set(options).size, 4, path);
+      assert.equal(options[index], answer, path);
+      if (path.includes('/eitango/') && answer === 'has')
+        assert.deepEqual(
+          options.sort(),
+          ['had', 'has', 'have', 'having'],
+          path
+        );
+      if (path.includes('/shuto/') && answer === '東京')
+        assert.deepEqual(
+          options.sort(),
+          ['東京', '大阪', '北京', 'ソウル'].sort(),
+          path
+        );
+      if (path.includes('/kenchou/') && answer === '高松市')
+        assert.deepEqual(
+          options.sort(),
+          ['高松市', '香川市', '丸亀市', '坂出市'].sort(),
+          path
+        );
+      if (
+        path.includes('/rika/') &&
+        ['黄色', '緑色', '赤色', '青色'].includes(answer)
+      )
+        assert.ok(
+          options.every((o) => o.endsWith('色')),
+          path + ' ' + options
+        );
+
+      total++;
+    }
+  }
   for (const [, index, opts] of html.matchAll(
     /data-index="(\d+)">.*?<div class="opts">(.*?)<\/div>/gs
   )) {
     assert.ok(Number(index) < opts.match(/<button>/g).length, path);
-    if (path.startsWith('/practice/qa/')) {
-      const values = [
-        ...opts.matchAll(/<button><b>.<\/b> (.*?)<\/button>/gs),
-      ].map((m) => m[1]);
-      assert.equal(values.length, 4, path);
-      assert.equal(new Set(values).size, 4, path);
-      assert.ok(
-        html.includes(
-          '<div class="opts">' +
-            opts +
-            '</div><details><summary>答え</summary><strong>' +
-            '①②③④'[index] +
-            ' ' +
-            values[index] +
-            '</strong>'
-        ),
-        path
-      );
-    }
     total++;
   }
 }

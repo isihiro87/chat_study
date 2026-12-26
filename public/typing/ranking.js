@@ -50,49 +50,11 @@ function placeAt(rows,i) {
 const localGame=location.protocol==='file:' || ['localhost','127.0.0.1','[::1]'].includes(location.hostname);
 
 const RC = Object.assign({provider:'local', supabaseUrl:'', supabaseKey:'', table:'rankings',
-  firebaseProjectId:'', firebaseApiKey:'', collection:'rankings', adminNames:[],
-  appId:'', recaptchaSiteKey:'', adminUnlockHash:''}, window.RANKING_CONFIG||{});
+  firebaseProjectId:'', firebaseApiKey:'', collection:'rankings',
+  appId:'', recaptchaSiteKey:''}, window.RANKING_CONFIG||{});
 // 手元で確認するときは、本番のランキングや記録に送らない（端末内だけで動く）
 if(localGame) RC.provider='local';
 
-/* ---------- 管理人ロック解除（なりすまし防止） ----------
-   adminNames は「予約語」。一般ユーザーは設定できない（saveNameModalで弾く）。
-   管理人本人は ?admin=（コード）でアクセスすると、その端末で解除フラグが立つ。
-   平文コードはソースに無く、SHA-256 ハッシュで照合する。 */
-const ADMIN_UNLOCK_KEY='tq_admin_unlock_v1';
-function isAdminUnlocked(){ return LS.get(ADMIN_UNLOCK_KEY, 0)===1; }
-async function _sha256hex(s){
-  try{
-    const buf=await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
-    return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
-  }catch(e){ return ''; }
-}
-(async ()=>{
-  try{
-    const m=/[?&]admin=([^&]+)/.exec(location.search);
-    if(!m || !RC.adminUnlockHash) return;
-    const code=decodeURIComponent(m[1]);
-    const h=await _sha256hex(code);
-    if(h && h===String(RC.adminUnlockHash).toLowerCase()){
-      LS.set(ADMIN_UNLOCK_KEY, 1);
-      try{ alert('管理人モードをこの端末で有効にしました。予約名が使えます。'); }catch(e){}
-    }
-    // URL から admin パラメータを消す（コードが履歴/共有に残らないように）
-    try{ const u=new URL(location.href); u.searchParams.delete('admin'); history.replaceState(null,'',u.toString()); }catch(e){}
-  }catch(e){}
-})();
-// 名前が予約語（管理人名）か。未解除の端末では使用禁止にする。
-function isReservedName(name){
-  const list=Array.isArray(RC.adminNames)?RC.adminNames:[];
-  const n=(name||'').trim();
-  return n!=='' && list.some(a=>String(a).trim()===n);
-}
-// ランキングで「管理人」マークを付ける名前（ranking-config.js の adminNames で設定）
-function isAdminName(name){
-  const list=Array.isArray(RC.adminNames)?RC.adminNames:[];
-  const n=(name||'').trim();
-  return list.some(a=>String(a).trim()===n && n!=='');
-}
 const onlineReady =
   (RC.provider==='supabase' && !!RC.supabaseUrl && !!RC.supabaseKey) ||
   (RC.provider==='firebase' && !!RC.firebaseProjectId && !!RC.firebaseApiKey);
@@ -130,6 +92,56 @@ const LS = {
   set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} },
 };
 const PROFILE_KEY='tq_profile_v1', STATS_KEY='tq_stats_v1', HIST_KEY='tq_history_v1', LBOARD_KEY='tq_localboard_v1', CFG_KEY='tq_cfg_v1', PID_KEY='tq_pid_v1', SETTINGS_OPEN_KEY='tq_settings_open_v1';
+// The creator token is separate from profile backups and never goes into a public row.
+const CREATOR_KEY='tq_creator_v1';
+const CREATOR_NAME='いっしー';
+const CREATOR_DIGEST='591977396fbdf30d483ab184756041537ade93f3c506020a3512f5c003541569';
+const CREATOR_BADGE='<span class="creator-mark">作成者</span>';
+let creatorReady=false;
+function isAdminUnlocked(){return creatorReady;}
+function isReservedName(name){
+  const n=String(name||'').normalize('NFKC').toLowerCase().replace(/[\s\p{Cf}\p{Mn}]/gu,'');
+  return /いっしー|ishimotty|isimotthy|作成者|管理人/.test(n);
+}
+function isAdminName(name){
+  return name===CREATOR_NAME || name==='いっしー【管理人】';
+}
+function canRegisterName(name){
+  return !isReservedName(name) || (name===CREATOR_NAME && isAdminUnlocked());
+}
+window.addEventListener('hashchange',()=>{if(location.hash==='#creator')location.reload();});
+const creatorInit=(async()=>{
+  const activate=location.hash==='#creator';
+  if(activate) history.replaceState(null,'',location.pathname+location.search);
+  const supplied=activate && prompt('作成者専用コードを入力してください。')?.trim();
+  const token=supplied || LS.get(CREATOR_KEY,'');
+  if(!token) return;
+  const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token));
+  const hex=Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('');
+  if(hex!==CREATOR_DIGEST){if(supplied)alert('作成者コードが違います。');return;}
+  if(supplied) LS.set(CREATOR_KEY,token);
+  creatorReady=LS.get(CREATOR_KEY,'')===token;
+  if(supplied && creatorReady){setProfile(CREATOR_NAME);location.reload();}
+})().catch(()=>{});
+
+// Only the private proof receives the token. Rules require the same atomic write
+// and server timestamp for any creator profile or ranking change.
+async function writeCreatorDocument(path,fields){
+  await creatorInit;
+  if(!creatorReady)throw Error('作成者の認証が必要です。');
+  const base=fbBase().split('/v1/')[1]+'/';
+  const writes=[
+    {update:{name:base+'creatorPrivate/proof',fields:{token:{stringValue:LS.get(CREATOR_KEY,'')}}},
+      updateTransforms:[{fieldPath:'at',setToServerValue:'REQUEST_TIME'}]},
+    {update:{name:base+path,fields}}
+  ];
+  const response=await fetch(fbBase()+':commit?key='+RC.firebaseApiKey,{
+    method:'POST',headers:{'Content-Type':'application/json',...await appCheckHeader()},
+    body:JSON.stringify({writes})
+  });
+  if(!response.ok)throw Error('作成者の記録を保存できませんでした。');
+}
+
 const WEAK_KEY='__weak';
 
 // 端末ごとの匿名ID（クラウド保存のキー。あとから「引き継ぎ」を足すときの土台）
@@ -150,6 +162,7 @@ function getProfile(){ return LS.get(PROFILE_KEY, null); }
 function setProfile(name){
   const old=getProfile();
   name=cleanName(name);
+  if(!canRegisterName(name)) return null;
   const p={ name, createdAt: (old&&old.createdAt) || new Date().toISOString() };
   LS.set(PROFILE_KEY, p); return p;
 }
@@ -226,6 +239,7 @@ async function fbInsert(entry){
     created_at:{timestampValue: new Date().toISOString()},
   };
   // 固定IDに PATCH（upsert）＝同じ人の同じカテゴリは1件のまま上書き更新
+  if(entry.name===CREATOR_NAME)return writeCreatorDocument(RC.collection+'/'+rankDocId(entry),fields);
   const url=fbBase()+'/'+RC.collection+'/'+encodeURIComponent(rankDocId(entry))+'?key='+RC.firebaseApiKey;
   const r=await fetch(url, {
     method:'PATCH', headers:Object.assign({'Content-Type':'application/json'}, await appCheckHeader()), body: JSON.stringify({fields})
@@ -266,6 +280,7 @@ const SUBMITTED_BEST_KEY='tq_submitted_best_v1';
 function catKeyOf(e){ return `${e.subjectId||''}__${e.mode||''}__${e.param||0}`; }
 function submittedBestMap(){ return LS.get(SUBMITTED_BEST_KEY, {}); }
 async function submitScore(entry){
+  await creatorInit;
   const v=validateRankEntry(entry);
   if(!v.ok) return {ok:false, online:false, error:v.reason};
   entry.name=cleanName(entry.name);
@@ -284,7 +299,7 @@ async function submitScore(entry){
       pb[ck]=Math.max(pb[ck]||0, entry.score|0); LS.set(SUBMITTED_BEST_KEY, pb);
       bustBoardCache();        // 登録直後は再取得して自分のスコアを反映
       return {ok:true, online:true};
-    }catch(e){ saveLocalBoard(entry); return {ok:true, online:false, error:String(e)}; }
+    }catch(e){ if(entry.name===CREATOR_NAME)return {ok:false,online:false,error:'作成者の登録に失敗しました。認証と通信状況を確認してください。'}; saveLocalBoard(entry); return {ok:true, online:false, error:String(e)}; }
   }
   saveLocalBoard(entry);
   return {ok:true, online:false};
@@ -294,6 +309,7 @@ function validateRankEntry(entry){
   const last=LS.get('tq_last_submit_at', 0);
   if(last && now-last<8000) return {ok:false, reason:'連続投稿は少し待ってください。'};
   if(!entry || !cleanName(entry.name)) return {ok:false, reason:'名前を入力してください。'};
+  if(!canRegisterName(cleanName(entry.name)))return {ok:false,reason:'この名前は予約されています。別の名前を選んでください。'};
   if(!Number.isFinite(entry.score) || entry.score<0 || entry.score>200000) return {ok:false, reason:'スコア値が不正です。'};
   if(!Number.isFinite(entry.acc) || entry.acc<0 || entry.acc>100) return {ok:false, reason:'正確率が不正です。'};
   if(!Number.isFinite(entry.kpm) || entry.kpm<0 || entry.kpm>1200) return {ok:false, reason:'KEYS/分が不正です。'};
@@ -421,13 +437,13 @@ function showPracticeBoard(anchor, course, mode, count, score, years = null, for
     anchor.before(panel);
   }
   const rows = practiceRivals(course, mode, count, years, title);
-  rows.unshift({name:'あなた', score, me:true});
+  rows.unshift({name:creatorReady && playerName()===CREATOR_NAME ? CREATOR_NAME+CREATOR_BADGE : 'あなた', score, me:true});
   rows.sort((a,b) => b.score-a.score);
   const pos = rows.findIndex(r=>r.me);
   const target = rows[pos-1];
   const goal = !target ? 'トップ達成！' : years ? '次の目標は'+format(target.score) : 'あと'+(target.score-score+1)+'点で上の記録を突破';
   panel.open = true;
-  panel.innerHTML = '<summary>練習ランキング　'+(pos+1)+'位 / '+rows.length+'人 <small>シミュレーション</small></summary>'
+  panel.innerHTML = '<summary>練習ランキング　'+(pos+1)+'位 / '+rows.length+'人</summary>'
     + '<p>'+goal+'</p>';
   const renderRows = expanded => {
     panel.querySelectorAll('div,button').forEach(el=>el.remove());

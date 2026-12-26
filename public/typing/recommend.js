@@ -23,7 +23,7 @@
       to = '';
     else if (!path) to = 'history';
     else if (/^eitango\/chu[123]$/.test(path) && !window.qaSet)
-      to = 'eitango#' + path.split('/')[1];
+      to = path;
     else if (!document.getElementById('drillData')) to = 'history/' + path;
     else if (window.qaSet) to += '/' + window.qaSet;
     const part = new URLSearchParams(location.search).get('part');

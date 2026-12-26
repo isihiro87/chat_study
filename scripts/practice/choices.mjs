@@ -1,3 +1,6 @@
+import { distractors, questionFor, relatedTerms } from './distractors.mjs';
+import { seatQuiz, capitalWrong } from './geo-options.mjs';
+import { PREFS } from '../lib/prefectures.mjs';
 import fs from 'node:fs';
 import { chart, graphItems } from '../lib/typing-graphs.mjs';
 
@@ -79,6 +82,7 @@ function drills(slug) {
         id,
         name,
         items,
+        field: set.field,
         grade: c.grade || (set.grade ? 'chu' + set.grade : ''),
         typing: set.path || '/typing/' + slug + '/',
         pool: c.items,
@@ -101,32 +105,12 @@ const groups = [
   ['rika', '中学理科', 'science'],
   ['genso', '元素記号', 'science'],
 ];
-function kind(item, slug) {
-  if (slug === 'graph') {
-    if (item.id.startsWith('graph-trade'))
-      return item.ask.includes('品目') ? '品目' : '国';
-    return item.id.split('-')[1];
-  }
-  if (slug === 'eitango') {
-    if (item.term.includes(' ')) return '連語';
-    if (/(する|いる|れる|せる|む|つ|ぶ|う|く|す|る)(、|$)/.test(item.ask))
-      return '動詞';
-    if (/(い|な|の)(、|$)/.test(item.ask)) return '形容詞';
-  }
-  if (slug === 'grammar') return item.term.slice(-1);
-  if (slug === 'history' || slug === 'rika') {
-    if (/誰|だれ|人物|人名/.test(item.ask)) return '人';
-    if (/^[\d.]+/.test(item.term)) return '数';
-    if (/^[ァ-ヶー]+$/.test(item.term)) return 'カタカナ';
-    return (
-      item.term.match(
-        /(条約|法|時代|戦争|の乱|幕府|文化|制度|運動|事件|宗|岩|線|波|層|力|器|気体|細胞|反応|電池|前線|星|イオン)$/
-      )?.[1] || ''
-    );
-  }
-  return '';
+function graphCategory(item) {
+  if (item.id.startsWith('graph-trade'))
+    return item.ask.includes('品目') ? '品目' : '国';
+  return item.id.split('-')[1];
 }
-export function buildChoices({ page, topics, esc, names }) {
+export function buildChoices({ topics, esc }) {
   fs.mkdirSync('dist' + root + 'maps', { recursive: true });
   const stock = new Map();
   for (const t of topics)
@@ -142,35 +126,21 @@ export function buildChoices({ page, topics, esc, names }) {
         );
       }
     }
-  const links = {};
+  const catalog = [];
   let total = 0,
     reused = 0;
   for (const [slug, label, subject] of groups) {
     const home = root + slug + '/';
     const units = slug === 'history' ? historyUnits() : drills(slug);
     const pool = unique(units.flatMap((u) => u.items));
-    const gradeLinks = unique(
-      units.map((u) => u.grade).filter((g) => /^chu[123]$/.test(g))
-    )
-      .map((g) => '<a href="#' + g + '">中' + g.at(-1) + ' ↓</a>')
-      .join('');
-    const seenGrades = new Set();
+
     const pictures = new Map();
-    const byKind = new Map();
+
     const answers = new Map();
-    const synonyms = new Map();
     for (const it of pool) {
-      const k = kind(it, slug);
-      if (!byKind.has(k)) byKind.set(k, []);
-      byKind.get(k).push(it);
       const q = norm(it.ask);
       if (!answers.has(q)) answers.set(q, new Set());
       answers.get(q).add(norm(it.term));
-      if (slug === 'eitango')
-        for (const meaning of it.ask.split(/[、，]/).map(norm)) {
-          if (!synonyms.has(meaning)) synonyms.set(meaning, new Set());
-          synonyms.get(meaning).add(norm(it.term));
-        }
       if (it.map) pictures.set(it.id, mapImage(it));
       if (slug === 'kokki')
         pictures.set(
@@ -179,7 +149,7 @@ export function buildChoices({ page, topics, esc, names }) {
         );
       if (slug === 'graph') pictures.set(it.id, chart(graphById.get(it.id)));
     }
-    const rows = [];
+
     for (const unit of units) {
       const path = home + unit.id + '/';
       const title =
@@ -188,13 +158,18 @@ export function buildChoices({ page, topics, esc, names }) {
           : label + '・' + unit.name;
       const size = unit.items.length;
       const questions = unit.items.map((it, i) => {
-        const answer = it.term;
-        const q =
-          slug === 'genso'
+        const seat =
+          slug === 'kenchou'
+            ? seatQuiz(PREFS[Number(it.id.slice(1)) - 1][0])
+            : null;
+        const answer = seat?.answer || it.term;
+        const q = seat
+          ? seat.question
+          : slug === 'genso'
             ? it.ask + 'の元素記号は？'
             : subject === 'english'
               ? '「' +
-                it.ask +
+                questionFor(it, slug) +
                 '」' +
                 (it.note ? '（' + it.note + '）' : '') +
                 'に合う' +
@@ -202,17 +177,22 @@ export function buildChoices({ page, topics, esc, names }) {
                 'は？'
               : ['souri', 'tenno'].includes(slug)
                 ? it.ask + 'は誰？'
-                : it.ask;
+                : questionFor(it, slug);
         const seed = path + i + q;
         const correct = norm(answer);
         const forbidden = pictures.has(it.id)
           ? new Set([correct])
           : new Set(answers.get(norm(it.ask)));
-        if (slug === 'eitango')
-          for (const meaning of it.ask.split(/[、，]/).map(norm)) {
-            for (const word of synonyms.get(meaning)) forbidden.add(word);
-          }
-        const choices = [answer];
+        const curated =
+          seat?.wrong ||
+          distractors(it, slug, pool) ||
+          (slug === 'shuto' ? capitalWrong(it, pool) : null);
+        if (
+          curated &&
+          (curated.length !== 3 || new Set([answer, ...curated]).size !== 4)
+        )
+          throw Error('選択肢 ' + q);
+        const choices = [answer, ...(curated || [])];
         const add = (value) => {
           const key = norm(value);
           if (
@@ -227,13 +207,18 @@ export function buildChoices({ page, topics, esc, names }) {
         };
         if (['history', 'rika'].includes(slug)) {
           const options = stock.get(subject + ':' + correct);
-          if (options) {
+          if (!curated && options) {
             options.forEach(add);
             if (choices.length === 4) reused++;
           }
         }
-        const category = kind(it, slug);
-        if (slug === 'graph') {
+        if (['history', 'rika'].includes(slug)) {
+          relatedTerms(slug, answer).forEach(add);
+          if (choices.length < 4)
+            throw Error('選択肢不足 ' + slug + ' ' + q + ' ' + answer);
+        }
+        if (slug === 'graph' && !curated) {
+          const category = graphCategory(it);
           const extras = {
             国: [
               'ドイツ',
@@ -275,25 +260,25 @@ export function buildChoices({ page, topics, esc, names }) {
             for (let j = 0; j < extras.length; j++)
               add(extras[(j + start) % extras.length]);
           }
-        }
-        for (const source of [
-          unit.items.filter((o) => kind(o, slug) === category),
-          byKind.get(category),
-          unit.items,
-          unit.pool || pool,
-        ]) {
-          if (choices.length === 4) break;
-          const start = hash(seed + source.length) % source.length;
+          const source = pool.filter((o) => graphCategory(o) === category);
+          const offset = hash(seed) % source.length;
           for (let j = 0; j < source.length && choices.length < 4; j++)
-            add(source[(start + j) % source.length].term);
+            add(source[(offset + j) % source.length].term);
         }
         if (choices.length !== 4) throw Error(path + ': ' + q + ' ' + choices);
         // Mix high and low bits so nearby questions do not share a pattern.
+        // 県名＋市・国内都市の位置も固定しない。
+        if (curated)
+          for (let j = 3; j > 1; j--) {
+            const swap = 1 + (hash(seed + '-' + j) % j);
+            [choices[j], choices[swap]] = [choices[swap], choices[j]];
+          }
         const pos = (hash(seed + answer) >>> 14) % 4;
         [choices[pos], choices[0]] = [choices[0], choices[pos]];
         total++;
-        const note =
-          it.note && it.note !== answer && subject !== 'english'
+        const note = seat
+          ? esc(seat.note)
+          : it.note && it.note !== answer && subject !== 'english'
             ? '（' + esc(it.note) + '）'
             : '';
         // A single region at 100% cannot identify a crop on its own.
@@ -303,7 +288,7 @@ export function buildChoices({ page, topics, esc, names }) {
           ? '<p>ヒント　' + esc(it.note) + '</p>'
           : '';
         const pic = (pictures.get(it.id) || '') + clue;
-        return `<section class="q"${it.part ? ` data-part="${it.part}"` : ''} data-index="${pos}"><h3><b>問 ${i + 1}　</b>${esc(q)}</h3>${pic}<div class="opts">${choices.map((v, j) => '<button><b>' + '①②③④'[j] + '</b> ' + esc(v) + '</button>').join('')}</div><details><summary>答え</summary><strong>${'①②③④'[pos]} ${esc(answer)}</strong>${note}</details></section>`;
+        return `<article${it.part ? ` data-part="${it.part}"` : ''} data-index="${pos}"><h2>${esc(q)}</h2>${pic}<ol>${choices.map((v) => '<li>' + esc(v) + '</li>').join('')}</ol><details><summary>答え</summary><strong>${esc(answer)}</strong><span>${note}</span></details></article>`;
       });
       const desc =
         title +
@@ -314,70 +299,10 @@ export function buildChoices({ page, topics, esc, names }) {
           ? '資料を見て答えを選びましょう。'
           : '「' + unit.items[0].ask + '」などを出題。') +
         'スマホで1問ずつ解き、間違えた問題だけ復習できます。';
-      const name = title + 'の一問一答';
-      const picker = unit.parts?.length
-        ? `<label class="qa-range">範囲を選ぶ<select id="qaRange"><option value="">時代全体（${size}問）</option>${unit.parts.map((part, i) => `<option value="${i + 1}">${i + 1}. ${esc(part)}（${unit.items.filter((it) => Number(it.part) === i + 1).length}問）</option>`).join('')}</select></label>`
-        : '';
-      const crumb = [
-        ['/', 'ホーム'],
-        [root, '一問一答'],
-        [home, label],
-        [path, unit.name],
-      ];
-      page(
-        path,
-        name + '｜' + names[subject] + '・4択' + size + '問',
-        desc,
-        `<h1>${esc(name)}</h1><p class="lead">全${size}問。4つの中から答えを選ぼう。</p>${picker}
-        <div class="studybar" id="questions"><h2 id="quiz">4択クイズ</h2><button id="mode" aria-pressed="false">1問ずつ解く</button></div>
-        <div class="score"><output aria-live="polite"></output><button id="retry" disabled>間違いを解き直す</button><button id="reset">最初から</button></div>
-        ${questions.join('\n')}
-        <div id="step" hidden><button id="prev">前の問題</button><span></span><button id="next">次の問題</button></div><div id="done" hidden></div>
-        <div class="actions"><a href="${home}">${label}の単元一覧</a><a href="${unit.typing}">タイピングで練習</a></div>`,
-        subject,
-        { title: name, cards: unit.items },
-        crumb
-      );
-      if (/^chu[123]$/.test(unit.grade) && !seenGrades.has(unit.grade)) {
-        seenGrades.add(unit.grade);
-        rows.push(
-          '<h2 id="' + unit.grade + '">中' + unit.grade.at(-1) + '</h2>'
-        );
-      }
-      rows.push(
-        `<a class="row ${subject}" href="${path}"><strong>${esc(unit.name)}</strong><span>${size}問　›</span></a>`
-      );
+      Object.assign(unit, { path, title, questions, desc });
     }
-    (links[subject] ??= []).push(
-      `<a class="row ${subject}" href="${home}"><strong>${label}の一問一答</strong><span>${units.length}単元　›</span></a>`
-    );
-    page(
-      home,
-      label + 'の一問一答｜単元別4択クイズ',
-      label +
-        'の一問一答を' +
-        units.length +
-        'の範囲から選んで無料で練習。' +
-        units
-          .slice(0, 3)
-          .map((u) => u.name)
-          .join('、') +
-        'などを収録。',
-      `<h1>${label}の一問一答</h1><p>練習する範囲を選んで、4択クイズに挑戦しよう。</p><div class="shortcuts">${gradeLinks}</div><div class="rows">${rows.join('')}</div>`,
-      subject,
-      null,
-      [
-        ['/', 'ホーム'],
-        [root, '一問一答'],
-        [home, label],
-      ]
-    );
+    catalog.push({ slug, label, subject, path: home, units });
   }
   console.log('4択出題数', total, '既存の選択肢を利用', reused);
-  return Object.entries(links)
-    .map(
-      ([s, rows]) =>
-        '<h3>' + names[s] + '</h3><div class="rows">' + rows.join('') + '</div>'
-    )
-    .join('');
+  return catalog;
 }

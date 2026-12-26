@@ -31,11 +31,37 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
+    // No public reads or deletes. The private token is never part of a ranking.
+    function reserved(name) {
+      return name.lower().replace('[[:space:]　​‌‍﻿]', '').matches('.*(いっしー|[iｉ][sｓ][hｈ][iｉ][mｍ][oｏ][tｔ][tｔ][yｙ]|[iｉ][sｓ][iｉ][mｍ][oｏ][tｔ][tｔ][hｈ][yｙ]|作成者|管理人).*');
+    }
+    function creatorWrite() {
+      let proof = getAfter(/databases/$(database)/documents/creatorPrivate/proof).data;
+      return proof.at == request.time &&
+        (!exists(/databases/$(database)/documents/creatorPrivate/proof) ||
+          get(/databases/$(database)/documents/creatorPrivate/proof).data.at != proof.at) &&
+        hashing.sha256(proof.token).toHexString().lower() == '591977396fbdf30d483ab184756041537ade93f3c506020a3512f5c003541569';
+    }
+    match /creatorPrivate/proof {
+      allow create, update: if request.resource.data.keys().hasOnly(['at','token'])
+        && request.resource.data.at == request.time
+        && request.resource.data.token is string
+        && request.resource.data.token.size() == 64
+        && creatorWrite();
+    }
+    function validName(name) {
+      return !reserved(name) || (name == 'いっしー' && creatorWrite());
+    }
+    function mayReplace() {
+      return !reserved(resource.data.name) || creatorWrite();
+    }
+
     // rankings の1件が、クライアント(fbInsert)が書く想定スキーマに厳密一致するか検証。
     function isValidRanking(d) {
       return d.keys().hasOnly(['name','score','subjectId','era','mode','param','acc','kpm','rank','created_at'])
           && d.keys().hasAll(['name','score','subjectId','era','mode','param','acc','kpm','rank','created_at'])
           && d.name is string       && d.name.size() > 0 && d.name.size() <= 32
+          && validName(d.name)
           && d.subjectId is string  && d.subjectId.size() <= 64
           && d.era is string        && d.era.size() <= 64
           && d.mode is string       && d.mode.size() <= 32
@@ -53,7 +79,8 @@ service cloud.firestore {
       return d.keys().hasOnly(['playerId','name','profile','stats','history','updatedAt'])
           && d.playerId is string  && d.playerId.size() > 0 && d.playerId.size() <= 64
           && d.name is string      && d.name.size() <= 32
-          && d.profile is map
+          && validName(d.name)
+          && d.profile is map && d.profile.get('name', d.name) == d.name
           && d.stats   is map
           && d.history is list     && d.history.size() <= 100
           && d.updatedAt is string && d.updatedAt.size() <= 40;
@@ -67,7 +94,7 @@ service cloud.firestore {
       allow read: if true;          // リーダーボード表示に必要
       allow delete: if false;
       allow create: if isValidRanking(request.resource.data);
-      allow update: if isValidRanking(request.resource.data)
+      allow update: if isValidRanking(request.resource.data) && mayReplace()
                     && request.resource.data.score >= resource.data.score;
     }
 
@@ -75,7 +102,8 @@ service cloud.firestore {
     match /players/{pid} {
       allow read: if false;         // アプリは読み戻さない → 列挙・盗み見を禁止
       allow delete: if false;
-      allow create, update: if isValidPlayer(request.resource.data);
+      allow create: if isValidPlayer(request.resource.data);
+      allow update: if isValidPlayer(request.resource.data) && mayReplace();
     }
 
     // ---- 分析用セッションログ（1プレイ1件・追記専用・read不可） ----
