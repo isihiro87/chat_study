@@ -113,7 +113,7 @@
   padding: 13px 0;
   cursor: pointer;
 }
-.unit-mix footer button + button {
+.unit-mix footer button.quiz {
   background: #047a75;
 }
 .unit-mix footer button:disabled {

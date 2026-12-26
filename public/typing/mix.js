@@ -122,7 +122,7 @@ window.studyMix = (() => {
     dialog.className = 'unit-mix';
     dialog.setAttribute('aria-label', 'クリアした単元をまとめて復習');
     dialog.innerHTML =
-      '<form method="dialog"><button aria-label="閉じる">×</button><strong>まとめて復習</strong></form><p>全問正解した単元から、2つ以上選ぼう。<br>正解はタイピングと一問一答で積み上がります。</p><div class="mix-items"></div><footer><b aria-live="polite"></b><div><button disabled>タイピング</button><button disabled>一問一答</button></div></footer>';
+      '<form method="dialog"><button aria-label="閉じる">×</button><strong>まとめて復習</strong></form><p>全問正解した単元から、2つ以上選ぼう。<br>正解はタイピングと一問一答で積み上がります。</p><div class="mix-items"></div><footer><b aria-live="polite"></b><div><button disabled></button></div></footer>';
     const list = dialog.querySelector('.mix-items');
     if (options.length < 2)
       list.textContent =
@@ -139,15 +139,17 @@ window.studyMix = (() => {
       list.append(label);
       return input;
     });
-    const [type, quiz] = dialog.querySelectorAll('footer button');
+    const start = dialog.querySelector('footer button');
+    start.textContent = qa ? '一問一答で復習' : 'タイピングで復習';
+    start.classList.toggle('quiz', qa);
+    const destination = qa ? quizLink : typingLink;
     function update() {
       const selected = options.filter((_, i) => checks[i].checked);
       const count = new Set(selected.flatMap((s) => s.ids)).size;
       dialog.querySelector('footer b').textContent =
         selected.length + '単元を選択 ・ 全' + count + '問';
-      type.disabled = quiz.disabled = selected.length < 2;
-      type.onclick = () => location.assign(typingLink(selected));
-      quiz.onclick = () => location.assign(quizLink(selected));
+      start.disabled = selected.length < 2;
+      start.onclick = () => location.assign(destination(selected));
     }
     dialog.addEventListener('change', update);
     update();
@@ -155,14 +157,15 @@ window.studyMix = (() => {
     document.body.append(dialog);
     dialog.showModal();
   }
-  function button(target) {
+  function button(target, before = false) {
     if (!target) return;
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'mix-open';
     b.textContent = 'クリアした単元をまとめて復習';
     b.onclick = picker;
-    target.before(b);
+    if (before) target.before(b);
+    else target.parentElement.append(b);
   }
   async function quizBank(bank) {
     const selected = await selection();
@@ -202,7 +205,7 @@ window.studyMix = (() => {
       'まとめて復習（' + selected.length + '単元）';
     const links = document.querySelectorAll('.below a');
     links[0].href = qaPath;
-    links[links.length - 1].href = typingLink(selected);
+    document.querySelector('.below a[href^="/typing/"]')?.remove();
     const names = document.createElement('p');
     names.className = 'mix-label';
     names.textContent = selected.map((s) => s.name).join(' ／ ');
@@ -210,14 +213,16 @@ window.studyMix = (() => {
   }
   const enabled = slug && !['tenno', 'souri'].includes(slug);
   if (enabled) {
-    if (qa)
+    if (qa && document.querySelector('#bank'))
+      button(document.querySelector('#bank'), true);
+    else if (qa)
       button(
         document.querySelector(
           '.caption + .grades,.caption + .lessons,.caption + h2,#setup'
         )
       );
     else if (historyGame) {
-      button(document.querySelector('#subjectGrid'));
+      button(document.querySelector('#helpPanel'), true);
       button(document.querySelector('#partPicker'));
     } else button(document.querySelector('#setGrid'));
   }
@@ -226,8 +231,6 @@ window.studyMix = (() => {
       try {
         const selected = await selection();
         window.startTypingMix(selected, query(selected));
-        window.qaMixLink = quizLink(selected);
-        window.updateQuizLink?.();
       } catch {
         error();
         location.replace(typingPath);
