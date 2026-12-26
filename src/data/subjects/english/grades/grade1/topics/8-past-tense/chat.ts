@@ -86,14 +86,16 @@ export const pastTenseChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '「They (　　) happy yesterday.（彼らは昨日うれしかったです。）」\nの (　　) に入るのは？',
+      question:
+        '「They (　　) happy yesterday.（彼らは昨日うれしかったです。）」\nの (　　) に入るのは？',
       options: [
         { letter: 'A', text: 'are', correct: false },
         { letter: 'B', text: 'was', correct: false },
         { letter: 'C', text: 'is', correct: false },
         { letter: 'D', text: 'were', correct: true },
       ],
-      explanation: 'They は2人<ruby>以上<rt>いじょう</rt></ruby>だから are → <strong>were</strong> にかわるよ。',
+      explanation:
+        'They は2人<ruby>以上<rt>いじょう</rt></ruby>だから are → <strong>were</strong> にかわるよ。',
     },
     {
       type: 'date',
@@ -147,14 +149,16 @@ export const pastTenseChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '「I (　　) tennis yesterday.（私は昨日テニスをしました。）」\nの (　　) に入るのは？',
+      question:
+        '「I (　　) tennis yesterday.（私は昨日テニスをしました。）」\nの (　　) に入るのは？',
       options: [
         { letter: 'A', text: 'play', correct: false },
         { letter: 'B', text: 'plays', correct: false },
         { letter: 'C', text: 'played', correct: true },
         { letter: 'D', text: 'playing', correct: false },
       ],
-      explanation: '<ruby>昨日<rt>きのう</rt></ruby>のことだから<ruby>過去形<rt>かこけい</rt></ruby>にするよ。play + ed = <strong>played</strong>',
+      explanation:
+        '<ruby>昨日<rt>きのう</rt></ruby>のことだから<ruby>過去形<rt>かこけい</rt></ruby>にするよ。play + ed = <strong>played</strong>',
     },
     {
       type: 'date',
@@ -169,7 +173,7 @@ export const pastTenseChat: HistoryChat = {
       side: 'left',
       characterId: 'teacher',
       expression: 'explaining',
-      text: 'まず「〜しなかった」「〜しましたか？」の<ruby>例文<rt>れいぶん</rt></ruby>！<br/><br/><strong>I didn\'t play tennis.</strong>（<ruby>私<rt>わたし</rt></ruby>はテニスをしませんでした。）<br/><strong>Did you play tennis?</strong>（あなたはテニスをしましたか？）<br/><br/><ruby>現在<rt>げんざい</rt></ruby>の don\'t / Do が didn\'t / Did にかわっただけ！<ruby>動詞<rt>どうし</rt></ruby>はもとの形にもどるよ。',
+      text: "まず「〜しなかった」「〜しましたか？」の<ruby>例文<rt>れいぶん</rt></ruby>！<br/><br/><strong>I didn't play tennis.</strong>（<ruby>私<rt>わたし</rt></ruby>はテニスをしませんでした。）<br/><strong>Did you play tennis?</strong>（あなたはテニスをしましたか？）<br/><br/><ruby>現在<rt>げんざい</rt></ruby>の don't / Do が didn't / Did にかわっただけ！<ruby>動詞<rt>どうし</rt></ruby>はもとの形にもどるよ。",
       speakable: ["I didn't play tennis.", 'Did you play tennis?'],
     },
     {
@@ -200,14 +204,25 @@ export const pastTenseChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '「I was (　　) TV at 9 last night.（私は昨夜9時にテレビを見ていました。）」\nの (　　) に入るのは？',
+      question:
+        '「I was (　　) TV at 9 last night.（私は昨夜9時にテレビを見ていました。）」\nの (　　) に入るのは？',
       options: [
         { letter: 'A', text: 'watch', correct: false },
         { letter: 'B', text: 'watching', correct: true },
         { letter: 'C', text: 'watched', correct: false },
         { letter: 'D', text: 'watches', correct: false },
       ],
-      explanation: 'was + ing で<ruby>過去進行形<rt>かこしんこうけい</rt></ruby>（〜していた）だよ。was <strong>watching</strong>',
+      explanation:
+        'was + ing で<ruby>過去進行形<rt>かこしんこうけい</rt></ruby>（〜していた）だよ。was <strong>watching</strong>',
+    },
+    {
+      type: 'comparison',
+      title: '昨日のことを伝えよう',
+      rows: [
+        ['行動', 'I played tennis yesterday.'],
+        ['質問', 'Did you play tennis yesterday?'],
+        ['そのときの動作', 'I was playing tennis at three.'],
+      ],
     },
     {
       type: 'end',

@@ -142,6 +142,15 @@ export const postOpeningChat: HistoryChat = {
         '<strong>正解はC「<ruby>横浜<rp>(</rp><rt>よこはま</rt><rp>)</rp></ruby>」</strong>です。イギリスを相手に<ruby>生糸<rp>(</rp><rt>きいと</rt><rp>)</rp></ruby>などを<ruby>輸出<rp>(</rp><rt>ゆしゅつ</rt><rp>)</rp></ruby>する最大の<ruby>貿易港<rp>(</rp><rt>ぼうえきこう</rt><rp>)</rp></ruby>となりました。',
     },
     {
+      type: 'comparison',
+      title: '条約と幕府への反発',
+      rows: [
+        ['1858年', '日米修好通商条約を結ぶ。安政の大獄が始まる'],
+        ['1859年', '横浜などで貿易が始まる'],
+        ['1860年', '桜田門外の変で井伊直弼が暗殺される'],
+      ],
+    },
+    {
       type: 'end',
       points: [
         '<strong><ruby>尊王攘夷<rp>(</rp><rt>そんのうじょうい</rt><rp>)</rp></ruby></strong>：<ruby>天皇<rp>(</rp><rt>てんのう</rt><rp>)</rp></ruby>を<ruby>尊<rp>(</rp><rt>たっと</rt><rp>)</rp></ruby>び外国を<ruby>追<rp>(</rp><rt>お</rt><rp>)</rp></ruby>い<ruby>払<rp>(</rp><rt>はら</rt><rp>)</rp></ruby>う運動',

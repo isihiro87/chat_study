@@ -78,7 +78,10 @@ export const comparisonChat: HistoryChat = {
       characterId: 'teacher',
       expression: 'explaining',
       text: 'いい<ruby>質問<rt>しつもん</rt></ruby>！ <ruby>長<rt>なが</rt></ruby>いことばには er をつけないで、前に <strong>more</strong> をつけるんだよ。<ruby>例文<rt>れいぶん</rt></ruby>で<ruby>比<rt>くら</rt></ruby>べてみよう。<br/><br/><strong>She is older than he.</strong><br/>（<ruby>彼女<rt>かのじょ</rt></ruby>は<ruby>彼<rt>かれ</rt></ruby>より<ruby>年上<rt>としうえ</rt></ruby>だ。）<br/>→ old は<ruby>短<rt>みじか</rt></ruby>いことばだから old<strong>er</strong><br/><br/><strong>This book is more interesting than that one.</strong><br/>（この<ruby>本<rt>ほん</rt></ruby>はあの<ruby>本<rt>ほん</rt></ruby>よりおもしろい。）<br/>→ interesting は<ruby>長<rt>なが</rt></ruby>いことばだから <strong>more</strong> interesting',
-      speakable: ['She is older than he.', 'This book is more interesting than that one.'],
+      speakable: [
+        'She is older than he.',
+        'This book is more interesting than that one.',
+      ],
     },
     {
       type: 'message',
@@ -101,14 +104,16 @@ export const comparisonChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '「This book is (　　) than that one.（この本はあの本よりおもしろい。）」\nの (　　) に入るのは？',
+      question:
+        '「This book is (　　) than that one.（この本はあの本よりおもしろい。）」\nの (　　) に入るのは？',
       options: [
         { letter: 'A', text: 'interesting', correct: false },
         { letter: 'B', text: 'interestinger', correct: false },
         { letter: 'C', text: 'most interesting', correct: false },
         { letter: 'D', text: 'more interesting', correct: true },
       ],
-      explanation: 'interesting は<ruby>長<rt>なが</rt></ruby>いことばだから、前に <strong>more</strong> をつけるよ。more interesting than 〜',
+      explanation:
+        'interesting は<ruby>長<rt>なが</rt></ruby>いことばだから、前に <strong>more</strong> をつけるよ。more interesting than 〜',
     },
     {
       type: 'date',
@@ -184,14 +189,16 @@ export const comparisonChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '「She is (　　) old (　　) her sister.（彼女はお姉さんと同じくらいの年齢だ。）」\nの (　　) に入る組み合わせは？',
+      question:
+        '「She is (　　) old (　　) her sister.（彼女はお姉さんと同じくらいの年齢だ。）」\nの (　　) に入る組み合わせは？',
       options: [
         { letter: 'A', text: 'more ... than', correct: false },
         { letter: 'B', text: 'the ... in', correct: false },
         { letter: 'C', text: 'as ... as', correct: true },
         { letter: 'D', text: '-er ... than', correct: false },
       ],
-      explanation: '「<ruby>同<rt>おな</rt></ruby>じくらい〜だ」は <strong>as〜as</strong> だよ。as old as her sister',
+      explanation:
+        '「<ruby>同<rt>おな</rt></ruby>じくらい〜だ」は <strong>as〜as</strong> だよ。as old as her sister',
     },
     {
       type: 'date',
@@ -236,7 +243,10 @@ export const comparisonChat: HistoryChat = {
       characterId: 'teacher',
       expression: 'happy',
       text: '<ruby>不規則変化<rt>ふきそくへんか</rt></ruby>は<ruby>全部<rt>ぜんぶ</rt></ruby>セットで<ruby>覚<rt>おぼ</rt></ruby>えよう！<br/><br/>good / well → <strong>better</strong> → <strong>best</strong><br/>bad → <strong>worse</strong> → <strong>worst</strong><br/>many / much → <strong>more</strong> → <strong>most</strong><br/><br/>「<ruby>好<rt>す</rt></ruby>き」の<ruby>比較<rt>ひかく</rt></ruby>もこの形を使うよ。<br/><br/><strong>I like ramen better than curry.</strong><br/>（<ruby>私<rt>わたし</rt></ruby>はカレーよりラーメンが<ruby>好<rt>す</rt></ruby>きです。）<br/><br/><strong>Which subject do you like the best?</strong><br/>（どの<ruby>教科<rt>きょうか</rt></ruby>がいちばん<ruby>好<rt>す</rt></ruby>きですか？）',
-      speakable: ['I like ramen better than curry.', 'Which subject do you like the best?'],
+      speakable: [
+        'I like ramen better than curry.',
+        'Which subject do you like the best?',
+      ],
     },
     {
       type: 'summary-point',
@@ -251,7 +261,8 @@ export const comparisonChat: HistoryChat = {
         { letter: 'C', text: 'more busy', correct: false },
         { letter: 'D', text: 'busser', correct: false },
       ],
-      explanation: 'y で<ruby>終<rt>お</rt></ruby>わることばは y を i にかえて er をつけるよ。busy → bus<strong>ier</strong>',
+      explanation:
+        'y で<ruby>終<rt>お</rt></ruby>わることばは y を i にかえて er をつけるよ。busy → bus<strong>ier</strong>',
     },
     {
       type: 'date',
@@ -267,7 +278,10 @@ export const comparisonChat: HistoryChat = {
       characterId: 'teacher',
       expression: 'explaining',
       text: '<ruby>最上級<rt>さいじょうきゅう</rt></ruby>のあとに「〜の中で」をつけるとき、<strong>in</strong> と <strong>of</strong> を<ruby>使<rt>つか</rt></ruby>い<ruby>分<rt>わ</rt></ruby>けるよ。<br/><br/><span class="keyword">in</span> = <ruby>場所<rt>ばしょ</rt></ruby>・<ruby>範囲<rt>はんい</rt></ruby><br/><strong>He is the tallest in his class.</strong><br/><strong>This is the longest river in Japan.</strong><br/><br/><span class="keyword">of</span> = <ruby>数<rt>かず</rt></ruby>のグループ<br/><strong>She is the youngest of the three.</strong><br/><strong>Which is the best of all?</strong>',
-      speakable: ['He is the tallest in his class.', 'She is the youngest of the three.'],
+      speakable: [
+        'He is the tallest in his class.',
+        'She is the youngest of the three.',
+      ],
     },
     {
       type: 'message',
@@ -282,7 +296,10 @@ export const comparisonChat: HistoryChat = {
       characterId: 'teacher',
       expression: 'explaining',
       text: '<ruby>次<rt>つぎ</rt></ruby>は<ruby>比較<rt>ひかく</rt></ruby>を使った<ruby>疑問文<rt>ぎもんぶん</rt></ruby>！<br/><br/>① 2つを<ruby>比<rt>くら</rt></ruby>べる：<br/><strong>Which is larger, Tokyo or Osaka?</strong><br/>（<ruby>東京<rt>とうきょう</rt></ruby>と<ruby>大阪<rt>おおさか</rt></ruby>、どちらが<ruby>大<rt>おお</rt></ruby>きいですか？）<br/><br/>② 3つ<ruby>以上<rt>いじょう</rt></ruby>で「だれがいちばん〜？」：<br/><strong>Who is the tallest in your class?</strong><br/>（あなたのクラスでだれがいちばん<ruby>背<rt>せ</rt></ruby>が<ruby>高<rt>たか</rt></ruby>いですか？）',
-      speakable: ['Which is larger, Tokyo or Osaka?', 'Who is the tallest in your class?'],
+      speakable: [
+        'Which is larger, Tokyo or Osaka?',
+        'Who is the tallest in your class?',
+      ],
     },
     {
       type: 'message',
@@ -297,7 +314,10 @@ export const comparisonChat: HistoryChat = {
       characterId: 'teacher',
       expression: 'encouraging',
       text: 'そのとおり！ <ruby>好<rt>す</rt></ruby>きなものを<ruby>聞<rt>き</rt></ruby>くときにも使えるよ。<br/><br/><strong>Which season do you like the best?</strong><br/>（どの<ruby>季節<rt>きせつ</rt></ruby>がいちばん<ruby>好<rt>す</rt></ruby>きですか？）<br/><br/><strong>Who runs the fastest in your class?</strong><br/>（あなたのクラスでだれがいちばん<ruby>速<rt>はや</rt></ruby>く<ruby>走<rt>はし</rt></ruby>りますか？）<br/><br/>Which / Who + <ruby>動詞<rt>どうし</rt></ruby> + the + <ruby>最上級<rt>さいじょうきゅう</rt></ruby> の形をしっかり<ruby>覚<rt>おぼ</rt></ruby>えよう！',
-      speakable: ['Which season do you like the best?', 'Who runs the fastest in your class?'],
+      speakable: [
+        'Which season do you like the best?',
+        'Who runs the fastest in your class?',
+      ],
     },
     {
       type: 'summary-point',
@@ -305,14 +325,25 @@ export const comparisonChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '「He is the tallest (　　) the five.（彼は5人の中でいちばん背が高い。）」\nの (　　) に入るのは？',
+      question:
+        '「He is the tallest (　　) the five.（彼は5人の中でいちばん背が高い。）」\nの (　　) に入るのは？',
       options: [
         { letter: 'A', text: 'of', correct: true },
         { letter: 'B', text: 'in', correct: false },
         { letter: 'C', text: 'than', correct: false },
         { letter: 'D', text: 'at', correct: false },
       ],
-      explanation: '<ruby>数<rt>かず</rt></ruby>のグループ（the five = 5<ruby>人<rt>にん</rt></ruby>）には <strong>of</strong> を使うよ。<ruby>場所<rt>ばしょ</rt></ruby>には in、<ruby>数<rt>かず</rt></ruby>には of！',
+      explanation:
+        '<ruby>数<rt>かず</rt></ruby>のグループ（the five = 5<ruby>人<rt>にん</rt></ruby>）には <strong>of</strong> を使うよ。<ruby>場所<rt>ばしょ</rt></ruby>には in、<ruby>数<rt>かず</rt></ruby>には of！',
+    },
+    {
+      type: 'comparison',
+      title: '高さの比べ方を変えよう',
+      rows: [
+        ['同じ高さ', 'Aya is as tall as Ken.'],
+        ['2人を比較', 'Aya is taller than Ken.'],
+        ['3人の中で一番', 'Aya is the tallest of the three.'],
+      ],
     },
     {
       type: 'end',

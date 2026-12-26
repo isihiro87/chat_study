@@ -132,6 +132,14 @@ export const greatDepressionChat: HistoryChat = {
         '<strong>正解はC「ムッソリーニ」</strong>です。<strong>ファシズム</strong>の<ruby>語源<rp>(</rp><rt>ごげん</rt><rp>)</rp></ruby>はイタリアの<ruby>ファシスト党<rp>(</rp><rt>ファシストとう</rt><rp>)</rp></ruby>に<ruby>由来<rp>(</rp><rt>ゆらい</rt><rp>)</rp></ruby>します。',
     },
     {
+      type: 'comparison',
+      title: '世界恐慌への対応',
+      rows: [
+        ['アメリカ', 'ニューディール政策で公共事業などを進める'],
+        ['イギリス・フランス', '本国と植民地などを結ぶブロック経済を強化'],
+      ],
+    },
+    {
       type: 'end',
       points: [
         '<strong><ruby>世界恐慌<rp>(</rp><rt>せかいきょうこう</rt><rp>)</rp></ruby></strong>（1929年）：ニューヨーク<ruby>株価<rp>(</rp><rt>かぶか</rt><rp>)</rp></ruby>大暴落から世界に<ruby>拡大<rp>(</rp><rt>かくだい</rt><rp>)</rp></ruby>',

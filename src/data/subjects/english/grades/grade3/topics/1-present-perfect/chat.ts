@@ -101,14 +101,16 @@ export const presentPerfectChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '「I (　　) here for three years.（私は3年間ここに住んでいます。）」\nの (　　) に入るのは？',
+      question:
+        '「I (　　) here for three years.（私は3年間ここに住んでいます。）」\nの (　　) に入るのは？',
       options: [
         { letter: 'A', text: 'live', correct: false },
         { letter: 'B', text: 'lived', correct: false },
         { letter: 'C', text: 'has lived', correct: false },
         { letter: 'D', text: 'have lived', correct: true },
       ],
-      explanation: '「3<ruby>年間<rt>ねんかん</rt></ruby>ずっと住んでいる」は<ruby>継続<rt>けいぞく</rt></ruby>の<ruby>現在完了<rt>げんざいかんりょう</rt></ruby>。主語が I だから <strong>have lived</strong> だよ。',
+      explanation:
+        '「3<ruby>年間<rt>ねんかん</rt></ruby>ずっと住んでいる」は<ruby>継続<rt>けいぞく</rt></ruby>の<ruby>現在完了<rt>げんざいかんりょう</rt></ruby>。主語が I だから <strong>have lived</strong> だよ。',
     },
     {
       type: 'date',
@@ -139,7 +141,10 @@ export const presentPerfectChat: HistoryChat = {
       characterId: 'teacher',
       expression: 'explaining',
       text: 'いいところに<ruby>気<rt>き</rt></ruby>づいたね！<ruby>経験<rt>けいけん</rt></ruby>のときは、こういう<ruby>言葉<rt>ことば</rt></ruby>がヒントになるよ。<br/><br/><strong>Have you ever been to Okinawa?</strong><br/>（<ruby>沖縄<rt>おきなわ</rt></ruby>に行ったことはありますか？）<br/><strong>I have never eaten natto.</strong><br/>（<ruby>私<rt>わたし</rt></ruby>は<ruby>納豆<rt>なっとう</rt></ruby>を<ruby>食<rt>た</rt></ruby>べたことがありません。）<br/><br/>・<strong>ever</strong> =「今までに」（<ruby>疑問文<rt>ぎもんぶん</rt></ruby>で使う）<br/>・<strong>never</strong> =「<ruby>一度<rt>いちど</rt></ruby>も〜ない」',
-      speakable: ['Have you ever been to Okinawa?', 'I have never eaten natto.'],
+      speakable: [
+        'Have you ever been to Okinawa?',
+        'I have never eaten natto.',
+      ],
     },
     {
       type: 'message',
@@ -154,14 +159,16 @@ export const presentPerfectChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '「あなたは今までに富士山に登ったことがありますか？」を英語にすると？',
+      question:
+        '「あなたは今までに富士山に登ったことがありますか？」を英語にすると？',
       options: [
         { letter: 'A', text: 'Did you climb Mt. Fuji?', correct: false },
         { letter: 'B', text: 'Do you ever climb Mt. Fuji?', correct: false },
         { letter: 'C', text: 'Have you ever climbed Mt. Fuji?', correct: true },
         { letter: 'D', text: 'Are you ever climbed Mt. Fuji?', correct: false },
       ],
-      explanation: '「〜したことがありますか？」は <strong>Have you ever + <ruby>過去分詞<rt>かこぶんし</rt></ruby></strong> で<ruby>表<rt>あらわ</rt></ruby>すよ。climb の<ruby>過去分詞<rt>かこぶんし</rt></ruby>は climbed だよ。',
+      explanation:
+        '「〜したことがありますか？」は <strong>Have you ever + <ruby>過去分詞<rt>かこぶんし</rt></ruby></strong> で<ruby>表<rt>あらわ</rt></ruby>すよ。climb の<ruby>過去分詞<rt>かこぶんし</rt></ruby>は climbed だよ。',
     },
     {
       type: 'date',
@@ -177,7 +184,10 @@ export const presentPerfectChat: HistoryChat = {
       characterId: 'teacher',
       expression: 'explaining',
       text: '<ruby>例文<rt>れいぶん</rt></ruby>を見てみよう！<br/><br/><strong>I have just finished my homework.</strong><br/>（<ruby>私<rt>わたし</rt></ruby>はちょうど<ruby>宿題<rt>しゅくだい</rt></ruby>を<ruby>終<rt>お</rt></ruby>えたところです。）<br/><br/><strong>She has already read this book.</strong><br/>（<ruby>彼女<rt>かのじょ</rt></ruby>はもうこの<ruby>本<rt>ほん</rt></ruby>を読みました。）',
-      speakable: ['I have just finished my homework.', 'She has already read this book.'],
+      speakable: [
+        'I have just finished my homework.',
+        'She has already read this book.',
+      ],
     },
     {
       type: 'message',
@@ -221,7 +231,17 @@ export const presentPerfectChat: HistoryChat = {
         { letter: 'C', text: 'I already have eaten lunch.', correct: false },
         { letter: 'D', text: 'I ate already lunch.', correct: false },
       ],
-      explanation: '「もう〜した」は <strong>have already + <ruby>過去分詞<rt>かこぶんし</rt></ruby></strong>。already は have と<ruby>過去分詞<rt>かこぶんし</rt></ruby>の<ruby>間<rt>あいだ</rt></ruby>に入れるよ。',
+      explanation:
+        '「もう〜した」は <strong>have already + <ruby>過去分詞<rt>かこぶんし</rt></ruby></strong>。already は have と<ruby>過去分詞<rt>かこぶんし</rt></ruby>の<ruby>間<rt>あいだ</rt></ruby>に入れるよ。',
+    },
+    {
+      type: 'comparison',
+      title: '一緒に使う語に注目しよう',
+      rows: [
+        ['継続', 'I have lived here for three years.'],
+        ['経験', 'I have visited Kyoto twice.'],
+        ['完了', 'I have just finished lunch.'],
+      ],
     },
     {
       type: 'end',

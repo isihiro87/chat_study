@@ -1,3 +1,4 @@
+import { injectSpeakerIcons } from '../../utils/injectSpeakerIcons';
 // Security: dangerouslySetInnerHTML is used with static TypeScript data only (no user input or API data).
 import { useState, useRef, useEffect, useMemo } from 'react';
 import { motion } from 'framer-motion';
@@ -5,6 +6,7 @@ import type { QuizContent } from '../../data/history-chat/types';
 import { renderMathInHtml } from '../../utils/math-formula';
 
 interface ChatQuizProps {
+  english?: boolean;
   quiz: QuizContent;
   selectedAnswer: number | null;
   isAnswered: boolean;
@@ -31,6 +33,7 @@ function getRandomMessage(messages: string[]): string {
 }
 
 export function ChatQuiz({
+  english,
   quiz,
   selectedAnswer,
   isAnswered,
@@ -56,7 +59,10 @@ export function ChatQuiz({
   // 解説が表示されたら自動スクロール（解説の一番上が画面上部に来るように）
   useEffect(() => {
     if (showExplanation && explanationRef.current) {
-      explanationRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      explanationRef.current.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start',
+      });
     }
   }, [showExplanation]);
 
@@ -90,7 +96,9 @@ export function ChatQuiz({
           <p
             className="mt-2 text-base font-medium leading-relaxed text-white"
             style={{ fontFamily: "'Zen Maru Gothic', sans-serif" }}
-            dangerouslySetInnerHTML={{ __html: renderMathInHtml(quiz.question) }}
+            dangerouslySetInnerHTML={{
+              __html: renderMathInHtml(quiz.question),
+            }}
           />
         </div>
 
@@ -121,49 +129,54 @@ export function ChatQuiz({
             }
 
             return (
-              <motion.button
-                key={option.letter}
-                onClick={(e) => handleSelect(e, index)}
-                disabled={isAnswered}
-                className={`flex w-full items-center gap-3 rounded-lg border-2 px-4 py-3 text-left transition-all ${bgColor} ${borderColor} ${!isAnswered ? 'hover:bg-white/20 hover:border-white/40' : ''}`}
-                animate={
-                  isAnswered && isSelected
-                    ? isCorrect
-                      ? { scale: [1, 1.02, 1] }
-                      : { x: [0, -5, 5, -5, 5, 0] }
-                    : {}
-                }
-                transition={
-                  isAnswered && isSelected
-                    ? isCorrect
-                      ? { duration: 0.3 }
-                      : { duration: 0.4 }
-                    : {}
-                }
-              >
-                <span
-                  className={`flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full text-sm font-bold ${
-                    isAnswered && isCorrect
-                      ? 'bg-green-400 text-green-900'
-                      : isAnswered && isSelected && !isCorrect
-                        ? 'bg-red-400 text-red-900'
-                        : 'bg-white/20 text-white'
-                  }`}
+              <div key={option.letter} className="flex items-center gap-2">
+                <motion.button
+                  key={option.letter}
+                  onClick={(e) => handleSelect(e, index)}
+                  disabled={isAnswered}
+                  className={`flex w-full items-center gap-3 rounded-lg border-2 px-4 py-3 text-left transition-all ${bgColor} ${borderColor} ${!isAnswered ? 'hover:bg-white/20 hover:border-white/40' : ''}`}
+                  animate={
+                    isAnswered && isSelected
+                      ? isCorrect
+                        ? { scale: [1, 1.02, 1] }
+                        : { x: [0, -5, 5, -5, 5, 0] }
+                      : {}
+                  }
+                  transition={
+                    isAnswered && isSelected
+                      ? isCorrect
+                        ? { duration: 0.3 }
+                        : { duration: 0.4 }
+                      : {}
+                  }
                 >
-                  {option.letter}
-                </span>
-                <span
-                  className={`text-sm font-medium ${textColor}`}
-                  style={{ fontFamily: "'Noto Sans JP', sans-serif" }}
-                  dangerouslySetInnerHTML={{ __html: renderMathInHtml(option.text) }}
-                />
-                {isAnswered && isCorrect && (
-                  <span className="ml-auto text-green-400">✓</span>
-                )}
-                {isAnswered && isSelected && !isCorrect && (
-                  <span className="ml-auto text-red-400">✗</span>
-                )}
-              </motion.button>
+                  <span
+                    className={`flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full text-sm font-bold ${
+                      isAnswered && isCorrect
+                        ? 'bg-green-400 text-green-900'
+                        : isAnswered && isSelected && !isCorrect
+                          ? 'bg-red-400 text-red-900'
+                          : 'bg-white/20 text-white'
+                    }`}
+                  >
+                    {option.letter}
+                  </span>
+                  <span
+                    className={`text-sm font-medium ${textColor}`}
+                    style={{ fontFamily: "'Noto Sans JP', sans-serif" }}
+                    dangerouslySetInnerHTML={{
+                      __html: renderMathInHtml(option.text),
+                    }}
+                  />
+                  {isAnswered && isCorrect && (
+                    <span className="ml-auto text-green-400">✓</span>
+                  )}
+                  {isAnswered && isSelected && !isCorrect && (
+                    <span className="ml-auto text-red-400">✗</span>
+                  )}
+                </motion.button>
+                {english && <OptionAudio text={option.text} />}
+              </div>
             );
           })}
         </div>
@@ -198,11 +211,26 @@ export function ChatQuiz({
             <p
               className="text-sm leading-relaxed text-white/90"
               style={{ fontFamily: "'Noto Sans JP', sans-serif" }}
-              dangerouslySetInnerHTML={{ __html: renderMathInHtml(quiz.explanation) }}
+              dangerouslySetInnerHTML={{
+                __html: renderMathInHtml(quiz.explanation),
+              }}
             />
           </motion.div>
         )}
       </div>
     </motion.div>
   );
+}
+
+function OptionAudio({ text }: { text: string }) {
+  const html = injectSpeakerIcons(text);
+  if (html === text) return null;
+  const wrap = document.createElement('template');
+  wrap.innerHTML = html;
+  const buttons = Array.from(wrap.content.querySelectorAll('button'))
+    .map((b) => b.outerHTML)
+    .join('');
+  return buttons ? (
+    <div className="shrink-0" dangerouslySetInnerHTML={{ __html: buttons }} />
+  ) : null;
 }

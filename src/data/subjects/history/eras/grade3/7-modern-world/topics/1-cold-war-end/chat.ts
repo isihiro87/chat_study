@@ -160,6 +160,16 @@ export const coldWarEndChat: HistoryChat = {
         '<strong>正解はB「マルタ<ruby>会談<rp>(</rp><rt>かいだん</rt><rp>)</rp></ruby>」</strong>です。1989年12月、アメリカのブッシュ<ruby>大統領<rp>(</rp><rt>だいとうりょう</rt><rp>)</rp></ruby>とソ連の<strong>ゴルバチョフ</strong>が<ruby>冷戦<rp>(</rp><rt>れいせん</rt><rp>)</rp></ruby>の<ruby>終結<rp>(</rp><rt>しゅうけつ</rt><rp>)</rp></ruby>を<ruby>宣言<rp>(</rp><rt>せんげん</rt><rp>)</rp></ruby>しました。',
     },
     {
+      type: 'comparison',
+      title: 'ヨーロッパの変化',
+      rows: [
+        ['1989年', 'ベルリンの壁が開放され、マルタ会談が開かれる'],
+        ['1990年', '東西ドイツが統一'],
+        ['1991年', 'ソ連が解体'],
+        ['1993年', 'ヨーロッパ連合が発足'],
+      ],
+    },
+    {
       type: 'end',
       points: [
         '<strong>ゴルバチョフ</strong>（1985年〜）がペレストロイカで<ruby>改革<rp>(</rp><rt>かいかく</rt><rp>)</rp></ruby>を<ruby>推進<rp>(</rp><rt>すいしん</rt><rp>)</rp></ruby>',

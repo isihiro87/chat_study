@@ -39,10 +39,8 @@ export const climateChat: HistoryChat = {
       text: '日本の気候の特徴',
     },
     {
-      type: 'image',
-      src: '/images/geography/grade2/japan-features/climate.png',
-      alt: '日本の気候区分と季節風の全体図',
-      caption: '日本の気候の全体像：6つの気候区分と季節風',
+      type: 'narrator',
+      text: '<strong>資料を読むポイント</strong><br/>日本海側と太平洋側で、冬の降水量が異なる理由を考えよう。',
     },
     {
       type: 'narrator',
@@ -109,7 +107,8 @@ export const climateChat: HistoryChat = {
         { letter: 'C', text: '亜熱帯気候', correct: false },
         { letter: 'D', text: '乾燥帯気候', correct: false },
       ],
-      explanation: '<strong>正解はB</strong>です。日本は<ruby>温暖湿潤気候<rp>(</rp><rt>おんだんしつじゅんきこう</rt><rp>)</rp></ruby>が中心で、四季がはっきりしています。',
+      explanation:
+        '<strong>正解はB</strong>です。日本は<ruby>温暖湿潤気候<rp>(</rp><rt>おんだんしつじゅんきこう</rt><rp>)</rp></ruby>が中心で、四季がはっきりしています。',
     },
     {
       type: 'summary-point',
@@ -124,13 +123,16 @@ export const climateChat: HistoryChat = {
         { letter: 'C', text: '大量の雨', correct: false },
         { letter: 'D', text: '台風', correct: false },
       ],
-      explanation: '<strong>正解はA</strong>です。冬の北西の<ruby>季節風<rp>(</rp><rt>きせつふう</rt><rp>)</rp></ruby>が日本海で<ruby>水蒸気<rp>(</rp><rt>すいじょうき</rt><rp>)</rp></ruby>を含み、山脈にぶつかって日本海側に大雪を降らせます。',
+      explanation:
+        '<strong>正解はA</strong>です。冬の北西の<ruby>季節風<rp>(</rp><rt>きせつふう</rt><rp>)</rp></ruby>が日本海で<ruby>水蒸気<rp>(</rp><rt>すいじょうき</rt><rp>)</rp></ruby>を含み、山脈にぶつかって日本海側に大雪を降らせます。',
     },
     {
-      type: 'image',
-      src: '/images/geography/grade2/japan-features/temperature-rainfall-chart.svg',
-      alt: '地域別の気温・降水量比較グラフ（準備中）',
-      caption: '日本海側と太平洋側の気温・降水量の違い（準備中）出典：気象庁',
+      type: 'comparison',
+      title: '冬の季節風と降水',
+      rows: [
+        ['日本海側', '湿った空気が山地を上り、雪が多くなる'],
+        ['太平洋側', '山を越えて乾燥した風が吹く'],
+      ],
     },
     {
       type: 'date',
@@ -209,7 +211,8 @@ export const climateChat: HistoryChat = {
         { letter: 'C', text: '瀬戸内の気候', correct: false },
         { letter: 'D', text: '北海道の気候', correct: true },
       ],
-      explanation: '<strong>正解はD</strong>です。<ruby>梅雨前線<rp>(</rp><rt>ばいうぜんせん</rt><rp>)</rp></ruby>が<ruby>北海道<rp>(</rp><rt>ほっかいどう</rt><rp>)</rp></ruby>まで北上しないことが多いため、梅雨がありません。',
+      explanation:
+        '<strong>正解はD</strong>です。<ruby>梅雨前線<rp>(</rp><rt>ばいうぜんせん</rt><rp>)</rp></ruby>が<ruby>北海道<rp>(</rp><rt>ほっかいどう</rt><rp>)</rp></ruby>まで北上しないことが多いため、梅雨がありません。',
     },
     {
       type: 'summary-point',
@@ -224,7 +227,8 @@ export const climateChat: HistoryChat = {
         { letter: 'C', text: '日本海側の気候', correct: true },
         { letter: 'D', text: '中央高地の気候', correct: false },
       ],
-      explanation: '<strong>正解はC「日本海側の気候」</strong>です。冬の北西の<ruby>季節風<rp>(</rp><rt>きせつふう</rt><rp>)</rp></ruby>が日本海で<ruby>水蒸気<rp>(</rp><rt>すいじょうき</rt><rp>)</rp></ruby>を含み、山脈にぶつかって大量の雪を降らせます。',
+      explanation:
+        '<strong>正解はC「日本海側の気候」</strong>です。冬の北西の<ruby>季節風<rp>(</rp><rt>きせつふう</rt><rp>)</rp></ruby>が日本海で<ruby>水蒸気<rp>(</rp><rt>すいじょうき</rt><rp>)</rp></ruby>を含み、山脈にぶつかって大量の雪を降らせます。',
     },
     {
       type: 'end',

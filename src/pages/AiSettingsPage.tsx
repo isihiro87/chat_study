@@ -1,3 +1,4 @@
+import { OFFICIAL_LINE_URL } from '../utils/officialLine';
 import { useEffect, useState } from 'react';
 import { Navigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
@@ -28,10 +29,6 @@ import {
  * 弾く（`validateAiProfile`）。サーバー側（`aiProfileCore.validateProfilePatch`）が
  * 最終防衛線。
  */
-
-const LINE_OFFICIAL_CHAT_URL =
-  (import.meta.env.VITE_OFFICIAL_LINE_ADD_FRIEND_URL as string | undefined) ||
-  'https://lin.ee/wxDOngU';
 
 type Status = 'loading' | 'ready' | 'saving' | 'saved' | 'error';
 
@@ -174,7 +171,7 @@ export function AiSettingsPage() {
               つぎの会話から、この設定でお話しするね。
             </p>
             <a
-              href={LINE_OFFICIAL_CHAT_URL}
+              href={OFFICIAL_LINE_URL}
               className="mt-3 inline-block rounded-full bg-amber-500 px-5 py-2 text-sm font-medium text-white"
             >
               LINEにもどる
@@ -288,7 +285,7 @@ export function AiSettingsPage() {
         </div>
 
         <a
-          href={LINE_OFFICIAL_CHAT_URL}
+          href={OFFICIAL_LINE_URL}
           className="mt-6 block text-center text-sm text-gray-500 underline"
         >
           LINEのトークにもどる

@@ -39,10 +39,8 @@ export const oceaniaSocietyChat: HistoryChat = {
       text: '移民と多文化社会',
     },
     {
-      type: 'image',
-      src: '/images/geography/grade1/world-regions/oceania-multiculture-climate.png',
-      alt: 'オセアニアの多文化社会と環境問題の概観',
-      caption: '白豪主義から多文化社会へ・海面上昇とツバルの危機・サンゴ白化',
+      type: 'narrator',
+      text: '<strong>資料を読むポイント</strong><br/>オセアニアとアジアの結びつきは、貿易や移民にどう表れているかな？',
     },
     {
       type: 'narrator',
@@ -109,10 +107,12 @@ export const oceaniaSocietyChat: HistoryChat = {
       text: '<span class="keyword">白豪主義</span>（ヨーロッパ系以外の移民制限）→ 1970年代以降に廃止',
     },
     {
-      type: 'image',
-      src: '/images/geography/grade1/world-regions/australia-immigration-source-chart.svg',
-      alt: 'オーストラリアへの移民出身国別割合グラフ（準備中）',
-      caption: 'イギリス・中国・インド・フィリピンなど多様な出身国（準備中）出典：オーストラリア統計局',
+      type: 'comparison',
+      title: 'オーストラリアの移民政策',
+      rows: [
+        ['白豪主義', 'ヨーロッパ系以外の移民を制限'],
+        ['多文化社会', '異なる文化や言語を尊重'],
+      ],
     },
     {
       type: 'summary-point',
@@ -127,7 +127,8 @@ export const oceaniaSocietyChat: HistoryChat = {
         { letter: 'C', text: '1990年代', correct: false },
         { letter: 'D', text: '2000年代', correct: false },
       ],
-      explanation: '<strong>正解はA</strong>です。<ruby>白豪主義<rp>(</rp><rt>はくごうしゅぎ</rt><rp>)</rp></ruby>は1970年代以降に<ruby>廃止<rp>(</rp><rt>はいし</rt><rp>)</rp></ruby>され、<ruby>多文化社会<rp>(</rp><rt>たぶんかしゃかい</rt><rp>)</rp></ruby>へと転換しました。',
+      explanation:
+        '<strong>正解はA</strong>です。<ruby>白豪主義<rp>(</rp><rt>はくごうしゅぎ</rt><rp>)</rp></ruby>は1970年代以降に<ruby>廃止<rp>(</rp><rt>はいし</rt><rp>)</rp></ruby>され、<ruby>多文化社会<rp>(</rp><rt>たぶんかしゃかい</rt><rp>)</rp></ruby>へと転換しました。',
     },
     {
       type: 'date',
@@ -189,7 +190,8 @@ export const oceaniaSocietyChat: HistoryChat = {
         { letter: 'C', text: 'エベレスト', correct: false },
         { letter: 'D', text: 'ウルル（エアーズロック）', correct: true },
       ],
-      explanation: '<strong>正解はD</strong>です。ウルル（エアーズロック）はアボリジニの<ruby>聖地<rp>(</rp><rt>せいち</rt><rp>)</rp></ruby>で、2019年から<ruby>登山<rp>(</rp><rt>とざん</rt><rp>)</rp></ruby>が<ruby>禁止<rp>(</rp><rt>きんし</rt><rp>)</rp></ruby>されています。',
+      explanation:
+        '<strong>正解はD</strong>です。ウルル（エアーズロック）はアボリジニの<ruby>聖地<rp>(</rp><rt>せいち</rt><rp>)</rp></ruby>で、2019年から<ruby>登山<rp>(</rp><rt>とざん</rt><rp>)</rp></ruby>が<ruby>禁止<rp>(</rp><rt>きんし</rt><rp>)</rp></ruby>されています。',
     },
     {
       type: 'date',
@@ -226,7 +228,8 @@ export const oceaniaSocietyChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: 'オーストラリアがかつてとっていた、ヨーロッパ系以外の移民を制限する政策は何？',
+      question:
+        'オーストラリアがかつてとっていた、ヨーロッパ系以外の移民を制限する政策は何？',
       options: [
         { letter: 'A', text: '鎖国政策', correct: false },
         { letter: 'B', text: '移民禁止法', correct: false },
@@ -309,7 +312,8 @@ export const oceaniaSocietyChat: HistoryChat = {
         { letter: 'C', text: 'パプアニューギニア', correct: false },
         { letter: 'D', text: 'ニュージーランド', correct: false },
       ],
-      explanation: '<strong>正解はB</strong>です。ツバルはサンゴ<ruby>礁<rp>(</rp><rt>しょう</rt><rp>)</rp></ruby>の国で、<ruby>海面上昇<rp>(</rp><rt>かいめんじょうしょう</rt><rp>)</rp></ruby>により国土<ruby>水没<rp>(</rp><rt>すいぼつ</rt><rp>)</rp></ruby>の<ruby>危機<rp>(</rp><rt>きき</rt><rp>)</rp></ruby>に直面しています。',
+      explanation:
+        '<strong>正解はB</strong>です。ツバルはサンゴ<ruby>礁<rp>(</rp><rt>しょう</rt><rp>)</rp></ruby>の国で、<ruby>海面上昇<rp>(</rp><rt>かいめんじょうしょう</rt><rp>)</rp></ruby>により国土<ruby>水没<rp>(</rp><rt>すいぼつ</rt><rp>)</rp></ruby>の<ruby>危機<rp>(</rp><rt>きき</rt><rp>)</rp></ruby>に直面しています。',
     },
     {
       type: 'end',

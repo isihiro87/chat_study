@@ -3,8 +3,10 @@ import type { HistoryChat } from '../../../../../../../../data/history-chat/type
 export const variousCalcChat: HistoryChat = {
   id: 'math-g1-various',
   icon: '🔬',
-  title: 'いろいろな<ruby>計算<rt>けいさん</rt></ruby>と<ruby>素因数分解<rt>そいんすうぶんかい</rt></ruby>',
-  subtitle: '〜<ruby>中<rt>ちゅう</rt></ruby>1<ruby>数学<rt>すうがく</rt></ruby>〜 <ruby>累乗<rt>るいじょう</rt></ruby>・<ruby>四則混合<rt>しそくこんごう</rt></ruby>・<ruby>素因数分解<rt>そいんすうぶんかい</rt></ruby>',
+  title:
+    'いろいろな<ruby>計算<rt>けいさん</rt></ruby>と<ruby>素因数分解<rt>そいんすうぶんかい</rt></ruby>',
+  subtitle:
+    '〜<ruby>中<rt>ちゅう</rt></ruby>1<ruby>数学<rt>すうがく</rt></ruby>〜 <ruby>累乗<rt>るいじょう</rt></ruby>・<ruby>四則混合<rt>しそくこんごう</rt></ruby>・<ruby>素因数分解<rt>そいんすうぶんかい</rt></ruby>',
   characters: [
     {
       id: 'teacher',
@@ -52,20 +54,23 @@ export const variousCalcChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '<ruby>累乗<rt>るいじょう</rt></ruby>の<ruby>例<rt>れい</rt></ruby>',
+      title:
+        '<ruby>累乗<rt>るいじょう</rt></ruby>の<ruby>例<rt>れい</rt></ruby>',
       steps: [
         {
           formula: '$3^2 = 3 \\times 3 = \\textcolor{#D97706}{9}$',
           annotation: '$3$ の $2$ <ruby>乗<rt>じょう</rt></ruby>',
         },
         {
-          formula: '$2^4 = 2 \\times 2 \\times 2 \\times 2 = \\textcolor{#D97706}{16}$',
+          formula:
+            '$2^4 = 2 \\times 2 \\times 2 \\times 2 = \\textcolor{#D97706}{16}$',
           annotation: '$2$ の $4$ <ruby>乗<rt>じょう</rt></ruby>',
         },
         {
           formula: '$(-3)^2 = (-3) \\times (-3) = \\textcolor{#D97706}{+9}$',
           animateInsert: true,
-          annotation: 'かっこ<ruby>付<rt>つ</rt></ruby>き！<ruby>負<rt>ふ</rt></ruby> × <ruby>負<rt>ふ</rt></ruby> = <ruby>正<rt>せい</rt></ruby>',
+          annotation:
+            'かっこ<ruby>付<rt>つ</rt></ruby>き！<ruby>負<rt>ふ</rt></ruby> × <ruby>負<rt>ふ</rt></ruby> = <ruby>正<rt>せい</rt></ruby>',
         },
       ],
     },
@@ -85,16 +90,19 @@ export const variousCalcChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: 'かっこの<ruby>有無<rt>うむ</rt></ruby>に<ruby>注意<rt>ちゅうい</rt></ruby>！',
+      title:
+        'かっこの<ruby>有無<rt>うむ</rt></ruby>に<ruby>注意<rt>ちゅうい</rt></ruby>！',
       steps: [
         {
           formula: '$(-3)^2 = (-3) \\times (-3) = \\textcolor{#D97706}{+9}$',
-          annotation: '「$-3$ <ruby>全体<rt>ぜんたい</rt></ruby>」を $2$ <ruby>回<rt>かい</rt></ruby>かける',
+          annotation:
+            '「$-3$ <ruby>全体<rt>ぜんたい</rt></ruby>」を $2$ <ruby>回<rt>かい</rt></ruby>かける',
         },
         {
           formula: '$-3^2 = -(3 \\times 3) = \\textcolor{#D97706}{-9}$',
           animateInsert: true,
-          annotation: '「$3^2$ を<ruby>計算<rt>けいさん</rt></ruby>してから<ruby>符号<rt>ふごう</rt></ruby>をつける」',
+          annotation:
+            '「$3^2$ を<ruby>計算<rt>けいさん</rt></ruby>してから<ruby>符号<rt>ふごう</rt></ruby>をつける」',
         },
       ],
     },
@@ -119,7 +127,7 @@ export const variousCalcChat: HistoryChat = {
         { letter: 'D', text: '$8$', correct: false },
       ],
       explanation:
-        '$(-2)^4 = (-2) \\times (-2) \\times (-2) \\times (-2)$。<ruby>負<rt>ふ</rt></ruby>の<ruby>数<rt>かず</rt></ruby>が $4$ <ruby>個<rt>こ</rt></ruby>（<ruby>偶数<rt>ぐうすう</rt></ruby>）だから<ruby>結果<rt>けっか</rt></ruby>は<ruby>正<rt>せい</rt></ruby>で $\\textcolor{#D97706}{16}$ だよ。',
+        '$(-2)^4 = (-2) \\times (-2) \\times (-2) \\times (-2)$。<ruby>負<rt>ふ</rt></ruby>の<ruby>数<rt>すう</rt></ruby>が $4$ <ruby>個<rt>こ</rt></ruby>（<ruby>偶数<rt>ぐうすう</rt></ruby>）だから<ruby>結果<rt>けっか</rt></ruby>は<ruby>正<rt>せい</rt></ruby>で $\\textcolor{#D97706}{16}$ だよ。',
     },
     {
       type: 'date',
@@ -138,24 +146,31 @@ export const variousCalcChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '<ruby>計算<rt>けいさん</rt></ruby>の<ruby>順番<rt>じゅんばん</rt></ruby>',
+      title:
+        '<ruby>計算<rt>けいさん</rt></ruby>の<ruby>順番<rt>じゅんばん</rt></ruby>',
       steps: [
         {
-          formula: '① <ruby>累乗<rt>るいじょう</rt></ruby>を<ruby>先<rt>さき</rt></ruby>に<ruby>計算<rt>けいさん</rt></ruby>',
+          formula:
+            '① <ruby>累乗<rt>るいじょう</rt></ruby>を<ruby>先<rt>さき</rt></ruby>に<ruby>計算<rt>けいさん</rt></ruby>',
           annotation: '$2^3$ → $8$ に<ruby>変換<rt>へんかん</rt></ruby>',
         },
         {
-          formula: '② かっこの<ruby>中<rt>なか</rt></ruby>を<ruby>先<rt>さき</rt></ruby>に<ruby>計算<rt>けいさん</rt></ruby>',
+          formula:
+            '② かっこの<ruby>中<rt>なか</rt></ruby>を<ruby>先<rt>さき</rt></ruby>に<ruby>計算<rt>けいさん</rt></ruby>',
           annotation: '$(3 + 5)$ → $8$ に<ruby>変換<rt>へんかん</rt></ruby>',
         },
         {
-          formula: '③ <ruby>乗法<rt>じょうほう</rt></ruby>・<ruby>除法<rt>じょほう</rt></ruby>を<ruby>先<rt>さき</rt></ruby>に<ruby>計算<rt>けいさん</rt></ruby>',
-          annotation: 'かけ<ruby>算<rt>ざん</rt></ruby>・わり<ruby>算<rt>ざん</rt></ruby>を<ruby>優先<rt>ゆうせん</rt></ruby>',
+          formula:
+            '③ <ruby>乗法<rt>じょうほう</rt></ruby>・<ruby>除法<rt>じょほう</rt></ruby>を<ruby>先<rt>さき</rt></ruby>に<ruby>計算<rt>けいさん</rt></ruby>',
+          annotation:
+            'かけ<ruby>算<rt>ざん</rt></ruby>・わり<ruby>算<rt>ざん</rt></ruby>を<ruby>優先<rt>ゆうせん</rt></ruby>',
         },
         {
-          formula: '④ <ruby>最後<rt>さいご</rt></ruby>に<ruby>加法<rt>かほう</rt></ruby>・<ruby>減法<rt>げんぽう</rt></ruby>を<ruby>計算<rt>けいさん</rt></ruby>',
+          formula:
+            '④ <ruby>最後<rt>さいご</rt></ruby>に<ruby>加法<rt>かほう</rt></ruby>・<ruby>減法<rt>げんぽう</rt></ruby>を<ruby>計算<rt>けいさん</rt></ruby>',
           animateInsert: true,
-          annotation: '<ruby>足<rt>た</rt></ruby>し<ruby>算<rt>ざん</rt></ruby>・<ruby>引<rt>ひ</rt></ruby>き<ruby>算<rt>ざん</rt></ruby>は<ruby>最後<rt>さいご</rt></ruby>！',
+          annotation:
+            '<ruby>足<rt>た</rt></ruby>し<ruby>算<rt>ざん</rt></ruby>・<ruby>引<rt>ひ</rt></ruby>き<ruby>算<rt>ざん</rt></ruby>は<ruby>最後<rt>さいご</rt></ruby>！',
         },
       ],
     },
@@ -172,7 +187,8 @@ export const variousCalcChat: HistoryChat = {
       steps: [
         {
           formula: '$4 + 3 \\times (-2)^2$',
-          annotation: '<ruby>順番<rt>じゅんばん</rt></ruby>どおりに<ruby>計算<rt>けいさん</rt></ruby>しよう',
+          annotation:
+            '<ruby>順番<rt>じゅんばん</rt></ruby>どおりに<ruby>計算<rt>けいさん</rt></ruby>しよう',
         },
         {
           formula: '$= 4 + 3 \\times \\textcolor{#D97706}{4}$',
@@ -187,7 +203,8 @@ export const variousCalcChat: HistoryChat = {
         {
           formula: '$= \\textcolor{#D97706}{16}$',
           isResult: true,
-          annotation: '④ <ruby>足<rt>た</rt></ruby>し<ruby>算<rt>ざん</rt></ruby>: $4 + 12 = 16$',
+          annotation:
+            '④ <ruby>足<rt>た</rt></ruby>し<ruby>算<rt>ざん</rt></ruby>: $4 + 12 = 16$',
         },
       ],
     },
@@ -204,7 +221,8 @@ export const variousCalcChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '$10 - 2 \\times 3^2$ の<ruby>計算結果<rt>けいさんけっか</rt></ruby>は？',
+      question:
+        '$10 - 2 \\times 3^2$ の<ruby>計算結果<rt>けいさんけっか</rt></ruby>は？',
       options: [
         { letter: 'A', text: '$-8$', correct: true },
         { letter: 'B', text: '$72$', correct: false },
@@ -235,11 +253,13 @@ export const variousCalcChat: HistoryChat = {
       steps: [
         {
           formula: '$a \\times (b + c) = a \\times b + a \\times c$',
-          annotation: '<ruby>基本<rt>きほん</rt></ruby>の<ruby>形<rt>かたち</rt></ruby>',
+          annotation:
+            '<ruby>基本<rt>きほん</rt></ruby>の<ruby>形<rt>かたち</rt></ruby>',
         },
         {
           formula: '$(-4) \\times (6 - 2)$',
-          annotation: '<ruby>実際<rt>じっさい</rt></ruby>に<ruby>使<rt>つか</rt></ruby>ってみよう',
+          annotation:
+            '<ruby>実際<rt>じっさい</rt></ruby>に<ruby>使<rt>つか</rt></ruby>ってみよう',
         },
         {
           formula: '$= (-4) \\times 6 + (-4) \\times (-2)$',
@@ -287,13 +307,16 @@ export const variousCalcChat: HistoryChat = {
       title: '<ruby>素数<rt>そすう</rt></ruby>',
       steps: [
         {
-          formula: '<ruby>素数<rt>そすう</rt></ruby>: $2, 3, 5, 7, 11, 13, 17, 19, 23, \\ldots$',
+          formula:
+            '<ruby>素数<rt>そすう</rt></ruby>: $2, 3, 5, 7, 11, 13, 17, 19, 23, \\ldots$',
           annotation: '$1$ は<ruby>素数<rt>そすう</rt></ruby>ではない！',
         },
         {
-          formula: '$2$ は<ruby>唯一<rt>ゆいいつ</rt></ruby>の<ruby>偶数<rt>ぐうすう</rt></ruby>の<ruby>素数<rt>そすう</rt></ruby>',
+          formula:
+            '$2$ は<ruby>唯一<rt>ゆいいつ</rt></ruby>の<ruby>偶数<rt>ぐうすう</rt></ruby>の<ruby>素数<rt>そすう</rt></ruby>',
           animateInsert: true,
-          annotation: '$4, 6, 8, \\ldots$ は $2$ で<ruby>割<rt>わ</rt></ruby>れるから<ruby>素数<rt>そすう</rt></ruby>じゃない',
+          annotation:
+            '$4, 6, 8, \\ldots$ は $2$ で<ruby>割<rt>わ</rt></ruby>れるから<ruby>素数<rt>そすう</rt></ruby>じゃない',
         },
       ],
     },
@@ -321,21 +344,24 @@ export const variousCalcChat: HistoryChat = {
         },
         {
           formula: '$30 \\div 2 = 15$',
-          annotation: 'もう1<ruby>回<rt>かい</rt></ruby> $2$ で<ruby>割<rt>わ</rt></ruby>れる！',
+          annotation:
+            'もう1<ruby>回<rt>かい</rt></ruby> $2$ で<ruby>割<rt>わ</rt></ruby>れる！',
         },
         {
           formula: '$15 \\div 3 = 5$',
           annotation: '$2$ では<ruby>割<rt>わ</rt></ruby>れないから $3$ で',
         },
         {
-          formula: '$5$ は<ruby>素数<rt>そすう</rt></ruby>なので<ruby>終了<rt>しゅうりょう</rt></ruby>！',
+          formula:
+            '$5$ は<ruby>素数<rt>そすう</rt></ruby>なので<ruby>終了<rt>しゅうりょう</rt></ruby>！',
           annotation: '',
         },
         {
           formula: '$60 = \\textcolor{#D97706}{2^2 \\times 3 \\times 5}$',
           animateInsert: true,
           isResult: true,
-          annotation: '<ruby>素数<rt>そすう</rt></ruby>だけの<ruby>積<rt>せき</rt></ruby>で<ruby>表<rt>あらわ</rt></ruby>せた！',
+          annotation:
+            '<ruby>素数<rt>そすう</rt></ruby>だけの<ruby>積<rt>せき</rt></ruby>で<ruby>表<rt>あらわ</rt></ruby>せた！',
         },
       ],
     },
@@ -352,7 +378,8 @@ export const variousCalcChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '$(-2)^3 + 4 \\times 3$ の<ruby>計算結果<rt>けいさんけっか</rt></ruby>は？',
+      question:
+        '$(-2)^3 + 4 \\times 3$ の<ruby>計算結果<rt>けいさんけっか</rt></ruby>は？',
       options: [
         { letter: 'A', text: '$-4$', correct: false },
         { letter: 'B', text: '$4$', correct: true },

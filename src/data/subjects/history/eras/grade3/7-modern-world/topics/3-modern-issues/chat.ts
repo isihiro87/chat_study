@@ -157,6 +157,15 @@ export const modernIssuesChat: HistoryChat = {
         '<strong>正解はC「SDGs（<ruby>持続可能<rp>(</rp><rt>じぞくかのう</rt><rp>)</rp></ruby>な<ruby>開発目標<rp>(</rp><rt>かいはつもくひょう</rt><rp>)</rp></ruby>）」</strong>です。2015年に<ruby>国連<rp>(</rp><rt>こくれん</rt><rp>)</rp></ruby>で<ruby>採択<rp>(</rp><rt>さいたく</rt><rp>)</rp></ruby>され、<ruby>貧困<rp>(</rp><rt>ひんこん</rt><rp>)</rp></ruby>・<ruby>教育<rp>(</rp><rt>きょういく</rt><rp>)</rp></ruby>・<ruby>環境<rp>(</rp><rt>かんきょう</rt><rp>)</rp></ruby>など<ruby>幅広<rp>(</rp><rt>はばひろ</rt><rp>)</rp></ruby>い<ruby>分野<rp>(</rp><rt>ぶんや</rt><rp>)</rp></ruby>の<ruby>目標<rp>(</rp><rt>もくひょう</rt><rp>)</rp></ruby>が<ruby>含<rp>(</rp><rt>ふく</rt><rp>)</rp></ruby>まれます。',
     },
     {
+      type: 'comparison',
+      title: '国際社会の取り決め',
+      rows: [
+        ['京都議定書', '1997年採択。先進国などに温室効果ガス削減の数値目標'],
+        ['パリ協定', '2015年採択。各国が削減目標を提出'],
+        ['SDGs', '2015年採択。2030年に向けた17の目標'],
+      ],
+    },
+    {
       type: 'end',
       points: [
         '<strong><ruby>グローバル化<rp>(</rp><rt>ぐろーばるか</rt><rp>)</rp></ruby></strong>により<ruby>国境<rp>(</rp><rt>こっきょう</rt><rp>)</rp></ruby>を<ruby>越<rp>(</rp><rt>こ</rt><rp>)</rp></ruby>えた<ruby>交流<rp>(</rp><rt>こうりゅう</rt><rp>)</rp></ruby>が<ruby>拡大<rp>(</rp><rt>かくだい</rt><rp>)</rp></ruby>',

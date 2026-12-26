@@ -142,6 +142,14 @@ export const postwarConstitutionChat: HistoryChat = {
         '<strong>正解はD「<ruby>農地改革<rp>(</rp><rt>のうちかいかく</rt><rp>)</rp></ruby>」</strong>です。<ruby>政府<rp>(</rp><rt>せいふ</rt><rp>)</rp></ruby>が<ruby>地主<rp>(</rp><rt>じぬし</rt><rp>)</rp></ruby>の<ruby>農地<rp>(</rp><rt>のうち</rt><rp>)</rp></ruby>を買い上げ、<ruby>小作人<rp>(</rp><rt>こさくにん</rt><rp>)</rp></ruby>に安く売ることで多くの<ruby>自作農<rp>(</rp><rt>じさくのう</rt><rp>)</rp></ruby>が生まれました。',
     },
     {
+      type: 'comparison',
+      title: '日本国憲法の公布と施行',
+      rows: [
+        ['1946年11月3日', '公布。憲法の内容が国民に公表された'],
+        ['1947年5月3日', '施行。憲法が効力を持ち始めた'],
+      ],
+    },
+    {
       type: 'end',
       points: [
         '<strong><ruby>日本国憲法<rp>(</rp><rt>にほんこくけんぽう</rt><rp>)</rp></ruby></strong>：1946年<ruby>公布<rp>(</rp><rt>こうふ</rt><rp>)</rp></ruby>、1947年<ruby>施行<rp>(</rp><rt>しこう</rt><rp>)</rp></ruby>',

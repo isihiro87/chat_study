@@ -109,14 +109,16 @@ export const conjunctionsChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '「I was tired (　　) I studied hard.（一生けんめい勉強したので、つかれました。）」\nの (　　) に入るのは？',
+      question:
+        '「I was tired (　　) I studied hard.（一生けんめい勉強したので、つかれました。）」\nの (　　) に入るのは？',
       options: [
         { letter: 'A', text: 'because', correct: true },
         { letter: 'B', text: 'when', correct: false },
         { letter: 'C', text: 'if', correct: false },
         { letter: 'D', text: 'that', correct: false },
       ],
-      explanation: '「<ruby>勉強<rt>べんきょう</rt></ruby>したので」という<ruby>理由<rt>りゆう</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>しているから <strong>because</strong> だよ。',
+      explanation:
+        '「<ruby>勉強<rt>べんきょう</rt></ruby>したので」という<ruby>理由<rt>りゆう</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>しているから <strong>because</strong> だよ。',
     },
     {
       type: 'date',
@@ -131,7 +133,7 @@ export const conjunctionsChat: HistoryChat = {
       side: 'left',
       characterId: 'teacher',
       expression: 'explaining',
-      text: 'この<ruby>例文<rt>れいぶん</rt></ruby>を見てみよう！<br/><br/><strong>If you are free, let\'s play soccer.</strong><br/>（もし<ruby>暇<rt>ひま</rt></ruby>なら、サッカーをしよう。）<br/><br/>if は<strong>「もし〜なら」</strong>という<ruby>条件<rt>じょうけん</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す<ruby>接続詞<rt>せつぞくし</rt></ruby>だよ。',
+      text: "この<ruby>例文<rt>れいぶん</rt></ruby>を見てみよう！<br/><br/><strong>If you are free, let's play soccer.</strong><br/>（もし<ruby>暇<rt>ひま</rt></ruby>なら、サッカーをしよう。）<br/><br/>if は<strong>「もし〜なら」</strong>という<ruby>条件<rt>じょうけん</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す<ruby>接続詞<rt>せつぞくし</rt></ruby>だよ。",
       speakable: ["If you are free, let's play soccer."],
     },
     {
@@ -206,14 +208,26 @@ export const conjunctionsChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '「If it (　　) sunny tomorrow, I will go to the park.（もし明日晴れたら、公園に行きます。）」\nの (　　) に入るのは？',
+      question:
+        '「If it (　　) sunny tomorrow, I will go to the park.（もし明日晴れたら、公園に行きます。）」\nの (　　) に入るのは？',
       options: [
         { letter: 'A', text: 'will be', correct: false },
         { letter: 'B', text: 'will is', correct: false },
         { letter: 'C', text: 'was', correct: false },
         { letter: 'D', text: 'is', correct: true },
       ],
-      explanation: 'if の<ruby>後<rt>うし</rt></ruby>ろでは<ruby>未来<rt>みらい</rt></ruby>のことでも will を使わず、<ruby>現在<rt>げんざい</rt></ruby>の形を使うよ。だから <strong>is</strong> が<ruby>正<rt>ただ</rt></ruby>しいね。',
+      explanation:
+        'if の<ruby>後<rt>うし</rt></ruby>ろでは<ruby>未来<rt>みらい</rt></ruby>のことでも will を使わず、<ruby>現在<rt>げんざい</rt></ruby>の形を使うよ。だから <strong>is</strong> が<ruby>正<rt>ただ</rt></ruby>しいね。',
+    },
+    {
+      type: 'comparison',
+      title: '文をつなぐ意味を比べよう',
+      rows: [
+        ['時', 'I read when I have time.'],
+        ['理由', 'I stayed home because it was cold.'],
+        ['条件', 'If it rains, I will stay home.'],
+        ['内容', 'I think that he is right.'],
+      ],
     },
     {
       type: 'end',

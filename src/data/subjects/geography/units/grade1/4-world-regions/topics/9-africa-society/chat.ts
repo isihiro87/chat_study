@@ -40,10 +40,8 @@ export const africaSocietyChat: HistoryChat = {
       text: '社会の変化',
     },
     {
-      type: 'image',
-      src: '/images/geography/grade1/world-regions/africa-borders-conflicts.png',
-      alt: 'アフリカの社会変化の概観',
-      caption: '植民地時代の直線的国境線・民族紛争・砂漠化・ルワンダの和解と復興',
+      type: 'narrator',
+      text: '<strong>資料を読むポイント</strong><br/>定規で引いたような国境線を探そう。人々の暮らしとどんな関係があるかな？',
     },
     {
       type: 'narrator',
@@ -92,10 +90,12 @@ export const africaSocietyChat: HistoryChat = {
       text: '4分の1！？すごい増え方ですね',
     },
     {
-      type: 'image',
-      src: '/images/geography/grade1/world-regions/africa-population-growth-chart.svg',
-      alt: 'アフリカの人口増加率の推移グラフ（準備中）',
-      caption: 'アフリカの人口は2050年に約25億人に達する見込み（準備中）出典：国連人口推計',
+      type: 'comparison',
+      title: '人口の増加と生活',
+      rows: [
+        ['都市への集中', '住宅や水道などの整備が必要'],
+        ['子どもの増加', '学校や教員の確保が必要'],
+      ],
     },
     {
       type: 'message',
@@ -148,7 +148,8 @@ export const africaSocietyChat: HistoryChat = {
         { letter: 'C', text: 'EU', correct: false },
         { letter: 'D', text: 'OPEC', correct: false },
       ],
-      explanation: '<strong>正解はA</strong>です。AU（アフリカ<ruby>連合<rp>(</rp><rt>れんごう</rt><rp>)</rp></ruby>）は2002年に設立され、アフリカの<ruby>平和<rp>(</rp><rt>へいわ</rt><rp>)</rp></ruby>と<ruby>経済<rp>(</rp><rt>けいざい</rt><rp>)</rp></ruby>発展に取り組んでいます。',
+      explanation:
+        '<strong>正解はA</strong>です。AU（アフリカ<ruby>連合<rp>(</rp><rt>れんごう</rt><rp>)</rp></ruby>）は2002年に設立され、アフリカの<ruby>平和<rp>(</rp><rt>へいわ</rt><rp>)</rp></ruby>と<ruby>経済<rp>(</rp><rt>けいざい</rt><rp>)</rp></ruby>発展に取り組んでいます。',
     },
 
     // ===== 砂漠化問題 =====
@@ -215,7 +216,8 @@ export const africaSocietyChat: HistoryChat = {
         { letter: 'C', text: 'サハラ再生計画', correct: false },
         { letter: 'D', text: 'アフリカ緑の長城', correct: true },
       ],
-      explanation: '<strong>正解はD</strong>です。「アフリカ<ruby>緑<rp>(</rp><rt>みどり</rt><rp>)</rp></ruby>の<ruby>長城<rp>(</rp><rt>ちょうじょう</rt><rp>)</rp></ruby>」は東西約8000kmにわたって植林する大計画です。',
+      explanation:
+        '<strong>正解はD</strong>です。「アフリカ<ruby>緑<rp>(</rp><rt>みどり</rt><rp>)</rp></ruby>の<ruby>長城<rp>(</rp><rt>ちょうじょう</rt><rp>)</rp></ruby>」は東西約8000kmにわたって植林する大計画です。',
     },
 
     // ===== ルワンダの民族紛争と和解 =====
@@ -284,11 +286,24 @@ export const africaSocietyChat: HistoryChat = {
     // ===== クイズ =====
     {
       type: 'quiz',
-      question: 'アフリカで民族紛争が起きやすい原因のひとつとして正しいものはどれ？',
+      question:
+        'アフリカで民族紛争が起きやすい原因のひとつとして正しいものはどれ？',
       options: [
-        { letter: 'A', text: '大陸が小さく国が密集しているため', correct: false },
-        { letter: 'B', text: '全ての国が同じ言語を使っているため', correct: false },
-        { letter: 'C', text: '植民地時代に民族の分布を無視して国境線が引かれたため', correct: true },
+        {
+          letter: 'A',
+          text: '大陸が小さく国が密集しているため',
+          correct: false,
+        },
+        {
+          letter: 'B',
+          text: '全ての国が同じ言語を使っているため',
+          correct: false,
+        },
+        {
+          letter: 'C',
+          text: '植民地時代に民族の分布を無視して国境線が引かれたため',
+          correct: true,
+        },
         { letter: 'D', text: '鉄道が発達しすぎたため', correct: false },
       ],
       explanation:

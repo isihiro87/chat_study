@@ -1,3 +1,4 @@
+import { OFFICIAL_LINE_URL } from '../utils/officialLine';
 /**
  * 保護者向けの案内ページ（ルート `/for-parents`・Web版 www.chatstudy.jp）。
  *
@@ -24,7 +25,6 @@ const PRICE_YEN = 480;
 const CONTACT_URL = 'https://line.chatstudy.jp/liff/contact';
 /** 特定商取引法に基づく表記（`src/App.tsx` の `/legal` = `LegalNoticePage`）。 */
 const LEGAL_URL = 'https://www.chatstudy.jp/legal';
-const DEFAULT_LINE_FRIEND_URL = 'https://line.me/R/ti/p/@chatstudy';
 
 const HEADING_FONT = { fontFamily: "'Zen Maru Gothic', sans-serif" } as const;
 
@@ -61,10 +61,6 @@ const PARENT_FAQ: ParentQA[] = [
 ];
 
 export function ParentsLandingPage() {
-  const lineFriendUrl =
-    (import.meta.env.VITE_OFFICIAL_LINE_ADD_FRIEND_URL as string | undefined) ||
-    DEFAULT_LINE_FRIEND_URL;
-
   useEffect(() => {
     const prev = document.title;
     document.title =
@@ -280,7 +276,7 @@ export function ParentsLandingPage() {
             </li>
           </ol>
           <a
-            href={lineFriendUrl}
+            href={OFFICIAL_LINE_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="mt-5 block w-full text-center bg-amber-500 hover:bg-amber-600 active:scale-[0.98] transition rounded-full py-3 text-sm font-bold text-white"

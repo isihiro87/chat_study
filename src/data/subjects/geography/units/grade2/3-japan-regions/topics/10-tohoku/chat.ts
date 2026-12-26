@@ -95,7 +95,8 @@ export const tohokuChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '東北地方の中央を南北に走り、日本海側と太平洋側の気候を分ける山脈は？',
+      question:
+        '東北地方の中央を南北に走り、日本海側と太平洋側の気候を分ける山脈は？',
       options: [
         { letter: 'A', text: '日高山脈', correct: false },
         { letter: 'B', text: '飛騨山脈', correct: false },
@@ -139,10 +140,12 @@ export const tohokuChat: HistoryChat = {
       text: '<span class="keyword">庄内平野</span>・<span class="keyword">秋田平野</span>は稲作の中心地。山形の<span class="keyword">さくらんぼ</span>・青森の<span class="keyword">りんご</span>は全国トップ',
     },
     {
-      type: 'image',
-      src: '/images/geography/grade2/japan-regions/tohoku-rice-production-chart.svg',
-      alt: '東北地方の米の生産量グラフ（準備中）',
-      caption: '東北地方は全国の米生産量の約4分の1を占める（準備中）出典：農林水産省',
+      type: 'comparison',
+      title: '東北の米づくり',
+      rows: [
+        ['日本海側', '庄内平野や秋田平野で稲作が盛ん'],
+        ['太平洋側', '夏の冷たい季節風「やませ」による冷害に注意'],
+      ],
     },
     {
       type: 'quiz',
@@ -207,7 +210,11 @@ export const tohokuChat: HistoryChat = {
       question: '三陸沖が世界有数の好漁場である最大の理由は？',
       options: [
         { letter: 'A', text: '水温が一年中温暖だから', correct: false },
-        { letter: 'B', text: '暖流と寒流がぶつかる潮目があるから', correct: true },
+        {
+          letter: 'B',
+          text: '暖流と寒流がぶつかる潮目があるから',
+          correct: true,
+        },
         { letter: 'C', text: '海底の地形が平坦だから', correct: false },
         { letter: 'D', text: 'リアス海岸で波が穏やかだから', correct: false },
       ],
@@ -256,7 +263,8 @@ export const tohokuChat: HistoryChat = {
         { letter: 'C', text: '製紙工場', correct: false },
         { letter: 'D', text: '繊維工場', correct: false },
       ],
-      explanation: '<strong>正解はA</strong>です。<ruby>東北自動車道<rp>(</rp><rt>とうほくじどうしゃどう</rt><rp>)</rp></ruby>の<ruby>沿線<rp>(</rp><rt>えんせん</rt><rp>)</rp></ruby>にIC（<ruby>集積回路<rp>(</rp><rt>しゅうせきかいろ</rt><rp>)</rp></ruby>）工場が多く進出しています。',
+      explanation:
+        '<strong>正解はA</strong>です。<ruby>東北自動車道<rp>(</rp><rt>とうほくじどうしゃどう</rt><rp>)</rp></ruby>の<ruby>沿線<rp>(</rp><rt>えんせん</rt><rp>)</rp></ruby>にIC（<ruby>集積回路<rp>(</rp><rt>しゅうせきかいろ</rt><rp>)</rp></ruby>）工場が多く進出しています。',
     },
     {
       type: 'date',
@@ -320,7 +328,8 @@ export const tohokuChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '岩手県の伝統的工芸品で、海外でデザイン性が評価されている鋳鉄製品は？',
+      question:
+        '岩手県の伝統的工芸品で、海外でデザイン性が評価されている鋳鉄製品は？',
       options: [
         { letter: 'A', text: '天童将棋駒', correct: false },
         { letter: 'B', text: '大館曲げわっぱ', correct: false },

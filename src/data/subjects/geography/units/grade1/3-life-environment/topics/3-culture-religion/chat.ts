@@ -43,10 +43,8 @@ export const cultureReligionChat: HistoryChat = {
       text: '世界の人々は、住んでいる地域の<ruby>気候<rp>(</rp><rt>きこう</rt><rp>)</rp></ruby>や<ruby>環境<rp>(</rp><rt>かんきょう</rt><rp>)</rp></ruby>に合わせて、さまざまな<ruby>生活<rp>(</rp><rt>せいかつ</rt><rp>)</rp></ruby>の<ruby>工夫<rp>(</rp><rt>くふう</rt><rp>)</rp></ruby>をしてきました。まずは住居について見てみましょう。',
     },
     {
-      type: 'image',
-      src: '/images/geography/grade1/life-environment/world-religions.png',
-      alt: '世界の主な宗教の分布を色分けした地図',
-      caption: '世界の宗教分布と多様な生活・文化',
+      type: 'narrator',
+      text: '<strong>資料を読むポイント</strong><br/>宗教の分布と、食べ物や生活習慣の例を結び付けよう。',
     },
     {
       type: 'message',
@@ -103,14 +101,16 @@ export const cultureReligionChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '乾燥帯で昼の猛暑と夜の冷え込みを防ぐために使われる建材はどれ？',
+      question:
+        '乾燥帯で昼の猛暑と夜の冷え込みを防ぐために使われる建材はどれ？',
       options: [
         { letter: 'A', text: 'サンゴ石', correct: false },
         { letter: 'B', text: '雪のブロック', correct: false },
         { letter: 'C', text: '木材', correct: false },
         { letter: 'D', text: '日干しれんが', correct: true },
       ],
-      explanation: '<strong>正解はD</strong>です。<ruby>日干<rp>(</rp><rt>ひぼ</rt><rp>)</rp></ruby>しれんが（アドベ）は<ruby>厚<rp>(</rp><rt>あつ</rt><rp>)</rp></ruby>い<ruby>壁<rp>(</rp><rt>かべ</rt><rp>)</rp></ruby>を作ることで昼夜の<ruby>気温差<rp>(</rp><rt>きおんさ</rt><rp>)</rp></ruby>を<ruby>和<rp>(</rp><rt>やわ</rt><rp>)</rp></ruby>らげます。',
+      explanation:
+        '<strong>正解はD</strong>です。<ruby>日干<rp>(</rp><rt>ひぼ</rt><rp>)</rp></ruby>しれんが（アドベ）は<ruby>厚<rp>(</rp><rt>あつ</rt><rp>)</rp></ruby>い<ruby>壁<rp>(</rp><rt>かべ</rt><rp>)</rp></ruby>を作ることで昼夜の<ruby>気温差<rp>(</rp><rt>きおんさ</rt><rp>)</rp></ruby>を<ruby>和<rp>(</rp><rt>やわ</rt><rp>)</rp></ruby>らげます。',
     },
     {
       type: 'date',
@@ -175,7 +175,8 @@ export const cultureReligionChat: HistoryChat = {
         { letter: 'C', text: '米', correct: true },
         { letter: 'D', text: 'じゃがいも', correct: false },
       ],
-      explanation: '<strong>正解はC</strong>です。<ruby>稲作<rp>(</rp><rt>いなさく</rt><rp>)</rp></ruby>が<ruby>盛<rp>(</rp><rt>さか</rt><rp>)</rp></ruby>んなアジアでは米が主食として食べられています。',
+      explanation:
+        '<strong>正解はC</strong>です。<ruby>稲作<rp>(</rp><rt>いなさく</rt><rp>)</rp></ruby>が<ruby>盛<rp>(</rp><rt>さか</rt><rp>)</rp></ruby>んなアジアでは米が主食として食べられています。',
     },
     {
       type: 'date',
@@ -226,7 +227,8 @@ export const cultureReligionChat: HistoryChat = {
         { letter: 'C', text: '国際貿易が減少する', correct: false },
         { letter: 'D', text: '言語が統一される', correct: false },
       ],
-      explanation: '<strong>正解はB</strong>です。グローバル<ruby>化<rp>(</rp><rt>か</rt><rp>)</rp></ruby>で共通の文化が広がる一方、<ruby>伝統文化<rp>(</rp><rt>でんとうぶんか</rt><rp>)</rp></ruby>が失われる<ruby>懸念<rp>(</rp><rt>けねん</rt><rp>)</rp></ruby>があります。',
+      explanation:
+        '<strong>正解はB</strong>です。グローバル<ruby>化<rp>(</rp><rt>か</rt><rp>)</rp></ruby>で共通の文化が広がる一方、<ruby>伝統文化<rp>(</rp><rt>でんとうぶんか</rt><rp>)</rp></ruby>が失われる<ruby>懸念<rp>(</rp><rt>けねん</rt><rp>)</rp></ruby>があります。',
     },
     {
       type: 'date',
@@ -320,10 +322,13 @@ export const cultureReligionChat: HistoryChat = {
       text: 'ヒンドゥー教の<ruby>信者<rp>(</rp><rt>しんじゃ</rt><rp>)</rp></ruby>は約<strong>12<ruby>億人<rp>(</rp><rt>おくにん</rt><rp>)</rp></ruby></strong>もいるんだ。<ruby>聖<rp>(</rp><rt>せい</rt><rp>)</rp></ruby>なる<strong><span class="keyword"><ruby>ガンジス川<rp>(</rp><rt>がんじすがわ</rt><rp>)</rp></ruby></span></strong>での<strong><span class="keyword"><ruby>沐浴<rp>(</rp><rt>もくよく</rt><rp>)</rp></ruby></span></strong>（体を清めること）も大切な<ruby>儀式<rp>(</rp><rt>ぎしき</rt><rp>)</rp></ruby>で、川の水で<ruby>罪<rp>(</rp><rt>つみ</rt><rp>)</rp></ruby>が洗い流されると信じられているよ',
     },
     {
-      type: 'image',
-      src: '/images/geography/grade1/life-environment/world-religion-population.svg',
-      alt: '世界の宗教別信者数の円グラフ（準備中）',
-      caption: 'キリスト教約24億人・イスラーム約19億人・ヒンドゥー教約12億人・仏教約5億人（準備中）出典：Pew Research Center',
+      type: 'comparison',
+      title: '宗教と聖典',
+      rows: [
+        ['キリスト教', '聖書'],
+        ['イスラーム', 'クルアーン'],
+        ['仏教', '経典'],
+      ],
     },
     {
       type: 'message',

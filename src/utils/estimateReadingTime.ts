@@ -35,6 +35,11 @@ export function estimateReadingTime(content: ChatContent[]): number {
 
   for (const item of content) {
     switch (item.type) {
+      case 'comparison':
+        totalSeconds +=
+          textReadingSeconds(item.title + item.rows.flat().join('')) +
+          TAP_WAIT_SECONDS;
+        break;
       case 'date':
         totalSeconds += DATE_SECONDS;
         break;
@@ -49,10 +54,8 @@ export function estimateReadingTime(content: ChatContent[]): number {
 
       case 'quiz': {
         const quizText =
-          item.question +
-          item.options.map((o) => o.text).join('');
-        totalSeconds +=
-          textReadingSeconds(quizText) + QUIZ_THINKING_SECONDS;
+          item.question + item.options.map((o) => o.text).join('');
+        totalSeconds += textReadingSeconds(quizText) + QUIZ_THINKING_SECONDS;
         break;
       }
 

@@ -240,10 +240,12 @@ export const kyushuChat: HistoryChat = {
       caption: '筑紫平野の稲作・宮崎平野の促成栽培・南九州の畜産',
     },
     {
-      type: 'image',
-      src: '/images/geography/grade2/japan-regions/kyushu-livestock-chart.svg',
-      alt: '九州の畜産生産額グラフ（準備中）',
-      caption: '鹿児島・宮崎は全国トップクラスの飼育頭数（準備中）出典：農林水産省',
+      type: 'comparison',
+      title: '南九州の土地利用',
+      rows: [
+        ['シラス台地', '水がしみこみやすく、水田には工夫が必要'],
+        ['農業の特色', '畑作や、豚・肉用牛などの畜産'],
+      ],
     },
     {
       type: 'summary-point',
@@ -251,7 +253,8 @@ export const kyushuChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '宮崎平野で温暖な気候を利用して出荷時期を早める栽培方法を何というか？',
+      question:
+        '宮崎平野で温暖な気候を利用して出荷時期を早める栽培方法を何というか？',
       options: [
         { letter: 'A', text: '抑制栽培', correct: false },
         { letter: 'B', text: '輪作', correct: false },

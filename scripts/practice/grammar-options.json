@@ -1,578 +1,2882 @@
 {
-  "be-verbs|I am a student.": ["I is a student.","I are a student.","I am a teacher."],
-  "be-verbs|You are my friend.": ["You am my friend.","You is my friend.","You be my friend."],
-  "be-verbs|This is a pencil.": ["This am a pencil.","This are a pencil.","This be a pencil."],
-  "be-verbs|She is kind.": ["She am kind.","She are kind.","She be kind."],
-  "be-verbs|We are in the same class.": ["We am in the same class.","We is in the same class.","We be in the same class."],
-  "be-verbs|I am not Takuya.": ["I is not Takuya.","I are not Takuya.","I be not Takuya."],
-  "be-verbs|He is not a doctor.": ["He am not a doctor.","He are not a doctor.","He be not a doctor."],
-  "be-verbs|Are you twelve years old?": ["Am you twelve years old?","Is you twelve years old?","Be you twelve years old?"],
-  "be-verbs|Is that a school?": ["Am that a school?","Are that a school?","Be that a school?"],
-  "be-verbs|I am an English teacher.": ["I is an English teacher.","I are an English teacher.","I be an English teacher."],
-  "be-verbs|I am Ken.": ["I is Ken.","I are Ken.","I be Ken."],
-  "be-verbs|It is sunny.": ["It am sunny.","It are sunny.","It be sunny."],
-  "be-verbs|Are you busy?": ["Am you busy?","Is you busy?","Be you busy?"],
-  "be-verbs|We are ready.": ["We am ready.","We is ready.","We be ready."],
-  "be-verbs|Is your sister a high school student?": ["Am your sister a high school student?","Are your sister a high school student?","Be your sister a high school student?"],
-  "be-verbs|My brother is on the soccer team.": ["My brother am on the soccer team.","My brother are on the soccer team.","My brother be on the soccer team."],
-  "be-verbs|Those students are not from our school.": ["Those students am not from our school.","Those students is not from our school.","Those students be not from our school."],
-  "be-verbs|My favorite subject is music.": ["My favorite subject am music.","My favorite subject are music.","My favorite subject be music."],
-  "general-verbs|I play tennis.": ["I plays tennis.","I play soccer.","I do not play tennis."],
-  "general-verbs|I like English.": ["I likes English.","I like math.","I do not like English."],
-  "general-verbs|I eat breakfast every morning.": ["I eats breakfast every morning.","I ate breakfast every morning.","I eating breakfast every morning."],
-  "general-verbs|I have two dogs.": ["I has two dogs.","I had two dogs.","I having two dogs."],
-  "general-verbs|I do not watch TV.": ["I does not watch TV.","I did not watch TV.","I doing not watch TV."],
-  "general-verbs|Do you like music?": ["Does you like music?","Did you like music?","Doing you like music?"],
-  "general-verbs|I do not have a smartphone.": ["I does not have a smartphone.","I did not have a smartphone.","I doing not have a smartphone."],
-  "general-verbs|I play soccer.": ["I plays soccer.","I played soccer.","I playing soccer."],
-  "general-verbs|We study English.": ["We studies English.","We studied English.","We studying English."],
-  "general-verbs|They eat breakfast every day.": ["They eats breakfast every day.","They ate breakfast every day.","They eating breakfast every day."],
-  "general-verbs|I cook.": ["I cooks.","I cooked.","I cooking."],
-  "general-verbs|We run.": ["We runs.","We ran.","We running."],
-  "general-verbs|They sing well.": ["They sings well.","They sang well.","They singing well."],
-  "general-verbs|I read books.": ["I reads books.","I reading books.","I to read books."],
-  "general-verbs|Do you walk to school every day?": ["Does you walk to school every day?","Did you walk to school every day?","Doing you walk to school every day?"],
-  "general-verbs|We do not use computers at home.": ["We does not use computers at home.","We did not use computers at home.","We doing not use computers at home."],
-  "general-verbs|I practice the piano after dinner.": ["I practices the piano after dinner.","I practiced the piano after dinner.","I practicing the piano after dinner."],
-  "general-verbs|My friends and I play basketball after school.": ["My friends and I plays basketball after school.","My friends and I played basketball after school.","My friends and I playing basketball after school."],
-  "can|I can swim fast.": ["I can swims fast.","I cannot swim fast.","I can run fast."],
-  "can|He can play the guitar.": ["He can plays the guitar.","He can played the guitar.","He can playing the guitar."],
-  "can|She can speak English.": ["She can speaks English.","She can spoke English.","She can speaking English."],
-  "can|I cannot ski.": ["I cannot skis.","I cannot skied.","I cannot skiing."],
-  "can|Can you cook curry?": ["Can you cooks curry?","Can you cooked curry?","Can you cooking curry?"],
-  "can|Can he run fast?": ["Can he runs fast?","Can he ran fast?","Can he running fast?"],
-  "can|Can you cook breakfast?": ["Can you cooks breakfast?","Can you cooked breakfast?","Can you cooking breakfast?"],
-  "can|Can she play tennis?": ["Can she plays tennis?","Can she played tennis?","Can she playing tennis?"],
-  "can|We can dance.": ["We can dances.","We can danced.","We can dancing."],
-  "can|I cannot drive.": ["I cannot drives.","I cannot drove.","I cannot driving."],
-  "can|Birds can fly.": ["Birds can flies.","Birds can flew.","Birds can flying."],
-  "can|Can you dance?": ["Can you dances?","Can you danced?","Can you dancing?"],
-  "can|She can skate.": ["She can skates.","She can skated.","She can skating."],
-  "can|I can read English.": ["I can reads English.","I can reading English.","I can to read English."],
-  "can|Can you see the moon from here?": ["Can you sees the moon from here?","Can you saw the moon from here?","Can you seeing the moon from here?"],
-  "can|My little sister cannot ride a bike yet.": ["My little sister cannot rides a bike yet.","My little sister cannot rode a bike yet.","My little sister cannot riding a bike yet."],
-  "can|We can use this room after school.": ["We can uses this room after school.","We can used this room after school.","We can using this room after school."],
-  "can|Can your brother play the piano?": ["Can your brother plays the piano?","Can your brother played the piano?","Can your brother playing the piano?"],
-  "nouns|This is a book.": ["This is books.","This is an book.","This is a books."],
-  "nouns|I have a dog.": ["I have dog.","I have an dog.","I have a dogs."],
-  "nouns|That is an apple.": ["That is a apple.","That is apples.","That is an apples."],
-  "nouns|This is an egg.": ["This is a egg.","This is eggs.","This is an eggs."],
-  "nouns|I have two pens.": ["I have two pen.","I have two penes.","I have two a pen."],
-  "nouns|I like cats.": ["I like a cats.","I like an cats.","I like a cat are."],
-  "nouns|I have two boxes.": ["I have two box.","I have two boxs.","I have two boxies."],
-  "nouns|This is my bag.": ["This is my a bag.","This is an bag.","This is my bags."],
-  "nouns|That is a school.": ["That is an school.","That is schools.","That is a schools."],
-  "nouns|I have three books.": ["I have three book.","I have three bookes.","I have three a book."],
-  "nouns|Dogs run.": ["A dogs run.","A dog run.","An dog run."],
-  "nouns|I like apples.": ["I like an apples.","I like a apples.","I like a apple."],
-  "nouns|Birds sing.": ["A bird sing.","A birds sing.","An bird sing."],
-  "nouns|I need an umbrella.": ["I need a umbrella.","I need umbrella.","I need an umbrellas."],
-  "nouns|I have three pencils in my bag.": ["I have three pencil in my bag.","I have three penciles in my bag.","I have three a pencil in my bag."],
-  "nouns|Do you have a pen or a pencil?": ["Do you have an pen or an pencil?","Do you have a pens or a pencils?","Do you have pen or pencils?"],
-  "nouns|That is an old picture of our town.": ["That is a old picture of our town.","That is an old pictures of our town.","That is old pictures of our town."],
-  "nouns|We have two English classes today.": ["We have two English class today.","We have two English classs today.","We have two English a class today."],
-  "question-words|What is this?": ["Who is this?","Where is this?","When is this?"],
-  "question-words|Who is that boy?": ["What is that boy?","Where is that boy?","When is that boy?"],
-  "question-words|Where is the station?": ["What is the station?","Who is the station?","When is the station?"],
-  "question-words|When is your birthday?": ["What is your birthday?","Who is your birthday?","Where is your birthday?"],
-  "question-words|How are you today?": ["What are you today?","Who are you today?","Where are you today?"],
-  "question-words|Who is he?": ["What is he?","Where is he?","When is he?"],
-  "question-words|What is your favorite subject?": ["Who is your favorite subject?","Where is your favorite subject?","When is your favorite subject?"],
-  "question-words|Who is your favorite singer?": ["What is your favorite singer?","Where is your favorite singer?","When is your favorite singer?"],
-  "question-words|Where is the library?": ["What is the library?","Who is the library?","When is the library?"],
-  "question-words|Where are my shoes?": ["What are my shoes?","Who are my shoes?","When are my shoes?"],
-  "question-words|Who are you?": ["What are you?","Where are you?","When are you?"],
-  "question-words|Where is Ken?": ["What is Ken?","Who is Ken?","When is Ken?"],
-  "question-words|What is that?": ["Who is that?","Where is that?","When is that?"],
-  "question-words|When is lunch?": ["What is lunch?","Who is lunch?","Where is lunch?"],
-  "question-words|Where is the key to this room?": ["What is the key to this room?","Who is the key to this room?","When is the key to this room?"],
-  "question-words|Who is the girl by the window?": ["What is the girl by the window?","Where is the girl by the window?","When is the girl by the window?"],
-  "question-words|When is the next tennis match?": ["What is the next tennis match?","Who is the next tennis match?","Where is the next tennis match?"],
-  "question-words|What is your favorite Japanese food?": ["Who is your favorite Japanese food?","Where is your favorite Japanese food?","When is your favorite Japanese food?"],
-  "nouns-advanced|I see some children in the park.": ["I see some child in the park.","I see some childs in the park.","I see some childrens in the park."],
-  "nouns-advanced|Three men are on the bench.": ["Three man are on the bench.","Three mans are on the bench.","Three mens are on the bench."],
-  "nouns-advanced|I brush my teeth every day.": ["I brush my tooth every day.","I brush my tooths every day.","I brush my teeths every day."],
-  "nouns-advanced|I see many fish in the river.": ["I see much fish in the river.","I see many fishs in the river.","I see a fish in the river."],
-  "nouns-advanced|I use two knives in the kitchen.": ["I use two knife in the kitchen.","I use two knifes in the kitchen.","I use two knive in the kitchen."],
-  "nouns-advanced|How many erasers do you have?": ["How much erasers do you have?","How long erasers do you have?","How often erasers do you have?"],
-  "nouns-advanced|These are my pens.": ["This are my pens.","That are my pens.","It are my pens."],
-  "nouns-advanced|I have some notebooks.": ["I have a notebooks.","I have an notebooks.","I have much notebooks."],
-  "nouns-advanced|Do you have any questions?": ["Do you have much questions?","Do you have a questions?","Do you have many question?"],
-  "nouns-advanced|I do not have any money.": ["I do not have many money.","I do not have an money.","I do not have a money."],
-  "nouns-advanced|These are apples.": ["This are apples.","That are apples.","It are apples."],
-  "nouns-advanced|Those are mine.": ["That are mine.","This are mine.","It are mine."],
-  "nouns-advanced|I need some water.": ["I need many water.","I need a few water.","I need several water."],
-  "nouns-advanced|We have no pets.": ["We have much pets.","We have a pets.","We have many pet."],
-  "nouns-advanced|How many books do you read a month?": ["How much books do you read a month?","How old books do you read a month?","How often books do you read a month?"],
-  "nouns-advanced|Do you have any brothers or sisters?": ["Do you have much brothers or sisters?","Do you have a brothers or sisters?","Do you have a brother or a sisters?"],
-  "nouns-advanced|Those children are in the same class.": ["That children are in the same class.","This children are in the same class.","It children are in the same class."],
-  "nouns-advanced|How many people are in your family?": ["How much people are in your family?","How old people are in your family?","How far people are in your family?"],
-  "question-patterns|How do you come to school?": ["Where do you come to school?","When do you come to school?","Why do you come to school?"],
-  "question-patterns|When do you play tennis?": ["Where do you play tennis?","How do you play tennis?","Why do you play tennis?"],
-  "question-patterns|Where do you play soccer?": ["When do you play soccer?","How do you play soccer?","Why do you play soccer?"],
-  "question-patterns|What do you read?": ["When do you read?","Where do you read?","Why do you read?"],
-  "question-patterns|Why do you like English?": ["Where do you like English?","When do you like English?","How do you like English?"],
-  "question-patterns|I go to school by bus.": ["I go to school at bus.","I go to school from bus.","I go to school under bus."],
-  "question-patterns|The cat is in the box.": ["The cat is behind the box.","The cat is under the box.","The cat is on the box."],
-  "question-patterns|The book is on the desk.": ["The book is under the desk.","The book is behind the desk.","The book is in the desk."],
-  "question-patterns|I get up at six.": ["I get up on six.","I get up in six.","I get up by six."],
-  "question-patterns|The ball is under the chair.": ["The ball is on the chair.","The ball is behind the chair.","The ball is near the chair."],
-  "question-patterns|What time is it?": ["How long is it?","How many is it?","What color is it?"],
-  "question-patterns|Where do you live?": ["Why do you live?","When do you live?","How do you live?"],
-  "question-patterns|How old are you?": ["How long are you?","How much are you?","How many are you?"],
-  "question-patterns|I study at home.": ["I study from home.","I study on home.","I study by home."],
-  "question-patterns|What time do you get up on Sundays?": ["How often do you get up on Sundays?","How many do you get up on Sundays?","What day do you get up on Sundays?"],
-  "question-patterns|What kind of music do you like?": ["How many of music do you like?","What time of music do you like?","How much of music do you like?"],
-  "question-patterns|How do you go to the library?": ["Why do you go to the library?","When do you go to the library?","Where do you go to the library?"],
-  "question-patterns|What do you usually do after school?": ["Where do you usually do after school?","When do you usually do after school?","Why do you usually do after school?"],
-  "imperatives|Open the door.": ["Opens the door.","Opened the door.","Opening the door."],
-  "imperatives|Close the window.": ["Closes the window.","Closed the window.","Closing the window."],
-  "imperatives|Wash your hands.": ["Washes your hands.","Washed your hands.","Washing your hands."],
-  "imperatives|Look at the blackboard.": ["Looks at the blackboard.","Looked at the blackboard.","Looking at the blackboard."],
-  "imperatives|Be quiet.": ["Is quiet.","Are quiet.","Being quiet."],
-  "imperatives|Be kind to others.": ["Is kind to others.","Are kind to others.","Being kind to others."],
-  "imperatives|Please read this book.": ["Please reads this book.","Please reading this book.","Please to read this book."],
-  "imperatives|Please listen to me.": ["Please listens to me.","Please listened to me.","Please listening to me."],
-  "imperatives|Do not run here.": ["Does not run here.","Not run here.","Did not run here."],
-  "imperatives|Let us play soccer.": ["Lets us play soccer.","Let we play soccer.","Let our play soccer."],
-  "imperatives|Sit down.": ["Sits down.","Sat down.","Sitting down."],
-  "imperatives|Come here.": ["Comes here.","Came here.","Coming here."],
-  "imperatives|Listen carefully.": ["Listens carefully.","Listened carefully.","Listening carefully."],
-  "imperatives|Please wait here.": ["Please waits here.","Please waited here.","Please waiting here."],
-  "imperatives|Please write your name on this card.": ["Please writes your name on this card.","Please wrote your name on this card.","Please writing your name on this card."],
-  "imperatives|Do not eat in the classroom.": ["Does not eat in the classroom.","Not eat in the classroom.","Did not eat in the classroom."],
-  "imperatives|Be careful with that hot cup.": ["Is careful with that hot cup.","Are careful with that hot cup.","Being careful with that hot cup."],
-  "imperatives|Please show me your new notebook.": ["Please shows me your new notebook.","Please showed me your new notebook.","Please showing me your new notebook."],
-  "third-person-singular|Fumiya lives in Hawaii.": ["Fumiya live in Hawaii.","Fumiya living in Hawaii.","Fumiya lived in Hawaii."],
-  "third-person-singular|My sister has a pen.": ["My sister have a pen.","My sister having a pen.","My sister had a pen."],
-  "third-person-singular|Haruto enjoys sports.": ["Haruto enjoy sports.","Haruto enjoying sports.","Haruto enjoyed sports."],
-  "third-person-singular|Amy goes to school by bike.": ["Amy go to school by bike.","Amy gos to school by bike.","Amy going to school by bike."],
-  "third-person-singular|Does your father work on Sundays?": ["Do your father work on Sundays?","Is your father work on Sundays?","Are your father work on Sundays?"],
-  "third-person-singular|She plays tennis.": ["She play tennis.","She playing tennis.","She played tennis."],
-  "third-person-singular|Ken studies math.": ["Ken study math.","Ken studys math.","Ken studying math."],
-  "third-person-singular|He does not like milk.": ["He do not like milk.","He is not like milk.","He are not like milk."],
-  "third-person-singular|Does she sing well?": ["Do she sing well?","Is she sing well?","Are she sing well?"],
-  "third-person-singular|My brother watches TV.": ["My brother watch TV.","My brother watchs TV.","My brother watching TV."],
-  "third-person-singular|It rains.": ["It rain.","It raining.","It rained."],
-  "third-person-singular|She sings.": ["She sing.","She singing.","She sang."],
-  "third-person-singular|He likes dogs.": ["He like dogs.","He liking dogs.","He liked dogs."],
-  "third-person-singular|Ken plays baseball.": ["Ken play baseball.","Ken playing baseball.","Ken played baseball."],
-  "third-person-singular|What does your mother do on weekends?": ["What do your mother do on weekends?","What is your mother do on weekends?","What are your mother do on weekends?"],
-  "third-person-singular|My father reads the newspaper every morning.": ["My father read the newspaper every morning.","My father reading the newspaper every morning.","My father readed the newspaper every morning."],
-  "third-person-singular|She does not go to school by bus.": ["She do not go to school by bus.","She is not go to school by bus.","She are not go to school by bus."],
-  "third-person-singular|Does Ken have a bike of his own?": ["Do Ken have a bike of his own?","Is Ken have a bike of his own?","Are Ken have a bike of his own?"],
-  "pronouns|We are good friends.": ["Our are good friends.","Us are good friends.","Ours are good friends."],
-  "pronouns|Please help me.": ["Please help I.","Please help my.","Please help mine."],
-  "pronouns|I like her very much.": ["I like hers very much.","I like she very much.","I like herself very much."],
-  "pronouns|Their house is near the station.": ["They house is near the station.","Them house is near the station.","Theirs house is near the station."],
-  "pronouns|These are our notebooks.": ["These are we notebooks.","These are us notebooks.","These are ours notebooks."],
-  "pronouns|This bike is mine.": ["This bike is I.","This bike is my.","This bike is me."],
-  "pronouns|Whose pencil is this?": ["Who pencil is this?","Whom pencil is this?","Which pencil is this?"],
-  "pronouns|I know him.": ["I know he.","I know his.","I know himself."],
-  "pronouns|That bag is hers.": ["That bag is her.","That bag is she.","That bag is herself."],
-  "pronouns|Please call us.": ["Please call we.","Please call our.","Please call ours."],
-  "pronouns|It is yours.": ["It is you.","It is your.","It is yourself."],
-  "pronouns|I like them.": ["I like they.","I like their.","I like theirs."],
-  "pronouns|We know her.": ["We know hers.","We know she.","We know herself."],
-  "pronouns|These are ours.": ["These are we.","These are our.","These are us."],
-  "pronouns|Which of these books is yours?": ["Which of these books is you?","Which of these books is your?","Which of these books is yourself?"],
-  "pronouns|Whose bag is on the chair?": ["Who bag is on the chair?","Whom bag is on the chair?","Which bag is on the chair?"],
-  "pronouns|My brother and I often help him.": ["My brother and I often help he.","My brother and I often help his.","My brother and I often help himself."],
-  "pronouns|Please give this letter to her.": ["Please give this letter to hers.","Please give this letter to she.","Please give this letter to herself."],
-  "present-progressive|My sister is drawing a picture now.": ["My sister is draw a picture now.","My sister is draws a picture now.","My sister is drew a picture now."],
-  "present-progressive|We are playing soccer now.": ["We are play soccer now.","We are plays soccer now.","We are to play soccer now."],
-  "present-progressive|He is reading a book now.": ["He is read a book now.","He is reads a book now.","He is to read a book now."],
-  "present-progressive|Are you studying Japanese now?": ["Are you study Japanese now?","Are you studies Japanese now?","Are you studied Japanese now?"],
-  "present-progressive|What is your father doing now?": ["What is your father do now?","What is your father does now?","What is your father did now?"],
-  "present-progressive|She is making a cake now.": ["She is make a cake now.","She is makes a cake now.","She is made a cake now."],
-  "present-progressive|They are swimming in the sea now.": ["They are swim in the sea now.","They are swims in the sea now.","They are swam in the sea now."],
-  "present-progressive|Where are they playing soccer now?": ["Where are they play soccer now?","Where are they plays soccer now?","Where are they to play soccer now?"],
-  "present-progressive|I am eating lunch.": ["I am eat lunch.","I am eats lunch.","I am ate lunch."],
-  "present-progressive|He is not sleeping.": ["He is not sleep.","He is not sleeps.","He is not slept."],
-  "present-progressive|I am running.": ["I am run.","I am runs.","I am ran."],
-  "present-progressive|She is singing.": ["She is sing.","She is sings.","She is sang."],
-  "present-progressive|Is he studying?": ["Is he study?","Is he studies?","Is he studied?"],
-  "present-progressive|They are dancing.": ["They are dance.","They are dances.","They are danced."],
-  "present-progressive|What are you looking for in the kitchen?": ["What are you look for in the kitchen?","What are you looks for in the kitchen?","What are you looked for in the kitchen?"],
-  "present-progressive|My friends are playing basketball in the park.": ["My friends are play basketball in the park.","My friends are plays basketball in the park.","My friends are to play basketball in the park."],
-  "present-progressive|Is your sister talking on the phone now?": ["Is your sister talk on the phone now?","Is your sister talks on the phone now?","Is your sister talked on the phone now?"],
-  "present-progressive|We are not watching the game now.": ["We are not watch the game now.","We are not watches the game now.","We are not watched the game now."],
-  "exclamatives|What an interesting story!": ["How an interesting story!","Which an interesting story!","Where an interesting story!"],
-  "exclamatives|How fast he runs!": ["What fast he runs!","What a fast he runs!","How a fast he runs!"],
-  "exclamatives|What an old house this is!": ["How an old house this is!","Which an old house this is!","Where an old house this is!"],
-  "exclamatives|How cute this dog is!": ["What cute this dog is!","What a cute this dog is!","How a cute this dog is!"],
-  "exclamatives|What a good tennis player he is!": ["How a good tennis player he is!","Which a good tennis player he is!","Where a good tennis player he is!"],
-  "exclamatives|What a wonderful singer she is!": ["How a wonderful singer she is!","Which a wonderful singer she is!","Where a wonderful singer she is!"],
-  "exclamatives|What beautiful flowers these are!": ["How beautiful flowers these are!","Which beautiful flowers these are!","Where beautiful flowers these are!"],
-  "exclamatives|How tall you are!": ["What tall you are!","What a tall you are!","How a tall you are!"],
-  "exclamatives|What a nice day!": ["How a nice day!","Which a nice day!","Where a nice day!"],
-  "exclamatives|How beautiful the sky is!": ["What beautiful the sky is!","What a beautiful the sky is!","How a beautiful the sky is!"],
-  "exclamatives|How nice!": ["What nice!","What a nice!","How a nice!"],
-  "exclamatives|How pretty!": ["What pretty!","What a pretty!","How a pretty!"],
-  "exclamatives|What a surprise!": ["How a surprise!","Which a surprise!","Where a surprise!"],
-  "exclamatives|How exciting!": ["What exciting!","What a exciting!","How a exciting!"],
-  "exclamatives|What a beautiful picture this is!": ["How a beautiful picture this is!","Which a beautiful picture this is!","Where a beautiful picture this is!"],
-  "exclamatives|How well your brother plays the guitar!": ["What well your brother plays the guitar!","What a well your brother plays the guitar!","How a well your brother plays the guitar!"],
-  "exclamatives|What a big dog you have!": ["How a big dog you have!","Which a big dog you have!","Where a big dog you have!"],
-  "exclamatives|How fast these children can swim!": ["What fast these children can swim!","What a fast these children can swim!","How a fast these children can swim!"],
-  "past-tense|I was in Canada last winter.": ["I am in Canada last winter.","I were in Canada last winter.","I are in Canada last winter."],
-  "past-tense|The students were in the classroom then.": ["The students are in the classroom then.","The students was in the classroom then.","The students is in the classroom then."],
-  "past-tense|We stayed in Hokkaido for a week.": ["We stay in Hokkaido for a week.","We stays in Hokkaido for a week.","We staying in Hokkaido for a week."],
-  "past-tense|I met my friends at the station last week.": ["I meet my friends at the station last week.","I meets my friends at the station last week.","I meeting my friends at the station last week."],
-  "past-tense|Did you go to Kyoto last week?": ["Do you go to Kyoto last week?","Does you go to Kyoto last week?","Are you go to Kyoto last week?"],
-  "past-tense|Mike was playing soccer at five yesterday.": ["Mike is playing soccer at five yesterday.","Mike were playing soccer at five yesterday.","Mike was play soccer at five yesterday."],
-  "past-tense|I played tennis yesterday.": ["I play tennis yesterday.","I plays tennis yesterday.","I playing tennis yesterday."],
-  "past-tense|She did not eat lunch.": ["She does not eat lunch.","She do not eat lunch.","She was not eat lunch."],
-  "past-tense|Were you busy yesterday?": ["Are you busy yesterday?","Was you busy yesterday?","Did you busy yesterday?"],
-  "past-tense|We were watching TV then.": ["We was watching TV then.","We are watching TV then.","We were watch TV then."],
-  "past-tense|I was tired.": ["I am tired.","I were tired.","I is tired."],
-  "past-tense|She ran fast.": ["She runs fast.","She run fast.","She running fast."],
-  "past-tense|We were happy.": ["We are happy.","We was happy.","We is happy."],
-  "past-tense|It was raining.": ["It is raining.","It were raining.","It was rain."],
-  "past-tense|What were you doing at eight last night?": ["What are you doing at eight last night?","What was you doing at eight last night?","What did you doing at eight last night?"],
-  "past-tense|My sister was reading a book in bed.": ["My sister is reading a book in bed.","My sister were reading a book in bed.","My sister was read a book in bed."],
-  "past-tense|I did not see Ken at school yesterday.": ["I do not see Ken at school yesterday.","I was not see Ken at school yesterday.","I does not see Ken at school yesterday."],
-  "past-tense|Did your father take this picture in Kyoto?": ["Does your father take this picture in Kyoto?","Do your father take this picture in Kyoto?","Was your father take this picture in Kyoto?"],
-  "future|I am going to visit Kyoto next week.": ["I am going visit Kyoto next week.","I visited Kyoto last week.","I am going to visit Kyoto next month."],
-  "future|Ken is going to eat ramen for lunch.": ["Ken is go to eat ramen for lunch.","Ken is going eat ramen for lunch.","Ken is goes to eat ramen for lunch."],
-  "future|The festival will begin at seven.": ["The festival did begin at seven.","The festival has begin at seven.","The festival was begin at seven."],
-  "future|I am going to go to Osaka next week.": ["I am go to go to Osaka next week.","I am going go to Osaka next week.","I am goes to go to Osaka next week."],
-  "future|We are going to watch a movie tonight.": ["We are go to watch a movie tonight.","We are going watch a movie tonight.","We are goes to watch a movie tonight."],
-  "future|She is going to study English after dinner.": ["She is going to study English before dinner.","She studied English after dinner.","She is going study English after dinner."],
-  "future|They are going to play soccer in the park.": ["They are go to play soccer in the park.","They are going play soccer in the park.","They are goes to play soccer in the park."],
-  "future|Are you going to make dinner tonight?": ["Are you go to make dinner tonight?","Are you going make dinner tonight?","Are you goes to make dinner tonight?"],
-  "future|I will help you with your homework.": ["I did help you with your homework.","I has help you with your homework.","I was help you with your homework."],
-  "future|Will you be home tonight?": ["Did you be home tonight?","Has you be home tonight?","Was you be home tonight?"],
-  "future|I will go.": ["I did go.","I has go.","I was go."],
-  "future|It will snow.": ["It did snow.","It has snow.","It was snow."],
-  "future|We will win.": ["We did win.","We has win.","We was win."],
-  "future|I will call you.": ["I did call you.","I has call you.","I was call you."],
-  "future|What are you going to do this weekend?": ["What are you go to do this weekend?","What are you going do this weekend?","What are you goes to do this weekend?"],
-  "future|Will you come to my house tomorrow afternoon?": ["Did you come to my house tomorrow afternoon?","Has you come to my house tomorrow afternoon?","Was you come to my house tomorrow afternoon?"],
-  "future|I am not going to buy a new phone.": ["I am not go to buy a new phone.","I am not going buy a new phone.","I am not goes to buy a new phone."],
-  "future|My family will move to Tokyo next spring.": ["My family did move to Tokyo next spring.","My family has move to Tokyo next spring.","My family was move to Tokyo next spring."],
-  "sentence-structures|We call him Taku.": ["We call he Taku.","We call his Taku.","We call he is Taku."],
-  "sentence-structures|He showed the photos to me.": ["He showed the photos to I.","He showed the photos my.","He showed the photos mine."],
-  "sentence-structures|Birds fly.": ["Birds flies.","Birds flying.","Birds is fly."],
-  "sentence-structures|Tom runs fast.": ["Tom run fast.","Tom running fast.","Tom is run fast."],
-  "sentence-structures|She looks happy.": ["She looks happily.","She looks happiness.","She looks to happy."],
-  "sentence-structures|He became a doctor.": ["He became doctors.","He became an doctor.","He became a doctors."],
-  "sentence-structures|I read a book yesterday.": ["I reads a book yesterday.","I reading a book yesterday.","I am reading a book yesterday."],
-  "sentence-structures|My aunt gave me a camera.": ["My aunt gave I a camera.","My aunt gave my a camera.","My aunt gave mine a camera."],
-  "sentence-structures|He sent me a letter.": ["He sent I a letter.","He sent my a letter.","He sent mine a letter."],
-  "sentence-structures|We named the dog Max.": ["We named to the dog Max.","We the dog named Max.","We named for the dog Max."],
-  "sentence-structures|Dogs bark.": ["Dogs barks.","Dogs barking.","Dogs is bark."],
-  "sentence-structures|I love music.": ["I loves music.","I loving music.","I am love music."],
-  "sentence-structures|It looks good.": ["It looks wellness.","It looks goodness.","It looks to good."],
-  "sentence-structures|She smiled.": ["She smile.","She smiling.","She is smiled."],
-  "sentence-structures|My father bought me a new dictionary.": ["My father bought I a new dictionary.","My father bought my a new dictionary.","My father bought mine a new dictionary."],
-  "sentence-structures|Please keep your room clean every day.": ["Please keep your room cleanly every day.","Please keep your room to clean every day.","Please keep your room cleanliness every day."],
-  "sentence-structures|The children named the little cat Snow.": ["The children named to the little cat Snow.","The children the little cat named Snow.","The children named for the little cat Snow."],
-  "sentence-structures|Our teacher taught us a new song.": ["Our teacher taught we a new song.","Our teacher taught our a new song.","Our teacher taught ours a new song."],
-  "conjunctions|When I came home, my mother was cooking dinner.": ["Because I came home, my mother was cooking dinner.","If I came home, my mother was cooking dinner.","Until I came home, my mother was cooking dinner."],
-  "conjunctions|I stayed home because it was raining.": ["I stayed home when it was raining.","I stayed home if it was raining.","I stayed home until it was raining."],
-  "conjunctions|If you are free, let us eat ramen together.": ["When you are free, let us eat ramen together.","Because you are free, let us eat ramen together.","Until you are free, let us eat ramen together."],
-  "conjunctions|I think that English is interesting.": ["I think what English is interesting.","I think because English is interesting.","I think which English is interesting."],
-  "conjunctions|If it rains tomorrow, we will cancel the trip.": ["When it rains tomorrow, we will cancel the trip.","Because it rains tomorrow, we will cancel the trip.","Until it rains tomorrow, we will cancel the trip."],
-  "conjunctions|If it snows tomorrow, I will stay home.": ["When it snows tomorrow, I will stay home.","Because it snows tomorrow, I will stay home.","Until it snows tomorrow, I will stay home."],
-  "conjunctions|I hope that you will visit our shop.": ["I hope what you will visit our shop.","I hope because you will visit our shop.","I hope which you will visit our shop."],
-  "conjunctions|I know that this restaurant is famous.": ["I know what this restaurant is famous.","I know because this restaurant is famous.","I know which this restaurant is famous."],
-  "conjunctions|She was happy because she got a present.": ["She was happy when she got a present.","She was happy if she got a present.","She was happy until she got a present."],
-  "conjunctions|If you finish your homework, you can play games.": ["When you finish your homework, you can play games.","Because you finish your homework, you can play games.","Until you finish your homework, you can play games."],
-  "conjunctions|I think you are right.": ["I think are you right.","I think you is right.","I think you be right."],
-  "conjunctions|Call me when you arrive.": ["Call me because you arrive.","Call me if you arrive.","Call me until you arrive."],
-  "conjunctions|I know that he swims.": ["I know what he swims.","I know because he swims.","I know which he swims."],
-  "conjunctions|Come if you can.": ["Come when you can.","Come because you can.","Come until you can."],
-  "conjunctions|I was reading when my brother came home.": ["I was reading because my brother came home.","I was reading if my brother came home.","I was reading until my brother came home."],
-  "conjunctions|I like this city because it has many parks.": ["I like this city when it has many parks.","I like this city if it has many parks.","I like this city until it has many parks."],
-  "conjunctions|If you need help, please ask your teacher.": ["When you need help, please ask your teacher.","Because you need help, please ask your teacher.","Until you need help, please ask your teacher."],
-  "conjunctions|I hope that we can play together again.": ["I hope what we can play together again.","I hope because we can play together again.","I hope which we can play together again."],
-  "infinitives|I want to be a nurse.": ["I want be a nurse.","I want to is a nurse.","I want for be a nurse."],
-  "infinitives|She likes to play the piano.": ["She likes play the piano.","She likes to plays the piano.","She likes for play the piano."],
-  "infinitives|I want something to eat.": ["I want something eat.","I want something to eats.","I want something for eat."],
-  "infinitives|I was glad to hear the good news.": ["I was glad hear the good news.","I was glad to hears the good news.","I was glad for hear the good news."],
-  "infinitives|He went to the park to play soccer.": ["He went to the park play soccer.","He went to the park to plays soccer.","He went to the park for play soccer."],
-  "infinitives|I want to study English.": ["I want study English.","I want to studies English.","I want for study English."],
-  "infinitives|I am glad to meet you.": ["I am glad meet you.","I am glad to meets you.","I am glad for meet you."],
-  "infinitives|We have homework to do.": ["We have homework do.","We have homework to does.","We have homework for do."],
-  "infinitives|I use the Internet to get information.": ["I use the Internet get information.","I use the Internet to gets information.","I use the Internet for get information."],
-  "infinitives|It is important to help others.": ["It is important help others.","It is important to helps others.","It is important for help others."],
-  "infinitives|I like to swim.": ["I like swim.","I like to swims.","I like for swim."],
-  "infinitives|I want to go.": ["I want go.","I want to goes.","I want for go."],
-  "infinitives|He likes to cook.": ["He likes cook.","He likes to cooks.","He likes for cook."],
-  "infinitives|I need to sleep.": ["I need to sleeps.","I need to slept.","I need sleeping to."],
-  "infinitives|She went to the library to study math.": ["She went to the library study math.","She went to the library to studies math.","She went to the library for study math."],
-  "infinitives|Do you have anything cold to drink?": ["Do you have anything cold drink?","Do you have anything cold to drinks?","Do you have anything cold for drink?"],
-  "infinitives|I have a lot of books to read.": ["I have a lot of books read.","I have a lot of books to reads.","I have a lot of books for read."],
-  "infinitives|He got up early to catch the first train.": ["He got up early catch the first train.","He got up early to catchs the first train.","He got up early for catch the first train."],
-  "gerund|I enjoy cooking.": ["I enjoy to cook.","I enjoy cook.","I enjoy cooked."],
-  "gerund|Reading books is fun.": ["Reads books is fun.","Read books is fun.","Is reading books is fun."],
-  "gerund|She finished doing her homework.": ["She started doing her homework.","She finished to do her homework.","She is doing her homework."],
-  "gerund|He stopped talking.": ["He stopped to talk.","He started talking.","He stopped talk."],
-  "gerund|I like drawing pictures.": ["I like draw pictures.","I like draws pictures.","I like drew pictures."],
-  "gerund|My hobby is taking photos.": ["My hobby is take photos.","My hobby is takes photos.","My hobby is took photos."],
-  "gerund|We enjoyed swimming in the river.": ["We enjoyed swim in the river.","We enjoyed to swim in the river.","We enjoyed swam in the river."],
-  "gerund|Are you good at singing?": ["Are you good at sing?","Are you good at sings?","Are you good at to sing?"],
-  "gerund|Thank you for helping me.": ["Thank you for help me.","Thank you for to help me.","Thank you for helped me."],
-  "gerund|He is interested in playing chess.": ["He is interested in play chess.","He is interested in to play chess.","He is interested in plays chess."],
-  "gerund|I like singing.": ["I like sing.","I like sings.","I like sang."],
-  "gerund|Swimming is fun.": ["Swims is fun.","Swam is fun.","Is swimming is fun."],
-  "gerund|They enjoy camping.": ["They enjoy camp.","They enjoy to camp.","They enjoy camps."],
-  "gerund|I love dancing.": ["I love dance.","I love dances.","I love danced."],
-  "gerund|I am looking forward to seeing you again.": ["I am looking forward to see you again.","I am looking forward to saw you again.","I am looking forward to sees you again."],
-  "gerund|My sister is good at playing the violin.": ["My sister is good at play the violin.","My sister is good at to play the violin.","My sister is good at played the violin."],
-  "gerund|He finished reading the book before dinner.": ["He finished read the book before dinner.","He finished to read the book before dinner.","He finished reads the book before dinner."],
-  "gerund|How about going to the park after lunch?": ["How about go to the park after lunch?","How about to go to the park after lunch?","How about went to the park after lunch?"],
-  "there|There is a cat on the bed.": ["There are a cat on the bed.","There was a cat on the bed.","There were a cat on the bed."],
-  "there|There are two parks in my town.": ["There is two parks in my town.","There was two parks in my town.","There were two parks in my town."],
-  "there|Is there a bank near here?": ["Are there a bank near here?","Was there a bank near here?","Were there a bank near here?"],
-  "there|There is no water in the bottle.": ["There are no water in the bottle.","There was no water in the bottle.","There were no water in the bottle."],
-  "there|There was a tree here.": ["There is a tree here.","There are a tree here.","There were a tree here."],
-  "there|There were many people there.": ["There is many people there.","There are many people there.","There was many people there."],
-  "there|Are there any eggs in the fridge?": ["Is there any eggs in the fridge?","Was there any eggs in the fridge?","Were there any eggs in the fridge?"],
-  "there|There is a pen on the desk.": ["There are a pen on the desk.","There was a pen on the desk.","There were a pen on the desk."],
-  "there|There are five apples in the box.": ["There is five apples in the box.","There was five apples in the box.","There were five apples in the box."],
-  "there|There is a bridge over the river.": ["There are a bridge over the river.","There was a bridge over the river.","There were a bridge over the river."],
-  "there|There is a bus.": ["There are a bus.","There was a bus.","There were a bus."],
-  "there|There are three cats.": ["There is three cats.","There was three cats.","There were three cats."],
-  "there|There is a problem.": ["There are a problem.","There was a problem.","There were a problem."],
-  "there|There were no seats.": ["There is no seats.","There are no seats.","There was no seats."],
-  "there|How many students are there in your class?": ["How many students is there in your class?","How many students was there in your class?","How many students were there in your class?"],
-  "there|There is a small shop near my school.": ["There are a small shop near my school.","There was a small shop near my school.","There were a small shop near my school."],
-  "there|Were there any people in the park then?": ["Is there any people in the park then?","Are there any people in the park then?","Was there any people in the park then?"],
-  "there|There are some beautiful flowers in the garden.": ["There is some beautiful flowers in the garden.","There was some beautiful flowers in the garden.","There were some beautiful flowers in the garden."],
-  "modal-verbs|You must clean your room.": ["You must cleans your room.","You must cleaned your room.","You must cleaning your room."],
-  "modal-verbs|I can speak English.": ["I can speaks English.","I can spoke English.","I can speaking English."],
-  "modal-verbs|You may sit here.": ["You may sits here.","You may sat here.","You may sitting here."],
-  "modal-verbs|You must wash your hands.": ["You must washes your hands.","You must washed your hands.","You must washing your hands."],
-  "modal-verbs|It may rain this afternoon.": ["It may rains this afternoon.","It may rained this afternoon.","It may raining this afternoon."],
-  "modal-verbs|She has to leave now.": ["She have to leave now.","She has leave now.","She having to leave now."],
-  "modal-verbs|You should take a rest.": ["You should takes a rest.","You should took a rest.","You should taking a rest."],
-  "modal-verbs|He does not have to work today.": ["He does not has to work today.","He does not had to work today.","He does not having to work today."],
-  "modal-verbs|She must practice hard.": ["She must practices hard.","She must practiced hard.","She must practicing hard."],
-  "modal-verbs|May I open the window?": ["May I opens the window?","May I opened the window?","May I opening the window?"],
-  "modal-verbs|You must stop.": ["You must stops.","You must stopped.","You must stopping."],
-  "modal-verbs|I must go.": ["I must goes.","I must went.","I must going."],
-  "modal-verbs|It may snow.": ["It may snows.","It may snowed.","It may snowing."],
-  "modal-verbs|You should sleep.": ["You should sleeps.","You should slept.","You should sleeping."],
-  "modal-verbs|Do we have to bring our own lunch?": ["Do we has to bring our own lunch?","Do we had to bring our own lunch?","Do we having to bring our own lunch?"],
-  "modal-verbs|You must not take pictures in this room.": ["You must not takes pictures in this room.","You must not took pictures in this room.","You must not taking pictures in this room."],
-  "modal-verbs|You should talk to your teacher about it.": ["You should talks to your teacher about it.","You should talked to your teacher about it.","You should talking to your teacher about it."],
-  "modal-verbs|We do not have to get up early tomorrow.": ["We do not has to get up early tomorrow.","We do not had to get up early tomorrow.","We do not having to get up early tomorrow."],
-  "comparison|Mike is taller than Ken.": ["Mike is tall than Ken.","Mike is tallest than Ken.","Mike is more taller than Ken."],
-  "comparison|This movie is more interesting than that one.": ["This movie is most interesting than that one.","This movie is interesting than that one.","This movie is interestinger than that one."],
-  "comparison|She is the tallest girl in her class.": ["She is taller girl in her class.","She is the taller girl in her class.","She is the most tall girl in her class."],
-  "comparison|This bag is bigger than that one.": ["This bag is big than that one.","This bag is biggest than that one.","This bag is more bigger than that one."],
-  "comparison|He is the strongest of the three.": ["He is stronger of the three.","He is strong of the three.","He is the stronger of the three."],
-  "comparison|Yuki sings better than her sister.": ["Yuki sings good than her sister.","Yuki sings best than her sister.","Yuki sings more better than her sister."],
-  "comparison|Ken is not as tall as Tom.": ["Ken is not taller as Tom.","Ken is not as taller as Tom.","Ken is not as tall than Tom."],
-  "comparison|This lake is the largest in our town.": ["This lake is the larger in our town.","This lake is larger in our town.","This lake is large in our town."],
-  "comparison|Which do you like better, tea or coffee?": ["Which do you like best, tea or coffee?","Which do you like more better, tea or coffee?","Which do you like the better than, tea or coffee?"],
-  "comparison|Soccer is the most popular in our class.": ["Soccer is the more popular in our class.","Soccer is most popular than in our class.","Soccer is the popularest in our class."],
-  "comparison|I am taller.": ["I am tallest.","I am tall.","I am more taller."],
-  "comparison|This is better.": ["This is best.","This is good.","This is more better."],
-  "comparison|Ken runs faster.": ["Ken runs fast.","Ken runs fastest.","Ken runs more faster."],
-  "comparison|Which is bigger?": ["Which is big?","Which is biggest?","Which is more bigger?"],
-  "comparison|My bike is as old as your bike.": ["My bike is as older as your bike.","My bike is older as your bike.","My bike is as old than your bike."],
-  "comparison|This is the most interesting book in our library.": ["This is the more interesting book in our library.","This is the interestingest book in our library.","This is more interesting than book in our library."],
-  "comparison|Which season do you like the best of the four?": ["Which season do you like the better of the four?","Which season do you like good of the four?","Which season do you like the most best of the four?"],
-  "comparison|My sister can swim faster than I can.": ["My sister can swim fast than I can.","My sister can swim fastest than I can.","My sister can swim more faster than I can."],
-  "passive-voice|English is spoken in many countries.": ["English was spoken in many countries.","English is speaking in many countries.","English is spoken in only one country."],
-  "passive-voice|This book is read by many students.": ["This book is reads by many students.","This book is reading by many students.","This book is to read by many students."],
-  "passive-voice|This song was written by her.": ["This song was written for her.","This song was sung by her.","This song was wrote by her."],
-  "passive-voice|These pictures were taken last week.": ["These pictures were take last week.","These pictures were took last week.","These pictures were taking last week."],
-  "passive-voice|This app is used by many people.": ["This app is use by many people.","This app is uses by many people.","This app is using by many people."],
-  "passive-voice|This dish is called sushi.": ["This dish is call sushi.","This dish is calls sushi.","This dish is calling sushi."],
-  "passive-voice|This desk is made of wood.": ["This desk is make of wood.","This desk is makes of wood.","This desk is making of wood."],
-  "passive-voice|Butter is made from milk.": ["Butter is make from milk.","Butter is makes from milk.","Butter is making from milk."],
-  "passive-voice|This window was broken by the boy.": ["This window was break by the boy.","This window was broke by the boy.","This window was breaking by the boy."],
-  "passive-voice|This letter will be sent tomorrow.": ["This letter will be send tomorrow.","This letter will be sends tomorrow.","This letter will be sending tomorrow."],
-  "passive-voice|Lunch is served.": ["Lunch is serve.","Lunch is serves.","Lunch is serving."],
-  "passive-voice|English is spoken here.": ["English is speak here.","English is speaks here.","English is speaking here."],
-  "passive-voice|It was painted yesterday.": ["It was paint yesterday.","It was paints yesterday.","It was painting yesterday."],
-  "passive-voice|Rice is grown here.": ["Rice is grow here.","Rice is grew here.","Rice is growing here."],
-  "passive-voice|When was this old bridge built?": ["When was this old bridge build?","When was this old bridge builds?","When was this old bridge building?"],
-  "passive-voice|These cookies were made by my little brother.": ["These cookies were make by my little brother.","These cookies were makes by my little brother.","These cookies were making by my little brother."],
-  "passive-voice|Is this song known to people around the world?": ["Is this song know to people around the world?","Is this song knew to people around the world?","Is this song knowing to people around the world?"],
-  "passive-voice|This room is not used on Sundays.": ["This room is not use on Sundays.","This room is not uses on Sundays.","This room is not using on Sundays."],
-  "present-perfect|I have lived in this town since I was born.": ["I has lived in this town since I was born.","I having lived in this town since I was born.","I had lived in this town since I was born."],
-  "present-perfect|She has studied English for six years.": ["She have studied English for six years.","She having studied English for six years.","She had studied English for six years."],
-  "present-perfect|We have been friends for a long time.": ["We has been friends for a long time.","We having been friends for a long time.","We had been friends for a long time."],
-  "present-perfect|Have you ever read this novel?": ["Has you ever read this novel?","Having you ever read this novel?","Had you ever read this novel?"],
-  "present-perfect|I have never eaten such a delicious cake.": ["I has never eaten such a delicious cake.","I having never eaten such a delicious cake.","I had never eaten such a delicious cake."],
-  "present-perfect|The bus has just arrived at the station.": ["The bus have just arrived at the station.","The bus having just arrived at the station.","The bus had just arrived at the station."],
-  "present-perfect|She has already finished the dishes.": ["She have already finished the dishes.","She having already finished the dishes.","She had already finished the dishes."],
-  "present-perfect|I have not written the letter yet.": ["I has not written the letter yet.","I having not written the letter yet.","I had not written the letter yet."],
-  "present-perfect|Have you ever been to Kyoto?": ["Has you ever been to Kyoto?","Having you ever been to Kyoto?","Had you ever been to Kyoto?"],
-  "present-perfect|I have lost my key.": ["I has lost my key.","I having lost my key.","I had lost my key."],
-  "present-perfect|He has just left.": ["He have just left.","He having just left.","He had just left."],
-  "present-perfect|Have you finished yet?": ["Has you finished yet?","Having you finished yet?","Had you finished yet?"],
-  "present-perfect|We have met before.": ["We has met before.","We having met before.","We had met before."],
-  "present-perfect|Winter has finally come.": ["Winter have finally come.","Winter having finally come.","Winter had finally come."],
-  "present-perfect|My uncle has lived in Tokyo for ten years.": ["My uncle have lived in Tokyo for ten years.","My uncle having lived in Tokyo for ten years.","My uncle had lived in Tokyo for ten years."],
-  "present-perfect|How many times have you visited this museum?": ["How many times has you visited this museum?","How many times having you visited this museum?","How many times had you visited this museum?"],
-  "present-perfect|I have never seen a rainbow over the sea.": ["I have just seen a rainbow over the sea.","I have never saw a rainbow over the sea.","I have seen a rainbow over the sea twice."],
-  "present-perfect|She has just come home from the library.": ["She have just come home from the library.","She having just come home from the library.","She had just come home from the library."],
-  "make-show|The warm soup made us sleepy.": ["The warm soup made we sleepy.","The warm soup made our sleepy.","The warm soup made ours sleepy."],
-  "make-show|His words made me angry last night.": ["His words made I angry last night.","His words made my angry last night.","His words made mine angry last night."],
-  "make-show|The sad story made her cry.": ["The sad story made her to cry.","The sad story made her cried.","The sad story made her cries."],
-  "make-show|He showed me that the news was true.": ["He showed I that the news was true.","He showed my that the news was true.","He showed me what the news was true."],
-  "make-show|She told me that she was busy.": ["She told I that she was busy.","She told my that she was busy.","She told me what she was busy."],
-  "make-show|This graph shows us that prices are rising.": ["This graph shows we that prices are rising.","This graph shows our that prices are rising.","This graph shows us what prices are rising."],
-  "make-show|The email showed us that the plan changed.": ["The email showed we that the plan changed.","The email showed our that the plan changed.","The email showed us what the plan changed."],
-  "make-show|The award made him proud.": ["The award made he proud.","The award made his proud.","The award made he is proud."],
-  "make-show|Music makes me happy.": ["Music makes I happy.","Music makes my happy.","Music makes mine happy."],
-  "make-show|She made us laugh.": ["She made us to laugh.","She made us laughed.","She made us laughs."],
-  "make-show|It made me smile.": ["It made me to smile.","It made me smiled.","It made me smiles."],
-  "make-show|Rain makes me sad.": ["Rain makes I sad.","Rain makes my sad.","Rain makes mine sad."],
-  "make-show|He made us run.": ["He made us to run.","He made us ran.","He made us runs."],
-  "make-show|The game made me nervous.": ["The game made I nervous.","The game made me happy.","The game made me nervously."],
-  "make-show|The picture shows us that the town has changed.": ["The picture shows we that the town has changed.","The picture shows our that the town has changed.","The picture shows us what the town has changed."],
-  "make-show|The good news made everyone in the room happy.": ["The good news made everyone in the room happily.","The good news made everyone in the room happiness.","The good news made everyone in the room to happy."],
-  "make-show|My brother made me clean his room yesterday.": ["My brother made me to clean his room yesterday.","My brother made me cleaned his room yesterday.","My brother made me cleans his room yesterday."],
-  "make-show|Our teacher told us that the test was easy.": ["Our teacher told we that the test was easy.","Our teacher told our that the test was easy.","Our teacher told us what the test was easy."],
-  "present-perfect-progressive|I have been studying for two hours.": ["I have be studying for two hours.","I have being studying for two hours.","I have was studying for two hours."],
-  "present-perfect-progressive|She has been running since this morning.": ["She has be running since this morning.","She has being running since this morning.","She has was running since this morning."],
-  "present-perfect-progressive|They have been waiting for thirty minutes.": ["They have be waiting for thirty minutes.","They have being waiting for thirty minutes.","They have was waiting for thirty minutes."],
-  "present-perfect-progressive|It has been raining since yesterday.": ["It has be raining since yesterday.","It has being raining since yesterday.","It has was raining since yesterday."],
-  "present-perfect-progressive|How long have you been swimming?": ["How long have you be swimming?","How long have you being swimming?","How long have you was swimming?"],
-  "present-perfect-progressive|We have been playing tennis since noon.": ["We have be playing tennis since noon.","We have being playing tennis since noon.","We have was playing tennis since noon."],
-  "present-perfect-progressive|He has been reading for an hour.": ["He has be reading for an hour.","He has being reading for an hour.","He has was reading for an hour."],
-  "present-perfect-progressive|What have you been doing?": ["What have you be doing?","What have you being doing?","What have you was doing?"],
-  "present-perfect-progressive|I have been looking for you.": ["I have be looking for you.","I have being looking for you.","I have was looking for you."],
-  "present-perfect-progressive|How long has she been working here?": ["How long has she be working here?","How long has she being working here?","How long has she was working here?"],
-  "present-perfect-progressive|It has been snowing.": ["It has be snowing.","It has being snowing.","It has was snowing."],
-  "present-perfect-progressive|I have been cooking.": ["I have be cooking.","I have being cooking.","I have was cooking."],
-  "present-perfect-progressive|Has he been practicing?": ["Has he be practicing?","Has he being practicing?","Has he was practicing?"],
-  "present-perfect-progressive|We have been walking for hours.": ["We have be walking for hours.","We have being walking for hours.","We have was walking for hours."],
-  "present-perfect-progressive|My sister has been watching TV since lunch.": ["My sister has be watching TV since lunch.","My sister has being watching TV since lunch.","My sister has was watching TV since lunch."],
-  "present-perfect-progressive|How long have they been living in this village?": ["How long have they be living in this village?","How long have they being living in this village?","How long have they was living in this village?"],
-  "present-perfect-progressive|He has been writing a letter since this morning.": ["He has be writing a letter since this morning.","He has being writing a letter since this morning.","He has was writing a letter since this morning."],
-  "present-perfect-progressive|We have been waiting for the bus since nine.": ["We have be waiting for the bus since nine.","We have being waiting for the bus since nine.","We have was waiting for the bus since nine."],
-  "infinitives-advanced|It is important for us to study English every day.": ["It is important of us to study English every day.","It is important to we to study English every day.","It is important for we to study English every day."],
-  "infinitives-advanced|It is difficult for him to wake up early.": ["It is difficult for he to wake up early.","It is difficult of he to wake up early.","It is difficult to he to wake up early."],
-  "infinitives-advanced|I want you to come to my birthday party.": ["I want to come to your birthday party.","You want me to come to your birthday party.","I want you come to my birthday party."],
-  "infinitives-advanced|The teacher told us to be quiet in the library.": ["The teacher told us be quiet in the library.","The teacher told we to be quiet in the library.","The teacher told us being quiet in the library."],
-  "infinitives-advanced|Let me help you with the dishes.": ["Let me to help you with the dishes.","Let I help you with the dishes.","Let me helping you with the dishes."],
-  "infinitives-advanced|My parents let me go to the concert.": ["My parents let me to go to the concert.","My parents let me going to the concert.","My parents let me went to the concert."],
-  "infinitives-advanced|Can you help me carry this heavy box?": ["Can you help me carried this heavy box?","Can you help me carries this heavy box?","Can you help I carry this heavy box?"],
-  "infinitives-advanced|She told me not to be late again.": ["She told me no be late again.","She told I not to be late again.","She told me not be late again."],
-  "infinitives-advanced|She asked me to water the plants every morning.": ["She asked me water the plants every morning.","She asked me watering the plants every morning.","She asked I to water the plants every morning."],
-  "infinitives-advanced|Is it necessary for you to practice every day?": ["Is it necessary for your to practice every day?","Is it necessary of your to practice every day?","Is it necessary to your to practice every day?"],
-  "infinitives-advanced|Let me try.": ["Let me to try.","Let I try.","Let me tries."],
-  "infinitives-advanced|Help me clean up.": ["Help me cleans up.","Help I clean up.","Help me cleaned up."],
-  "infinitives-advanced|I want you to stay.": ["I want to stay.","I want you to leave.","You want me to stay."],
-  "infinitives-advanced|He asked me to wait.": ["He asked me wait.","He asked me waiting.","He asked I to wait."],
-  "infinitives-advanced|It is fun for me to learn new words.": ["It is fun for I to learn new words.","It is fun of I to learn new words.","It is fun to I to learn new words."],
-  "infinitives-advanced|My father wants me to study abroad next year.": ["My father wants me study abroad next year.","My father wants me studying abroad next year.","My father wants I to study abroad next year."],
-  "infinitives-advanced|She helped me find my bag at the station.": ["She helped me finds my bag at the station.","She helped I find my bag at the station.","She helped me found my bag at the station."],
-  "infinitives-advanced|Our coach told us to drink plenty of water.": ["Our coach told us drink plenty of water.","Our coach told we to drink plenty of water.","Our coach told us drinking plenty of water."],
-  "indirect-questions|I know what he wants.": ["I know what does he want.","I know what he wanted.","I know why he wants it."],
-  "indirect-questions|Do you know where she lives?": ["Do you know where does she live?","Do you know where she live?","Do you know where lives she?"],
-  "indirect-questions|I do not know how she did it.": ["I do not know how did she do it.","I do not know how she do it.","I do not know how did it she."],
-  "indirect-questions|Tell me who broke the window.": ["Tell me who break the window.","Tell me who breaking the window.","Tell me who does broke the window."],
-  "indirect-questions|Do you know where the bus stop is?": ["Do you know where is the bus stop?","Do you know where the bus stop are?","Do you know where the bus stop be?"],
-  "indirect-questions|I wonder how old he is.": ["I wonder how old is he.","I wonder how old he are.","I wonder how old does he."],
-  "indirect-questions|Do you know when he will come?": ["Do you know when will he come?","Do you know when he come will?","Do you know when he will comes?"],
-  "indirect-questions|Tell me what you have done today.": ["Tell me what have you done today.","Tell me what you has done today.","Tell me what you have did today."],
-  "indirect-questions|Tell me how much water you need.": ["Tell me how much water do you need.","Tell me how much water you needs.","Tell me how much water need you do."],
-  "indirect-questions|I forgot what the answer was.": ["I forgot what was the answer.","I forgot what the answer were.","I forgot what did the answer be."],
-  "indirect-questions|Tell me what happened.": ["Tell me what happen.","Tell me what happening.","Tell me what did happened."],
-  "indirect-questions|I know who won.": ["I know who win.","I know who did won.","I know who winning."],
-  "indirect-questions|Guess where I went.": ["Guess where did I go.","Guess where I goes.","Guess where I going."],
-  "indirect-questions|I wonder why he left.": ["I wonder why did he leave.","I wonder why he leave.","I wonder why he leaving."],
-  "indirect-questions|Can you tell me when the next train leaves?": ["Can you tell me when does the next train leave?","Can you tell me when the next train leave?","Can you tell me when leaves the next train?"],
-  "indirect-questions|I remember what she said to me that day.": ["I remember what did she say to me that day.","I remember what she say to me that day.","I remember what she saying to me that day."],
-  "indirect-questions|Do you know how much this camera costs?": ["Do you know how much does this camera cost?","Do you know how much this camera cost?","Do you know how much costs this camera?"],
-  "indirect-questions|Please tell me which color you like best.": ["Please tell me which color do you like best.","Please tell me which color you likes best.","Please tell me which color like you best."],
-  "past-participle-modifier|The picture painted by Picasso is famous.": ["The picture paint by Picasso is famous.","The picture paints by Picasso is famous.","The picture painting by Picasso is famous."],
-  "past-participle-modifier|There is a place called Little India.": ["There is a place call Little India.","There is a place calls Little India.","There is a place calling Little India."],
-  "past-participle-modifier|Cameras made in Japan are popular.": ["Cameras make in Japan are popular.","Cameras makes in Japan are popular.","Cameras making in Japan are popular."],
-  "past-participle-modifier|The language spoken in Brazil is Portuguese.": ["The language speak in Brazil is Portuguese.","The language speaks in Brazil is Portuguese.","The language speaking in Brazil is Portuguese."],
-  "past-participle-modifier|I found a wallet left on the bench.": ["I found a wallet leave on the bench.","I found a wallet leaves on the bench.","I found a wallet leaving on the bench."],
-  "past-participle-modifier|Products made in Germany are known for their quality.": ["Products make in Germany are known for their quality.","Products makes in Germany are known for their quality.","Products making in Germany are known for their quality."],
-  "past-participle-modifier|This is a book written in English.": ["This is a book write in English.","This is a book wrote in English.","This is a book writing in English."],
-  "past-participle-modifier|This is a photo taken in Kyoto.": ["This is a photo take in Kyoto.","This is a photo took in Kyoto.","This is a photo taking in Kyoto."],
-  "past-participle-modifier|I have a watch made in Switzerland.": ["I have a watch make in Switzerland.","I have a watch makes in Switzerland.","I have a watch making in Switzerland."],
-  "past-participle-modifier|The shoes sold at that store are cheap.": ["The shoes sell at that store are cheap.","The shoes sells at that store are cheap.","The shoes selling at that store are cheap."],
-  "past-participle-modifier|I like bread baked here.": ["I like bread bake here.","I like bread bakes here.","I like bread baking here."],
-  "past-participle-modifier|Read the letter sent yesterday.": ["Reads the letter sent yesterday.","Reading the letter sent yesterday.","To read the letter sent yesterday."],
-  "past-participle-modifier|Look at the cars made here.": ["Look at the cars make here.","Look at the cars makes here.","Look at the cars making here."],
-  "past-participle-modifier|Try the apples grown nearby.": ["Try the apples grow nearby.","Try the apples grew nearby.","Try the apples growing nearby."],
-  "past-participle-modifier|The song sung by the children was beautiful.": ["The song sing by the children was beautiful.","The song sang by the children was beautiful.","The song singing by the children was beautiful."],
-  "past-participle-modifier|This is a bridge built about fifty years ago.": ["This is a bridge build about fifty years ago.","This is a bridge builds about fifty years ago.","This is a bridge building about fifty years ago."],
-  "past-participle-modifier|I ate some bread made by my sister.": ["I ate some bread make by my sister.","I ate some bread makes by my sister.","I ate some bread making by my sister."],
-  "past-participle-modifier|Do you know the man invited to the party?": ["Do you know the man invite to the party?","Do you know the man invites to the party?","Do you know the man inviting to the party?"],
-  "present-participle-modifier|The girl playing the piano is Yuki.": ["The girl who played the piano yesterday is Yuki.","The girl playing the guitar is Yuki.","The girl plays the piano is Yuki."],
-  "present-participle-modifier|Look at the cat sleeping on the sofa.": ["Look at the cat sleep on the sofa.","Look at the cat sleeps on the sofa.","Look at the cat slept on the sofa."],
-  "present-participle-modifier|The man playing the guitar is my music teacher.": ["The man play the guitar is my music teacher.","The man plays the guitar is my music teacher.","The man to play the guitar is my music teacher."],
-  "present-participle-modifier|Look at the woman reading a book in the picture.": ["Look at the woman read a book in the picture.","Look at the woman reads a book in the picture.","Look at the woman to read a book in the picture."],
-  "present-participle-modifier|The boys reading books are my sons.": ["The boys read books are my sons.","The boys reads books are my sons.","The boys to read books are my sons."],
-  "present-participle-modifier|The dog running in the garden is mine.": ["The dog run in the garden is mine.","The dog runs in the garden is mine.","The dog ran in the garden is mine."],
-  "present-participle-modifier|Do you know the woman smiling over there?": ["Do you know the woman smile over there?","Do you know the woman smiles over there?","Do you know the woman smiled over there?"],
-  "present-participle-modifier|Look at the boys swimming over there.": ["Look at the boys swim over there.","Look at the boys swims over there.","Look at the boys swam over there."],
-  "present-participle-modifier|The boy wearing a cap is Ken.": ["The boy wear a cap is Ken.","The boy wears a cap is Ken.","The boy wore a cap is Ken."],
-  "present-participle-modifier|I saw a bird flying over the lake.": ["I saw a bird flies over the lake.","I saw a bird flew over the lake.","I saw a bird to fly over the lake."],
-  "present-participle-modifier|Look at the baby sleeping there.": ["Look at the baby sleep there.","Look at the baby sleeps there.","Look at the baby slept there."],
-  "present-participle-modifier|The boy running there is Tom.": ["The boy run there is Tom.","The boy runs there is Tom.","The boy ran there is Tom."],
-  "present-participle-modifier|Watch the clouds moving east.": ["Watch the clouds moves east.","Watch the clouds moved east.","Watch the clouds to move east."],
-  "present-participle-modifier|The dog barking outside is mine.": ["The dog bark outside is mine.","The dog barks outside is mine.","The dog barked outside is mine."],
-  "present-participle-modifier|The girl talking to our teacher is my sister.": ["The girl talk to our teacher is my sister.","The girl talks to our teacher is my sister.","The girl talked to our teacher is my sister."],
-  "present-participle-modifier|Do you see the boy standing near the gate?": ["Do you see the boy stand near the gate?","Do you see the boy stands near the gate?","Do you see the boy stood near the gate?"],
-  "present-participle-modifier|The children playing soccer in the park are classmates.": ["The children play soccer in the park are classmates.","The children plays soccer in the park are classmates.","The children to play soccer in the park are classmates."],
-  "present-participle-modifier|The woman carrying a red bag is my aunt.": ["The woman carry a red bag is my aunt.","The woman carries a red bag is my aunt.","The woman carried a red bag is my aunt."],
-  "contact-clause|The book I bought yesterday was interesting.": ["The book bought I yesterday was interesting.","The book I buy yesterday was interesting.","The book I buying yesterday was interesting."],
-  "contact-clause|This is a picture I found on the internet.": ["This is a picture found I on the internet.","This is a picture I finds on the internet.","This is a picture I finding on the internet."],
-  "contact-clause|The movie we watched was exciting.": ["The movie watched we was exciting.","The movie we watches was exciting.","The movie we watching was exciting."],
-  "contact-clause|The cookies my mother baked were delicious.": ["The cookies baked my mother were delicious.","The cookies my mother bake were delicious.","The cookies my mother baking were delicious."],
-  "contact-clause|This is the cake she made.": ["This is the cake she bought.","This is the cake she is making.","This is the cake made she."],
-  "contact-clause|The letter she wrote was in English.": ["The letter wrote she was in English.","The letter she write was in English.","The letter she writing was in English."],
-  "contact-clause|I saw the website the teacher recommended.": ["I saw the website recommended the teacher.","I saw the website the teacher recommend.","I saw the website the teacher recommending."],
-  "contact-clause|The picture he showed me was beautiful.": ["The picture showed he me was beautiful.","The picture he show me was beautiful.","The picture he showing me was beautiful."],
-  "contact-clause|The snacks Tom brought were delicious.": ["The snacks brought Tom were delicious.","The snacks Tom bring were delicious.","The snacks Tom bringing were delicious."],
-  "contact-clause|Do you know the man she met?": ["Do you know the man met she?","Do you know the man she meet?","Do you know the man she meeting?"],
-  "contact-clause|The pen I lost was blue.": ["The pen lost I was blue.","The pen I loses was blue.","The pen I losing was blue."],
-  "contact-clause|The cake I baked burned.": ["The cake baked I burned.","The cake I bakes burned.","The cake I baking burned."],
-  "contact-clause|The bag I want is expensive.": ["The bag want I is expensive.","The bag I wants is expensive.","The bag I wanting is expensive."],
-  "contact-clause|The dog we saw ran away.": ["The dog saw we ran away.","The dog we sees ran away.","The dog we seeing ran away."],
-  "contact-clause|This is the song we sang at the festival.": ["This is the song sang we at the festival.","This is the song we sings at the festival.","This is the song we singing at the festival."],
-  "contact-clause|The people I met in Canada were very kind.": ["The people met I in Canada were very kind.","The people I meets in Canada were very kind.","The people I meeting in Canada were very kind."],
-  "contact-clause|Can I borrow the dictionary you used yesterday?": ["Can I borrow the dictionary used you yesterday?","Can I borrow the dictionary you uses yesterday?","Can I borrow the dictionary you using yesterday?"],
-  "contact-clause|The restaurant my father likes is near the station.": ["The restaurant likes my father is near the station.","The restaurant my father like is near the station.","The restaurant my father liking is near the station."],
-  "relative-pronouns|The boy who plays soccer is Ken.": ["The boy which plays soccer is Ken.","The boy where plays soccer is Ken.","The boy when plays soccer is Ken."],
-  "relative-pronouns|The book which I read was interesting.": ["The book why I read was interesting.","The book what I read was interesting.","The book when I read was interesting."],
-  "relative-pronouns|I know a girl who can speak French.": ["I know a girl which can speak French.","I know a girl where can speak French.","I know a girl when can speak French."],
-  "relative-pronouns|I have a dog which can swim well.": ["I have a dog why can swim well.","I have a dog what can swim well.","I have a dog when can swim well."],
-  "relative-pronouns|This is a movie that makes people happy.": ["This is a movie what makes people happy.","This is a movie when makes people happy.","This is a movie where makes people happy."],
-  "relative-pronouns|I know a shop which sells English comic books.": ["I know a shop why sells English comic books.","I know a shop what sells English comic books.","I know a shop when sells English comic books."],
-  "relative-pronouns|The girl who sings well is Yui.": ["The girl which sings well is Yui.","The girl where sings well is Yui.","The girl when sings well is Yui."],
-  "relative-pronouns|Gandhi is a man who has influenced a lot of people.": ["Gandhi is a man which has influenced a lot of people.","Gandhi is a man where has influenced a lot of people.","Gandhi is a man when has influenced a lot of people."],
-  "relative-pronouns|I have an uncle who is a famous doctor.": ["I have an uncle which is a famous doctor.","I have an uncle where is a famous doctor.","I have an uncle when is a famous doctor."],
-  "relative-pronouns|The picture that you took is beautiful.": ["The picture what you took is beautiful.","The picture when you took is beautiful.","The picture where you took is beautiful."],
-  "relative-pronouns|I like dogs that swim.": ["I like dogs what swim.","I like dogs when swim.","I like dogs where swim."],
-  "relative-pronouns|Choose a color that you like.": ["Choose a color what you like.","Choose a color that do you like.","Choose a color that you likes."],
-  "relative-pronouns|I want a bird that talks.": ["I want a bird what talks.","I want a bird when talks.","I want a bird where talks."],
-  "relative-pronouns|Find someone who knows Ken.": ["Find someone which knows Ken.","Find someone where knows Ken.","Find someone when knows Ken."],
-  "relative-pronouns|The woman who lives next door teaches us English.": ["The woman which lives next door teaches us English.","The woman where lives next door teaches us English.","The woman when lives next door teaches us English."],
-  "relative-pronouns|This is the train which goes to the airport.": ["This is the train why goes to the airport.","This is the train what goes to the airport.","This is the train when goes to the airport."],
-  "relative-pronouns|Do you know the boy who wrote this poem?": ["Do you know the boy which wrote this poem?","Do you know the boy where wrote this poem?","Do you know the boy when wrote this poem?"],
-  "relative-pronouns|I want to visit a country that has many lakes.": ["I want to visit a country what has many lakes.","I want to visit a country when has many lakes.","I want to visit a country where has many lakes."],
-  "subjunctive|If I were you, I would study harder.": ["If I were you, I would not study harder.","If you were me, you would study harder.","If I am you, I would study harder."],
-  "subjunctive|I wish I could go to school.": ["I wish I can go to school.","I wish I will go to school.","I wish I shall go to school."],
-  "subjunctive|If I were a cat, I would sleep all day.": ["If I were a cat, I would sleep all night.","If I will be a cat, I would sleep all day.","If I were a cat, I would play all day."],
-  "subjunctive|I wish I could play the piano.": ["I wish I can play the piano.","I wish I will play the piano.","I wish I shall play the piano."],
-  "subjunctive|I wish I were taller.": ["I wish I were shorter.","I wish I am taller.","I thought I was taller."],
-  "subjunctive|I wish I were good at math.": ["I wish I am good at math.","I wish I are good at math.","I wish I will be good at math."],
-  "subjunctive|I wish we could help you.": ["I wish we can help you.","I wish we will help you.","I wish we shall help you."],
-  "subjunctive|I wish I knew her phone number.": ["I wish I know her phone number.","I wish I knows her phone number.","I wish I will know her phone number."],
-  "subjunctive|I wish my town had a river.": ["I wish my town have a river.","I wish my town has a river.","I wish my town will have a river."],
-  "subjunctive|I wish I could speak English well.": ["I wish I can speak English well.","I wish I will speak English well.","I wish I shall speak English well."],
-  "subjunctive|I wish I could fly.": ["I wish I can fly.","I wish I will fly.","I wish I shall fly."],
-  "subjunctive|I wish it were sunny.": ["I wish it am sunny.","I wish it are sunny.","I wish it will be sunny."],
-  "subjunctive|I wish I had time.": ["I wish I have time.","I wish I has time.","I wish I will have time."],
-  "subjunctive|I wish you were here.": ["I wish you are here.","I wish you is here.","I wish you will be here."],
-  "subjunctive|If I had a bike, I could visit you.": ["If I have a bike, I could visit you.","If I has a bike, I could visit you.","If I will have a bike, I could visit you."],
-  "subjunctive|If I were rich, I would travel around the world.": ["If I am rich, I would travel around the world.","If I are rich, I would travel around the world.","If I will be rich, I would travel around the world."],
-  "subjunctive|I wish I could visit my grandparents every weekend.": ["I wish I can visit my grandparents every weekend.","I wish I will visit my grandparents every weekend.","I wish I shall visit my grandparents every weekend."],
-  "subjunctive|If it were warmer, we could swim in the river.": ["If it am warmer, we could swim in the river.","If it are warmer, we could swim in the river.","If it will be warmer, we could swim in the river."]
+  "be-verbs|I am a student.": [
+    "I is a student.",
+    "I am a teacher.",
+    "I am student."
+  ],
+  "be-verbs|You are my friend.": [
+    "I am my friend.",
+    "You is my friend.",
+    "You were my friend."
+  ],
+  "be-verbs|This is a pencil.": [
+    "That is a pencil.",
+    "This is a pen.",
+    "This is pencil."
+  ],
+  "be-verbs|She is kind.": [
+    "She kind.",
+    "She was kind.",
+    "She is busy."
+  ],
+  "be-verbs|We are in the same class.": [
+    "We are in same class.",
+    "They are in the same class.",
+    "We were in the same class."
+  ],
+  "be-verbs|I am not Takuya.": [
+    "I am Takuya.",
+    "He is not Takuya.",
+    "I was not Takuya."
+  ],
+  "be-verbs|He is not a doctor.": [
+    "He is a doctor.",
+    "He is not doctor.",
+    "She is not a doctor."
+  ],
+  "be-verbs|Are you twelve years old?": [
+    "Were you twelve years old?",
+    "Are you twenty years old?",
+    "Are you twelve year old?"
+  ],
+  "be-verbs|Is that a school?": [
+    "Is this a school?",
+    "Is that a library?",
+    "Is that school?"
+  ],
+  "be-verbs|I am an English teacher.": [
+    "I am English teacher.",
+    "I am a English teacher.",
+    "I was an English teacher."
+  ],
+  "be-verbs|I am Ken.": [
+    "You are Ken.",
+    "I was Ken.",
+    "I is Ken."
+  ],
+  "be-verbs|It is sunny.": [
+    "It is rainy.",
+    "It was sunny.",
+    "It is sun."
+  ],
+  "be-verbs|Are you busy?": [
+    "Were you busy?",
+    "Are you free?",
+    "Do you busy?"
+  ],
+  "be-verbs|We are ready.": [
+    "We is ready.",
+    "We were ready.",
+    "We are late."
+  ],
+  "be-verbs|Is your sister a high school student?": [
+    "Is your brother a high school student?",
+    "Is your sister a college student?",
+    "Is your sister high school student?"
+  ],
+  "be-verbs|My brother is on the soccer team.": [
+    "My brother are on the soccer team.",
+    "My brother is on the baseball team.",
+    "My brother was on the soccer team."
+  ],
+  "be-verbs|Those students are not from our school.": [
+    "These students are not from our school.",
+    "Those students are from our school.",
+    "Those students is not from our school."
+  ],
+  "be-verbs|My favorite subject is music.": [
+    "My favorite subject are music.",
+    "My favorite subject is art.",
+    "My favorite subject was music."
+  ],
+  "general-verbs|I play tennis.": [
+    "I watch tennis.",
+    "I played tennis.",
+    "I plays tennis."
+  ],
+  "general-verbs|I like English.": [
+    "I study English.",
+    "I liked English.",
+    "I am like English."
+  ],
+  "general-verbs|I eat breakfast every morning.": [
+    "I eat lunch every morning.",
+    "I eats breakfast every morning.",
+    "I eat breakfast on Sundays."
+  ],
+  "general-verbs|I have two dogs.": [
+    "I have three dogs.",
+    "I have two cats.",
+    "I had two dogs."
+  ],
+  "general-verbs|I do not watch TV.": [
+    "I did not watch TV.",
+    "I am not watch TV.",
+    "I watch TV."
+  ],
+  "general-verbs|Do you like music?": [
+    "Did you like music?",
+    "Are you like music?",
+    "Do they like music?"
+  ],
+  "general-verbs|I do not have a smartphone.": [
+    "I did not have a smartphone.",
+    "I do not have smartphone.",
+    "I have a smartphone."
+  ],
+  "general-verbs|I play soccer.": [
+    "I played soccer.",
+    "I watch soccer.",
+    "I am play soccer."
+  ],
+  "general-verbs|We study English.": [
+    "They study English.",
+    "We teach English.",
+    "We studies English."
+  ],
+  "general-verbs|They eat breakfast every day.": [
+    "They eats breakfast every day.",
+    "They make breakfast every day.",
+    "They eat breakfast on weekends."
+  ],
+  "general-verbs|I cook.": [
+    "I cooked.",
+    "I eat.",
+    "We cook."
+  ],
+  "general-verbs|We run.": [
+    "We ran.",
+    "We walk.",
+    "We are run."
+  ],
+  "general-verbs|They sing well.": [
+    "They dance well.",
+    "They sang well.",
+    "They sing good."
+  ],
+  "general-verbs|I read books.": [
+    "I write books.",
+    "I read newspapers.",
+    "I read book."
+  ],
+  "general-verbs|Do you walk to school every day?": [
+    "Did you walk to school every day?",
+    "Are you walk to school every day?",
+    "Do you walk to school on Mondays?"
+  ],
+  "general-verbs|We do not use computers at home.": [
+    "We did not use computers at home.",
+    "We do not use computers at school.",
+    "We do not uses computers at home."
+  ],
+  "general-verbs|I practice the piano after dinner.": [
+    "I practice the piano before dinner.",
+    "I practiced the piano after dinner.",
+    "I practice piano after dinner."
+  ],
+  "general-verbs|My friends and I play basketball after school.": [
+    "My friends and I play basketball before school.",
+    "My friends and I played basketball after school.",
+    "My friends and I plays basketball after school."
+  ],
+  "can|I can swim fast.": [
+    "I can swims fast.",
+    "I can run fast.",
+    "I can swim well."
+  ],
+  "can|He can play the guitar.": [
+    "He cannot play the guitar.",
+    "He can play guitar.",
+    "He can plays the guitar."
+  ],
+  "can|She can speak English.": [
+    "He can speak English.",
+    "She can read English.",
+    "She can speaks English."
+  ],
+  "can|I cannot ski.": [
+    "I can ski.",
+    "I cannot skate.",
+    "I do not can ski."
+  ],
+  "can|Can you cook curry?": [
+    "Do you cook curry?",
+    "Can you cook rice?",
+    "Can you cooks curry?"
+  ],
+  "can|Can he run fast?": [
+    "Does he run fast?",
+    "Can he runs fast?",
+    "Can he run far?"
+  ],
+  "can|Can you cook breakfast?": [
+    "Did you cook breakfast?",
+    "Can you cooking breakfast?",
+    "Can you eat breakfast?"
+  ],
+  "can|Can she play tennis?": [
+    "Does she play tennis?",
+    "Can she plays tennis?",
+    "Can she play table tennis?"
+  ],
+  "can|We can dance.": [
+    "We cannot dance.",
+    "We can dancing.",
+    "We can sing."
+  ],
+  "can|I cannot drive.": [
+    "I can drive.",
+    "I could not drive.",
+    "I cannot to drive."
+  ],
+  "can|Birds can fly.": [
+    "Birds cannot fly.",
+    "Birds can swim.",
+    "Birds can flies."
+  ],
+  "can|Can you dance?": [
+    "Do you dance?",
+    "Can you dancing?",
+    "Can they dance?"
+  ],
+  "can|She can skate.": [
+    "She cannot skate.",
+    "She can ski.",
+    "She can skates."
+  ],
+  "can|I can read English.": [
+    "I can write English.",
+    "I can to read English.",
+    "I can speak English."
+  ],
+  "can|Can you see the moon from here?": [
+    "Can you see moon from here?",
+    "Can you see the moon from there?",
+    "Can you see the sun from here?"
+  ],
+  "can|My little sister cannot ride a bike yet.": [
+    "My little sister cannot ride bike yet.",
+    "My little sister could not ride a bike yet.",
+    "My little sister cannot rides a bike yet."
+  ],
+  "can|We can use this room after school.": [
+    "We cannot use this room after school.",
+    "We can use this room before school.",
+    "We can to use this room after school."
+  ],
+  "can|Can your brother play the piano?": [
+    "Can your sister play the piano?",
+    "Can your brother play piano?",
+    "Can your brother play the guitar?"
+  ],
+  "nouns|This is a book.": [
+    "This is book.",
+    "This is a notebook.",
+    "This is an book."
+  ],
+  "nouns|I have a dog.": [
+    "I have a cat.",
+    "I have dog.",
+    "I have two dogs."
+  ],
+  "nouns|That is an apple.": [
+    "This is an apple.",
+    "That is a apple.",
+    "That is apple."
+  ],
+  "nouns|This is an egg.": [
+    "This is a egg.",
+    "This is egg.",
+    "This is an onion."
+  ],
+  "nouns|I have two pens.": [
+    "I have three pens.",
+    "I have a two pens.",
+    "I have two pen."
+  ],
+  "nouns|I like cats.": [
+    "I have cats.",
+    "I like a cats.",
+    "I like cat."
+  ],
+  "nouns|I have two boxes.": [
+    "I have two boxs.",
+    "I have three boxes.",
+    "I have two box."
+  ],
+  "nouns|This is my bag.": [
+    "That is my bag.",
+    "This is a my bag.",
+    "This is my box."
+  ],
+  "nouns|That is a school.": [
+    "This is a school.",
+    "That is school.",
+    "That is a store."
+  ],
+  "nouns|I have three books.": [
+    "I have three book.",
+    "I have two books.",
+    "I have a three books."
+  ],
+  "nouns|Dogs run.": [
+    "Dog run.",
+    "Dogs runs.",
+    "Dogs jump."
+  ],
+  "nouns|I like apples.": [
+    "I like oranges.",
+    "I like an apples.",
+    "I like apple."
+  ],
+  "nouns|Birds sing.": [
+    "Bird sing.",
+    "Birds sings.",
+    "Birds fly."
+  ],
+  "nouns|I need an umbrella.": [
+    "I need a umbrella.",
+    "I need umbrella.",
+    "I need an eraser."
+  ],
+  "nouns|I have three pencils in my bag.": [
+    "I have two pencils in my bag.",
+    "I have three pencil in my bag.",
+    "I have three pencils in bag."
+  ],
+  "nouns|Do you have a pen or a pencil?": [
+    "Do you have a pen and a pencil?",
+    "Do you have a pen or pencil?",
+    "Do they have a pen or a pencil?"
+  ],
+  "nouns|That is an old picture of our town.": [
+    "That is old picture of our town.",
+    "That is a old picture of our town.",
+    "This is an old picture of our town."
+  ],
+  "nouns|We have two English classes today.": [
+    "We have two English class today.",
+    "We have two English classes tomorrow.",
+    "We have two English lessons today."
+  ],
+  "question-words|What is this?": [
+    "Where is this?",
+    "What is that?",
+    "What this is?"
+  ],
+  "question-words|Who is that boy?": [
+    "Where is that boy?",
+    "Who is that boys?",
+    "Who is that girl?"
+  ],
+  "question-words|Where is the station?": [
+    "Where is station?",
+    "Where is the library?",
+    "Is this the station?"
+  ],
+  "question-words|When is your birthday?": [
+    "When your birthday is?",
+    "When is his birthday?",
+    "When is your party?"
+  ],
+  "question-words|How are you today?": [
+    "Where are you today?",
+    "How is you today?",
+    "How are they today?"
+  ],
+  "question-words|Who is he?": [
+    "Where is he?",
+    "Who is she?",
+    "Who he is?"
+  ],
+  "question-words|What is your favorite subject?": [
+    "What are your favorite subject?",
+    "What is his favorite subject?",
+    "What is your favorite sport?"
+  ],
+  "question-words|Who is your favorite singer?": [
+    "Who your favorite singer is?",
+    "Who is her favorite singer?",
+    "Who is your favorite actor?"
+  ],
+  "question-words|Where is the library?": [
+    "Where is library?",
+    "Where is the station?",
+    "Is that the library?"
+  ],
+  "question-words|Where are my shoes?": [
+    "Where are your shoes?",
+    "Where are my books?",
+    "Where is my shoes?"
+  ],
+  "question-words|Who are you?": [
+    "How old are you?",
+    "Who you are?",
+    "Where are you?"
+  ],
+  "question-words|Where is Ken?": [
+    "Who is Ken?",
+    "Where was Ken?",
+    "Where Ken is?"
+  ],
+  "question-words|What is that?": [
+    "Whose is that?",
+    "What that is?",
+    "Where is that?"
+  ],
+  "question-words|When is lunch?": [
+    "Where is lunch?",
+    "When is dinner?",
+    "When was lunch?"
+  ],
+  "question-words|Where is the key to this room?": [
+    "Where is key to this room?",
+    "Where is the door to this room?",
+    "Where was the key to this room?"
+  ],
+  "question-words|Who is the girl by the window?": [
+    "How old is the girl by the window?",
+    "Who is girl by the window?",
+    "Who is the girl by the door?"
+  ],
+  "question-words|When is the next tennis match?": [
+    "Where is the next tennis match?",
+    "When is next tennis match?",
+    "When is the next soccer match?"
+  ],
+  "question-words|What is your favorite Japanese food?": [
+    "What is your favorite Chinese food?",
+    "What is your favorite Japanese song?",
+    "What are your favorite Japanese food?"
+  ],
+  "nouns-advanced|I see some children in the park.": [
+    "I see some childs in the park.",
+    "I see some children in the garden.",
+    "I saw some children in the park."
+  ],
+  "nouns-advanced|Three men are on the bench.": [
+    "Three mans are on the bench.",
+    "Three men is on the bench.",
+    "Two men are on the bench."
+  ],
+  "nouns-advanced|I brush my teeth every day.": [
+    "I brush my tooths every day.",
+    "I brush my tooth every day.",
+    "I brush my teeth every Sunday."
+  ],
+  "nouns-advanced|I see many fish in the river.": [
+    "I see a few fish in the river.",
+    "I see many fish in the lake.",
+    "I catch many fish in the river."
+  ],
+  "nouns-advanced|I use two knives in the kitchen.": [
+    "I use two knifes in the kitchen.",
+    "I use two knifs in the kitchen.",
+    "I use three knives in the kitchen."
+  ],
+  "nouns-advanced|How many erasers do you have?": [
+    "How much erasers do you have?",
+    "How many pencils do you have?",
+    "How many eraser do you have?"
+  ],
+  "nouns-advanced|These are my pens.": [
+    "Those are my pens.",
+    "These is my pens.",
+    "These are my pen."
+  ],
+  "nouns-advanced|I have some notebooks.": [
+    "I have no notebooks.",
+    "I have some notebook.",
+    "I need some notebooks."
+  ],
+  "nouns-advanced|Do you have any questions?": [
+    "Do you have any question?",
+    "Do you have any answers?",
+    "Did you have any questions?"
+  ],
+  "nouns-advanced|I do not have any money.": [
+    "I do not have any time.",
+    "I do not have any moneys.",
+    "I do have some money."
+  ],
+  "nouns-advanced|These are apples.": [
+    "Those are apples.",
+    "These are apple.",
+    "These is apples."
+  ],
+  "nouns-advanced|Those are mine.": [
+    "These are mine.",
+    "Those are my.",
+    "Those is mine."
+  ],
+  "nouns-advanced|I need some water.": [
+    "I need some waters.",
+    "I need some milk.",
+    "I have some water."
+  ],
+  "nouns-advanced|We have no pets.": [
+    "We have some pets.",
+    "We has no pets.",
+    "They have no pets."
+  ],
+  "nouns-advanced|How many books do you read a month?": [
+    "How much books do you read a month?",
+    "How many books do you read a week?",
+    "How many book do you read a month?"
+  ],
+  "nouns-advanced|Do you have any brothers or sisters?": [
+    "Do you have any cousins?",
+    "Do they have any brothers or sisters?",
+    "Does you have any brothers or sisters?"
+  ],
+  "nouns-advanced|Those children are in the same class.": [
+    "These children are in the same class.",
+    "Those childs are in the same class.",
+    "Those children is in the same class."
+  ],
+  "nouns-advanced|How many people are in your family?": [
+    "How much people are in your family?",
+    "How many people is in your family?",
+    "How many people are in his family?"
+  ],
+  "question-patterns|How do you come to school?": [
+    "When do you come to school?",
+    "How are you come to school?",
+    "How did you come to school?"
+  ],
+  "question-patterns|When do you play tennis?": [
+    "Where do you play tennis?",
+    "When you play tennis?",
+    "When did you play tennis?"
+  ],
+  "question-patterns|Where do you play soccer?": [
+    "Why do you play soccer?",
+    "Where are you play soccer?",
+    "Where do they play soccer?"
+  ],
+  "question-patterns|What do you read?": [
+    "When do you read?",
+    "What do you write?",
+    "What you read?"
+  ],
+  "question-patterns|Why do you like English?": [
+    "How much do you like English?",
+    "Why are you like English?",
+    "Why did you like English?"
+  ],
+  "question-patterns|I go to school by bus.": [
+    "I go to school by bike.",
+    "I go to school by a bus.",
+    "I go to work by bus."
+  ],
+  "question-patterns|The cat is in the box.": [
+    "The cat is on the box.",
+    "The cat is under the box.",
+    "The cat is in box."
+  ],
+  "question-patterns|The book is on the desk.": [
+    "The book is under the desk.",
+    "The book is on desk.",
+    "The book is on the chair."
+  ],
+  "question-patterns|I get up at six.": [
+    "I go to bed at six.",
+    "I gets up at six.",
+    "I get up on six."
+  ],
+  "question-patterns|The ball is under the chair.": [
+    "The ball is on the chair.",
+    "The ball is under chair.",
+    "The ball is under the table."
+  ],
+  "question-patterns|What time is it?": [
+    "What time was it?",
+    "What time it is?",
+    "Whose watch is it?"
+  ],
+  "question-patterns|Where do you live?": [
+    "How do you live?",
+    "Where are you live?",
+    "Where did you live?"
+  ],
+  "question-patterns|How old are you?": [
+    "How tall are you?",
+    "How old are they?",
+    "How old you are?"
+  ],
+  "question-patterns|I study at home.": [
+    "I study at school.",
+    "I work at home.",
+    "I study at the home."
+  ],
+  "question-patterns|What time do you get up on Sundays?": [
+    "What time do you get up on Saturdays?",
+    "What time do you go to bed on Sundays?",
+    "What time do you get up in Sundays?"
+  ],
+  "question-patterns|What kind of music do you like?": [
+    "What kind of books do you like?",
+    "What kind of music do you play?",
+    "What kind of music you like?"
+  ],
+  "question-patterns|How do you go to the library?": [
+    "Why do you go to the library?",
+    "How do you go to library?",
+    "How did you go to the library?"
+  ],
+  "question-patterns|What do you usually do after school?": [
+    "Where do you usually do after school?",
+    "What do you usually do before school?",
+    "What are you usually do after school?"
+  ],
+  "imperatives|Open the door.": [
+    "Close the door.",
+    "Open door.",
+    "Opening the door."
+  ],
+  "imperatives|Close the window.": [
+    "Open the window.",
+    "Close the door.",
+    "Close window."
+  ],
+  "imperatives|Wash your hands.": [
+    "Show your hands.",
+    "Wash your face.",
+    "Washes your hands."
+  ],
+  "imperatives|Look at the blackboard.": [
+    "Write on the blackboard.",
+    "Look at blackboard.",
+    "Look for the blackboard."
+  ],
+  "imperatives|Be quiet.": [
+    "Being quiet.",
+    "Be careful.",
+    "Don't be quiet."
+  ],
+  "imperatives|Be kind to others.": [
+    "Don't be kind to others.",
+    "Being kind to others.",
+    "Be polite to others."
+  ],
+  "imperatives|Please read this book.": [
+    "Please write this book.",
+    "Please read that book.",
+    "Please reading this book."
+  ],
+  "imperatives|Please listen to me.": [
+    "Please look at me.",
+    "Please listen to him.",
+    "Please listen me."
+  ],
+  "imperatives|Do not run here.": [
+    "Do not running here.",
+    "Do not walk here.",
+    "Do not run there."
+  ],
+  "imperatives|Let us play soccer.": [
+    "Let us watch soccer.",
+    "Let us play tennis.",
+    "Let us to play soccer."
+  ],
+  "imperatives|Sit down.": [
+    "Stand up.",
+    "Lie down.",
+    "Sitting down."
+  ],
+  "imperatives|Come here.": [
+    "Stay here.",
+    "Wait here.",
+    "Comes here."
+  ],
+  "imperatives|Listen carefully.": [
+    "Read carefully.",
+    "Listen quietly.",
+    "Listening carefully."
+  ],
+  "imperatives|Please wait here.": [
+    "Please wait there.",
+    "Please sit here.",
+    "Please waiting here."
+  ],
+  "imperatives|Please write your name on this card.": [
+    "Please read your name on this card.",
+    "Please writing your name on this card.",
+    "Please write your address on this card."
+  ],
+  "imperatives|Do not eat in the classroom.": [
+    "Do not run in the classroom.",
+    "Do not eat in the library.",
+    "Do not eat in classroom."
+  ],
+  "imperatives|Be careful with that hot cup.": [
+    "Be careful with this hot cup.",
+    "Be careful with that cold cup.",
+    "Be carefully with that hot cup."
+  ],
+  "imperatives|Please show me your new notebook.": [
+    "Please show him your new notebook.",
+    "Please show me your old notebook.",
+    "Please shows me your new notebook."
+  ],
+  "third-person-singular|Fumiya lives in Hawaii.": [
+    "Fumiya live in Hawaii.",
+    "Fumiya lived in Hawaii.",
+    "Fumiya is live in Hawaii."
+  ],
+  "third-person-singular|My sister has a pen.": [
+    "My sister have a pen.",
+    "My sister has pen.",
+    "My brother has a pen."
+  ],
+  "third-person-singular|Haruto enjoys sports.": [
+    "Haruto enjoy sports.",
+    "Haruto enjoyed sports.",
+    "Haruto enjoyes sports."
+  ],
+  "third-person-singular|Amy goes to school by bike.": [
+    "Amy go to school by bike.",
+    "Amy gos to school by bike.",
+    "Amy went to school by bike."
+  ],
+  "third-person-singular|Does your father work on Sundays?": [
+    "Do your father work on Sundays?",
+    "Does your father worked on Sundays?",
+    "Does your father works on Sundays?"
+  ],
+  "third-person-singular|She plays tennis.": [
+    "She play tennis.",
+    "She played tennis.",
+    "She plaies tennis."
+  ],
+  "third-person-singular|Ken studies math.": [
+    "Ken studys math.",
+    "Ken studied math.",
+    "Ken study math."
+  ],
+  "third-person-singular|He does not like milk.": [
+    "He do not like milk.",
+    "He is not like milk.",
+    "He does not likes milk."
+  ],
+  "third-person-singular|Does she sing well?": [
+    "Do she sing well?",
+    "Does she sings well?",
+    "Is she sing well?"
+  ],
+  "third-person-singular|My brother watches TV.": [
+    "My brother watch TV.",
+    "My brother watchs TV.",
+    "My sister watches TV."
+  ],
+  "third-person-singular|It rains.": [
+    "It rain.",
+    "It rained.",
+    "It is rain."
+  ],
+  "third-person-singular|She sings.": [
+    "She sing.",
+    "She sang.",
+    "She is sing."
+  ],
+  "third-person-singular|He likes dogs.": [
+    "He like dogs.",
+    "He liked dogs.",
+    "He is like dogs."
+  ],
+  "third-person-singular|Ken plays baseball.": [
+    "Ken play baseball.",
+    "Ken played baseball.",
+    "Ken is play baseball."
+  ],
+  "third-person-singular|What does your mother do on weekends?": [
+    "What do your mother do on weekends?",
+    "What is your mother do on weekends?",
+    "What does your mother does on weekends?"
+  ],
+  "third-person-singular|My father reads the newspaper every morning.": [
+    "My father read the newspaper every morning.",
+    "My father reads newspaper every morning.",
+    "My brother reads the newspaper every morning."
+  ],
+  "third-person-singular|She does not go to school by bus.": [
+    "She do not go to school by bus.",
+    "She does not goes to school by bus.",
+    "She is not go to school by bus."
+  ],
+  "third-person-singular|Does Ken have a bike of his own?": [
+    "Did Ken have a bike of his own?",
+    "Does Ken has a bike of his own?",
+    "Does Ken have bike of his own?"
+  ],
+  "pronouns|We are good friends.": [
+    "They are good friends.",
+    "Us are good friends.",
+    "We are good friend."
+  ],
+  "pronouns|Please help me.": [
+    "Please help I.",
+    "Please help us.",
+    "Please call me."
+  ],
+  "pronouns|I like her very much.": [
+    "I like she very much.",
+    "I like him very much.",
+    "I like hers very much."
+  ],
+  "pronouns|Their house is near the station.": [
+    "They house is near the station.",
+    "Our house is near the station.",
+    "Their house is near station."
+  ],
+  "pronouns|These are our notebooks.": [
+    "These are ours notebooks.",
+    "These are their notebooks.",
+    "Those are our notebooks."
+  ],
+  "pronouns|This bike is mine.": [
+    "This bike is my.",
+    "This bike is yours.",
+    "This bike is me."
+  ],
+  "pronouns|Whose pencil is this?": [
+    "Which pencil is this?",
+    "Who's pencil is this?",
+    "Whose pencil is that?"
+  ],
+  "pronouns|I know him.": [
+    "I know he.",
+    "I know her.",
+    "I know his."
+  ],
+  "pronouns|That bag is hers.": [
+    "That bag is her.",
+    "That bag is his.",
+    "That bag is she."
+  ],
+  "pronouns|Please call us.": [
+    "Please call we.",
+    "Please call them.",
+    "Please call our."
+  ],
+  "pronouns|It is yours.": [
+    "It is your.",
+    "It is ours.",
+    "It is you."
+  ],
+  "pronouns|I like them.": [
+    "I like they.",
+    "I like him.",
+    "I like their."
+  ],
+  "pronouns|We know her.": [
+    "We know she.",
+    "We know him.",
+    "We know hers."
+  ],
+  "pronouns|These are ours.": [
+    "These are our.",
+    "These are theirs.",
+    "These are us."
+  ],
+  "pronouns|Which of these books is yours?": [
+    "Which of these books is your?",
+    "Which of these books is mine?",
+    "Which of these books is you?"
+  ],
+  "pronouns|Whose bag is on the chair?": [
+    "Which bag is on the chair?",
+    "Who's bag is on the chair?",
+    "Whose bag is on the desk?"
+  ],
+  "pronouns|My brother and I often help him.": [
+    "My brother and me often help him.",
+    "My brother and I often help he.",
+    "My brother and I often help his."
+  ],
+  "pronouns|Please give this letter to her.": [
+    "Please give this letter to she.",
+    "Please give this letter to him.",
+    "Please give this letter to hers."
+  ],
+  "present-progressive|My sister is drawing a picture now.": [
+    "My sister draws a picture now.",
+    "My sister is draw a picture now.",
+    "My sister is drawing picture now."
+  ],
+  "present-progressive|We are playing soccer now.": [
+    "We play soccer now.",
+    "We are play soccer now.",
+    "We playing soccer now."
+  ],
+  "present-progressive|He is reading a book now.": [
+    "He is read a book now.",
+    "He is writing a book now.",
+    "He is reading book now."
+  ],
+  "present-progressive|Are you studying Japanese now?": [
+    "Are you study Japanese now?",
+    "Are you studying English now?",
+    "Do you studying Japanese now?"
+  ],
+  "present-progressive|What is your father doing now?": [
+    "What is your father do now?",
+    "What is your mother doing now?",
+    "What does your father doing now?"
+  ],
+  "present-progressive|She is making a cake now.": [
+    "She is make a cake now.",
+    "She is eating a cake now.",
+    "She is makeing a cake now."
+  ],
+  "present-progressive|They are swimming in the sea now.": [
+    "They are swiming in the sea now.",
+    "They are swimming in the pool now.",
+    "They swimming in the sea now."
+  ],
+  "present-progressive|Where are they playing soccer now?": [
+    "Why are they playing soccer now?",
+    "Where are they play soccer now?",
+    "Where do they playing soccer now?"
+  ],
+  "present-progressive|I am eating lunch.": [
+    "I ate lunch.",
+    "I am making lunch.",
+    "I eating lunch."
+  ],
+  "present-progressive|He is not sleeping.": [
+    "He was not sleeping.",
+    "He does not sleeping.",
+    "He is not sleep."
+  ],
+  "present-progressive|I am running.": [
+    "I running.",
+    "I am runing.",
+    "I run."
+  ],
+  "present-progressive|She is singing.": [
+    "She sings.",
+    "She singing.",
+    "She is dancing."
+  ],
+  "present-progressive|Is he studying?": [
+    "Was he studying?",
+    "Is he study?",
+    "Does he studying?"
+  ],
+  "present-progressive|They are dancing.": [
+    "They dancing.",
+    "They are dance.",
+    "We are dancing."
+  ],
+  "present-progressive|What are you looking for in the kitchen?": [
+    "What are you looking in the kitchen?",
+    "What are you look for in the kitchen?",
+    "What are you looking for in the garden?"
+  ],
+  "present-progressive|My friends are playing basketball in the park.": [
+    "My friends were playing basketball in the park.",
+    "My friends are watching basketball in the park.",
+    "My friends are playing basketball in park."
+  ],
+  "present-progressive|Is your sister talking on the phone now?": [
+    "Was your sister talking on the phone now?",
+    "Is your sister talk on the phone now?",
+    "Is your sister talks on the phone now?"
+  ],
+  "present-progressive|We are not watching the game now.": [
+    "We are watching the game now.",
+    "We are not watch the game now.",
+    "We do not watching the game now."
+  ],
+  "exclamatives|What an interesting story!": [
+    "How an interesting story!",
+    "What a interesting story!",
+    "What interesting story!"
+  ],
+  "exclamatives|How fast he runs!": [
+    "What fast he runs!",
+    "How fastly he runs!",
+    "How fast does he run!"
+  ],
+  "exclamatives|What an old house this is!": [
+    "What a old house this is!",
+    "What old house this is!",
+    "What an old house that is!"
+  ],
+  "exclamatives|How cute this dog is!": [
+    "What cute this dog is!",
+    "How cute is this dog!",
+    "How cute this cat is!"
+  ],
+  "exclamatives|What a good tennis player he is!": [
+    "How a good tennis player he is!",
+    "What good tennis player he is!",
+    "What a good tennis player is he!"
+  ],
+  "exclamatives|What a wonderful singer she is!": [
+    "How a wonderful singer she is!",
+    "What a wonderful dancer she is!",
+    "What wonderful singer she is!"
+  ],
+  "exclamatives|What beautiful flowers these are!": [
+    "How beautiful flowers these are!",
+    "What a beautiful flowers these are!",
+    "What beautiful flowers those are!"
+  ],
+  "exclamatives|How tall you are!": [
+    "What tall you are!",
+    "How tall are you!",
+    "How young you are!"
+  ],
+  "exclamatives|What a nice day!": [
+    "How a nice day!",
+    "What nice day!",
+    "What a cold day!"
+  ],
+  "exclamatives|How beautiful the sky is!": [
+    "What beautiful the sky is!",
+    "How beautiful sky is!",
+    "How beautiful is the sky!"
+  ],
+  "exclamatives|How nice!": [
+    "What nice!",
+    "How cold!",
+    "How fast!"
+  ],
+  "exclamatives|How pretty!": [
+    "What pretty!",
+    "How tall!",
+    "How quiet!"
+  ],
+  "exclamatives|What a surprise!": [
+    "How a surprise!",
+    "What a pity!",
+    "What surprise!"
+  ],
+  "exclamatives|How exciting!": [
+    "What exciting!",
+    "How excited!",
+    "How difficult!"
+  ],
+  "exclamatives|What a beautiful picture this is!": [
+    "How a beautiful picture this is!",
+    "What beautiful picture this is!",
+    "What a beautiful flower this is!"
+  ],
+  "exclamatives|How well your brother plays the guitar!": [
+    "What well your brother plays the guitar!",
+    "How good your brother plays the guitar!",
+    "How well your sister plays the guitar!"
+  ],
+  "exclamatives|What a big dog you have!": [
+    "How a big dog you have!",
+    "What big dog you have!",
+    "What a big dog they have!"
+  ],
+  "exclamatives|How fast these children can swim!": [
+    "What fast these children can swim!",
+    "How fast these children can swims!",
+    "How fast those children can swim!"
+  ],
+  "past-tense|I was in Canada last winter.": [
+    "I were in Canada last winter.",
+    "I was in Canada last summer.",
+    "I am in Canada last winter."
+  ],
+  "past-tense|The students were in the classroom then.": [
+    "The students was in the classroom then.",
+    "The students were near the classroom then.",
+    "The students are in the classroom then."
+  ],
+  "past-tense|We stayed in Hokkaido for a week.": [
+    "We stay in Hokkaido for a week.",
+    "We stayed in Hokkaido for a month.",
+    "We stayed in Hokkaido for week."
+  ],
+  "past-tense|I met my friends at the station last week.": [
+    "I meet my friends at the station last week.",
+    "I met my friends at station last week.",
+    "I met his friends at the station last week."
+  ],
+  "past-tense|Did you go to Kyoto last week?": [
+    "Do you go to Kyoto last week?",
+    "Did you went to Kyoto last week?",
+    "Were you go to Kyoto last week?"
+  ],
+  "past-tense|Mike was playing soccer at five yesterday.": [
+    "Mike is playing soccer at five yesterday.",
+    "Mike was play soccer at five yesterday.",
+    "Mike was watching soccer at five yesterday."
+  ],
+  "past-tense|I played tennis yesterday.": [
+    "I play tennis yesterday.",
+    "I played soccer yesterday.",
+    "I was play tennis yesterday."
+  ],
+  "past-tense|She did not eat lunch.": [
+    "She does not eat lunch.",
+    "She did not ate lunch.",
+    "She was not eat lunch."
+  ],
+  "past-tense|Were you busy yesterday?": [
+    "Was you busy yesterday?",
+    "Were you free yesterday?",
+    "Did you busy yesterday?"
+  ],
+  "past-tense|We were watching TV then.": [
+    "We was watching TV then.",
+    "We were watch TV then.",
+    "We watching TV then."
+  ],
+  "past-tense|I was tired.": [
+    "I am tired.",
+    "I did tired.",
+    "I were tired."
+  ],
+  "past-tense|She ran fast.": [
+    "She runs fast.",
+    "She run fast.",
+    "She ran slowly."
+  ],
+  "past-tense|We were happy.": [
+    "We are happy.",
+    "We was happy.",
+    "We happy."
+  ],
+  "past-tense|It was raining.": [
+    "It is raining.",
+    "It raining.",
+    "It rains."
+  ],
+  "past-tense|What were you doing at eight last night?": [
+    "What are you doing at eight last night?",
+    "What did you doing at eight last night?",
+    "What were you do at eight last night?"
+  ],
+  "past-tense|My sister was reading a book in bed.": [
+    "My sister is reading a book in bed.",
+    "My brother was reading a book in bed.",
+    "My sister was reading book in bed."
+  ],
+  "past-tense|I did not see Ken at school yesterday.": [
+    "I did not saw Ken at school yesterday.",
+    "I do not see Ken at school yesterday.",
+    "I did not see Ken at home yesterday."
+  ],
+  "past-tense|Did your father take this picture in Kyoto?": [
+    "Did your father took this picture in Kyoto?",
+    "Did your mother take this picture in Kyoto?",
+    "Does your father take this picture in Kyoto?"
+  ],
+  "future|I am going to visit Kyoto next week.": [
+    "I want to visit Kyoto next week.",
+    "I going to visit Kyoto next week.",
+    "I am going to leave Kyoto next week."
+  ],
+  "future|Ken is going to eat ramen for lunch.": [
+    "Ken wants to eat ramen for lunch.",
+    "Ken going to eat ramen for lunch.",
+    "Ken is going to eat ramen for dinner."
+  ],
+  "future|The festival will begin at seven.": [
+    "The festival began at seven.",
+    "The festival will end at seven.",
+    "The festival will begins at seven."
+  ],
+  "future|I am going to go to Osaka next week.": [
+    "I have to go to Osaka next week.",
+    "I am going go to Osaka next week.",
+    "I am going to leave Osaka next week."
+  ],
+  "future|We are going to watch a movie tonight.": [
+    "We want to watch a movie tonight.",
+    "We are going to make a movie tonight.",
+    "We are going to watch movie tonight."
+  ],
+  "future|She is going to study English after dinner.": [
+    "She is going to study English before dinner.",
+    "She has to study English after dinner.",
+    "She going to study English after dinner."
+  ],
+  "future|They are going to play soccer in the park.": [
+    "They can play soccer in the park.",
+    "They are going to plays soccer in the park.",
+    "They are going to play soccer in the gym."
+  ],
+  "future|Are you going to make dinner tonight?": [
+    "Do you have to make dinner tonight?",
+    "Are you going make dinner tonight?",
+    "Are you going to make dinner tomorrow?"
+  ],
+  "future|I will help you with your homework.": [
+    "I can help you with your homework.",
+    "I will not help you with your homework.",
+    "I will helps you with your homework."
+  ],
+  "future|Will you be home tonight?": [
+    "Will you home tonight?",
+    "Will you be at school tonight?",
+    "Will you be home tomorrow?"
+  ],
+  "future|I will go.": [
+    "I went.",
+    "I will going.",
+    "I will not go."
+  ],
+  "future|It will snow.": [
+    "It snowed.",
+    "It will snows.",
+    "It will not snow."
+  ],
+  "future|We will win.": [
+    "We won.",
+    "We can win.",
+    "We will won."
+  ],
+  "future|I will call you.": [
+    "I called you.",
+    "I will called you.",
+    "I will help you."
+  ],
+  "future|What are you going to do this weekend?": [
+    "What are you going to do next weekend?",
+    "What do you going to do this weekend?",
+    "What are you going to buy this weekend?"
+  ],
+  "future|Will you come to my house tomorrow afternoon?": [
+    "Will you coming to my house tomorrow afternoon?",
+    "Will you come to my house tomorrow morning?",
+    "Will you walk to my house tomorrow afternoon?"
+  ],
+  "future|I am not going to buy a new phone.": [
+    "I am going to buy a new phone.",
+    "I am not going to buy new phone.",
+    "I am not going to buy a used phone."
+  ],
+  "future|My family will move to Tokyo next spring.": [
+    "My family will moves to Tokyo next spring.",
+    "My family will move to Tokyo next winter.",
+    "My family may move to Tokyo next spring."
+  ],
+  "sentence-structures|We call him Taku.": [
+    "They call him Taku.",
+    "We call he Taku.",
+    "We calls him Taku."
+  ],
+  "sentence-structures|He showed the photos to me.": [
+    "He sent the photos to me.",
+    "He showed the photos to us.",
+    "He showed the photos to I."
+  ],
+  "sentence-structures|Birds fly.": [
+    "Birds swim.",
+    "Birds flies.",
+    "Planes fly."
+  ],
+  "sentence-structures|Tom runs fast.": [
+    "Tom ran fast.",
+    "Tom runs well.",
+    "Tom run fast."
+  ],
+  "sentence-structures|She looks happy.": [
+    "She looked happy.",
+    "She looks happily.",
+    "She look happy."
+  ],
+  "sentence-structures|He became a doctor.": [
+    "He became doctor.",
+    "He met a doctor.",
+    "He became a nurse."
+  ],
+  "sentence-structures|I read a book yesterday.": [
+    "I wrote a book yesterday.",
+    "I read book yesterday.",
+    "We read a book yesterday."
+  ],
+  "sentence-structures|My aunt gave me a camera.": [
+    "My aunt sent me a camera.",
+    "My aunt gave him a camera.",
+    "My aunt gave me camera."
+  ],
+  "sentence-structures|He sent me a letter.": [
+    "He showed me a letter.",
+    "He sent me letter.",
+    "He sent me a picture."
+  ],
+  "sentence-structures|We named the dog Max.": [
+    "They named the dog Max.",
+    "We named dog Max.",
+    "We name the dog Max."
+  ],
+  "sentence-structures|Dogs bark.": [
+    "Dogs barked.",
+    "Dogs run.",
+    "Dogs barks."
+  ],
+  "sentence-structures|I love music.": [
+    "I play music.",
+    "I love art.",
+    "I loves music."
+  ],
+  "sentence-structures|It looks good.": [
+    "It looked good.",
+    "It looks well.",
+    "It look good."
+  ],
+  "sentence-structures|She smiled.": [
+    "She smiles.",
+    "She laughed.",
+    "She smile."
+  ],
+  "sentence-structures|My father bought me a new dictionary.": [
+    "My father gave me a new dictionary.",
+    "My father bought us a new dictionary.",
+    "My father bought me new dictionary."
+  ],
+  "sentence-structures|Please keep your room clean every day.": [
+    "Please keep your room cleanly every day.",
+    "Please keep my room clean every day.",
+    "Please keeping your room clean every day."
+  ],
+  "sentence-structures|The children named the little cat Snow.": [
+    "The children name the little cat Snow.",
+    "The children named the little dog Snow.",
+    "The children named little cat Snow."
+  ],
+  "sentence-structures|Our teacher taught us a new song.": [
+    "Our teacher taught them a new song.",
+    "Our teacher teaches us a new song.",
+    "Our teacher taught us new song."
+  ],
+  "conjunctions|When I came home, my mother was cooking dinner.": [
+    "Before I came home, my mother was cooking dinner.",
+    "When I came to home, my mother was cooking dinner.",
+    "When I came home, my mother was cooking lunch."
+  ],
+  "conjunctions|I stayed home because it was raining.": [
+    "I stayed home although it was raining.",
+    "I stayed home because it was rain.",
+    "I stayed home because it was snowing."
+  ],
+  "conjunctions|If you are free, let us eat ramen together.": [
+    "If you free, let us eat ramen together.",
+    "If you are hungry, let us eat ramen together.",
+    "If you are free, let us cook ramen together."
+  ],
+  "conjunctions|I think that English is interesting.": [
+    "I know that English is interesting.",
+    "I think that English interesting.",
+    "I think that English is difficult."
+  ],
+  "conjunctions|If it rains tomorrow, we will cancel the trip.": [
+    "Unless it rains tomorrow, we will cancel the trip.",
+    "If it rains tomorrow, we will enjoy the trip.",
+    "If it will rain tomorrow, we will cancel the trip."
+  ],
+  "conjunctions|If it snows tomorrow, I will stay home.": [
+    "Unless it snows tomorrow, I will stay home.",
+    "If it rains tomorrow, I will stay home.",
+    "If it snow tomorrow, I will stay home."
+  ],
+  "conjunctions|I hope that you will visit our shop.": [
+    "I think that you will visit our shop.",
+    "I hope that you will visits our shop.",
+    "I hope that you will visit our school."
+  ],
+  "conjunctions|I know that this restaurant is famous.": [
+    "I think that this restaurant is famous.",
+    "I know that this restaurant famous.",
+    "I know that this restaurant is popular."
+  ],
+  "conjunctions|She was happy because she got a present.": [
+    "She was happy before she got a present.",
+    "She was surprised because she got a present.",
+    "She was happy because she got present."
+  ],
+  "conjunctions|If you finish your homework, you can play games.": [
+    "Before you finish your homework, you can play games.",
+    "If you will finish your homework, you can play games.",
+    "If you finish your homework, you must play games."
+  ],
+  "conjunctions|I think you are right.": [
+    "I know you are right.",
+    "I think you are wrong.",
+    "I think you right."
+  ],
+  "conjunctions|Call me when you arrive.": [
+    "Call me when you will arrive.",
+    "Call us when you arrive.",
+    "Call me when you leave."
+  ],
+  "conjunctions|I know that he swims.": [
+    "I think that he swims.",
+    "I know that he swim.",
+    "I know that he runs."
+  ],
+  "conjunctions|Come if you can.": [
+    "Come before you can.",
+    "Call if you can.",
+    "Come if you want to."
+  ],
+  "conjunctions|I was reading when my brother came home.": [
+    "I was reading before my brother came home.",
+    "I was reading when my sister came home.",
+    "I was read when my brother came home."
+  ],
+  "conjunctions|I like this city because it has many parks.": [
+    "I like this city although it has many parks.",
+    "I like this city because it have many parks.",
+    "I like this city because it has many shops."
+  ],
+  "conjunctions|If you need help, please ask your teacher.": [
+    "If you needs help, please ask your teacher.",
+    "If you need help, please ask my teacher.",
+    "If you need help, please ask your friend."
+  ],
+  "conjunctions|I hope that we can play together again.": [
+    "I know that we can play together again.",
+    "I hope that we can study together again.",
+    "I hope that we can playing together again."
+  ],
+  "infinitives|I want to be a nurse.": [
+    "I am a nurse.",
+    "I wanted to be a nurse.",
+    "I want to be nurse."
+  ],
+  "infinitives|She likes to play the piano.": [
+    "She wants to play the piano.",
+    "She like to play the piano.",
+    "She likes to play the guitar."
+  ],
+  "infinitives|I want something to eat.": [
+    "I want something to drink.",
+    "I wanted something to eat.",
+    "I want something eating."
+  ],
+  "infinitives|I was glad to hear the good news.": [
+    "I am glad to hear the good news.",
+    "I was glad to tell you the good news.",
+    "I was glad hear the good news."
+  ],
+  "infinitives|He went to the park to play soccer.": [
+    "He goes to the park to play soccer.",
+    "He went to the park to watch soccer.",
+    "He went to park to play soccer."
+  ],
+  "infinitives|I want to study English.": [
+    "I need to study English.",
+    "I want study English.",
+    "I want studying English."
+  ],
+  "infinitives|I am glad to meet you.": [
+    "I was glad to meet you.",
+    "I am glad to help you.",
+    "I am glad meet you."
+  ],
+  "infinitives|We have homework to do.": [
+    "We had homework to do.",
+    "We have homework do.",
+    "We have homework doing."
+  ],
+  "infinitives|I use the Internet to get information.": [
+    "I used the Internet to get information.",
+    "I use Internet to get information.",
+    "I use the Internet getting information."
+  ],
+  "infinitives|It is important to help others.": [
+    "It is easy to help others.",
+    "It is important to helping others.",
+    "It is important help others."
+  ],
+  "infinitives|I like to swim.": [
+    "I want to swim.",
+    "I like to skate.",
+    "I like swim."
+  ],
+  "infinitives|I want to go.": [
+    "I need to go.",
+    "I want go.",
+    "I want going."
+  ],
+  "infinitives|He likes to cook.": [
+    "He wants to cook.",
+    "He likes to eat.",
+    "He like to cook."
+  ],
+  "infinitives|I need to sleep.": [
+    "I want to sleep.",
+    "I need sleep.",
+    "I need sleeping."
+  ],
+  "infinitives|She went to the library to study math.": [
+    "She goes to the library to study math.",
+    "She went to library to study math.",
+    "She went to the library to study English."
+  ],
+  "infinitives|Do you have anything cold to drink?": [
+    "Do you have anything hot to drink?",
+    "Do you have anything cold to eat?",
+    "Do you have cold anything to drink?"
+  ],
+  "infinitives|I have a lot of books to read.": [
+    "I have a lot of books to write.",
+    "I had a lot of books to read.",
+    "I have a lot of book to read."
+  ],
+  "infinitives|He got up early to catch the first train.": [
+    "He got up late to catch the first train.",
+    "He got up early to catch the last train.",
+    "He got up early to catch first train."
+  ],
+  "gerund|I enjoy cooking.": [
+    "I enjoy to cook.",
+    "I enjoy eating.",
+    "I enjoy cook."
+  ],
+  "gerund|Reading books is fun.": [
+    "Writing books is fun.",
+    "Read books is fun.",
+    "Reading books are fun."
+  ],
+  "gerund|She finished doing her homework.": [
+    "She started doing her homework.",
+    "She finished to do her homework.",
+    "She finish doing her homework."
+  ],
+  "gerund|He stopped talking.": [
+    "He stopped to talk.",
+    "He started talking.",
+    "He stopped talk."
+  ],
+  "gerund|I like drawing pictures.": [
+    "I like taking pictures.",
+    "I like draw pictures.",
+    "I like drawing maps."
+  ],
+  "gerund|My hobby is taking photos.": [
+    "My hobby is take photos.",
+    "My hobby is looking at photos.",
+    "My hobby are taking photos."
+  ],
+  "gerund|We enjoyed swimming in the river.": [
+    "We enjoy swimming in the river.",
+    "We enjoyed swimming in river.",
+    "We enjoyed to swim in the river."
+  ],
+  "gerund|Are you good at singing?": [
+    "Are you bad at singing?",
+    "Are you good at sing?",
+    "Are you good in singing?"
+  ],
+  "gerund|Thank you for helping me.": [
+    "Thank you for help me.",
+    "Thank you for helping us.",
+    "Thank you for to help me."
+  ],
+  "gerund|He is interested in playing chess.": [
+    "He is interested at playing chess.",
+    "He is interested in play chess.",
+    "He is interested in to play chess."
+  ],
+  "gerund|I like singing.": [
+    "I like sing.",
+    "I like dancing.",
+    "I practice singing."
+  ],
+  "gerund|Swimming is fun.": [
+    "Swim is fun.",
+    "Swimming is hard.",
+    "Swimming are fun."
+  ],
+  "gerund|They enjoy camping.": [
+    "They enjoy to camp.",
+    "They enjoyed camping.",
+    "They enjoy camp."
+  ],
+  "gerund|I love dancing.": [
+    "I loved dancing.",
+    "I love dance.",
+    "I love singing."
+  ],
+  "gerund|I am looking forward to seeing you again.": [
+    "I am looking forward to see you again.",
+    "I am looking forward seeing you again.",
+    "I am looking forward to seeing her again."
+  ],
+  "gerund|My sister is good at playing the violin.": [
+    "My sister is good in playing the violin.",
+    "My sister is good at play the violin.",
+    "My sister is good at playing violin."
+  ],
+  "gerund|He finished reading the book before dinner.": [
+    "He finished reading the book after dinner.",
+    "He finished to read the book before dinner.",
+    "He finished read the book before dinner."
+  ],
+  "gerund|How about going to the park after lunch?": [
+    "How about going to the park before lunch?",
+    "How about go to the park after lunch?",
+    "How about going to park after lunch?"
+  ],
+  "there|There is a cat on the bed.": [
+    "There is a cat under the bed.",
+    "There was a cat on the bed.",
+    "There is cat on the bed."
+  ],
+  "there|There are two parks in my town.": [
+    "There were two parks in my town.",
+    "There is two parks in my town.",
+    "There are two parks in our town."
+  ],
+  "there|Is there a bank near here?": [
+    "Is there a bank behind here?",
+    "Is there bank near here?",
+    "Was there a bank near here?"
+  ],
+  "there|There is no water in the bottle.": [
+    "There was no water in the bottle.",
+    "There is some water in the bottle.",
+    "There are no water in the bottle."
+  ],
+  "there|There was a tree here.": [
+    "There is a tree here.",
+    "There was tree here.",
+    "There was a tree there."
+  ],
+  "there|There were many people there.": [
+    "There are many people there.",
+    "There was many people there.",
+    "There were many children there."
+  ],
+  "there|Are there any eggs in the fridge?": [
+    "Were there any eggs in the fridge?",
+    "Is there any eggs in the fridge?",
+    "Are there any eggs in the box?"
+  ],
+  "there|There is a pen on the desk.": [
+    "There was a pen on the desk.",
+    "There is a pen under the desk.",
+    "There is pen on the desk."
+  ],
+  "there|There are five apples in the box.": [
+    "There is five apples in the box.",
+    "There are four apples in the box.",
+    "There are five apple in the box."
+  ],
+  "there|There is a bridge over the river.": [
+    "There was a bridge over the river.",
+    "There is bridge over the river.",
+    "There is a bridge near the river."
+  ],
+  "there|There is a bus.": [
+    "There was a bus.",
+    "There is bus.",
+    "There is not a bus."
+  ],
+  "there|There are three cats.": [
+    "There were three cats.",
+    "There are two cats.",
+    "There are three cat."
+  ],
+  "there|There is a problem.": [
+    "There was a problem.",
+    "There is problem.",
+    "There is no problem."
+  ],
+  "there|There were no seats.": [
+    "There are no seats.",
+    "There were some seats.",
+    "There was no seats."
+  ],
+  "there|How many students are there in your class?": [
+    "How many students were there in your class?",
+    "How many students are there in their class?",
+    "How many student are there in your class?"
+  ],
+  "there|There is a small shop near my school.": [
+    "There is a small shop in my school.",
+    "There is small shop near my school.",
+    "There was a small shop near my school."
+  ],
+  "there|Were there any people in the park then?": [
+    "Are there any people in the park then?",
+    "Was there any people in the park then?",
+    "Were there any people near the park then?"
+  ],
+  "there|There are some beautiful flowers in the garden.": [
+    "There were some beautiful flowers in the garden.",
+    "There is some beautiful flowers in the garden.",
+    "There are some beautiful flowers near the garden."
+  ],
+  "modal-verbs|You must clean your room.": [
+    "You may clean your room.",
+    "You must not clean your room.",
+    "You must cleans your room."
+  ],
+  "modal-verbs|I can speak English.": [
+    "I can speaks English.",
+    "I cannot speak English.",
+    "I can read English."
+  ],
+  "modal-verbs|You may sit here.": [
+    "You must sit here.",
+    "You may sit there.",
+    "You may to sit here."
+  ],
+  "modal-verbs|You must wash your hands.": [
+    "You may wash your hands.",
+    "You must not wash your hands.",
+    "You must to wash your hands."
+  ],
+  "modal-verbs|It may rain this afternoon.": [
+    "It may rains this afternoon.",
+    "It may snow this afternoon.",
+    "It may rain this evening."
+  ],
+  "modal-verbs|She has to leave now.": [
+    "She have to leave now.",
+    "She may leave now.",
+    "She has to leaves now."
+  ],
+  "modal-verbs|You should take a rest.": [
+    "You should take rest.",
+    "You should not take a rest.",
+    "You should takes a rest."
+  ],
+  "modal-verbs|He does not have to work today.": [
+    "He must not work today.",
+    "He has to work today.",
+    "He does not has to work today."
+  ],
+  "modal-verbs|She must practice hard.": [
+    "She may practice hard.",
+    "She must practices hard.",
+    "She must to practice hard."
+  ],
+  "modal-verbs|May I open the window?": [
+    "Must I open the window?",
+    "May I close the window?",
+    "May I open window?"
+  ],
+  "modal-verbs|You must stop.": [
+    "You may stop.",
+    "You must not stop.",
+    "You must to stop."
+  ],
+  "modal-verbs|I must go.": [
+    "I may go.",
+    "I must not go.",
+    "I must to go."
+  ],
+  "modal-verbs|It may snow.": [
+    "It may snows.",
+    "It may rain.",
+    "It may not snow."
+  ],
+  "modal-verbs|You should sleep.": [
+    "You should sleeping.",
+    "You should not sleep.",
+    "You should rest."
+  ],
+  "modal-verbs|Do we have to bring our own lunch?": [
+    "May we bring our own lunch?",
+    "Do we has to bring our own lunch?",
+    "Do we have to bring our own dinner?"
+  ],
+  "modal-verbs|You must not take pictures in this room.": [
+    "You do not have to take pictures in this room.",
+    "You must take pictures in this room.",
+    "You must not to take pictures in this room."
+  ],
+  "modal-verbs|You should talk to your teacher about it.": [
+    "You should talks to your teacher about it.",
+    "You should talk to my teacher about it.",
+    "You should talk to your friend about it."
+  ],
+  "modal-verbs|We do not have to get up early tomorrow.": [
+    "We must not get up early tomorrow.",
+    "We have to get up early tomorrow.",
+    "We do not have to getting up early tomorrow."
+  ],
+  "comparison|Mike is taller than Ken.": [
+    "Mike is shorter than Ken.",
+    "Mike is tallest than Ken.",
+    "Mike is more tall than Ken."
+  ],
+  "comparison|This movie is more interesting than that one.": [
+    "This movie is less interesting than that one.",
+    "This movie is more exciting than that one.",
+    "This movie is interestinger than that one."
+  ],
+  "comparison|She is the tallest girl in her class.": [
+    "She is the taller girl in her class.",
+    "She is the shortest girl in her class.",
+    "She is tallest girl in her class."
+  ],
+  "comparison|This bag is bigger than that one.": [
+    "This bag is smaller than that one.",
+    "This bag is biger than that one.",
+    "This box is bigger than that one."
+  ],
+  "comparison|He is the strongest of the three.": [
+    "He is the stronger of the three.",
+    "He is strongest of the three.",
+    "He is the strongest of the five."
+  ],
+  "comparison|Yuki sings better than her sister.": [
+    "Yuki sings best than her sister.",
+    "Yuki sings louder than her sister.",
+    "Yuki sing better than her sister."
+  ],
+  "comparison|Ken is not as tall as Tom.": [
+    "Ken is as tall as Tom.",
+    "Ken is not as taller as Tom.",
+    "Ken was not as tall as Tom."
+  ],
+  "comparison|This lake is the largest in our town.": [
+    "This lake is the larger in our town.",
+    "This lake is the deepest in our town.",
+    "This lake is largest in our town."
+  ],
+  "comparison|Which do you like better, tea or coffee?": [
+    "Which do you like best, tea or coffee?",
+    "Which do you like more better, tea or coffee?",
+    "Which do you like better, tea or milk?"
+  ],
+  "comparison|Soccer is the most popular in our class.": [
+    "Soccer is the more popular in our class.",
+    "Soccer is most popular in our class.",
+    "Soccer is the most popular in our school."
+  ],
+  "comparison|I am taller.": [
+    "I am tallest.",
+    "I am shorter.",
+    "I am more taller."
+  ],
+  "comparison|This is better.": [
+    "This is best.",
+    "This is worse.",
+    "This is more better."
+  ],
+  "comparison|Ken runs faster.": [
+    "Ken runs fastest.",
+    "Ken runs slower.",
+    "Ken run faster."
+  ],
+  "comparison|Which is bigger?": [
+    "Which is biggest?",
+    "Which is smaller?",
+    "Which is more big?"
+  ],
+  "comparison|My bike is as old as your bike.": [
+    "My bike is older than your bike.",
+    "My bike is as new as your bike.",
+    "My bike is as old than your bike."
+  ],
+  "comparison|This is the most interesting book in our library.": [
+    "This is the more interesting book in our library.",
+    "This is the most popular book in our library.",
+    "This is most interesting book in our library."
+  ],
+  "comparison|Which season do you like the best of the four?": [
+    "Which season do you like the better of the four?",
+    "Which season do you like the most best of the four?",
+    "Which season do they like the best of the four?"
+  ],
+  "comparison|My sister can swim faster than I can.": [
+    "My sister can swim slower than I can.",
+    "My sister can swims faster than I can.",
+    "My sister can run faster than I can."
+  ],
+  "passive-voice|English is spoken in many countries.": [
+    "English is speak in many countries.",
+    "English is spoken in many country.",
+    "English was spoken in many countries."
+  ],
+  "passive-voice|This book is read by many students.": [
+    "This book was read by many students.",
+    "This book read by many students.",
+    "This book is read by many teachers."
+  ],
+  "passive-voice|This song was written by her.": [
+    "This song was wrote by her.",
+    "This song is written by her.",
+    "This song was written by she."
+  ],
+  "passive-voice|These pictures were taken last week.": [
+    "These pictures were took last week.",
+    "These pictures taken last week.",
+    "These pictures was taken last week."
+  ],
+  "passive-voice|This app is used by many people.": [
+    "This app is use by many people.",
+    "This app was used by many people.",
+    "This app used by many people."
+  ],
+  "passive-voice|This dish is called sushi.": [
+    "This dish was called sushi.",
+    "This dish is call sushi.",
+    "This dish called sushi."
+  ],
+  "passive-voice|This desk is made of wood.": [
+    "This desk is made from wood.",
+    "This desk was made of wood.",
+    "This desk made of wood."
+  ],
+  "passive-voice|Butter is made from milk.": [
+    "Butter is made of milk.",
+    "Butter is make from milk.",
+    "Butter was made from milk."
+  ],
+  "passive-voice|This window was broken by the boy.": [
+    "This window was broke by the boy.",
+    "This window is broken by the boy.",
+    "This window was broken by boy."
+  ],
+  "passive-voice|This letter will be sent tomorrow.": [
+    "This letter will send tomorrow.",
+    "This letter will sent tomorrow.",
+    "This letter will be sent next week."
+  ],
+  "passive-voice|Lunch is served.": [
+    "Lunch is serve.",
+    "Lunch was served.",
+    "Lunch served."
+  ],
+  "passive-voice|English is spoken here.": [
+    "English is speak here.",
+    "English was spoken here.",
+    "English spoken here."
+  ],
+  "passive-voice|It was painted yesterday.": [
+    "It was paint yesterday.",
+    "It was painting yesterday.",
+    "It was painted last week."
+  ],
+  "passive-voice|Rice is grown here.": [
+    "Rice is grow here.",
+    "Rice was grown here.",
+    "Rice grown here."
+  ],
+  "passive-voice|When was this old bridge built?": [
+    "When was this old bridge build?",
+    "When did this old bridge built?",
+    "When was that old bridge built?"
+  ],
+  "passive-voice|These cookies were made by my little brother.": [
+    "These cookies were make by my little brother.",
+    "These cookies was made by my little brother.",
+    "These cookies made by my little brother."
+  ],
+  "passive-voice|Is this song known to people around the world?": [
+    "Is this song know to people around the world?",
+    "Was this song known to people around the world?",
+    "Does this song known to people around the world?"
+  ],
+  "passive-voice|This room is not used on Sundays.": [
+    "This room is used on Sundays.",
+    "This room is not use on Sundays.",
+    "This room does not used on Sundays."
+  ],
+  "present-perfect|I have lived in this town since I was born.": [
+    "I have lived in this town for I was born.",
+    "I have lived in that town since I was born.",
+    "I live in this town since I was born."
+  ],
+  "present-perfect|She has studied English for six years.": [
+    "She has studied English since six years.",
+    "She have studied English for six years.",
+    "She has studied English for seven years."
+  ],
+  "present-perfect|We have been friends for a long time.": [
+    "We have be friends for a long time.",
+    "We have been friends since a long time.",
+    "We has been friends for a long time."
+  ],
+  "present-perfect|Have you ever read this novel?": [
+    "Have you never read this novel?",
+    "Did you ever read this novel?",
+    "Have you ever read that novel?"
+  ],
+  "present-perfect|I have never eaten such a delicious cake.": [
+    "I have already eaten such a delicious cake.",
+    "I have never eaten such delicious cake.",
+    "I have never ate such a delicious cake."
+  ],
+  "present-perfect|The bus has just arrived at the station.": [
+    "The bus have just arrived at the station.",
+    "The bus has just arrive at the station.",
+    "The bus has just arrived at station."
+  ],
+  "present-perfect|She has already finished the dishes.": [
+    "She has just finished the dishes.",
+    "She has already finish the dishes.",
+    "She have already finished the dishes."
+  ],
+  "present-perfect|I have not written the letter yet.": [
+    "I have not wrote the letter yet.",
+    "I have already written the letter yet.",
+    "I have not written letter yet."
+  ],
+  "present-perfect|Have you ever been to Kyoto?": [
+    "Have you ever be to Kyoto?",
+    "Have you ever was to Kyoto?",
+    "Have you ever been to Tokyo?"
+  ],
+  "present-perfect|I have lost my key.": [
+    "I have lose my key.",
+    "I have found my key.",
+    "I has lost my key."
+  ],
+  "present-perfect|He has just left.": [
+    "He have just left.",
+    "He has just leave.",
+    "He has just arrived."
+  ],
+  "present-perfect|Have you finished yet?": [
+    "Have you finish yet?",
+    "Has you finished yet?",
+    "Did you finished yet?"
+  ],
+  "present-perfect|We have met before.": [
+    "We have meet before.",
+    "We have never met before.",
+    "We has met before."
+  ],
+  "present-perfect|Winter has finally come.": [
+    "Winter has finally came.",
+    "Winter have finally come.",
+    "Winter has finally ended."
+  ],
+  "present-perfect|My uncle has lived in Tokyo for ten years.": [
+    "My uncle has lived in Tokyo since ten years.",
+    "My uncle has lived in Tokyo for two years.",
+    "My uncle has lived in Tokyo for ten year."
+  ],
+  "present-perfect|How many times have you visited this museum?": [
+    "Why have you visited this museum?",
+    "How many times has you visited this museum?",
+    "How many time have you visited this museum?"
+  ],
+  "present-perfect|I have never seen a rainbow over the sea.": [
+    "I have never saw a rainbow over the sea.",
+    "I have already seen a rainbow over the sea.",
+    "I have never seen rainbow over the sea."
+  ],
+  "present-perfect|She has just come home from the library.": [
+    "She has just came home from the library.",
+    "She has already come home from the library.",
+    "She has just come home from library."
+  ],
+  "make-show|The warm soup made us sleepy.": [
+    "The warm soup made we sleepy.",
+    "The warm soup made us hungry.",
+    "The warm soup make us sleepy."
+  ],
+  "make-show|His words made me angry last night.": [
+    "His words made I angry last night.",
+    "His words made me sad last night.",
+    "His words make me angry last night."
+  ],
+  "make-show|The sad story made her cry.": [
+    "The sad story made her to cry.",
+    "The sad story made she cry.",
+    "The sad story makes her cry."
+  ],
+  "make-show|He showed me that the news was true.": [
+    "He showed I that the news was true.",
+    "He showed me that the news was false.",
+    "He showed me that news was true."
+  ],
+  "make-show|She told me that she was busy.": [
+    "She told us that she was busy.",
+    "She told me that she was free.",
+    "She told me that she were busy."
+  ],
+  "make-show|This graph shows us that prices are rising.": [
+    "This graph shows we that prices are rising.",
+    "This graph shows us that prices are falling.",
+    "This graph show us that prices are rising."
+  ],
+  "make-show|The email showed us that the plan changed.": [
+    "The email showed them that the plan changed.",
+    "The email showed us that the plan failed.",
+    "The email show us that the plan changed."
+  ],
+  "make-show|The award made him proud.": [
+    "The award made he proud.",
+    "The award made him happy.",
+    "The award make him proud."
+  ],
+  "make-show|Music makes me happy.": [
+    "Music makes I happy.",
+    "Music makes me sad.",
+    "Music make me happy."
+  ],
+  "make-show|She made us laugh.": [
+    "She made us to laugh.",
+    "She made we laugh.",
+    "She makes us laugh."
+  ],
+  "make-show|It made me smile.": [
+    "It made me to smile.",
+    "It made I smile.",
+    "It makes me smile."
+  ],
+  "make-show|Rain makes me sad.": [
+    "Rain makes I sad.",
+    "Rain makes me happy.",
+    "Rain make me sad."
+  ],
+  "make-show|He made us run.": [
+    "He made us to run.",
+    "He made we run.",
+    "He makes us run."
+  ],
+  "make-show|The game made me nervous.": [
+    "The game made I nervous.",
+    "The game made me happy.",
+    "The game make me nervous."
+  ],
+  "make-show|The picture shows us that the town has changed.": [
+    "The picture shows them that the town has changed.",
+    "The picture show us that the town has changed.",
+    "The picture showed us that the town has changed."
+  ],
+  "make-show|The good news made everyone in the room happy.": [
+    "The good news made everyone in the room happily.",
+    "The good news made someone in the room happy.",
+    "The good news make everyone in the room happy."
+  ],
+  "make-show|My brother made me clean his room yesterday.": [
+    "My brother made me to clean his room yesterday.",
+    "My brother made me clean my room yesterday.",
+    "My brother made I clean his room yesterday."
+  ],
+  "make-show|Our teacher told us that the test was easy.": [
+    "Our teacher told them that the test was easy.",
+    "Our teacher told us that the test was difficult.",
+    "Our teacher told us that the test were easy."
+  ],
+  "present-perfect-progressive|I have been studying for two hours.": [
+    "I have been studying since two hours.",
+    "I have been study for two hours.",
+    "I have been studying for two hour."
+  ],
+  "present-perfect-progressive|She has been running since this morning.": [
+    "She has been running for this morning.",
+    "She has been run since this morning.",
+    "She have been running since this morning."
+  ],
+  "present-perfect-progressive|They have been waiting for thirty minutes.": [
+    "They have been waiting since thirty minutes.",
+    "They have been waiting for thirteen minutes.",
+    "They have waiting for thirty minutes."
+  ],
+  "present-perfect-progressive|It has been raining since yesterday.": [
+    "It has been raining for yesterday.",
+    "It has raining since yesterday.",
+    "It have been raining since yesterday."
+  ],
+  "present-perfect-progressive|How long have you been swimming?": [
+    "Where have you been swimming?",
+    "How long have you been swim?",
+    "How long have they been swimming?"
+  ],
+  "present-perfect-progressive|We have been playing tennis since noon.": [
+    "We have been playing tennis for noon.",
+    "We have been play tennis since noon.",
+    "We has been playing tennis since noon."
+  ],
+  "present-perfect-progressive|He has been reading for an hour.": [
+    "He has been reading since an hour.",
+    "He has been reading for a hour.",
+    "He have been reading for an hour."
+  ],
+  "present-perfect-progressive|What have you been doing?": [
+    "What have you been do?",
+    "What have they been doing?",
+    "What has you been doing?"
+  ],
+  "present-perfect-progressive|I have been looking for you.": [
+    "I have been looking at you.",
+    "I have looking for you.",
+    "I has been looking for you."
+  ],
+  "present-perfect-progressive|How long has she been working here?": [
+    "Why has she been working here?",
+    "How long have she been working here?",
+    "How long has she been work here?"
+  ],
+  "present-perfect-progressive|It has been snowing.": [
+    "It have been snowing.",
+    "It has been raining.",
+    "It has snowing."
+  ],
+  "present-perfect-progressive|I have been cooking.": [
+    "I have been cook.",
+    "I have cooking.",
+    "I have been reading."
+  ],
+  "present-perfect-progressive|Has he been practicing?": [
+    "Have he been practicing?",
+    "Has he been practice?",
+    "Has he practicing?"
+  ],
+  "present-perfect-progressive|We have been walking for hours.": [
+    "We have been walk for hours.",
+    "We have been walking since hours.",
+    "We has been walking for hours."
+  ],
+  "present-perfect-progressive|My sister has been watching TV since lunch.": [
+    "My sister has been watching TV for lunch.",
+    "My sister have been watching TV since lunch.",
+    "My sister has been watch TV since lunch."
+  ],
+  "present-perfect-progressive|How long have they been living in this village?": [
+    "Why have they been living in this village?",
+    "How long has they been living in this village?",
+    "How long have they been live in this village?"
+  ],
+  "present-perfect-progressive|He has been writing a letter since this morning.": [
+    "He has been writing a letter for this morning.",
+    "He has been reading a letter since this morning.",
+    "He has been writing letter since this morning."
+  ],
+  "present-perfect-progressive|We have been waiting for the bus since nine.": [
+    "We have been waiting for the bus for nine.",
+    "We have been waiting for bus since nine.",
+    "We have been waiting for the bus since five."
+  ],
+  "infinitives-advanced|It is important for us to study English every day.": [
+    "It is important of us to study English every day.",
+    "It is important for we to study English every day.",
+    "It is important for us to teach English every day."
+  ],
+  "infinitives-advanced|It is difficult for him to wake up early.": [
+    "It is difficult for he to wake up early.",
+    "It is easy for him to wake up early.",
+    "It is difficult for him wake up early."
+  ],
+  "infinitives-advanced|I want you to come to my birthday party.": [
+    "I want you come to my birthday party.",
+    "I want you coming to my birthday party.",
+    "I wanted you to come to my birthday party."
+  ],
+  "infinitives-advanced|The teacher told us to be quiet in the library.": [
+    "The teacher told we to be quiet in the library.",
+    "The teacher told us to be quietly in the library.",
+    "The teacher told us be quiet in the library."
+  ],
+  "infinitives-advanced|Let me help you with the dishes.": [
+    "Let me to help you with the dishes.",
+    "Let him help you with the dishes.",
+    "Let me help you with dishes."
+  ],
+  "infinitives-advanced|My parents let me go to the concert.": [
+    "My parents let me to go to the concert.",
+    "My parents made me go to the concert.",
+    "My parents let me go to concert."
+  ],
+  "infinitives-advanced|Can you help me carry this heavy box?": [
+    "Can you help me carrying this heavy box?",
+    "Can you help I carry this heavy box?",
+    "Can you help me carry that heavy box?"
+  ],
+  "infinitives-advanced|She told me not to be late again.": [
+    "She told me to be late again.",
+    "She told me not be late again.",
+    "She asked me not to be late again."
+  ],
+  "infinitives-advanced|She asked me to water the plants every morning.": [
+    "She asked me to watering the plants every morning.",
+    "She asked us to water the plants every morning.",
+    "She asked me water the plants every morning."
+  ],
+  "infinitives-advanced|Is it necessary for you to practice every day?": [
+    "Is it necessary of you to practice every day?",
+    "Is it necessary you to practice every day?",
+    "Is it necessary for you to study every day?"
+  ],
+  "infinitives-advanced|Let me try.": [
+    "Let me to try.",
+    "Let I try.",
+    "Make me try."
+  ],
+  "infinitives-advanced|Help me clean up.": [
+    "Help me cleaning up.",
+    "Help I clean up.",
+    "Help me wake up."
+  ],
+  "infinitives-advanced|I want you to stay.": [
+    "I want you to leave.",
+    "I want you stay.",
+    "I want you for stay."
+  ],
+  "infinitives-advanced|He asked me to wait.": [
+    "He asked me to leave.",
+    "He asked I to wait.",
+    "He asked me wait."
+  ],
+  "infinitives-advanced|It is fun for me to learn new words.": [
+    "It is fun for I to learn new words.",
+    "It is difficult for me to learn new words.",
+    "It is fun for me learning new words."
+  ],
+  "infinitives-advanced|My father wants me to study abroad next year.": [
+    "My father wants me study abroad next year.",
+    "My father wants me to study abroad this year.",
+    "My father want me to study abroad next year."
+  ],
+  "infinitives-advanced|She helped me find my bag at the station.": [
+    "She helped me finding my bag at the station.",
+    "She helped me find her bag at the station.",
+    "She helped me find my bag at station."
+  ],
+  "infinitives-advanced|Our coach told us to drink plenty of water.": [
+    "Our coach told we to drink plenty of water.",
+    "Our coach told us to drinking plenty of water.",
+    "Our coach told us drink plenty of water."
+  ],
+  "indirect-questions|I know what he wants.": [
+    "I know what does he want.",
+    "I know what he needs.",
+    "I know what he want."
+  ],
+  "indirect-questions|Do you know where she lives?": [
+    "Do you know where does she live?",
+    "Do you know where she lived?",
+    "Do you know where she live?"
+  ],
+  "indirect-questions|I do not know how she did it.": [
+    "I do not know how did she do it.",
+    "I do not know why she did it.",
+    "I do not know how she do it."
+  ],
+  "indirect-questions|Tell me who broke the window.": [
+    "Tell me who breaks the window.",
+    "Tell me who broke window.",
+    "Tell us who broke the window."
+  ],
+  "indirect-questions|Do you know where the bus stop is?": [
+    "Do you know where is the bus stop?",
+    "Do you know where bus stop is?",
+    "Do you know where the bus stop was?"
+  ],
+  "indirect-questions|I wonder how old he is.": [
+    "I wonder how old is he.",
+    "I wonder how tall he is.",
+    "I wonder how old he."
+  ],
+  "indirect-questions|Do you know when he will come?": [
+    "Do you know when will he come?",
+    "Do you know why he will come?",
+    "Do you know when he will comes?"
+  ],
+  "indirect-questions|Tell me what you have done today.": [
+    "Tell me what have you done today.",
+    "Tell me what you have did today.",
+    "Tell us what you have done today."
+  ],
+  "indirect-questions|Tell me how much water you need.": [
+    "Tell me how much water do you need.",
+    "Tell me how much waters you need.",
+    "Tell me how much water you want."
+  ],
+  "indirect-questions|I forgot what the answer was.": [
+    "I forgot what was the answer.",
+    "I forgot what answer was.",
+    "I remember what the answer was."
+  ],
+  "indirect-questions|Tell me what happened.": [
+    "Tell me why it happened.",
+    "Tell us what happened.",
+    "Tell me what happens."
+  ],
+  "indirect-questions|I know who won.": [
+    "I know who wins.",
+    "I know who lost.",
+    "I know who win."
+  ],
+  "indirect-questions|Guess where I went.": [
+    "Guess where did I go.",
+    "Guess why I went.",
+    "Guess where I go."
+  ],
+  "indirect-questions|I wonder why he left.": [
+    "I wonder why did he leave.",
+    "I wonder when he left.",
+    "I wonder why he leave."
+  ],
+  "indirect-questions|Can you tell me when the next train leaves?": [
+    "Can you tell me when does the next train leave?",
+    "Can you tell me when the next train leave?",
+    "Can you tell me when the last train leaves?"
+  ],
+  "indirect-questions|I remember what she said to me that day.": [
+    "I remember what did she say to me that day.",
+    "I remember what he said to me that day.",
+    "I remember what she say to me that day."
+  ],
+  "indirect-questions|Do you know how much this camera costs?": [
+    "Do you know how much does this camera cost?",
+    "Do you know how much this camera cost?",
+    "Do you know how much this watch costs?"
+  ],
+  "indirect-questions|Please tell me which color you like best.": [
+    "Please tell me which color do you like best.",
+    "Please tell me which color you like least.",
+    "Please tell me which color you likes best."
+  ],
+  "past-participle-modifier|The picture painted by Picasso is famous.": [
+    "The picture painting by Picasso is famous.",
+    "The song painted by Picasso is famous.",
+    "The picture painted by Picasso was famous."
+  ],
+  "past-participle-modifier|There is a place called Little India.": [
+    "There is a place calling Little India.",
+    "There was a place called Little India.",
+    "There is place called Little India."
+  ],
+  "past-participle-modifier|Cameras made in Japan are popular.": [
+    "Cameras making in Japan are popular.",
+    "Cameras made in China are popular.",
+    "Cameras made in Japan is popular."
+  ],
+  "past-participle-modifier|The language spoken in Brazil is Portuguese.": [
+    "The language speaking in Brazil is Portuguese.",
+    "The language spoke in Brazil is Portuguese.",
+    "The language spoken in Brazil was Portuguese."
+  ],
+  "past-participle-modifier|I found a wallet left on the bench.": [
+    "I found a wallet leaving on the bench.",
+    "I found a wallet left under the bench.",
+    "I found wallet left on the bench."
+  ],
+  "past-participle-modifier|Products made in Germany are known for their quality.": [
+    "Products making in Germany are known for their quality.",
+    "Products made in Japan are known for their quality.",
+    "Products made in Germany is known for their quality."
+  ],
+  "past-participle-modifier|This is a book written in English.": [
+    "This is a book writing in English.",
+    "This is a book written in Japanese.",
+    "This is book written in English."
+  ],
+  "past-participle-modifier|This is a photo taken in Kyoto.": [
+    "This is a photo taking in Kyoto.",
+    "This is a photo taken in Tokyo.",
+    "This is photo taken in Kyoto."
+  ],
+  "past-participle-modifier|I have a watch made in Switzerland.": [
+    "I have a watch making in Switzerland.",
+    "I have a camera made in Switzerland.",
+    "I have watch made in Switzerland."
+  ],
+  "past-participle-modifier|The shoes sold at that store are cheap.": [
+    "The shoes selling at that store are cheap.",
+    "The shoes sold at this store are cheap.",
+    "The shoes sold at that store is cheap."
+  ],
+  "past-participle-modifier|I like bread baked here.": [
+    "I like bread baking here.",
+    "I like bread baked there.",
+    "I like bread bake here."
+  ],
+  "past-participle-modifier|Read the letter sent yesterday.": [
+    "Read the letter sending yesterday.",
+    "Read letter sent yesterday.",
+    "Read the letter sent last week."
+  ],
+  "past-participle-modifier|Look at the cars made here.": [
+    "Look at the cars making here.",
+    "Look at the car made here.",
+    "Look at the cars made there."
+  ],
+  "past-participle-modifier|Try the apples grown nearby.": [
+    "Try the apples grow nearby.",
+    "Try the oranges grown nearby.",
+    "Try the apples grew nearby."
+  ],
+  "past-participle-modifier|The song sung by the children was beautiful.": [
+    "The song singing by the children was beautiful.",
+    "The song sung by the teachers was beautiful.",
+    "The song sang by the children was beautiful."
+  ],
+  "past-participle-modifier|This is a bridge built about fifty years ago.": [
+    "This is a bridge building about fifty years ago.",
+    "This is a bridge built about fifteen years ago.",
+    "This is bridge built about fifty years ago."
+  ],
+  "past-participle-modifier|I ate some bread made by my sister.": [
+    "I ate some bread making by my sister.",
+    "I ate some bread make by my sister.",
+    "I bought some bread made by my sister."
+  ],
+  "past-participle-modifier|Do you know the man invited to the party?": [
+    "Do you know the man inviting to the party?",
+    "Do you know man invited to the party?",
+    "Did you know the man invited to the party?"
+  ],
+  "present-participle-modifier|The girl playing the piano is Yuki.": [
+    "The girl played the piano is Yuki.",
+    "The girl playing the guitar is Yuki.",
+    "The girl playing piano is Yuki."
+  ],
+  "present-participle-modifier|Look at the cat sleeping on the sofa.": [
+    "Look at the cat slept on the sofa.",
+    "Look at the cat sleeping under the sofa.",
+    "Look at the cat sleeping on sofa."
+  ],
+  "present-participle-modifier|The man playing the guitar is my music teacher.": [
+    "The man plays the guitar is my music teacher.",
+    "The woman playing the guitar is my music teacher.",
+    "The man playing guitar is my music teacher."
+  ],
+  "present-participle-modifier|Look at the woman reading a book in the picture.": [
+    "Look at the woman reads a book in the picture.",
+    "Look at the woman reading a letter in the picture.",
+    "Look at the woman reading book in the picture."
+  ],
+  "present-participle-modifier|The boys reading books are my sons.": [
+    "The boys read books are my sons.",
+    "The boys reading books is my sons.",
+    "The boys reading books are my friends."
+  ],
+  "present-participle-modifier|The dog running in the garden is mine.": [
+    "The dog runs in the garden is mine.",
+    "The dog running in the garden is my.",
+    "The dog running in the park is mine."
+  ],
+  "present-participle-modifier|Do you know the woman smiling over there?": [
+    "Do you know the woman smiles over there?",
+    "Do you know woman smiling over there?",
+    "Did you know the woman smiling over there?"
+  ],
+  "present-participle-modifier|Look at the boys swimming over there.": [
+    "Look at the boys swim over there.",
+    "Look at the girls swimming over there.",
+    "Look at the boys swiming over there."
+  ],
+  "present-participle-modifier|The boy wearing a cap is Ken.": [
+    "The boy wears a cap is Ken.",
+    "The boy wearing cap is Ken.",
+    "The boy wearing a hat is Ken."
+  ],
+  "present-participle-modifier|I saw a bird flying over the lake.": [
+    "I saw a bird flies over the lake.",
+    "I saw bird flying over the lake.",
+    "I saw a bird flying over the river."
+  ],
+  "present-participle-modifier|Look at the baby sleeping there.": [
+    "Look at the baby sleeps there.",
+    "Look at the baby sleeping here.",
+    "Look at baby sleeping there."
+  ],
+  "present-participle-modifier|The boy running there is Tom.": [
+    "The boy ran there is Tom.",
+    "The boy running here is Tom.",
+    "The boy runing there is Tom."
+  ],
+  "present-participle-modifier|Watch the clouds moving east.": [
+    "Watch the clouds moves east.",
+    "Watch the cloud moving east.",
+    "Draw the clouds moving east."
+  ],
+  "present-participle-modifier|The dog barking outside is mine.": [
+    "The dog barks outside is mine.",
+    "The dog barking inside is mine.",
+    "The dog barking outside is my."
+  ],
+  "present-participle-modifier|The girl talking to our teacher is my sister.": [
+    "The girl talks to our teacher is my sister.",
+    "The girl talking to your teacher is my sister.",
+    "The girl talking to our teacher are my sister."
+  ],
+  "present-participle-modifier|Do you see the boy standing near the gate?": [
+    "Do you see the boy stands near the gate?",
+    "Do you see the boy standing behind the gate?",
+    "Do you see the boy standing near gate?"
+  ],
+  "present-participle-modifier|The children playing soccer in the park are classmates.": [
+    "The children play soccer in the park are classmates.",
+    "The children playing baseball in the park are classmates.",
+    "The children playing soccer in the park is classmates."
+  ],
+  "present-participle-modifier|The woman carrying a red bag is my aunt.": [
+    "The woman carries a red bag is my aunt.",
+    "The woman carrying red bag is my aunt.",
+    "The woman carrying a red bag is my mother."
+  ],
+  "contact-clause|The book I bought yesterday was interesting.": [
+    "The book I buy yesterday was interesting.",
+    "The book we bought yesterday was interesting.",
+    "The book I bought yesterday were interesting."
+  ],
+  "contact-clause|This is a picture I found on the internet.": [
+    "This is a picture I find on the internet.",
+    "This is a picture I posted on the internet.",
+    "This is picture I found on the internet."
+  ],
+  "contact-clause|The movie we watched was exciting.": [
+    "The movie we watch was exciting.",
+    "The movie they watched was exciting.",
+    "The movie we watched were exciting."
+  ],
+  "contact-clause|The cookies my mother baked were delicious.": [
+    "The cookies my mother bakes were delicious.",
+    "The cookies my mother bake were delicious.",
+    "The cookies my mother baked was delicious."
+  ],
+  "contact-clause|This is the cake she made.": [
+    "This is the cake she makes.",
+    "This is the cake he made.",
+    "This is cake she made."
+  ],
+  "contact-clause|The letter she wrote was in English.": [
+    "The letter she writes was in English.",
+    "The letter he wrote was in English.",
+    "The letter she wrote were in English."
+  ],
+  "contact-clause|I saw the website the teacher recommended.": [
+    "I saw the website the teacher recommends.",
+    "I made the website the teacher recommended.",
+    "I saw website the teacher recommended."
+  ],
+  "contact-clause|The picture he showed me was beautiful.": [
+    "The picture he shows me was beautiful.",
+    "The picture he showed us was beautiful.",
+    "The picture he showed me were beautiful."
+  ],
+  "contact-clause|The snacks Tom brought were delicious.": [
+    "The snacks Tom brings were delicious.",
+    "The snacks Tom bring were delicious.",
+    "The snacks Tom brought was delicious."
+  ],
+  "contact-clause|Do you know the man she met?": [
+    "Do you know the man she meets?",
+    "Do you know man she met?",
+    "Do you know the woman she met?"
+  ],
+  "contact-clause|The pen I lost was blue.": [
+    "The pen I lose was blue.",
+    "The pen I lost was black.",
+    "The pen I lost were blue."
+  ],
+  "contact-clause|The cake I baked burned.": [
+    "The cake I bake burned.",
+    "The cake we baked burned.",
+    "Cake I baked burned."
+  ],
+  "contact-clause|The bag I want is expensive.": [
+    "The bag I wanted is expensive.",
+    "The bag I want is cheap.",
+    "The bag I want are expensive."
+  ],
+  "contact-clause|The dog we saw ran away.": [
+    "The dog we see ran away.",
+    "The dog they saw ran away.",
+    "The dog we saw run away."
+  ],
+  "contact-clause|This is the song we sang at the festival.": [
+    "This is the song we sing at the festival.",
+    "This is the song they sang at the festival.",
+    "This is the song we sang at festival."
+  ],
+  "contact-clause|The people I met in Canada were very kind.": [
+    "The people I meet in Canada were very kind.",
+    "The people I met in Australia were very kind.",
+    "The people I met in Canada was very kind."
+  ],
+  "contact-clause|Can I borrow the dictionary you used yesterday?": [
+    "Can I borrow the dictionary you use yesterday?",
+    "Can I borrow the dictionary he used yesterday?",
+    "Can I borrow dictionary you used yesterday?"
+  ],
+  "contact-clause|The restaurant my father likes is near the station.": [
+    "The restaurant my father like is near the station.",
+    "The restaurant my father likes is near station.",
+    "The restaurant my father likes is behind the station."
+  ],
+  "relative-pronouns|The boy who plays soccer is Ken.": [
+    "The boy which plays soccer is Ken.",
+    "The boy who play soccer is Ken.",
+    "The boy who plays soccer are Ken."
+  ],
+  "relative-pronouns|The book which I read was interesting.": [
+    "The book who I read was interesting.",
+    "Book which I read was interesting.",
+    "The book which I read is interesting."
+  ],
+  "relative-pronouns|I know a girl who can speak French.": [
+    "I know a girl which can speak French.",
+    "I know a girl who can speak English.",
+    "I know girl who can speak French."
+  ],
+  "relative-pronouns|I have a dog which can swim well.": [
+    "I have a dog what can swim well.",
+    "I have a dog which can run well.",
+    "I have dog which can swim well."
+  ],
+  "relative-pronouns|This is a movie that makes people happy.": [
+    "This is a movie who makes people happy.",
+    "This is movie that makes people happy.",
+    "This is a movie that make people happy."
+  ],
+  "relative-pronouns|I know a shop which sells English comic books.": [
+    "I know a shop who sells English comic books.",
+    "I know a shop which sell English comic books.",
+    "I know shop which sells English comic books."
+  ],
+  "relative-pronouns|The girl who sings well is Yui.": [
+    "The girl which sings well is Yui.",
+    "The girl who sing well is Yui.",
+    "The girl who sings good is Yui."
+  ],
+  "relative-pronouns|Gandhi is a man who has influenced a lot of people.": [
+    "Gandhi is a man which has influenced a lot of people.",
+    "Gandhi is a man who have influenced a lot of people.",
+    "Gandhi is man who has influenced a lot of people."
+  ],
+  "relative-pronouns|I have an uncle who is a famous doctor.": [
+    "I have an uncle which is a famous doctor.",
+    "I have a uncle who is a famous doctor.",
+    "I have an uncle who is a famous teacher."
+  ],
+  "relative-pronouns|The picture that you took is beautiful.": [
+    "The picture who you took is beautiful.",
+    "The picture that you take is beautiful.",
+    "The picture that you drew is beautiful."
+  ],
+  "relative-pronouns|I like dogs that swim.": [
+    "I like dogs what swim.",
+    "I like dogs that run.",
+    "I like dogs that swims."
+  ],
+  "relative-pronouns|Choose a color that you like.": [
+    "Choose a color who you like.",
+    "Choose a color that I like.",
+    "Choose color that you like."
+  ],
+  "relative-pronouns|I want a bird that talks.": [
+    "I want a bird what talks.",
+    "I want a bird that talk.",
+    "I want bird that talks."
+  ],
+  "relative-pronouns|Find someone who knows Ken.": [
+    "Find someone which knows Ken.",
+    "Find someone who know Ken.",
+    "Find something who knows Ken."
+  ],
+  "relative-pronouns|The woman who lives next door teaches us English.": [
+    "The woman which lives next door teaches us English.",
+    "The woman who live next door teaches us English.",
+    "The woman who lives next door teach us English."
+  ],
+  "relative-pronouns|This is the train which goes to the airport.": [
+    "This is the train who goes to the airport.",
+    "This is the train which go to the airport.",
+    "This is the train which goes to airport."
+  ],
+  "relative-pronouns|Do you know the boy who wrote this poem?": [
+    "Do you know the boy which wrote this poem?",
+    "Do you know the boy who read this poem?",
+    "Do you know boy who wrote this poem?"
+  ],
+  "relative-pronouns|I want to visit a country that has many lakes.": [
+    "I want to visit a country who has many lakes.",
+    "I want to visit a country that have many lakes.",
+    "I want to visit country that has many lakes."
+  ],
+  "subjunctive|If I were you, I would study harder.": [
+    "If I am you, I would study harder.",
+    "If I were you, I will study harder.",
+    "If I were you, I would studied harder."
+  ],
+  "subjunctive|I wish I could go to school.": [
+    "I wish I can go to school.",
+    "I wish I could walk to school.",
+    "I wish I could went to school."
+  ],
+  "subjunctive|If I were a cat, I would sleep all day.": [
+    "If I am a cat, I would sleep all day.",
+    "If I were a cat, I will sleep all day.",
+    "If I were cat, I would sleep all day."
+  ],
+  "subjunctive|I wish I could play the piano.": [
+    "I wish I can play the piano.",
+    "I wish I could play the guitar.",
+    "I wish I could play piano."
+  ],
+  "subjunctive|I wish I were taller.": [
+    "I wish I am taller.",
+    "I wish I were shorter.",
+    "I wish I were more tall."
+  ],
+  "subjunctive|I wish I were good at math.": [
+    "I wish I am good at math.",
+    "I wish I were good at science.",
+    "I wish I were well at math."
+  ],
+  "subjunctive|I wish we could help you.": [
+    "I wish we can help you.",
+    "I wish I could help you.",
+    "I wish we could helped you."
+  ],
+  "subjunctive|I wish I knew her phone number.": [
+    "I wish I know her phone number.",
+    "I wish I knew his phone number.",
+    "I wish I knows her phone number."
+  ],
+  "subjunctive|I wish my town had a river.": [
+    "I wish my town has a river.",
+    "I wish my town had a park.",
+    "I wish my town had river."
+  ],
+  "subjunctive|I wish I could speak English well.": [
+    "I wish I can speak English well.",
+    "I wish I could write English well.",
+    "I wish I could speak English good."
+  ],
+  "subjunctive|I wish I could fly.": [
+    "I wish I can fly.",
+    "I wish I could swim.",
+    "I wish I could flew."
+  ],
+  "subjunctive|I wish it were sunny.": [
+    "I wish it is sunny.",
+    "I wish it were warm.",
+    "I wish it were sun."
+  ],
+  "subjunctive|I wish I had time.": [
+    "I wish I have time.",
+    "I wish I had money.",
+    "I wish I has time."
+  ],
+  "subjunctive|I wish you were here.": [
+    "I wish you are here.",
+    "I wish you were there.",
+    "I wish you is here."
+  ],
+  "subjunctive|If I had a bike, I could visit you.": [
+    "If I have a bike, I could visit you.",
+    "If I had a bike, I can visit you.",
+    "If I had bike, I could visit you."
+  ],
+  "subjunctive|If I were rich, I would travel around the world.": [
+    "If I am rich, I would travel around the world.",
+    "If I were rich, I will travel around the world.",
+    "If I were rich, I would traveled around the world."
+  ],
+  "subjunctive|I wish I could visit my grandparents every weekend.": [
+    "I wish I can visit my grandparents every weekend.",
+    "I wish I could visit my parents every weekend.",
+    "I wish I could visited my grandparents every weekend."
+  ],
+  "subjunctive|If it were warmer, we could swim in the river.": [
+    "If it is warmer, we could swim in the river.",
+    "If it were warmer, we can swim in the river.",
+    "If it were warmer, we could swim in river."
+  ]
 }

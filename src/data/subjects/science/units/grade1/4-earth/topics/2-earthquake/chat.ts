@@ -180,7 +180,7 @@ export const earthquakeChat: HistoryChat = {
       side: 'left',
       characterId: 'teacher',
       expression: 'thinking',
-      text: 'そうなんだ。<ruby>建物<rp>(</rp><rt>たてもの</rt><rp>)</rp></ruby>が<ruby>傾<rp>(</rp><rt>かたむ</rt><rp>)</rp></ruby>いたりマンホールが<ruby>浮<rp>(</rp><rt>う</rt><rp>)</rp></ruby>き<ruby>上<rp>(</rp><rt>あ</rt><rp>)</rp></ruby>がったりするよ。<strong><span class="keyword"><ruby>緊急<rp>(</rp><rt>きんきゅう</rt><rp>)</rp></ruby><ruby>地震<rp>(</rp><rt>じしん</rt><rp>)</rp></ruby><ruby>速報<rp>(</rp><rt>そくほう</rt><rp>)</rp></ruby></span></strong>はP<ruby>波<rp>(</rp><rt>は</rt><rp>)</rp></ruby>を<ruby>検知<rp>(</rp><rt>けんち</rt><rp>)</rp></ruby>してS<ruby>波<rp>(</rp><rt>は</rt><rp>)</rp></ruby>が届く前に<ruby>警告<rp>(</rp><rt>けいこく</rt><rp>)</rp></ruby>するしくみだよ',
+      text: 'そうなんだ。<ruby>建物<rp>(</rp><rt>たてもの</rt><rp>)</rp></ruby>が<ruby>傾<rp>(</rp><rt>かたむ</rt><rp>)</rp></ruby>いたりマンホールが<ruby>浮<rp>(</rp><rt>う</rt><rp>)</rp></ruby>き<ruby>上<rp>(</rp><rt>あ</rt><rp>)</rp></ruby>がったりするよ。<strong><span class="keyword"><ruby>緊急<rp>(</rp><rt>きんきゅう</rt><rp>)</rp></ruby><ruby>地震<rp>(</rp><rt>じしん</rt><rp>)</rp></ruby><ruby>速報<rp>(</rp><rt>そくほう</rt><rp>)</rp></ruby></span></strong>はP<ruby>波<rp>(</rp><rt>は</rt><rp>)</rp></ruby>を<ruby>検知<rp>(</rp><rt>けんち</rt><rp>)</rp></ruby>してS<ruby>波<rp>(</rp><rt>は</rt><rp>)</rp></ruby>が届く前に<ruby>警告<rp>(</rp><rt>けいこく</rt><rp>)</rp></ruby>することを目指すしくみだよ。震源に近いと、強いゆれに間に合わないこともあるよ',
     },
     {
       type: 'message',
@@ -194,7 +194,11 @@ export const earthquakeChat: HistoryChat = {
       question: '日本に地震が多い理由として正しいものはどれ？',
       options: [
         { letter: 'A', text: '火山が多いから', correct: false },
-        { letter: 'B', text: '複数のプレートの境界に位置するから', correct: true },
+        {
+          letter: 'B',
+          text: '複数のプレートの境界に位置するから',
+          correct: true,
+        },
         { letter: 'C', text: '島国だから', correct: false },
         { letter: 'D', text: '平野が多いから', correct: false },
       ],

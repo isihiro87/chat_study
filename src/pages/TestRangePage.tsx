@@ -1,3 +1,4 @@
+import { OFFICIAL_LINE_URL } from '../utils/officialLine';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Navigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
@@ -20,9 +21,6 @@ type GradeNum = 1 | 2 | 3;
 // 「友達に追加できませんでした。URLをご確認ください。」エラーになることがある。
 // WelcomePage 等で実績のある lin.ee 短縮リンク（外部ブラウザ→LINEアプリ遷移を
 // 正しく処理）を使う。env で上書き可。
-const LINE_OFFICIAL_CHAT_URL =
-  (import.meta.env.VITE_OFFICIAL_LINE_ADD_FRIEND_URL as string | undefined) ||
-  'https://lin.ee/wxDOngU';
 
 /**
  * userDoc.grade は "中2"（文字列）で保存される一方、scope index の grade キーは
@@ -373,14 +371,15 @@ export function TestRangePage() {
                 </h2>
                 <ol className="text-xs text-gray-700 space-y-1.5 leading-relaxed list-decimal list-inside">
                   <li>
-                    <strong className="text-amber-700">出題してほしい単元</strong>にチェックを入れよう
+                    <strong className="text-amber-700">
+                      出題してほしい単元
+                    </strong>
+                    にチェックを入れよう
                   </li>
                   <li>
                     チェックした単元から「追加で解く」「苦手を復習」の問題が出るよ
                   </li>
-                  <li>
-                    まだ習っていないところは外しておくと、勉強がはかどる
-                  </li>
+                  <li>まだ習っていないところは外しておくと、勉強がはかどる</li>
                 </ol>
               </section>
 
@@ -602,10 +601,13 @@ export function TestRangePage() {
                     </p>
                     <p className="text-xs text-gray-700 leading-relaxed">
                       数秒以内に、公式LINE のトークに最初の1問が送られてきます。
-                      <strong>このページを閉じてトーク画面に戻り、少しお待ちください。</strong>
+                      <strong>
+                        このページを閉じてトーク画面に戻り、少しお待ちください。
+                      </strong>
                     </p>
                     <p className="text-xs text-gray-500 leading-relaxed mt-2">
-                      ※ 届かない場合は、LINE アプリを完全に終了して開き直してみてください。
+                      ※ 届かない場合は、LINE
+                      アプリを完全に終了して開き直してみてください。
                     </p>
                   </div>
                 ) : (
@@ -634,7 +636,7 @@ export function TestRangePage() {
             )}
 
             <a
-              href={LINE_OFFICIAL_CHAT_URL}
+              href={OFFICIAL_LINE_URL}
               className="block w-full text-center bg-amber-500 hover:bg-amber-600 active:scale-[0.98] transition rounded-full py-3 text-sm font-bold text-white"
               style={{ fontFamily: "'Zen Maru Gothic', sans-serif" }}
             >

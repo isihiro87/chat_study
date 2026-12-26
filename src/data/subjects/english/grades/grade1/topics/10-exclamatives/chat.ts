@@ -71,14 +71,16 @@ export const exclamativesChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '「なんて<ruby>大<rt>おお</rt></ruby>きいのでしょう。」を<ruby>英語<rt>えいご</rt></ruby>にすると？',
+      question:
+        '「なんて<ruby>大<rt>おお</rt></ruby>きいのでしょう。」を<ruby>英語<rt>えいご</rt></ruby>にすると？',
       options: [
         { letter: 'A', text: 'What big!', correct: false },
         { letter: 'B', text: 'How big!', correct: true },
         { letter: 'C', text: 'How a big!', correct: false },
         { letter: 'D', text: 'What a big!', correct: false },
       ],
-      explanation: '<ruby>形容詞<rt>けいようし</rt></ruby>だけを<ruby>強<rt>つよ</rt></ruby>めるときは <strong>How + <ruby>形容詞<rt>けいようし</rt></ruby>！</strong>。',
+      explanation:
+        '<ruby>形容詞<rt>けいようし</rt></ruby>だけを<ruby>強<rt>つよ</rt></ruby>めるときは <strong>How + <ruby>形容詞<rt>けいようし</rt></ruby>！</strong>。',
     },
     {
       type: 'date',
@@ -116,14 +118,16 @@ export const exclamativesChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '<ruby>空欄<rt>くうらん</rt></ruby>に入る語として<ruby>正<rt>ただ</rt></ruby>しいものを選びなさい。\n(　　) an interesting story!',
+      question:
+        '<ruby>空欄<rt>くうらん</rt></ruby>に入る語として<ruby>正<rt>ただ</rt></ruby>しいものを選びなさい。\n(　　) an interesting story!',
       options: [
         { letter: 'A', text: 'How', correct: false },
         { letter: 'B', text: 'What', correct: true },
         { letter: 'C', text: 'Is', correct: false },
         { letter: 'D', text: 'This', correct: false },
       ],
-      explanation: 'an interesting story という<ruby>名詞<rt>めいし</rt></ruby>のまとまりがあるので <strong>What</strong> を使うよ。',
+      explanation:
+        'an interesting story という<ruby>名詞<rt>めいし</rt></ruby>のまとまりがあるので <strong>What</strong> を使うよ。',
     },
     {
       type: 'date',
@@ -139,7 +143,11 @@ export const exclamativesChat: HistoryChat = {
       characterId: 'teacher',
       expression: 'explaining',
       text: 'この<ruby>例文<rt>れいぶん</rt></ruby>を見てみよう！<br/><br/><strong>How cute this dog is!</strong>（この犬はなんてかわいいのでしょう。）<br/><strong>What an old house this is!</strong>（これはなんて<ruby>古<rt>ふる</rt></ruby>い家でしょう。）<br/><strong>What a good tennis player he is!</strong>（彼はなんて<ruby>上手<rt>じょうず</rt></ruby>なテニス選手でしょう。）',
-      speakable: ['How cute this dog is!', 'What an old house this is!', 'What a good tennis player he is!'],
+      speakable: [
+        'How cute this dog is!',
+        'What an old house this is!',
+        'What a good tennis player he is!',
+      ],
     },
     {
       type: 'message',
@@ -161,14 +169,16 @@ export const exclamativesChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '「この車はなんて<ruby>古<rt>ふる</rt></ruby>いのでしょう。」に合う英文を選びなさい。',
+      question:
+        '「この車はなんて<ruby>古<rt>ふる</rt></ruby>いのでしょう。」に合う英文を選びなさい。',
       options: [
         { letter: 'A', text: 'What old this car is!', correct: false },
         { letter: 'B', text: 'How old this car is!', correct: true },
         { letter: 'C', text: 'What an old this car is!', correct: false },
         { letter: 'D', text: 'How an old car is!', correct: false },
       ],
-      explanation: 'old という<ruby>形容詞<rt>けいようし</rt></ruby>を<ruby>強<rt>つよ</rt></ruby>めているので <strong>How old this car is!</strong>。',
+      explanation:
+        'old という<ruby>形容詞<rt>けいようし</rt></ruby>を<ruby>強<rt>つよ</rt></ruby>めているので <strong>How old this car is!</strong>。',
     },
     {
       type: 'date',
@@ -188,14 +198,25 @@ export const exclamativesChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '「これらはなんてかわいい犬たちでしょう。」に合う英文を選びなさい。',
+      question:
+        '「これらはなんてかわいい犬たちでしょう。」に合う英文を選びなさい。',
       options: [
         { letter: 'A', text: 'What cute dogs these are!', correct: true },
         { letter: 'B', text: 'What a cute dogs these are!', correct: false },
         { letter: 'C', text: 'How cute dogs these are!', correct: false },
         { letter: 'D', text: 'What cute dog these are!', correct: false },
       ],
-      explanation: 'dogs は<ruby>複数名詞<rt>ふくすうめいし</rt></ruby>なので <strong>a はつけない</strong>。What + <ruby>形容詞<rt>けいようし</rt></ruby> + <ruby>複数名詞<rt>ふくすうめいし</rt></ruby> + <ruby>主語<rt>しゅご</rt></ruby> + be<ruby>動詞<rt>どうし</rt></ruby>！',
+      explanation:
+        'dogs は<ruby>複数名詞<rt>ふくすうめいし</rt></ruby>なので <strong>a はつけない</strong>。What + <ruby>形容詞<rt>けいようし</rt></ruby> + <ruby>複数名詞<rt>ふくすうめいし</rt></ruby> + <ruby>主語<rt>しゅご</rt></ruby> + be<ruby>動詞<rt>どうし</rt></ruby>！',
+    },
+    {
+      type: 'comparison',
+      title: '同じ景色に感動したら？',
+      rows: [
+        ['ふつうの文', 'This lake is beautiful.'],
+        ['形容詞を強調', 'How beautiful this lake is!'],
+        ['名詞を含めて強調', 'What a beautiful lake this is!'],
+      ],
     },
     {
       type: 'end',

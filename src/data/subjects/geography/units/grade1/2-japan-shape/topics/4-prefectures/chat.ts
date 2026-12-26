@@ -39,10 +39,8 @@ export const prefecturesChat: HistoryChat = {
       text: '廃藩置県と47都道府県のなりたち',
     },
     {
-      type: 'image',
-      src: '/images/geography/grade1/japan-shape/seven-regions.png',
-      alt: '日本の7地方区分と47都道府県の全体像',
-      caption: '日本の都道府県と地域区分',
+      type: 'narrator',
+      text: '<strong>資料を読むポイント</strong><br/>自分の住む都道府県と、同じ地方の県を探そう。',
     },
     {
       type: 'narrator',
@@ -117,7 +115,8 @@ export const prefecturesChat: HistoryChat = {
         { letter: 'C', text: '2都1道1府43県', correct: false },
         { letter: 'D', text: '1都1道2府43県', correct: true },
       ],
-      explanation: '<strong>正解はD</strong>です。日本は1<ruby>都<rp>(</rp><rt>と</rt><rp>)</rp></ruby>（東京）・1<ruby>道<rp>(</rp><rt>どう</rt><rp>)</rp></ruby>（北海道）・2<ruby>府<rp>(</rp><rt>ふ</rt><rp>)</rp></ruby>（大阪・京都）・43<ruby>県<rp>(</rp><rt>けん</rt><rp>)</rp></ruby>で構成されています。',
+      explanation:
+        '<strong>正解はD</strong>です。日本は1<ruby>都<rp>(</rp><rt>と</rt><rp>)</rp></ruby>（東京）・1<ruby>道<rp>(</rp><rt>どう</rt><rp>)</rp></ruby>（北海道）・2<ruby>府<rp>(</rp><rt>ふ</rt><rp>)</rp></ruby>（大阪・京都）・43<ruby>県<rp>(</rp><rt>けん</rt><rp>)</rp></ruby>で構成されています。',
     },
     {
       type: 'date',
@@ -195,7 +194,8 @@ export const prefecturesChat: HistoryChat = {
         { letter: 'C', text: '中部地方', correct: true },
         { letter: 'D', text: '九州地方', correct: false },
       ],
-      explanation: '<strong>正解はC</strong>です。<ruby>中部<rp>(</rp><rt>ちゅうぶ</rt><rp>)</rp></ruby>地方は<ruby>新潟<rp>(</rp><rt>にいがた</rt><rp>)</rp></ruby>・<ruby>富山<rp>(</rp><rt>とやま</rt><rp>)</rp></ruby>・<ruby>石川<rp>(</rp><rt>いしかわ</rt><rp>)</rp></ruby>・<ruby>福井<rp>(</rp><rt>ふくい</rt><rp>)</rp></ruby>・<ruby>山梨<rp>(</rp><rt>やまなし</rt><rp>)</rp></ruby>・<ruby>長野<rp>(</rp><rt>ながの</rt><rp>)</rp></ruby>・<ruby>岐阜<rp>(</rp><rt>ぎふ</rt><rp>)</rp></ruby>・<ruby>静岡<rp>(</rp><rt>しずおか</rt><rp>)</rp></ruby>・<ruby>愛知<rp>(</rp><rt>あいち</rt><rp>)</rp></ruby>の9県です。',
+      explanation:
+        '<strong>正解はC</strong>です。<ruby>中部<rp>(</rp><rt>ちゅうぶ</rt><rp>)</rp></ruby>地方は<ruby>新潟<rp>(</rp><rt>にいがた</rt><rp>)</rp></ruby>・<ruby>富山<rp>(</rp><rt>とやま</rt><rp>)</rp></ruby>・<ruby>石川<rp>(</rp><rt>いしかわ</rt><rp>)</rp></ruby>・<ruby>福井<rp>(</rp><rt>ふくい</rt><rp>)</rp></ruby>・<ruby>山梨<rp>(</rp><rt>やまなし</rt><rp>)</rp></ruby>・<ruby>長野<rp>(</rp><rt>ながの</rt><rp>)</rp></ruby>・<ruby>岐阜<rp>(</rp><rt>ぎふ</rt><rp>)</rp></ruby>・<ruby>静岡<rp>(</rp><rt>しずおか</rt><rp>)</rp></ruby>・<ruby>愛知<rp>(</rp><rt>あいち</rt><rp>)</rp></ruby>の9県です。',
     },
     {
       type: 'date',
@@ -288,7 +288,8 @@ export const prefecturesChat: HistoryChat = {
         { letter: 'C', text: '豊田市', correct: false },
         { letter: 'D', text: '岡崎市', correct: false },
       ],
-      explanation: '<strong>正解はB</strong>です。<ruby>愛知<rp>(</rp><rt>あいち</rt><rp>)</rp></ruby>県の<ruby>県庁所在地<rp>(</rp><rt>けんちょうしょざいち</rt><rp>)</rp></ruby>は<ruby>名古屋<rp>(</rp><rt>なごや</rt><rp>)</rp></ruby>市で、県名とは異なります。',
+      explanation:
+        '<strong>正解はB</strong>です。<ruby>愛知<rp>(</rp><rt>あいち</rt><rp>)</rp></ruby>県の<ruby>県庁所在地<rp>(</rp><rt>けんちょうしょざいち</rt><rp>)</rp></ruby>は<ruby>名古屋<rp>(</rp><rt>なごや</rt><rp>)</rp></ruby>市で、県名とは異なります。',
     },
     {
       type: 'date',

@@ -43,10 +43,8 @@ export const asiaSouthWestChat: HistoryChat = {
       text: '最後に、<ruby>南<rp>(</rp><rt>みなみ</rt><rp>)</rp></ruby>アジアの大国インドと、<ruby>石油<rp>(</rp><rt>せきゆ</rt><rp>)</rp></ruby>で知られる<ruby>西<rp>(</rp><rt>にし</rt><rp>)</rp></ruby>アジア・<ruby>中央<rp>(</rp><rt>ちゅうおう</rt><rp>)</rp></ruby>アジアを見てみましょう。',
     },
     {
-      type: 'image',
-      src: '/images/geography/grade1/world-regions/south-west-asia-resources.png',
-      alt: '南アジア・西アジアの資源と産業の地図',
-      caption: '南アジア・西アジアの石油資源とICT産業',
+      type: 'narrator',
+      text: '<strong>資料を読むポイント</strong><br/>南アジアの農業と西アジアの資源に注目して、産業の違いを整理しよう。',
     },
     {
       type: 'message',
@@ -120,7 +118,8 @@ export const asiaSouthWestChat: HistoryChat = {
         { letter: 'C', text: 'デリー', correct: false },
         { letter: 'D', text: 'コルカタ', correct: false },
       ],
-      explanation: '<strong>正解はB</strong>です。バンガロールはインドのICT（<ruby>情報通信技術<rp>(</rp><rt>じょうほうつうしんぎじゅつ</rt><rp>)</rp></ruby>）産業の中心地です。',
+      explanation:
+        '<strong>正解はB</strong>です。バンガロールはインドのICT（<ruby>情報通信技術<rp>(</rp><rt>じょうほうつうしんぎじゅつ</rt><rp>)</rp></ruby>）産業の中心地です。',
     },
     {
       type: 'date',
@@ -185,7 +184,8 @@ export const asiaSouthWestChat: HistoryChat = {
         { letter: 'C', text: 'インダス川', correct: false },
         { letter: 'D', text: '黄河', correct: false },
       ],
-      explanation: '<strong>正解はA</strong>です。<ruby>ガンジス川<rp>(</rp><rt>がんじすがわ</rt><rp>)</rp></ruby>はヒンドゥー<ruby>教徒<rp>(</rp><rt>きょうと</rt><rp>)</rp></ruby>にとって<ruby>聖<rp>(</rp><rt>せい</rt><rp>)</rp></ruby>なる川で、<ruby>沐浴<rp>(</rp><rt>もくよく</rt><rp>)</rp></ruby>が行われます。',
+      explanation:
+        '<strong>正解はA</strong>です。<ruby>ガンジス川<rp>(</rp><rt>がんじすがわ</rt><rp>)</rp></ruby>はヒンドゥー<ruby>教徒<rp>(</rp><rt>きょうと</rt><rp>)</rp></ruby>にとって<ruby>聖<rp>(</rp><rt>せい</rt><rp>)</rp></ruby>なる川で、<ruby>沐浴<rp>(</rp><rt>もくよく</rt><rp>)</rp></ruby>が行われます。',
     },
     {
       type: 'date',
@@ -242,10 +242,12 @@ export const asiaSouthWestChat: HistoryChat = {
       text: '<span class="keyword">レアメタル</span>：電子機器に不可欠な希少金属。<span class="keyword">ドバイ</span>：AI・観光で産業の多角化',
     },
     {
-      type: 'image',
-      src: '/images/geography/grade1/world-regions/west-asia-oil-production-chart.svg',
-      alt: '西アジア主要国の石油生産量グラフ（準備中）',
-      caption: 'OPEC加盟国の石油生産量の比較（準備中）出典：OPEC年次統計',
+      type: 'comparison',
+      title: '石油に関する組織',
+      rows: [
+        ['OPEC', '石油輸出国機構'],
+        ['産油国の課題', '石油に頼りすぎない産業を育てる'],
+      ],
     },
     {
       type: 'quiz',
@@ -256,7 +258,8 @@ export const asiaSouthWestChat: HistoryChat = {
         { letter: 'C', text: 'ボーキサイト', correct: false },
         { letter: 'D', text: 'レアメタル', correct: true },
       ],
-      explanation: '<strong>正解はD</strong>です。レアメタル（<ruby>希少金属<rp>(</rp><rt>きしょうきんぞく</rt><rp>)</rp></ruby>）はスマートフォンや電気自動車などに<ruby>欠<rp>(</rp><rt>か</rt><rp>)</rp></ruby>かせない材料です。',
+      explanation:
+        '<strong>正解はD</strong>です。レアメタル（<ruby>希少金属<rp>(</rp><rt>きしょうきんぞく</rt><rp>)</rp></ruby>）はスマートフォンや電気自動車などに<ruby>欠<rp>(</rp><rt>か</rt><rp>)</rp></ruby>かせない材料です。',
     },
     {
       type: 'end',

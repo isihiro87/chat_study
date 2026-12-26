@@ -94,7 +94,8 @@ export const presentParticipleModifierChat: HistoryChat = {
         { letter: 'C', text: 'the boy run in the park', correct: false },
         { letter: 'D', text: 'the boy ran in the park', correct: false },
       ],
-      explanation: '「<ruby>走<rt>はし</rt></ruby>っている」は<ruby>現在分詞<rt>げんざいぶんし</rt></ruby> running。in the park がつくので boy のうしろに<ruby>置<rt>お</rt></ruby>いて <strong>the boy running in the park</strong> だよ。',
+      explanation:
+        '「<ruby>走<rt>はし</rt></ruby>っている」は<ruby>現在分詞<rt>げんざいぶんし</rt></ruby> running。in the park がつくので boy のうしろに<ruby>置<rt>お</rt></ruby>いて <strong>the boy running in the park</strong> だよ。',
     },
     {
       type: 'date',
@@ -110,7 +111,10 @@ export const presentParticipleModifierChat: HistoryChat = {
       characterId: 'teacher',
       expression: 'explaining',
       text: 'この2つの<ruby>例文<rt>れいぶん</rt></ruby>を<ruby>比<rt>くら</rt></ruby>べてみよう！<br/><br/><strong>the boy running in the park</strong><br/>（<ruby>公園<rt>こうえん</rt></ruby>で<strong><ruby>走<rt>はし</rt></ruby>っている</strong><ruby>男<rt>おとこ</rt></ruby>の子）<br/><br/><strong>the window broken by the ball</strong><br/>（ボールで<strong><ruby>割<rt>わ</rt></ruby>られた</strong><ruby>窓<rt>まど</rt></ruby>）<br/><br/>ちがいがわかるかな？',
-      speakable: ['the boy running in the park', 'the window broken by the ball'],
+      speakable: [
+        'the boy running in the park',
+        'the window broken by the ball',
+      ],
     },
     {
       type: 'message',
@@ -161,7 +165,17 @@ export const presentParticipleModifierChat: HistoryChat = {
         { letter: 'C', text: 'the song sing by the girl', correct: false },
         { letter: 'D', text: 'the song sung by the girl', correct: true },
       ],
-      explanation: '<ruby>歌<rt>うた</rt></ruby>は「<ruby>歌<rt>うた</rt></ruby>われる」ものだから<ruby>過去分詞<rt>かこぶんし</rt></ruby> sung を使うよ。<strong>the song sung by the girl</strong> が<ruby>正<rt>ただ</rt></ruby>しいよ。',
+      explanation:
+        '<ruby>歌<rt>うた</rt></ruby>は「<ruby>歌<rt>うた</rt></ruby>われる」ものだから<ruby>過去分詞<rt>かこぶんし</rt></ruby> sung を使うよ。<strong>the song sung by the girl</strong> が<ruby>正<rt>ただ</rt></ruby>しいよ。',
+    },
+    {
+      type: 'comparison',
+      title: '歌っているのはだれ？',
+      rows: [
+        ['進行形', 'The girl is singing on the stage.'],
+        ['名詞を説明', 'the girl singing on the stage'],
+        ['文の中で', 'I know the girl singing on the stage.'],
+      ],
     },
     {
       type: 'end',

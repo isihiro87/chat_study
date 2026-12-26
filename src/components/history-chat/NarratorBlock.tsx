@@ -4,9 +4,10 @@ import { renderMathInHtml } from '../../utils/math-formula';
 
 interface NarratorBlockProps {
   text: string;
+  art?: React.CSSProperties;
 }
 
-export function NarratorBlock({ text }: NarratorBlockProps) {
+export function NarratorBlock({ text, art }: NarratorBlockProps) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -14,12 +15,16 @@ export function NarratorBlock({ text }: NarratorBlockProps) {
       transition={{ duration: 0.45 }}
       className="mx-3 my-3"
     >
-      <div
-        className="rounded-lg border-l-4 bg-amber-50 px-4 py-3"
-        style={{ borderLeftColor: '#D97706' }}
-      >
+      <div className="flow-root rounded-xl bg-white shadow-sm px-3 py-3">
+        {art && (
+          <span
+            aria-hidden="true"
+            className="float-left mr-3 mt-1 block size-10 mix-blend-multiply"
+            style={art}
+          />
+        )}
         <p
-          className="mb-1 text-xs font-bold text-amber-600"
+          className="mb-1 text-xs font-bold text-stone-500"
           style={{ fontFamily: "'Noto Sans JP', sans-serif" }}
         >
           ナレーション

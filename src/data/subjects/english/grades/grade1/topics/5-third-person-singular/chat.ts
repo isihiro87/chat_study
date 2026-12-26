@@ -85,14 +85,16 @@ export const thirdPersonSingularChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '「She (　　) music.（彼女は音楽が好きです。）」\nの (　　) に入るのは？',
+      question:
+        '「She (　　) music.（彼女は音楽が好きです。）」\nの (　　) に入るのは？',
       options: [
         { letter: 'A', text: 'like', correct: false },
         { letter: 'B', text: 'is like', correct: false },
         { letter: 'C', text: 'liking', correct: false },
         { letter: 'D', text: 'likes', correct: true },
       ],
-      explanation: 'She は1人だから、<ruby>動詞<rt>どうし</rt></ruby>のおしりに s をつけるよ。like → <strong>likes</strong>',
+      explanation:
+        'She は1人だから、<ruby>動詞<rt>どうし</rt></ruby>のおしりに s をつけるよ。like → <strong>likes</strong>',
     },
     {
       type: 'date',
@@ -146,14 +148,16 @@ export const thirdPersonSingularChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '「He (　　) to school.（彼は学校に行きます。）」\nの (　　) に入るのは？',
+      question:
+        '「He (　　) to school.（彼は学校に行きます。）」\nの (　　) に入るのは？',
       options: [
         { letter: 'A', text: 'go', correct: false },
         { letter: 'B', text: 'gos', correct: false },
         { letter: 'C', text: 'goes', correct: true },
         { letter: 'D', text: 'going', correct: false },
       ],
-      explanation: 'He は1人だから s つき形にするよ。go は o で<ruby>終<rt>お</rt></ruby>わるから <strong>es</strong> をつけて <strong>goes</strong> だよ。',
+      explanation:
+        'He は1人だから s つき形にするよ。go は o で<ruby>終<rt>お</rt></ruby>わるから <strong>es</strong> をつけて <strong>goes</strong> だよ。',
     },
     {
       type: 'date',
@@ -168,7 +172,7 @@ export const thirdPersonSingularChat: HistoryChat = {
       side: 'left',
       characterId: 'teacher',
       expression: 'explaining',
-      text: 'この2つの<ruby>例文<rt>れいぶん</rt></ruby>を<ruby>比<rt>くら</rt></ruby>べてみよう！<br/><br/><strong>I don\'t like math.</strong>（<ruby>私<rt>わたし</rt></ruby>は<ruby>数学<rt>すうがく</rt></ruby>が<ruby>好<rt>す</rt></ruby>きじゃないです。）<br/><strong>He doesn\'t like math.</strong>（<ruby>彼<rt>かれ</rt></ruby>は<ruby>数学<rt>すうがく</rt></ruby>が<ruby>好<rt>す</rt></ruby>きじゃないです。）',
+      text: "この2つの<ruby>例文<rt>れいぶん</rt></ruby>を<ruby>比<rt>くら</rt></ruby>べてみよう！<br/><br/><strong>I don't like math.</strong>（<ruby>私<rt>わたし</rt></ruby>は<ruby>数学<rt>すうがく</rt></ruby>が<ruby>好<rt>す</rt></ruby>きじゃないです。）<br/><strong>He doesn't like math.</strong>（<ruby>彼<rt>かれ</rt></ruby>は<ruby>数学<rt>すうがく</rt></ruby>が<ruby>好<rt>す</rt></ruby>きじゃないです。）",
       speakable: ["I don't like math.", "He doesn't like math."],
     },
     {
@@ -183,7 +187,7 @@ export const thirdPersonSingularChat: HistoryChat = {
       side: 'left',
       characterId: 'teacher',
       expression: 'happy',
-      text: 'よく見てるね！ he / she / it の「〜しない」は <strong>doesn\'t + もとの形</strong> だよ。<br/><br/>He like<strong>s</strong> math.<br/>→ He <strong>doesn\'t like</strong> math.<br/><br/>s が doesn\'t に<ruby>引<rt>ひ</rt></ruby>っこしたイメージだね！「〜しますか？」も<ruby>同<rt>おな</rt></ruby>じで、<strong>Does</strong> を使うよ。<br/><br/><strong>Does she play tennis?</strong>（<ruby>彼女<rt>かのじょ</rt></ruby>はテニスをしますか？）<br/><ruby>答<rt>こた</rt></ruby>え: <strong>Yes, she does.</strong> / <strong>No, she doesn\'t.</strong>',
+      text: "よく見てるね！ he / she / it の「〜しない」は <strong>doesn't + もとの形</strong> だよ。<br/><br/>He like<strong>s</strong> math.<br/>→ He <strong>doesn't like</strong> math.<br/><br/>s が doesn't に<ruby>引<rt>ひ</rt></ruby>っこしたイメージだね！「〜しますか？」も<ruby>同<rt>おな</rt></ruby>じで、<strong>Does</strong> を使うよ。<br/><br/><strong>Does she play tennis?</strong>（<ruby>彼女<rt>かのじょ</rt></ruby>はテニスをしますか？）<br/><ruby>答<rt>こた</rt></ruby>え: <strong>Yes, she does.</strong> / <strong>No, she doesn't.</strong>",
       speakable: ['Does she play tennis?', 'Yes, she does.'],
     },
     {
@@ -192,14 +196,16 @@ export const thirdPersonSingularChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '「She likes cats.（彼女はネコが好きです。）」を「〜しない」の文にすると？',
+      question:
+        '「She likes cats.（彼女はネコが好きです。）」を「〜しない」の文にすると？',
       options: [
         { letter: 'A', text: "She don't like cats.", correct: false },
         { letter: 'B', text: "She doesn't like cats.", correct: true },
         { letter: 'C', text: "She isn't like cats.", correct: false },
         { letter: 'D', text: "She doesn't likes cats.", correct: false },
       ],
-      explanation: "She は1人だから <strong>doesn't</strong> を使うよ。likes の s が<ruby>消<rt>き</rt></ruby>えて <strong>like</strong> にもどるよ。",
+      explanation:
+        "She は1人だから <strong>doesn't</strong> を使うよ。likes の s が<ruby>消<rt>き</rt></ruby>えて <strong>like</strong> にもどるよ。",
     },
     {
       type: 'date',
@@ -215,7 +221,11 @@ export const thirdPersonSingularChat: HistoryChat = {
       characterId: 'teacher',
       expression: 'explaining',
       text: '<ruby>人<rt>ひと</rt></ruby>の名前や家族も、1人なら<ruby>三人称単数<rt>さんにんしょうたんすう</rt></ruby>だよ。<br/><br/><strong>Ken plays soccer.</strong>（ケンはサッカーをします。）<br/><strong>My sister likes music.</strong>（<ruby>私<rt>わたし</rt></ruby>の<ruby>姉<rt>あね</rt></ruby>は<ruby>音楽<rt>おんがく</rt></ruby>が<ruby>好<rt>す</rt></ruby>きです。）<br/><strong>Your father teaches math.</strong>（あなたのお<ruby>父<rt>とう</rt></ruby>さんは<ruby>数学<rt>すうがく</rt></ruby>を<ruby>教<rt>おし</rt></ruby>えます。）',
-      speakable: ['Ken plays soccer.', 'My sister likes music.', 'Your father teaches math.'],
+      speakable: [
+        'Ken plays soccer.',
+        'My sister likes music.',
+        'Your father teaches math.',
+      ],
     },
     {
       type: 'message',
@@ -237,14 +247,16 @@ export const thirdPersonSingularChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '「My sister (　　) English.（私の姉は英語を勉強します。）」の (　　) に入るのは？',
+      question:
+        '「My sister (　　) English.（私の姉は英語を勉強します。）」の (　　) に入るのは？',
       options: [
         { letter: 'A', text: 'studies', correct: true },
         { letter: 'B', text: 'studys', correct: false },
         { letter: 'C', text: 'studying', correct: false },
         { letter: 'D', text: 'study', correct: false },
       ],
-      explanation: '<strong>正解はA</strong>です。My sister は1人（she に<ruby>置<rt>お</rt></ruby>きかえられる）だから<ruby>三人称単数<rt>さんにんしょうたんすう</rt></ruby>。study は y を i にかえて es → studies だよ。',
+      explanation:
+        '<strong>正解はA</strong>です。My sister は1人（she に<ruby>置<rt>お</rt></ruby>きかえられる）だから<ruby>三人称単数<rt>さんにんしょうたんすう</rt></ruby>。study は y を i にかえて es → studies だよ。',
     },
     {
       type: 'message',
@@ -252,7 +264,11 @@ export const thirdPersonSingularChat: HistoryChat = {
       characterId: 'teacher',
       expression: 'explaining',
       text: 'つぎは「よく〜する」「いつも〜する」の<ruby>言<rt>い</rt></ruby>い方だよ。<br/><br/><strong>He often watches TV.</strong>（<ruby>彼<rt>かれ</rt></ruby>はよくテレビを見ます。）<br/><strong>She usually goes to school by bike.</strong>（<ruby>彼女<rt>かのじょ</rt></ruby>はふだん<ruby>自転車<rt>じてんしゃ</rt></ruby>で<ruby>学校<rt>がっこう</rt></ruby>に<ruby>行<rt>い</rt></ruby>きます。）<br/><strong>Ken studies English every day.</strong>（ケンは<ruby>毎日<rt>まいにち</rt></ruby><ruby>英語<rt>えいご</rt></ruby>を<ruby>勉強<rt>べんきょう</rt></ruby>します。）',
-      speakable: ['He often watches TV.', 'She usually goes to school by bike.', 'Ken studies English every day.'],
+      speakable: [
+        'He often watches TV.',
+        'She usually goes to school by bike.',
+        'Ken studies English every day.',
+      ],
     },
     {
       type: 'message',
@@ -274,14 +290,26 @@ export const thirdPersonSingularChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '「Ken often (　　) soccer.（ケンはよくサッカーをします。）」\nの (　　) に入るのは？',
+      question:
+        '「Ken often (　　) soccer.（ケンはよくサッカーをします。）」\nの (　　) に入るのは？',
       options: [
         { letter: 'A', text: 'play', correct: false },
         { letter: 'B', text: 'does play', correct: false },
         { letter: 'C', text: 'playing', correct: false },
         { letter: 'D', text: 'plays', correct: true },
       ],
-      explanation: 'Ken は1人（三人称単数）だから play に s をつけて <strong>plays</strong> にするよ。often があっても動詞の形は変わらないよ。',
+      explanation:
+        'Ken は1人（三人称単数）だから play に s をつけて <strong>plays</strong> にするよ。often があっても動詞の形は変わらないよ。',
+    },
+    {
+      type: 'comparison',
+      title: '主語と動詞の形を確認しよう',
+      rows: [
+        ['自分', 'I have a bike.'],
+        ['友達', 'Ken has a bike.'],
+        ['疑問文', 'Does Ken have a bike?'],
+        ['否定文', 'Ken does not have a bike.'],
+      ],
     },
     {
       type: 'end',

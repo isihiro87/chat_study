@@ -39,10 +39,8 @@ export const northAmericaNatureChat: HistoryChat = {
       text: '自然環境と多文化社会',
     },
     {
-      type: 'image',
-      src: '/images/geography/grade1/world-regions/north-america-agriculture-map.png',
-      alt: '北アメリカの自然と農業の概観',
-      caption: 'ロッキー山脈・グレートプレーンズ・ミシシッピ川と適地適作の農業地帯',
+      type: 'narrator',
+      text: '<strong>資料を読むポイント</strong><br/>山脈の東側をたどり、小麦ととうもろこしの栽培地域を比べよう。',
     },
     {
       type: 'narrator',
@@ -103,7 +101,8 @@ export const northAmericaNatureChat: HistoryChat = {
         { letter: 'C', text: 'APEC', correct: false },
         { letter: 'D', text: 'ASEAN', correct: false },
       ],
-      explanation: '<strong>正解はA</strong>です。USMCA（<ruby>米国<rp>(</rp><rt>べいこく</rt><rp>)</rp></ruby>・メキシコ・カナダ<ruby>協定<rp>(</rp><rt>きょうてい</rt><rp>)</rp></ruby>）は3か国の経済的な結びつきを強めています。',
+      explanation:
+        '<strong>正解はA</strong>です。USMCA（<ruby>米国<rp>(</rp><rt>べいこく</rt><rp>)</rp></ruby>・メキシコ・カナダ<ruby>協定<rp>(</rp><rt>きょうてい</rt><rp>)</rp></ruby>）は3か国の経済的な結びつきを強めています。',
     },
     {
       type: 'date',
@@ -168,7 +167,8 @@ export const northAmericaNatureChat: HistoryChat = {
         { letter: 'C', text: 'バイカル湖', correct: false },
         { letter: 'D', text: '五大湖', correct: true },
       ],
-      explanation: '<strong>正解はD</strong>です。<ruby>五大湖<rp>(</rp><rt>ごだいこ</rt><rp>)</rp></ruby>はアメリカとカナダの<ruby>国境<rp>(</rp><rt>こっきょう</rt><rp>)</rp></ruby>付近にある世界最大の<ruby>淡水湖群<rp>(</rp><rt>たんすいこぐん</rt><rp>)</rp></ruby>です。',
+      explanation:
+        '<strong>正解はD</strong>です。<ruby>五大湖<rp>(</rp><rt>ごだいこ</rt><rp>)</rp></ruby>はアメリカとカナダの<ruby>国境<rp>(</rp><rt>こっきょう</rt><rp>)</rp></ruby>付近にある世界最大の<ruby>淡水湖群<rp>(</rp><rt>たんすいこぐん</rt><rp>)</rp></ruby>です。',
     },
     {
       type: 'date',
@@ -227,10 +227,13 @@ export const northAmericaNatureChat: HistoryChat = {
       caption: '小麦地帯・とうもろこし地帯・綿花地帯・酪農地帯の分布',
     },
     {
-      type: 'image',
-      src: '/images/geography/grade1/world-regions/us-agricultural-production-chart.svg',
-      alt: 'アメリカの主要農産物生産量グラフ（準備中）',
-      caption: 'とうもろこし・大豆・小麦の生産量と世界シェア（準備中）出典：USDA統計',
+      type: 'comparison',
+      title: 'アメリカの適地適作',
+      rows: [
+        ['中央部の比較的乾燥した地域', '小麦'],
+        ['中央部の湿潤な地域', 'とうもろこし・大豆'],
+        ['西部の乾燥地域', '放牧・かんがい農業'],
+      ],
     },
     {
       type: 'summary-point',
@@ -238,14 +241,16 @@ export const northAmericaNatureChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '穀物の生産から流通・輸出までを一貫して行う巨大企業のビジネスを何という？',
+      question:
+        '穀物の生産から流通・輸出までを一貫して行う巨大企業のビジネスを何という？',
       options: [
         { letter: 'A', text: 'フェアトレード', correct: false },
         { letter: 'B', text: 'モノカルチャー', correct: false },
         { letter: 'C', text: 'アグリビジネス', correct: true },
         { letter: 'D', text: 'プランテーション', correct: false },
       ],
-      explanation: '<strong>正解はC</strong>です。アグリビジネスは<ruby>穀物<rp>(</rp><rt>こくもつ</rt><rp>)</rp></ruby>メジャーとよばれる巨大企業が生産から<ruby>流通<rp>(</rp><rt>りゅうつう</rt><rp>)</rp></ruby>・<ruby>輸出<rp>(</rp><rt>ゆしゅつ</rt><rp>)</rp></ruby>まで行うビジネスです。',
+      explanation:
+        '<strong>正解はC</strong>です。アグリビジネスは<ruby>穀物<rp>(</rp><rt>こくもつ</rt><rp>)</rp></ruby>メジャーとよばれる巨大企業が生産から<ruby>流通<rp>(</rp><rt>りゅうつう</rt><rp>)</rp></ruby>・<ruby>輸出<rp>(</rp><rt>ゆしゅつ</rt><rp>)</rp></ruby>まで行うビジネスです。',
     },
     {
       type: 'date',
@@ -296,14 +301,16 @@ export const northAmericaNatureChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: 'アメリカの農業で、気候や土壌に合わせて作物を栽培する方法を何という？',
+      question:
+        'アメリカの農業で、気候や土壌に合わせて作物を栽培する方法を何という？',
       options: [
         { letter: 'A', text: '二毛作', correct: false },
         { letter: 'B', text: '適地適作', correct: true },
         { letter: 'C', text: '焼畑農業', correct: false },
         { letter: 'D', text: '混合農業', correct: false },
       ],
-      explanation: '<strong>正解はB「<ruby>適地適作<rp>(</rp><rt>てきちてきさく</rt><rp>)</rp></ruby>」</strong>です。その土地の<ruby>気候<rp>(</rp><rt>きこう</rt><rp>)</rp></ruby>や<ruby>土壌<rp>(</rp><rt>どじょう</rt><rp>)</rp></ruby>に最も適した作物を栽培する方法で、アメリカ農業の大きな特徴です。',
+      explanation:
+        '<strong>正解はB「<ruby>適地適作<rp>(</rp><rt>てきちてきさく</rt><rp>)</rp></ruby>」</strong>です。その土地の<ruby>気候<rp>(</rp><rt>きこう</rt><rp>)</rp></ruby>や<ruby>土壌<rp>(</rp><rt>どじょう</rt><rp>)</rp></ruby>に最も適した作物を栽培する方法で、アメリカ農業の大きな特徴です。',
     },
     {
       type: 'end',

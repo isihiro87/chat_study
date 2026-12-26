@@ -43,10 +43,8 @@ export const europeNatureChat: HistoryChat = {
       text: 'ヨーロッパ<ruby>州<rp>(</rp><rt>しゅう</rt><rp>)</rp></ruby>は<ruby>高緯度<rp>(</rp><rt>こういど</rt><rp>)</rp></ruby>にありながら、<ruby>温暖<rp>(</rp><rt>おんだん</rt><rp>)</rp></ruby>な<ruby>気候<rp>(</rp><rt>きこう</rt><rp>)</rp></ruby>に<ruby>恵<rp>(</rp><rt>めぐ</rt><rp>)</rp></ruby>まれています。その理由と、多様な文化について見ていきましょう。',
     },
     {
-      type: 'image',
-      src: '/images/geography/grade1/world-regions/europe-climate-current.png',
-      alt: '北大西洋海流と偏西風がヨーロッパを温める仕組み',
-      caption: 'ヨーロッパ州の自然環境：北大西洋海流と偏西風',
+      type: 'narrator',
+      text: '<strong>資料を読むポイント</strong><br/>ヨーロッパの西岸が高緯度のわりに温暖な理由を、海流と風から考えよう。',
     },
     {
       type: 'message',
@@ -168,7 +166,8 @@ export const europeNatureChat: HistoryChat = {
         { letter: 'C', text: 'ノルウェー', correct: true },
         { letter: 'D', text: 'イタリア', correct: false },
       ],
-      explanation: '<strong>正解はC</strong>です。フィヨルドはノルウェーの海岸線に多く見られ、<ruby>氷河<rp>(</rp><rt>ひょうが</rt><rp>)</rp></ruby>が<ruby>削<rp>(</rp><rt>けず</rt><rp>)</rp></ruby>ったU字<ruby>谷<rp>(</rp><rt>だに</rt><rp>)</rp></ruby>に海水が入り込んでできました。',
+      explanation:
+        '<strong>正解はC</strong>です。フィヨルドはノルウェーの海岸線に多く見られ、<ruby>氷河<rp>(</rp><rt>ひょうが</rt><rp>)</rp></ruby>が<ruby>削<rp>(</rp><rt>けず</rt><rp>)</rp></ruby>ったU字<ruby>谷<rp>(</rp><rt>だに</rt><rp>)</rp></ruby>に海水が入り込んでできました。',
     },
     {
       type: 'date',
@@ -233,7 +232,8 @@ export const europeNatureChat: HistoryChat = {
         { letter: 'C', text: 'とうもろこし', correct: false },
         { letter: 'D', text: 'じゃがいも', correct: false },
       ],
-      explanation: '<strong>正解はB</strong>です。<ruby>地中海性気候<rp>(</rp><rt>ちちゅうかいせいきこう</rt><rp>)</rp></ruby>では夏に<ruby>乾燥<rp>(</rp><rt>かんそう</rt><rp>)</rp></ruby>するため、乾燥に強いオリーブやぶどうが<ruby>栽培<rp>(</rp><rt>さいばい</rt><rp>)</rp></ruby>されています。',
+      explanation:
+        '<strong>正解はB</strong>です。<ruby>地中海性気候<rp>(</rp><rt>ちちゅうかいせいきこう</rt><rp>)</rp></ruby>では夏に<ruby>乾燥<rp>(</rp><rt>かんそう</rt><rp>)</rp></ruby>するため、乾燥に強いオリーブやぶどうが<ruby>栽培<rp>(</rp><rt>さいばい</rt><rp>)</rp></ruby>されています。',
     },
     {
       type: 'date',
@@ -290,16 +290,22 @@ export const europeNatureChat: HistoryChat = {
       text: '言語3系統：<span class="keyword">ゲルマン系</span>（英語・ドイツ語）、<span class="keyword">ラテン系</span>（仏語・西語）、<span class="keyword">スラブ系</span>（露語）。移民増加で<span class="keyword">イスラム教</span>も',
     },
     {
-      type: 'image',
-      src: '/images/geography/grade1/world-regions/eu-population-area-chart.svg',
-      alt: 'ヨーロッパ主要国の人口と面積の比較グラフ（準備中）',
-      caption: 'ヨーロッパ主要国の人口・面積ランキング（準備中）出典：Eurostat',
+      type: 'comparison',
+      title: 'ヨーロッパの気候',
+      rows: [
+        ['西岸海洋性気候', '偏西風と暖流の影響で冬も比較的温暖'],
+        ['地中海性気候', '夏は乾燥し、冬に雨が多い'],
+      ],
     },
     {
       type: 'quiz',
       question: 'フィヨルドはどのようにしてできた地形か？',
       options: [
-        { letter: 'A', text: '氷河が削ったU字谷に海水が入り込んだ', correct: true },
+        {
+          letter: 'A',
+          text: '氷河が削ったU字谷に海水が入り込んだ',
+          correct: true,
+        },
         { letter: 'B', text: '火山の噴火でできた', correct: false },
         { letter: 'C', text: '川の侵食でできた', correct: false },
         { letter: 'D', text: '地震で地面が裂けてできた', correct: false },

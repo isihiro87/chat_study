@@ -4,7 +4,8 @@ export const addSubChat: HistoryChat = {
   id: 'math-g1-add-sub',
   icon: '➕',
   title: '<ruby>加法<rt>かほう</rt></ruby>と<ruby>減法<rt>げんぽう</rt></ruby>',
-  subtitle: '〜<ruby>中<rt>ちゅう</rt></ruby>1<ruby>数学<rt>すうがく</rt></ruby>〜 <ruby>正負<rt>せいふ</rt></ruby>の<ruby>数<rt>かず</rt></ruby>のたし<ruby>算<rt>ざん</rt></ruby>・ひき<ruby>算<rt>ざん</rt></ruby>',
+  subtitle:
+    '〜<ruby>中<rt>ちゅう</rt></ruby>1<ruby>数学<rt>すうがく</rt></ruby>〜 <ruby>正負<rt>せいふ</rt></ruby>の<ruby>数<rt>すう</rt></ruby>のたし<ruby>算<rt>ざん</rt></ruby>・ひき<ruby>算<rt>ざん</rt></ruby>',
   characters: [
     {
       id: 'teacher',
@@ -41,7 +42,7 @@ export const addSubChat: HistoryChat = {
     },
     {
       type: 'narrator',
-      text: '<ruby>正負<rt>せいふ</rt></ruby>の<ruby>数<rt>かず</rt></ruby>の<ruby>足<rt>た</rt></ruby>し<ruby>算<rt>ざん</rt></ruby>にはルールがあるよ。まずは<ruby>同<rt>おな</rt></ruby>じ<ruby>符号<rt>ふごう</rt></ruby>どうしの<ruby>足<rt>た</rt></ruby>し<ruby>算<rt>ざん</rt></ruby>から<ruby>始<rt>はじ</rt></ruby>めよう！',
+      text: '<ruby>正負<rt>せいふ</rt></ruby>の<ruby>数<rt>すう</rt></ruby>の<ruby>足<rt>た</rt></ruby>し<ruby>算<rt>ざん</rt></ruby>にはルールがあるよ。まずは<ruby>同<rt>おな</rt></ruby>じ<ruby>符号<rt>ふごう</rt></ruby>どうしの<ruby>足<rt>た</rt></ruby>し<ruby>算<rt>ざん</rt></ruby>から<ruby>始<rt>はじ</rt></ruby>めよう！',
     },
     {
       type: 'message',
@@ -52,15 +53,18 @@ export const addSubChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '<ruby>同符号<rt>どうふごう</rt></ruby>の<ruby>加法<rt>かほう</rt></ruby>',
+      title:
+        '<ruby>同符号<rt>どうふごう</rt></ruby>の<ruby>加法<rt>かほう</rt></ruby>',
       steps: [
         {
           formula: '$(+3) + (+5)$',
-          annotation: '<ruby>正<rt>せい</rt></ruby> + <ruby>正<rt>せい</rt></ruby>',
+          annotation:
+            '<ruby>正<rt>せい</rt></ruby> + <ruby>正<rt>せい</rt></ruby>',
         },
         {
           formula: '$= \\textcolor{#D97706}{+(3 + 5)}$',
-          annotation: '<ruby>絶対値<rt>ぜったいち</rt></ruby>の<ruby>和<rt>わ</rt></ruby>に<ruby>正<rt>せい</rt></ruby>の<ruby>符号<rt>ふごう</rt></ruby>',
+          annotation:
+            '<ruby>絶対値<rt>ぜったいち</rt></ruby>の<ruby>和<rt>わ</rt></ruby>に<ruby>正<rt>せい</rt></ruby>の<ruby>符号<rt>ふごう</rt></ruby>',
           animateInsert: true,
         },
         {
@@ -86,7 +90,8 @@ export const addSubChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '<ruby>負<rt>ふ</rt></ruby> + <ruby>負<rt>ふ</rt></ruby>の<ruby>加法<rt>かほう</rt></ruby>',
+      title:
+        '<ruby>負<rt>ふ</rt></ruby> + <ruby>負<rt>ふ</rt></ruby>の<ruby>加法<rt>かほう</rt></ruby>',
       steps: [
         {
           formula: '$(-3) + (-5)$',
@@ -94,13 +99,15 @@ export const addSubChat: HistoryChat = {
         },
         {
           formula: '$= \\textcolor{#D97706}{-(3 + 5)}$',
-          annotation: '<ruby>絶対値<rt>ぜったいち</rt></ruby>の<ruby>和<rt>わ</rt></ruby>に<ruby>負<rt>ふ</rt></ruby>の<ruby>符号<rt>ふごう</rt></ruby>',
+          annotation:
+            '<ruby>絶対値<rt>ぜったいち</rt></ruby>の<ruby>和<rt>わ</rt></ruby>に<ruby>負<rt>ふ</rt></ruby>の<ruby>符号<rt>ふごう</rt></ruby>',
           animateInsert: true,
         },
         {
           formula: '$= \\textcolor{#D97706}{-8}$',
           isResult: true,
-          annotation: '<ruby>借金<rt>しゃっきん</rt></ruby>が<ruby>増<rt>ふ</rt></ruby>えるイメージ！',
+          annotation:
+            '<ruby>借金<rt>しゃっきん</rt></ruby>が<ruby>増<rt>ふ</rt></ruby>えるイメージ！',
         },
       ],
     },
@@ -109,7 +116,7 @@ export const addSubChat: HistoryChat = {
       side: 'right',
       characterId: 'student',
       expression: 'surprised',
-      text: '<ruby>負<rt>ふ</rt></ruby>の<ruby>数<rt>かず</rt></ruby>どうしを<ruby>足<rt>た</rt></ruby>すと、もっとマイナスになるんですね！',
+      text: '<ruby>負<rt>ふ</rt></ruby>の<ruby>数<rt>すう</rt></ruby>どうしを<ruby>足<rt>た</rt></ruby>すと、もっとマイナスになるんですね！',
     },
     {
       type: 'summary-point',
@@ -117,7 +124,8 @@ export const addSubChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '$(-7) + (-5)$ の<ruby>計算結果<rt>けいさんけっか</rt></ruby>は？',
+      question:
+        '$(-7) + (-5)$ の<ruby>計算結果<rt>けいさんけっか</rt></ruby>は？',
       options: [
         { letter: 'A', text: '$+12$', correct: false },
         { letter: 'B', text: '$-12$', correct: true },
@@ -144,7 +152,8 @@ export const addSubChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '<ruby>異符号<rt>いふごう</rt></ruby>の<ruby>加法<rt>かほう</rt></ruby>',
+      title:
+        '<ruby>異符号<rt>いふごう</rt></ruby>の<ruby>加法<rt>かほう</rt></ruby>',
       steps: [
         {
           formula: '$(+7) + (-3)$',
@@ -152,7 +161,8 @@ export const addSubChat: HistoryChat = {
         },
         {
           formula: '$= \\textcolor{#D97706}{+(7 - 3)}$',
-          annotation: '<ruby>絶対値<rt>ぜったいち</rt></ruby>の<ruby>差<rt>さ</rt></ruby>に、<ruby>大<rt>おお</rt></ruby>きい<ruby>方<rt>ほう</rt></ruby>の<ruby>符号<rt>ふごう</rt></ruby>（<ruby>正<rt>せい</rt></ruby>）',
+          annotation:
+            '<ruby>絶対値<rt>ぜったいち</rt></ruby>の<ruby>差<rt>さ</rt></ruby>に、<ruby>大<rt>おお</rt></ruby>きい<ruby>方<rt>ほう</rt></ruby>の<ruby>符号<rt>ふごう</rt></ruby>（<ruby>正<rt>せい</rt></ruby>）',
           animateInsert: true,
         },
         {
@@ -179,7 +189,8 @@ export const addSubChat: HistoryChat = {
         },
         {
           formula: '$= \\textcolor{#D97706}{-(7 - 3)}$',
-          annotation: '<ruby>大<rt>おお</rt></ruby>きい<ruby>方<rt>ほう</rt></ruby>の<ruby>符号<rt>ふごう</rt></ruby>は<ruby>負<rt>ふ</rt></ruby>！',
+          annotation:
+            '<ruby>大<rt>おお</rt></ruby>きい<ruby>方<rt>ほう</rt></ruby>の<ruby>符号<rt>ふごう</rt></ruby>は<ruby>負<rt>ふ</rt></ruby>！',
           animateInsert: true,
         },
         {
@@ -202,7 +213,8 @@ export const addSubChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '$(+4) + (-9)$ の<ruby>計算結果<rt>けいさんけっか</rt></ruby>は？',
+      question:
+        '$(+4) + (-9)$ の<ruby>計算結果<rt>けいさんけっか</rt></ruby>は？',
       options: [
         { letter: 'A', text: '$+13$', correct: false },
         { letter: 'B', text: '$+5$', correct: false },
@@ -229,7 +241,8 @@ export const addSubChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '<ruby>減法<rt>げんぽう</rt></ruby> → <ruby>加法<rt>かほう</rt></ruby>',
+      title:
+        '<ruby>減法<rt>げんぽう</rt></ruby> → <ruby>加法<rt>かほう</rt></ruby>',
       steps: [
         {
           formula: '$(+5) - (-3)$',
@@ -237,13 +250,15 @@ export const addSubChat: HistoryChat = {
         },
         {
           formula: '$= (+5) + \\textcolor{#D97706}{(+3)}$',
-          annotation: 'ひく<ruby>数<rt>かず</rt></ruby>の<ruby>符号<rt>ふごう</rt></ruby>を<ruby>変<rt>か</rt></ruby>える！ $-3 → +3$',
+          annotation:
+            'ひく<ruby>数<rt>かず</rt></ruby>の<ruby>符号<rt>ふごう</rt></ruby>を<ruby>変<rt>か</rt></ruby>える！ $-3 → +3$',
           animateInsert: true,
         },
         {
           formula: '$= \\textcolor{#D97706}{+8}$',
           isResult: true,
-          annotation: '<ruby>同符号<rt>どうふごう</rt></ruby>の<ruby>加法<rt>かほう</rt></ruby>で<ruby>計算<rt>けいさん</rt></ruby>',
+          annotation:
+            '<ruby>同符号<rt>どうふごう</rt></ruby>の<ruby>加法<rt>かほう</rt></ruby>で<ruby>計算<rt>けいさん</rt></ruby>',
         },
       ],
     },
@@ -266,7 +281,7 @@ export const addSubChat: HistoryChat = {
       side: 'right',
       characterId: 'student',
       expression: 'happy',
-      text: 'なるほど！<ruby>借金<rt>しゃっきん</rt></ruby>がなくなる = お<ruby>金<rt>かね</rt></ruby>が<ruby>増<rt>ふ</rt></ruby>える、ってことか！',
+      text: 'なるほど！マイナスの分を取り除くと、もとの数より大きくなるんだね！',
     },
     {
       type: 'summary-point',
@@ -274,7 +289,8 @@ export const addSubChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '$(-6) - (+4)$ の<ruby>計算結果<rt>けいさんけっか</rt></ruby>は？',
+      question:
+        '$(-6) - (+4)$ の<ruby>計算結果<rt>けいさんけっか</rt></ruby>は？',
       options: [
         { letter: 'A', text: '$+10$', correct: false },
         { letter: 'B', text: '$-2$', correct: false },

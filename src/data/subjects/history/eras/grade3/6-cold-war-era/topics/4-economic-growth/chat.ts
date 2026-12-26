@@ -71,6 +71,13 @@ export const economicGrowthChat: HistoryChat = {
       text: '<strong>テレビ・<ruby>洗濯機<rp>(</rp><rt>せんたくき</rt><rp>)</rp></ruby>・<ruby>冷蔵庫<rp>(</rp><rt>れいぞうこ</rt><rp>)</rp></ruby></strong>は「<strong><span class="keyword"><ruby>三種<rp>(</rp><rt>さんしゅ</rt><rp>)</rp></ruby>の<ruby>神器<rp>(</rp><rt>じんぎ</rt><rp>)</rp></ruby></span></strong>」と呼ばれて家庭に<ruby>急速<rp>(</rp><rt>きゅうそく</rt><rp>)</rp></ruby>に<ruby>普及<rp>(</rp><rt>ふきゅう</rt><rp>)</rp></ruby>したよ。<strong><span class="keyword"><ruby>国民総生産<rp>(</rp><rt>こくみんそうせいさん</rt><rp>)</rp></ruby>（GNP）</span></strong>はアメリカに次いで世界第2位に成長したんだ',
     },
     {
+      type: 'image',
+      src: '/images/chat/appliances.webp',
+      alt: '白黒テレビ、冷蔵庫、洗濯機のイラスト',
+      caption:
+        '左から白黒テレビ・冷蔵庫・洗濯機。家庭の生活を変えた「三種の神器」。',
+    },
+    {
       type: 'narrator',
       text: '1964年には<strong><span class="keyword"><ruby>東海道新幹線<rp>(</rp><rt>とうかいどうしんかんせん</rt><rp>)</rp></ruby></span></strong>が<ruby>開通<rp>(</rp><rt>かいつう</rt><rp>)</rp></ruby>し、<strong><span class="keyword"><ruby>東京<rp>(</rp><rt>とうきょう</rt><rp>)</rp></ruby>オリンピック</span></strong>がアジアで初めて<ruby>開催<rp>(</rp><rt>かいさい</rt><rp>)</rp></ruby>されました。1970年には<strong><span class="keyword"><ruby>日本万国博覧会<rp>(</rp><rt>にほんばんこくはくらんかい</rt><rp>)</rp></ruby>（<ruby>大阪万博<rp>(</rp><rt>おおさかばんぱく</rt><rp>)</rp></ruby>）</span></strong>が開かれ、日本の<ruby>技術力<rp>(</rp><rt>ぎじゅつりょく</rt><rp>)</rp></ruby>を世界に示しました。',
     },

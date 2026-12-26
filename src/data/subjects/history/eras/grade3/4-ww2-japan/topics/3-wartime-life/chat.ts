@@ -176,6 +176,15 @@ export const wartimeLifeChat: HistoryChat = {
         '<strong>正解はC「<ruby>欲<rp>(</rp><rt>ほ</rt><rp>)</rp></ruby>しがりません<ruby>勝<rp>(</rp><rt>か</rt><rp>)</rp></ruby>つまでは」</strong>です。<ruby>食糧難<rp>(</rp><rt>しょくりょうなん</rt><rp>)</rp></ruby>のなか、国民に<ruby>耐乏<rp>(</rp><rt>たいぼう</rt><rp>)</rp></ruby>を求めたスローガンでした。',
     },
     {
+      type: 'comparison',
+      title: '戦時下の生活を示す資料',
+      rows: [
+        ['配給切符', '食料や生活物資の購入を制限'],
+        ['金属供出', '家庭のなべなどを軍需物資に利用'],
+        ['学童疎開', '空襲を避けるため子どもたちが都市を離れる'],
+      ],
+    },
+    {
       type: 'end',
       points: [
         '<strong><ruby>学徒出陣<rp>(</rp><rt>がくとしゅつじん</rt><rp>)</rp></ruby></strong>（1943年〜）で<ruby>大学生<rp>(</rp><rt>だいがくせい</rt><rp>)</rp></ruby>が戦場に送られた',

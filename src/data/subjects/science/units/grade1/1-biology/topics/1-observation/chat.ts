@@ -91,7 +91,11 @@ export const observationChat: HistoryChat = {
       type: 'quiz',
       question: '理科のスケッチのルールとして正しいものはどれ？',
       options: [
-        { letter: 'A', text: '細い1本の線で輪郭を描き、影はつけない', correct: true },
+        {
+          letter: 'A',
+          text: '細い1本の線で輪郭を描き、影はつけない',
+          correct: true,
+        },
         { letter: 'B', text: '色をぬって正確に記録する', correct: false },
         { letter: 'C', text: '影をつけて立体的に描く', correct: false },
         { letter: 'D', text: '太い線でしっかりぬりつぶす', correct: false },
@@ -126,7 +130,7 @@ export const observationChat: HistoryChat = {
       side: 'left',
       characterId: 'teacher',
       expression: 'excited',
-      text: '実は<ruby>逆<rp>(</rp><rt>ぎゃく</rt><rp>)</rp></ruby>なんだ！ルーペは<strong>目に近づけて<ruby>固定<rp>(</rp><rt>こてい</rt><rp>)</rp></ruby></strong>して、<strong><ruby>観察<rp>(</rp><rt>かんさつ</rt><rp>)</rp></ruby>するものを前後に動かして</strong>ピントを合わせるんだよ',
+      text: 'ルーペは<strong>目に近づけて<ruby>固定<rp>(</rp><rt>こてい</rt><rp>)</rp></ruby></strong>して、<strong><ruby>観察<rp>(</rp><rt>かんさつ</rt><rp>)</rp></ruby>するものを前後に動かして</strong>ピントを合わせるよ。地面に生えた草のように動かせないものは、ルーペを目に近づけたまま顔を前後に動かそう',
     },
     {
       type: 'message',
@@ -162,7 +166,11 @@ export const observationChat: HistoryChat = {
         { letter: 'A', text: 'ルーペを観察物に近づける', correct: false },
         { letter: 'B', text: 'ルーペを遠くに持つ', correct: false },
         { letter: 'C', text: 'ルーペと観察物の両方を動かす', correct: false },
-        { letter: 'D', text: 'ルーペを目に近づけ、観察物を動かす', correct: true },
+        {
+          letter: 'D',
+          text: 'ルーペを目に近づけ、観察物を動かす',
+          correct: true,
+        },
       ],
       explanation:
         '<strong>正解はD</strong>です。ルーペは<ruby>目<rp>(</rp><rt>め</rt><rp>)</rp></ruby>に近づけて<ruby>固定<rp>(</rp><rt>こてい</rt><rp>)</rp></ruby>し、<ruby>観察<rp>(</rp><rt>かんさつ</rt><rp>)</rp></ruby>するものを前後に動かしてピントを合わせます。',

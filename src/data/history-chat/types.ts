@@ -26,6 +26,7 @@ export type ChatContent =
   | QuizContent
   | SummaryPointContent
   | WhiteboardContent
+  | { type: 'comparison'; title: string; rows: [string, string][] }
   | ImageContent
   | EndContent;
 

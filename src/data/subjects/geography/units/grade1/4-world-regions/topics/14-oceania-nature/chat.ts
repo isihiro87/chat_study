@@ -39,10 +39,8 @@ export const oceaniaNatureChat: HistoryChat = {
       text: '自然と文化',
     },
     {
-      type: 'image',
-      src: '/images/geography/grade1/world-regions/oceania-resources-trade.png',
-      alt: 'オセアニアの自然と産業の概観',
-      caption: '乾燥大陸オーストラリア・太平洋の島々・鉱産資源と貿易相手の変化',
+      type: 'narrator',
+      text: '<strong>資料を読むポイント</strong><br/>オーストラリアの内陸と沿岸では、土地の使い方にどんな違いがあるかな？',
     },
     {
       type: 'narrator',
@@ -104,10 +102,15 @@ export const oceaniaNatureChat: HistoryChat = {
       options: [
         { letter: 'A', text: '面積が小さいから', correct: false },
         { letter: 'B', text: '人口が少ないから', correct: false },
-        { letter: 'C', text: '内陸部の大部分が砂漠や草原で降水量が少ないから', correct: true },
+        {
+          letter: 'C',
+          text: '内陸部の大部分が砂漠や草原で降水量が少ないから',
+          correct: true,
+        },
         { letter: 'D', text: '火山が多いから', correct: false },
       ],
-      explanation: '<strong>正解はC</strong>です。オーストラリアは<ruby>内陸部<rp>(</rp><rt>ないりくぶ</rt><rp>)</rp></ruby>の大部分が<ruby>砂漠<rp>(</rp><rt>さばく</rt><rp>)</rp></ruby>や<ruby>草原<rp>(</rp><rt>そうげん</rt><rp>)</rp></ruby>で<ruby>降水量<rp>(</rp><rt>こうすいりょう</rt><rp>)</rp></ruby>が少ないため「<ruby>乾燥<rp>(</rp><rt>かんそう</rt><rp>)</rp></ruby>大陸」とよばれます。',
+      explanation:
+        '<strong>正解はC</strong>です。オーストラリアは<ruby>内陸部<rp>(</rp><rt>ないりくぶ</rt><rp>)</rp></ruby>の大部分が<ruby>砂漠<rp>(</rp><rt>さばく</rt><rp>)</rp></ruby>や<ruby>草原<rp>(</rp><rt>そうげん</rt><rp>)</rp></ruby>で<ruby>降水量<rp>(</rp><rt>こうすいりょう</rt><rp>)</rp></ruby>が少ないため「<ruby>乾燥<rp>(</rp><rt>かんそう</rt><rp>)</rp></ruby>大陸」とよばれます。',
     },
     {
       type: 'date',
@@ -169,7 +172,8 @@ export const oceaniaNatureChat: HistoryChat = {
         { letter: 'C', text: 'メラネシア', correct: false },
         { letter: 'D', text: 'ポリネシア', correct: false },
       ],
-      explanation: '<strong>正解はB</strong>です。太平洋の三海域はミクロネシア・メラネシア・ポリネシアです。インドネシアは東南アジアの国です。',
+      explanation:
+        '<strong>正解はB</strong>です。太平洋の三海域はミクロネシア・メラネシア・ポリネシアです。インドネシアは東南アジアの国です。',
     },
     {
       type: 'date',
@@ -232,10 +236,12 @@ export const oceaniaNatureChat: HistoryChat = {
       text: '農畜産業：<span class="keyword">羊・牛の放牧</span>、<span class="keyword">小麦栽培</span>。鉱産資源：<span class="keyword">鉄鉱石</span>・<span class="keyword">石炭</span>',
     },
     {
-      type: 'image',
-      src: '/images/geography/grade1/world-regions/australia-trade-partners-chart.svg',
-      alt: 'オーストラリアの貿易相手国の変化グラフ（準備中）',
-      caption: '1960年代のイギリス中心から現在は中国・日本・韓国が上位に（準備中）出典：オーストラリア外務貿易省',
+      type: 'comparison',
+      title: 'オーストラリアと貿易',
+      rows: [
+        ['かつて', 'イギリスとの強いつながり'],
+        ['近年', '鉄鉱石や石炭などをアジアへ輸出'],
+      ],
     },
     {
       type: 'summary-point',
@@ -250,7 +256,8 @@ export const oceaniaNatureChat: HistoryChat = {
         { letter: 'C', text: '金とダイヤモンド', correct: false },
         { letter: 'D', text: '銅とアルミニウム', correct: false },
       ],
-      explanation: '<strong>正解はA</strong>です。オーストラリアは<ruby>鉄鉱石<rp>(</rp><rt>てっこうせき</rt><rp>)</rp></ruby>と<ruby>石炭<rp>(</rp><rt>せきたん</rt><rp>)</rp></ruby>をアジア<ruby>諸国<rp>(</rp><rt>しょこく</rt><rp>)</rp></ruby>に多く輸出しています。',
+      explanation:
+        '<strong>正解はA</strong>です。オーストラリアは<ruby>鉄鉱石<rp>(</rp><rt>てっこうせき</rt><rp>)</rp></ruby>と<ruby>石炭<rp>(</rp><rt>せきたん</rt><rp>)</rp></ruby>をアジア<ruby>諸国<rp>(</rp><rt>しょこく</rt><rp>)</rp></ruby>に多く輸出しています。',
     },
     {
       type: 'date',

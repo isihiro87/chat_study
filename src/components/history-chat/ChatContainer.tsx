@@ -1,13 +1,23 @@
+import { flushSync } from 'react-dom';
+import { injectSpeakerIcons } from '../../utils/injectSpeakerIcons';
 import { useRef, useEffect, useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useHistoryChat } from '../../hooks/useHistoryChat';
 import type { ChatSavedState } from '../../hooks/useHistoryChat';
 import { useTooltip } from '../../hooks/useTooltip';
+import { Volume2, Square } from 'lucide-react';
+import { chatCast } from '../../utils/chatCast';
+import { useChatReader } from '../../hooks/useChatReader';
 import { useSpeechSynthesis } from '../../hooks/useSpeechSynthesis';
-import { saveResumeState, loadResumeState, clearResumeState } from '../../utils/resumeState';
+import {
+  saveResumeState,
+  loadResumeState,
+  clearResumeState,
+} from '../../utils/resumeState';
 import { estimateReadingTime } from '../../utils/estimateReadingTime';
 import { ChatHeader } from './ChatHeader';
 import { DateSeparator } from './DateSeparator';
+import { narratorArt } from '../../utils/narratorArt';
 import { NarratorBlock } from './NarratorBlock';
 import { ChatMessage } from './ChatMessage';
 import { ChatQuiz } from './ChatQuiz';
@@ -16,7 +26,11 @@ import { SummaryPointBlock } from './SummaryPointBlock';
 import { WhiteboardBlock } from './WhiteboardBlock';
 import { MathWhiteboardBlock } from './MathWhiteboardBlock';
 import { ChatImageBlock } from './ChatImageBlock';
-import type { HistoryChat, EndContent, MessageContent } from '../../data/history-chat/types';
+import type {
+  HistoryChat,
+  EndContent,
+  MessageContent,
+} from '../../data/history-chat/types';
 
 interface ChatContainerProps {
   chat: HistoryChat;
@@ -30,17 +44,36 @@ interface ChatContainerProps {
   resumeMode?: boolean;
 }
 
-export function ChatContainer({ chat, embedded = false, onNavigateToFlashcard, onNavigateToQuiz, onComplete, onProgressChange, subjectId, topicId, resumeMode }: ChatContainerProps) {
+export function ChatContainer({
+  chat,
+  embedded = false,
+  onNavigateToFlashcard,
+  onNavigateToQuiz,
+  onComplete,
+  onProgressChange,
+  subjectId,
+  topicId,
+  resumeMode,
+}: ChatContainerProps) {
   // 復元状態の読み込み
   const [resumeData] = useState<ChatSavedState | null>(() => {
     if (resumeMode && topicId) {
-      return loadResumeState<ChatSavedState>(topicId, 'chat');
+      const saved = loadResumeState<ChatSavedState>(topicId, 'chat');
+      if (
+        saved &&
+        Object.keys(saved.quizAnswers).every(
+          (i) => chat.content[Number(i)]?.type === 'quiz'
+        )
+      )
+        return saved;
+      return null;
     }
     return null;
   });
 
   const {
     shownIndex,
+    visuals,
     visibleContent,
     totalContent,
     isComplete,
@@ -66,7 +99,72 @@ export function ChatContainer({ chat, embedded = false, onNavigateToFlashcard, o
   useTooltip(scrollRef);
 
   // 音声再生機能
-  const { speak, isSpeaking, speakingText, isSupported: isSpeechSupported } = useSpeechSynthesis();
+  const cast = chatCast(subjectId);
+  const artwork = useMemo(() => {
+    let sequence = 0;
+    return chat.content.map((item) =>
+      item.type === 'narrator' ? narratorArt(chat.id, sequence++) : undefined
+    );
+  }, [chat]);
+  const reader = useChatReader(
+    cast,
+    chat.id,
+    chat.content,
+    shownIndex,
+    getWhiteboardRevealedSteps(shownIndex - 1),
+    isWaitingForQuiz,
+    next
+  );
+  const {
+    speak,
+    stop,
+    isSpeaking,
+    speakingText,
+    isSupported: isSpeechSupported,
+  } = useSpeechSynthesis(reader.rate);
+  const english = subjectId === 'english' && isSpeechSupported;
+  const display = useMemo(
+    () =>
+      english
+        ? chat.content.map((item) => {
+            switch (item.type) {
+              case 'message':
+                return {
+                  ...item,
+                  text: injectSpeakerIcons(item.text, item.speakable),
+                };
+              case 'narrator':
+              case 'summary-point':
+              case 'date':
+                return { ...item, text: injectSpeakerIcons(item.text) };
+              case 'quiz':
+                return {
+                  ...item,
+                  question: injectSpeakerIcons(item.question),
+                  explanation: injectSpeakerIcons(item.explanation),
+                };
+              case 'end':
+                return {
+                  ...item,
+                  points: item.points.map((p) => injectSpeakerIcons(p)),
+                };
+              default:
+                return item;
+            }
+          })
+        : chat.content,
+    [english, chat.content]
+  );
+
+  useEffect(() => {
+    for (const el of scrollRef.current?.querySelectorAll<HTMLElement>(
+      '[data-speak-text]'
+    ) ?? []) {
+      const playing = isSpeaking && speakingText === el.dataset.speakText;
+      el.classList.toggle('speaking', playing);
+      el.setAttribute('aria-pressed', String(playing));
+    }
+  }, [isSpeaking, speakingText, shownIndex]);
 
   // 数学科目かどうかの判定
   const isMathChat = chat.id.startsWith('math-');
@@ -84,7 +182,10 @@ export function ChatContainer({ chat, embedded = false, onNavigateToFlashcard, o
   const progress = Math.round((shownIndex / totalContent) * 100);
 
   // 推定読了時間を算出（メモ化）
-  const estimatedMinutes = useMemo(() => estimateReadingTime(chat.content), [chat.content]);
+  const estimatedMinutes = useMemo(
+    () => estimateReadingTime(chat.content),
+    [chat.content]
+  );
 
   // 進捗変化を親に通知
   useEffect(() => {
@@ -105,7 +206,7 @@ export function ChatContainer({ chat, embedded = false, onNavigateToFlashcard, o
   useEffect(() => {
     if (!topicId || isComplete) return;
     const initIndex = chat.content.findIndex(
-      (c) => c.type === 'message' || c.type === 'quiz',
+      (c) => c.type === 'message' || c.type === 'quiz'
     );
     if (shownIndex <= (initIndex >= 0 ? initIndex : 1)) return;
     saveResumeState<ChatSavedState>(topicId, 'chat', {
@@ -138,28 +239,35 @@ export function ChatContainer({ chat, embedded = false, onNavigateToFlashcard, o
   const isPostQuiz = useMemo(() => {
     if (isWaitingForQuiz || isComplete || shownIndex === 0) return false;
     const lastIndex = shownIndex - 1;
-    return chat.content[lastIndex].type === 'quiz' && quizAnswers[lastIndex] !== undefined;
+    return (
+      chat.content[lastIndex].type === 'quiz' &&
+      quizAnswers[lastIndex] !== undefined
+    );
   }, [isWaitingForQuiz, isComplete, shownIndex, chat.content, quizAnswers]);
 
   // プロンプトメッセージ
   // クイズ待ち状態: 選択肢をタップ、ホワイトボード展開中: タップして次のステップ、初回またはクイズ回答後: タップして次へ
   const promptMessage = isWaitingForQuiz
     ? '❓ 選択肢をタップ！'
-    : isComplete
+    : isComplete || reader.auto
       ? ''
       : isWaitingForWhiteboard
         ? '▼ タップして次のステップ'
-        : (!hasTapped || isPostQuiz)
+        : !hasTapped || isPostQuiz
           ? '▼ タップして次へ'
           : '';
 
   return (
     <div
-      className={embedded ? 'flex-1 min-h-0 overflow-hidden' : 'min-h-screen'}
-      style={{ backgroundColor: '#F0EDE6' }}
+      className={
+        embedded
+          ? "flex-1 min-h-0 overflow-hidden md:bg-[url('/images/chat-desk.webp')] md:bg-cover md:bg-center"
+          : "min-h-screen md:bg-[url('/images/chat-desk.webp')] md:bg-cover md:bg-center"
+      }
+      style={{ backgroundColor: '#faf4e8' }}
     >
       <div
-        className={`mx-auto flex max-w-md flex-col ${embedded ? 'h-full' : 'h-screen'}`}
+        className={`mx-auto flex max-w-md flex-col bg-[#ebe8df] shadow-[0_0_26px_rgba(87,68,38,0.08)] ${embedded ? 'h-full' : 'h-dvh'}`}
       >
         {/* ヘッダー（埋め込みモードでは非表示） */}
         {!embedded && (
@@ -175,13 +283,27 @@ export function ChatContainer({ chat, embedded = false, onNavigateToFlashcard, o
         {/* チャットエリア */}
         <div
           ref={scrollRef}
-          className={`flex-1 select-none overflow-y-auto ${embedded ? 'pb-24' : 'pb-20'}`}
+          onClickCapture={(event) => {
+            const line = (event.target as Element).closest<HTMLElement>(
+              '[data-speak-text]'
+            )?.dataset.speakText;
+            if (!line) return;
+            event.stopPropagation();
+            if (reader.active || reader.auto) flushSync(reader.stop);
+            speak(line);
+          }}
+          className="min-h-0 flex-1 select-none overflow-y-auto"
           onClick={handleTap}
-          style={{ cursor: isWaitingForQuiz || isComplete ? 'default' : 'pointer' }}
+          style={{
+            cursor: isWaitingForQuiz || isComplete ? 'default' : 'pointer',
+          }}
         >
           <div className="px-0 py-5">
             <AnimatePresence>
-              {visibleContent.map((content, index) => {
+              {visibleContent.map((_, index) => {
+                if (visuals.attached.has(index)) return null;
+                const figure = visuals.figures.get(index);
+                const content = display[index];
                 const key = `content-${index}`;
 
                 switch (content.type) {
@@ -189,24 +311,29 @@ export function ChatContainer({ chat, embedded = false, onNavigateToFlashcard, o
                     return <DateSeparator key={key} text={content.text} />;
 
                   case 'narrator':
-                    return <NarratorBlock key={key} text={content.text} />;
+                    return (
+                      <NarratorBlock
+                        art={artwork[index]}
+                        key={key}
+                        text={content.text}
+                      />
+                    );
 
                   case 'message': {
                     const character = characterMap[content.characterId];
                     if (!character) return null;
                     const messageContent = content as MessageContent;
                     return (
-                      <ChatMessage
-                        key={key}
-                        side={content.side}
-                        character={character}
-                        text={content.text}
-                        expression={messageContent.expression}
-                        speakable={isSpeechSupported ? messageContent.speakable : undefined}
-                        isSpeaking={isSpeaking}
-                        speakingText={speakingText}
-                        onSpeak={speak}
-                      />
+                      <div key={key}>
+                        <ChatMessage
+                          side={content.side}
+                          character={character}
+                          column={cast.column}
+                          text={content.text}
+                          expression={messageContent.expression}
+                        />
+                        {figure && <ChatImageBlock {...figure} />}
+                      </div>
                     );
                   }
 
@@ -215,6 +342,7 @@ export function ChatContainer({ chat, embedded = false, onNavigateToFlashcard, o
                       <ChatQuiz
                         key={key}
                         quiz={content}
+                        english={english}
                         selectedAnswer={quizAnswers[index] ?? null}
                         isAnswered={quizAnswers[index] !== undefined}
                         onSelectAnswer={selectAnswer}
@@ -244,6 +372,45 @@ export function ChatContainer({ chat, embedded = false, onNavigateToFlashcard, o
                       />
                     );
 
+                  case 'comparison':
+                    return (
+                      <figure
+                        key={key}
+                        className="mx-3 my-3 rounded-xl bg-white p-4 text-sm text-slate-800 shadow-sm"
+                      >
+                        <table className="w-full text-left">
+                          <caption className="pb-2 text-left font-bold text-teal-800">
+                            {content.title}
+                          </caption>
+                          <tbody>
+                            {content.rows.map(([label, value]) => (
+                              <tr
+                                key={label}
+                                className="border-t border-slate-200"
+                              >
+                                <th
+                                  scope="row"
+                                  className="w-1/3 bg-teal-50 p-2"
+                                >
+                                  {label}
+                                </th>
+                                <td className="p-2">
+                                  {english ? (
+                                    <span
+                                      dangerouslySetInnerHTML={{
+                                        __html: injectSpeakerIcons(value),
+                                      }}
+                                    />
+                                  ) : (
+                                    value
+                                  )}
+                                </td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </figure>
+                    );
                   case 'image':
                     return (
                       <ChatImageBlock
@@ -257,17 +424,20 @@ export function ChatContainer({ chat, embedded = false, onNavigateToFlashcard, o
                   case 'end':
                     return (
                       <div key={key} ref={summaryRef}>
-                      <SummaryCard
-                        points={(content as EndContent).points}
-                        score={score}
-                        totalQuizzes={totalQuizzes}
-                        onReplay={reset}
-                        onNavigateToFlashcard={onNavigateToFlashcard}
-                        onNavigateToQuiz={onNavigateToQuiz}
-                        chatTitle={chat.title}
-                        chatSubtitle={chat.subtitle}
-                        subjectId={subjectId}
-                      />
+                        <SummaryCard
+                          points={(content as EndContent).points}
+                          score={score}
+                          totalQuizzes={totalQuizzes}
+                          onReplay={() => {
+                            reader.stop();
+                            reset();
+                          }}
+                          onNavigateToFlashcard={onNavigateToFlashcard}
+                          onNavigateToQuiz={onNavigateToQuiz}
+                          chatTitle={chat.title}
+                          chatSubtitle={chat.subtitle}
+                          subjectId={subjectId}
+                        />
                       </div>
                     );
 
@@ -288,19 +458,71 @@ export function ChatContainer({ chat, embedded = false, onNavigateToFlashcard, o
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             onClick={handleTap}
-            className={`fixed left-1/2 w-full max-w-md -translate-x-1/2 bg-black/30 px-4 pt-8 text-center ${
-              embedded ? 'bottom-16 pb-4' : 'bottom-0 pb-6'
-            }`}
+            className="shrink-0 px-2 pt-1 pb-3 text-center"
             style={{ cursor: isWaitingForQuiz ? 'default' : 'pointer' }}
           >
             <span
-              className="rounded-full bg-white/90 px-4 py-2 text-sm font-medium text-gray-700 shadow-sm"
+              className="rounded-full border border-stone-200 bg-white px-4 py-2 text-sm font-medium text-stone-700 shadow-sm"
               style={{ fontFamily: "'Zen Maru Gothic', sans-serif" }}
             >
               {promptMessage}
             </span>
           </motion.div>
         )}
+        <div className="flex shrink-0 flex-wrap items-center justify-center gap-x-3 border-t border-stone-200 bg-[#FAF9F6] px-1 pt-1 pb-[max(4px,env(safe-area-inset-bottom))] text-xs text-stone-600">
+          {(isSpeechSupported || reader.recorded) && (
+            <>
+              <button
+                type="button"
+                aria-pressed={reader.active}
+                title={
+                  reader.recorded
+                    ? 'ナレーションと会話を再生します'
+                    : '端末の音声で読み上げます'
+                }
+                className="flex min-h-8 items-center gap-1 rounded-lg px-1.5 font-semibold hover:bg-stone-200 aria-pressed:bg-teal-50 aria-pressed:text-teal-800"
+                onClick={() => {
+                  if (isSpeaking) stop();
+                  reader.toggle();
+                }}
+              >
+                {reader.active ? <Square size={13} /> : <Volume2 size={15} />}
+                {reader.active ? '停止' : '読み上げ'}
+              </button>
+              <select
+                aria-label="読み上げ速度"
+                className="min-h-8 bg-transparent"
+                value={reader.rate}
+                onChange={(e) => reader.setRate(Number(e.target.value))}
+              >
+                {[0.8, 1, 1.1, 1.2, 1.5].map((rate) => (
+                  <option key={rate} value={rate}>
+                    {rate}倍
+                  </option>
+                ))}
+              </select>
+            </>
+          )}
+          <label className="flex min-h-8 cursor-pointer items-center gap-1.5">
+            <input
+              type="checkbox"
+              className="size-4 accent-teal-700"
+              checked={reader.auto}
+              onChange={(e) => reader.setAuto(e.target.checked)}
+            />
+            自動で進む
+          </label>
+          <span className="text-[11px] tabular-nums text-stone-500">
+            {progress}%
+          </span>
+          {reader.error && (
+            <span className="w-full text-center" role="alert">
+              {reader.recorded
+                ? '音声を再生できません。通信状態をご確認ください。'
+                : '端末の音声を再生できません。音声設定をご確認ください。'}
+            </span>
+          )}
+        </div>
       </div>
     </div>
   );

@@ -122,7 +122,8 @@ export const sentenceStructuresChat: HistoryChat = {
         { letter: 'C', text: 'SVO', correct: false },
         { letter: 'D', text: 'SVOO', correct: false },
       ],
-      explanation: 'He = a teacher（<ruby>彼<rt>かれ</rt></ruby> = <ruby>先生<rt>せんせい</rt></ruby>）が<ruby>成<rt>な</rt></ruby>り<ruby>立<rt>た</rt></ruby>つので、<strong>SVC</strong> の形だよ。',
+      explanation:
+        'He = a teacher（<ruby>彼<rt>かれ</rt></ruby> = <ruby>先生<rt>せんせい</rt></ruby>）が<ruby>成<rt>な</rt></ruby>り<ruby>立<rt>た</rt></ruby>つので、<strong>SVC</strong> の形だよ。',
     },
     {
       type: 'date',
@@ -212,14 +213,27 @@ export const sentenceStructuresChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '「She showed me her bag.（彼女は私にバッグを見せた。）」はどの形？',
+      question:
+        '「She showed me her bag.（彼女は私にバッグを見せた。）」はどの形？',
       options: [
         { letter: 'A', text: 'SVC', correct: false },
         { letter: 'B', text: 'SVO', correct: false },
         { letter: 'C', text: 'SVOC', correct: false },
         { letter: 'D', text: 'SVOO', correct: true },
       ],
-      explanation: 'me（<ruby>私<rt>わたし</rt></ruby>に）と her bag（バッグを）の2つがあるよ。me = her bag にはならないから <strong>SVOO</strong> だね。',
+      explanation:
+        'me（<ruby>私<rt>わたし</rt></ruby>に）と her bag（バッグを）の2つがあるよ。me = her bag にはならないから <strong>SVOO</strong> だね。',
+    },
+    {
+      type: 'comparison',
+      title: '動詞の後ろを見比べよう',
+      rows: [
+        ['SV', 'Birds fly.'],
+        ['SVC', 'She looks happy.'],
+        ['SVO', 'She likes birds.'],
+        ['SVOO', 'She gave me a book.'],
+        ['SVOC', 'We call her Emi.'],
+      ],
     },
     {
       type: 'end',

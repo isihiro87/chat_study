@@ -93,14 +93,16 @@ export const makeShowChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '「The story made him (　　).（その話は彼を悲しくさせました。）」\nの (　　) に入るのは？',
+      question:
+        '「The story made him (　　).（その話は彼を悲しくさせました。）」\nの (　　) に入るのは？',
       options: [
         { letter: 'A', text: 'sad', correct: true },
         { letter: 'B', text: 'sadly', correct: false },
         { letter: 'C', text: 'sadness', correct: false },
         { letter: 'D', text: 'to sad', correct: false },
       ],
-      explanation: 'make + 「〜を」+「〜に」の形。「〜に」にあたるところには <strong>sad</strong> のような<ruby>気持<rt>きも</rt></ruby>ちを<ruby>表<rt>あらわ</rt></ruby>す<ruby>言葉<rt>ことば</rt></ruby>がそのまま入るよ。',
+      explanation:
+        'make + 「〜を」+「〜に」の形。「〜に」にあたるところには <strong>sad</strong> のような<ruby>気持<rt>きも</rt></ruby>ちを<ruby>表<rt>あらわ</rt></ruby>す<ruby>言葉<rt>ことば</rt></ruby>がそのまま入るよ。',
     },
     {
       type: 'date',
@@ -131,7 +133,10 @@ export const makeShowChat: HistoryChat = {
       characterId: 'teacher',
       expression: 'happy',
       text: 'そう！ <strong>that</strong> の<ruby>後<rt>うし</rt></ruby>ろには「主語 + <ruby>動詞<rt>どうし</rt></ruby> …」のまとまった文がくるよ。tell でも<ruby>同<rt>おな</rt></ruby>じ形が使えるよ！<br/><br/><strong>She told me that she was busy.</strong><br/>（<ruby>彼女<rt>かのじょ</rt></ruby>は<ruby>私<rt>わたし</rt></ruby>に<ruby>忙<rt>いそが</rt></ruby>しいと<ruby>言<rt>い</rt></ruby>いました。）<br/><br/><strong>He told us that the test was easy.</strong><br/>（<ruby>彼<rt>かれ</rt></ruby>は<ruby>私<rt>わたし</rt></ruby>たちにテストは<ruby>簡単<rt>かんたん</rt></ruby>だと<ruby>言<rt>い</rt></ruby>いました。）',
-      speakable: ['She told me that she was busy.', 'He told us that the test was easy.'],
+      speakable: [
+        'She told me that she was busy.',
+        'He told us that the test was easy.',
+      ],
     },
     {
       type: 'message',
@@ -160,14 +165,25 @@ export const makeShowChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '「She told me (　　) she liked music.（彼女は私に音楽が好きだと言いました。）」\nの (　　) に入るのは？',
+      question:
+        '「She told me (　　) she liked music.（彼女は私に音楽が好きだと言いました。）」\nの (　　) に入るのは？',
       options: [
         { letter: 'A', text: 'what', correct: false },
         { letter: 'B', text: 'which', correct: false },
         { letter: 'C', text: 'if', correct: false },
         { letter: 'D', text: 'that', correct: true },
       ],
-      explanation: 'tell + 人 + <strong>that</strong> + 文で「人に〜と<ruby>伝<rt>つた</rt></ruby>える」だよ。that の<ruby>後<rt>うし</rt></ruby>ろには she liked music という文が続いているね。',
+      explanation:
+        'tell + 人 + <strong>that</strong> + 文で「人に〜と<ruby>伝<rt>つた</rt></ruby>える」だよ。that の<ruby>後<rt>うし</rt></ruby>ろには she liked music という文が続いているね。',
+    },
+    {
+      type: 'comparison',
+      title: '人の後ろには何が続く？',
+      rows: [
+        ['気持ち', 'Her smile made me happy.'],
+        ['示した内容', 'The map showed us that the station was near.'],
+        ['伝えた内容', 'She told me that the shop was closed.'],
+      ],
     },
     {
       type: 'end',

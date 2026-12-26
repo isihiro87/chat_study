@@ -39,10 +39,8 @@ export const japanPositionChat: HistoryChat = {
       text: '緯度・経度で見る日本の位置',
     },
     {
-      type: 'image',
-      src: '/images/geography/grade1/japan-shape/japan-position.png',
-      alt: '世界地図の中での日本の位置',
-      caption: '世界の中での日本の位置',
+      type: 'narrator',
+      text: '<strong>資料を読むポイント</strong><br/>日本は赤道と本初子午線を基準にすると、どちら側にあるかな？',
     },
     {
       type: 'narrator',
@@ -106,7 +104,8 @@ export const japanPositionChat: HistoryChat = {
         { letter: 'C', text: '大阪市', correct: false },
         { letter: 'D', text: '兵庫県明石市', correct: true },
       ],
-      explanation: '<strong>正解はD</strong>です。日本の<ruby>標準時子午線<rp>(</rp><rt>ひょうじゅんじしごせん</rt><rp>)</rp></ruby>は東経135度で、<ruby>兵庫県明石市<rp>(</rp><rt>ひょうごけんあかしし</rt><rp>)</rp></ruby>を通っています。',
+      explanation:
+        '<strong>正解はD</strong>です。日本の<ruby>標準時子午線<rp>(</rp><rt>ひょうじゅんじしごせん</rt><rp>)</rp></ruby>は東経135度で、<ruby>兵庫県明石市<rp>(</rp><rt>ひょうごけんあかしし</rt><rp>)</rp></ruby>を通っています。',
     },
     {
       type: 'date',
@@ -182,7 +181,8 @@ export const japanPositionChat: HistoryChat = {
         { letter: 'C', text: '太平洋の北西部', correct: true },
         { letter: 'D', text: '太平洋の南西部', correct: false },
       ],
-      explanation: '<strong>正解はC「<ruby>太平洋<rp>(</rp><rt>たいへいよう</rt><rp>)</rp></ruby>の北西部」</strong>です。日本はユーラシア大陸の東側、太平洋の北西部に位置する島国です。',
+      explanation:
+        '<strong>正解はC「<ruby>太平洋<rp>(</rp><rt>たいへいよう</rt><rp>)</rp></ruby>の北西部」</strong>です。日本はユーラシア大陸の東側、太平洋の北西部に位置する島国です。',
     },
     {
       type: 'date',
@@ -294,7 +294,8 @@ export const japanPositionChat: HistoryChat = {
         { letter: 'C', text: 'ナイル川', correct: false },
         { letter: 'D', text: '地中海沿岸', correct: false },
       ],
-      explanation: '<strong>正解はB</strong>です。サハラ<ruby>砂漠<rp>(</rp><rt>さばく</rt><rp>)</rp></ruby>の中央部（北緯約26度）は<ruby>沖縄<rp>(</rp><rt>おきなわ</rt><rp>)</rp></ruby>とほぼ同じ緯度ですが、気候は大きく異なります。',
+      explanation:
+        '<strong>正解はB</strong>です。サハラ<ruby>砂漠<rp>(</rp><rt>さばく</rt><rp>)</rp></ruby>の中央部（北緯約26度）は<ruby>沖縄<rp>(</rp><rt>おきなわ</rt><rp>)</rp></ruby>とほぼ同じ緯度ですが、気候は大きく異なります。',
     },
     {
       type: 'end',

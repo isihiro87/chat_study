@@ -1,8 +1,8 @@
+import { OFFICIAL_LINE_URL } from '../utils/officialLine';
 import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 
-const LINE_FRIEND_ADD_URL = 'https://lin.ee/wxDOngU';
 const POST_LOGIN_NEXT_KEY = 'post-login-next';
 
 /**
@@ -92,7 +92,7 @@ export function WelcomePage() {
 
   const friendAddButton = (
     <a
-      href={LINE_FRIEND_ADD_URL}
+      href={OFFICIAL_LINE_URL}
       target="_blank"
       rel="noopener noreferrer"
       className={
@@ -126,25 +126,36 @@ export function WelcomePage() {
             role="alert"
             className="mb-6 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs text-amber-900 leading-relaxed"
           >
-            ⚠️ Threads・Instagram のアプリ内ブラウザでは LINE ログインに失敗することがあります。
+            ⚠️ Threads・Instagram のアプリ内ブラウザでは LINE
+            ログインに失敗することがあります。
             <br />
-            右上のメニューから <span className="font-bold">Safari / Chrome で開く</span> か、
-            <span className="font-bold">LINEアプリの公式アカウントのメニュー（出題範囲設定など）</span>からご利用ください。
+            右上のメニューから{' '}
+            <span className="font-bold">Safari / Chrome で開く</span> か、
+            <span className="font-bold">
+              LINEアプリの公式アカウントのメニュー（出題範囲設定など）
+            </span>
+            からご利用ください。
           </div>
         )}
 
         {!returning && (
           <ul className="text-sm text-gray-700 space-y-2 mb-6 leading-relaxed">
             <li className="flex gap-2">
-              <span aria-hidden className="text-amber-500">✓</span>
+              <span aria-hidden className="text-amber-500">
+                ✓
+              </span>
               <span>5教科 263トピックを公式LINEで学習</span>
             </li>
             <li className="flex gap-2">
-              <span aria-hidden className="text-amber-500">✓</span>
+              <span aria-hidden className="text-amber-500">
+                ✓
+              </span>
               <span>毎日1問が決まった時間に届く</span>
             </li>
             <li className="flex gap-2">
-              <span aria-hidden className="text-amber-500">✓</span>
+              <span aria-hidden className="text-amber-500">
+                ✓
+              </span>
               <span>登録は友だち追加だけ・無料</span>
             </li>
           </ul>
@@ -159,7 +170,9 @@ export function WelcomePage() {
 
             <div className="my-6 flex items-center gap-3">
               <div className="flex-1 h-px bg-gray-200" />
-              <span className="text-xs text-gray-400">まだ友だち追加していない方</span>
+              <span className="text-xs text-gray-400">
+                まだ友だち追加していない方
+              </span>
               <div className="flex-1 h-px bg-gray-200" />
             </div>
 
@@ -179,7 +192,9 @@ export function WelcomePage() {
 
             <div className="my-6 flex items-center gap-3">
               <div className="flex-1 h-px bg-gray-200" />
-              <span className="text-xs text-gray-400">すでに友だち追加済みの方</span>
+              <span className="text-xs text-gray-400">
+                すでに友だち追加済みの方
+              </span>
               <div className="flex-1 h-px bg-gray-200" />
             </div>
 

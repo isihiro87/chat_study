@@ -101,7 +101,8 @@ export const contactClauseChat: HistoryChat = {
         { letter: 'C', text: 'the book I buying yesterday', correct: false },
         { letter: 'D', text: 'the book I bought yesterday', correct: true },
       ],
-      explanation: '<ruby>接触節<rt>せっしょくせつ</rt></ruby>は名詞のうしろに「<ruby>主語<rt>しゅご</rt></ruby>＋<ruby>動詞<rt>どうし</rt></ruby>」をくっつけるだけ。<strong>the book I bought yesterday</strong> だよ。',
+      explanation:
+        '<ruby>接触節<rt>せっしょくせつ</rt></ruby>は名詞のうしろに「<ruby>主語<rt>しゅご</rt></ruby>＋<ruby>動詞<rt>どうし</rt></ruby>」をくっつけるだけ。<strong>the book I bought yesterday</strong> だよ。',
     },
     {
       type: 'date',
@@ -154,14 +155,16 @@ export const contactClauseChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '「The food (　　) she made was delicious.」の (　　) に入れられるのは？',
+      question:
+        '「The food (　　) she made was delicious.」の (　　) に入れられるのは？',
       options: [
         { letter: 'A', text: 'what', correct: false },
         { letter: 'B', text: 'who', correct: false },
         { letter: 'C', text: 'that（または省略）', correct: true },
         { letter: 'D', text: 'where', correct: false },
       ],
-      explanation: 'food は「もの」なので that を入れられるよ。また、that は<ruby>省略<rt>しょうりゃく</rt></ruby>もできるよ。<strong>The food she made</strong> でもOK！',
+      explanation:
+        'food は「もの」なので that を入れられるよ。また、that は<ruby>省略<rt>しょうりゃく</rt></ruby>もできるよ。<strong>The food she made</strong> でもOK！',
     },
     {
       type: 'date',
@@ -225,10 +228,7 @@ export const contactClauseChat: HistoryChat = {
       characterId: 'teacher',
       expression: 'encouraging',
       text: 'そうだね！<ruby>接触節<rt>せっしょくせつ</rt></ruby>は<ruby>疑問文<rt>ぎもんぶん</rt></ruby>の中でも使えるよ。<br/><br/><strong>Do you know the man she met?</strong><br/>（あなたは<ruby>彼女<rt>かのじょ</rt></ruby>が会った<ruby>男<rt>おとこ</rt></ruby>の人を知っていますか。）<br/><br/><strong>Is this the pen you lost?</strong><br/>（これはあなたがなくしたペンですか。）<br/><br/><ruby>接触節<rt>せっしょくせつ</rt></ruby>の<ruby>部分<rt>ぶぶん</rt></ruby>は<ruby>疑問文<rt>ぎもんぶん</rt></ruby>でも<ruby>語順<rt>ごじゅん</rt></ruby>はかわらないよ！',
-      speakable: [
-        'Do you know the man she met?',
-        'Is this the pen you lost?',
-      ],
+      speakable: ['Do you know the man she met?', 'Is this the pen you lost?'],
     },
     {
       type: 'message',
@@ -243,14 +243,41 @@ export const contactClauseChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '「お母さんがくれたプレゼントはすてきだった。」を英語にすると？',
+      question:
+        '「お母さんがくれたプレゼントはすてきだった。」を英語にすると？',
       options: [
-        { letter: 'A', text: 'The present gave my mother me was wonderful.', correct: false },
-        { letter: 'B', text: 'The present my mother gave me was wonderful.', correct: true },
-        { letter: 'C', text: 'The my mother gave me present was wonderful.', correct: false },
-        { letter: 'D', text: 'The present my mother giving me was wonderful.', correct: false },
+        {
+          letter: 'A',
+          text: 'The present gave my mother me was wonderful.',
+          correct: false,
+        },
+        {
+          letter: 'B',
+          text: 'The present my mother gave me was wonderful.',
+          correct: true,
+        },
+        {
+          letter: 'C',
+          text: 'The my mother gave me present was wonderful.',
+          correct: false,
+        },
+        {
+          letter: 'D',
+          text: 'The present my mother giving me was wonderful.',
+          correct: false,
+        },
       ],
-      explanation: 'present のうしろに my mother gave me をくっつけるよ。<strong>The present my mother gave me was wonderful.</strong> が正解！',
+      explanation:
+        'present のうしろに my mother gave me をくっつけるよ。<strong>The present my mother gave me was wonderful.</strong> が正解！',
+    },
+    {
+      type: 'comparison',
+      title: '共通する名詞を探してつなごう',
+      rows: [
+        ['紹介する文', 'This is a book.'],
+        ['説明する文', 'I bought it yesterday.'],
+        ['つないだ文', 'This is a book I bought yesterday.'],
+      ],
     },
     {
       type: 'end',

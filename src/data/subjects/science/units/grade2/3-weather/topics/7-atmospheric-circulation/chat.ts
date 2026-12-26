@@ -123,6 +123,12 @@ export const atmosphericCirculationChat: HistoryChat = {
       text: '夜は<ruby>逆<rp>(</rp><rt>ぎゃく</rt><rp>)</rp></ruby>だよ。陸は海より冷めやすいから、陸上の気圧が高くなる。すると陸から海へ風が吹く。これが<strong><span class="keyword"><ruby>陸風<rp>(</rp><rt>りくかぜ</rt><rp>)</rp></ruby></span></strong>だ',
     },
     {
+      type: 'image',
+      src: '/images/chat/wind.webp',
+      alt: '上は昼の海風、下は夜の陸風。海は左、陸は右',
+      caption: '海岸での風向の例。昼は海から陸へ、夜は陸から海へ。',
+    },
+    {
       type: 'message',
       side: 'right',
       characterId: 'student',

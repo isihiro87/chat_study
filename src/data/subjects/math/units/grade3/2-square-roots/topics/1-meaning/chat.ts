@@ -71,11 +71,13 @@ export const sqrtMeaningChat: HistoryChat = {
         {
           formula: '$(\\sqrt{2})^2 = 2$',
           animateInsert: true,
-          annotation: '2<ruby>乗<rt>じょう</rt></ruby>すると2になる<ruby>正<rt>せい</rt></ruby>の<ruby>数<rt>かず</rt></ruby>が √2',
+          annotation:
+            '2<ruby>乗<rt>じょう</rt></ruby>すると2になる<ruby>正<rt>せい</rt></ruby>の<ruby>数<rt>すう</rt></ruby>が √2',
         },
         {
           formula: '$\\sqrt{2} = 1.41421356\\ldots$',
-          annotation: '<ruby>小数<rt>しょうすう</rt></ruby>にすると<ruby>永遠<rt>えいえん</rt></ruby>に<ruby>続<rt>つづ</rt></ruby>く！',
+          annotation:
+            '<ruby>小数<rt>しょうすう</rt></ruby>にすると<ruby>永遠<rt>えいえん</rt></ruby>に<ruby>続<rt>つづ</rt></ruby>く！',
         },
       ],
     },
@@ -92,7 +94,8 @@ export const sqrtMeaningChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '2<ruby>乗<rt>じょう</rt></ruby>すると $36$ になる<ruby>正<rt>せい</rt></ruby>の<ruby>数<rt>かず</rt></ruby>は？',
+      question:
+        '2<ruby>乗<rt>じょう</rt></ruby>すると $36$ になる<ruby>正<rt>せい</rt></ruby>の<ruby>数<rt>すう</rt></ruby>は？',
       options: [
         { letter: 'A', text: '$6$', correct: true },
         { letter: 'B', text: '$\\sqrt{6}$', correct: false },
@@ -115,11 +118,14 @@ export const sqrtMeaningChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '<ruby>平方根<rt>へいほうこん</rt></ruby>は<ruby>必<rt>かなら</rt></ruby>ず2つ',
+      title:
+        '<ruby>平方根<rt>へいほうこん</rt></ruby>は<ruby>必<rt>かなら</rt></ruby>ず2つ',
       steps: [
         {
-          formula: '9の<ruby>平方根<rt>へいほうこん</rt></ruby> $\\rightarrow 3^2 = 9$、$(−3)^2 = 9$',
-          annotation: '<ruby>正<rt>せい</rt></ruby>と<ruby>負<rt>ふ</rt></ruby>の2つがある',
+          formula:
+            '9の<ruby>平方根<rt>へいほうこん</rt></ruby> $\\rightarrow 3^2 = 9$、$(−3)^2 = 9$',
+          annotation:
+            '<ruby>正<rt>せい</rt></ruby>と<ruby>負<rt>ふ</rt></ruby>の2つがある',
         },
         {
           formula: '9の<ruby>平方根<rt>へいほうこん</rt></ruby> $= \\pm 3$',
@@ -149,7 +155,8 @@ export const sqrtMeaningChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '$\\sqrt{2}$ の<ruby>数直線<rt>すうちょくせん</rt></ruby>での<ruby>位置<rt>いち</rt></ruby>',
+      title:
+        '$\\sqrt{2}$ の<ruby>数直線<rt>すうちょくせん</rt></ruby>での<ruby>位置<rt>いち</rt></ruby>',
       steps: [
         {
           formula: '$1^2 = 1 < 2 < 4 = 2^2$',
@@ -159,7 +166,8 @@ export const sqrtMeaningChat: HistoryChat = {
           formula: '$1 < \\sqrt{2} < 2$',
           isResult: true,
           animateInsert: true,
-          annotation: '$\\sqrt{2}$ は1と2の<ruby>間<rt>あいだ</rt></ruby>にある（<ruby>約<rt>やく</rt></ruby>1.414）',
+          annotation:
+            '$\\sqrt{2}$ は1と2の<ruby>間<rt>あいだ</rt></ruby>にある（<ruby>約<rt>やく</rt></ruby>1.414）',
         },
       ],
     },
@@ -167,7 +175,8 @@ export const sqrtMeaningChat: HistoryChat = {
       type: 'image',
       src: '/images/math/grade3/square-root-numberline.svg',
       alt: '数直線上の平方根の位置',
-      caption: '<ruby>数直線<rt>すうちょくせん</rt></ruby>で $\\sqrt{2}$ の<ruby>位置<rt>いち</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>しよう',
+      caption:
+        '<ruby>数直線<rt>すうちょくせん</rt></ruby>で $\\sqrt{2}$ の<ruby>位置<rt>いち</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>しよう',
     },
     {
       type: 'message',
@@ -185,7 +194,8 @@ export const sqrtMeaningChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '<ruby>次<rt>つぎ</rt></ruby>のうち、<ruby>無理数<rt>むりすう</rt></ruby>はどれ？',
+      question:
+        '<ruby>次<rt>つぎ</rt></ruby>のうち、<ruby>無理数<rt>むりすう</rt></ruby>はどれ？',
       options: [
         { letter: 'A', text: '$\\sqrt{4}$', correct: false },
         { letter: 'B', text: '$\\sqrt{16}$', correct: false },
@@ -201,12 +211,25 @@ export const sqrtMeaningChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '$\\sqrt{16}$ は<ruby>有理数<rt>ゆうりすう</rt></ruby>？<ruby>無理数<rt>むりすう</rt></ruby>？',
+      question:
+        '$\\sqrt{16}$ は<ruby>有理数<rt>ゆうりすう</rt></ruby>？<ruby>無理数<rt>むりすう</rt></ruby>？',
       options: [
-        { letter: 'A', text: '<ruby>無理数<rt>むりすう</rt></ruby>', correct: false },
+        {
+          letter: 'A',
+          text: '<ruby>無理数<rt>むりすう</rt></ruby>',
+          correct: false,
+        },
         { letter: 'B', text: 'どちらでもない', correct: false },
-        { letter: 'C', text: '<ruby>有理数<rt>ゆうりすう</rt></ruby>', correct: true },
-        { letter: 'D', text: '<ruby>判断<rt>はんだん</rt></ruby>できない', correct: false },
+        {
+          letter: 'C',
+          text: '<ruby>有理数<rt>ゆうりすう</rt></ruby>',
+          correct: true,
+        },
+        {
+          letter: 'D',
+          text: '<ruby>判断<rt>はんだん</rt></ruby>できない',
+          correct: false,
+        },
       ],
       explanation:
         '$\\sqrt{16} = 4$ で<ruby>整数<rt>せいすう</rt></ruby>になるから<ruby>有理数<rt>ゆうりすう</rt></ruby>。\n$\\sqrt{}$ がついていても<ruby>中身<rt>なかみ</rt></ruby>が<ruby>整数<rt>せいすう</rt></ruby>の2<ruby>乗<rt>じょう</rt></ruby>なら<ruby>有理数<rt>ゆうりすう</rt></ruby>だよ。',
@@ -228,18 +251,21 @@ export const sqrtMeaningChat: HistoryChat = {
       steps: [
         {
           formula: '$(\\sqrt{7})^2 = 7$',
-          annotation: 'ルートと2<ruby>乗<rt>じょう</rt></ruby>が<ruby>打<rt>う</rt></ruby>ち<ruby>消<rt>け</rt></ruby>し<ruby>合<rt>あ</rt></ruby>う',
+          annotation:
+            'ルートと2<ruby>乗<rt>じょう</rt></ruby>が<ruby>打<rt>う</rt></ruby>ち<ruby>消<rt>け</rt></ruby>し<ruby>合<rt>あ</rt></ruby>う',
         },
         {
           formula: '$(-\\sqrt{5})^2 = 5$',
           animateInsert: true,
-          annotation: '<ruby>負<rt>ふ</rt></ruby>の<ruby>数<rt>かず</rt></ruby>の2<ruby>乗<rt>じょう</rt></ruby>も<ruby>正<rt>せい</rt></ruby>になる',
+          annotation:
+            '<ruby>負<rt>ふ</rt></ruby>の<ruby>数<rt>すう</rt></ruby>の2<ruby>乗<rt>じょう</rt></ruby>も<ruby>正<rt>せい</rt></ruby>になる',
         },
         {
           formula: '$\\sqrt{(-6)^2} = \\sqrt{36} = 6$',
           isResult: true,
           animateInsert: true,
-          annotation: '<ruby>先<rt>さき</rt></ruby>に<ruby>中<rt>なか</rt></ruby>を<ruby>計算<rt>けいさん</rt></ruby>してからルートをとる',
+          annotation:
+            '<ruby>先<rt>さき</rt></ruby>に<ruby>中<rt>なか</rt></ruby>を<ruby>計算<rt>けいさん</rt></ruby>してからルートをとる',
         },
       ],
     },
@@ -248,7 +274,7 @@ export const sqrtMeaningChat: HistoryChat = {
       side: 'right',
       characterId: 'student',
       expression: 'surprised',
-      text: '$(-\\sqrt{5})^2$ も $5$ になるんですね！<ruby>負<rt>ふ</rt></ruby>の<ruby>数<rt>かず</rt></ruby>を2<ruby>乗<rt>じょう</rt></ruby>すると<ruby>正<rt>せい</rt></ruby>になるから！',
+      text: '$(-\\sqrt{5})^2$ も $5$ になるんですね！<ruby>負<rt>ふ</rt></ruby>の<ruby>数<rt>すう</rt></ruby>を2<ruby>乗<rt>じょう</rt></ruby>すると<ruby>正<rt>せい</rt></ruby>になるから！',
     },
     {
       type: 'message',
@@ -271,7 +297,7 @@ export const sqrtMeaningChat: HistoryChat = {
         { letter: 'D', text: '$\\sqrt{11}$', correct: false },
       ],
       explanation:
-        '$(-\\sqrt{11})^2 = (-\\sqrt{11}) \\times (-\\sqrt{11}) = 11$\n<ruby>負<rt>ふ</rt></ruby>の<ruby>数<rt>かず</rt></ruby>を2<ruby>乗<rt>じょう</rt></ruby>すると<ruby>正<rt>せい</rt></ruby>になるよ。',
+        '$(-\\sqrt{11})^2 = (-\\sqrt{11}) \\times (-\\sqrt{11}) = 11$\n<ruby>負<rt>ふ</rt></ruby>の<ruby>数<rt>すう</rt></ruby>を2<ruby>乗<rt>じょう</rt></ruby>すると<ruby>正<rt>せい</rt></ruby>になるよ。',
     },
     {
       type: 'date',
@@ -300,21 +326,28 @@ export const sqrtMeaningChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '<ruby>小数<rt>しょうすう</rt></ruby>の<ruby>分類<rt>ぶんるい</rt></ruby>',
+      title:
+        '<ruby>小数<rt>しょうすう</rt></ruby>の<ruby>分類<rt>ぶんるい</rt></ruby>',
       steps: [
         {
-          formula: '<ruby>有限<rt>ゆうげん</rt></ruby><ruby>小数<rt>しょうすう</rt></ruby>: $\\frac{5}{8} = 0.625$',
-          annotation: '<ruby>割<rt>わ</rt></ruby>り<ruby>切<rt>き</rt></ruby>れる → <ruby>有理数<rt>ゆうりすう</rt></ruby>',
+          formula:
+            '<ruby>有限<rt>ゆうげん</rt></ruby><ruby>小数<rt>しょうすう</rt></ruby>: $\\frac{5}{8} = 0.625$',
+          annotation:
+            '<ruby>割<rt>わ</rt></ruby>り<ruby>切<rt>き</rt></ruby>れる → <ruby>有理数<rt>ゆうりすう</rt></ruby>',
         },
         {
-          formula: '<ruby>循環<rt>じゅんかん</rt></ruby><ruby>小数<rt>しょうすう</rt></ruby>: $\\frac{1}{3} = 0.\\overline{3}$',
+          formula:
+            '<ruby>循環<rt>じゅんかん</rt></ruby><ruby>小数<rt>しょうすう</rt></ruby>: $\\frac{1}{3} = 0.\\overline{3}$',
           animateInsert: true,
-          annotation: 'くり<ruby>返<rt>かえ</rt></ruby>す → <ruby>有理数<rt>ゆうりすう</rt></ruby>',
+          annotation:
+            'くり<ruby>返<rt>かえ</rt></ruby>す → <ruby>有理数<rt>ゆうりすう</rt></ruby>',
         },
         {
-          formula: '<ruby>無理数<rt>むりすう</rt></ruby>: $\\sqrt{2} = 1.41421\\ldots$',
+          formula:
+            '<ruby>無理数<rt>むりすう</rt></ruby>: $\\sqrt{2} = 1.41421\\ldots$',
           isResult: true,
-          annotation: '<ruby>規則性<rt>きそくせい</rt></ruby>なく<ruby>続<rt>つづ</rt></ruby>く → <ruby>分数<rt>ぶんすう</rt></ruby>で<ruby>表<rt>あらわ</rt></ruby>せない',
+          annotation:
+            '<ruby>規則性<rt>きそくせい</rt></ruby>なく<ruby>続<rt>つづ</rt></ruby>く → <ruby>分数<rt>ぶんすう</rt></ruby>で<ruby>表<rt>あらわ</rt></ruby>せない',
         },
       ],
     },
@@ -324,12 +357,29 @@ export const sqrtMeaningChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '$\\frac{1}{3} = 0.333\\ldots$ はどの<ruby>種類<rt>しゅるい</rt></ruby>の<ruby>数<rt>かず</rt></ruby>？',
+      question:
+        '$\\frac{1}{3} = 0.333\\ldots$ はどの<ruby>種類<rt>しゅるい</rt></ruby>の<ruby>数<rt>かず</rt></ruby>？',
       options: [
-        { letter: 'A', text: '<ruby>循環<rt>じゅんかん</rt></ruby><ruby>小数<rt>しょうすう</rt></ruby>（<ruby>有理数<rt>ゆうりすう</rt></ruby>）', correct: true },
-        { letter: 'B', text: '<ruby>有限<rt>ゆうげん</rt></ruby><ruby>小数<rt>しょうすう</rt></ruby>', correct: false },
-        { letter: 'C', text: '<ruby>無理数<rt>むりすう</rt></ruby>', correct: false },
-        { letter: 'D', text: '<ruby>整数<rt>せいすう</rt></ruby>', correct: false },
+        {
+          letter: 'A',
+          text: '<ruby>循環<rt>じゅんかん</rt></ruby><ruby>小数<rt>しょうすう</rt></ruby>（<ruby>有理数<rt>ゆうりすう</rt></ruby>）',
+          correct: true,
+        },
+        {
+          letter: 'B',
+          text: '<ruby>有限<rt>ゆうげん</rt></ruby><ruby>小数<rt>しょうすう</rt></ruby>',
+          correct: false,
+        },
+        {
+          letter: 'C',
+          text: '<ruby>無理数<rt>むりすう</rt></ruby>',
+          correct: false,
+        },
+        {
+          letter: 'D',
+          text: '<ruby>整数<rt>せいすう</rt></ruby>',
+          correct: false,
+        },
       ],
       explanation:
         '$0.333\\ldots$ は「3」がくり<ruby>返<rt>かえ</rt></ruby>す<ruby>循環<rt>じゅんかん</rt></ruby><ruby>小数<rt>しょうすう</rt></ruby>。\n<ruby>分数<rt>ぶんすう</rt></ruby>で<ruby>表<rt>あらわ</rt></ruby>せるから<ruby>有理数<rt>ゆうりすう</rt></ruby>だよ。',
@@ -354,17 +404,22 @@ export const sqrtMeaningChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '<ruby>誤差<rt>ごさ</rt></ruby>と<ruby>有効数字<rt>ゆうこうすうじ</rt></ruby>',
+      title:
+        '<ruby>誤差<rt>ごさ</rt></ruby>と<ruby>有効数字<rt>ゆうこうすうじ</rt></ruby>',
       steps: [
         {
-          formula: '<ruby>誤差<rt>ごさ</rt></ruby> = <ruby>近似値<rt>きんじち</rt></ruby> − <ruby>真<rt>しん</rt></ruby>の<ruby>値<rt>あたい</rt></ruby>',
-          annotation: '<ruby>誤差<rt>ごさ</rt></ruby>の<ruby>絶対値<rt>ぜったいち</rt></ruby>はなるべく<ruby>小<rt>ちい</rt></ruby>さいほうがいい',
+          formula:
+            '<ruby>誤差<rt>ごさ</rt></ruby> = <ruby>近似値<rt>きんじち</rt></ruby> − <ruby>真<rt>しん</rt></ruby>の<ruby>値<rt>あたい</rt></ruby>',
+          annotation:
+            '<ruby>誤差<rt>ごさ</rt></ruby>の<ruby>絶対値<rt>ぜったいち</rt></ruby>はなるべく<ruby>小<rt>ちい</rt></ruby>さいほうがいい',
         },
         {
-          formula: '$4507$m → <ruby>有効数字<rt>ゆうこうすうじ</rt></ruby>3けたで $4.51 \\times 10^3$ m',
+          formula:
+            '$4507$m → <ruby>有効数字<rt>ゆうこうすうじ</rt></ruby>3けたで $4.51 \\times 10^3$ m',
           isResult: true,
           animateInsert: true,
-          annotation: '$a \\times 10^n$ の<ruby>形<rt>かたち</rt></ruby>で<ruby>表<rt>あらわ</rt></ruby>す',
+          annotation:
+            '$a \\times 10^n$ の<ruby>形<rt>かたち</rt></ruby>で<ruby>表<rt>あらわ</rt></ruby>す',
         },
       ],
     },
@@ -377,7 +432,8 @@ export const sqrtMeaningChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '$5200$m を<ruby>有効数字<rt>ゆうこうすうじ</rt></ruby>2けたで $a \\times 10^n$ の<ruby>形<rt>かたち</rt></ruby>に<ruby>表<rt>あらわ</rt></ruby>すと？',
+      question:
+        '$5200$m を<ruby>有効数字<rt>ゆうこうすうじ</rt></ruby>2けたで $a \\times 10^n$ の<ruby>形<rt>かたち</rt></ruby>に<ruby>表<rt>あらわ</rt></ruby>すと？',
       options: [
         { letter: 'A', text: '$0.52 \\times 10^4$', correct: false },
         { letter: 'B', text: '$52 \\times 10^2$', correct: false },
@@ -393,7 +449,8 @@ export const sqrtMeaningChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '$37200$ を<ruby>有効数字<rt>ゆうこうすうじ</rt></ruby>3けたで $a \\times 10^n$ の<ruby>形<rt>かたち</rt></ruby>にすると？',
+      question:
+        '$37200$ を<ruby>有効数字<rt>ゆうこうすうじ</rt></ruby>3けたで $a \\times 10^n$ の<ruby>形<rt>かたち</rt></ruby>にすると？',
       options: [
         { letter: 'A', text: '$372 \\times 10^2$', correct: false },
         { letter: 'B', text: '$3.72 \\times 10^4$', correct: true },

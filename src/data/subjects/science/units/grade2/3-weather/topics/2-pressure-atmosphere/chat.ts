@@ -93,7 +93,11 @@ export const pressureAtmosphereChat: HistoryChat = {
       question: '標高が高い場所で気圧が低くなる理由として正しいものはどれか。',
       options: [
         { letter: 'A', text: '風が強くなるから', correct: false },
-        { letter: 'B', text: '上にある空気の量が少なくなるから', correct: true },
+        {
+          letter: 'B',
+          text: '上にある空気の量が少なくなるから',
+          correct: true,
+        },
         { letter: 'C', text: '酸素が薄くなるから', correct: false },
         { letter: 'D', text: '気温が低くなるから', correct: false },
       ],
@@ -246,11 +250,11 @@ export const pressureAtmosphereChat: HistoryChat = {
       side: 'left',
       characterId: 'teacher',
       expression: 'explaining',
-      text: '主な天気記号を<ruby>覚<rp>(</rp><rt>おぼ</rt><rp>)</rp></ruby>えよう！<br/>・<strong>○</strong>（<ruby>白丸<rp>(</rp><rt>しろまる</rt><rp>)</rp></ruby>）→ <ruby>快晴<rp>(</rp><rt>かいせい</rt><rp>)</rp></ruby><br/>・<strong>◎</strong>（<ruby>二重丸<rp>(</rp><rt>にじゅうまる</rt><rp>)</rp></ruby>）→ 晴れ<br/>・<strong>●</strong>（<ruby>黒丸<rp>(</rp><rt>くろまる</rt><rp>)</rp></ruby>）→ くもり<br/>・<strong>◯に縦線</strong> → 雨<br/>テストに出やすいから<ruby>確実<rp>(</rp><rt>かくじつ</rt><rp>)</rp></ruby>に<ruby>覚<rp>(</rp><rt>おぼ</rt><rp>)</rp></ruby>えよう！',
+      text: '主な天気記号を<ruby>覚<rp>(</rp><rt>おぼ</rt><rp>)</rp></ruby>えよう！<br/>・<strong>○</strong>（<ruby>白丸<rp>(</rp><rt>しろまる</rt><rp>)</rp></ruby>）→ <ruby>快晴<rp>(</rp><rt>かいせい</rt><rp>)</rp></ruby><br/>・<strong>◯に縦線</strong> → 晴れ<br/>・<strong>◎</strong>（<ruby>二重丸<rp>(</rp><rt>にじゅうまる</rt><rp>)</rp></ruby>）→ くもり<br/>・<strong>●</strong>（<ruby>黒丸<rp>(</rp><rt>くろまる</rt><rp>)</rp></ruby>）→ 雨<br/>テストに出やすいから<ruby>確実<rp>(</rp><rt>かくじつ</rt><rp>)</rp></ruby>に<ruby>覚<rp>(</rp><rt>おぼ</rt><rp>)</rp></ruby>えよう！',
     },
     {
       type: 'summary-point',
-      text: '<span class="keyword">風向</span>＝風が吹いてくる方向（16方位で表す）。<span class="keyword">矢羽根</span>の数＝風力。天気記号：○快晴、◎晴れ、●くもり',
+      text: '<span class="keyword">風向</span>＝風が吹いてくる方向（16方位で表す）。<span class="keyword">矢羽根</span>の数＝風力。天気記号：○快晴、◯に縦線は晴れ、◎くもり、●雨',
     },
     {
       type: 'quiz',

@@ -69,7 +69,8 @@ export const kantoIndustryChat: HistoryChat = {
         { letter: 'C', text: '4分の1', correct: false },
         { letter: 'D', text: '2分の1', correct: false },
       ],
-      explanation: '<strong>正解はB</strong>です。東京大都市圏は約3700万人で、日本の人口の約3分の1を占めています。',
+      explanation:
+        '<strong>正解はB</strong>です。東京大都市圏は約3700万人で、日本の人口の約3分の1を占めています。',
     },
     {
       type: 'date',
@@ -125,14 +126,18 @@ export const kantoIndustryChat: HistoryChat = {
       text: '<span class="keyword">近郊農業</span>で新鮮野菜を供給。<span class="keyword">京浜</span>（出版・印刷）・<span class="keyword">京葉</span>（石油化学）・<span class="keyword">北関東</span>（自動車・電気機械）の各工業地域',
     },
     {
-      type: 'image',
-      src: '/images/geography/grade2/japan-regions/kanto-industry-chart.svg',
-      alt: '関東地方の工業地域別製造品出荷額グラフ（準備中）',
-      caption: '京浜・京葉・北関東の製造品出荷額比較（準備中）出典：経済産業省',
+      type: 'comparison',
+      title: '関東の工業地域',
+      rows: [
+        ['京浜工業地帯', '東京・川崎・横浜の臨海部など'],
+        ['京葉工業地域', '千葉県の東京湾岸。石油化学など'],
+        ['北関東工業地域', '高速道路沿いなどに内陸型の工場'],
+      ],
     },
     {
       type: 'quiz',
-      question: '千葉県の臨海部に石油化学コンビナートが集まる工業地域はどれか？',
+      question:
+        '千葉県の臨海部に石油化学コンビナートが集まる工業地域はどれか？',
       options: [
         { letter: 'A', text: '京葉工業地域', correct: true },
         { letter: 'B', text: '北関東工業地域', correct: false },

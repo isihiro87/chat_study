@@ -39,10 +39,8 @@ export const worldCountriesChat: HistoryChat = {
       text: '国旗と国名のひみつ',
     },
     {
-      type: 'image',
-      src: '/images/geography/grade1/world-shape/flag-patterns.png',
-      alt: '世界各国の国旗パターンと国境・人口の概観',
-      caption: '世界のさまざまな国々 ― 国旗・国境・面積・人口',
+      type: 'narrator',
+      text: '<strong>資料を読むポイント</strong><br/>似た模様をもつ国旗を探そう。国どうしにどんなつながりがあるかな？',
     },
     {
       type: 'narrator',
@@ -74,7 +72,7 @@ export const worldCountriesChat: HistoryChat = {
       side: 'left',
       characterId: 'teacher',
       expression: 'happy',
-      text: 'あれは<span data-tooltip="南半球で見える星座。オーストラリアやニュージーランドの国旗に描かれている"><strong><span class="keyword"><ruby>南十字星<rp>(</rp><rt>みなみじゅうじせい</rt><rp>)</rp></ruby></span></strong></span>だよ。<ruby>南半球<rp>(</rp><rt>みなみはんきゅう</rt><rp>)</rp></ruby>で<ruby>見<rp>(</rp><rt>み</rt><rp>)</rp></ruby>える<ruby>星座<rp>(</rp><rt>せいざ</rt><rp>)</rp></ruby>で、ニュージーランドの<ruby>国旗<rp>(</rp><rt>こっき</rt><rp>)</rp></ruby>にも<ruby>描<rp>(</rp><rt>えが</rt><rp>)</rp></ruby>かれているんだ',
+      text: '右側にある5つの星が<span data-tooltip="南半球でよく見える星の並び。オーストラリアやニュージーランドの国旗に描かれている"><strong><span class="keyword"><ruby>南十字星<rp>(</rp><rt>みなみじゅうじせい</rt><rp>)</rp></ruby></span></strong></span>だよ。左下の大きな星は連邦星と呼ばれる別の星なんだ。ニュージーランドの<ruby>国旗<rp>(</rp><rt>こっき</rt><rp>)</rp></ruby>にも南十字星が<ruby>描<rp>(</rp><rt>えが</rt><rp>)</rp></ruby>かれているんだ',
     },
     {
       type: 'message',
@@ -116,7 +114,8 @@ export const worldCountriesChat: HistoryChat = {
         { letter: 'C', text: '太陽', correct: false },
         { letter: 'D', text: 'ライオン', correct: false },
       ],
-      explanation: '<strong>正解はB</strong>です。トルコやパキスタンなどイスラム<ruby>教圏<rp>(</rp><rt>きょうけん</rt><rp>)</rp></ruby>の<ruby>国旗<rp>(</rp><rt>こっき</rt><rp>)</rp></ruby>には<ruby>三日月<rp>(</rp><rt>みかづき</rt><rp>)</rp></ruby>と<ruby>星<rp>(</rp><rt>ほし</rt><rp>)</rp></ruby>のデザインが多く見られます。',
+      explanation:
+        '<strong>正解はB</strong>です。トルコやパキスタンなどイスラム<ruby>教圏<rp>(</rp><rt>きょうけん</rt><rp>)</rp></ruby>の<ruby>国旗<rp>(</rp><rt>こっき</rt><rp>)</rp></ruby>には<ruby>三日月<rp>(</rp><rt>みかづき</rt><rp>)</rp></ruby>と<ruby>星<rp>(</rp><rt>ほし</rt><rp>)</rp></ruby>のデザインが多く見られます。',
     },
     {
       type: 'date',
@@ -167,7 +166,8 @@ export const worldCountriesChat: HistoryChat = {
         { letter: 'C', text: 'コロンビア', correct: false },
         { letter: 'D', text: 'インド', correct: false },
       ],
-      explanation: '<strong>正解はA</strong>です。エクアドルはスペイン語で「<ruby>赤道<rp>(</rp><rt>せきどう</rt><rp>)</rp></ruby>」を意味します。',
+      explanation:
+        '<strong>正解はA</strong>です。エクアドルはスペイン語で「<ruby>赤道<rp>(</rp><rt>せきどう</rt><rp>)</rp></ruby>」を意味します。',
     },
     {
       type: 'date',
@@ -237,7 +237,11 @@ export const worldCountriesChat: HistoryChat = {
         { letter: 'A', text: '自然の地形がないから', correct: false },
         { letter: 'B', text: '住民が話し合って決めたから', correct: false },
         { letter: 'C', text: '国連が決めたから', correct: false },
-        { letter: 'D', text: '植民地時代にヨーロッパの国が緯線・経線で引いたから', correct: true },
+        {
+          letter: 'D',
+          text: '植民地時代にヨーロッパの国が緯線・経線で引いたから',
+          correct: true,
+        },
       ],
       explanation:
         '<strong>正解はD</strong>です。アフリカの<ruby>直線的<rp>(</rp><rt>ちょくせんてき</rt><rp>)</rp></ruby>な<ruby>国境<rp>(</rp><rt>こっきょう</rt><rp>)</rp></ruby>の<ruby>多<rp>(</rp><rt>おお</rt><rp>)</rp></ruby>くは、<ruby>植民地時代<rp>(</rp><rt>しょくみんちじだい</rt><rp>)</rp></ruby>にヨーロッパ<ruby>諸国<rp>(</rp><rt>しょこく</rt><rp>)</rp></ruby>が<ruby>緯線<rp>(</rp><rt>いせん</rt><rp>)</rp></ruby>・<ruby>経線<rp>(</rp><rt>けいせん</rt><rp>)</rp></ruby>に<ruby>沿<rp>(</rp><rt>そ</rt><rp>)</rp></ruby>って<ruby>引<rp>(</rp><rt>ひ</rt><rp>)</rp></ruby>いた<strong><span class="keyword"><ruby>人為的国境<rp>(</rp><rt>じんいてきこっきょう</rt><rp>)</rp></ruby></span></strong>です。',
@@ -327,10 +331,12 @@ export const worldCountriesChat: HistoryChat = {
       text: '<ruby>日本<rp>(</rp><rt>にほん</rt><rp>)</rp></ruby>の<ruby>面積<rp>(</rp><rt>めんせき</rt><rp>)</rp></ruby>は<ruby>世界<rp>(</rp><rt>せかい</rt><rp>)</rp></ruby>で<strong>61<ruby>番目<rp>(</rp><rt>ばんめ</rt><rp>)</rp></ruby></strong>くらいの<ruby>大<rp>(</rp><rt>おお</rt><rp>)</rp></ruby>きさだよ。<ruby>決<rp>(</rp><rt>けっ</rt><rp>)</rp></ruby>して<ruby>小<rp>(</rp><rt>ちい</rt><rp>)</rp></ruby>さい<ruby>国<rp>(</rp><rt>くに</rt><rp>)</rp></ruby>ではないんだ',
     },
     {
-      type: 'image',
-      src: '/images/geography/grade1/world-shape/world-population-by-continent-chart.svg',
-      alt: '大陸別の世界人口の割合を示すグラフ（準備中）',
-      caption: '大陸別の世界人口（準備中）出典：国連人口基金',
+      type: 'comparison',
+      title: '人口密度の求め方',
+      rows: [
+        ['同じ面積なら', '人口が多いほど密度が高い'],
+        ['同じ人口なら', '面積が小さいほど密度が高い'],
+      ],
     },
     {
       type: 'summary-point',
@@ -345,7 +351,8 @@ export const worldCountriesChat: HistoryChat = {
         { letter: 'C', text: '人口÷面積', correct: true },
         { letter: 'D', text: '面積×人口密度', correct: false },
       ],
-      explanation: '<strong>正解はC</strong>です。<ruby>人口密度<rp>(</rp><rt>じんこうみつど</rt><rp>)</rp></ruby>は「人口÷面積」で求められ、1km²あたりに何人住んでいるかを表します。',
+      explanation:
+        '<strong>正解はC</strong>です。<ruby>人口密度<rp>(</rp><rt>じんこうみつど</rt><rp>)</rp></ruby>は「人口÷面積」で求められ、1km²あたりに何人住んでいるかを表します。',
     },
     {
       type: 'end',

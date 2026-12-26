@@ -49,7 +49,10 @@ export const passiveVoiceChat: HistoryChat = {
       characterId: 'teacher',
       expression: 'explaining',
       text: 'まずこの2つの<ruby>例文<rt>れいぶん</rt></ruby>を<ruby>比<rt>くら</rt></ruby>べてみよう！<br/><br/><strong>Many people read this book.</strong><br/>（<ruby>多<rt>おお</rt></ruby>くの人がこの<ruby>本<rt>ほん</rt></ruby>を<ruby>読<rt>よ</rt></ruby>みます。）<br/><br/><strong>This book is read by many people.</strong><br/>（この<ruby>本<rt>ほん</rt></ruby>は<ruby>多<rt>おお</rt></ruby>くの人に<ruby>読<rt>よ</rt></ruby>まれています。）',
-      speakable: ['Many people read this book.', 'This book is read by many people.'],
+      speakable: [
+        'Many people read this book.',
+        'This book is read by many people.',
+      ],
     },
     {
       type: 'message',
@@ -78,7 +81,10 @@ export const passiveVoiceChat: HistoryChat = {
       characterId: 'teacher',
       expression: 'explaining',
       text: '<ruby>過去分詞<rt>かこぶんし</rt></ruby>は<ruby>動詞<rt>どうし</rt></ruby>の<ruby>特別<rt>とくべつ</rt></ruby>な形で、<ruby>受<rt>う</rt></ruby>け<ruby>身<rt>み</rt></ruby>の文を作るときなどに使うよ。<br/><br/>ふつうの<ruby>動詞<rt>どうし</rt></ruby>は<ruby>過去形<rt>かこけい</rt></ruby>と<ruby>同<rt>おな</rt></ruby>じ形が<ruby>多<rt>おお</rt></ruby>い：<br/>play → play<strong>ed</strong> / use → us<strong>ed</strong><br/><br/><ruby>特別<rt>とくべつ</rt></ruby>な形のものもある：<br/>write → written / make → made / speak → spoken<br/><br/>もっと<ruby>例文<rt>れいぶん</rt></ruby>を見てみよう！<br/><br/><strong>English is spoken in many countries.</strong><br/>（<ruby>英語<rt>えいご</rt></ruby>は<ruby>多<rt>おお</rt></ruby>くの<ruby>国<rt>くに</rt></ruby>で<ruby>話<rt>はな</rt></ruby>されています。）<br/><br/><strong>This chair is made of wood.</strong><br/>（このいすは<ruby>木<rt>き</rt></ruby>で<ruby>作<rt>つく</rt></ruby>られています。）',
-      speakable: ['English is spoken in many countries.', 'This chair is made of wood.'],
+      speakable: [
+        'English is spoken in many countries.',
+        'This chair is made of wood.',
+      ],
     },
     {
       type: 'message',
@@ -108,14 +114,16 @@ export const passiveVoiceChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '「English (　　) in many countries.（英語は多くの国で話されています。）」\nの (　　) に入るのは？',
+      question:
+        '「English (　　) in many countries.（英語は多くの国で話されています。）」\nの (　　) に入るのは？',
       options: [
         { letter: 'A', text: 'speaks', correct: false },
         { letter: 'B', text: 'is spoken', correct: true },
         { letter: 'C', text: 'is speaking', correct: false },
         { letter: 'D', text: 'spoken', correct: false },
       ],
-      explanation: '「<ruby>話<rt>はな</rt></ruby>されている」は<ruby>受<rt>う</rt></ruby>け<ruby>身<rt>み</rt></ruby>の文。be<ruby>動詞<rt>どうし</rt></ruby> + <ruby>過去分詞<rt>かこぶんし</rt></ruby>で <strong>is spoken</strong> だよ。',
+      explanation:
+        '「<ruby>話<rt>はな</rt></ruby>されている」は<ruby>受<rt>う</rt></ruby>け<ruby>身<rt>み</rt></ruby>の文。be<ruby>動詞<rt>どうし</rt></ruby> + <ruby>過去分詞<rt>かこぶんし</rt></ruby>で <strong>is spoken</strong> だよ。',
     },
     {
       type: 'date',
@@ -190,14 +198,16 @@ export const passiveVoiceChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '「(　　) this temple built in 1300?（この寺は1300年に建てられましたか？）」\nの (　　) に入るのは？',
+      question:
+        '「(　　) this temple built in 1300?（この寺は1300年に建てられましたか？）」\nの (　　) に入るのは？',
       options: [
         { letter: 'A', text: 'Was', correct: true },
         { letter: 'B', text: 'Is', correct: false },
         { letter: 'C', text: 'Did', correct: false },
         { letter: 'D', text: 'Does', correct: false },
       ],
-      explanation: '<ruby>過去<rt>かこ</rt></ruby>の<ruby>受<rt>う</rt></ruby>け<ruby>身<rt>mi</rt></ruby>の疑問文だよ。was を文の<ruby>一番<rt>いちばん</rt></ruby><ruby>最初<rt>さいしょ</rt></ruby>にもってきて <strong>Was</strong> this temple built ...? だね。',
+      explanation:
+        '<ruby>過去<rt>かこ</rt></ruby>の<ruby>受<rt>う</rt></ruby>け<ruby>身<rt>mi</rt></ruby>の疑問文だよ。was を文の<ruby>一番<rt>いちばん</rt></ruby><ruby>最初<rt>さいしょ</rt></ruby>にもってきて <strong>Was</strong> this temple built ...? だね。',
     },
     {
       type: 'date',
@@ -228,7 +238,10 @@ export const passiveVoiceChat: HistoryChat = {
       characterId: 'teacher',
       expression: 'explaining',
       text: '<ruby>次<rt>つぎ</rt></ruby>は <strong>can be + <ruby>過去分詞<rt>かこぶんし</rt></ruby></strong>（〜されることができる）だよ。<br/><br/><strong>This plant can be found in cold places.</strong><br/>（この<ruby>植物<rt>しょくぶつ</rt></ruby>は<ruby>寒<rt>さむ</rt></ruby>い<ruby>場所<rt>ばしょ</rt></ruby>で<ruby>見<rt>み</rt></ruby>つけることができます。）<br/><br/><strong>These boxes can be moved easily.</strong><br/>（これらの<ruby>箱<rt>はこ</rt></ruby>は<ruby>簡単<rt>かんたん</rt></ruby>に<ruby>動<rt>うご</rt></ruby>かすことができます。）',
-      speakable: ['This plant can be found in cold places.', 'These boxes can be moved easily.'],
+      speakable: [
+        'This plant can be found in cold places.',
+        'These boxes can be moved easily.',
+      ],
     },
     {
       type: 'message',
@@ -243,7 +256,10 @@ export const passiveVoiceChat: HistoryChat = {
       characterId: 'teacher',
       expression: 'explaining',
       text: 'そう！ <strong>must be + <ruby>過去分詞<rt>かこぶんし</rt></ruby></strong>（〜されなければならない）と <strong>should be + <ruby>過去分詞<rt>かこぶんし</rt></ruby></strong>（〜されるべき）も<ruby>同<rt>おな</rt></ruby>じ形だよ。<br/><br/><strong>School rules must be followed.</strong><br/>（<ruby>校則<rt>こうそく</rt></ruby>は<ruby>守<rt>まも</rt></ruby>られなければなりません。）<br/><br/><strong>Classrooms should be cleaned every day.</strong><br/>（<ruby>教室<rt>きょうしつ</rt></ruby>は<ruby>毎日<rt>まいにち</rt></ruby>きれいにされるべきです。）',
-      speakable: ['School rules must be followed.', 'Classrooms should be cleaned every day.'],
+      speakable: [
+        'School rules must be followed.',
+        'Classrooms should be cleaned every day.',
+      ],
     },
     {
       type: 'message',
@@ -273,14 +289,16 @@ export const passiveVoiceChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '「School rules (　　).（校則は守られなければなりません。）」\nの (　　) に入るのは？',
+      question:
+        '「School rules (　　).（校則は守られなければなりません。）」\nの (　　) に入るのは？',
       options: [
         { letter: 'A', text: 'must follow', correct: false },
         { letter: 'B', text: 'are must followed', correct: false },
         { letter: 'C', text: 'must followed', correct: false },
         { letter: 'D', text: 'must be followed', correct: true },
       ],
-      explanation: '<ruby>助動詞<rt>じょどうし</rt></ruby>のある<ruby>受<rt>う</rt></ruby>け<ruby>身<rt>mi</rt></ruby>は「<ruby>助動詞<rt>じょどうし</rt></ruby> + be + <ruby>過去分詞<rt>かこぶんし</rt></ruby>」。must be followed が<ruby>正解<rt>せいかい</rt></ruby>だよ。',
+      explanation:
+        '<ruby>助動詞<rt>じょどうし</rt></ruby>のある<ruby>受<rt>う</rt></ruby>け<ruby>身<rt>mi</rt></ruby>は「<ruby>助動詞<rt>じょどうし</rt></ruby> + be + <ruby>過去分詞<rt>かこぶんし</rt></ruby>」。must be followed が<ruby>正解<rt>せいかい</rt></ruby>だよ。',
     },
     {
       type: 'date',
@@ -296,7 +314,10 @@ export const passiveVoiceChat: HistoryChat = {
       characterId: 'teacher',
       expression: 'explaining',
       text: '「〜と<ruby>呼<rt>よ</rt></ruby>ばれている」と言いたいときは <strong>be called</strong> を使うよ。<br/><br/><strong>This dish is called okonomiyaki.</strong><br/>（この<ruby>料理<rt>りょうり</rt></ruby>はお<ruby>好<rt>この</rt></ruby>み<ruby>焼<rt>や</rt></ruby>きと<ruby>呼<rt>よ</rt></ruby>ばれています。）<br/><br/><strong>It is called the Cape Floral Region.</strong><br/>（それはケープ<ruby>植物<rt>しょくぶつ</rt></ruby>区<ruby>系<rt>けい</rt></ruby>と<ruby>呼<rt>よ</rt></ruby>ばれています。）',
-      speakable: ['This dish is called okonomiyaki.', 'It is called the Cape Floral Region.'],
+      speakable: [
+        'This dish is called okonomiyaki.',
+        'It is called the Cape Floral Region.',
+      ],
     },
     {
       type: 'message',
@@ -334,7 +355,11 @@ export const passiveVoiceChat: HistoryChat = {
       characterId: 'teacher',
       expression: 'encouraging',
       text: 'ほかにも<ruby>覚<rt>おぼ</rt></ruby>えておきたい<ruby>表現<rt>ひょうげん</rt></ruby>があるよ！<br/><br/><strong>be known for 〜</strong> = 〜で<ruby>有名<rt>ゆうめい</rt></ruby><br/>Kyoto is known <strong>for</strong> its temples.<br/><br/><strong>be interested in 〜</strong> = 〜に<ruby>興味<rt>きょうみ</rt></ruby>がある<br/>I am interested <strong>in</strong> science.<br/><br/><strong>be surprised at 〜</strong> = 〜に<ruby>驚<rt>おどろ</rt></ruby>く<br/>She was surprised <strong>at</strong> the news.',
-      speakable: ['Kyoto is known for its temples.', 'I am interested in science.', 'She was surprised at the news.'],
+      speakable: [
+        'Kyoto is known for its temples.',
+        'I am interested in science.',
+        'She was surprised at the news.',
+      ],
     },
     {
       type: 'message',
@@ -349,14 +374,25 @@ export const passiveVoiceChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '「This dish (　　) okonomiyaki.（この料理はお好み焼きと呼ばれています。）」\nの (　　) に入るのは？',
+      question:
+        '「This dish (　　) okonomiyaki.（この料理はお好み焼きと呼ばれています。）」\nの (　　) に入るのは？',
       options: [
         { letter: 'A', text: 'calls', correct: false },
         { letter: 'B', text: 'is calling', correct: false },
         { letter: 'C', text: 'is called', correct: true },
         { letter: 'D', text: 'called', correct: false },
       ],
-      explanation: '「〜と<ruby>呼<rt>よ</rt></ruby>ばれている」は<ruby>受<rt>う</rt></ruby>け<ruby>身<rt>mi</rt></ruby>の <strong>is called</strong> だよ。',
+      explanation:
+        '「〜と<ruby>呼<rt>よ</rt></ruby>ばれている」は<ruby>受<rt>う</rt></ruby>け<ruby>身<rt>mi</rt></ruby>の <strong>is called</strong> だよ。',
+    },
+    {
+      type: 'comparison',
+      title: '目的語を主語にして書き換えよう',
+      rows: [
+        ['する側', 'Ken made this chair.'],
+        ['される側', 'This chair was made by Ken.'],
+        ['疑問文', 'Was this chair made by Ken?'],
+      ],
     },
     {
       type: 'end',

@@ -88,19 +88,26 @@ export const chugokuShikokuIndustryChat: HistoryChat = {
       text: '<span class="keyword">瀬戸内工業地域</span>：<span class="keyword">水島コンビナート</span>・広島の自動車工業。塩田跡地に工場建設',
     },
     {
-      type: 'image',
-      src: '/images/geography/grade2/japan-regions/chugoku-shikoku-industry-chart.svg',
-      alt: '瀬戸内工業地域の製造品出荷額グラフ（準備中）',
-      caption: '瀬戸内工業地域の主要都市別製造品出荷額（準備中）出典：経済産業省',
+      type: 'comparison',
+      title: '瀬戸内の臨海工業',
+      rows: [
+        ['立地', '大型船が接岸できる港と広い埋立地'],
+        ['工業', '輸入原料を使う鉄鋼業や石油化学工業'],
+      ],
     },
     {
       type: 'quiz',
-      question: '瀬戸内海沿岸に石油化学コンビナートが立地した理由として正しいものはどれか？',
+      question:
+        '瀬戸内海沿岸に石油化学コンビナートが立地した理由として正しいものはどれか？',
       options: [
         { letter: 'A', text: '石油の産出地に近かったから', correct: false },
         { letter: 'B', text: '労働力が豊富だったから', correct: false },
         { letter: 'C', text: '鉄道網が発達していたから', correct: false },
-        { letter: 'D', text: '波が穏やかで大型タンカーの航行に適していたから', correct: true },
+        {
+          letter: 'D',
+          text: '波が穏やかで大型タンカーの航行に適していたから',
+          correct: true,
+        },
       ],
       explanation:
         '<strong>正解はD「波が<ruby>穏<rp>(</rp><rt>おだ</rt><rp>)</rp></ruby>やかで大型タンカーの<ruby>航行<rp>(</rp><rt>こうこう</rt><rp>)</rp></ruby>に適していたから」</strong>です。<ruby>瀬戸内海<rp>(</rp><rt>せとないかい</rt><rp>)</rp></ruby>の穏やかな海が<ruby>原料<rp>(</rp><rt>げんりょう</rt><rp>)</rp></ruby>輸入・製品輸出に便利でした。',
@@ -154,7 +161,8 @@ export const chugokuShikokuIndustryChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '高知県で温暖な気候とビニールハウスを利用して出荷時期を早める栽培方法を何というか？',
+      question:
+        '高知県で温暖な気候とビニールハウスを利用して出荷時期を早める栽培方法を何というか？',
       options: [
         { letter: 'A', text: '二毛作', correct: false },
         { letter: 'B', text: '抑制栽培', correct: false },
@@ -233,7 +241,8 @@ export const chugokuShikokuIndustryChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '徳島県上勝町で高齢者がタブレットを使って行っているビジネスはどれか？',
+      question:
+        '徳島県上勝町で高齢者がタブレットを使って行っているビジネスはどれか？',
       options: [
         { letter: 'A', text: 'みかんの通販', correct: false },
         { letter: 'B', text: '葉っぱビジネス', correct: true },

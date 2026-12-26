@@ -39,10 +39,8 @@ export const locationMapsChat: HistoryChat = {
       text: '緯度と経度',
     },
     {
-      type: 'image',
-      src: '/images/geography/grade1/world-shape/latitude-longitude.png',
-      alt: '緯度と経度の仕組みを示す地球の全体像',
-      caption: '地球上の位置 ― 緯度・経度と地図の世界',
+      type: 'narrator',
+      text: '<strong>資料を読むポイント</strong><br/>緯線と経線のどちらが赤道に平行かな？',
     },
     {
       type: 'narrator',
@@ -120,7 +118,8 @@ export const locationMapsChat: HistoryChat = {
         { letter: 'C', text: '東京', correct: false },
         { letter: 'D', text: 'ロンドン', correct: true },
       ],
-      explanation: '<strong>正解はD</strong>です。<ruby>本初子午線<rp>(</rp><rt>ほんしょしごせん</rt><rp>)</rp></ruby>はイギリスのロンドンを通る<ruby>経度<rp>(</rp><rt>けいど</rt><rp>)</rp></ruby>0度の線です。',
+      explanation:
+        '<strong>正解はD</strong>です。<ruby>本初子午線<rp>(</rp><rt>ほんしょしごせん</rt><rp>)</rp></ruby>はイギリスのロンドンを通る<ruby>経度<rp>(</rp><rt>けいど</rt><rp>)</rp></ruby>0度の線です。',
     },
     {
       type: 'date',
@@ -164,7 +163,8 @@ export const locationMapsChat: HistoryChat = {
         { letter: 'C', text: '南アメリカのウルグアイ沖', correct: true },
         { letter: 'D', text: 'オーストラリアの東側', correct: false },
       ],
-      explanation: '<strong>正解はC</strong>です。<ruby>対蹠点<rp>(</rp><rt>たいせきてん</rt><rp>)</rp></ruby>は地球の正反対の地点で、東京の対蹠点は南アメリカのウルグアイ<ruby>沖<rp>(</rp><rt>おき</rt><rp>)</rp></ruby>の<ruby>大西洋上<rp>(</rp><rt>たいせいようじょう</rt><rp>)</rp></ruby>にあります。',
+      explanation:
+        '<strong>正解はC</strong>です。<ruby>対蹠点<rp>(</rp><rt>たいせきてん</rt><rp>)</rp></ruby>は地球の正反対の地点で、東京の対蹠点は南アメリカのウルグアイ<ruby>沖<rp>(</rp><rt>おき</rt><rp>)</rp></ruby>の<ruby>大西洋上<rp>(</rp><rt>たいせいようじょう</rt><rp>)</rp></ruby>にあります。',
     },
     {
       type: 'date',
@@ -316,7 +316,8 @@ export const locationMapsChat: HistoryChat = {
         { letter: 'C', text: 'メルカトル図法', correct: false },
         { letter: 'D', text: '地球儀', correct: false },
       ],
-      explanation: '<strong>正解はA</strong>です。モルワイデ<ruby>図法<rp>(</rp><rt>ずほう</rt><rp>)</rp></ruby>は面積が正しく表される図法で、<ruby>分布<rp>(</rp><rt>ぶんぷ</rt><rp>)</rp></ruby>図などに向いています。',
+      explanation:
+        '<strong>正解はA</strong>です。モルワイデ<ruby>図法<rp>(</rp><rt>ずほう</rt><rp>)</rp></ruby>は面積が正しく表される図法で、<ruby>分布<rp>(</rp><rt>ぶんぷ</rt><rp>)</rp></ruby>図などに向いています。',
     },
     {
       type: 'date',
@@ -360,7 +361,8 @@ export const locationMapsChat: HistoryChat = {
         { letter: 'C', text: '東北東', correct: false },
         { letter: 'D', text: '北東', correct: true },
       ],
-      explanation: '<strong>正解はD</strong>です。8<ruby>方位<rp>(</rp><rt>ほうい</rt><rp>)</rp></ruby>では北と東の間を<ruby>北東<rp>(</rp><rt>ほくとう</rt><rp>)</rp></ruby>といいます。北北東や東北東は16方位の表し方です。',
+      explanation:
+        '<strong>正解はD</strong>です。8<ruby>方位<rp>(</rp><rt>ほうい</rt><rp>)</rp></ruby>では北と東の間を<ruby>北東<rp>(</rp><rt>ほくとう</rt><rp>)</rp></ruby>といいます。北北東や東北東は16方位の表し方です。',
     },
     {
       type: 'end',

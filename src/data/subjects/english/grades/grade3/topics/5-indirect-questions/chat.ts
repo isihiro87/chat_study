@@ -77,8 +77,11 @@ export const indirectQuestionsChat: HistoryChat = {
       side: 'left',
       characterId: 'teacher',
       expression: 'explaining',
-      text: 'その<ruby>通<rt>とお</rt></ruby>り！ does が<ruby>消<rt>き</rt></ruby>えるかわりに、<ruby>動詞<rt>どうし</rt></ruby>に s がもどるんだよ。もう少し<ruby>例文<rt>れいぶん</rt></ruby>を見てみよう。<br/><br/><strong>I don\'t know who made this cake.</strong><br/>（<ruby>私<rt>わたし</rt></ruby>は<ruby>誰<rt>だれ</rt></ruby>がこのケーキを作ったか知りません。）<br/><br/><strong>Do you know what she wants?</strong><br/>（あなたは<ruby>彼女<rt>かのじょ</rt></ruby>が何をほしいか知っていますか？）',
-      speakable: ["I don't know who made this cake.", 'Do you know what she wants?'],
+      text: "その<ruby>通<rt>とお</rt></ruby>り！ does が<ruby>消<rt>き</rt></ruby>えるかわりに、<ruby>動詞<rt>どうし</rt></ruby>に s がもどるんだよ。もう少し<ruby>例文<rt>れいぶん</rt></ruby>を見てみよう。<br/><br/><strong>I don't know who made this cake.</strong><br/>（<ruby>私<rt>わたし</rt></ruby>は<ruby>誰<rt>だれ</rt></ruby>がこのケーキを作ったか知りません。）<br/><br/><strong>Do you know what she wants?</strong><br/>（あなたは<ruby>彼女<rt>かのじょ</rt></ruby>が何をほしいか知っていますか？）",
+      speakable: [
+        "I don't know who made this cake.",
+        'Do you know what she wants?',
+      ],
     },
     {
       type: 'message',
@@ -93,14 +96,16 @@ export const indirectQuestionsChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '「I know what he (　　).（私は彼が何を好きか知っています。）」\nの (　　) に入るのは？',
+      question:
+        '「I know what he (　　).（私は彼が何を好きか知っています。）」\nの (　　) に入るのは？',
       options: [
         { letter: 'A', text: 'does like', correct: false },
         { letter: 'B', text: 'like', correct: false },
         { letter: 'C', text: 'is like', correct: false },
         { letter: 'D', text: 'likes', correct: true },
       ],
-      explanation: '<ruby>間接疑問文<rt>かんせつぎもんぶん</rt></ruby>では<ruby>疑問<rt>ぎもん</rt></ruby>のことばのあとは「主語 + <ruby>動詞<rt>どうし</rt></ruby>」の<ruby>順番<rt>じゅんばん</rt></ruby>。he（1人）だから <strong>likes</strong>（s つき）だよ。',
+      explanation:
+        '<ruby>間接疑問文<rt>かんせつぎもんぶん</rt></ruby>では<ruby>疑問<rt>ぎもん</rt></ruby>のことばのあとは「主語 + <ruby>動詞<rt>どうし</rt></ruby>」の<ruby>順番<rt>じゅんばん</rt></ruby>。he（1人）だから <strong>likes</strong>（s つき）だよ。',
     },
     {
       type: 'date',
@@ -130,8 +135,11 @@ export const indirectQuestionsChat: HistoryChat = {
       side: 'left',
       characterId: 'teacher',
       expression: 'happy',
-      text: 'まったく<ruby>同<rt>おな</rt></ruby>じルール！<ruby>例文<rt>れいぶん</rt></ruby>で<ruby>確認<rt>かくにん</rt></ruby>しよう。<br/><br/><strong>Tell me when the party starts.</strong><br/>（パーティーがいつ<ruby>始<rt>はじ</rt></ruby>まるか教えてください。）<br/><br/><strong>I don\'t know how she did it.</strong><br/>（<ruby>彼女<rt>かのじょ</rt></ruby>がどうやってそれをしたか<ruby>私<rt>わたし</rt></ruby>は知りません。）<br/><br/>when / how のうしろも「主語 + <ruby>動詞<rt>どうし</rt></ruby>」の<ruby>順番<rt>じゅんばん</rt></ruby>だね。',
-      speakable: ['Tell me when the party starts.', "I don't know how she did it."],
+      text: "まったく<ruby>同<rt>おな</rt></ruby>じルール！<ruby>例文<rt>れいぶん</rt></ruby>で<ruby>確認<rt>かくにん</rt></ruby>しよう。<br/><br/><strong>Tell me when the party starts.</strong><br/>（パーティーがいつ<ruby>始<rt>はじ</rt></ruby>まるか教えてください。）<br/><br/><strong>I don't know how she did it.</strong><br/>（<ruby>彼女<rt>かのじょ</rt></ruby>がどうやってそれをしたか<ruby>私<rt>わたし</rt></ruby>は知りません。）<br/><br/>when / how のうしろも「主語 + <ruby>動詞<rt>どうし</rt></ruby>」の<ruby>順番<rt>じゅんばん</rt></ruby>だね。",
+      speakable: [
+        'Tell me when the party starts.',
+        "I don't know how she did it.",
+      ],
     },
     {
       type: 'message',
@@ -145,7 +153,7 @@ export const indirectQuestionsChat: HistoryChat = {
       side: 'left',
       characterId: 'teacher',
       expression: 'encouraging',
-      text: 'そう！ <ruby>間接疑問文<rt>かんせつぎもんぶん</rt></ruby>がよく使われるパターンをまとめるよ。<br/><br/>・<strong>I know</strong> what he likes.（〜を知っている）<br/>・<strong>Do you know</strong> where she lives?（〜を知っていますか？）<br/>・<strong>I don\'t know</strong> when it starts.（〜を知らない）<br/>・<strong>Tell me</strong> how you did it.（〜を教えて）<br/>・<strong>I wonder</strong> who he is.（〜かなあと思う）<br/><br/>どれも<ruby>疑問<rt>ぎもん</rt></ruby>のことばのあとは「主語 + <ruby>動詞<rt>どうし</rt></ruby>」の<ruby>順番<rt>じゅんばん</rt></ruby>だよ！',
+      text: "そう！ <ruby>間接疑問文<rt>かんせつぎもんぶん</rt></ruby>がよく使われるパターンをまとめるよ。<br/><br/>・<strong>I know</strong> what he likes.（〜を知っている）<br/>・<strong>Do you know</strong> where she lives?（〜を知っていますか？）<br/>・<strong>I don't know</strong> when it starts.（〜を知らない）<br/>・<strong>Tell me</strong> how you did it.（〜を教えて）<br/>・<strong>I wonder</strong> who he is.（〜かなあと思う）<br/><br/>どれも<ruby>疑問<rt>ぎもん</rt></ruby>のことばのあとは「主語 + <ruby>動詞<rt>どうし</rt></ruby>」の<ruby>順番<rt>じゅんばん</rt></ruby>だよ！",
     },
     {
       type: 'summary-point',
@@ -153,14 +161,25 @@ export const indirectQuestionsChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '「Tell me when the meeting (　　).（会議がいつ始まるか教えてください。）」\nの (　　) に入るのは？',
+      question:
+        '「Tell me when the meeting (　　).（会議がいつ始まるか教えてください。）」\nの (　　) に入るのは？',
       options: [
         { letter: 'A', text: 'does start', correct: false },
         { letter: 'B', text: 'is start', correct: false },
         { letter: 'C', text: 'starts', correct: true },
         { letter: 'D', text: 'start does', correct: false },
       ],
-      explanation: '<ruby>間接疑問文<rt>かんせつぎもんぶん</rt></ruby>では when のあとは「主語 + <ruby>動詞<rt>どうし</rt></ruby>」の<ruby>順番<rt>じゅんばん</rt></ruby>。the meeting（1つ）だから <strong>starts</strong> だよ。',
+      explanation:
+        '<ruby>間接疑問文<rt>かんせつぎもんぶん</rt></ruby>では when のあとは「主語 + <ruby>動詞<rt>どうし</rt></ruby>」の<ruby>順番<rt>じゅんばん</rt></ruby>。the meeting（1つ）だから <strong>starts</strong> だよ。',
+    },
+    {
+      type: 'comparison',
+      title: '疑問詞の後ろの語順を比べよう',
+      rows: [
+        ['直接聞く', 'Where does Ken live?'],
+        ['文に組み込む', 'Do you know where Ken lives?'],
+        ['答える', 'I know where Ken lives.'],
+      ],
     },
     {
       type: 'end',

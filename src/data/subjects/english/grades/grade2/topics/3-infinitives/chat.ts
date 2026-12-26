@@ -93,14 +93,16 @@ export const infinitivesChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '「I want (　　) tennis.（私はテニスをしたいです。）」\nの (　　) に入るのは？',
+      question:
+        '「I want (　　) tennis.（私はテニスをしたいです。）」\nの (　　) に入るのは？',
       options: [
         { letter: 'A', text: 'play', correct: false },
         { letter: 'B', text: 'playing', correct: false },
         { letter: 'C', text: 'to play', correct: true },
         { letter: 'D', text: 'to playing', correct: false },
       ],
-      explanation: 'want の<ruby>後<rt>うし</rt></ruby>ろは <strong>to + 動詞のもとの形</strong> だよ。want to play =「したい」だね。',
+      explanation:
+        'want の<ruby>後<rt>うし</rt></ruby>ろは <strong>to + 動詞のもとの形</strong> だよ。want to play =「したい」だね。',
     },
     {
       type: 'date',
@@ -161,7 +163,10 @@ export const infinitivesChat: HistoryChat = {
       characterId: 'teacher',
       expression: 'happy',
       text: '<ruby>完璧<rt>かんぺき</rt></ruby>！もっと<ruby>例文<rt>れいぶん</rt></ruby>を見てみよう。<br/><br/><strong>I want something to drink.</strong><br/>（<ruby>何<rt>なに</rt></ruby>か飲む<strong>もの</strong>がほしいです。）<br/><br/><strong>I have a lot of homework to do.</strong><br/>（やる<strong>べき</strong><ruby>宿題<rt>しゅくだい</rt></ruby>がたくさんあります。）<br/><br/>「〜するための」「〜するべき」のように、<ruby>前<rt>まえ</rt></ruby>の<ruby>言葉<rt>ことば</rt></ruby>を<ruby>説明<rt>せつめい</rt></ruby>するのが3つ目の使い方だよ。',
-      speakable: ['I want something to drink.', 'I have a lot of homework to do.'],
+      speakable: [
+        'I want something to drink.',
+        'I have a lot of homework to do.',
+      ],
     },
     {
       type: 'message',
@@ -176,14 +181,25 @@ export const infinitivesChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '「I went to the library to study.（勉強するために図書館に行きました。）」の to study はどの使い方？',
+      question:
+        '「I went to the library to study.（勉強するために図書館に行きました。）」の to study はどの使い方？',
       options: [
         { letter: 'A', text: '〜すること', correct: false },
         { letter: 'B', text: '〜するために', correct: true },
         { letter: 'C', text: '〜するための', correct: false },
         { letter: 'D', text: 'どれでもない', correct: false },
       ],
-      explanation: '「なんのために<ruby>図書館<rt>としょかん</rt></ruby>に行った？」→「<ruby>勉強<rt>べんきょう</rt></ruby>するために」と<ruby>答<rt>こた</rt></ruby>えられるので、<strong>「〜するために」</strong>の使い方だよ。',
+      explanation:
+        '「なんのために<ruby>図書館<rt>としょかん</rt></ruby>に行った？」→「<ruby>勉強<rt>べんきょう</rt></ruby>するために」と<ruby>答<rt>こた</rt></ruby>えられるので、<strong>「〜するために」</strong>の使い方だよ。',
+    },
+    {
+      type: 'comparison',
+      title: 'to read は何を説明する？',
+      rows: [
+        ['すること', 'I like to read.'],
+        ['目的', 'I went to the library to read.'],
+        ['名詞の説明', 'I have a book to read.'],
+      ],
     },
     {
       type: 'end',

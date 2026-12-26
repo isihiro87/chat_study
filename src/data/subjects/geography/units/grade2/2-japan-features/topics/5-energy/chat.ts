@@ -39,10 +39,8 @@ export const energyChat: HistoryChat = {
       text: '鉱産資源の輸入依存',
     },
     {
-      type: 'image',
-      src: '/images/geography/grade2/japan-features/energy.png',
-      alt: '日本の資源・エネルギーの全体図',
-      caption: '日本のエネルギーの全体像：低い自給率と再生可能エネルギー',
+      type: 'narrator',
+      text: '<strong>資料を読むポイント</strong><br/>日本が海外から輸入するエネルギー資源には何があるかな？',
     },
     {
       type: 'narrator',
@@ -102,7 +100,8 @@ export const energyChat: HistoryChat = {
         { letter: 'C', text: '平均的', correct: false },
         { letter: 'D', text: '自給率100%', correct: false },
       ],
-      explanation: '<strong>正解はB</strong>です。日本は<ruby>鉱産資源<rp>(</rp><rt>こうさんしげん</rt><rp>)</rp></ruby>に<ruby>乏<rp>(</rp><rt>とぼ</rt><rp>)</rp></ruby>しく、エネルギーの多くを<ruby>輸入<rp>(</rp><rt>ゆにゅう</rt><rp>)</rp></ruby>に<ruby>依存<rp>(</rp><rt>いぞん</rt><rp>)</rp></ruby>しています。',
+      explanation:
+        '<strong>正解はB</strong>です。日本は<ruby>鉱産資源<rp>(</rp><rt>こうさんしげん</rt><rp>)</rp></ruby>に<ruby>乏<rp>(</rp><rt>とぼ</rt><rp>)</rp></ruby>しく、エネルギーの多くを<ruby>輸入<rp>(</rp><rt>ゆにゅう</rt><rp>)</rp></ruby>に<ruby>依存<rp>(</rp><rt>いぞん</rt><rp>)</rp></ruby>しています。',
     },
     {
       type: 'summary-point',
@@ -117,13 +116,16 @@ export const energyChat: HistoryChat = {
         { letter: 'C', text: 'アフリカ', correct: false },
         { letter: 'D', text: 'ロシア', correct: false },
       ],
-      explanation: '<strong>正解はA</strong>です。日本の<ruby>石油<rp>(</rp><rt>せきゆ</rt><rp>)</rp></ruby>は<ruby>中東<rp>(</rp><rt>ちゅうとう</rt><rp>)</rp></ruby>地域からの輸入が大きな<ruby>割合<rp>(</rp><rt>わりあい</rt><rp>)</rp></ruby>を占めています。',
+      explanation:
+        '<strong>正解はA</strong>です。日本の<ruby>石油<rp>(</rp><rt>せきゆ</rt><rp>)</rp></ruby>は<ruby>中東<rp>(</rp><rt>ちゅうとう</rt><rp>)</rp></ruby>地域からの輸入が大きな<ruby>割合<rp>(</rp><rt>わりあい</rt><rp>)</rp></ruby>を占めています。',
     },
     {
-      type: 'image',
-      src: '/images/geography/grade2/japan-features/energy-mix-chart.svg',
-      alt: '日本のエネルギー構成比グラフ（準備中）',
-      caption: '化石燃料と再生可能エネルギーの構成比の推移（準備中）出典：資源エネルギー庁',
+      type: 'comparison',
+      title: '発電と資源',
+      rows: [
+        ['火力発電', '石炭・天然ガスなどを利用'],
+        ['再生可能エネルギー', '太陽光・風力・水力などを利用'],
+      ],
     },
     {
       type: 'date',
@@ -174,7 +176,8 @@ export const energyChat: HistoryChat = {
         { letter: 'C', text: 'バイオマス発電', correct: false },
         { letter: 'D', text: '地熱発電', correct: true },
       ],
-      explanation: '<strong>正解はD</strong>です。日本は<ruby>火山国<rp>(</rp><rt>かざんこく</rt><rp>)</rp></ruby>で<ruby>地熱<rp>(</rp><rt>ちねつ</rt><rp>)</rp></ruby>資源が豊富なため、地熱発電の<ruby>潜在的<rp>(</rp><rt>せんざいてき</rt><rp>)</rp></ruby>な可能性が高いです。',
+      explanation:
+        '<strong>正解はD</strong>です。日本は<ruby>火山国<rp>(</rp><rt>かざんこく</rt><rp>)</rp></ruby>で<ruby>地熱<rp>(</rp><rt>ちねつ</rt><rp>)</rp></ruby>資源が豊富なため、地熱発電の<ruby>潜在的<rp>(</rp><rt>せんざいてき</rt><rp>)</rp></ruby>な可能性が高いです。',
     },
     {
       type: 'summary-point',
@@ -189,7 +192,8 @@ export const energyChat: HistoryChat = {
         { letter: 'C', text: '石油火力発電', correct: true },
         { letter: 'D', text: '水力発電', correct: false },
       ],
-      explanation: '<strong>正解はC</strong>です。<ruby>石油<rp>(</rp><rt>せきゆ</rt><rp>)</rp></ruby>は<ruby>化石燃料<rp>(</rp><rt>かせきねんりょう</rt><rp>)</rp></ruby>であり、<ruby>再生可能<rp>(</rp><rt>さいせいかのう</rt><rp>)</rp></ruby>エネルギーには含まれません。',
+      explanation:
+        '<strong>正解はC</strong>です。<ruby>石油<rp>(</rp><rt>せきゆ</rt><rp>)</rp></ruby>は<ruby>化石燃料<rp>(</rp><rt>かせきねんりょう</rt><rp>)</rp></ruby>であり、<ruby>再生可能<rp>(</rp><rt>さいせいかのう</rt><rp>)</rp></ruby>エネルギーには含まれません。',
     },
     {
       type: 'date',
@@ -240,14 +244,16 @@ export const energyChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '使い終わった携帯電話などからレアメタルを回収する考え方を何というか？',
+      question:
+        '使い終わった携帯電話などからレアメタルを回収する考え方を何というか？',
       options: [
         { letter: 'A', text: 'リサイクル', correct: false },
         { letter: 'B', text: '都市鉱山', correct: true },
         { letter: 'C', text: '3R', correct: false },
         { letter: 'D', text: 'エコタウン', correct: false },
       ],
-      explanation: '<strong>正解はB</strong>です。<ruby>都市鉱山<rp>(</rp><rt>としこうざん</rt><rp>)</rp></ruby>は使用済み電子機器から金や銀、レアメタルを回収する考え方です。',
+      explanation:
+        '<strong>正解はB</strong>です。<ruby>都市鉱山<rp>(</rp><rt>としこうざん</rt><rp>)</rp></ruby>は使用済み電子機器から金や銀、レアメタルを回収する考え方です。',
     },
     {
       type: 'summary-point',
@@ -262,7 +268,8 @@ export const energyChat: HistoryChat = {
         { letter: 'C', text: 'リサイクル', correct: false },
         { letter: 'D', text: 'リデュース', correct: false },
       ],
-      explanation: '<strong>正解はA「リフォーム」</strong>です。3Rは<span class="keyword">リデュース</span>（<ruby>廃棄物<rp>(</rp><rt>はいきぶつ</rt><rp>)</rp></ruby>を減らす）・<span class="keyword">リユース</span>（<ruby>繰<rp>(</rp><rt>く</rt><rp>)</rp></ruby>り返し使う）・<span class="keyword">リサイクル</span>（<ruby>再資源化<rp>(</rp><rt>さいしげんか</rt><rp>)</rp></ruby>）の3つです。',
+      explanation:
+        '<strong>正解はA「リフォーム」</strong>です。3Rは<span class="keyword">リデュース</span>（<ruby>廃棄物<rp>(</rp><rt>はいきぶつ</rt><rp>)</rp></ruby>を減らす）・<span class="keyword">リユース</span>（<ruby>繰<rp>(</rp><rt>く</rt><rp>)</rp></ruby>り返し使う）・<span class="keyword">リサイクル</span>（<ruby>再資源化<rp>(</rp><rt>さいしげんか</rt><rp>)</rp></ruby>）の3つです。',
     },
     {
       type: 'end',

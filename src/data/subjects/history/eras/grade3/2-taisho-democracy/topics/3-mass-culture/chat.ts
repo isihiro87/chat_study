@@ -57,6 +57,13 @@ export const massCultureChat: HistoryChat = {
       text: '1925年には<strong><span class="keyword"><ruby>ラジオ放送<rp>(</rp><rt>らじおほうそう</rt><rp>)</rp></ruby></span></strong>が始まったんだ！全国の家庭にニュースや<ruby>音楽<rp>(</rp><rt>おんがく</rt><rp>)</rp></ruby>、<ruby>娯楽<rp>(</rp><rt>ごらく</rt><rp>)</rp></ruby>が届けられる<ruby>画期的<rp>(</rp><rt>かっきてき</rt><rp>)</rp></ruby>な出来事だったよ',
     },
     {
+      type: 'image',
+      src: '/images/chat/radio.webp',
+      alt: 'ラジオの前に集まって放送を聞く家族の想像図',
+      caption:
+        '1925年に日本でラジオ放送が始まった。新聞と比べて情報の届き方はどう変わったかな？',
+    },
+    {
       type: 'message',
       side: 'right',
       characterId: 'student',
@@ -185,6 +192,15 @@ export const massCultureChat: HistoryChat = {
       ],
       explanation:
         '<strong>正解はC「<ruby>関東大震災<rp>(</rp><rt>かんとうだいしんさい</rt><rp>)</rp></ruby>」</strong>です。1923年9月1日に<ruby>発生<rp>(</rp><rt>はっせい</rt><rp>)</rp></ruby>し、<ruby>東京<rp>(</rp><rt>とうきょう</rt><rp>)</rp></ruby>・<ruby>横浜<rp>(</rp><rt>よこはま</rt><rp>)</rp></ruby>に<ruby>壊滅的<rp>(</rp><rt>かいめつてき</rt><rp>)</rp></ruby>な<ruby>被害<rp>(</rp><rt>ひがい</rt><rp>)</rp></ruby>をもたらしましたが、<ruby>復興<rp>(</rp><rt>ふっこう</rt><rp>)</rp></ruby>により都市<ruby>近代化<rp>(</rp><rt>きんだいか</rt><rp>)</rp></ruby>が進みました。',
+    },
+    {
+      type: 'comparison',
+      title: '大衆文化を支えたメディア',
+      rows: [
+        ['新聞・雑誌', '広い地域でニュースや読み物を共有'],
+        ['ラジオ', '1925年に日本で放送が始まる'],
+        ['映画', '映画館で多くの人が同じ作品を楽しむ'],
+      ],
     },
     {
       type: 'end',

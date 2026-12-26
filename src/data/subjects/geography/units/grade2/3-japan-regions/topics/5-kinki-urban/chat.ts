@@ -4,7 +4,8 @@ export const kinkiUrbanChat: HistoryChat = {
   id: 'geo2-kn-urban',
   icon: '🏙️',
   title: '近畿の都市問題と農山村',
-  subtitle: '〜中2地理〜 ニュータウン・ポートアイランド・過疎化対策・地域おこし',
+  subtitle:
+    '〜中2地理〜 ニュータウン・ポートアイランド・過疎化対策・地域おこし',
   characters: [
     {
       id: 'teacher',
@@ -99,7 +100,8 @@ export const kinkiUrbanChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '神戸市で丘陵を削った土で海を埋め立てて造られた人工島を何というか？',
+      question:
+        '神戸市で丘陵を削った土で海を埋め立てて造られた人工島を何というか？',
       options: [
         { letter: 'A', text: 'お台場', correct: false },
         { letter: 'B', text: 'ポートアイランド', correct: true },
@@ -114,10 +116,13 @@ export const kinkiUrbanChat: HistoryChat = {
       text: '<span class="keyword">ニュータウン</span>（千里・泉北）の老朽化・高齢化。<span class="keyword">ポートアイランド</span>は人工島。<span class="keyword">梅田</span>で再開発',
     },
     {
-      type: 'image',
-      src: '/images/geography/grade2/japan-regions/kinki-urban-population-chart.svg',
-      alt: '大阪大都市圏の人口推移グラフ（準備中）',
-      caption: '大阪大都市圏の人口推移と高齢化率（準備中）出典：総務省統計局',
+      type: 'comparison',
+      title: '京阪神の中心都市',
+      rows: [
+        ['京都', '伝統産業と観光'],
+        ['大阪', '商業と工業'],
+        ['神戸', '港を中心に発達した貿易'],
+      ],
     },
     {
       type: 'quiz',
@@ -128,7 +133,8 @@ export const kinkiUrbanChat: HistoryChat = {
         { letter: 'C', text: '交通渋滞の悪化', correct: false },
         { letter: 'D', text: '商業施設の過密', correct: false },
       ],
-      explanation: '<strong>正解はA</strong>です。建設から50年以上たち、建物の<ruby>老朽化<rp>(</rp><rt>ろうきゅうか</rt><rp>)</rp></ruby>と<ruby>住民<rp>(</rp><rt>じゅうみん</rt><rp>)</rp></ruby>の<ruby>高齢化<rp>(</rp><rt>こうれいか</rt><rp>)</rp></ruby>が深刻な問題です。',
+      explanation:
+        '<strong>正解はA</strong>です。建設から50年以上たち、建物の<ruby>老朽化<rp>(</rp><rt>ろうきゅうか</rt><rp>)</rp></ruby>と<ruby>住民<rp>(</rp><rt>じゅうみん</rt><rp>)</rp></ruby>の<ruby>高齢化<rp>(</rp><rt>こうれいか</rt><rp>)</rp></ruby>が深刻な問題です。',
     },
     {
       type: 'date',
@@ -195,7 +201,8 @@ export const kinkiUrbanChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '京都府伊根町にある、1階が船の格納庫・2階が住居の伝統的な建物を何というか？',
+      question:
+        '京都府伊根町にある、1階が船の格納庫・2階が住居の伝統的な建物を何というか？',
       options: [
         { letter: 'A', text: '蔵屋敷', correct: false },
         { letter: 'B', text: '町家', correct: false },
@@ -216,9 +223,14 @@ export const kinkiUrbanChat: HistoryChat = {
         { letter: 'A', text: '気候の変化で木が育たなくなった', correct: false },
         { letter: 'B', text: '森林が荒廃して資源がなくなった', correct: false },
         { letter: 'C', text: '安い外国産木材の輸入が増えた', correct: true },
-        { letter: 'D', text: '建築基準法で木材が使えなくなった', correct: false },
+        {
+          letter: 'D',
+          text: '建築基準法で木材が使えなくなった',
+          correct: false,
+        },
       ],
-      explanation: '<strong>正解はC</strong>です。安い<ruby>外国産<rp>(</rp><rt>がいこくさん</rt><rp>)</rp></ruby>木材の輸入で<ruby>吉野杉<rp>(</rp><rt>よしのすぎ</rt><rp>)</rp></ruby>の林業が<ruby>衰退<rp>(</rp><rt>すいたい</rt><rp>)</rp></ruby>しています。',
+      explanation:
+        '<strong>正解はC</strong>です。安い<ruby>外国産<rp>(</rp><rt>がいこくさん</rt><rp>)</rp></ruby>木材の輸入で<ruby>吉野杉<rp>(</rp><rt>よしのすぎ</rt><rp>)</rp></ruby>の林業が<ruby>衰退<rp>(</rp><rt>すいたい</rt><rp>)</rp></ruby>しています。',
     },
     {
       type: 'end',

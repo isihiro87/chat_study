@@ -166,6 +166,16 @@ export const socialMovementsChat: HistoryChat = {
         '<strong>正解はC「<ruby>平塚らいてう<rp>(</rp><rt>ひらつからいちょう</rt><rp>)</rp></ruby>」</strong>です。「<ruby>元始<rp>(</rp><rt>げんし</rt><rp>)</rp></ruby>、<ruby>女性<rp>(</rp><rt>じょせい</rt><rp>)</rp></ruby>は<ruby>太陽<rp>(</rp><rt>たいよう</rt><rp>)</rp></ruby>であった」と<ruby>宣言<rp>(</rp><rt>せんげん</rt><rp>)</rp></ruby>し、女性の<ruby>政治参加<rp>(</rp><rt>せいじさんか</rt><rp>)</rp></ruby>を求める運動を<ruby>展開<rp>(</rp><rt>てんかい</rt><rp>)</rp></ruby>しました。',
     },
     {
+      type: 'comparison',
+      title: '社会運動と要求',
+      rows: [
+        ['労働争議', '賃上げや労働条件の改善'],
+        ['小作争議', '小作料の引き下げなど'],
+        ['全国水平社', '部落差別からの解放'],
+        ['新婦人協会', '女性の地位向上'],
+      ],
+    },
+    {
       type: 'end',
       points: [
         '<strong><ruby>労働争議<rp>(</rp><rt>ろうどうそうぎ</rt><rp>)</rp></ruby></strong>・<strong><ruby>小作争議<rp>(</rp><rt>こさくそうぎ</rt><rp>)</rp></ruby></strong>が各地で発生、<strong>メーデー</strong>も始まった',

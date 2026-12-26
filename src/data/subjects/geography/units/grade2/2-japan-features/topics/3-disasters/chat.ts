@@ -39,10 +39,8 @@ export const disastersChat: HistoryChat = {
       text: '地震・津波・火山による災害',
     },
     {
-      type: 'image',
-      src: '/images/geography/grade2/japan-features/disasters.png',
-      alt: '日本の自然災害と防災の全体図',
-      caption: '日本の自然災害の全体像：地震・津波・火山・台風と防災',
+      type: 'narrator',
+      text: '<strong>資料を読むポイント</strong><br/>災害への備えを、自分・地域・行政の三つの立場から整理しよう。',
     },
     {
       type: 'narrator',
@@ -102,13 +100,16 @@ export const disastersChat: HistoryChat = {
         { letter: 'C', text: '南北に長い国土のため', correct: false },
         { letter: 'D', text: '山地が多いため', correct: false },
       ],
-      explanation: '<strong>正解はA</strong>です。日本は<ruby>環太平洋造山帯<rp>(</rp><rt>かんたいへいようぞうざんたい</rt><rp>)</rp></ruby>に位置しており、<ruby>地震<rp>(</rp><rt>じしん</rt><rp>)</rp></ruby>や<ruby>火山<rp>(</rp><rt>かざん</rt><rp>)</rp></ruby>活動が活発です。',
+      explanation:
+        '<strong>正解はA</strong>です。日本は<ruby>環太平洋造山帯<rp>(</rp><rt>かんたいへいようぞうざんたい</rt><rp>)</rp></ruby>に位置しており、<ruby>地震<rp>(</rp><rt>じしん</rt><rp>)</rp></ruby>や<ruby>火山<rp>(</rp><rt>かざん</rt><rp>)</rp></ruby>活動が活発です。',
     },
     {
-      type: 'image',
-      src: '/images/geography/grade2/japan-features/earthquake-frequency-chart.svg',
-      alt: '日本の地震・台風の年間発生件数グラフ（準備中）',
-      caption: '日本における地震・台風の発生頻度の推移（準備中）出典：気象庁',
+      type: 'comparison',
+      title: '災害と事前の備え',
+      rows: [
+        ['地震', '家具を固定し、避難場所を確認する'],
+        ['大雨', '浸水や土砂災害の危険がある場所を地図で調べる'],
+      ],
     },
     {
       type: 'date',
@@ -159,14 +160,16 @@ export const disastersChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '短時間に大量の雨が降り、土石流や洪水の原因となる現象を何というか？',
+      question:
+        '短時間に大量の雨が降り、土石流や洪水の原因となる現象を何というか？',
       options: [
         { letter: 'A', text: '台風', correct: false },
         { letter: 'B', text: '干害', correct: false },
         { letter: 'C', text: '冷害', correct: false },
         { letter: 'D', text: '集中豪雨', correct: true },
       ],
-      explanation: '<strong>正解はD</strong>です。<ruby>集中豪雨<rp>(</rp><rt>しゅうちゅうごうう</rt><rp>)</rp></ruby>は短時間に大量の雨が降る<ruby>現象<rp>(</rp><rt>げんしょう</rt><rp>)</rp></ruby>で、<ruby>土石流<rp>(</rp><rt>どせきりゅう</rt><rp>)</rp></ruby>や<ruby>洪水<rp>(</rp><rt>こうずい</rt><rp>)</rp></ruby>の原因になります。',
+      explanation:
+        '<strong>正解はD</strong>です。<ruby>集中豪雨<rp>(</rp><rt>しゅうちゅうごうう</rt><rp>)</rp></ruby>は短時間に大量の雨が降る<ruby>現象<rp>(</rp><rt>げんしょう</rt><rp>)</rp></ruby>で、<ruby>土石流<rp>(</rp><rt>どせきりゅう</rt><rp>)</rp></ruby>や<ruby>洪水<rp>(</rp><rt>こうずい</rt><rp>)</rp></ruby>の原因になります。',
     },
     {
       type: 'summary-point',
@@ -181,7 +184,8 @@ export const disastersChat: HistoryChat = {
         { letter: 'C', text: '冷害', correct: true },
         { letter: 'D', text: '水害', correct: false },
       ],
-      explanation: '<strong>正解はC</strong>です。<ruby>冷害<rp>(</rp><rt>れいがい</rt><rp>)</rp></ruby>は夏に気温が上がらず<ruby>農作物<rp>(</rp><rt>のうさくぶつ</rt><rp>)</rp></ruby>の<ruby>生育<rp>(</rp><rt>せいいく</rt><rp>)</rp></ruby>に被害を与える災害です。',
+      explanation:
+        '<strong>正解はC</strong>です。<ruby>冷害<rp>(</rp><rt>れいがい</rt><rp>)</rp></ruby>は夏に気温が上がらず<ruby>農作物<rp>(</rp><rt>のうさくぶつ</rt><rp>)</rp></ruby>の<ruby>生育<rp>(</rp><rt>せいいく</rt><rp>)</rp></ruby>に被害を与える災害です。',
     },
     {
       type: 'date',
@@ -239,7 +243,8 @@ export const disastersChat: HistoryChat = {
         { letter: 'C', text: '互助', correct: false },
         { letter: 'D', text: '共助', correct: false },
       ],
-      explanation: '<strong>正解はB</strong>です。<ruby>自助<rp>(</rp><rt>じじょ</rt><rp>)</rp></ruby>は自分の身を自分で守ること、<ruby>共助<rp>(</rp><rt>きょうじょ</rt><rp>)</rp></ruby>は地域で助け合うこと、<ruby>公助<rp>(</rp><rt>こうじょ</rt><rp>)</rp></ruby>は国や<ruby>自治体<rp>(</rp><rt>じちたい</rt><rp>)</rp></ruby>の支援です。',
+      explanation:
+        '<strong>正解はB</strong>です。<ruby>自助<rp>(</rp><rt>じじょ</rt><rp>)</rp></ruby>は自分の身を自分で守ること、<ruby>共助<rp>(</rp><rt>きょうじょ</rt><rp>)</rp></ruby>は地域で助け合うこと、<ruby>公助<rp>(</rp><rt>こうじょ</rt><rp>)</rp></ruby>は国や<ruby>自治体<rp>(</rp><rt>じちたい</rt><rp>)</rp></ruby>の支援です。',
     },
     {
       type: 'summary-point',
@@ -254,7 +259,8 @@ export const disastersChat: HistoryChat = {
         { letter: 'C', text: '天気図', correct: false },
         { letter: 'D', text: '路線図', correct: false },
       ],
-      explanation: '<strong>正解はA「ハザードマップ」</strong>です。地域の<ruby>災害<rp>(</rp><rt>さいがい</rt><rp>)</rp></ruby>リスク（<ruby>浸水<rp>(</rp><rt>しんすい</rt><rp>)</rp></ruby>区域、<ruby>土砂災害<rp>(</rp><rt>どしゃさいがい</rt><rp>)</rp></ruby><ruby>危険箇所<rp>(</rp><rt>きけんかしょ</rt><rp>)</rp></ruby>など）や<ruby>避難場所<rp>(</rp><rt>ひなんばしょ</rt><rp>)</rp></ruby>を示した地図です。',
+      explanation:
+        '<strong>正解はA「ハザードマップ」</strong>です。地域の<ruby>災害<rp>(</rp><rt>さいがい</rt><rp>)</rp></ruby>リスク（<ruby>浸水<rp>(</rp><rt>しんすい</rt><rp>)</rp></ruby>区域、<ruby>土砂災害<rp>(</rp><rt>どしゃさいがい</rt><rp>)</rp></ruby><ruby>危険箇所<rp>(</rp><rt>きけんかしょ</rt><rp>)</rp></ruby>など）や<ruby>避難場所<rp>(</rp><rt>ひなんばしょ</rt><rp>)</rp></ruby>を示した地図です。',
     },
     {
       type: 'end',

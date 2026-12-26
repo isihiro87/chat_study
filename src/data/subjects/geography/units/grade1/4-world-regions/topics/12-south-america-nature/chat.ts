@@ -39,10 +39,8 @@ export const southAmericaNatureChat: HistoryChat = {
       text: '自然と文化',
     },
     {
-      type: 'image',
-      src: '/images/geography/grade1/world-regions/south-america-nature-map.png',
-      alt: '南アメリカの自然と文化の概観',
-      caption: 'アマゾン川・アンデス山脈・パンパと混血文化・日系移民の分布',
+      type: 'narrator',
+      text: '<strong>資料を読むポイント</strong><br/>南アメリカの西側に連なる山脈と、大西洋へ流れる大河を探そう。',
     },
     {
       type: 'narrator',
@@ -105,9 +103,9 @@ export const southAmericaNatureChat: HistoryChat = {
     },
     {
       type: 'image',
-      src: '/images/geography/grade1/world-regions/amazon-deforestation-chart.svg',
-      alt: 'アマゾン熱帯雨林の面積減少推移グラフ（準備中）',
-      caption: 'アマゾンの森林面積は過去50年で約17%減少（準備中）出典：ブラジル国立宇宙研究所（INPE）',
+      src: '/images/chat/amazon.webp',
+      alt: '熱帯雨林と、木を切り開いた牧場の比較',
+      caption: '土地利用の変化を示す模式図。左の森林と右の牧場を比べよう。',
     },
     {
       type: 'summary-point',
@@ -126,7 +124,8 @@ export const southAmericaNatureChat: HistoryChat = {
         { letter: 'C', text: 'アマゾン川', correct: true },
         { letter: 'D', text: 'ガンジス川', correct: false },
       ],
-      explanation: '<strong>正解はC</strong>です。アマゾン川は世界最大の<ruby>流域<rp>(</rp><rt>りゅういき</rt><rp>)</rp></ruby>面積を持ち、流域には広大な<ruby>熱帯雨林<rp>(</rp><rt>ねったいうりん</rt><rp>)</rp></ruby>が広がっています。',
+      explanation:
+        '<strong>正解はC</strong>です。アマゾン川は世界最大の<ruby>流域<rp>(</rp><rt>りゅういき</rt><rp>)</rp></ruby>面積を持ち、流域には広大な<ruby>熱帯雨林<rp>(</rp><rt>ねったいうりん</rt><rp>)</rp></ruby>が広がっています。',
     },
     {
       type: 'date',
@@ -195,7 +194,8 @@ export const southAmericaNatureChat: HistoryChat = {
         { letter: 'C', text: 'プランテーション', correct: false },
         { letter: 'D', text: '混合農業', correct: false },
       ],
-      explanation: '<strong>正解はB</strong>です。アグロフォレストリー（<ruby>森林農業<rp>(</rp><rt>しんりんのうぎょう</rt><rp>)</rp></ruby>）は森林を<ruby>保全<rp>(</rp><rt>ほぜん</rt><rp>)</rp></ruby>しながら農作物を育てます。',
+      explanation:
+        '<strong>正解はB</strong>です。アグロフォレストリー（<ruby>森林農業<rp>(</rp><rt>しんりんのうぎょう</rt><rp>)</rp></ruby>）は森林を<ruby>保全<rp>(</rp><rt>ほぜん</rt><rp>)</rp></ruby>しながら農作物を育てます。',
     },
     {
       type: 'date',
@@ -253,7 +253,8 @@ export const southAmericaNatureChat: HistoryChat = {
         { letter: 'C', text: '稲作', correct: false },
         { letter: 'D', text: '鉱山開発', correct: false },
       ],
-      explanation: '<strong>正解はA</strong>です。パンパでは広大な<ruby>草原<rp>(</rp><rt>そうげん</rt><rp>)</rp></ruby>で<ruby>牛<rp>(</rp><rt>うし</rt><rp>)</rp></ruby>の<ruby>放牧<rp>(</rp><rt>ほうぼく</rt><rp>)</rp></ruby>が行われ、アルゼンチンの<ruby>牛肉<rp>(</rp><rt>ぎゅうにく</rt><rp>)</rp></ruby>は世界的に有名です。',
+      explanation:
+        '<strong>正解はA</strong>です。パンパでは広大な<ruby>草原<rp>(</rp><rt>そうげん</rt><rp>)</rp></ruby>で<ruby>牛<rp>(</rp><rt>うし</rt><rp>)</rp></ruby>の<ruby>放牧<rp>(</rp><rt>ほうぼく</rt><rp>)</rp></ruby>が行われ、アルゼンチンの<ruby>牛肉<rp>(</rp><rt>ぎゅうにく</rt><rp>)</rp></ruby>は世界的に有名です。',
     },
     {
       type: 'date',
@@ -311,7 +312,8 @@ export const southAmericaNatureChat: HistoryChat = {
         { letter: 'C', text: 'ペルー', correct: false },
         { letter: 'D', text: 'ブラジル', correct: true },
       ],
-      explanation: '<strong>正解はD</strong>です。ブラジルには世界最大の<ruby>日系人<rp>(</rp><rt>にっけいじん</rt><rp>)</rp></ruby>コミュニティがあり、日本<ruby>祭<rp>(</rp><rt>まつ</rt><rp>)</rp></ruby>りなどの文化交流も活発です。',
+      explanation:
+        '<strong>正解はD</strong>です。ブラジルには世界最大の<ruby>日系人<rp>(</rp><rt>にっけいじん</rt><rp>)</rp></ruby>コミュニティがあり、日本<ruby>祭<rp>(</rp><rt>まつ</rt><rp>)</rp></ruby>りなどの文化交流も活発です。',
     },
     {
       type: 'end',

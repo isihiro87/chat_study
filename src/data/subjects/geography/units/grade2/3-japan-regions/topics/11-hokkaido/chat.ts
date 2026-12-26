@@ -154,7 +154,8 @@ export const hokkaidoChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '2020年に北海道白老町に開設された、アイヌ文化を紹介する施設は？',
+      question:
+        '2020年に北海道白老町に開設された、アイヌ文化を紹介する施設は？',
       options: [
         { letter: 'A', text: 'ウポポイ（民族共生象徴空間）', correct: true },
         { letter: 'B', text: '国立アイヌ民族博物館', correct: false },
@@ -232,14 +233,18 @@ export const hokkaidoChat: HistoryChat = {
       text: '<span class="keyword">石狩平野</span>の稲作（<span class="keyword">客土</span>）、<span class="keyword">十勝平野</span>の<span class="keyword">輪作</span>、<span class="keyword">根釧台地</span>の<span class="keyword">酪農</span>（生乳日本一）',
     },
     {
-      type: 'image',
-      src: '/images/geography/grade2/japan-regions/hokkaido-agriculture-chart.svg',
-      alt: '北海道の農産物の全国シェアグラフ（準備中）',
-      caption: '北海道は生乳・じゃがいも・小麦などで全国シェア1位（準備中）出典：農林水産省',
+      type: 'comparison',
+      title: '北海道の農業地域',
+      rows: [
+        ['十勝平野', '小麦・てんさい・じゃがいもなどの畑作'],
+        ['根釧台地', '乳牛を飼育する酪農'],
+        ['石狩平野', '稲作'],
+      ],
     },
     {
       type: 'quiz',
-      question: '十勝平野で行われている、作物を順番に変えて栽培する方法を何というか？',
+      question:
+        '十勝平野で行われている、作物を順番に変えて栽培する方法を何というか？',
       options: [
         { letter: 'A', text: '二毛作', correct: false },
         { letter: 'B', text: '混合農業', correct: false },
@@ -325,7 +330,8 @@ export const hokkaidoChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '北海道の石狩平野で、泥炭地を稲作に適した土壌に変えた土地改良は？',
+      question:
+        '北海道の石狩平野で、泥炭地を稲作に適した土壌に変えた土地改良は？',
       options: [
         { letter: 'A', text: '埋め立て', correct: false },
         { letter: 'B', text: '干拓', correct: false },

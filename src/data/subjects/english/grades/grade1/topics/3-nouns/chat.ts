@@ -63,7 +63,7 @@ export const nounsChat: HistoryChat = {
       side: 'left',
       characterId: 'teacher',
       expression: 'happy',
-      text: 'よく<ruby>気<rt>き</rt></ruby>づいたね！<ruby>英語<rt>えいご</rt></ruby>では、ものの名前（<ruby>名詞<rt>めいし</rt></ruby>）が<strong>1つのとき</strong>は前に <strong>a</strong> をつけて、<strong>2つ<ruby>以上<rt>いじょう</rt></ruby>のとき</strong>はおしりに <strong>s</strong> をつけるんだよ。<br/><br/><strong>a book</strong> → 本が1<ruby>冊<rt>さつ</rt></ruby><br/><strong>books</strong> → 本が2<ruby>冊<rt>さつ</rt></ruby><ruby>以上<rt>いじょう</rt></ruby>',
+      text: 'よく気づいたね！<strong>数えられる名詞</strong>は、1つなら前に <strong>a や an</strong> をつけて、2つ以上ならふつうは最後に <strong>s</strong> をつけるよ。<br/><br/><strong>a book</strong> は本が1冊。<strong>books</strong> は本が2冊以上。',
     },
     {
       type: 'message',
@@ -77,7 +77,7 @@ export const nounsChat: HistoryChat = {
       side: 'left',
       characterId: 'teacher',
       expression: 'explaining',
-      text: '<ruby>例文<rt>れいぶん</rt></ruby>で見てみよう！<br/><br/><strong>I have three boxes.</strong>（<ruby>私<rt>わたし</rt></ruby>は<ruby>箱<rt>はこ</rt></ruby>を3つもっています。）<br/>→ x で<ruby>終<rt>お</rt></ruby>わるときは <strong>es</strong> をつけるよ<br/><br/><strong>I like big cities.</strong>（<ruby>私<rt>わたし</rt></ruby>は大きな<ruby>都市<rt>とし</rt></ruby>が<ruby>好<rt>す</rt></ruby>きです。）<br/>→ y で<ruby>終<rt>お</rt></ruby>わるときは <strong>y を i にかえて es</strong> をつけるよ',
+      text: '<ruby>例文<rt>れいぶん</rt></ruby>で見てみよう！<br/><br/><strong>I have three boxes.</strong>（<ruby>私<rt>わたし</rt></ruby>は<ruby>箱<rt>はこ</rt></ruby>を3つもっています。）<br/>→ x で<ruby>終<rt>お</rt></ruby>わるときは <strong>es</strong> をつけるよ<br/><br/><strong>I like big cities.</strong>（<ruby>私<rt>わたし</rt></ruby>は大きな<ruby>都市<rt>とし</rt></ruby>が<ruby>好<rt>す</rt></ruby>きです。）<br/>→ 子音字のあとに y が来て、y で<ruby>終<rt>お</rt></ruby>わるときは <strong>y を i にかえて es</strong> をつけるよ',
       speakable: ['I have three boxes.', 'I like big cities.'],
     },
     {
@@ -92,7 +92,7 @@ export const nounsChat: HistoryChat = {
       side: 'left',
       characterId: 'teacher',
       expression: 'encouraging',
-      text: 'でも<ruby>基本<rt>きほん</rt></ruby>は <strong>s をつけるだけ</strong>！<ruby>特別<rt>とくべつ</rt></ruby>な形は少ないから大丈夫だよ。<br/><br/>もう1つ<ruby>覚<rt>おぼ</rt></ruby>えておいてほしいのが、<strong>a</strong> と <strong>an</strong> のつかい<ruby>分<rt>わ</rt></ruby>け。<ruby>次<rt>つぎ</rt></ruby>のことばが a, i, u, e, o の<ruby>音<rt>おと</rt></ruby>ではじまるときは <strong>an</strong> をつかうよ。<br/><br/><strong>a book</strong>（本）→ b の<ruby>音<rt>おと</rt></ruby>ではじまるから a<br/><strong>an apple</strong>（リンゴ）→ a の<ruby>音<rt>おと</rt></ruby>ではじまるから an',
+      text: '基本は最後に <strong>s</strong> をつけるよ。もう1つ覚えておいてほしいのが、<strong>a</strong> と <strong>an</strong> の使い分け。次のことばが母音で始まるときは <strong>an</strong> を使うよ。<br/><br/><strong>a book</strong> は子音で始まる book の前に a。<br/><strong>an apple</strong> は母音で始まる apple の前に an。',
       speakable: ['a book', 'an apple'],
     },
     {
@@ -101,14 +101,16 @@ export const nounsChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '「I have two (　　).（私はネコを2匹飼っています。）」\nの (　　) に入るのは？',
+      question:
+        '「I have two (　　).（私はネコを2匹飼っています。）」\nの (　　) に入るのは？',
       options: [
         { letter: 'A', text: 'cat', correct: false },
         { letter: 'B', text: 'cates', correct: false },
         { letter: 'C', text: 'cats', correct: true },
         { letter: 'D', text: 'a cat', correct: false },
       ],
-      explanation: '2つ<ruby>以上<rt>いじょう</rt></ruby>のときはおしりに <strong>s</strong> をつけるよ。cat → <strong>cats</strong>',
+      explanation:
+        '2つ<ruby>以上<rt>いじょう</rt></ruby>のときはおしりに <strong>s</strong> をつけるよ。cat → <strong>cats</strong>',
     },
     {
       type: 'date',
@@ -168,14 +170,25 @@ export const nounsChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '（遠くの建物を指して）「あれは図書館ですか？」を英語にすると？',
+      question:
+        '（遠くの建物を指して）「あれは図書館ですか？」を英語にすると？',
       options: [
         { letter: 'A', text: 'This is a library?', correct: false },
         { letter: 'B', text: 'Is that a library?', correct: true },
         { letter: 'C', text: 'Is this a library?', correct: false },
         { letter: 'D', text: 'That a library is?', correct: false },
       ],
-      explanation: '<ruby>遠<rt>とお</rt></ruby>くのものを<ruby>指<rt>さ</rt></ruby>すときは <strong>that</strong> を使うよ。「〜ですか？」だから is を前にもってきて <strong>Is that a library?</strong>',
+      explanation:
+        '<ruby>遠<rt>とお</rt></ruby>くのものを<ruby>指<rt>さ</rt></ruby>すときは <strong>that</strong> を使うよ。「〜ですか？」だから is を前にもってきて <strong>Is that a library?</strong>',
+    },
+    {
+      type: 'comparison',
+      title: '数と距離に注目しよう',
+      rows: [
+        ['近くの1個', 'This is an apple.'],
+        ['遠くの1個', 'That is an apple.'],
+        ['2個', 'I have two apples.'],
+      ],
     },
     {
       type: 'end',

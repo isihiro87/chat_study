@@ -232,10 +232,12 @@ export const chubuTokaiChat: HistoryChat = {
       text: '<span class="keyword">中京工業地帯</span>：自動車産業中心で製造品出荷額が日本最大。浜松のオートバイ・楽器、四日市の石油化学コンビナート、牧之原の茶、渥美半島の温室メロン',
     },
     {
-      type: 'image',
-      src: '/images/geography/grade2/japan-regions/chubu-auto-production-chart.svg',
-      alt: '中京工業地帯の自動車生産台数グラフ（準備中）',
-      caption: '愛知県は自動車生産台数で全国の約3分の1を占める（準備中）出典：経済産業省',
+      type: 'comparison',
+      title: '自動車工業のつながり',
+      rows: [
+        ['部品工場', 'タイヤやエンジンなどの部品を生産'],
+        ['組み立て工場', '部品を集め、自動車を完成させる'],
+      ],
     },
     {
       type: 'quiz',

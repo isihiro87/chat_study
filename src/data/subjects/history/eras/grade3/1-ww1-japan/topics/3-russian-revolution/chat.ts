@@ -170,6 +170,18 @@ export const russianRevolutionChat: HistoryChat = {
         '<strong>正解はB「<ruby>五か年計画<rp>(</rp><rt>ごかねんけいかく</rt><rp>)</rp></ruby>」</strong>です。<ruby>重工業<rp>(</rp><rt>じゅうこうぎょう</rt><rp>)</rp></ruby>の<ruby>発展<rp>(</rp><rt>はってん</rt><rp>)</rp></ruby>と<ruby>農業<rp>(</rp><rt>のうぎょう</rt><rp>)</rp></ruby>の<ruby>集団化<rp>(</rp><rt>しゅうだんか</rt><rp>)</rp></ruby>を進めましたが、多くの<ruby>犠牲<rp>(</rp><rt>ぎせい</rt><rp>)</rp></ruby>が出ました。',
     },
     {
+      type: 'comparison',
+      title: '革命からソ連成立まで',
+      rows: [
+        [
+          '1917年',
+          'ロシア革命で皇帝の政治が終わり、その後レーニンらが政権を握る',
+        ],
+        ['1918年', '日本やアメリカなどがシベリアに出兵'],
+        ['1922年', 'ソビエト社会主義共和国連邦が成立'],
+      ],
+    },
+    {
       type: 'end',
       points: [
         '1917年<strong><ruby>ロシア革命<rp>(</rp><rt>ろしあかくめい</rt><rp>)</rp></ruby></strong>：<strong>レーニン</strong>が世界初の<ruby>社会主義<rp>(</rp><rt>しゃかいしゅぎ</rt><rp>)</rp></ruby>政府を<ruby>樹立<rp>(</rp><rt>じゅりつ</rt><rp>)</rp></ruby>',

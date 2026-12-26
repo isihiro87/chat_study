@@ -92,6 +92,12 @@ export const cathodeElectronChat: HistoryChat = {
       text: 'いい<ruby>質問<rp>(</rp><rt>しつもん</rt><rp>)</rp></ruby>だね！<ruby>電子<rp>(</rp><rt>でんし</rt><rp>)</rp></ruby>が<ruby>発見<rp>(</rp><rt>はっけん</rt><rp>)</rp></ruby>される前に「<ruby>電流<rp>(</rp><rt>でんりゅう</rt><rp>)</rp></ruby>は＋から−に流れる」と<ruby>決<rp>(</rp><rt>き</rt><rp>)</rp></ruby>めてしまったんだ。だから<strong><ruby>電流<rp>(</rp><rt>でんりゅう</rt><rp>)</rp></ruby>の<ruby>向<rp>(</rp><rt>む</rt><rp>)</rp></ruby>き</strong>と<strong><ruby>電子<rp>(</rp><rt>でんし</rt><rp>)</rp></ruby>の<ruby>移動<rp>(</rp><rt>いどう</rt><rp>)</rp></ruby>の<ruby>向<rp>(</rp><rt>む</rt><rp>)</rp></ruby>き</strong>は<ruby>逆<rp>(</rp><rt>ぎゃく</rt><rp>)</rp></ruby>になっているんだよ',
     },
     {
+      type: 'image',
+      src: '/images/chat/electrons.webp',
+      alt: '電流は正極から負極、金属中の電子は逆向きに移動',
+      caption: '金属の導線では、電子が移動する向きと電流の向きは逆になる。',
+    },
+    {
       type: 'summary-point',
       text: '<span class="keyword">陰極線</span>（電子線）：クルックス管で−極→＋極へ飛ぶ粒子の流れ。正体は<span class="keyword">電子</span>。電流の向き（＋→−）と電子の移動（−→＋）は逆向き',
     },

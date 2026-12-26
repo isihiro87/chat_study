@@ -150,6 +150,14 @@ export const coldWarChat: HistoryChat = {
         '<strong>正解はC「アフリカの年」</strong>です。1960年にはアフリカで17か国が<ruby>独立<rp>(</rp><rt>どくりつ</rt><rp>)</rp></ruby>しました。',
     },
     {
+      type: 'comparison',
+      title: '冷戦下の二つの軍事同盟',
+      rows: [
+        ['西側', '1949年、アメリカなどが北大西洋条約機構を結成'],
+        ['東側', '1955年、ソ連などがワルシャワ条約機構を結成'],
+      ],
+    },
+    {
       type: 'end',
       points: [
         '<strong><ruby>冷戦<rp>(</rp><rt>れいせん</rt><rp>)</rp></ruby></strong>：米ソを中心とする<ruby>資本主義<rp>(</rp><rt>しほんしゅぎ</rt><rp>)</rp></ruby>と<ruby>社会主義<rp>(</rp><rt>しゃかいしゅぎ</rt><rp>)</rp></ruby>の対立',

@@ -93,7 +93,7 @@ export const modalVerbsChat: HistoryChat = {
       side: 'left',
       characterId: 'teacher',
       expression: 'thinking',
-      text: 'いい<ruby>質問<rt>しつもん</rt></ruby>！ ふだんの<ruby>会話<rt>かいわ</rt></ruby>ではほぼ<ruby>同<rt>おな</rt></ruby>じ<ruby>意味<rt>いみ</rt></ruby>で使えるよ。<br/><br/>でも<strong>否定文にすると<ruby>意味<rt>いみ</rt></ruby>がまったく<ruby>違<rt>ちが</rt></ruby>う</strong>から<ruby>注意<rt>ちゅうい</rt></ruby>！<br/><br/><strong>You must not run here.</strong><br/>（ここで<ruby>走<rt>はし</rt></ruby>っては<strong>いけません</strong>。）→ <ruby>禁止<rt>きんし</rt></ruby><br/><br/><strong>You don\'t have to run.</strong><br/>（<ruby>走<rt>はし</rt></ruby>ら<strong>なくてもいいよ</strong>。）→ しなくてもいい',
+      text: "いい<ruby>質問<rt>しつもん</rt></ruby>！ ふだんの<ruby>会話<rt>かいわ</rt></ruby>ではほぼ<ruby>同<rt>おな</rt></ruby>じ<ruby>意味<rt>いみ</rt></ruby>で使えるよ。<br/><br/>でも<strong>否定文にすると<ruby>意味<rt>いみ</rt></ruby>がまったく<ruby>違<rt>ちが</rt></ruby>う</strong>から<ruby>注意<rt>ちゅうい</rt></ruby>！<br/><br/><strong>You must not run here.</strong><br/>（ここで<ruby>走<rt>はし</rt></ruby>っては<strong>いけません</strong>。）→ <ruby>禁止<rt>きんし</rt></ruby><br/><br/><strong>You don't have to run.</strong><br/>（<ruby>走<rt>はし</rt></ruby>ら<strong>なくてもいいよ</strong>。）→ しなくてもいい",
       speakable: ['You must not run here.', "You don't have to run."],
     },
     {
@@ -101,30 +101,32 @@ export const modalVerbsChat: HistoryChat = {
       side: 'right',
       characterId: 'student',
       expression: 'surprised',
-      text: 'えっ、must not は「ダメ！」で、don\'t have to は「しなくてもいいよ」！？ <ruby>全然<rt>ぜんぜん</rt></ruby>ちがう！',
+      text: "えっ、must not は「ダメ！」で、don't have to は「しなくてもいいよ」！？ <ruby>全然<rt>ぜんぜん</rt></ruby>ちがう！",
     },
     {
       type: 'message',
       side: 'left',
       characterId: 'teacher',
       expression: 'encouraging',
-      text: 'そう！ここはテストにもよく出るポイントだよ。<br/><br/><ruby>疑問文<rt>ぎもんぶん</rt></ruby>も<ruby>確認<rt>かくにん</rt></ruby>しておこう。<br/><br/><strong>Can you swim?</strong>（あなたは<ruby>泳<rt>およ</rt></ruby>げますか？）<br/>— <strong>Yes, I can.</strong> / <strong>No, I can\'t.</strong><br/><br/><ruby>助動詞<rt>じょどうし</rt></ruby>を文の<ruby>一番<rt>いちばん</rt></ruby><ruby>最初<rt>さいしょ</rt></ruby>にもってくるだけ！',
+      text: "そう！ここはテストにもよく出るポイントだよ。<br/><br/><ruby>疑問文<rt>ぎもんぶん</rt></ruby>も<ruby>確認<rt>かくにん</rt></ruby>しておこう。<br/><br/><strong>Can you swim?</strong>（あなたは<ruby>泳<rt>およ</rt></ruby>げますか？）<br/>— <strong>Yes, I can.</strong> / <strong>No, I can't.</strong><br/><br/><ruby>助動詞<rt>じょどうし</rt></ruby>を文の<ruby>一番<rt>いちばん</rt></ruby><ruby>最初<rt>さいしょ</rt></ruby>にもってくるだけ！",
       speakable: ['Can you swim?', 'Yes, I can.'],
     },
     {
       type: 'summary-point',
-      text: '<ruby>助動詞<rt>じょどうし</rt></ruby>のうしろの<ruby>動詞<rt>どうし</rt></ruby>は<strong>もとの形（何もつけない形）</strong> ／ must not = <ruby>禁止<rt>きんし</rt></ruby> ≠ don\'t have to = しなくてもよい',
+      text: "<ruby>助動詞<rt>じょどうし</rt></ruby>のうしろの<ruby>動詞<rt>どうし</rt></ruby>は<strong>もとの形（何もつけない形）</strong> ／ must not = <ruby>禁止<rt>きんし</rt></ruby> ≠ don't have to = しなくてもよい",
     },
     {
       type: 'quiz',
-      question: '「She can (　　) English.（彼女は英語を話すことができます。）」\nの (　　) に入るのは？',
+      question:
+        '「She can (　　) English.（彼女は英語を話すことができます。）」\nの (　　) に入るのは？',
       options: [
         { letter: 'A', text: 'speaks', correct: false },
         { letter: 'B', text: 'speak', correct: true },
         { letter: 'C', text: 'speaking', correct: false },
         { letter: 'D', text: 'spoke', correct: false },
       ],
-      explanation: '<ruby>助動詞<rt>じょどうし</rt></ruby>のうしろの<ruby>動詞<rt>どうし</rt></ruby>は、いつでももとの形（何もつけない形）だよ。speaks ではなく <strong>speak</strong>！',
+      explanation:
+        '<ruby>助動詞<rt>じょどうし</rt></ruby>のうしろの<ruby>動詞<rt>どうし</rt></ruby>は、いつでももとの形（何もつけない形）だよ。speaks ではなく <strong>speak</strong>！',
     },
     {
       type: 'date',
@@ -191,14 +193,25 @@ export const modalVerbsChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '「You don\'t have to come tomorrow.」の<ruby>意味<rt>いみ</rt></ruby>として正しいのは？',
+      question:
+        "「You don't have to come tomorrow.」の<ruby>意味<rt>いみ</rt></ruby>として正しいのは？",
       options: [
         { letter: 'A', text: '明日来なくてもいいよ。', correct: true },
         { letter: 'B', text: '明日来てはいけません。', correct: false },
         { letter: 'C', text: '明日来ることができます。', correct: false },
         { letter: 'D', text: '明日来るべきです。', correct: false },
       ],
-      explanation: "don't have to = 〜しなくてもよい。「来てはいけない」は must not だよ。<ruby>意味<rt>いみ</rt></ruby>がちがうから<ruby>注意<rt>ちゅうい</rt></ruby>！",
+      explanation:
+        "don't have to = 〜しなくてもよい。「来てはいけない」は must not だよ。<ruby>意味<rt>いみ</rt></ruby>がちがうから<ruby>注意<rt>ちゅうい</rt></ruby>！",
+    },
+    {
+      type: 'comparison',
+      title: '規則を伝えるときの違い',
+      rows: [
+        ['義務', 'You must come here.（来なければならない）'],
+        ['禁止', 'You must not come here.（来てはいけない）'],
+        ['不要', 'You do not have to come here.（来る必要はない）'],
+      ],
     },
     {
       type: 'end',

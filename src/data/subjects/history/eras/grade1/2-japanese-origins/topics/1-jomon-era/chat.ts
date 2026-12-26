@@ -40,14 +40,14 @@ export const jomonEraChat: HistoryChat = {
     },
     {
       type: 'narrator',
-      text: '<ruby>数万年前<rp>(</rp><rt>すうまんねんまえ</rt><rp>)</rp></ruby>、地球は<strong><span class="keyword"><ruby>氷河時代<rp>(</rp><rt>ひょうがじだい</rt><rp>)</rp></ruby></span></strong>にあり、日本列島は大陸と<ruby>陸続<rp>(</rp><rt>りくつづ</rt><rp>)</rp></ruby>きでした。人々は<strong><span class="keyword"><ruby>打製石器<rp>(</rp><rt>だせいせっき</rt><rp>)</rp></ruby></span></strong>を使い、大きな動物を<ruby>狩<rp>(</rp><rt>か</rt><rp>)</rp></ruby>って暮らしていました。',
+      text: '<ruby>数万年前<rp>(</rp><rt>すうまんねんまえ</rt><rp>)</rp></ruby>、地球は<strong><span class="keyword"><ruby>氷河時代<rp>(</rp><rt>ひょうがじだい</rt><rp>)</rp></ruby></span></strong>にあり、日本列島の一部は大陸と<ruby>陸続<rp>(</rp><rt>りくつづ</rt><rp>)</rp></ruby>きでした。人々は<strong><span class="keyword"><ruby>打製石器<rp>(</rp><rt>だせいせっき</rt><rp>)</rp></ruby></span></strong>を使い、大きな動物を<ruby>狩<rp>(</rp><rt>か</rt><rp>)</rp></ruby>って暮らしていました。',
     },
     {
       type: 'message',
       side: 'left',
       characterId: 'archaeologist',
       expression: 'explaining',
-      text: '<span data-tooltip="地球の気温が下がり、海面が低くなって大陸と日本がつながっていた時代"><ruby>氷期<rp>(</rp><rt>ひょうき</rt><rp>)</rp></ruby></span>には海面が低くて、日本と大陸がつながっていたんだ。<strong><span class="keyword">ナウマンゾウ</span></strong>や<strong><span class="keyword">オオツノジカ</span></strong>が大陸から渡ってきて、人々はそれらを<ruby>狩<rp>(</rp><rt>か</rt><rp>)</rp></ruby>りながら<ruby>移動生活<rp>(</rp><rt>いどうせいかつ</rt><rp>)</rp></ruby>をしていたんだよ',
+      text: '<span data-tooltip="地球の気温が下がり、海面が低くなって大陸と日本がつながっていた時代"><ruby>氷期<rp>(</rp><rt>ひょうき</rt><rp>)</rp></ruby></span>には海面が低くて、日本列島の一部と大陸がつながっていたんだ。<strong><span class="keyword">ナウマンゾウ</span></strong>や<strong><span class="keyword">オオツノジカ</span></strong>が大陸から渡ってきて、人々はそれらを<ruby>狩<rp>(</rp><rt>か</rt><rp>)</rp></ruby>りながら<ruby>移動生活<rp>(</rp><rt>いどうせいかつ</rt><rp>)</rp></ruby>をしていたんだよ',
     },
     {
       type: 'message',
@@ -83,7 +83,8 @@ export const jomonEraChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '群馬県で打製石器が発見され、日本の旧石器時代を証明した遺跡は？',
+      question:
+        '群馬県で打製石器が発見され、日本の旧石器時代を証明した遺跡は？',
       options: [
         { letter: 'A', text: '岩宿遺跡', correct: true },
         { letter: 'B', text: '三内丸山遺跡', correct: false },

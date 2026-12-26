@@ -1,3 +1,4 @@
+import { chatSeo, chatLabel } from '../src/utils/chatSeo.js';
 import { plainLabel } from '../src/utils/ruby.js';
 /**
  * プリレンダリングスクリプト
@@ -135,7 +136,7 @@ function buildTopPage(): PageData {
       <ul>${subjectLinks}</ul>
       <h2><a href="/practice/">中学生の練習問題・無料プリント</a></h2>
       <p><a href="/practice/history/">中学歴史の一問一答</a>・<a href="/practice/geography/">中学地理の練習問題</a>・<a href="/practice/math/">数学</a>・<a href="/practice/science/">理科</a>・<a href="/practice/english/">英語</a></p>
-      <p><a href="/practice/qa/">教科別の一問一答クイズ</a>・<a href="/practice/terms/">重要用語・英単語の一覧</a>・<a href="/practice/lab/">学習ツール</a></p>
+      <p><a href="/practice/qa/">教科別の一問一答クイズ</a>・<a href="/practice/terms/">重要用語・英単語の一覧</a></p>
       <h2><a href="/practice/chats/">チャット解説一覧</a></h2><a href="/for-parents/">保護者の方へ</a>・<a href="/premium/">プレミアムコース</a><h2>ゲームで覚える</h2>
       <ul><li><a href="/flashcards/">社会・理科・英語の暗記カード</a></li><li><a href="/game/">中学生の勉強ゲーム・4択クイズ</a></li><li><a href="/typing/top/">地理・歴史・英語・理科のタイピングゲーム</a></li></ul>
     `,
@@ -281,38 +282,87 @@ function buildChatPage(chat: HistoryChat): PageData {
   const subject = subjectDataMap[era.subjectId].subject;
   const topicPath =
     '/subjects/' + subject.id + '/eras/' + era.id + '/topics/' + topic.id + '/';
-  // チャットからテキストコンテンツを抽出
-  const textParts: string[] = [];
-  for (const item of chat.content) {
-    if (item.type === 'narrator') {
-      // ルビ注釈(rt/rp)の中身を除去してからHTMLタグを除去（SEO用テキスト抽出）
-      textParts.push(
-        item.text
-          .replace(/<r[tp][^>]*>.*?<\/r[tp]>/g, '')
-          .replace(/<[^>]*>/g, '')
-      );
-    } else if (item.type === 'message') {
-      textParts.push(
-        item.text
-          .replace(/<r[tp][^>]*>.*?<\/r[tp]>/g, '')
-          .replace(/<[^>]*>/g, '')
-      );
-    } else if (item.type === 'summary-point') {
-      textParts.push(item.text);
-    } else if (item.type === 'end') {
-      textParts.push(...item.points);
-    }
-  }
-
-  const contentText = textParts
-    .slice(0, 16)
-    .map((t) => `<p>${esc(plainLabel(t).substring(0, 200))}</p>`)
+  const seo = chatSeo(
+    chat,
+    subject.name,
+    topic.name,
+    topic.subtitle,
+    era.grade
+  );
+  const contentText = chat.content
+    .map((item) => {
+      switch (item.type) {
+        case 'date':
+          return '<h2>' + esc(chatLabel(item.text)) + '</h2>';
+        case 'narrator':
+        case 'message':
+        case 'summary-point':
+          return '<p>' + esc(chatLabel(item.text)) + '</p>';
+        case 'comparison':
+          return (
+            '<table><caption>' +
+            esc(item.title) +
+            '</caption><tbody>' +
+            item.rows
+              .map(
+                ([label, value]) =>
+                  '<tr><th scope="row">' +
+                  esc(label) +
+                  '</th><td>' +
+                  esc(value) +
+                  '</td></tr>'
+              )
+              .join('') +
+            '</tbody></table>'
+          );
+        case 'image':
+          return (
+            '<figure><img loading="lazy" style="max-width:100%;height:auto" src="' +
+            esc(item.src) +
+            '" alt="' +
+            esc(item.alt) +
+            '"><figcaption>' +
+            esc(item.caption || item.alt) +
+            '</figcaption></figure>'
+          );
+        case 'quiz':
+          return (
+            '<h3>確認問題</h3><p>' +
+            esc(chatLabel(item.question)) +
+            '</p><ul>' +
+            item.options
+              .map((o) => '<li>' + esc(chatLabel(o.text)) + '</li>')
+              .join('') +
+            '</ul>'
+          );
+        case 'whiteboard':
+          return (
+            '<ol>' +
+            item.steps
+              .map(
+                (step) =>
+                  '<li>' +
+                  esc(chatLabel(step.formula + ' ' + (step.annotation || ''))) +
+                  '</li>'
+              )
+              .join('') +
+            '</ol>'
+          );
+        case 'end':
+          return (
+            '<h2>要点まとめ</h2><ul>' +
+            item.points
+              .map((point) => '<li>' + esc(chatLabel(point)) + '</li>')
+              .join('') +
+            '</ul>'
+          );
+      }
+    })
     .join('\n');
-
   return {
-    path: `/chat/${chat.id}`,
-    title: `${chat.title}｜中学生向けチャット解説`,
-    description: `${chat.title}（${chat.subtitle}）をチャット形式で楽しく学べます。`,
+    path: '/chat/' + chat.id,
+    title: seo.title,
+    description: seo.description,
     breadcrumbs: [
       { name: 'ホーム', path: '/' },
       { name: 'チャット解説一覧', path: '/practice/chats/' },

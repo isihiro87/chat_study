@@ -224,6 +224,15 @@ ruby rt {
 
 /* インライン音声読み上げ */
 .speakable-inline {
+  display:inline-flex;
+  vertical-align:middle;
+  align-items:center;
+  justify-content:center;
+  width:1.65rem;
+  height:1.65rem;
+  margin-inline:0.22rem;
+  background:#e0f2ef;
+  color:#09665f;
   cursor: pointer;
   border-radius: 4px;
   transition: background-color 0.15s ease;
@@ -237,9 +246,7 @@ ruby rt {
   display: inline-block;
   width: 14px;
   height: 14px;
-  margin-left: 3px;
-  vertical-align: -1px;
-  color: #9CA3AF;
+  color: inherit;
   transition: color 0.15s ease;
 }
 

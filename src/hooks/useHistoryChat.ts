@@ -1,7 +1,14 @@
+import { chatFigures } from '../utils/chatFigures';
 import { useState, useCallback, useMemo } from 'react';
-import type { HistoryChat, ChatContent, QuizContent, WhiteboardContent } from '../data/history-chat/types';
+import type {
+  HistoryChat,
+  ChatContent,
+  QuizContent,
+  WhiteboardContent,
+} from '../data/history-chat/types';
 
 interface UseHistoryChatReturn {
+  visuals: ReturnType<typeof chatFigures>;
   // 表示状態
   shownIndex: number;
   visibleContent: ChatContent[];
@@ -48,10 +55,13 @@ export interface ChatSavedState {
   quizResults: Record<number, boolean>;
 }
 
-export function useHistoryChat(chat: HistoryChat, savedState?: ChatSavedState): UseHistoryChatReturn {
+export function useHistoryChat(
+  chat: HistoryChat,
+  savedState?: ChatSavedState
+): UseHistoryChatReturn {
   // 表示済み要素数（日付+最初のナレーションまで自動表示）
   const [shownIndex, setShownIndex] = useState(
-    savedState?.shownIndex ?? getInitialShownIndex(chat.content),
+    savedState?.shownIndex ?? getInitialShownIndex(chat.content)
   );
 
   // タップ回数（3回タップするまでヒントを表示し続ける）
@@ -59,15 +69,18 @@ export function useHistoryChat(chat: HistoryChat, savedState?: ChatSavedState): 
 
   // クイズ回答状態
   const [quizAnswers, setQuizAnswers] = useState<Record<number, number | null>>(
-    savedState?.quizAnswers ?? {},
+    savedState?.quizAnswers ?? {}
   );
   const [quizResults, setQuizResults] = useState<Record<number, boolean>>(
-    savedState?.quizResults ?? {},
+    savedState?.quizResults ?? {}
   );
 
   // ホワイトボードステップ進行状態（contentIndex → 表示済みステップ数）
-  const [whiteboardProgress, setWhiteboardProgress] = useState<Record<number, number>>({});
+  const [whiteboardProgress, setWhiteboardProgress] = useState<
+    Record<number, number>
+  >({});
 
+  const visuals = useMemo(() => chatFigures(chat), [chat]);
   const content = chat.content;
   const totalContent = content.length;
 
@@ -135,16 +148,25 @@ export function useHistoryChat(chat: HistoryChat, savedState?: ChatSavedState): 
 
     if (shownIndex < totalContent) {
       // 次のコンテンツがwhiteboardの場合、進行と同時にステップ1を初期化
-      const nextContent = content[shownIndex];
+      let nextIndex = shownIndex;
+      while (visuals.attached.has(nextIndex)) nextIndex++;
+      const nextContent = content[nextIndex];
       if (nextContent?.type === 'whiteboard') {
         setWhiteboardProgress((prev) => ({
           ...prev,
-          [shownIndex]: 1,
+          [nextIndex]: 1,
         }));
       }
-      setShownIndex((prev) => prev + 1);
+      setShownIndex(Math.min(nextIndex + 1, totalContent));
     }
-  }, [isWaitingForQuiz, isWaitingForWhiteboard, shownIndex, totalContent, content]);
+  }, [
+    isWaitingForQuiz,
+    isWaitingForWhiteboard,
+    shownIndex,
+    totalContent,
+    content,
+    visuals,
+  ]);
 
   // クイズに回答
   const selectAnswer = useCallback(
@@ -198,6 +220,7 @@ export function useHistoryChat(chat: HistoryChat, savedState?: ChatSavedState): 
 
   return {
     shownIndex,
+    visuals,
     visibleContent,
     totalContent,
     isComplete,

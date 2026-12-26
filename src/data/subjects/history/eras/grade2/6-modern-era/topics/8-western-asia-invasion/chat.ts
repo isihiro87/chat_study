@@ -85,7 +85,7 @@ export const westernAsiaInvasionChat: HistoryChat = {
     },
     {
       type: 'narrator',
-      text: '<strong><span class="keyword"><ruby>南京条約<rp>(</rp><rt>なんきんじょうやく</rt><rp>)</rp></ruby></span></strong>で<ruby>清<rp>(</rp><rt>しん</rt><rp>)</rp></ruby>は<ruby>香港<rp>(</rp><rt>ホンコン</rt><rp>)</rp></ruby>を<ruby>割譲<rp>(</rp><rt>かつじょう</rt><rp>)</rp></ruby>、<strong><span class="keyword"><span data-tooltip="輸入品にかける税率を自国で自由に決める権利"><ruby>関税自主権<rp>(</rp><rt>かんぜいじしゅけん</rt><rp>)</rp></ruby></span></span></strong>を失い、<strong><span class="keyword"><span data-tooltip="外国人が罪を犯しても、その国の裁判ではなく自国の裁判官が裁く権利"><ruby>領事裁判権<rp>(</rp><rt>りょうじさいばんけん</rt><rp>)</rp></ruby></span></span></strong>を認めました。',
+      text: '<strong><span class="keyword"><ruby>南京条約<rp>(</rp><rt>なんきんじょうやく</rt><rp>)</rp></ruby></span></strong>（1842年）で<ruby>清<rp>(</rp><rt>しん</rt><rp>)</rp></ruby>は<ruby>香港<rp>(</rp><rt>ホンコン</rt><rp>)</rp></ruby>を<ruby>割譲<rp>(</rp><rt>かつじょう</rt><rp>)</rp></ruby>しました。翌年の取り決めで、<strong><span class="keyword"><span data-tooltip="輸入品にかける税率を自国で自由に決める権利"><ruby>関税自主権<rp>(</rp><rt>かんぜいじしゅけん</rt><rp>)</rp></ruby></span></span></strong>を失い、<strong><span class="keyword"><span data-tooltip="外国人が罪を犯しても、その国の裁判ではなく自国の裁判官が裁く権利"><ruby>領事裁判権<rp>(</rp><rt>りょうじさいばんけん</rt><rp>)</rp></ruby></span></span></strong>を認めました。',
     },
     {
       type: 'message',
@@ -110,7 +110,7 @@ export const westernAsiaInvasionChat: HistoryChat = {
     },
     {
       type: 'summary-point',
-      text: '<span class="keyword">南京条約</span>：香港割譲・<span class="keyword">関税自主権</span>喪失・<span class="keyword">領事裁判権</span>承認 → <span class="keyword">不平等条約</span>が日本にも衝撃！',
+      text: '<strong>南京条約</strong>で香港島の割譲と5港の開港 → 翌年の取り決めで不平等な関係が強まった。',
     },
     {
       type: 'quiz',
@@ -122,14 +122,23 @@ export const westernAsiaInvasionChat: HistoryChat = {
         { letter: 'D', text: '領事裁判権', correct: false },
       ],
       explanation:
-        '<strong>正解はA「<ruby>関税自主権<rp>(</rp><rt>かんぜいじしゅけん</rt><rp>)</rp></ruby>」</strong>です。<ruby>清<rp>(</rp><rt>しん</rt><rp>)</rp></ruby>は<ruby>南京条約<rp>(</rp><rt>なんきんじょうやく</rt><rp>)</rp></ruby>でこの権利を失い、自国<ruby>産業<rp>(</rp><rt>さんぎょう</rt><rp>)</rp></ruby>を守れなくなりました。',
+        '正解はA「関税自主権」です。清はイギリスとの取り決めで関税率を自由に決められなくなりました。',
+    },
+    {
+      type: 'comparison',
+      title: 'アヘン戦争と条約',
+      rows: [
+        ['1840年', 'イギリスと清の間でアヘン戦争が始まる'],
+        ['1842年', '南京条約で清は香港島を割譲し、上海など5港を開く'],
+        ['1843年', '追加の取り決めでイギリスの領事裁判権を認める'],
+      ],
     },
     {
       type: 'end',
       points: [
         '<strong><ruby>三角貿易<rp>(</rp><rt>さんかくぼうえき</rt><rp>)</rp></ruby></strong>：イギリス→インド→<ruby>清<rp>(</rp><rt>しん</rt><rp>)</rp></ruby>のアヘン<ruby>密輸<rp>(</rp><rt>みつゆ</rt><rp>)</rp></ruby>',
         '<strong><ruby>アヘン戦争<rp>(</rp><rt>あへんせんそう</rt><rp>)</rp></ruby></strong>（1840年）で<ruby>清<rp>(</rp><rt>しん</rt><rp>)</rp></ruby>が<ruby>敗北<rp>(</rp><rt>はいぼく</rt><rp>)</rp></ruby>',
-        '<strong><ruby>南京条約<rp>(</rp><rt>なんきんじょうやく</rt><rp>)</rp></ruby></strong>：<ruby>香港<rp>(</rp><rt>ホンコン</rt><rp>)</rp></ruby><ruby>割譲<rp>(</rp><rt>かつじょう</rt><rp>)</rp></ruby>、<strong><ruby>関税自主権<rp>(</rp><rt>かんぜいじしゅけん</rt><rp>)</rp></ruby></strong><ruby>喪失<rp>(</rp><rt>そうしつ</rt><rp>)</rp></ruby>、<strong><ruby>領事裁判権<rp>(</rp><rt>りょうじさいばんけん</rt><rp>)</rp></ruby></strong><ruby>承認<rp>(</rp><rt>しょうにん</rt><rp>)</rp></ruby>',
+        '南京条約とその後の取り決めで香港島を割譲し、イギリスに領事裁判権を認めた',
         '<ruby>清<rp>(</rp><rt>しん</rt><rp>)</rp></ruby>の<ruby>敗北<rp>(</rp><rt>はいぼく</rt><rp>)</rp></ruby>が日本にも<ruby>衝撃<rp>(</rp><rt>しょうげき</rt><rp>)</rp></ruby>を与えた',
       ],
     },

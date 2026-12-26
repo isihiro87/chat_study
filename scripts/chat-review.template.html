@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>チャット教材とワークの照合</title>
+<style>
+*{box-sizing:border-box}body{font:15px/1.7 system-ui;margin:0;color:#22364b;background:#f2f5f8}
+header{background:white;border-bottom:1px solid #cedae3;padding:12px 3vw}
+select,input,button{border:1px solid #bdcdd8;border-radius:6px;background:white;color:inherit;padding:7px;font:inherit;max-width:100%;margin:3px}
+button{cursor:pointer}button:hover,button[aria-current=true]{background:#086b67;color:white}
+main{display:grid;grid-template-columns:44% 56%}section{padding:12px 3vw;min-width:0;overflow:auto;height:calc(100vh - 156px)}
+article{background:white;padding:15px;margin:12px 0;border-radius:12px}h2,p{margin:5px 0}
+img{display:block;max-width:100%;max-height:380px;margin:auto}iframe{width:100%;height:calc(100% - 100px);border:0}a{color:#096965}small{display:block;color:#546378}
+td{padding:6px;border-bottom:1px solid #dde4e8}td:first-child{font-weight:bold}
+@media(max-width:850px){main{display:block}section{height:auto}iframe{height:70vh}}
+</style>
+<header><strong>チャット教材とワークの照合</strong>
+<select id="sub" aria-label="教科"><option value="">全教科</option></select>
+<select id="statusFilter" aria-label="順序"><option value="">全判定</option></select>
+<input id="search" placeholder="単元名・見出しで検索" type="search"><br>
+<button id="prev">前へ</button><select id="unit" aria-label="単元"></select><button id="next">次へ</button> <span id="count"></span>
+<small>PDFは文字認識による候補です。見出しを押すと右のページが変わります。順番や図の正しさは原本で確認してください。</small></header>
+<main><section id="flow"></section><section id="pdf"></section></main>
+<script>
+const data=/*REPORTS*/;
+const subjects={english:'英語',geography:'地理',history:'歴史',math:'数学',science:'理科'};
+const el=id=>document.getElementById(id);
+const add=(parent,tag,text)=>{const child=document.createElement(tag);child.textContent=text??'';parent.append(child);return child};
+for(const [k,v] of Object.entries(subjects))el('sub').add(new Option(v,k));
+for(const s of new Set(data.map(r=>r.status)))el('statusFilter').add(new Option(s,s));
+let list=[];
+function filter(){
+  const term=el('search').value.toLowerCase().trim();
+  list=data.filter(r=>(!el('sub').value||el('sub').value===r.subject)&&(!el('statusFilter').value||el('statusFilter').value===r.status)&&[r.name,r.id,...r.hits.map(h=>h.label)].join(' ').toLowerCase().includes(term));
+  el('unit').replaceChildren(...list.map(r=>new Option(subjects[r.subject]+' ｜ '+r.name,r.id)));
+  render()
+}
+function show(h,btn){
+  document.querySelectorAll('#flow button').forEach(b=>b.setAttribute('aria-current',String(b===btn)));
+  const pdf=el('pdf');pdf.replaceChildren();
+  if(!h.ref){add(pdf,'p','候補なし');return}
+  const [file,page]=h.ref.split('#');
+  const a=add(pdf,'a',file+'　p. '+page+' ↗');a.target='_blank';a.href='../data/content/'+file.split('/').map(encodeURIComponent).join('/')+'#page='+page;
+  add(pdf,'small','原本の図表語　'+(h.format||'検出なし')+' ｜ 表示されない場合は上のリンクから開いてください。');
+  const frame=add(pdf,'iframe');frame.title=h.label;frame.src=a.href
+}
+function render(){
+  const i=el('unit').selectedIndex,r=list[i],flow=el('flow');
+  el('prev').disabled=i<1;el('next').disabled=i<0||i>=list.length-1;
+  el('count').textContent=(i+1)+' / '+list.length;
+  flow.replaceChildren();flow.scrollTop=0;el('pdf').replaceChildren();if(!r)return;
+  add(flow,'h2',r.name);add(flow,'small',[r.status,'画像 '+r.images.length,'板書 '+r.boards,'確認問題 '+r.quizzes].join(' ｜ '));
+  r.hits.forEach((h,j)=>{
+    const card=add(flow,'article'),btn=add(card,'button',(j+1)+'　'+h.label);
+    btn.onclick=()=>show(h,btn);
+    add(card,'small',h.ref||'候補なし');
+    if(h.alternative) {
+      const link=add(card,'a',(h.close?'僅差の候補　':'参考候補　')+h.alternative);
+      link.target='_blank';
+      link.href='../data/content/'+encodeURI(h.alternative.replace('#','#page='));
+    }
+    for(const f of h.figures){const img=add(card,'img');img.src='../public'+f.src;img.alt=f.alt;add(card,'small',f.alt)}
+    for(const t of h.tables){add(card,'h3',t.title);const table=add(card,'table');for(const row of t.rows){const tr=add(table,'tr');row.forEach(v=>add(tr,'td',v))}}
+    h.questions.forEach(q=>add(card,'p','問　'+q));
+    if(!j)show(h,btn)
+  })
+}
+for(const id of ['sub','statusFilter','search'])el(id).oninput=filter;
+el('unit').onchange=render;
+el('prev').onclick=()=>{el('unit').selectedIndex--;render()};
+el('next').onclick=()=>{el('unit').selectedIndex++;render()};
+filter()
+</script></html>

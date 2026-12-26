@@ -39,10 +39,8 @@ export const earthShapeChat: HistoryChat = {
       text: '陸地と海洋の割合',
     },
     {
-      type: 'image',
-      src: '/images/geography/grade1/world-shape/continents-oceans.png',
-      alt: '六大陸と三大洋の全体像を示す世界地図',
-      caption: '地球の姿 ― 六大陸と三大洋',
+      type: 'narrator',
+      text: '<strong>資料を読むポイント</strong><br/>陸地と海洋はどちらが広い？　南半球と北半球の違いにも注目しよう。',
     },
     {
       type: 'narrator',
@@ -67,13 +65,15 @@ export const earthShapeChat: HistoryChat = {
       side: 'left',
       characterId: 'teacher',
       expression: 'happy',
-      text: 'そうなんだ。だから宇宙から見ると地球は青く見えるんだよ。北半球には陸地が多く、南半球には海洋が多い、という特徴もあるよ',
+      text: 'そうなんだ。だから宇宙から見ると地球は青く見えるんだよ。どちらの半球も海洋の方が広いけど、陸地の割合は北半球の方が大きいよ',
     },
     {
-      type: 'image',
-      src: '/images/geography/grade1/world-shape/ocean-land-ratio-chart.svg',
-      alt: '陸地と海洋の割合を示す円グラフ（準備中）',
-      caption: '地球の表面の約7割が海洋（準備中）出典：国土地理院',
+      type: 'comparison',
+      title: '地球の表面を10等分すると',
+      rows: [
+        ['海洋', '約7割。特に南半球に広がる'],
+        ['陸地', '約3割。北半球に多く分布'],
+      ],
     },
     {
       type: 'summary-point',
@@ -88,7 +88,8 @@ export const earthShapeChat: HistoryChat = {
         { letter: 'C', text: '約7割', correct: true },
         { letter: 'D', text: '約3割', correct: false },
       ],
-      explanation: '<strong>正解はC</strong>です。地球の表面は<ruby>陸地<rp>(</rp><rt>りくち</rt><rp>)</rp></ruby>が約3割、<ruby>海洋<rp>(</rp><rt>かいよう</rt><rp>)</rp></ruby>が約7割を占めています。',
+      explanation:
+        '<strong>正解はC</strong>です。地球の表面は<ruby>陸地<rp>(</rp><rt>りくち</rt><rp>)</rp></ruby>が約3割、<ruby>海洋<rp>(</rp><rt>かいよう</rt><rp>)</rp></ruby>が約7割を占めています。',
     },
     {
       type: 'date',
@@ -152,7 +153,8 @@ export const earthShapeChat: HistoryChat = {
         { letter: 'C', text: 'アフリカ大陸', correct: false },
         { letter: 'D', text: '南極大陸', correct: false },
       ],
-      explanation: '<strong>正解はB</strong>です。ヨーロッパはユーラシア<ruby>大陸<rp>(</rp><rt>たいりく</rt><rp>)</rp></ruby>の一部であり、独立した大陸ではありません。',
+      explanation:
+        '<strong>正解はB</strong>です。ヨーロッパはユーラシア<ruby>大陸<rp>(</rp><rt>たいりく</rt><rp>)</rp></ruby>の一部であり、独立した大陸ではありません。',
     },
     {
       type: 'summary-point',
@@ -167,7 +169,8 @@ export const earthShapeChat: HistoryChat = {
         { letter: 'C', text: '北アメリカ大陸', correct: false },
         { letter: 'D', text: '南極大陸', correct: false },
       ],
-      explanation: '<strong>正解はA「ユーラシア<ruby>大陸<rp>(</rp><rt>たいりく</rt><rp>)</rp></ruby>」</strong>です。ヨーロッパとアジアがつながった世界最大の大陸です。',
+      explanation:
+        '<strong>正解はA「ユーラシア<ruby>大陸<rp>(</rp><rt>たいりく</rt><rp>)</rp></ruby>」</strong>です。ヨーロッパとアジアがつながった世界最大の大陸です。',
     },
     {
       type: 'date',
@@ -231,7 +234,8 @@ export const earthShapeChat: HistoryChat = {
         { letter: 'C', text: 'アジア州と北アメリカ州', correct: false },
         { letter: 'D', text: 'アジア州とヨーロッパ州', correct: true },
       ],
-      explanation: '<strong>正解はD</strong>です。ユーラシア<ruby>大陸<rp>(</rp><rt>たいりく</rt><rp>)</rp></ruby>はアジア<ruby>州<rp>(</rp><rt>しゅう</rt><rp>)</rp></ruby>とヨーロッパ州に分けられます。',
+      explanation:
+        '<strong>正解はD</strong>です。ユーラシア<ruby>大陸<rp>(</rp><rt>たいりく</rt><rp>)</rp></ruby>はアジア<ruby>州<rp>(</rp><rt>しゅう</rt><rp>)</rp></ruby>とヨーロッパ州に分けられます。',
     },
     {
       type: 'date',
@@ -289,7 +293,8 @@ export const earthShapeChat: HistoryChat = {
         { letter: 'C', text: '東アジア', correct: true },
         { letter: 'D', text: '西アジア', correct: false },
       ],
-      explanation: '<strong>正解はC</strong>です。日本は<ruby>東<rp>(</rp><rt>ひがし</rt><rp>)</rp></ruby>アジアに属し、<ruby>中国<rp>(</rp><rt>ちゅうごく</rt><rp>)</rp></ruby>や<ruby>韓国<rp>(</rp><rt>かんこく</rt><rp>)</rp></ruby>、モンゴルなども同じ地域に含まれます。',
+      explanation:
+        '<strong>正解はC</strong>です。日本は<ruby>東<rp>(</rp><rt>ひがし</rt><rp>)</rp></ruby>アジアに属し、<ruby>中国<rp>(</rp><rt>ちゅうごく</rt><rp>)</rp></ruby>や<ruby>韓国<rp>(</rp><rt>かんこく</rt><rp>)</rp></ruby>、モンゴルなども同じ地域に含まれます。',
     },
     {
       type: 'end',

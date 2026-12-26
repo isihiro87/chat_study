@@ -61,7 +61,13 @@ export const weatherObservationChat: HistoryChat = {
       side: 'left',
       characterId: 'teacher',
       expression: 'excited',
-      text: 'いい質問だね！実は<strong><span class="keyword"><ruby>雲量<rp>(</rp><rt>うんりょう</rt><rp>)</rp></ruby></span></strong>で決まるんだ。空全体を<strong>10</strong>としたとき、雲が<ruby>占<rp>(</rp><rt>し</rt><rp>)</rp></ruby>める<ruby>割合<rp>(</rp><rt>わりあい</rt><rp>)</rp></ruby>が<strong>0〜1で<ruby>快晴<rp>(</rp><rt>かいせい</rt><rp>)</rp></ruby></strong>、<strong>2〜8で晴れ</strong>、<strong>9〜10でくもり</strong>だよ',
+      text: 'いい質問だね！雨や雪などが降っていないときは、<strong><span class="keyword"><ruby>雲量<rp>(</rp><rt>うんりょう</rt><rp>)</rp></ruby></span></strong>で決まるんだ。空全体を<strong>10</strong>としたとき、雲が<ruby>占<rp>(</rp><rt>し</rt><rp>)</rp></ruby>める<ruby>割合<rp>(</rp><rt>わりあい</rt><rp>)</rp></ruby>が<strong>0〜1で<ruby>快晴<rp>(</rp><rt>かいせい</rt><rp>)</rp></ruby></strong>、<strong>2〜8で晴れ</strong>、<strong>9〜10でくもり</strong>だよ',
+    },
+    {
+      type: 'image',
+      src: '/images/chat/sky.webp',
+      alt: '雲がない空、青空と雲が混ざる空、雲が覆う空の模式例',
+      caption: '雨や雪が降っていないときの例。左から快晴・晴れ・くもり。',
     },
     {
       type: 'message',
@@ -97,7 +103,7 @@ export const weatherObservationChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '雲量が7のとき、天気は何か。',
+      question: '雨や雪などが降っておらず、雲量が7のとき、天気は何か。',
       options: [
         { letter: 'A', text: '快晴', correct: false },
         { letter: 'B', text: '雨', correct: false },

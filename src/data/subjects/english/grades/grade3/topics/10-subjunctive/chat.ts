@@ -94,14 +94,28 @@ export const subjunctiveChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '「もし私があなただったら、もっと一生懸命勉強するのに。」を英語にすると？',
+      question:
+        '「もし私があなただったら、もっと一生懸命勉強するのに。」を英語にすると？',
       options: [
-        { letter: 'A', text: 'If I am you, I will study harder.', correct: false },
-        { letter: 'B', text: 'If I were you, I would study harder.', correct: true },
-        { letter: 'C', text: 'If I was you, I would study harder.', correct: false },
+        {
+          letter: 'A',
+          text: 'If I am you, I will study harder.',
+          correct: false,
+        },
+        {
+          letter: 'B',
+          text: 'If I were you, I would study harder.',
+          correct: true,
+        },
+        {
+          letter: 'C',
+          text: 'If I was you, I would study harder.',
+          correct: false,
+        },
         { letter: 'D', text: 'If I were you, I study harder.', correct: false },
       ],
-      explanation: '<ruby>仮定法<rt>かていほう</rt></ruby>ではbe<ruby>動詞<rt>どうし</rt></ruby>は<ruby>全部<rt>ぜんぶ</rt></ruby> <strong>were</strong>。「〜するのに」は <strong>would + <ruby>動詞<rt>どうし</rt></ruby></strong> だよ。',
+      explanation:
+        '<ruby>仮定法<rt>かていほう</rt></ruby>ではbe<ruby>動詞<rt>どうし</rt></ruby>は<ruby>全部<rt>ぜんぶ</rt></ruby> <strong>were</strong>。「〜するのに」は <strong>would + <ruby>動詞<rt>どうし</rt></ruby></strong> だよ。',
     },
     // ===== セクション2: I wish 〜 =====
     {
@@ -162,7 +176,8 @@ export const subjunctiveChat: HistoryChat = {
         { letter: 'C', text: 'I wish I will fly.', correct: false },
         { letter: 'D', text: 'I wish I flying.', correct: false },
       ],
-      explanation: 'I wish のうしろは<ruby>過去<rt>かこ</rt></ruby>の形にするよ。can → <strong>could</strong> だね。I wish I could fly. が<ruby>正<rt>ただ</rt></ruby>しいよ。',
+      explanation:
+        'I wish のうしろは<ruby>過去<rt>かこ</rt></ruby>の形にするよ。can → <strong>could</strong> だね。I wish I could fly. が<ruby>正<rt>ただ</rt></ruby>しいよ。',
     },
     // ===== セクション3: If + 一般動詞の過去形 =====
     {
@@ -222,14 +237,16 @@ export const subjunctiveChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '「もしハワイに住んでいたら、毎日サーフィンするのに。」If I (　) in Hawaii, I would surf every day. の (　) に入るのは？',
+      question:
+        '「もしハワイに住んでいたら、毎日サーフィンするのに。」If I (　) in Hawaii, I would surf every day. の (　) に入るのは？',
       options: [
         { letter: 'A', text: 'live', correct: false },
         { letter: 'B', text: 'lives', correct: false },
         { letter: 'C', text: 'living', correct: false },
         { letter: 'D', text: 'lived', correct: true },
       ],
-      explanation: '<ruby>仮定法<rt>かていほう</rt></ruby>では<ruby>一般動詞<rt>いっぱんどうし</rt></ruby>も<ruby>過去形<rt>かこけい</rt></ruby>にするよ。live → <strong>lived</strong> だね。',
+      explanation:
+        '<ruby>仮定法<rt>かていほう</rt></ruby>では<ruby>一般動詞<rt>いっぱんどうし</rt></ruby>も<ruby>過去形<rt>かこけい</rt></ruby>にするよ。live → <strong>lived</strong> だね。',
     },
     // ===== セクション4: 現実の文との比較 =====
     {
@@ -245,11 +262,8 @@ export const subjunctiveChat: HistoryChat = {
       side: 'left',
       characterId: 'teacher',
       expression: 'explaining',
-      text: '<ruby>現実<rt>げんじつ</rt></ruby>の<ruby>文<rt>ぶん</rt></ruby>と<ruby>仮定法<rt>かていほう</rt></ruby>の<ruby>文<rt>ぶん</rt></ruby>を<ruby>比<rt>くら</rt></ruby>べてみよう！<br/><br/>🔴 <ruby>現実<rt>げんじつ</rt></ruby>: <strong>I\'m not good at math.</strong><br/>（<ruby>数学<rt>すうがく</rt></ruby>が<ruby>得意<rt>とくい</rt></ruby>じゃない。）<br/><br/>🔵 <ruby>仮定法<rt>かていほう</rt></ruby>: <strong>I wish I were good at math.</strong><br/>（<ruby>数学<rt>すうがく</rt></ruby>が<ruby>得意<rt>とくい</rt></ruby>だったらいいのに。）<br/><br/>ポイントは2つ！<br/>① <ruby>否定<rt>ひてい</rt></ruby>を<strong><ruby>外<rt>はず</rt></ruby>す</strong><br/>② am → <strong>were</strong> にする',
-      speakable: [
-        'I\'m not good at math.',
-        'I wish I were good at math.',
-      ],
+      text: "<ruby>現実<rt>げんじつ</rt></ruby>の<ruby>文<rt>ぶん</rt></ruby>と<ruby>仮定法<rt>かていほう</rt></ruby>の<ruby>文<rt>ぶん</rt></ruby>を<ruby>比<rt>くら</rt></ruby>べてみよう！<br/><br/>🔴 <ruby>現実<rt>げんじつ</rt></ruby>: <strong>I'm not good at math.</strong><br/>（<ruby>数学<rt>すうがく</rt></ruby>が<ruby>得意<rt>とくい</rt></ruby>じゃない。）<br/><br/>🔵 <ruby>仮定法<rt>かていほう</rt></ruby>: <strong>I wish I were good at math.</strong><br/>（<ruby>数学<rt>すうがく</rt></ruby>が<ruby>得意<rt>とくい</rt></ruby>だったらいいのに。）<br/><br/>ポイントは2つ！<br/>① <ruby>否定<rt>ひてい</rt></ruby>を<strong><ruby>外<rt>はず</rt></ruby>す</strong><br/>② am → <strong>were</strong> にする",
+      speakable: ["I'm not good at math.", 'I wish I were good at math.'],
     },
     {
       type: 'message',
@@ -263,27 +277,24 @@ export const subjunctiveChat: HistoryChat = {
       side: 'left',
       characterId: 'teacher',
       expression: 'happy',
-      text: 'そう！もっと<ruby>例<rt>れい</rt></ruby>を見よう。<br/><br/>🔴 <ruby>現実<rt>げんじつ</rt></ruby>: <strong>We can\'t help you.</strong><br/>（あなたを<ruby>助<rt>たす</rt></ruby>けられない。）<br/><br/>🔵 <ruby>仮定法<rt>かていほう</rt></ruby>: <strong>I wish we could help you.</strong><br/>（<ruby>助<rt>たす</rt></ruby>けられたらいいのに。）<br/><br/><ruby>否定<rt>ひてい</rt></ruby>を<ruby>外<rt>はず</rt></ruby>して、can\'t → <strong>could</strong> にしているよ。',
-      speakable: [
-        'We can\'t help you.',
-        'I wish we could help you.',
-      ],
+      text: "そう！もっと<ruby>例<rt>れい</rt></ruby>を見よう。<br/><br/>🔴 <ruby>現実<rt>げんじつ</rt></ruby>: <strong>We can't help you.</strong><br/>（あなたを<ruby>助<rt>たす</rt></ruby>けられない。）<br/><br/>🔵 <ruby>仮定法<rt>かていほう</rt></ruby>: <strong>I wish we could help you.</strong><br/>（<ruby>助<rt>たす</rt></ruby>けられたらいいのに。）<br/><br/><ruby>否定<rt>ひてい</rt></ruby>を<ruby>外<rt>はず</rt></ruby>して、can't → <strong>could</strong> にしているよ。",
+      speakable: ["We can't help you.", 'I wish we could help you.'],
     },
     {
       type: 'message',
       side: 'right',
       characterId: 'student',
       expression: 'thinking',
-      text: 'can\'t → could にして<ruby>否定<rt>ひてい</rt></ruby>を<ruby>外<rt>はず</rt></ruby>す…。じゃあ don\'t have のときは？',
+      text: "can't → could にして<ruby>否定<rt>ひてい</rt></ruby>を<ruby>外<rt>はず</rt></ruby>す…。じゃあ don't have のときは？",
     },
     {
       type: 'message',
       side: 'left',
       characterId: 'teacher',
       expression: 'explaining',
-      text: 'いい<ruby>質問<rt>しつもん</rt></ruby>！<br/><br/>🔴 <ruby>現実<rt>げんじつ</rt></ruby>: <strong>I don\'t know her phone number.</strong><br/>（<ruby>彼女<rt>かのじょ</rt></ruby>の<ruby>電話番号<rt>でんわばんごう</rt></ruby>を<ruby>知<rt>し</rt></ruby>らない。）<br/><br/>🔵 <ruby>仮定法<rt>かていほう</rt></ruby>: <strong>I wish I knew her phone number.</strong><br/>（<ruby>知<rt>し</rt></ruby>っていたらいいのに。）<br/><br/>don\'t know → <strong>knew</strong>。<ruby>否定<rt>ひてい</rt></ruby>を<ruby>外<rt>はず</rt></ruby>して、<ruby>動詞<rt>どうし</rt></ruby>を<ruby>過去形<rt>かこけい</rt></ruby>にするよ！',
+      text: "いい<ruby>質問<rt>しつもん</rt></ruby>！<br/><br/>🔴 <ruby>現実<rt>げんじつ</rt></ruby>: <strong>I don't know her phone number.</strong><br/>（<ruby>彼女<rt>かのじょ</rt></ruby>の<ruby>電話番号<rt>でんわばんごう</rt></ruby>を<ruby>知<rt>し</rt></ruby>らない。）<br/><br/>🔵 <ruby>仮定法<rt>かていほう</rt></ruby>: <strong>I wish I knew her phone number.</strong><br/>（<ruby>知<rt>し</rt></ruby>っていたらいいのに。）<br/><br/>don't know → <strong>knew</strong>。<ruby>否定<rt>ひてい</rt></ruby>を<ruby>外<rt>はず</rt></ruby>して、<ruby>動詞<rt>どうし</rt></ruby>を<ruby>過去形<rt>かこけい</rt></ruby>にするよ！",
       speakable: [
-        'I don\'t know her phone number.',
+        "I don't know her phone number.",
         'I wish I knew her phone number.',
       ],
     },
@@ -299,22 +310,33 @@ export const subjunctiveChat: HistoryChat = {
       side: 'left',
       characterId: 'teacher',
       expression: 'encouraging',
-      text: 'まとめると、<ruby>変換<rt>へんかん</rt></ruby>のルールはこうだよ！<br/><br/>📝 <ruby>現実<rt>げんじつ</rt></ruby> → <ruby>仮定法<rt>かていほう</rt></ruby>のルール：<br/>① <strong><ruby>否定<rt>ひてい</rt></ruby>を<ruby>外<rt>はず</rt></ruby>す</strong>（not を取る）<br/>② <strong><ruby>動詞<rt>どうし</rt></ruby>を<ruby>過去形<rt>かこけい</rt></ruby>にする</strong><br/><br/>・am not → <strong>were</strong><br/>・can\'t → <strong>could</strong><br/>・don\'t have → <strong>had</strong><br/>・don\'t know → <strong>knew</strong><br/>・don\'t live → <strong>lived</strong><br/><br/>テストでよく出るからしっかり<ruby>覚<rt>おぼ</rt></ruby>えよう！',
+      text: "まとめると、<ruby>変換<rt>へんかん</rt></ruby>のルールはこうだよ！<br/><br/>📝 <ruby>現実<rt>げんじつ</rt></ruby> → <ruby>仮定法<rt>かていほう</rt></ruby>のルール：<br/>① <strong><ruby>否定<rt>ひてい</rt></ruby>を<ruby>外<rt>はず</rt></ruby>す</strong>（not を取る）<br/>② <strong><ruby>動詞<rt>どうし</rt></ruby>を<ruby>過去形<rt>かこけい</rt></ruby>にする</strong><br/><br/>・am not → <strong>were</strong><br/>・can't → <strong>could</strong><br/>・don't have → <strong>had</strong><br/>・don't know → <strong>knew</strong><br/>・don't live → <strong>lived</strong><br/><br/>テストでよく出るからしっかり<ruby>覚<rt>おぼ</rt></ruby>えよう！",
     },
     {
       type: 'summary-point',
-      text: '<ruby>現実<rt>げんじつ</rt></ruby>→<ruby>仮定法<rt>かていほう</rt></ruby>の<ruby>変換<rt>へんかん</rt></ruby>: ① <ruby>否定<rt>ひてい</rt></ruby>を<ruby>外<rt>はず</rt></ruby>す ② <ruby>動詞<rt>どうし</rt></ruby>を<ruby>過去形<rt>かこけい</rt></ruby>にする（am not→were, can\'t→could, don\'t have→had）',
+      text: "<ruby>現実<rt>げんじつ</rt></ruby>→<ruby>仮定法<rt>かていほう</rt></ruby>の<ruby>変換<rt>へんかん</rt></ruby>: ① <ruby>否定<rt>ひてい</rt></ruby>を<ruby>外<rt>はず</rt></ruby>す ② <ruby>動詞<rt>どうし</rt></ruby>を<ruby>過去形<rt>かこけい</rt></ruby>にする（am not→were, can't→could, don't have→had）",
     },
     {
       type: 'quiz',
-      question: '現実の文「I\'m not good at math.」を I wish を使って仮定法にすると？',
+      question:
+        "現実の文「I'm not good at math.」を I wish を使って仮定法にすると？",
       options: [
         { letter: 'A', text: 'I wish I am good at math.', correct: false },
         { letter: 'B', text: 'I wish I was good at math.', correct: false },
         { letter: 'C', text: 'I wish I were good at math.', correct: true },
-        { letter: 'D', text: 'I wish I weren\'t good at math.', correct: false },
+        { letter: 'D', text: "I wish I weren't good at math.", correct: false },
       ],
-      explanation: 'am not → <strong>were</strong> にして<ruby>否定<rt>ひてい</rt></ruby>を<ruby>外<rt>はず</rt></ruby>す。<ruby>仮定法<rt>かていほう</rt></ruby>では be<ruby>動詞<rt>どうし</rt></ruby>は<ruby>全部<rt>ぜんぶ</rt></ruby> were だよ。',
+      explanation:
+        'am not → <strong>were</strong> にして<ruby>否定<rt>ひてい</rt></ruby>を<ruby>外<rt>はず</rt></ruby>す。<ruby>仮定法<rt>かていほう</rt></ruby>では be<ruby>動詞<rt>どうし</rt></ruby>は<ruby>全部<rt>ぜんぶ</rt></ruby> were だよ。',
+    },
+    {
+      type: 'comparison',
+      title: '現実と想像を比べよう',
+      rows: [
+        ['現実', 'I do not have a bike.'],
+        ['仮定', 'If I had a bike, I could ride to school.'],
+        ['願望', 'I wish I had a bike.'],
+      ],
     },
     {
       type: 'end',

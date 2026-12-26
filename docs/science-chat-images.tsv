@@ -1,0 +1,258 @@
+﻿単元	位置	表示	図の内容	ファイル	由来	関連ワーク（OCR推定、原図の出典ではない）
+sci1-observation	6	同時	葉のスケッチの例	/images/chat/leaf-sketch.webp	チャット用生成図	science/grade1/1年理科ワーク1章 (1).pdf#1
+sci1-observation	14	同時	ルーペを目に近づけて、左は葉を、右は顔を前後に動かす	/images/chat/loupe.webp	チャット用生成図	science/grade1/必修テキスト生物.pdf#1
+sci1-observation	16	同時	双眼実体顕微鏡と光学顕微鏡	/images/chat/microscopes.webp	チャット用生成図	science/grade1/必修テキスト生物.pdf#1
+sci1-observation	24	同時	植物の分類図	/images/chat/whole-plant-tree.webp	ai-tutor2 生成済み素材	science/grade1/必修テキスト生物.pdf#3
+sci1-microscope-detail	4	同時	水滴の端にカバーガラスを当て、ピンセットで支える様子	/images/chat/slide.webp	チャット用生成図	science/grade1/1年理科ワーク1章 (1).pdf#2
+sci1-microscope-detail	16	同時	低倍率と高倍率	/images/chat/sci1-microscope-detail-section-2-guide.webp	ai-tutor2 生成済み素材	science/grade1/1年理科ワーク1章 (1).pdf#2
+sci1-microscope-detail	28	同時	双眼実体顕微鏡と光学顕微鏡	/images/chat/microscopes.webp	チャット用生成図	science/grade1/新ワーク生物.pdf#1
+sci1-flower-seed	2	同時	花のつくり	/images/science/grade1/biology/flower-structure.png	既存教材図（出典は要確認）	science/grade1/1年理科ワーク1章 (1).pdf#5
+sci1-flower-seed	5	同時	花と果実	/images/chat/ovary-seed.webp	ai-tutor2 生成済み素材	science/grade1/1年理科ワーク1章 (1).pdf#5
+sci1-flower-seed	7	同時	離弁花と合弁花	/images/chat/petal-forms.webp	ai-tutor2 生成済み素材	science/grade1/1年理科ワーク1章 (1).pdf#5
+sci1-flower-seed	12	同時	マツの花のつくり	/images/science/grade1/biology/pine-cone-structure.png	既存教材図（出典は要確認）	science/grade1/1年理科ワーク1章 (1).pdf#6
+sci1-flower-seed	15	同時	胚珠のつき方	/images/chat/seed-cover.webp	ai-tutor2 生成済み素材	science/grade1/1年理科ワーク1章 (1).pdf#6
+sci1-flower-seed	17	同時	植物の分類	/images/science/grade1/biology/plant-classification-tree.svg	既存教材図（出典は要確認）	science/grade1/1年理科ワーク1章 (1).pdf#6
+sci1-flower-seed	26	同時	シダ植物の全体像と胞子のう	/images/science/grade1/biology/fern-spore.png	既存教材図（出典は要確認）	science/grade1/必修テキスト生物.pdf#13
+sci1-flower-seed	29	同時	コケ植物の構造	/images/science/grade1/biology/moss-structure.png	既存教材図（出典は要確認）	science/grade1/必修テキスト生物.pdf#13
+sci1-flower-seed	38	同時	マツの雄花と雌花のりん片	/images/chat/pine-scales.webp	ai-tutor2 生成済み素材	science/grade1/1年理科ワーク1章 (1).pdf#6
+sci1-plant-groups	2	同時	インゲンマメの子葉は2枚、トウモロコシの子葉は1枚	/images/chat/cotyledons.webp	チャット用生成図	science/grade1/必修テキスト生物.pdf#9
+sci1-plant-groups	5	同時	左は網状脈と主根・側根、右は平行脈とひげ根をもつ植物	/images/chat/plants.webp	チャット用生成図	science/grade1/必修テキスト生物.pdf#9
+sci1-plant-groups	15	同時	シダ植物の地下茎	/images/chat/sci1-plant-groups-section-2-guide.webp	ai-tutor2 生成済み素材	science/grade1/必修テキスト生物.pdf#13
+sci1-plant-groups	22	同時	コケ植物の仮根	/images/chat/sci1-plant-groups-section-3-guide.webp	ai-tutor2 生成済み素材	science/grade1/必修テキスト生物.pdf#13
+sci1-plant-groups	31	同時	植物の分類	/images/chat/whole-plant-tree.webp	ai-tutor2 生成済み素材	science/grade1/必修テキスト生物.pdf#15
+sci1-vertebrates	2	同時	脊椎動物の背骨	/images/chat/vertebrate-backbones.webp	ai-tutor2 生成済み素材	science/grade1/新ワーク生物.pdf#21
+sci1-vertebrates	4	同時	脊椎動物の5グループの例	/images/chat/vertebrates.webp	チャット用生成図	science/grade1/新ワーク生物.pdf#21
+sci1-vertebrates	12	同時	脊椎動物の体表の比較	/images/chat/sci1-vertebrates-detail-1-guide.webp	ai-tutor2 生成済み素材	science/grade1/必修テキスト生物.pdf#19
+sci1-vertebrates	22	同時	気温と体温の関係の例	/images/chat/vertebrate-body-temperature.webp	ai-tutor2 生成済み素材	science/grade1/新ワーク生物.pdf#21
+sci1-vertebrates	25	同時	卵生と胎生の例	/images/chat/vertebrate-egg-live-birth.webp	ai-tutor2 生成済み素材	science/grade1/新ワーク生物.pdf#21
+sci1-vertebrates	32	同時	カエルとニワトリの卵	/images/chat/egg-shells.webp	チャット用生成図	science/grade1/必修テキスト生物.pdf#19
+sci1-invertebrates	2	同時	節足動物と軟体動物の例	/images/chat/invertebrates.webp	チャット用生成図	science/grade1/新ワーク生物.pdf#21
+sci1-invertebrates	14	同時	甲殻類のカニ	/images/chat/crab-body.webp	チャット用生成図	science/grade1/1年理科ワーク1章 (1).pdf#20
+sci1-invertebrates	27	同時	無脊椎動物の多様性	/images/science/grade1/biology/invertebrate-diversity.png	既存教材図（出典は要確認）	science/grade1/1年理科ワーク1章 (1).pdf#20
+sci1-invertebrates	34	同時	無脊椎動物の分類	/images/science/grade1/biology/invertebrate-groups.svg	既存教材図（出典は要確認）	science/grade1/新ワーク生物.pdf#21
+sci1-substance-properties	2	同時	物体と物質	/images/chat/sci1-substance-properties-section-1-guide.webp	ai-tutor2 生成済み素材	science/grade1/1年理科ワーク2章 (1).pdf#1
+sci1-substance-properties	9	同時	金属の4つの性質	/images/science/grade1/chemistry/metal-properties.svg	既存教材図（出典は要確認）	science/grade1/新ワーク化学.pdf#1
+sci1-substance-properties	20	同時	ガスバーナーの炎の調節	/images/science/grade1/chemistry/gas-burner-flame.png	既存教材図（出典は要確認）	science/grade1/新ワーク化学.pdf#3
+sci1-substance-properties	27	同時	電子てんびんの使い方	/images/chat/electronic-balance.webp	ai-tutor2 生成済み素材	science/grade1/1年理科ワーク2章 (1).pdf#5
+sci1-substance-properties	29	同時	メスシリンダーの目盛り	/images/chat/cylinder-meniscus.webp	ai-tutor2 生成済み素材	science/grade1/1年理科ワーク2章 (1).pdf#5
+sci1-substance-properties	35	同時	似た外見の白い粉末	/images/chat/white-powders-abc.webp	ai-tutor2 生成済み素材	science/grade1/1年理科ワーク2章 (1).pdf#6
+sci1-gas-properties	2	同時	酸素の発生方法	/images/science/grade1/chemistry/oxygen-generation.svg	既存教材図（出典は要確認）	science/grade1/1年理科ワーク2章 (1).pdf#11
+sci1-gas-properties	5	同時	二酸化炭素の発生方法	/images/science/grade1/chemistry/carbon-dioxide-generation.svg	既存教材図（出典は要確認）	science/grade1/1年理科ワーク2章 (1).pdf#11
+sci1-gas-properties	8	同時	水素とアンモニアの発生方法	/images/science/grade1/chemistry/hydrogen-ammonia-generation.svg	既存教材図（出典は要確認）	science/grade1/1年理科ワーク2章 (1).pdf#11
+sci1-gas-properties	14	同時	水上置換法	/images/science/grade1/chemistry/water-displacement.svg	既存教材図（出典は要確認）	science/grade1/必修テキスト化学.pdf#9
+sci1-gas-properties	17	同時	上方置換法	/images/science/grade1/chemistry/upward-displacement.svg	既存教材図（出典は要確認）	science/grade1/必修テキスト化学.pdf#9
+sci1-gas-properties	19	同時	下方置換法	/images/science/grade1/chemistry/downward-displacement.svg	既存教材図（出典は要確認）	science/grade1/必修テキスト化学.pdf#9
+sci1-gas-properties	26	同時	アンモニアの噴水	/images/chat/ammonia-red-fountain.webp	ai-tutor2 生成済み素材	science/grade1/1年理科ワーク2章 (1).pdf#12
+sci1-gas-properties	38	同時	ＢＴＢ溶液の色	/images/chat/btb-colors.webp	チャット用生成図	science/grade1/必修テキスト化学.pdf#9
+sci1-solution-properties	2	同時	食塩が水に溶ける様子	/images/chat/sci1-solution-properties-section-1-guide.webp	ai-tutor2 生成済み素材	science/grade1/必修テキスト化学.pdf#15
+sci1-solution-properties	15	同時	ろ過の操作	/images/chat/filtration-method.webp	ai-tutor2 生成済み素材	science/grade1/1年理科ワーク2章 (1).pdf#19
+sci1-solution-properties	22	同時	食塩水の濃度	/images/chat/mass-percent.webp	作図・比較表	science/grade1/新ワーク化学.pdf#22
+sci1-solution-properties	29	同時	冷やして結晶を取り出す	/images/chat/crystals-after-cooling.webp	ai-tutor2 生成済み素材	science/grade1/新ワーク化学.pdf#21
+sci1-solution-properties	31	同時	結晶の形の比較	/images/science/grade1/chemistry/crystal-shapes.png	既存教材図（出典は要確認）	science/grade1/新ワーク化学.pdf#21
+sci1-solution-properties	33	単独	溶解度曲線	/images/science/grade1/chemistry/solubility-curve.svg	既存教材図（出典は要確認）	science/grade1/新ワーク化学.pdf#21
+sci1-state-change	2	同時	氷・水・水蒸気	/images/chat/water-states.webp	ai-tutor2 生成済み素材	science/grade1/必修テキスト化学.pdf#23
+sci1-state-change	4	同時	物質の三態変化	/images/science/grade1/chemistry/state-change.svg	既存教材図（出典は要確認）	science/grade1/必修テキスト化学.pdf#23
+sci1-state-change	10	同時	水が凍るときの変化	/images/chat/freezing-water.webp	ai-tutor2 生成済み素材	science/grade1/1年理科ワーク2章 (1).pdf#30
+sci1-state-change	20	同時	蒸留の実験装置	/images/science/grade1/chemistry/distillation-apparatus.png	既存教材図（出典は要確認）	science/grade1/攻略本化学.pdf#14
+sci1-state-change	28	同時	液体のロウと固体のロウ	/images/chat/wax.webp	チャット用生成図	science/grade1/1年理科ワーク2章 (1).pdf#30
+sci1-state-change	35	同時	氷を加熱したときの温度変化	/images/chat/ice-heating-curve.webp	ai-tutor2 生成済み素材	science/grade1/新ワーク化学.pdf#31
+sci1-light	8	同時	反射の法則	/images/science/grade1/physics/light-reflection.svg	既存教材図（出典は要確認）	science/grade1/1年理科ワーク3章 (1).pdf#1
+sci1-light	18	同時	光ファイバーの全反射	/images/science/grade1/physics/light-fiber.png	既存教材図（出典は要確認）	science/grade1/新ワーク化学.pdf#41
+sci1-light	20	単独	光の屈折	/images/science/grade1/physics/light-refraction-new.svg	既存教材図（出典は要確認）	science/grade1/新ワーク化学.pdf#41
+sci1-light	24	同時	鏡に映る立方体	/images/chat/plane-mirror-block.webp	ai-tutor2 生成済み素材	science/grade1/新ワーク化学.pdf#41
+sci1-light	33	同時	凸レンズとスクリーン	/images/chat/lens-bench.webp	ai-tutor2 生成済み素材	science/grade1/必修テキスト物理.pdf#7
+sci1-light	36	同時	凸レンズと像	/images/science/grade1/physics/convex-lens.svg	既存教材図（出典は要確認）	science/grade1/必修テキスト物理.pdf#7
+sci1-sound	2	同時	振動する音さを水面に触れさせたところ	/images/chat/tuning-fork.webp	チャット用生成図	science/grade1/1年理科ワーク3章 (1).pdf#16
+sci1-sound	10	同時	空気を抜く実験	/images/chat/vacuum-buzzer.webp	ai-tutor2 生成済み素材	science/grade1/1年理科ワーク3章 (1).pdf#16
+sci1-sound	15	同時	音の大きさと振幅	/images/science/grade1/physics/sound-amplitude.svg	既存教材図（出典は要確認）	science/grade1/1年理科ワーク3章 (1).pdf#17
+sci1-sound	18	同時	音の高さと振動数	/images/science/grade1/physics/sound-frequency.svg	既存教材図（出典は要確認）	science/grade1/1年理科ワーク3章 (1).pdf#17
+sci1-sound	28	同時	弦の長さ・太さ・張り方	/images/chat/sci1-sound-section-3-guide.webp	ai-tutor2 生成済み素材	science/grade1/必修テキスト物理.pdf#15
+sci1-sound	36	同時	音の往復	/images/chat/sound-echo-path.webp	ai-tutor2 生成済み素材	science/grade1/新ワーク物理.pdf#20
+sci1-force	2	同時	力の３つのはたらき	/images/chat/sci1-force-section-1-guide.webp	ai-tutor2 生成済み素材	science/grade1/1年理科ワーク3章 (1).pdf#22
+sci1-force	17	同時	フックの法則	/images/science/grade1/physics/hookes-law.svg	既存教材図（出典は要確認）	science/grade1/必修テキスト物理.pdf#19
+sci1-force	23	同時	力の矢印の3要素	/images/science/grade1/physics/force-representation.svg	既存教材図（出典は要確認）	science/grade1/必修テキスト物理.pdf#21
+sci1-force	28	同時	2力のつり合いの条件	/images/science/grade1/physics/force-balance.svg	既存教材図（出典は要確認）	science/grade1/必修テキスト物理.pdf#21
+sci1-volcano	4	同時	火山の形とマグマの粘り気	/images/chat/volcano-shapes.webp	チャット用生成図	science/grade1/新ワーク地学.pdf#1
+sci1-volcano	11	同時	軽石の表面	/images/chat/volcanic-pumice-specimen.webp	ai-tutor2 生成済み素材	science/grade1/1年理科ワーク4章 (1).pdf#2
+sci1-volcano	13	同時	火山噴出物	/images/science/grade1/earth/volcanic-products.jpeg	既存教材図（出典は要確認）	science/grade1/1年理科ワーク4章 (1).pdf#2
+sci1-volcano	18	同時	火成岩ができる場所	/images/chat/igneous-cooling-section.webp	ai-tutor2 生成済み素材	science/grade1/新ワーク地学.pdf#1
+sci1-volcano	20	同時	斑状組織と等粒状組織	/images/chat/igneous-textures.webp	ai-tutor2 生成済み素材	science/grade1/新ワーク地学.pdf#1
+sci1-volcano	22	同時	火成岩の組織の比較	/images/science/grade1/earth/rock-texture.png	既存教材図（出典は要確認）	science/grade1/新ワーク地学.pdf#1
+sci1-earthquake	2	同時	地震計のしくみ	/images/chat/seismograph-mechanism.webp	ai-tutor2 生成済み素材	science/grade1/新ワーク地学.pdf#6
+sci1-earthquake	4	同時	P波とS波の伝わり方	/images/science/grade1/earth/seismic-waves.svg	既存教材図（出典は要確認）	science/grade1/新ワーク地学.pdf#6
+sci1-earthquake	15	同時	プレートの沈み込みと地震	/images/science/grade1/earth/plate-boundary.png	既存教材図（出典は要確認）	science/grade1/1年理科ワーク4章 (1).pdf#15
+sci1-earthquake	22	同時	液状化の被害	/images/chat/liquefaction.webp	チャット用生成図	science/grade1/1年理科ワーク4章 (1).pdf#16
+sci1-strata	2	同時	地層が地表に出ている露頭	/images/chat/strata-outcrop.webp	ai-tutor2 生成済み素材	science/grade1/1年理科ワーク4章 (1).pdf#22
+sci1-strata	4	同時	地層のでき方	/images/science/grade1/earth/strata-formation.svg	既存教材図（出典は要確認）	science/grade1/1年理科ワーク4章 (1).pdf#22
+sci1-strata	14	同時	三葉虫・アンモナイト・フズリナの模式図	/images/chat/fossils.webp	チャット用生成図	science/grade1/新ワーク地学.pdf#13
+sci1-strata	16	同時	示準化石と示相化石	/images/science/grade1/earth/fossil-examples.png	既存教材図（出典は要確認）	science/grade1/新ワーク地学.pdf#13
+sci1-strata	18	単独	堆積岩の粒の比較	/images/science/grade1/earth/sedimentary-rocks.png	既存教材図（出典は要確認）	science/grade1/新ワーク地学.pdf#13
+sci1-strata	23	同時	海底の隆起	/images/chat/uplift.webp	ai-tutor2 生成済み素材	science/grade1/新ワーク地学.pdf#15
+sci1-strata	25	同時	しゅう曲と断層	/images/chat/fold-fault.webp	ai-tutor2 生成済み素材	science/grade1/新ワーク地学.pdf#15
+sci2-matter-composition	4	同時	炭酸水素ナトリウムの熱分解	/images/science/grade2/chemical-change/thermal-decomposition.svg	既存教材図（出典は要確認）	science/grade2/必修テキスト化学.pdf#1
+sci2-matter-composition	7	同時	塩化コバルト紙の色変化	/images/science/grade2/chemical-change/cobalt-paper-test.png	既存教材図（出典は要確認）	science/grade2/必修テキスト化学.pdf#1
+sci2-matter-composition	11	同時	水の電気分解	/images/science/grade2/chemical-change/water-electrolysis.svg	既存教材図（出典は要確認）	science/grade2/必修テキスト化学.pdf#1
+sci2-matter-composition	20	同時	おもな元素と元素記号	/images/science/grade2/chemical-change/periodic-table-basic.svg	既存教材図（出典は要確認）	science/grade2/2年理科ワーク1章 (1).pdf#7
+sci2-matter-composition	30	同時	分子をつくらない物質	/images/chat/sci2-nonmolecular-lattices.webp	ai-tutor2 生成済み素材	science/grade2/必修テキスト化学.pdf#3
+sci2-chemical-combination	2	同時	鉄と硫黄の化合	/images/science/grade2/chemical-change/iron-sulfur-reaction.svg	既存教材図（出典は要確認）	science/grade2/新ワーク化学.pdf#9
+sci2-chemical-combination	13	同時	化学反応式の書き方	/images/science/grade2/chemical-change/chemical-equation.svg	既存教材図（出典は要確認）	science/grade2/完全攻略化学.pdf#13
+sci2-oxidation-reduction	4	同時	スチールウールの燃焼実験	/images/science/grade2/chemical-change/steel-wool-burn.png	既存教材図（出典は要確認）	science/grade2/新ワーク化学.pdf#17
+sci2-oxidation-reduction	14	同時	黒い酸化銅	/images/chat/mass-copper-4.webp	ai-tutor2 生成済み素材	science/grade2/新ワーク化学.pdf#17
+sci2-oxidation-reduction	24	同時	酸化銅の炭素による還元	/images/science/grade2/chemical-change/copper-oxide-reduction.svg	既存教材図（出典は要確認）	science/grade2/2年理科ワーク1章 (1).pdf#21
+sci2-oxidation-reduction	26	単独	酸化銅の還元実験	/images/science/grade2/chemical-change/copper-oxide-reduction.png	既存教材図（出典は要確認）	science/grade2/2年理科ワーク1章 (1).pdf#21
+sci2-oxidation-reduction	28	同時	酸化と還元	/images/science/grade2/chemical-change/oxidation-concept.svg	既存教材図（出典は要確認）	science/grade2/2年理科ワーク1章 (1).pdf#21
+sci2-oxidation-reduction	38	同時	酸化銅の還元	/images/chat/sci2-oxidation-reduction-section-2-guide.webp	ai-tutor2 生成済み素材	science/grade2/2年理科ワーク1章 (1).pdf#21
+sci2-mass-conservation	4	同時	質量保存の法則	/images/science/grade2/chemical-change/mass-conservation.svg	既存教材図（出典は要確認）	science/grade2/2年理科ワーク1章 (1).pdf#25
+sci2-mass-conservation	13	同時	金属と酸素の質量比のグラフ	/images/science/grade2/chemical-change/mass-ratio-graph.svg	既存教材図（出典は要確認）	science/grade2/2年理科ワーク1章 (1).pdf#26
+sci2-chemical-energy	6	同時	発熱反応と吸熱反応の実験	/images/science/grade2/chemical-change/exo-endo-experiment.png	既存教材図（出典は要確認）	science/grade2/新ワーク化学.pdf#23
+sci2-chemical-energy	8	単独	発熱反応と吸熱反応	/images/science/grade2/chemical-change/exo-endo-thermic.svg	既存教材図（出典は要確認）	science/grade2/新ワーク化学.pdf#23
+sci2-chemical-energy	16	同時	使い捨てカイロ	/images/chat/sci2-chemical-energy-section-2-guide.webp	ai-tutor2 生成済み素材	science/grade2/新ワーク化学.pdf#23
+sci2-cells	5	同時	カバーガラスのかけ方	/images/chat/cover-glass-pivot.webp	ai-tutor2 生成済み素材	science/grade2/2年理科ワーク2章 (1).pdf#1
+sci2-cells	10	同時	植物細胞と動物細胞	/images/chat/sci2-plant-animal-cells.webp	ai-tutor2 生成済み素材	science/grade2/必修テキスト生物.pdf#1
+sci2-cells	13	同時	植物・動物細胞の顕微鏡像	/images/science/grade2/biology/cell-microscope.png	既存教材図（出典は要確認）	science/grade2/必修テキスト生物.pdf#1
+sci2-cells	15	単独	植物細胞と動物細胞の比較	/images/science/grade2/biology/cell-structure.svg	既存教材図（出典は要確認）	science/grade2/必修テキスト生物.pdf#1
+sci2-cells	25	同時	細胞から個体まで	/images/chat/sci2-body-levels.webp	ai-tutor2 生成済み素材	science/grade2/2年理科ワーク2章 (1).pdf#3
+sci2-cells	27	同時	単細胞生物の顕微鏡像	/images/science/grade2/biology/unicellular-organisms.png	既存教材図（出典は要確認）	science/grade2/2年理科ワーク2章 (1).pdf#3
+sci2-cells	33	同時	細胞の呼吸	/images/chat/respiration.webp	作図・比較表	science/grade2/2年理科ワーク2章 (1).pdf#3
+sci2-plant-photo	4	同時	光合成のしくみ	/images/science/grade2/biology/photosynthesis.svg	既存教材図（出典は要確認）	science/grade2/必修テキスト生物.pdf#3
+sci2-plant-photo	9	同時	脱色した葉とヨウ素液で染まった葉	/images/chat/leaf-iodine.webp	チャット用生成図	science/grade2/必修テキスト生物.pdf#3
+sci2-plant-photo	14	同時	気孔と孔辺細胞の模式図	/images/chat/stoma.webp	チャット用生成図	science/grade2/完全攻略生物.pdf#7
+sci2-plant-photo	18	同時	気孔と孔辺細胞の顕微鏡像	/images/science/grade2/biology/stomata-microscope.png	既存教材図（出典は要確認）	science/grade2/完全攻略生物.pdf#7
+sci2-plant-photo	26	同時	昼と夜の気体の出入り	/images/chat/leaf-day-night.webp	ai-tutor2 生成済み素材	science/grade2/新ワーク生物.pdf#11
+sci2-animal-body	4	同時	消化管のつくり	/images/science/grade2/biology/digestive-tract.svg	既存教材図（出典は要確認）	science/grade2/2年理科ワーク2章 (1).pdf#20
+sci2-animal-body	6	単独	消化酵素のはたらき	/images/science/grade2/biology/digestive-enzymes.svg	既存教材図（出典は要確認）	science/grade2/2年理科ワーク2章 (1).pdf#20
+sci2-animal-body	13	同時	小腸の柔毛	/images/chat/sci2-animal-body-section-2-guide.webp	ai-tutor2 生成済み素材	science/grade2/新ワーク生物.pdf#25
+sci2-animal-body	22	同時	ベネジクト液で糖を調べた結果	/images/chat/benedict.webp	チャット用生成図	science/grade2/2年理科ワーク2章 (1).pdf#20
+sci2-animal-body	27	同時	肺胞と毛細血管のガス交換	/images/science/grade2/biology/lung-alveoli.png	既存教材図（出典は要確認）	science/grade2/完全攻略生物.pdf#21
+sci2-animal-body	31	同時	肺循環	/images/science/grade2/biology/pulmonary-circulation.svg	既存教材図（出典は要確認）	science/grade2/完全攻略生物.pdf#21
+sci2-animal-body	33	単独	体循環	/images/science/grade2/biology/systemic-circulation.svg	既存教材図（出典は要確認）	science/grade2/完全攻略生物.pdf#21
+sci2-animal-body	38	同時	血液の成分	/images/chat/blood-parts.webp	チャット用生成図	science/grade2/完全攻略生物.pdf#21
+sci2-animal-body	46	同時	３種類の血管	/images/chat/vessels.webp	作図・比較表	science/grade2/完全攻略生物.pdf#21
+sci2-plant-transport	2	同時	根毛のつくり	/images/chat/root-hair-detail.webp	ai-tutor2 生成済み素材	science/grade2/新ワーク生物.pdf#13
+sci2-plant-transport	4	同時	維管束のつくり	/images/science/grade2/biology/vascular-bundle.svg	既存教材図（出典は要確認）	science/grade2/新ワーク生物.pdf#13
+sci2-plant-transport	13	同時	水草を入れたBTB溶液の色の違い	/images/chat/btb-elodea.webp	チャット用生成図	science/grade2/2年理科ワーク2章 (1).pdf#7
+sci2-plant-transport	18	同時	ワセリンを塗った葉の蒸散量	/images/chat/stoma-surfaces-2.webp	ai-tutor2 生成済み素材	science/grade2/必修テキスト生物.pdf#7
+sci2-sensory	4	同時	目と耳の構造	/images/science/grade2/biology/eye-ear-structure.png	既存教材図（出典は要確認）	science/grade2/2年理科ワーク2章 (1).pdf#30
+sci2-sensory	10	同時	目の断面	/images/chat/sci2-sensory-detail-8-guide.webp	ai-tutor2 生成済み素材	science/grade2/2年理科ワーク2章 (1).pdf#30
+sci2-sensory	17	同時	耳の断面	/images/chat/sci2-sensory-detail-9-guide.webp	ai-tutor2 生成済み素材	science/grade2/2年理科ワーク2章 (1).pdf#30
+sci2-sensory	19	同時	ライオンとウサギの目	/images/chat/animal-eyes.webp	チャット用生成図	science/grade2/2年理科ワーク2章 (1).pdf#30
+sci2-nerves	4	同時	意識して起こる反応の経路	/images/science/grade2/biology/conscious-response.svg	既存教材図（出典は要確認）	science/grade2/完全攻略生物.pdf#27
+sci2-nerves	12	同時	反射のしくみ	/images/science/grade2/biology/reflex-response.svg	既存教材図（出典は要確認）	science/grade2/新ワーク生物.pdf#35
+sci2-nerves	18	同時	腕の骨と筋肉	/images/chat/sci2-nerves-section-3-guide.webp	ai-tutor2 生成済み素材	science/grade2/完全攻略生物.pdf#34
+sci2-weather-observation	4	同時	雲がない空、青空と雲が混ざる空、雲が覆う空の模式例	/images/chat/sky.webp	チャット用生成図	science/grade2/完全攻略地学.pdf#1
+sci2-weather-observation	16	同時	力と圧力の関係	/images/chat/pressure-example.webp	作図・比較表	science/grade2/2年理科ワーク3章 (1).pdf#1
+sci2-pressure-atmosphere	2	同時	大気圧のはたらき	/images/chat/sci2-pressure-atmosphere-section-1-guide.webp	ai-tutor2 生成済み素材	science/grade2/新ワーク地学.pdf#1
+sci2-pressure-atmosphere	18	同時	気圧と風のしくみ	/images/science/grade2/weather/pressure-wind.svg	既存教材図（出典は要確認）	science/grade2/2年理科ワーク3章 (1).pdf#2
+sci2-pressure-atmosphere	25	同時	吹き流しと方位	/images/chat/sci2-pressure-atmosphere-section-3-guide.webp	ai-tutor2 生成済み素材	science/grade2/完全攻略地学.pdf#1
+sci2-isobars-wind	6	同時	天気図の実例	/images/science/grade2/weather/weather-map-example.png	既存教材図（出典は要確認）	science/grade2/必修テキスト地学.pdf#25
+sci2-isobars-wind	12	同時	高気圧の空気の流れ	/images/chat/sci2-isobars-wind-section-2-guide.webp	ai-tutor2 生成済み素材	science/grade2/完全攻略地学.pdf#13
+sci2-humidity-dewpoint	4	同時	飽和水蒸気量と湿度	/images/science/grade2/weather/humidity-curve.svg	既存教材図（出典は要確認）	science/grade2/2年理科ワーク3章 (1).pdf#8
+sci2-humidity-dewpoint	20	同時	金属製のコップと温度計	/images/chat/dew-metal.webp	チャット用生成図	science/grade2/2年理科ワーク3章 (1).pdf#8
+sci2-humidity-dewpoint	25	同時	晴れた日の気温と湿度の変化	/images/chat/humidity-day.webp	作図・比較表	science/grade2/完全攻略地学.pdf#26
+sci2-cloud-formation	6	同時	雲のでき方の実験	/images/science/grade2/weather/cloud-formation-experiment.png	既存教材図（出典は要確認）	science/grade2/完全攻略地学.pdf#7
+sci2-cloud-formation	14	同時	フラスコの中にできる雲	/images/chat/cloud-flask.webp	チャット用生成図	science/grade2/完全攻略地学.pdf#12
+sci2-fronts	2	同時	気団の模式図	/images/chat/sci2-fronts-section-1-guide.webp	ai-tutor2 生成済み素材	science/grade2/新ワーク地学.pdf#19
+sci2-fronts	14	同時	寒冷前線の断面	/images/science/grade2/weather/cold-front.svg	既存教材図（出典は要確認）	science/grade2/2年理科ワーク3章 (1).pdf#15
+sci2-fronts	16	同時	温暖前線の断面	/images/science/grade2/weather/warm-front.svg	既存教材図（出典は要確認）	science/grade2/2年理科ワーク3章 (1).pdf#15
+sci2-atmospheric-circulation	2	同時	緯度と日射	/images/chat/sci2-atmospheric-circulation-section-1-guide.webp	ai-tutor2 生成済み素材	science/grade2/必修テキスト地学.pdf#23
+sci2-atmospheric-circulation	13	同時	上は昼の海風、下は夜の陸風。海は左、陸は右	/images/chat/wind.webp	チャット用生成図	science/grade2/必修テキスト地学.pdf#23
+sci2-atmospheric-circulation	24	同時	日本付近の気団	/images/chat/airmass.webp	作図・比較表	science/grade2/2年理科ワーク3章 (1).pdf#25
+sci2-japan-seasons	2	同時	冬の西高東低の気圧配置	/images/chat/jma-winter.webp	気象庁「日々の天気図」2024年（抜粋）	science/grade2/新ワーク地学.pdf#23
+sci2-japan-seasons	6	同時	夏は太平洋側に雨、冬は日本海側に雪をもたらす季節風	/images/chat/monsoon.webp	チャット用生成図	science/grade2/新ワーク地学.pdf#23
+sci2-japan-seasons	8	同時	日本の四季の天気	/images/science/grade2/weather/japan-seasons.svg	既存教材図（出典は要確認）	science/grade2/新ワーク地学.pdf#23
+sci2-japan-seasons	15	同時	梅雨の時期の停滞前線	/images/chat/jma-rain.webp	気象庁「日々の天気図」2024年（抜粋）	science/grade2/必修テキスト地学.pdf#25
+sci2-japan-seasons	17	同時	日本の南にある台風第10号	/images/chat/jma-typhoon.webp	気象庁「日々の天気図」2024年（抜粋）	science/grade2/必修テキスト地学.pdf#25
+sci2-japan-seasons	30	同時	家族でハザードマップを確認	/images/chat/hazard-family.webp	チャット用生成図	science/grade2/必修テキスト地学.pdf#25
+sci2-static-electricity	6	同時	静電気のしくみ	/images/science/grade2/electricity/static-electricity.svg	既存教材図（出典は要確認）	science/grade2/新ワーク物理.pdf#1
+sci2-static-electricity	8	単独	静電気の実験	/images/science/grade2/electricity/static-electricity-experiment.jpeg	既存教材図（出典は要確認）	science/grade2/新ワーク物理.pdf#1
+sci2-static-electricity	13	同時	雷による放電	/images/chat/sci2-static-electricity-section-2-guide.webp	ai-tutor2 生成済み素材	science/grade2/新ワーク物理.pdf#1
+sci2-cathode-electron	8	同時	電流は正極から負極、金属中の電子は逆向きに移動	/images/chat/electrons.webp	チャット用生成図	science/grade2/必修テキスト物理.pdf#3
+sci2-cathode-electron	16	同時	Ｘ線写真のしくみ	/images/chat/sci2-cathode-electron-section-2-guide.webp	ai-tutor2 生成済み素材	science/grade2/必修テキスト物理.pdf#3
+sci2-circuit-ohm	4	同時	直列回路と並列回路	/images/science/grade2/electricity/series-parallel.svg	既存教材図（出典は要確認）	science/grade2/新ワーク物理.pdf#5
+sci2-circuit-ohm	12	同時	直列・並列回路の電流	/images/chat/sci2-circuit-ohm-detail-12-guide.webp	ai-tutor2 生成済み素材	science/grade2/2年理科ワーク4章 (1).pdf#7
+sci2-electric-energy	6	同時	電力と電力量	/images/science/grade2/electricity/electric-power.svg	既存教材図（出典は要確認）	science/grade2/2年理科ワーク4章 (1).pdf#16
+sci2-electric-energy	18	同時	電熱線の発熱実験	/images/science/grade2/electricity/electric-heating-experiment.png	既存教材図（出典は要確認）	science/grade2/必修テキスト物理.pdf#17
+sci2-electric-energy	24	同時	電球・ドライヤー・扇風機	/images/chat/appliances.webp	チャット用生成図	science/grade2/2年理科ワーク4章 (1).pdf#21
+sci2-ohms-law	4	同時	オームの法則	/images/science/grade2/electricity/ohms-law.svg	既存教材図（出典は要確認）	science/grade2/新ワーク物理.pdf#9
+sci2-ohms-law	14	同時	直列回路の合成抵抗	/images/chat/sci2-ohms-law-section-2-guide.webp	ai-tutor2 生成済み素材	science/grade2/新ワーク物理.pdf#9
+sci2-current-magnetism	2	同時	棒磁石の磁力線	/images/chat/sci2-current-magnetism-section-1-guide.webp	ai-tutor2 生成済み素材	science/grade2/必修テキスト物理.pdf#23
+sci2-current-magnetism	13	同時	直線電流のまわりの磁界	/images/science/grade2/electricity/straight-current-field.svg	既存教材図（出典は要確認）	science/grade2/必修テキスト物理.pdf#23
+sci2-current-magnetism	16	同時	コイルの磁界と右手の法則	/images/science/grade2/electricity/right-hand-rule.svg	既存教材図（出典は要確認）	science/grade2/必修テキスト物理.pdf#23
+sci2-current-magnetism	22	同時	磁界の中で電流が受ける力	/images/chat/motor-force.webp	作図・比較表	science/grade2/2年理科ワーク4章 (1).pdf#26
+sci2-electromagnetic-induction	6	同時	電磁誘導のしくみ	/images/science/grade2/electricity/electromagnetic-induction.svg	既存教材図（出典は要確認）	science/grade2/2年理科ワーク4章 (1).pdf#30
+sci2-electromagnetic-induction	12	同時	直流と交流	/images/chat/sci2-electromagnetic-induction-section-2-guide.webp	ai-tutor2 生成済み素材	science/grade2/2年理科ワーク4章 (1).pdf#31
+sci3-electrolyte-electrolysis	13	単独	NaClの電離モデル	/images/science/grade3/chemistry/electrolysis-model.svg	既存教材図（出典は要確認）	science/grade3/新ワーク化学.pdf#1
+sci3-electrolyte-electrolysis	23	同時	塩化銅水溶液の電気分解装置	/images/science/grade3/chemistry/electrolysis-apparatus.svg	既存教材図（出典は要確認）	science/grade3/3年理科ワーク1章 (1).pdf#1
+sci3-electrolyte-electrolysis	37	単独	塩酸の電気分解	/images/science/grade3/chemistry/electrolysis-experiment.png	既存教材図（出典は要確認）	science/grade3/3年理科ワーク1章 (1).pdf#2
+sci3-atom-ion	6	同時	原子の構造モデル	/images/science/grade3/chemistry/atom-model.svg	既存教材図（出典は要確認）	science/grade3/新ワーク化学.pdf#3
+sci3-atom-ion	10	同時	ナトリウムイオン	/images/chat/sci3-atom-ion-section-2-guide.webp	ai-tutor2 生成済み素材	science/grade3/必修テキスト化学.pdf#3
+sci3-atom-ion	21	同時	食塩の電離	/images/chat/sci3-atom-ion-section-3-guide.webp	ai-tutor2 生成済み素材	science/grade3/必修テキスト化学.pdf#3
+sci3-acid-alkali-property	2	同時	BTB溶液とフェノールフタレイン	/images/science/grade3/chemistry/btb-phenolphthalein.svg	既存教材図（出典は要確認）	science/grade3/新ワーク化学.pdf#7
+sci3-acid-alkali-property	5	同時	リトマス紙の色変化	/images/science/grade3/chemistry/litmus-paper.svg	既存教材図（出典は要確認）	science/grade3/新ワーク化学.pdf#7
+sci3-acid-alkali-property	16	同時	塩化水素の電離	/images/chat/sci3-acid-alkali-property-section-4-guide.webp	ai-tutor2 生成済み素材	science/grade3/新ワーク化学.pdf#9
+sci3-acid-alkali-property	27	同時	pHスケール	/images/science/grade3/chemistry/ph-scale.svg	既存教材図（出典は要確認）	science/grade3/新ワーク化学.pdf#7
+sci3-acid-alkali-property	36	同時	水素イオンが移動する方向	/images/chat/hydrogen-migration.webp	作図・比較表	science/grade3/必修テキスト化学.pdf#7
+sci3-neutralization	5	同時	BTB溶液の色の変化	/images/chat/btb-scale.webp	チャット用生成図	science/grade3/新ワーク化学.pdf#9
+sci3-neutralization	7	同時	中和反応のモデル図	/images/science/grade3/chemistry/neutralization.svg	既存教材図（出典は要確認）	science/grade3/新ワーク化学.pdf#9
+sci3-neutralization	18	同時	白い沈殿	/images/chat/precipitate.webp	チャット用生成図	science/grade3/3年理科ワーク1章 (1).pdf#20
+sci3-battery-basics	6	同時	果物電池の実験	/images/science/grade3/chemistry/fruit-battery.jpeg	既存教材図（出典は要確認）	science/grade3/3年理科ワーク1章 (1).pdf#24
+sci3-battery-basics	18	同時	電池のしくみモデル図	/images/science/grade3/chemistry/battery-model.svg	既存教材図（出典は要確認）	science/grade3/新ワーク化学.pdf#19
+sci3-battery-basics	27	同時	イオン化傾向の順番	/images/science/grade3/chemistry/ionization-tendency.svg	既存教材図（出典は要確認）	science/grade3/必修テキスト化学.pdf#13
+sci3-battery-types	7	同時	ダニエル電池の構造	/images/science/grade3/chemistry/daniell-cell.png	既存教材図（出典は要確認）	science/grade3/必修テキスト化学.pdf#15
+sci3-battery-types	15	同時	一次電池と二次電池の比較	/images/science/grade3/chemistry/battery-types.png	既存教材図（出典は要確認）	science/grade3/必修テキスト化学.pdf#15
+sci3-battery-types	20	同時	燃料電池のしくみ	/images/science/grade3/chemistry/fuel-cell.png	既存教材図（出典は要確認）	science/grade3/必修テキスト化学.pdf#15
+sci3-cell-division	6	同時	体細胞分裂のようす	/images/science/grade3/biology/cell-division.svg	既存教材図（出典は要確認）	science/grade3/新ワーク生物.pdf#7
+sci3-cell-division	20	同時	体細胞分裂の顕微鏡像	/images/science/grade3/biology/mitosis-microscope.png	既存教材図（出典は要確認）	science/grade3/3年理科ワーク2章 (1).pdf#1
+sci3-cell-division	30	同時	ジャガイモの栄養生殖	/images/chat/seed-potato.webp	チャット用生成図	science/grade3/3年理科ワーク2章 (1).pdf#2
+sci3-reproduction	6	同時	カエルの発生過程	/images/science/grade3/biology/frog-development.png	既存教材図（出典は要確認）	science/grade3/必修テキスト生物.pdf#3
+sci3-reproduction	9	同時	花粉管が伸びるようす	/images/science/grade3/biology/pollen-tube.png	既存教材図（出典は要確認）	science/grade3/必修テキスト生物.pdf#3
+sci3-reproduction	18	同時	染色体の受けつがれ方	/images/science/grade3/biology/meiosis-process.png	既存教材図（出典は要確認）	science/grade3/3年理科ワーク2章 (1).pdf#3
+sci3-reproduction	21	同時	無性生殖と有性生殖の比較	/images/science/grade3/biology/reproduction-types.svg	既存教材図（出典は要確認）	science/grade3/3年理科ワーク2章 (1).pdf#3
+sci3-reproduction	23	同時	イチゴのランナー	/images/chat/strawberry-runner.webp	チャット用生成図	science/grade3/3年理科ワーク2章 (1).pdf#3
+sci3-heredity-rules	5	同時	エンドウの種子の形	/images/chat/pea-traits.webp	チャット用生成図	science/grade3/必修テキスト生物.pdf#7
+sci3-heredity-rules	13	同時	メンデルの交配実験	/images/science/grade3/biology/mendel-cross.svg	既存教材図（出典は要確認）	science/grade3/必修テキスト生物.pdf#7
+sci3-heredity-rules	15	単独	メンデルの実験結果	/images/science/grade3/biology/mendel-f1-f2.png	既存教材図（出典は要確認）	science/grade3/必修テキスト生物.pdf#7
+sci3-dna-technology	4	同時	核・染色体・DNAの関係	/images/science/grade3/biology/dna-hierarchy.svg	既存教材図（出典は要確認）	science/grade3/新ワーク生物.pdf#15
+sci3-dna-technology	16	同時	遺伝子組換え技術の応用	/images/science/grade3/biology/gene-technology.svg	既存教材図（出典は要確認）	science/grade3/3年理科ワーク2章 (1).pdf#9
+sci3-vertebrate-evolution	11	単独	脊椎動物の進化の道すじ	/images/science/grade3/biology/evolution-tree.svg	既存教材図（出典は要確認）	science/grade3/3年理科ワーク2章 (1).pdf#12
+sci3-vertebrate-evolution	19	同時	中間的な生物の化石	/images/science/grade3/biology/transitional-fossils.png	既存教材図（出典は要確認）	science/grade3/新ワーク生物.pdf#21
+sci3-evolution-evidence	4	同時	始祖鳥の復元図と骨格	/images/science/grade3/biology/archaeopteryx.png	既存教材図（出典は要確認）	science/grade3/新ワーク生物.pdf#21
+sci3-evolution-evidence	14	同時	中間的特徴をもつ生物	/images/science/grade3/biology/living-fossils.png	既存教材図（出典は要確認）	science/grade3/3年理科ワーク2章 (1).pdf#13
+sci3-evolution-evidence	18	同時	相同器官の比較	/images/science/grade3/biology/homologous-organs.png	既存教材図（出典は要確認）	science/grade3/3年理科ワーク2章 (1).pdf#13
+sci3-object-motion	4	同時	記録テープの打点の間隔	/images/chat/ticker-tape.webp	ai-tutor2 生成済み素材	science/grade3/3年理科ワーク3章 (1).pdf#4
+sci3-object-motion	6	同時	記録タイマーのテープ	/images/science/grade3/physics/motion-tape.svg	既存教材図（出典は要確認）	science/grade3/3年理科ワーク3章 (1).pdf#4
+sci3-object-motion	21	同時	距離-時間グラフと速さ-時間グラフ	/images/science/grade3/physics/motion-graphs.png	既存教材図（出典は要確認）	science/grade3/新ワーク物理.pdf#1
+sci3-object-motion	32	同時	斜面を下る台車のストロボ写真	/images/science/grade3/physics/strobe-photo-slope.png	既存教材図（出典は要確認）	science/grade3/新ワーク物理.pdf#7
+sci3-object-motion	34	単独	自由落下のストロボ写真	/images/science/grade3/physics/free-fall-strobe.png	既存教材図（出典は要確認）	science/grade3/新ワーク物理.pdf#7
+sci3-force-action	6	同時	力の合成と分解	/images/science/grade3/physics/force-composition.svg	既存教材図（出典は要確認）	science/grade3/新ワーク物理.pdf#11
+sci3-force-action	9	同時	斜面上の力の分解	/images/science/grade3/physics/incline-forces.png	既存教材図（出典は要確認）	science/grade3/新ワーク物理.pdf#11
+sci3-force-action	24	単独	慣性の法則	/images/science/grade3/physics/inertia-diagram.svg	既存教材図（出典は要確認）	science/grade3/3年理科ワーク3章 (1).pdf#8
+sci3-force-action	25	単独	慣性の法則の例	/images/science/grade3/physics/inertia-examples.png	既存教材図（出典は要確認）	science/grade3/3年理科ワーク3章 (1).pdf#8
+sci3-force-action	31	同時	作用・反作用の法則	/images/science/grade3/physics/action-reaction.png	既存教材図（出典は要確認）	science/grade3/3年理科ワーク3章 (1).pdf#8
+sci3-energy-work	12	同時	力学的エネルギーの保存	/images/science/grade3/physics/mechanical-energy.svg	既存教材図（出典は要確認）	science/grade3/新ワーク物理.pdf#23
+sci3-water-pressure	8	同時	水平な上面を押す下向きの力より、下面を押す上向きの力が大きい	/images/chat/buoyancy.webp	チャット用生成図	science/grade3/3年理科ワーク3章 (1).pdf#14
+sci3-work-conversion	10	同時	定滑車と動滑車のしくみ	/images/science/grade3/physics/pulley-work.png	既存教材図（出典は要確認）	science/grade3/新ワーク物理.pdf#25
+sci3-work-conversion	28	同時	エネルギーの変換	/images/science/grade3/physics/energy-conversion.svg	既存教材図（出典は要確認）	science/grade3/必修テキスト物理.pdf#23
+sci3-celestial-basic	4	同時	太陽の黒点観察	/images/science/grade3/earth/sunspot-observation.png	既存教材図（出典は要確認）	science/grade3/新ワーク地学.pdf#1
+sci3-celestial-basic	6	単独	太陽の表面構造	/images/science/grade3/earth/sun-surface.png	既存教材図（出典は要確認）	science/grade3/新ワーク地学.pdf#1
+sci3-celestial-basic	14	同時	天球と日周運動	/images/science/grade3/earth/celestial-sphere.svg	既存教材図（出典は要確認）	science/grade3/新ワーク地学.pdf#7
+sci3-celestial-basic	16	単独	北の空の星の軌跡	/images/science/grade3/earth/star-trail-photo.png	既存教材図（出典は要確認）	science/grade3/新ワーク地学.pdf#7
+sci3-celestial-basic	23	同時	地軸の傾きと四季	/images/science/grade3/earth/seasons-tilt.svg	既存教材図（出典は要確認）	science/grade3/3年理科ワーク4章 (1).pdf#8
+sci3-celestial-observation	3	同時	天球と観測者	/images/chat/sci3-celestial-observation-section-1-guide.webp	ai-tutor2 生成済み素材	science/grade3/新ワーク地学.pdf#5
+sci3-celestial-observation	20	同時	天体の日周運動	/images/science/grade3/earth/diurnal-motion.png	既存教材図（出典は要確認）	science/grade3/3年理科ワーク4章 (1).pdf#3
+sci3-celestial-observation	32	同時	年周運動と季節の星座	/images/science/grade3/earth/annual-motion.png	既存教材図（出典は要確認）	science/grade3/新ワーク地学.pdf#15
+sci3-moon-venus-basic	4	同時	太陽の方向から順に、新月、上弦、満月、下弦。地球から見える明るい部分の変化	/images/chat/lunar-cycle.webp	チャット用生成図	science/grade3/新ワーク地学.pdf#21
+sci3-moon-venus-basic	13	同時	金星の見え方と公転軌道	/images/science/grade3/earth/venus-orbit.svg	既存教材図（出典は要確認）	science/grade3/新ワーク地学.pdf#21
+sci3-moon-venus-basic	20	同時	日食の位置関係	/images/chat/sci3-moon-venus-basic-section-3-guide.webp	ai-tutor2 生成済み素材	science/grade3/新ワーク地学.pdf#23
+sci3-moon-venus-detail	3	同時	月の公転と自転	/images/chat/sci3-moon-venus-detail-section-1-guide.webp	ai-tutor2 生成済み素材	science/grade3/3年理科ワーク4章 (1).pdf#8
+sci3-moon-venus-detail	19	同時	金星の見え方	/images/science/grade3/earth/venus-phases.png	既存教材図（出典は要確認）	science/grade3/3年理科ワーク4章 (1).pdf#17
+sci3-moon-venus-detail	28	同時	日食のしくみ	/images/science/grade3/earth/solar-eclipse.svg	既存教材図（出典は要確認）	science/grade3/3年理科ワーク4章 (1).pdf#18
+sci3-moon-venus-detail	31	同時	日食と月食の写真	/images/science/grade3/earth/eclipse-photos.png	既存教材図（出典は要確認）	science/grade3/3年理科ワーク4章 (1).pdf#18
+sci3-solar-system-planets	2	同時	地球型惑星	/images/science/grade3/earth/terrestrial-planets.svg	既存教材図（出典は要確認）	science/grade3/新ワーク地学.pdf#23
+sci3-solar-system-planets	7	同時	木星型惑星	/images/science/grade3/earth/gas-giant-planets.svg	既存教材図（出典は要確認）	science/grade3/新ワーク地学.pdf#23
+sci3-solar-system-planets	13	同時	水星の表面	/images/chat/sci3-solar-system-planets-section-2-guide.webp	ai-tutor2 生成済み素材	science/grade3/3年理科ワーク4章 (1).pdf#21
+sci3-solar-system-planets	35	同時	すい星の構造と軌道	/images/science/grade3/earth/comet-structure.png	既存教材図（出典は要確認）	science/grade3/3年理科ワーク4章 (1).pdf#22
+sci3-universe	4	同時	銀河系の構造	/images/science/grade3/earth/galaxy-structure.png	既存教材図（出典は要確認）	science/grade3/必修テキスト地学.pdf#21
+sci3-universe	6	単独	銀河系の想像図	/images/science/grade3/earth/milky-way.png	既存教材図（出典は要確認）	science/grade3/必修テキスト地学.pdf#21
+sci3-universe	7	単独	太陽系の惑星	/images/science/grade3/earth/planets-comparison.png	既存教材図（出典は要確認）	science/grade3/必修テキスト地学.pdf#21
+sci3-universe	16	同時	銀河系の中の太陽系	/images/chat/sci3-universe-section-2-guide.webp	ai-tutor2 生成済み素材	science/grade3/3年理科ワーク4章 (1).pdf#22

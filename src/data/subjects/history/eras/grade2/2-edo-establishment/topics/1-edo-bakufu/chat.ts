@@ -112,7 +112,7 @@ export const edoBakufuChat: HistoryChat = {
       side: 'left',
       characterId: 'teacher',
       expression: 'explaining',
-      text: '<strong>外様</strong>大名は信用が低いから、江戸から遠い場所に配置されたんだ。逆に<strong>譜代</strong>大名は要所に置かれたよ',
+      text: '<strong>外様</strong>大名の多くは江戸から遠い地域に領地を持っていたんだ。幕府は<strong>譜代</strong>大名を要所に配置したよ',
     },
     {
       type: 'message',

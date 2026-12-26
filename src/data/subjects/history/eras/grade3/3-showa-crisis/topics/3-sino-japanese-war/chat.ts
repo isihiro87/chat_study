@@ -114,7 +114,8 @@ export const sinoJapaneseWarShowaChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '1938年に制定された、議会の承認なしに人や物資を動員できる法律は？',
+      question:
+        '1938年に制定された、議会の承認なしに人や物資を動員できる法律は？',
       options: [
         { letter: 'A', text: '治安維持法', correct: false },
         { letter: 'B', text: '国家総動員法', correct: true },
@@ -153,6 +154,15 @@ export const sinoJapaneseWarShowaChat: HistoryChat = {
       ],
       explanation:
         '<strong>正解はA「<ruby>抗日民族統一戦線<rp>(</rp><rt>こうにちみんぞくとういつせんせん</rt><rp>)</rp></ruby>」</strong>です。<strong>蔣介石</strong>（<ruby>国民党<rp>(</rp><rt>こくみんとう</rt><rp>)</rp></ruby>）と<strong>毛沢東</strong>（<ruby>共産党<rp>(</rp><rt>きょうさんとう</rt><rp>)</rp></ruby>）が日本に<ruby>対抗<rp>(</rp><rt>たいこう</rt><rp>)</rp></ruby>するために<ruby>結成<rp>(</rp><rt>けっせい</rt><rp>)</rp></ruby>しました。',
+    },
+    {
+      type: 'comparison',
+      title: '日中戦争と国内の変化',
+      rows: [
+        ['1937年', '盧溝橋事件から戦火が拡大'],
+        ['1938年', '国家総動員法が制定される'],
+        ['戦争の長期化', '物資や労働力の統制が強まる'],
+      ],
     },
     {
       type: 'end',

@@ -36,12 +36,8 @@ const WelcomePage = lazyWithRetry(() =>
 const LiffUnitsPage = lazyWithRetry(() =>
   import('../pages/LiffUnitsPage').then((m) => ({ default: m.LiffUnitsPage }))
 );
-const LiffWorkbookLaunchPage = lazyWithRetry(
-  () => import('../pages/LiffWorkbookLaunchPage')
-);
-const LiffReferenceLaunchPage = lazyWithRetry(
-  () => import('../pages/LiffReferenceLaunchPage')
-);
+// 旧つづもんの印刷QRは、送信処理やLINEログインを起動せず代替教材を案内する。
+const PausedQrPage = lazyWithRetry(() => import('../pages/PausedQrPage'));
 
 /** QR即出題の起動URLか（LINE内: /liff/units?liff.state=%2Fwb%3Ft%3D...） */
 function isWorkbookLaunchUrl(): boolean {
@@ -129,17 +125,17 @@ function LineAuthGuard() {
           path="/liff/units"
           element={
             isWorkbookLaunchUrl() ? (
-              <LiffWorkbookLaunchPage />
+              <PausedQrPage />
             ) : isReferenceLaunchUrl() ? (
-              <LiffReferenceLaunchPage />
+              <PausedQrPage />
             ) : (
               <LiffUnitsPage />
             )
           }
         />
         {/* 外部ブラウザはパス連結で直接ここに来る */}
-        <Route path="/liff/units/wb" element={<LiffWorkbookLaunchPage />} />
-        <Route path="/liff/units/ref" element={<LiffReferenceLaunchPage />} />
+        <Route path="/liff/units/wb" element={<PausedQrPage />} />
+        <Route path="/liff/units/ref" element={<PausedQrPage />} />
         {/* 出題範囲設定: LIFF を廃止し通常ブラウザページ /scope へ置き換え。
             旧 LIFF endpoint(/liff/scope) に来た場合も /scope へリダイレクト。 */}
         <Route path="/scope" element={<TestRangePage />} />

@@ -184,6 +184,15 @@ export const pacificWarChat: HistoryChat = {
         '<strong>正解はB「日本<ruby>本土<rp>(</rp><rt>ほんど</rt><rp>)</rp></ruby>への<ruby>空襲<rp>(</rp><rt>くうしゅう</rt><rp>)</rp></ruby>」</strong>です。B-29<ruby>爆撃機<rp>(</rp><rt>ばくげきき</rt><rp>)</rp></ruby>の<ruby>航続距離<rp>(</rp><rt>こうぞくきょり</rt><rp>)</rp></ruby>内に日本本土が入りました。',
     },
     {
+      type: 'comparison',
+      title: '太平洋戦争の転機',
+      rows: [
+        ['1941年12月', '日本軍がマレー半島に上陸し、真珠湾を攻撃'],
+        ['1942年6月', 'ミッドウェー海戦で日本軍が敗北'],
+        ['1945年', '本土への空襲が激しくなり、沖縄で地上戦が起こる'],
+      ],
+    },
+    {
       type: 'end',
       points: [
         '<strong>1941年12月8日</strong><ruby>真珠湾攻撃<rp>(</rp><rt>しんじゅわんこうげき</rt><rp>)</rp></ruby>と<ruby>マレー半島<rp>(</rp><rt>まれーはんとう</rt><rp>)</rp></ruby><ruby>上陸<rp>(</rp><rt>じょうりく</rt><rp>)</rp></ruby>で<ruby>太平洋戦争<rp>(</rp><rt>たいへいようせんそう</rt><rp>)</rp></ruby>が開戦',

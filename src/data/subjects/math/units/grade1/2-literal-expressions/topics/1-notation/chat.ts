@@ -3,8 +3,10 @@ import type { HistoryChat } from '../../../../../../../../data/history-chat/type
 export const literalNotationChat: HistoryChat = {
   id: 'math-g1-lit-notation',
   icon: '🔤',
-  title: '<ruby>文字式<rt>もじしき</rt></ruby>の<ruby>表<rt>あらわ</rt></ruby>し<ruby>方<rt>かた</rt></ruby>',
-  subtitle: '〜<ruby>中<rt>ちゅう</rt></ruby>1<ruby>数学<rt>すうがく</rt></ruby>〜 ×や÷を<ruby>省<rt>はぶ</rt></ruby>いた<ruby>表<rt>あらわ</rt></ruby>し<ruby>方<rt>かた</rt></ruby>',
+  title:
+    '<ruby>文字式<rt>もじしき</rt></ruby>の<ruby>表<rt>あらわ</rt></ruby>し<ruby>方<rt>かた</rt></ruby>',
+  subtitle:
+    '〜<ruby>中<rt>ちゅう</rt></ruby>1<ruby>数学<rt>すうがく</rt></ruby>〜 ×や÷を<ruby>省<rt>はぶ</rt></ruby>いた<ruby>表<rt>あらわ</rt></ruby>し<ruby>方<rt>かた</rt></ruby>',
   characters: [
     {
       id: 'teacher',
@@ -70,11 +72,13 @@ export const literalNotationChat: HistoryChat = {
       steps: [
         {
           formula: '$a \\times 5$',
-          annotation: '<ruby>数<rt>かず</rt></ruby>を<ruby>前<rt>まえ</rt></ruby>に<ruby>出<rt>だ</rt></ruby>して×を<ruby>省略<rt>しょうりゃく</rt></ruby>！',
+          annotation:
+            '<ruby>数<rt>かず</rt></ruby>を<ruby>前<rt>まえ</rt></ruby>に<ruby>出<rt>だ</rt></ruby>して×を<ruby>省略<rt>しょうりゃく</rt></ruby>！',
         },
         {
           formula: '$\\textcolor{#D97706}{5a}$',
-          annotation: 'これが<ruby>正<rt>ただ</rt></ruby>しい<ruby>文字式<rt>もじしき</rt></ruby>の<ruby>書<rt>か</rt></ruby>き<ruby>方<rt>かた</rt></ruby>',
+          annotation:
+            'これが<ruby>正<rt>ただ</rt></ruby>しい<ruby>文字式<rt>もじしき</rt></ruby>の<ruby>書<rt>か</rt></ruby>き<ruby>方<rt>かた</rt></ruby>',
           animateInsert: true,
           isResult: true,
         },
@@ -104,16 +108,19 @@ export const literalNotationChat: HistoryChat = {
         },
         {
           formula: '$(-1) \\times a = \\textcolor{#D97706}{-a}$',
-          annotation: '$-1$ は<ruby>符号<rt>ふごう</rt></ruby>だけ<ruby>残<rt>のこ</rt></ruby>す',
+          annotation:
+            '$-1$ は<ruby>符号<rt>ふごう</rt></ruby>だけ<ruby>残<rt>のこ</rt></ruby>す',
         },
         {
           formula: '$a \\times a = \\textcolor{#D97706}{a^2}$',
-          annotation: '<ruby>同<rt>おな</rt></ruby>じ<ruby>文字<rt>もじ</rt></ruby>の<ruby>積<rt>せき</rt></ruby>は<ruby>指数<rt>しすう</rt></ruby>で<ruby>表<rt>あらわ</rt></ruby>す',
+          annotation:
+            '<ruby>同<rt>おな</rt></ruby>じ<ruby>文字<rt>もじ</rt></ruby>の<ruby>積<rt>せき</rt></ruby>は<ruby>指数<rt>しすう</rt></ruby>で<ruby>表<rt>あらわ</rt></ruby>す',
           animateInsert: true,
         },
         {
           formula: '$3 \\times a \\times a = \\textcolor{#D97706}{3a^2}$',
-          annotation: '<ruby>数<rt>かず</rt></ruby>を<ruby>前<rt>まえ</rt></ruby>に、<ruby>指数<rt>しすう</rt></ruby>をつける',
+          annotation:
+            '<ruby>数<rt>かず</rt></ruby>を<ruby>前<rt>まえ</rt></ruby>に、<ruby>指数<rt>しすう</rt></ruby>をつける',
           animateInsert: true,
           isResult: true,
         },
@@ -125,7 +132,8 @@ export const literalNotationChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '$(-1) \\times a \\times b$ を<ruby>文字式<rt>もじしき</rt></ruby>で<ruby>表<rt>あらわ</rt></ruby>すと？',
+      question:
+        '$(-1) \\times a \\times b$ を<ruby>文字式<rt>もじしき</rt></ruby>で<ruby>表<rt>あらわ</rt></ruby>すと？',
       options: [
         { letter: 'A', text: '$-1ab$', correct: false },
         { letter: 'B', text: '$-ab$', correct: true },
@@ -156,11 +164,13 @@ export const literalNotationChat: HistoryChat = {
       steps: [
         {
           formula: '$x \\div 3$',
-          annotation: '÷を<ruby>使<rt>つか</rt></ruby>わず<ruby>分数<rt>ぶんすう</rt></ruby>に！',
+          annotation:
+            '÷を<ruby>使<rt>つか</rt></ruby>わず<ruby>分数<rt>ぶんすう</rt></ruby>に！',
         },
         {
           formula: '$\\textcolor{#D97706}{\\dfrac{x}{3}}$',
-          annotation: '<ruby>割<rt>わ</rt></ruby>る<ruby>数<rt>かず</rt></ruby>が<ruby>分母<rt>ぶんぼ</rt></ruby>にくる',
+          annotation:
+            '<ruby>割<rt>わ</rt></ruby>る<ruby>数<rt>かず</rt></ruby>が<ruby>分母<rt>ぶんぼ</rt></ruby>にくる',
           animateInsert: true,
           isResult: true,
         },
@@ -179,7 +189,8 @@ export const literalNotationChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '$a \\div 7$ を<ruby>文字式<rt>もじしき</rt></ruby>で<ruby>表<rt>あらわ</rt></ruby>すと？',
+      question:
+        '$a \\div 7$ を<ruby>文字式<rt>もじしき</rt></ruby>で<ruby>表<rt>あらわ</rt></ruby>すと？',
       options: [
         { letter: 'A', text: '$a - 7$', correct: false },
         { letter: 'B', text: '$7a$', correct: false },
@@ -209,15 +220,18 @@ export const literalNotationChat: HistoryChat = {
       side: 'left',
       characterId: 'teacher',
       expression: 'explaining',
-      text: '$x = -2$ のとき、$3x + 1$ の<ruby>値<rt>あたい</rt></ruby>を<ruby>求<rt>もと</rt></ruby>めてみよう。<ruby>負<rt>ふ</rt></ruby>の<ruby>数<rt>かず</rt></ruby>を<ruby>代入<rt>だいにゅう</rt></ruby>するときは<strong>かっこ</strong>をつけるのがポイント！',
+      text: '$x = -2$ のとき、$3x + 1$ の<ruby>値<rt>あたい</rt></ruby>を<ruby>求<rt>もと</rt></ruby>めてみよう。<ruby>負<rt>ふ</rt></ruby>の<ruby>数<rt>すう</rt></ruby>を<ruby>代入<rt>だいにゅう</rt></ruby>するときは<strong>かっこ</strong>をつけるのがポイント！',
     },
     {
       type: 'whiteboard',
-      title: '<ruby>代入<rt>だいにゅう</rt></ruby>の<ruby>計算<rt>けいさん</rt></ruby>',
+      title:
+        '<ruby>代入<rt>だいにゅう</rt></ruby>の<ruby>計算<rt>けいさん</rt></ruby>',
       steps: [
         {
-          formula: '$3x + 1$ に $x = -2$ を<ruby>代入<rt>だいにゅう</rt></ruby>',
-          annotation: '<ruby>負<rt>ふ</rt></ruby>の<ruby>数<rt>かず</rt></ruby>はかっこをつける！',
+          formula:
+            '$3x + 1$ に $x = -2$ を<ruby>代入<rt>だいにゅう</rt></ruby>',
+          annotation:
+            '<ruby>負<rt>ふ</rt></ruby>の<ruby>数<rt>すう</rt></ruby>はかっこをつける！',
         },
         {
           formula: '$= 3 \\times \\textcolor{#D97706}{(-2)} + 1$',
@@ -230,7 +244,8 @@ export const literalNotationChat: HistoryChat = {
         },
         {
           formula: '$= \\textcolor{#D97706}{-5}$',
-          annotation: '<ruby>式<rt>しき</rt></ruby>の<ruby>値<rt>あたい</rt></ruby>は $-5$',
+          annotation:
+            '<ruby>式<rt>しき</rt></ruby>の<ruby>値<rt>あたい</rt></ruby>は $-5$',
           animateInsert: true,
           isResult: true,
         },
@@ -245,7 +260,8 @@ export const literalNotationChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '$5 \\times a \\times b \\times b$ を<ruby>文字式<rt>もじしき</rt></ruby>で<ruby>表<rt>あらわ</rt></ruby>すと？',
+      question:
+        '$5 \\times a \\times b \\times b$ を<ruby>文字式<rt>もじしき</rt></ruby>で<ruby>表<rt>あらわ</rt></ruby>すと？',
       options: [
         { letter: 'A', text: '$5ab$', correct: false },
         { letter: 'B', text: '$5a^2b$', correct: false },
@@ -261,7 +277,7 @@ export const literalNotationChat: HistoryChat = {
         '×は<ruby>省略<rt>しょうりゃく</rt></ruby>、<ruby>数<rt>かず</rt></ruby>を<ruby>文字<rt>もじ</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>に<ruby>書<rt>か</rt></ruby>く',
         '$1$ と $-1$ の $1$ は<ruby>省略<rt>しょうりゃく</rt></ruby>、<ruby>同<rt>おな</rt></ruby>じ<ruby>文字<rt>もじ</rt></ruby>の<ruby>積<rt>せき</rt></ruby>は<ruby>指数<rt>しすう</rt></ruby>で<ruby>表<rt>あらわ</rt></ruby>す',
         '÷は<ruby>使<rt>つか</rt></ruby>わず<ruby>分数<rt>ぶんすう</rt></ruby>で<ruby>表<rt>あらわ</rt></ruby>す',
-        '<ruby>代入<rt>だいにゅう</rt></ruby>は<ruby>文字<rt>もじ</rt></ruby>に<ruby>数<rt>かず</rt></ruby>を<ruby>当<rt>あ</rt></ruby>てはめること。<ruby>負<rt>ふ</rt></ruby>の<ruby>数<rt>かず</rt></ruby>はかっこをつける',
+        '<ruby>代入<rt>だいにゅう</rt></ruby>は<ruby>文字<rt>もじ</rt></ruby>に<ruby>数<rt>かず</rt></ruby>を<ruby>当<rt>あ</rt></ruby>てはめること。<ruby>負<rt>ふ</rt></ruby>の<ruby>数<rt>すう</rt></ruby>はかっこをつける',
       ],
     },
   ],

@@ -40,10 +40,8 @@ export const africaNatureChat: HistoryChat = {
       text: 'アフリカの自然と歴史',
     },
     {
-      type: 'image',
-      src: '/images/geography/grade1/world-regions/africa-nature-map.png',
-      alt: 'アフリカの自然環境の概観',
-      caption: 'サハラ砂漠・サヘル・熱帯雨林・サバナ・ナイル川・キリマンジャロの位置関係',
+      type: 'narrator',
+      text: '<strong>資料を読むポイント</strong><br/>赤道付近から北へ向かうと、森林・草原・砂漠はどんな順に現れるかな？',
     },
     {
       type: 'narrator',
@@ -88,13 +86,17 @@ export const africaNatureChat: HistoryChat = {
       type: 'image',
       src: '/images/geography/grade1/world-regions/africa-nature-map.png',
       alt: 'アフリカの自然と地形',
-      caption: 'サハラ砂漠・サヘル・熱帯雨林・ナイル川・キリマンジャロ・大地溝帯',
+      caption:
+        'サハラ砂漠・サヘル・熱帯雨林・ナイル川・キリマンジャロ・大地溝帯',
     },
     {
-      type: 'image',
-      src: '/images/geography/grade1/world-regions/africa-climate-zone-chart.svg',
-      alt: 'アフリカの気候帯別面積割合グラフ（準備中）',
-      caption: '砂漠・ステップ・サバナ・熱帯雨林の面積割合（準備中）出典：FAO統計',
+      type: 'comparison',
+      title: '赤道から北へたどる植生',
+      rows: [
+        ['赤道付近', '熱帯雨林'],
+        ['雨季と乾季のある地域', 'サバナ'],
+        ['さらに乾燥した地域', 'ステップから砂漠へ'],
+      ],
     },
     {
       type: 'summary-point',
@@ -109,7 +111,8 @@ export const africaNatureChat: HistoryChat = {
         { letter: 'C', text: 'ステップ', correct: false },
         { letter: 'D', text: 'タイガ', correct: false },
       ],
-      explanation: '<strong>正解はA</strong>です。サヘルはサハラ<ruby>砂漠<rp>(</rp><rt>さばく</rt><rp>)</rp></ruby>の南側に広がる<ruby>半乾燥<rp>(</rp><rt>はんかんそう</rt><rp>)</rp></ruby>地帯で、<ruby>砂漠化<rp>(</rp><rt>さばくか</rt><rp>)</rp></ruby>が深刻です。',
+      explanation:
+        '<strong>正解はA</strong>です。サヘルはサハラ<ruby>砂漠<rp>(</rp><rt>さばく</rt><rp>)</rp></ruby>の南側に広がる<ruby>半乾燥<rp>(</rp><rt>はんかんそう</rt><rp>)</rp></ruby>地帯で、<ruby>砂漠化<rp>(</rp><rt>さばくか</rt><rp>)</rp></ruby>が深刻です。',
     },
     {
       type: 'message',
@@ -152,7 +155,8 @@ export const africaNatureChat: HistoryChat = {
         { letter: 'C', text: '文化交流', correct: false },
         { letter: 'D', text: '植民地支配', correct: true },
       ],
-      explanation: '<strong>正解はD</strong>です。19世紀後半、ヨーロッパ<ruby>列強<rp>(</rp><rt>れっきょう</rt><rp>)</rp></ruby>はアフリカの大部分を<ruby>植民地<rp>(</rp><rt>しょくみんち</rt><rp>)</rp></ruby>として<ruby>支配<rp>(</rp><rt>しはい</rt><rp>)</rp></ruby>しました。',
+      explanation:
+        '<strong>正解はD</strong>です。19世紀後半、ヨーロッパ<ruby>列強<rp>(</rp><rt>れっきょう</rt><rp>)</rp></ruby>はアフリカの大部分を<ruby>植民地<rp>(</rp><rt>しょくみんち</rt><rp>)</rp></ruby>として<ruby>支配<rp>(</rp><rt>しはい</rt><rp>)</rp></ruby>しました。',
     },
 
     // ===== ナイル川とキリマンジャロ =====
@@ -226,7 +230,8 @@ export const africaNatureChat: HistoryChat = {
         { letter: 'C', text: '南から北', correct: true },
         { letter: 'D', text: '西から東', correct: false },
       ],
-      explanation: '<strong>正解はC</strong>です。ナイル川はめずらしく南から北に向かって流れ、<ruby>地中海<rp>(</rp><rt>ちちゅうかい</rt><rp>)</rp></ruby>にそそいでいます。',
+      explanation:
+        '<strong>正解はC</strong>です。ナイル川はめずらしく南から北に向かって流れ、<ruby>地中海<rp>(</rp><rt>ちちゅうかい</rt><rp>)</rp></ruby>にそそいでいます。',
     },
 
     // ===== サハラ砂漠の北と南の文化 =====

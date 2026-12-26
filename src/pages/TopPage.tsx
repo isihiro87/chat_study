@@ -1,3 +1,5 @@
+import { chatCast } from '../utils/chatCast';
+import { OFFICIAL_LINE_URL } from '../utils/officialLine';
 import { plainLabel } from '../utils/ruby';
 import { useState, useMemo, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
@@ -163,15 +165,19 @@ export function TopPage() {
   }, [debouncedQuery]);
 
   return (
-    <div className="min-h-screen bg-[#FAF9F7]">
+    <div className="min-h-screen bg-[#f5f8f8]">
       <SEOHead
         path="/"
         title="中学生の無料練習問題・プリントとチャット解説"
         description="中学1〜3年の数学・英語・理科・社会を単元別に学べる無料教材。解説付き練習問題と印刷用プリント、暗記カード、一問一答、4択クイズ、タイピングで定期テスト対策ができます。"
         breadcrumbs={[{ name: 'ホーム', path: '/' }]}
       />
-      <header className="relative bg-white px-4 py-6 shadow-sm">
-        <h1 className="text-center text-2xl font-bold text-primary">
+      <header className="relative bg-white border-b border-slate-100 px-4 py-4">
+        <h1 className="flex items-center justify-center gap-2 text-xl font-bold tracking-tight text-slate-800">
+          <MessageCircle
+            aria-hidden="true"
+            className="h-7 w-7 fill-teal-100 text-teal-700"
+          />
           チャットでスタディ
         </h1>
         {user ? (
@@ -201,123 +207,16 @@ export function TopPage() {
         </Link>
       </header>
 
-      <div className="mx-auto max-w-lg px-4 pt-5 lg:grid lg:max-w-6xl lg:grid-cols-[1.15fr_1fr] lg:items-start lg:gap-10 lg:px-8 lg:pt-9">
-        <section aria-label="学習方法">
-          <a
-            href="/practice/"
-            className="flex items-center gap-3 rounded-3xl border border-teal-200 bg-teal-50 p-4 text-teal-900 hover:bg-teal-100 lg:flex-col lg:py-7 lg:text-center"
-          >
-            <img
-              alt=""
-              className="lg:w-60"
-              width="90"
-              height="57"
-              src="/practice/hero.svg"
-            />
-            <span className="flex-1">
-              <strong className="block text-lg lg:text-2xl">
-                練習問題・プリント
-              </strong>
-              <span className="text-xs">
-                数学・英語・理科・社会をその場で採点
-              </span>
-            </span>
-            <ChevronRight className="lg:hidden" aria-hidden="true" />
-            <span className="hidden rounded-xl bg-teal-700 px-8 py-3 font-bold text-white lg:block">
-              教科・単元を探す →
-            </span>
-          </a>
-          <div className="mt-2 grid grid-cols-3 gap-2 text-center text-sm font-bold text-teal-800">
-            {[1, 2, 3].map((n) => (
-              <a
-                key={n}
-                href={`/practice/grade${n}/`}
-                className="rounded-xl border border-teal-200 bg-white py-3 hover:bg-teal-50"
-              >
-                中{n} の問題
-              </a>
-            ))}
-          </div>
-          <div className="mt-3 grid grid-cols-2 gap-2 text-center font-bold">
-            <a
-              className="rounded-xl border border-sky-200 bg-sky-50 px-2 py-3 text-sky-900 hover:bg-sky-100"
-              href="/flashcards/"
-            >
-              暗記カード
-              <span className="block text-xs font-normal">めくって覚える</span>
-            </a>
-            <a
-              className="rounded-xl border border-orange-200 bg-orange-50 px-2 py-3 text-orange-900 hover:bg-orange-100"
-              href="/game/"
-            >
-              勉強ゲーム
-              <span className="block text-xs font-normal">4択クイズに挑戦</span>
-            </a>
-          </div>
-          <a
-            href="/practice/qa/"
-            className="mt-3 flex items-center justify-between rounded-xl bg-teal-700 p-3 font-bold text-white hover:bg-teal-800"
-          >
-            地理・歴史・英語・理科の一問一答 <ChevronRight aria-hidden="true" />
-          </a>
-          <a
-            href="/typing/top/"
-            className="mt-3 flex items-center gap-3 rounded-xl bg-amber-100 p-3 font-bold text-amber-950"
-          >
-            <Keyboard aria-hidden="true" /> タイピングで覚える{' '}
-            <span className="ml-auto text-xs">パソコン向け</span>
-          </a>
-          <div className="mt-3 grid grid-cols-2 gap-2 text-center text-sm font-bold text-slate-700">
-            <a
-              className="rounded-xl border border-slate-200 bg-white py-3 hover:bg-teal-50"
-              href="/practice/terms/"
-            >
-              重要用語・英単語一覧
-            </a>
-            <a
-              className="rounded-xl border border-slate-200 bg-white py-3 hover:bg-teal-50"
-              href="/practice/lab/"
-            >
-              学習ツール
-            </a>
-            <a
-              className="rounded-xl border border-slate-200 bg-white py-3 hover:bg-teal-50"
-              href="/practice/test/"
-            >
-              確認テストを作る
-            </a>
-            <a
-              className="rounded-xl border border-slate-200 bg-white py-3 hover:bg-teal-50"
-              href="/practice/plan/"
-            >
-              週間計画を立てる
-            </a>
-          </div>
-          <div className="mt-5 hidden gap-3 lg:grid lg:grid-cols-2">
-            {[
-              ['kofun', '歴史', '前方後円墳', 'history/03-kofun-era'],
-              ['fern', '理科', 'シダ植物', 'science/sci1-plant-groups'],
-            ].map(([img, name, title, path]) => (
-              <a
-                className="overflow-hidden rounded-2xl bg-white shadow-sm"
-                href={'/practice/' + path + '/'}
-                key={img}
-              >
-                <img
-                  alt=""
-                  className="aspect-[2/1] w-full object-cover"
-                  src={'/practice/' + img + '.webp'}
-                />
-                <div className="px-4 py-3 text-sm font-bold text-slate-800">
-                  {name} {title} ›
-                </div>
-              </a>
-            ))}
-          </div>
-        </section>
+      <div className="mx-auto max-w-2xl px-4 pt-6 md:grid md:max-w-5xl md:grid-cols-[1.1fr_1fr] md:items-start md:gap-8 md:px-6 md:pt-8">
         <div className="min-w-0">
-          <div className="mt-7 flex items-center justify-between lg:mt-0">
-            <h2 className="text-xl font-bold text-slate-800">チャットで学ぶ</h2>
+          <div className="flex items-center justify-between">
+            <h2 className="text-xl font-bold text-slate-800">
+              <span
+                className="mr-2 inline-block h-5 w-1.5 rounded-full bg-teal-600 align-middle"
+                aria-hidden="true"
+              />
+              チャットで学ぶ
+            </h2>
             <a
               className="text-sm font-bold text-teal-700"
               href="/practice/chats/"
@@ -335,8 +234,9 @@ export function TopPage() {
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="チャット教材を検索"
-                className="w-full rounded-xl border border-gray-200 bg-white py-2.5 pl-9 pr-9 text-sm text-gray-800 placeholder-gray-400 outline-none focus:border-amber-400"
+                aria-label="チャット教材を検索"
+                placeholder="単元名で検索　例：江戸幕府、光合成"
+                className="w-full rounded-xl border border-gray-200 bg-white py-2.5 pl-9 pr-9 text-sm text-gray-800 placeholder-gray-400 outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-100"
                 style={{ fontFamily: "'Noto Sans JP', sans-serif" }}
               />
               {searchQuery && (
@@ -394,11 +294,75 @@ export function TopPage() {
             )}
           </div>
 
-          <main className="py-5">
+          <main className="pb-5 pt-3">
+            <div className="grid gap-2.5">
+              {subjects.map((subject) => {
+                const Icon = iconMap[subject.icon] || Scroll;
+                const isAvailable = subject.isAvailable;
+
+                if (isAvailable) {
+                  return (
+                    <Link
+                      key={subject.id}
+                      to={`/subjects/${subject.id}/`}
+                      className="flex items-center group gap-3 rounded-2xl border border-slate-200/80 bg-white px-4 py-3 shadow-sm transition hover:border-teal-400 hover:shadow-md active:scale-[.99]"
+                    >
+                      <div
+                        aria-hidden="true"
+                        className="h-12 w-12 shrink-0 rounded-full ring-1 ring-black/5"
+                        style={{
+                          backgroundColor: chatCast(subject.id).color,
+                          backgroundImage: 'url(/images/chat-avatars.webp)',
+                          backgroundPosition:
+                            chatCast(subject.id).column * 25 + '% top',
+                          backgroundSize: '500% 200%',
+                        }}
+                      />
+                      <div className="flex-1">
+                        <h3 className="text-lg font-semibold text-gray-800">
+                          <Icon
+                            aria-hidden="true"
+                            className="mr-1.5 inline-block h-4 w-4 text-teal-700"
+                          />
+                          {subject.name}
+                        </h3>
+                        <p className="text-xs text-slate-500">
+                          {subject.description}
+                        </p>
+                      </div>
+                      <ChevronRight
+                        aria-hidden="true"
+                        className="h-5 w-5 text-slate-400 group-hover:text-teal-700"
+                      />
+                    </Link>
+                  );
+                }
+
+                return (
+                  <div
+                    key={subject.id}
+                    className="flex items-center gap-4 rounded-xl bg-gray-100 p-4 opacity-60"
+                  >
+                    <div className="flex h-14 w-14 items-center justify-center rounded-full bg-gray-200">
+                      <Lock className="h-6 w-6 text-gray-400" />
+                    </div>
+                    <div className="flex-1">
+                      <h3 className="text-lg font-semibold text-gray-500">
+                        {subject.name}
+                      </h3>
+                      <p className="text-sm text-gray-400">
+                        {subject.description}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
             {/* 使い方ガイド - 初回ユーザー向け */}
             {!hasProgress && (
-              <details className="mb-4 rounded-xl bg-amber-50 p-3">
-                <summary className="cursor-pointer text-sm font-bold text-amber-800">
+              <details className="mt-4 rounded-xl bg-white px-4 py-3 ring-1 ring-slate-200">
+                <summary className="cursor-pointer text-sm font-bold text-teal-800">
                   はじめての方へ 学習の進め方
                 </summary>
                 <div className="pt-4">
@@ -453,67 +417,11 @@ export function TopPage() {
                     </div>
                   </div>
                   <p className="mt-3 text-center text-xs text-amber-600">
-                    まずは下の科目をタップしてね
+                    まずは上の科目をタップしてね
                   </p>
                 </div>
               </details>
             )}
-
-            <p className="mb-4 text-xs text-gray-400">
-              ※ コンテンツは準備中のため、一部に不備がある場合があります
-            </p>
-
-            <h2 className="mb-4 text-lg font-semibold text-gray-800">
-              科目をえらぶ
-            </h2>
-
-            <div className="space-y-3">
-              {subjects.map((subject) => {
-                const Icon = iconMap[subject.icon] || Scroll;
-                const isAvailable = subject.isAvailable;
-
-                if (isAvailable) {
-                  return (
-                    <Link
-                      key={subject.id}
-                      to={`/subjects/${subject.id}/`}
-                      className="flex items-center gap-4 rounded-xl bg-white p-4 shadow-sm transition-transform active:scale-98"
-                    >
-                      <div className="flex h-14 w-14 items-center justify-center rounded-full bg-primary/10">
-                        <Icon className="h-7 w-7 text-primary" />
-                      </div>
-                      <div className="flex-1">
-                        <h3 className="text-lg font-semibold text-gray-800">
-                          {subject.name}
-                        </h3>
-                        <p className="text-sm text-gray-500">
-                          {subject.description}
-                        </p>
-                      </div>
-                    </Link>
-                  );
-                }
-
-                return (
-                  <div
-                    key={subject.id}
-                    className="flex items-center gap-4 rounded-xl bg-gray-100 p-4 opacity-60"
-                  >
-                    <div className="flex h-14 w-14 items-center justify-center rounded-full bg-gray-200">
-                      <Lock className="h-6 w-6 text-gray-400" />
-                    </div>
-                    <div className="flex-1">
-                      <h3 className="text-lg font-semibold text-gray-500">
-                        {subject.name}
-                      </h3>
-                      <p className="text-sm text-gray-400">
-                        {subject.description}
-                      </p>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
 
             {/* お気に入りセクション */}
             {bookmarkedTopicIds.length > 0 && (
@@ -702,37 +610,133 @@ export function TopPage() {
                 )}
               </div>
             )}
-            {/* 公式LINE */}
-            <a
-              href="https://lin.ee/UbVQuHd"
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => trackEvent('line_click', 'top_footer')}
-              className="mt-6 flex items-center gap-3 rounded-xl border border-gray-200 bg-white p-3"
-            >
-              <div
-                className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full"
-                style={{ backgroundColor: '#06C755' }}
-              >
-                <svg viewBox="0 0 24 24" className="h-5 w-5 fill-white">
-                  <path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.627-.63h2.386c.349 0 .63.285.63.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.627-.63.349 0 .631.285.631.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314" />
-                </svg>
-              </div>
-              <div className="flex-1 min-w-0">
-                <p className="text-xs font-semibold text-gray-700">公式LINE</p>
-                <p className="text-xs text-gray-400">
-                  最新情報・お得な情報をお届け
-                </p>
-              </div>
-              <ChevronRight className="h-4 w-4 flex-shrink-0 text-gray-300" />
-            </a>
-
-            <p className="mt-4 pb-4 text-center text-xs text-gray-300">
-              &copy; チャットでスタディ
-            </p>
           </main>
         </div>
+        <section aria-label="学習方法" className="pb-2">
+          <h2 className="mb-4 flex items-center gap-2 text-xl font-bold text-slate-800">
+            <BookOpen className="h-6 w-6 text-teal-700" aria-hidden="true" />
+            問題を解いて覚える
+          </h2>
+          <a
+            href="/practice/"
+            className="flex items-center gap-3 rounded-2xl border border-teal-200 bg-teal-50 p-4 text-teal-900 hover:bg-teal-100 "
+          >
+            <img
+              alt=""
+              className="w-20"
+              width="90"
+              height="57"
+              src="/practice/hero.svg"
+            />
+            <span className="flex-1">
+              <strong className="block text-lg ">練習問題・プリント</strong>
+              <span className="text-xs">
+                数学・英語・理科・社会をその場で採点
+              </span>
+            </span>
+            <ChevronRight className="shrink-0" aria-hidden="true" />
+          </a>
+          <div className="mt-2 grid grid-cols-3 gap-2 text-center text-sm font-bold text-teal-800">
+            {[1, 2, 3].map((n) => (
+              <a
+                key={n}
+                href={`/practice/grade${n}/`}
+                className="rounded-xl border border-teal-200 bg-white py-3 hover:bg-teal-50"
+              >
+                中{n} の問題
+              </a>
+            ))}
+          </div>
+          <div className="mt-3 grid grid-cols-2 gap-2 text-center font-bold">
+            <a
+              className="rounded-xl border border-sky-200 bg-sky-50 px-2 py-3 text-sky-900 hover:bg-sky-100"
+              href="/flashcards/"
+            >
+              暗記カード
+              <span className="block text-xs font-normal">めくって覚える</span>
+            </a>
+            <a
+              className="rounded-xl border border-orange-200 bg-orange-50 px-2 py-3 text-orange-900 hover:bg-orange-100"
+              href="/game/"
+            >
+              勉強ゲーム
+              <span className="block text-xs font-normal">4択クイズに挑戦</span>
+            </a>
+          </div>
+          <a
+            href="/practice/qa/"
+            className="mt-3 flex items-center justify-between rounded-xl bg-teal-700 p-3 font-bold text-white hover:bg-teal-800"
+          >
+            一問一答クイズ <ChevronRight aria-hidden="true" />
+          </a>
+          <a
+            href="/typing/top/"
+            className="mt-3 flex items-center gap-3 rounded-xl bg-amber-100 p-3 font-bold text-amber-950"
+          >
+            <Keyboard aria-hidden="true" /> タイピングで覚える{' '}
+            <span className="ml-auto text-xs">パソコン向け</span>
+          </a>
+          <a
+            className="mt-3 flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-3 font-bold text-slate-700 hover:bg-teal-50"
+            href="/practice/terms/"
+          >
+            <BookOpen aria-hidden="true" />
+            重要用語・英単語一覧
+            <ChevronRight className="ml-auto h-5 w-5" />
+          </a>
+          <div className="mt-5 hidden gap-3 lg:grid lg:grid-cols-2">
+            {[
+              ['kofun', '歴史', '前方後円墳', 'history/03-kofun-era'],
+              ['fern', '理科', 'シダ植物', 'science/sci1-plant-groups'],
+            ].map(([img, name, title, path]) => (
+              <a
+                className="overflow-hidden rounded-2xl bg-white shadow-sm"
+                href={'/practice/' + path + '/'}
+                key={img}
+              >
+                <img
+                  alt=""
+                  className="aspect-[2/1] w-full object-cover"
+                  src={'/practice/' + img + '.webp'}
+                />
+                <div className="px-4 py-3 text-sm font-bold text-slate-800">
+                  {name} {title} ›
+                </div>
+              </a>
+            ))}
+          </div>
+        </section>
       </div>
+      <footer className="mx-auto max-w-lg px-4">
+        {/* 公式LINE */}
+        <a
+          href={OFFICIAL_LINE_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => trackEvent('line_click', 'top_footer')}
+          className="mt-6 flex items-center gap-3 rounded-xl border border-gray-200 bg-white p-3"
+        >
+          <div
+            className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full"
+            style={{ backgroundColor: '#06C755' }}
+          >
+            <svg viewBox="0 0 24 24" className="h-5 w-5 fill-white">
+              <path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.627-.63h2.386c.349 0 .63.285.63.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.627-.63.349 0 .631.285.631.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314" />
+            </svg>
+          </div>
+          <div className="flex-1 min-w-0">
+            <p className="text-xs font-semibold text-gray-700">公式LINE</p>
+            <p className="text-xs text-gray-400">
+              最新情報・お得な情報をお届け
+            </p>
+          </div>
+          <ChevronRight className="h-4 w-4 flex-shrink-0 text-gray-300" />
+        </a>
+
+        <p className="mt-4 pb-4 text-center text-xs text-gray-300">
+          &copy; チャットでスタディ
+        </p>
+      </footer>
       {showSurvey && <SurveyPopup onDismiss={dismissSurvey} />}
     </div>
   );

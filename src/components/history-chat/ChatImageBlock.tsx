@@ -2,13 +2,24 @@ import { memo, useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ImageLightbox } from '../common/ImageLightbox';
 
+export const weatherSources: Record<string, [string, string]> = {
+  '/images/chat/jma-winter.webp': ['2401', '1月25日'],
+  '/images/chat/jma-rain.webp': ['2406', '6月24日'],
+  '/images/chat/jma-typhoon.webp': ['2408', '8月26日'],
+};
+
 interface ChatImageBlockProps {
   src: string;
   alt: string;
   caption?: string;
 }
 
-export const ChatImageBlock = memo(function ChatImageBlock({ src, alt, caption }: ChatImageBlockProps) {
+export const ChatImageBlock = memo(function ChatImageBlock({
+  src,
+  alt,
+  caption,
+}: ChatImageBlockProps) {
+  const weather = weatherSources[src];
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
   const [hasError, setHasError] = useState(false);
   const [isLoaded, setIsLoaded] = useState(false);
@@ -66,24 +77,24 @@ export const ChatImageBlock = memo(function ChatImageBlock({ src, alt, caption }
               </div>
             </div>
           ) : (
-            <div className="relative inline-block">
+            <div className="relative flex h-[clamp(145px,27dvh,225px)] w-full items-center justify-center">
               {shouldLoad && (
                 <img
                   ref={imgRef}
                   src={src}
                   alt={alt}
-                  className={`max-h-[240px] w-full cursor-pointer object-contain transition-opacity duration-300 ${isLoaded ? 'opacity-100' : 'opacity-0'}`}
+                  className={`h-full w-full cursor-pointer object-contain transition-opacity duration-300 ${isLoaded ? 'opacity-100' : 'opacity-0'}`}
                   onClick={handleImageClick}
                   onLoad={() => setIsLoaded(true)}
                   onError={() => setHasError(true)}
                 />
               )}
               {!isLoaded && !hasError && (
-                <div className="flex h-[160px] w-full items-center justify-center">
+                <div className="flex absolute inset-0 items-center justify-center">
                   <div className="h-6 w-6 animate-spin rounded-full border-2 border-gray-200 border-t-amber-500" />
                 </div>
               )}
-              {isLoaded && (
+              {isLoaded && !weather && (
                 <span
                   className="absolute bottom-1 right-1 text-[10px] text-gray-400"
                   style={{ fontFamily: "'Noto Sans JP', sans-serif" }}
@@ -101,6 +112,17 @@ export const ChatImageBlock = memo(function ChatImageBlock({ src, alt, caption }
           >
             {caption}
           </p>
+        )}
+        {weather && (
+          <a
+            className="block pb-3 text-center text-[11px] text-teal-800 underline"
+            href={`https://www.data.jma.go.jp/yoho/data/hibiten/2024/${weather[0]}.pdf#page=2`}
+            target="_blank"
+            rel="noreferrer"
+            onClick={(event) => event.stopPropagation()}
+          >
+            出典 気象庁「日々の天気図」2024年{weather[1]}（抜粋）
+          </a>
         )}
       </motion.div>
 

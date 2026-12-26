@@ -40,10 +40,8 @@ export const africaEconomyChat: HistoryChat = {
       text: '産業の課題',
     },
     {
-      type: 'image',
-      src: '/images/geography/grade1/world-regions/africa-monoculture-economy.png',
-      alt: 'アフリカの産業と経済の概観',
-      caption: 'モノカルチャー経済の構造とプランテーション・レアメタルの分布',
+      type: 'narrator',
+      text: '<strong>資料を読むポイント</strong><br/>輸出が一つの産品に偏ると、価格が下がったとき何が起こるかな？',
     },
     {
       type: 'narrator',
@@ -128,7 +126,8 @@ export const africaEconomyChat: HistoryChat = {
         { letter: 'C', text: 'コーヒー', correct: false },
         { letter: 'D', text: '天然ゴム', correct: false },
       ],
-      explanation: '<strong>正解はB</strong>です。プランテーションではカカオ・コーヒー・天然ゴムなどの<ruby>商品作物<rp>(</rp><rt>しょうひんさくもつ</rt><rp>)</rp></ruby>が<ruby>栽培<rp>(</rp><rt>さいばい</rt><rp>)</rp></ruby>されます。米は主に自給用の作物です。',
+      explanation:
+        '<strong>正解はB</strong>です。プランテーションではカカオ・コーヒー・天然ゴムなどの<ruby>商品作物<rp>(</rp><rt>しょうひんさくもつ</rt><rp>)</rp></ruby>が<ruby>栽培<rp>(</rp><rt>さいばい</rt><rp>)</rp></ruby>されます。米は主に自給用の作物です。',
     },
 
     // ===== ギニア湾沿岸のカカオ生産 =====
@@ -176,10 +175,12 @@ export const africaEconomyChat: HistoryChat = {
       text: '<strong><span class="keyword">フェアトレード</span></strong>という取り組みがあるよ。<ruby>生産者<rp>(</rp><rt>せいさんしゃ</rt><rp>)</rp></ruby>に<ruby>適正<rp>(</rp><rt>てきせい</rt><rp>)</rp></ruby>な価格を<ruby>支払<rp>(</rp><rt>しはら</rt><rp>)</rp></ruby>って、<ruby>児童労働<rp>(</rp><rt>じどうろうどう</rt><rp>)</rp></ruby>をなくすことも目指しているんだ',
     },
     {
-      type: 'image',
-      src: '/images/geography/grade1/world-regions/africa-cacao-production-chart.svg',
-      alt: 'カカオ豆の生産量上位国グラフ（準備中）',
-      caption: 'コートジボワール・ガーナが世界の約60%を生産（準備中）出典：FAO統計',
+      type: 'comparison',
+      title: '西アフリカとカカオ',
+      rows: [
+        ['主な生産国', 'コートジボワール・ガーナ'],
+        ['特定の輸出品に依存するリスク', '国際価格の変動で収入が不安定になる'],
+      ],
     },
     {
       type: 'summary-point',
@@ -194,7 +195,8 @@ export const africaEconomyChat: HistoryChat = {
         { letter: 'C', text: 'モノカルチャー', correct: false },
         { letter: 'D', text: 'プランテーション', correct: false },
       ],
-      explanation: '<strong>正解はA</strong>です。フェアトレードは<ruby>生産者<rp>(</rp><rt>せいさんしゃ</rt><rp>)</rp></ruby>に<ruby>適正<rp>(</rp><rt>てきせい</rt><rp>)</rp></ruby>な価格を<ruby>支払<rp>(</rp><rt>しはら</rt><rp>)</rp></ruby>い、<ruby>児童労働<rp>(</rp><rt>じどうろうどう</rt><rp>)</rp></ruby>をなくすことも目指しています。',
+      explanation:
+        '<strong>正解はA</strong>です。フェアトレードは<ruby>生産者<rp>(</rp><rt>せいさんしゃ</rt><rp>)</rp></ruby>に<ruby>適正<rp>(</rp><rt>てきせい</rt><rp>)</rp></ruby>な価格を<ruby>支払<rp>(</rp><rt>しはら</rt><rp>)</rp></ruby>い、<ruby>児童労働<rp>(</rp><rt>じどうろうどう</rt><rp>)</rp></ruby>をなくすことも目指しています。',
     },
 
     // ===== ICT・携帯電話の活用 =====

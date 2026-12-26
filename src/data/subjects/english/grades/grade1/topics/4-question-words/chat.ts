@@ -100,7 +100,8 @@ export const questionWordsChat: HistoryChat = {
         { letter: 'C', text: 'Where is this?', correct: false },
         { letter: 'D', text: 'What is this?', correct: true },
       ],
-      explanation: '「何」は <strong>what</strong> だよ。<ruby>一番<rt>いちばん</rt></ruby><ruby>最初<rt>さいしょ</rt></ruby>に<ruby>置<rt>お</rt></ruby>いて <strong>What is this?</strong>',
+      explanation:
+        '「何」は <strong>what</strong> だよ。<ruby>一番<rt>いちばん</rt></ruby><ruby>最初<rt>さいしょ</rt></ruby>に<ruby>置<rt>お</rt></ruby>いて <strong>What is this?</strong>',
     },
     {
       type: 'date',
@@ -153,7 +154,8 @@ export const questionWordsChat: HistoryChat = {
         { letter: 'C', text: 'When is your birthday?', correct: true },
         { letter: 'D', text: 'Who is your birthday?', correct: false },
       ],
-      explanation: '「いつ」は <strong>when</strong> だよ。When is your birthday?',
+      explanation:
+        '「いつ」は <strong>when</strong> だよ。When is your birthday?',
     },
     {
       type: 'date',
@@ -199,14 +201,25 @@ export const questionWordsChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '「あなたは本を何冊もっていますか？」を英語にするとき、最初にくるのは？',
+      question:
+        '「あなたは本を何冊もっていますか？」を英語にするとき、最初にくるのは？',
       options: [
         { letter: 'A', text: 'What books', correct: false },
         { letter: 'B', text: 'How many books', correct: true },
         { letter: 'C', text: 'How old', correct: false },
         { letter: 'D', text: 'Where books', correct: false },
       ],
-      explanation: '「何<ruby>冊<rt>さつ</rt></ruby>」は <strong>how many</strong> だよ。How many books do you have?',
+      explanation:
+        '「何<ruby>冊<rt>さつ</rt></ruby>」は <strong>how many</strong> だよ。How many books do you have?',
+    },
+    {
+      type: 'comparison',
+      title: '答えから疑問詞を選ぼう',
+      rows: [
+        ['人', 'Who is she? — My sister.'],
+        ['場所', 'Where is she? — In the park.'],
+        ['様子', 'How is she? — Fine, thanks.'],
+      ],
     },
     {
       type: 'end',

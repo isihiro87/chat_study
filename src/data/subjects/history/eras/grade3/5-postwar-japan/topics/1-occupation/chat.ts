@@ -138,6 +138,15 @@ export const occupationChat: HistoryChat = {
         '<strong>正解はC「<ruby>無条件降伏<rp>(</rp><rt>むじょうけんこうふく</rt><rp>)</rp></ruby>」</strong>です。1945年8月、日本は<strong>ポツダム宣言</strong>を受け入れて<ruby>無条件降伏<rp>(</rp><rt>むじょうけんこうふく</rt><rp>)</rp></ruby>しました。',
     },
     {
+      type: 'comparison',
+      title: '占領下の民主化と目的',
+      rows: [
+        ['女性参政権', '女性の政治参加を認める'],
+        ['財閥解体', '一部の企業集団への経済力の集中を抑える'],
+        ['農地改革', '自分の土地を耕す自作農を増やす'],
+      ],
+    },
+    {
       type: 'end',
       points: [
         '<strong>ポツダム<ruby>宣言<rp>(</rp><rt>せんげん</rt><rp>)</rp></ruby></strong>を受け入れ<ruby>無条件降伏<rp>(</rp><rt>むじょうけんこうふく</rt><rp>)</rp></ruby>（1945年8月）',

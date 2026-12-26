@@ -4,7 +4,8 @@ export const unit1HelloVocabChat: HistoryChat = {
   id: 'eng-vocab-unit1',
   icon: '👋',
   title: 'Hello, Everyone! の<ruby>単語<rt>たんご</rt></ruby>をマスター',
-  subtitle: '〜中1<ruby>英語<rt>えいご</rt></ruby> Unit 1〜 <ruby>自己紹介<rt>じこしょうかい</rt></ruby>のことば40<ruby>語<rt>ご</rt></ruby>',
+  subtitle:
+    '〜中1<ruby>英語<rt>えいご</rt></ruby> Unit 1〜 <ruby>自己紹介<rt>じこしょうかい</rt></ruby>のことば40<ruby>語<rt>ご</rt></ruby>',
   characters: [
     {
       id: 'teacher',
@@ -51,7 +52,7 @@ export const unit1HelloVocabChat: HistoryChat = {
       side: 'left',
       characterId: 'teacher',
       expression: 'explaining',
-      text: 'まずこのエディの<ruby>自己紹介<rt>じこしょうかい</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んでみよう！<br/><br/><strong>I\'m Edward Trout. Call me Eddy.</strong><br/>（<ruby>私<rt>わたし</rt></ruby>はエドワード・トラウトです。エディと<ruby>呼<rt>よ</rt></ruby>んでください。）<br/><br/><strong>I\'m twelve. I\'m from South Africa.</strong><br/>（12<ruby>歳<rt>さい</rt></ruby>です。<ruby>南<rt>みなみ</rt></ruby>アフリカ<ruby>出身<rt>しゅっしん</rt></ruby>です。）<br/><br/><strong>I like Japanese sweets.</strong><br/>（<ruby>和菓子<rt>わがし</rt></ruby>が<ruby>好<rt>す</rt></ruby>きです。）',
+      text: "まずこのエディの<ruby>自己紹介<rt>じこしょうかい</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んでみよう！<br/><br/><strong>I'm Edward Trout. Call me Eddy.</strong><br/>（<ruby>私<rt>わたし</rt></ruby>はエドワード・トラウトです。エディと<ruby>呼<rt>よ</rt></ruby>んでください。）<br/><br/><strong>I'm twelve. I'm from South Africa.</strong><br/>（12<ruby>歳<rt>さい</rt></ruby>です。<ruby>南<rt>みなみ</rt></ruby>アフリカ<ruby>出身<rt>しゅっしん</rt></ruby>です。）<br/><br/><strong>I like Japanese sweets.</strong><br/>（<ruby>和菓子<rt>わがし</rt></ruby>が<ruby>好<rt>す</rt></ruby>きです。）",
       speakable: [
         "I'm Edward Trout.",
         'Call me Eddy.',
@@ -79,14 +80,14 @@ export const unit1HelloVocabChat: HistoryChat = {
       side: 'right',
       characterId: 'student',
       expression: 'surprised',
-      text: 'なるほど！じゃあ「I\'m from South Africa.」の <strong>from</strong> はどういう<ruby>意味<rt>いみ</rt></ruby>ですか？',
+      text: "なるほど！じゃあ「I'm from South Africa.」の <strong>from</strong> はどういう<ruby>意味<rt>いみ</rt></ruby>ですか？",
     },
     {
       type: 'message',
       side: 'left',
       characterId: 'teacher',
       expression: 'explaining',
-      text: '<strong>from</strong> は「〜から」「〜<ruby>出身<rt>しゅっしん</rt></ruby>の」を<ruby>表<rt>あらわ</rt></ruby>す<ruby>言葉<rt>ことば</rt></ruby>だよ。<ruby>出身地<rt>しゅっしんち</rt></ruby>を<ruby>言<rt>い</rt></ruby>うときに<ruby>必<rt>かなら</rt></ruby>ず<ruby>使<rt>つか</rt></ruby>う！<br/><br/>I\'m <strong>from</strong> South Africa.（<ruby>南<rt>みなみ</rt></ruby>アフリカ<ruby>出身<rt>しゅっしん</rt></ruby>）<br/>I\'m <strong>from</strong> Tokyo.（<ruby>東京<rt>とうきょう</rt></ruby><ruby>出身<rt>しゅっしん</rt></ruby>）<br/>I\'m <strong>from</strong> Nagoya.（<ruby>名古屋<rt>なごや</rt></ruby><ruby>出身<rt>しゅっしん</rt></ruby>）<br/><br/>「I\'m from + <ruby>地名<rt>ちめい</rt></ruby>」で<ruby>自己紹介<rt>じこしょうかい</rt></ruby>に<ruby>使<rt>つか</rt></ruby>えるよ！',
+      text: "<strong>from</strong> は「〜から」「〜<ruby>出身<rt>しゅっしん</rt></ruby>の」を<ruby>表<rt>あらわ</rt></ruby>す<ruby>言葉<rt>ことば</rt></ruby>だよ。<ruby>出身地<rt>しゅっしんち</rt></ruby>を<ruby>言<rt>い</rt></ruby>うときに<ruby>必<rt>かなら</rt></ruby>ず<ruby>使<rt>つか</rt></ruby>う！<br/><br/>I'm <strong>from</strong> South Africa.（<ruby>南<rt>みなみ</rt></ruby>アフリカ<ruby>出身<rt>しゅっしん</rt></ruby>）<br/>I'm <strong>from</strong> Tokyo.（<ruby>東京<rt>とうきょう</rt></ruby><ruby>出身<rt>しゅっしん</rt></ruby>）<br/>I'm <strong>from</strong> Nagoya.（<ruby>名古屋<rt>なごや</rt></ruby><ruby>出身<rt>しゅっしん</rt></ruby>）<br/><br/>「I'm from + <ruby>地名<rt>ちめい</rt></ruby>」で<ruby>自己紹介<rt>じこしょうかい</rt></ruby>に<ruby>使<rt>つか</rt></ruby>えるよ！",
       speakable: ["I'm from Tokyo."],
     },
     {
@@ -109,7 +110,8 @@ export const unit1HelloVocabChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '「<ruby>私<rt>わたし</rt></ruby>を ケン と<ruby>呼<rt>よ</rt></ruby>んでください」を<ruby>英語<rt>えいご</rt></ruby>で<ruby>言<rt>い</rt></ruby>うと？',
+      question:
+        '「<ruby>私<rt>わたし</rt></ruby>を ケン と<ruby>呼<rt>よ</rt></ruby>んでください」を<ruby>英語<rt>えいご</rt></ruby>で<ruby>言<rt>い</rt></ruby>うと？',
       options: [
         { letter: 'A', text: 'Call I Ken.', correct: false },
         { letter: 'B', text: 'Call my Ken.', correct: false },
@@ -136,7 +138,7 @@ export const unit1HelloVocabChat: HistoryChat = {
       side: 'left',
       characterId: 'teacher',
       expression: 'explaining',
-      text: 'この<ruby>会話<rt>かいわ</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んでみて！<br/><br/><ruby>理子<rt>りこ</rt></ruby>: <strong>Eddy, do you like rugby?</strong><br/>（エディ、ラグビーは<ruby>好<rt>す</rt></ruby>き？）<br/>エディ: <strong>Yes, I do.</strong><br/>（うん、<ruby>好<rt>す</rt></ruby>きだよ。）<br/><ruby>理子<rt>りこ</rt></ruby>: <strong>I\'m a rugby fan, too. I often watch rugby with my friends.</strong><br/>（<ruby>私<rt>わたし</rt></ruby>もラグビーのファンだよ。<ruby>友達<rt>ともだち</rt></ruby>とよくラグビーを<ruby>見<rt>み</rt></ruby>るんだ。）<br/>エディ: <strong>Great!</strong><br/>（いいね！）',
+      text: "この<ruby>会話<rt>かいわ</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んでみて！<br/><br/><ruby>理子<rt>りこ</rt></ruby>: <strong>Eddy, do you like rugby?</strong><br/>（エディ、ラグビーは<ruby>好<rt>す</rt></ruby>き？）<br/>エディ: <strong>Yes, I do.</strong><br/>（うん、<ruby>好<rt>す</rt></ruby>きだよ。）<br/><ruby>理子<rt>りこ</rt></ruby>: <strong>I'm a rugby fan, too. I often watch rugby with my friends.</strong><br/>（<ruby>私<rt>わたし</rt></ruby>もラグビーのファンだよ。<ruby>友達<rt>ともだち</rt></ruby>とよくラグビーを<ruby>見<rt>み</rt></ruby>るんだ。）<br/>エディ: <strong>Great!</strong><br/>（いいね！）",
       speakable: [
         'Do you like rugby?',
         'Yes, I do.',
@@ -157,21 +159,21 @@ export const unit1HelloVocabChat: HistoryChat = {
       side: 'left',
       characterId: 'teacher',
       expression: 'happy',
-      text: 'その<ruby>通<rt>とお</rt></ruby>り！<strong>fan</strong> は「<ruby>扇風機<rt>せんぷうき</rt></ruby>」と「ファン（<ruby>愛好者<rt>あいこうしゃ</rt></ruby>）」の<ruby>両方<rt>りょうほう</rt></ruby>の<ruby>意味<rt>いみ</rt></ruby>があるんだ。ここでは「ファン」の<ruby>方<rt>ほう</rt></ruby>。<br/><br/>I\'m a rugby <strong>fan</strong>.（<ruby>私<rt>わたし</rt></ruby>はラグビーのファンです）<br/>I\'m a baseball <strong>fan</strong>.（<ruby>野球<rt>やきゅう</rt></ruby>のファンです）<br/><br/>「a + 好きなもの + fan」の<ruby>形<rt>かたち</rt></ruby>で使うよ！',
+      text: "その<ruby>通<rt>とお</rt></ruby>り！<strong>fan</strong> は「<ruby>扇風機<rt>せんぷうき</rt></ruby>」と「ファン（<ruby>愛好者<rt>あいこうしゃ</rt></ruby>）」の<ruby>両方<rt>りょうほう</rt></ruby>の<ruby>意味<rt>いみ</rt></ruby>があるんだ。ここでは「ファン」の<ruby>方<rt>ほう</rt></ruby>。<br/><br/>I'm a rugby <strong>fan</strong>.（<ruby>私<rt>わたし</rt></ruby>はラグビーのファンです）<br/>I'm a baseball <strong>fan</strong>.（<ruby>野球<rt>やきゅう</rt></ruby>のファンです）<br/><br/>「a + 好きなもの + fan」の<ruby>形<rt>かたち</rt></ruby>で使うよ！",
     },
     {
       type: 'message',
       side: 'right',
       characterId: 'student',
       expression: 'thinking',
-      text: '「I\'m a rugby fan, <strong>too</strong>.」の <strong>too</strong> は？',
+      text: "「I'm a rugby fan, <strong>too</strong>.」の <strong>too</strong> は？",
     },
     {
       type: 'message',
       side: 'left',
       characterId: 'teacher',
       expression: 'explaining',
-      text: '<strong>too</strong> は「…もまた」って<ruby>意味<rt>いみ</rt></ruby>。<ruby>相手<rt>あいて</rt></ruby>に<ruby>共感<rt>きょうかん</rt></ruby>するときによく使う！<br/><br/>エディが「<ruby>好<rt>す</rt></ruby>き」って言った → <ruby>理子<rt>りこ</rt></ruby>も「<ruby>私<rt>わたし</rt></ruby>もファンだよ」と<ruby>共感<rt>きょうかん</rt></ruby><br/>→ I\'m a rugby fan, <strong>too</strong>.<br/><br/>ふつう文の<ruby>最後<rt>さいご</rt></ruby>に <strong>「, too.」</strong> の<ruby>形<rt>かたち</rt></ruby>でつけるよ。',
+      text: "<strong>too</strong> は「…もまた」って<ruby>意味<rt>いみ</rt></ruby>。<ruby>相手<rt>あいて</rt></ruby>に<ruby>共感<rt>きょうかん</rt></ruby>するときによく使う！<br/><br/>エディが「<ruby>好<rt>す</rt></ruby>き」って言った → <ruby>理子<rt>りこ</rt></ruby>も「<ruby>私<rt>わたし</rt></ruby>もファンだよ」と<ruby>共感<rt>きょうかん</rt></ruby><br/>→ I'm a rugby fan, <strong>too</strong>.<br/><br/>ふつう文の<ruby>最後<rt>さいご</rt></ruby>に <strong>「, too.」</strong> の<ruby>形<rt>かたち</rt></ruby>でつけるよ。",
     },
     {
       type: 'message',
@@ -193,7 +195,8 @@ export const unit1HelloVocabChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '「<ruby>私<rt>わたし</rt></ruby>はよくサッカーを<ruby>友達<rt>ともだち</rt></ruby>と<ruby>見<rt>み</rt></ruby>ます。」を<ruby>英語<rt>えいご</rt></ruby>にするとき、(　　) に<ruby>入<rt>はい</rt></ruby>る<ruby>順番<rt>じゅんばん</rt></ruby>は？\nI (　1　) watch soccer (　2　) my friends.',
+      question:
+        '「<ruby>私<rt>わたし</rt></ruby>はよくサッカーを<ruby>友達<rt>ともだち</rt></ruby>と<ruby>見<rt>み</rt></ruby>ます。」を<ruby>英語<rt>えいご</rt></ruby>にするとき、(　　) に<ruby>入<rt>はい</rt></ruby>る<ruby>順番<rt>じゅんばん</rt></ruby>は？\nI (　1　) watch soccer (　2　) my friends.',
       options: [
         { letter: 'A', text: '1: with / 2: often', correct: false },
         { letter: 'B', text: '1: often / 2: with', correct: true },
@@ -220,7 +223,7 @@ export const unit1HelloVocabChat: HistoryChat = {
       side: 'left',
       characterId: 'teacher',
       expression: 'explaining',
-      text: 'この<ruby>会話<rt>かいわ</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んでみよう！<br/><br/>アナ: <strong>Do you like comics?</strong><br/>（マンガは<ruby>好<rt>す</rt></ruby>き？）<br/><ruby>理子<rt>りこ</rt></ruby>: <strong>Yes, I do. I draw comics, too.</strong><br/>（うん。<ruby>私<rt>わたし</rt></ruby>もマンガをかくの。）<br/>アナ: <strong>Wow! Are you an anime fan?</strong><br/>（すごい！アニメのファンなの？）<br/><ruby>理子<rt>りこ</rt></ruby>: <strong>Yes, I am.</strong><br/>アナ: <strong>So, are you in the manga club?</strong><br/>（じゃあ、マンガ<ruby>部<rt>ぶ</rt></ruby>に<ruby>入<rt>はい</rt></ruby>ってるの？）<br/><ruby>理子<rt>りこ</rt></ruby>: <strong>No, I\'m not. I\'m in the art club.</strong><br/>（いいえ、ちがうの。<ruby>美術部<rt>びじゅつぶ</rt></ruby>に<ruby>入<rt>はい</rt></ruby>ってる。）',
+      text: "この<ruby>会話<rt>かいわ</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んでみよう！<br/><br/>アナ: <strong>Do you like comics?</strong><br/>（マンガは<ruby>好<rt>す</rt></ruby>き？）<br/><ruby>理子<rt>りこ</rt></ruby>: <strong>Yes, I do. I draw comics, too.</strong><br/>（うん。<ruby>私<rt>わたし</rt></ruby>もマンガをかくの。）<br/>アナ: <strong>Wow! Are you an anime fan?</strong><br/>（すごい！アニメのファンなの？）<br/><ruby>理子<rt>りこ</rt></ruby>: <strong>Yes, I am.</strong><br/>アナ: <strong>So, are you in the manga club?</strong><br/>（じゃあ、マンガ<ruby>部<rt>ぶ</rt></ruby>に<ruby>入<rt>はい</rt></ruby>ってるの？）<br/><ruby>理子<rt>りこ</rt></ruby>: <strong>No, I'm not. I'm in the art club.</strong><br/>（いいえ、ちがうの。<ruby>美術部<rt>びじゅつぶ</rt></ruby>に<ruby>入<rt>はい</rt></ruby>ってる。）",
       speakable: [
         'Do you like comics?',
         'I draw comics, too.',
@@ -278,7 +281,8 @@ export const unit1HelloVocabChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '「<ruby>美術<rt>びじゅつ</rt></ruby>の<ruby>授業<rt>じゅぎょう</rt></ruby>を<ruby>受<rt>う</rt></ruby>けます」を<ruby>英語<rt>えいご</rt></ruby>で<ruby>言<rt>い</rt></ruby>うと？',
+      question:
+        '「<ruby>美術<rt>びじゅつ</rt></ruby>の<ruby>授業<rt>じゅぎょう</rt></ruby>を<ruby>受<rt>う</rt></ruby>けます」を<ruby>英語<rt>えいご</rt></ruby>で<ruby>言<rt>い</rt></ruby>うと？',
       options: [
         { letter: 'A', text: 'I draw art lessons.', correct: false },
         { letter: 'B', text: 'I watch art lessons.', correct: false },
@@ -292,6 +296,15 @@ export const unit1HelloVocabChat: HistoryChat = {
     // ============================================================
     // まとめ
     // ============================================================
+    {
+      type: 'comparison',
+      title: '自分のことに置き換えてみよう',
+      rows: [
+        ['名前', 'I am Yui.'],
+        ['趣味', 'I like music.'],
+        ['興味', 'I am interested in sports.'],
+      ],
+    },
     {
       type: 'end',
       points: [

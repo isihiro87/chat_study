@@ -60,7 +60,14 @@ export const questionPatternsChat: HistoryChat = {
       characterId: 'teacher',
       expression: 'happy',
       text: '<ruby>例文<rt>れいぶん</rt></ruby>で<ruby>覚<rt>おぼ</rt></ruby>えよう！<br/><br/><strong>Where is the park?</strong><br/>— It is <strong>near</strong> the station.（<ruby>駅<rt>えき</rt></ruby>の<strong>近く</strong>です。）<br/><br/><strong>Where is my bag?</strong><br/>— It is <strong>under</strong> the desk.（<ruby>机<rt>つくえ</rt></ruby>の<strong>下</strong>です。）<br/><br/><strong>Where is the cat?</strong><br/>— It is <strong>on</strong> the chair.（いすの<strong>上</strong>です。）',
-      speakable: ['Where is the park?', 'It is near the station.', 'Where is my bag?', 'It is under the desk.', 'Where is the cat?', 'It is on the chair.'],
+      speakable: [
+        'Where is the park?',
+        'It is near the station.',
+        'Where is my bag?',
+        'It is under the desk.',
+        'Where is the cat?',
+        'It is on the chair.',
+      ],
     },
     {
       type: 'summary-point',
@@ -68,14 +75,16 @@ export const questionPatternsChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '「私のかばんはどこですか？」「机の下です。」— 空欄に入るのは？ It is ___ the desk.',
+      question:
+        '「私のかばんはどこですか？」「机の下です。」— 空欄に入るのは？ It is ___ the desk.',
       options: [
         { letter: 'A', text: 'on', correct: false },
         { letter: 'B', text: 'under', correct: true },
         { letter: 'C', text: 'in', correct: false },
         { letter: 'D', text: 'near', correct: false },
       ],
-      explanation: '「〜の下に」は <strong>under</strong> だよ。It is <strong>under</strong> the desk.',
+      explanation:
+        '「〜の下に」は <strong>under</strong> だよ。It is <strong>under</strong> the desk.',
     },
     {
       type: 'date',
@@ -86,8 +95,13 @@ export const questionPatternsChat: HistoryChat = {
       side: 'left',
       characterId: 'teacher',
       expression: 'explaining',
-      text: '<strong>What</strong> のうしろに<ruby>名詞<rt>めいし</rt></ruby>をつけると、もっと<ruby>具体的<rt>ぐたいてき</rt></ruby>に<ruby>聞<rt>き</rt></ruby>けるよ！<br/><br/><strong>What time</strong> is it?（<strong>何時</strong>ですか？）<br/>— It is three o\'clock.（3時です。）<br/><br/><strong>What sport</strong> do you play?（<strong>何のスポーツ</strong>をしますか？）<br/>— I play soccer.（サッカーをします。）',
-      speakable: ['What time is it?', 'It is three o\'clock.', 'What sport do you play?', 'I play soccer.'],
+      text: "<strong>What</strong> のうしろに<ruby>名詞<rt>めいし</rt></ruby>をつけると、もっと<ruby>具体的<rt>ぐたいてき</rt></ruby>に<ruby>聞<rt>き</rt></ruby>けるよ！<br/><br/><strong>What time</strong> is it?（<strong>何時</strong>ですか？）<br/>— It is three o'clock.（3時です。）<br/><br/><strong>What sport</strong> do you play?（<strong>何のスポーツ</strong>をしますか？）<br/>— I play soccer.（サッカーをします。）",
+      speakable: [
+        'What time is it?',
+        "It is three o'clock.",
+        'What sport do you play?',
+        'I play soccer.',
+      ],
     },
     {
       type: 'message',
@@ -110,7 +124,8 @@ export const questionPatternsChat: HistoryChat = {
         { letter: 'C', text: 'How sport do you play?', correct: false },
         { letter: 'D', text: 'Which sport is you play?', correct: false },
       ],
-      explanation: '「何の〜」は <strong>What + <ruby>名詞<rt>めいし</rt></ruby></strong> で<ruby>表<rt>あらわ</rt></ruby>すよ。<strong>What sport do you play?</strong>',
+      explanation:
+        '「何の〜」は <strong>What + <ruby>名詞<rt>めいし</rt></ruby></strong> で<ruby>表<rt>あらわ</rt></ruby>すよ。<strong>What sport do you play?</strong>',
     },
     {
       type: 'date',
@@ -145,14 +160,25 @@ export const questionPatternsChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '「どうやって学校に来ますか？」「バスで来ます。」— 正しい答えは？',
+      question:
+        '「どうやって学校に来ますか？」「バスで来ます。」— 正しい答えは？',
       options: [
         { letter: 'A', text: 'I come in bus.', correct: false },
         { letter: 'B', text: 'I come on bus.', correct: false },
         { letter: 'C', text: 'I come at bus.', correct: false },
         { letter: 'D', text: 'I come by bus.', correct: true },
       ],
-      explanation: '「〜で（<ruby>乗<rt>の</rt></ruby>り物）」は <strong>by</strong> を使うよ。<strong>I come by bus.</strong>',
+      explanation:
+        '「〜で（<ruby>乗<rt>の</rt></ruby>り物）」は <strong>by</strong> を使うよ。<strong>I come by bus.</strong>',
+    },
+    {
+      type: 'comparison',
+      title: '通学について聞いてみよう',
+      rows: [
+        ['行き先', 'Where do you go? — To school.'],
+        ['時刻', 'What time do you leave home? — At eight.'],
+        ['手段', 'How do you go to school? — By bus.'],
+      ],
     },
     {
       type: 'end',

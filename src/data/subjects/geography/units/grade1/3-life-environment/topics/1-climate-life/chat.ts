@@ -92,11 +92,16 @@ export const climateLifeChat: HistoryChat = {
       question: '亜寒帯のシベリアで高床の家を建てる理由は？',
       options: [
         { letter: 'A', text: '洪水を防ぐため', correct: false },
-        { letter: 'B', text: '永久凍土が溶けて家が傾くのを防ぐため', correct: true },
+        {
+          letter: 'B',
+          text: '永久凍土が溶けて家が傾くのを防ぐため',
+          correct: true,
+        },
         { letter: 'C', text: '風通しをよくするため', correct: false },
         { letter: 'D', text: '害虫を防ぐため', correct: false },
       ],
-      explanation: '<strong>正解はB</strong>です。<ruby>永久凍土<rp>(</rp><rt>えいきゅうとうど</rt><rp>)</rp></ruby>が<ruby>融<rp>(</rp><rt>と</rt><rp>)</rp></ruby>けて家が<ruby>傾<rp>(</rp><rt>かたむ</rt><rp>)</rp></ruby>かないように、<ruby>高床<rp>(</rp><rt>たかゆか</rt><rp>)</rp></ruby>の家を建てています。',
+      explanation:
+        '<strong>正解はB</strong>です。<ruby>永久凍土<rp>(</rp><rt>えいきゅうとうど</rt><rp>)</rp></ruby>が<ruby>融<rp>(</rp><rt>と</rt><rp>)</rp></ruby>けて家が<ruby>傾<rp>(</rp><rt>かたむ</rt><rp>)</rp></ruby>かないように、<ruby>高床<rp>(</rp><rt>たかゆか</rt><rp>)</rp></ruby>の家を建てています。',
     },
     {
       type: 'date',
@@ -161,7 +166,8 @@ export const climateLifeChat: HistoryChat = {
         { letter: 'C', text: '焼畑農業', correct: false },
         { letter: 'D', text: 'プランテーション', correct: false },
       ],
-      explanation: '<strong>正解はA</strong>です。<ruby>遊牧<rp>(</rp><rt>ゆうぼく</rt><rp>)</rp></ruby>は家畜を連れて水や草を求めて移動する<ruby>乾燥帯<rp>(</rp><rt>かんそうたい</rt><rp>)</rp></ruby>の<ruby>伝統的<rp>(</rp><rt>でんとうてき</rt><rp>)</rp></ruby>な生活です。',
+      explanation:
+        '<strong>正解はA</strong>です。<ruby>遊牧<rp>(</rp><rt>ゆうぼく</rt><rp>)</rp></ruby>は家畜を連れて水や草を求めて移動する<ruby>乾燥帯<rp>(</rp><rt>かんそうたい</rt><rp>)</rp></ruby>の<ruby>伝統的<rp>(</rp><rt>でんとうてき</rt><rp>)</rp></ruby>な生活です。',
     },
     {
       type: 'date',
@@ -217,10 +223,12 @@ export const climateLifeChat: HistoryChat = {
       text: '<span class="keyword">熱帯</span>：風通しのよい家・熱帯雨林・サンゴ礁 / <span class="keyword">高山</span>：リャマ・アルパカ・ポンチョ・じゃがいも',
     },
     {
-      type: 'image',
-      src: '/images/geography/grade1/life-environment/world-climate-zone-distribution.svg',
-      alt: '世界の気候帯別面積割合グラフ（準備中）',
-      caption: '五つの気候帯が占める面積の割合（準備中）出典：ケッペンの気候区分',
+      type: 'comparison',
+      title: '気候を見分ける手がかり',
+      rows: [
+        ['気温', '低緯度から高緯度へ、熱帯・温帯・冷帯・寒帯に注目'],
+        ['降水量', '降水の少ない乾燥帯は砂漠や草原が広がる'],
+      ],
     },
     {
       type: 'quiz',
@@ -231,7 +239,8 @@ export const climateLifeChat: HistoryChat = {
         { letter: 'C', text: 'ヤク', correct: false },
         { letter: 'D', text: 'リャマ・アルパカ', correct: true },
       ],
-      explanation: '<strong>正解はD</strong>です。アンデス<ruby>山脈<rp>(</rp><rt>さんみゃく</rt><rp>)</rp></ruby>ではリャマやアルパカを<ruby>放牧<rp>(</rp><rt>ほうぼく</rt><rp>)</rp></ruby>し、その毛からポンチョを織っています。',
+      explanation:
+        '<strong>正解はD</strong>です。アンデス<ruby>山脈<rp>(</rp><rt>さんみゃく</rt><rp>)</rp></ruby>ではリャマやアルパカを<ruby>放牧<rp>(</rp><rt>ほうぼく</rt><rp>)</rp></ruby>し、その毛からポンチョを織っています。',
     },
     {
       type: 'date',

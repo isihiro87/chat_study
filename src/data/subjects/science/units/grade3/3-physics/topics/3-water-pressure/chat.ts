@@ -90,7 +90,13 @@ export const waterPressureChat: HistoryChat = {
       side: 'left',
       characterId: 'teacher',
       expression: 'explaining',
-      text: '物体の<strong>下面</strong>には上向きの水圧、<strong>上面</strong>には下向きの水圧がはたらく。下面の方が深いから水圧が大きい。この<strong>上下の水圧の差</strong>が<strong><span class="keyword"><ruby>浮力<rp>(</rp><rt>ふりょく</rt><rp>)</rp></ruby></span></strong>なんだ！',
+      text: '水中の直方体を考えよう。水平な下面と上面は面積が同じで、深い下面の方が水圧が大きい。下面を押し上げる力と上面を押し下げる力の<strong>差</strong>が<strong><span class="keyword"><ruby>浮力<rp>(</rp><rt>ふりょく</rt><rp>)</rp></ruby></span></strong>なんだ！',
+    },
+    {
+      type: 'image',
+      src: '/images/chat/buoyancy.webp',
+      alt: '水平な上面を押す下向きの力より、下面を押す上向きの力が大きい',
+      caption: '水から受ける力だけを示した模式図。上下の力の差が浮力。',
     },
     {
       type: 'message',
@@ -104,7 +110,7 @@ export const waterPressureChat: HistoryChat = {
       side: 'left',
       characterId: 'teacher',
       expression: 'happy',
-      text: '左右は同じ深さだから同じ大きさの水圧が<ruby>打<rp>(</rp><rt>う</rt><rp>)</rp></ruby>ち消し合うんだ。だから浮力には<strong>上下の水圧差だけ</strong>が関係するよ',
+      text: '左右の面では、同じ深さで水が押す力がつり合うよ。上下の力の差は、水圧の差（Pa）に面積（m²）をかけた値（N）だよ',
     },
     {
       type: 'message',
@@ -150,7 +156,7 @@ export const waterPressureChat: HistoryChat = {
     },
     {
       type: 'summary-point',
-      text: '<span class="keyword">水圧</span>は深いほど大きく、あらゆる方向から。<span class="keyword">浮力</span> = 上下の水圧差 = 空気中の値 − 水中の値。体積に比例し、質量・深さには無関係！',
+      text: '<span class="keyword">水圧</span>は深いほど大きく、あらゆる方向から。<span class="keyword">浮力</span>（N）= ばねばかりの空気中での値 − 水中での値。同じ水なら、水に沈んだ部分の体積に比例！',
     },
     {
       type: 'quiz',
@@ -168,7 +174,7 @@ export const waterPressureChat: HistoryChat = {
       type: 'end',
       points: [
         '<strong><ruby>水圧<rp>(</rp><rt>すいあつ</rt><rp>)</rp></ruby></strong>は深いほど大きく、あらゆる方向からはたらく。単位はパスカル（Pa）',
-        '<strong><ruby>浮力<rp>(</rp><rt>ふりょく</rt><rp>)</rp></ruby></strong> = 上下の水圧差 = 空気中の値 − 水中の値',
+        '<strong><ruby>浮力<rp>(</rp><rt>ふりょく</rt><rp>)</rp></ruby></strong>（N）= ばねばかりの空気中での値 − 水中での値',
         '浮力は<strong>水中にある物体の体積</strong>に比例。質量・深さには無関係',
         '水面に浮いている物体は<strong>浮力 = 重力</strong>でつり合っている',
       ],

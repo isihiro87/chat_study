@@ -49,7 +49,12 @@ export const pronounsChat: HistoryChat = {
       characterId: 'teacher',
       expression: 'explaining',
       text: 'まずこの<ruby>例文<rt>れいぶん</rt></ruby>を見てみよう！<br/><br/><strong>I am a student.</strong>（<ruby>私<rt>わたし</rt></ruby>は<ruby>生徒<rt>せいと</rt></ruby>です。）<br/><strong>You are a teacher.</strong>（あなたは先生です。）<br/><strong>He is Ken.</strong>（<ruby>彼<rt>かれ</rt></ruby>はケンです。）<br/><strong>She is Yuki.</strong>（<ruby>彼女<rt>かのじょ</rt></ruby>はユキです。）',
-      speakable: ['I am a student.', 'You are a teacher.', 'He is Ken.', 'She is Yuki.'],
+      speakable: [
+        'I am a student.',
+        'You are a teacher.',
+        'He is Ken.',
+        'She is Yuki.',
+      ],
     },
     {
       type: 'message',
@@ -93,7 +98,8 @@ export const pronounsChat: HistoryChat = {
         { letter: 'C', text: 'You are friends.', correct: false },
         { letter: 'D', text: 'I are friends.', correct: false },
       ],
-      explanation: '「<ruby>私<rt>わたし</rt></ruby>たち」は <strong>we</strong> だよ。We are friends.',
+      explanation:
+        '「<ruby>私<rt>わたし</rt></ruby>たち」は <strong>we</strong> だよ。We are friends.',
     },
     {
       type: 'date',
@@ -153,7 +159,8 @@ export const pronounsChat: HistoryChat = {
         { letter: 'C', text: 'This is his bag.', correct: false },
         { letter: 'D', text: 'This is hers bag.', correct: false },
       ],
-      explanation: '「<ruby>彼女<rt>かのじょ</rt></ruby>の」は <strong>her</strong> だよ。This is her bag.',
+      explanation:
+        '「<ruby>彼女<rt>かのじょ</rt></ruby>の」は <strong>her</strong> だよ。This is her bag.',
     },
     {
       type: 'date',
@@ -191,14 +198,16 @@ export const pronounsChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '「Please call (　　).（彼らに電話してください。）」の（　）に入るのは？',
+      question:
+        '「Please call (　　).（彼らに電話してください。）」の（　）に入るのは？',
       options: [
         { letter: 'A', text: 'they', correct: false },
         { letter: 'B', text: 'their', correct: false },
         { letter: 'C', text: 'theirs', correct: false },
         { letter: 'D', text: 'them', correct: true },
       ],
-      explanation: '「<ruby>彼<rt>かれ</rt></ruby>らに」は<ruby>目的格<rt>もくてきかく</rt></ruby>の <strong>them</strong> だよ。<ruby>動詞<rt>どうし</rt></ruby> call のあとだからね。',
+      explanation:
+        '「<ruby>彼<rt>かれ</rt></ruby>らに」は<ruby>目的格<rt>もくてきかく</rt></ruby>の <strong>them</strong> だよ。<ruby>動詞<rt>どうし</rt></ruby> call のあとだからね。',
     },
     {
       type: 'date',
@@ -228,7 +237,7 @@ export const pronounsChat: HistoryChat = {
       side: 'left',
       characterId: 'teacher',
       expression: 'happy',
-      text: '<strong>Whose</strong> を使うよ！<br/><br/><strong>Whose bag is this?</strong>（これはだれのカバンですか。）<br/>— <strong>It\'s mine.</strong>（<ruby>私<rt>わたし</rt></ruby>のものです。）<br/>— <strong>It\'s hers.</strong>（<ruby>彼女<rt>かのじょ</rt></ruby>のものです。）<br/><br/><ruby>所有代名詞<rt>しょゆうだいめいし</rt></ruby>: <strong>mine / yours / his / hers / ours / theirs</strong>',
+      text: "<strong>Whose</strong> を使うよ！<br/><br/><strong>Whose bag is this?</strong>（これはだれのカバンですか。）<br/>— <strong>It's mine.</strong>（<ruby>私<rt>わたし</rt></ruby>のものです。）<br/>— <strong>It's hers.</strong>（<ruby>彼女<rt>かのじょ</rt></ruby>のものです。）<br/><br/><ruby>所有代名詞<rt>しょゆうだいめいし</rt></ruby>: <strong>mine / yours / his / hers / ours / theirs</strong>",
       speakable: ['Whose bag is this?', "It's mine.", "It's hers."],
     },
     {
@@ -237,14 +246,16 @@ export const pronounsChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '「Whose pen is this? — It\'s (　　).（これはだれのペンですか？— 私のものです。）」の (　　) に入るのは？',
+      question:
+        "「Whose pen is this? — It's (　　).（これはだれのペンですか？— 私のものです。）」の (　　) に入るのは？",
       options: [
         { letter: 'A', text: 'me', correct: false },
         { letter: 'B', text: 'my', correct: false },
         { letter: 'C', text: 'mine', correct: true },
         { letter: 'D', text: 'I', correct: false },
       ],
-      explanation: '<strong>正解はC</strong>です。「<ruby>私<rt>わたし</rt></ruby>のもの」は<ruby>所有代名詞<rt>しょゆうだいめいし</rt></ruby>の <strong>mine</strong> を使うよ。',
+      explanation:
+        '<strong>正解はC</strong>です。「<ruby>私<rt>わたし</rt></ruby>のもの」は<ruby>所有代名詞<rt>しょゆうだいめいし</rt></ruby>の <strong>mine</strong> を使うよ。',
     },
     {
       type: 'date',
@@ -260,7 +271,11 @@ export const pronounsChat: HistoryChat = {
       characterId: 'teacher',
       expression: 'explaining',
       text: '<ruby>例文<rt>れいぶん</rt></ruby>を見てみよう！<br/><br/><strong>Which do you like, cats or dogs?</strong><br/>（ネコとイヌ、どちらが<ruby>好<rt>す</rt></ruby>きですか。）<br/>— <strong>I like cats.</strong>（ネコが<ruby>好<rt>す</rt></ruby>きです。）<br/><br/><strong>Which sport do you play?</strong><br/>（あなたはどのスポーツをしますか。）',
-      speakable: ['Which do you like, cats or dogs?', 'I like cats.', 'Which sport do you play?'],
+      speakable: [
+        'Which do you like, cats or dogs?',
+        'I like cats.',
+        'Which sport do you play?',
+      ],
     },
     {
       type: 'message',
@@ -277,12 +292,39 @@ export const pronounsChat: HistoryChat = {
       type: 'quiz',
       question: '「あなたは夏と冬、どちらが好きですか。」を英語にすると？',
       options: [
-        { letter: 'A', text: 'What do you like, summer or winter?', correct: false },
-        { letter: 'B', text: 'Which do you like, summer or winter?', correct: true },
-        { letter: 'C', text: 'Who do you like, summer or winter?', correct: false },
-        { letter: 'D', text: 'Whose do you like, summer or winter?', correct: false },
+        {
+          letter: 'A',
+          text: 'What do you like, summer or winter?',
+          correct: false,
+        },
+        {
+          letter: 'B',
+          text: 'Which do you like, summer or winter?',
+          correct: true,
+        },
+        {
+          letter: 'C',
+          text: 'Who do you like, summer or winter?',
+          correct: false,
+        },
+        {
+          letter: 'D',
+          text: 'Whose do you like, summer or winter?',
+          correct: false,
+        },
       ],
-      explanation: '2つから<ruby>選<rt>えら</rt></ruby>ぶときは <strong>Which</strong> を使うよ。Which do you like, summer or winter?',
+      explanation:
+        '2つから<ruby>選<rt>えら</rt></ruby>ぶときは <strong>Which</strong> を使うよ。Which do you like, summer or winter?',
+    },
+    {
+      type: 'comparison',
+      title: 'ユイを代名詞で表すと？',
+      rows: [
+        ['主語', 'She likes music.'],
+        ['名詞の前', 'This is her guitar.'],
+        ['動詞の後', 'I know her.'],
+        ['持ち主', 'This guitar is hers.'],
+      ],
     },
     {
       type: 'end',

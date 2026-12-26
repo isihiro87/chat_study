@@ -71,7 +71,10 @@ export const presentPerfectProgressiveChat: HistoryChat = {
       characterId: 'teacher',
       expression: 'explaining',
       text: '<strong>She has been running since this morning.</strong><br/>（<ruby>彼女<rt>かのじょ</rt></ruby>は<ruby>今朝<rt>けさ</rt></ruby>からずっと走っています。）<br/><br/><strong>They have been waiting for thirty minutes.</strong><br/>（<ruby>彼<rt>かれ</rt></ruby>らは30<ruby>分間<rt>ぷんかん</rt></ruby>ずっと<ruby>待<rt>ま</rt></ruby>っています。）<br/><br/>どちらも「ずっと〜し続けている」だね。<ruby>現在完了<rt>げんざいかんりょう</rt></ruby>と<ruby>同<rt>おな</rt></ruby>じく for / since もいっしょに使えるよ！',
-      speakable: ['She has been running since this morning.', 'They have been waiting for thirty minutes.'],
+      speakable: [
+        'She has been running since this morning.',
+        'They have been waiting for thirty minutes.',
+      ],
     },
     {
       type: 'message',
@@ -86,14 +89,16 @@ export const presentPerfectProgressiveChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '「I (　　) for three hours.（私は3時間ずっと勉強し続けています。）」\nの (　　) に入るのは？',
+      question:
+        '「I (　　) for three hours.（私は3時間ずっと勉強し続けています。）」\nの (　　) に入るのは？',
       options: [
         { letter: 'A', text: 'have been studying', correct: true },
         { letter: 'B', text: 'have studied', correct: false },
         { letter: 'C', text: 'am studying', correct: false },
         { letter: 'D', text: 'has been studying', correct: false },
       ],
-      explanation: '「ずっと〜し続けている」は<ruby>現在完了進行形<rt>げんざいかんりょうしんこうけい</rt></ruby>。主語が I だから <strong>have been studying</strong> だよ。',
+      explanation:
+        '「ずっと〜し続けている」は<ruby>現在完了進行形<rt>げんざいかんりょうしんこうけい</rt></ruby>。主語が I だから <strong>have been studying</strong> だよ。',
     },
     {
       type: 'date',
@@ -109,7 +114,10 @@ export const presentPerfectProgressiveChat: HistoryChat = {
       characterId: 'teacher',
       expression: 'explaining',
       text: 'この2つの<ruby>例文<rt>れいぶん</rt></ruby>を<ruby>比<rt>くら</rt></ruby>べてみよう！<br/><br/>① <strong>I have lived here for ten years.</strong><br/>（<ruby>私<rt>わたし</rt></ruby>は10<ruby>年間<rt>ねんかん</rt></ruby>ここに住んでいます。）<br/><br/>② <strong>I have been reading this book for two hours.</strong><br/>（<ruby>私<rt>わたし</rt></ruby>は2<ruby>時間<rt>じかん</rt></ruby>ずっとこの<ruby>本<rt>ほん</rt></ruby>を読んでいます。）',
-      speakable: ['I have lived here for ten years.', 'I have been reading this book for two hours.'],
+      speakable: [
+        'I have lived here for ten years.',
+        'I have been reading this book for two hours.',
+      ],
     },
     {
       type: 'message',
@@ -145,14 +153,25 @@ export const presentPerfectProgressiveChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '「She (　　) English since she was five.（彼女は5歳からずっと英語を勉強し続けています。）」\nの (　　) に入るのは？',
+      question:
+        '「She (　　) English since she was five.（彼女は5歳からずっと英語を勉強し続けています。）」\nの (　　) に入るのは？',
       options: [
         { letter: 'A', text: 'has studied', correct: false },
         { letter: 'B', text: 'studied', correct: false },
         { letter: 'C', text: 'is studying', correct: false },
         { letter: 'D', text: 'has been studying', correct: true },
       ],
-      explanation: '「<ruby>勉強<rt>べんきょう</rt></ruby>する」は<ruby>動作<rt>どうさ</rt></ruby>だから<ruby>現在完了進行形<rt>げんざいかんりょうしんこうけい</rt></ruby>。She だから <strong>has been studying</strong> だよ。',
+      explanation:
+        '「<ruby>勉強<rt>べんきょう</rt></ruby>する」は<ruby>動作<rt>どうさ</rt></ruby>だから<ruby>現在完了進行形<rt>げんざいかんりょうしんこうけい</rt></ruby>。She だから <strong>has been studying</strong> だよ。',
+    },
+    {
+      type: 'comparison',
+      title: '読書の結果と続いている動作',
+      rows: [
+        ['読み終えた数', 'I have read three books today.'],
+        ['読んでいる時間', 'I have been reading for two hours.'],
+        ['開始時刻', 'I have been reading since nine.'],
+      ],
     },
     {
       type: 'end',

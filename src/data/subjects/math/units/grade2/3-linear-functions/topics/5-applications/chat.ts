@@ -52,6 +52,12 @@ export const linearFuncApplicationsChat: HistoryChat = {
       text: 'みきさんが<ruby>家<rt>いえ</rt></ruby>を<ruby>出<rt>で</rt></ruby>て<ruby>図書館<rt>としょかん</rt></ruby>に<ruby>向<rt>む</rt></ruby>かったようすをグラフにしたよ。<ruby>横軸<rt>よこじく</rt></ruby>が<ruby>時間<rt>じかん</rt></ruby>（<ruby>分<rt>ふん</rt></ruby>）、<ruby>縦軸<rt>たてじく</rt></ruby>が<ruby>家<rt>いえ</rt></ruby>からの<ruby>距離<rt>きょり</rt></ruby>（m）だ。',
     },
     {
+      type: 'image',
+      src: '/images/chat/library.webp',
+      alt: '10分で600m進み、5分間止まってから5分で300m進むグラフ',
+      caption: '家から図書館までの道のり。10分から15分までの線に注目しよう。',
+    },
+    {
       type: 'message',
       side: 'right',
       characterId: 'student',
@@ -70,18 +76,24 @@ export const linearFuncApplicationsChat: HistoryChat = {
       title: 'グラフの<ruby>読<rt>よ</rt></ruby>みとりポイント',
       steps: [
         {
-          formula: '<ruby>傾<rt>かたむ</rt></ruby>き $= \\dfrac{\\text{<ruby>距離<rt>きょり</rt></ruby>の<ruby>変化<rt>へんか</rt></ruby>}}{\\text{<ruby>時間<rt>じかん</rt></ruby>の<ruby>変化<rt>へんか</rt></ruby>}} = $ <ruby>速<rt>はや</rt></ruby>さ',
-          annotation: '<ruby>傾<rt>かたむ</rt></ruby>きが<ruby>大<rt>おお</rt></ruby>きい → <ruby>速<rt>はや</rt></ruby>い！',
+          formula:
+            '<ruby>傾<rt>かたむ</rt></ruby>き $= \\dfrac{\\text{<ruby>距離<rt>きょり</rt></ruby>の<ruby>変化<rt>へんか</rt></ruby>}}{\\text{<ruby>時間<rt>じかん</rt></ruby>の<ruby>変化<rt>へんか</rt></ruby>}} = $ <ruby>速<rt>はや</rt></ruby>さ',
+          annotation:
+            '<ruby>傾<rt>かたむ</rt></ruby>きが<ruby>大<rt>おお</rt></ruby>きい → <ruby>速<rt>はや</rt></ruby>い！',
         },
         {
-          formula: '<ruby>水平<rt>すいへい</rt></ruby>（<ruby>傾<rt>かたむ</rt></ruby>き $= 0$）→ <ruby>止<rt>と</rt></ruby>まっている',
+          formula:
+            '<ruby>水平<rt>すいへい</rt></ruby>（<ruby>傾<rt>かたむ</rt></ruby>き $= 0$）→ <ruby>止<rt>と</rt></ruby>まっている',
           animateInsert: true,
-          annotation: '<ruby>時間<rt>じかん</rt></ruby>は<ruby>経<rt>た</rt></ruby>つけど<ruby>距離<rt>きょり</rt></ruby>は<ruby>変<rt>か</rt></ruby>わらない',
+          annotation:
+            '<ruby>時間<rt>じかん</rt></ruby>は<ruby>経<rt>た</rt></ruby>つけど<ruby>距離<rt>きょり</rt></ruby>は<ruby>変<rt>か</rt></ruby>わらない',
         },
         {
-          formula: '<ruby>右下<rt>みぎさ</rt></ruby>がり → <ruby>引<rt>ひ</rt></ruby>き<ruby>返<rt>かえ</rt></ruby>している',
+          formula:
+            '<ruby>右下<rt>みぎさ</rt></ruby>がり → <ruby>引<rt>ひ</rt></ruby>き<ruby>返<rt>かえ</rt></ruby>している',
           animateInsert: true,
-          annotation: '<ruby>出発地<rt>しゅっぱつち</rt></ruby>に<ruby>向<rt>む</rt></ruby>かって<ruby>戻<rt>もど</rt></ruby>っている',
+          annotation:
+            '<ruby>出発地<rt>しゅっぱつち</rt></ruby>に<ruby>向<rt>む</rt></ruby>かって<ruby>戻<rt>もど</rt></ruby>っている',
         },
       ],
     },
@@ -105,11 +117,24 @@ export const linearFuncApplicationsChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '<ruby>距離<rt>きょり</rt></ruby>・<ruby>時間<rt>じかん</rt></ruby>のグラフで<ruby>水平<rt>すいへい</rt></ruby>になっている<ruby>部分<rt>ぶぶん</rt></ruby>は<ruby>何<rt>なに</rt></ruby>を<ruby>意味<rt>いみ</rt></ruby>する？',
+      question:
+        '<ruby>距離<rt>きょり</rt></ruby>・<ruby>時間<rt>じかん</rt></ruby>のグラフで<ruby>水平<rt>すいへい</rt></ruby>になっている<ruby>部分<rt>ぶぶん</rt></ruby>は<ruby>何<rt>なに</rt></ruby>を<ruby>意味<rt>いみ</rt></ruby>する？',
       options: [
-        { letter: 'A', text: '<ruby>速<rt>はや</rt></ruby>く<ruby>走<rt>はし</rt></ruby>っている', correct: false },
-        { letter: 'B', text: '<ruby>止<rt>と</rt></ruby>まっている（<ruby>休憩<rt>きゅうけい</rt></ruby>）', correct: true },
-        { letter: 'C', text: '<ruby>引<rt>ひ</rt></ruby>き<ruby>返<rt>かえ</rt></ruby>している', correct: false },
+        {
+          letter: 'A',
+          text: '<ruby>速<rt>はや</rt></ruby>く<ruby>走<rt>はし</rt></ruby>っている',
+          correct: false,
+        },
+        {
+          letter: 'B',
+          text: '<ruby>止<rt>と</rt></ruby>まっている（<ruby>休憩<rt>きゅうけい</rt></ruby>）',
+          correct: true,
+        },
+        {
+          letter: 'C',
+          text: '<ruby>引<rt>ひ</rt></ruby>き<ruby>返<rt>かえ</rt></ruby>している',
+          correct: false,
+        },
         { letter: 'D', text: '<ruby>ゴール</rt></ruby>した', correct: false },
       ],
       explanation:
@@ -129,6 +154,12 @@ export const linearFuncApplicationsChat: HistoryChat = {
       text: '<ruby>次<rt>つぎ</rt></ruby>は2<ruby>人<rt>にん</rt></ruby>の<ruby>移動<rt>いどう</rt></ruby>のようすを<ruby>同<rt>おな</rt></ruby>じグラフに<ruby>表<rt>あらわ</rt></ruby>してみよう。さおりさんは A <ruby>地点<rt>ちてん</rt></ruby>から<ruby>分速<rt>ふんそく</rt></ruby> 70m で B <ruby>地点<rt>ちてん</rt></ruby>へ。ゆかりさんは<ruby>同時<rt>どうじ</rt></ruby>に B <ruby>地点<rt>ちてん</rt></ruby>から<ruby>分速<rt>ふんそく</rt></ruby> 80m で A <ruby>地点<rt>ちてん</rt></ruby>へ。AB <ruby>間<rt>かん</rt></ruby>は 2250m。',
     },
     {
+      type: 'image',
+      src: '/images/chat/meeting.webp',
+      alt: '分速70mと80mで歩く2人のグラフ。出発15分後、A地点から1050mで交差する',
+      caption: '縦軸はA地点からの距離。交点の横座標は何を表すかな？',
+    },
+    {
       type: 'message',
       side: 'right',
       characterId: 'student',
@@ -144,16 +175,19 @@ export const linearFuncApplicationsChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '2<ruby>人<rt>にん</rt></ruby>が<ruby>出会<rt>であ</rt></ruby>う<ruby>問題<rt>もんだい</rt></ruby>',
+      title:
+        '2<ruby>人<rt>にん</rt></ruby>が<ruby>出会<rt>であ</rt></ruby>う<ruby>問題<rt>もんだい</rt></ruby>',
       steps: [
         {
           formula: 'さおり: $y = 70x$ 、 ゆかり: $y = -80x + 2250$',
-          annotation: '<ruby>向<rt>む</rt></ruby>かい<ruby>合<rt>あ</rt></ruby>って<ruby>歩<rt>ある</rt></ruby>くので<ruby>傾<rt>かたむ</rt></ruby>きの<ruby>符号<rt>ふごう</rt></ruby>が<ruby>逆<rt>ぎゃく</rt></ruby>',
+          annotation:
+            '<ruby>向<rt>む</rt></ruby>かい<ruby>合<rt>あ</rt></ruby>って<ruby>歩<rt>ある</rt></ruby>くので<ruby>傾<rt>かたむ</rt></ruby>きの<ruby>符号<rt>ふごう</rt></ruby>が<ruby>逆<rt>ぎゃく</rt></ruby>',
         },
         {
           formula: '$70x = -80x + 2250$',
           animateInsert: true,
-          annotation: '<ruby>交点<rt>こうてん</rt></ruby>では $y$ が<ruby>等<rt>ひと</rt></ruby>しい！',
+          annotation:
+            '<ruby>交点<rt>こうてん</rt></ruby>では $y$ が<ruby>等<rt>ひと</rt></ruby>しい！',
         },
         {
           formula: '$150x = 2250 \\rightarrow x = 15$',
@@ -164,7 +198,8 @@ export const linearFuncApplicationsChat: HistoryChat = {
           formula: '$y = 70 \\times 15 = \\textcolor{#D97706}{1050}$',
           isResult: true,
           animateInsert: true,
-          annotation: '15<ruby>分後<rt>ふんご</rt></ruby>、A から 1050m で<ruby>出会<rt>であ</rt></ruby>う！',
+          annotation:
+            '15<ruby>分後<rt>ふんご</rt></ruby>、A から 1050m で<ruby>出会<rt>であ</rt></ruby>う！',
         },
       ],
     },
@@ -184,12 +219,29 @@ export const linearFuncApplicationsChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: 'Aさんは $y = 80x$、Bさんは $y = -60x + 2100$ で<ruby>表<rt>あらわ</rt></ruby>される。2<ruby>人<rt>にん</rt></ruby>が<ruby>出会<rt>であ</rt></ruby>うのは<ruby>何<rt>なん</rt></ruby><ruby>分後<rt>ふんご</rt></ruby>？',
+      question:
+        'Aさんは $y = 80x$、Bさんは $y = -60x + 2100$ で<ruby>表<rt>あらわ</rt></ruby>される。2<ruby>人<rt>にん</rt></ruby>が<ruby>出会<rt>であ</rt></ruby>うのは<ruby>何<rt>なん</rt></ruby><ruby>分後<rt>ふんご</rt></ruby>？',
       options: [
-        { letter: 'A', text: '$15$ <ruby>分後<rt>ふんご</rt></ruby>', correct: true },
-        { letter: 'B', text: '$12$ <ruby>分後<rt>ふんご</rt></ruby>', correct: false },
-        { letter: 'C', text: '$18$ <ruby>分後<rt>ふんご</rt></ruby>', correct: false },
-        { letter: 'D', text: '$20$ <ruby>分後<rt>ふんご</rt></ruby>', correct: false },
+        {
+          letter: 'A',
+          text: '$15$ <ruby>分後<rt>ふんご</rt></ruby>',
+          correct: true,
+        },
+        {
+          letter: 'B',
+          text: '$12$ <ruby>分後<rt>ふんご</rt></ruby>',
+          correct: false,
+        },
+        {
+          letter: 'C',
+          text: '$18$ <ruby>分後<rt>ふんご</rt></ruby>',
+          correct: false,
+        },
+        {
+          letter: 'D',
+          text: '$20$ <ruby>分後<rt>ふんご</rt></ruby>',
+          correct: false,
+        },
       ],
       explanation:
         '$80x = -60x + 2100 \\rightarrow 140x = 2100 \\rightarrow x = \\textcolor{#D97706}{15}$。\\n15<ruby>分後<rt>ふんご</rt></ruby>に<ruby>出会<rt>であ</rt></ruby>うよ！',
@@ -200,7 +252,8 @@ export const linearFuncApplicationsChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: 'Aさんは $y = 60x$、Bさんは $y = -80x + 2800$ で<ruby>表<rt>あらわ</rt></ruby>される。2<ruby>人<rt>にん</rt></ruby>が<ruby>出会<rt>であ</rt></ruby>う<ruby>場所<rt>ばしょ</rt></ruby>は A から<ruby>何<rt>なん</rt></ruby> m？',
+      question:
+        'Aさんは $y = 60x$、Bさんは $y = -80x + 2800$ で<ruby>表<rt>あらわ</rt></ruby>される。2<ruby>人<rt>にん</rt></ruby>が<ruby>出会<rt>であ</rt></ruby>う<ruby>場所<rt>ばしょ</rt></ruby>は A から<ruby>何<rt>なん</rt></ruby> m？',
       options: [
         { letter: 'A', text: '$1200$ m', correct: true },
         { letter: 'B', text: '$1400$ m', correct: false },
@@ -239,11 +292,14 @@ export const linearFuncApplicationsChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '<ruby>水量<rt>すいりょう</rt></ruby>の<ruby>問題<rt>もんだい</rt></ruby>',
+      title:
+        '<ruby>水量<rt>すいりょう</rt></ruby>の<ruby>問題<rt>もんだい</rt></ruby>',
       steps: [
         {
-          formula: '$y = 3x + 15$（$x$: <ruby>時間<rt>じかん</rt></ruby>、$y$: <ruby>水量<rt>すいりょう</rt></ruby>）',
-          annotation: '<ruby>傾<rt>かたむ</rt></ruby>き $3$ = <ruby>毎分<rt>まいふん</rt></ruby> 3L、<ruby>切片<rt>せっぺん</rt></ruby> $15$ = <ruby>初期<rt>しょき</rt></ruby><ruby>水量<rt>すいりょう</rt></ruby>',
+          formula:
+            '$y = 3x + 15$（$x$: <ruby>時間<rt>じかん</rt></ruby>、$y$: <ruby>水量<rt>すいりょう</rt></ruby>）',
+          annotation:
+            '<ruby>傾<rt>かたむ</rt></ruby>き $3$ = <ruby>毎分<rt>まいふん</rt></ruby> 3L、<ruby>切片<rt>せっぺん</rt></ruby> $15$ = <ruby>初期<rt>しょき</rt></ruby><ruby>水量<rt>すいりょう</rt></ruby>',
         },
         {
           formula: '<ruby>満水<rt>まんすい</rt></ruby>: $3x + 15 = 60$',
@@ -254,7 +310,8 @@ export const linearFuncApplicationsChat: HistoryChat = {
           formula: '$3x = 45 \\rightarrow x = \\textcolor{#D97706}{15}$',
           isResult: true,
           animateInsert: true,
-          annotation: '15<ruby>分後<rt>ふんご</rt></ruby>に<ruby>満水<rt>まんすい</rt></ruby>！',
+          annotation:
+            '15<ruby>分後<rt>ふんご</rt></ruby>に<ruby>満水<rt>まんすい</rt></ruby>！',
         },
       ],
     },
@@ -278,7 +335,8 @@ export const linearFuncApplicationsChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '<ruby>水<rt>みず</rt></ruby>そうに 20L の<ruby>水<rt>みず</rt></ruby>が<ruby>入<rt>はい</rt></ruby>っていて、<ruby>毎分<rt>まいふん</rt></ruby> 4L ずつ<ruby>入<rt>い</rt></ruby>れる。$x$ <ruby>分後<rt>ふんご</rt></ruby>の<ruby>水量<rt>すいりょう</rt></ruby> $y$ L の<ruby>式<rt>しき</rt></ruby>は？',
+      question:
+        '<ruby>水<rt>みず</rt></ruby>そうに 20L の<ruby>水<rt>みず</rt></ruby>が<ruby>入<rt>はい</rt></ruby>っていて、<ruby>毎分<rt>まいふん</rt></ruby> 4L ずつ<ruby>入<rt>い</rt></ruby>れる。$x$ <ruby>分後<rt>ふんご</rt></ruby>の<ruby>水量<rt>すいりょう</rt></ruby> $y$ L の<ruby>式<rt>しき</rt></ruby>は？',
       options: [
         { letter: 'A', text: '$y = 20x + 4$', correct: false },
         { letter: 'B', text: '$y = 4x$', correct: false },
@@ -321,22 +379,29 @@ export const linearFuncApplicationsChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '<ruby>動<rt>うご</rt></ruby>く<ruby>点<rt>てん</rt></ruby>の<ruby>問題<rt>もんだい</rt></ruby>（AB <ruby>上<rt>じょう</rt></ruby>）',
+      title:
+        '<ruby>動<rt>うご</rt></ruby>く<ruby>点<rt>てん</rt></ruby>の<ruby>問題<rt>もんだい</rt></ruby>（AB <ruby>上<rt>じょう</rt></ruby>）',
       steps: [
         {
-          formula: '<ruby>変域<rt>へんいき</rt></ruby>: $0 \\leqq x \\leqq 4$（AB $= 8$、<ruby>毎秒<rt>まいびょう</rt></ruby> 2cm）',
-          annotation: 'P が B に<ruby>着<rt>つ</rt></ruby>くまで $8 \\div 2 = 4$ <ruby>秒<rt>びょう</rt></ruby>',
+          formula:
+            '<ruby>変域<rt>へんいき</rt></ruby>: $0 \\leqq x \\leqq 4$（AB $= 8$、<ruby>毎秒<rt>まいびょう</rt></ruby> 2cm）',
+          annotation:
+            'P が B に<ruby>着<rt>つ</rt></ruby>くまで $8 \\div 2 = 4$ <ruby>秒<rt>びょう</rt></ruby>',
         },
         {
-          formula: '<ruby>底辺<rt>ていへん</rt></ruby> AP $= 2x$、<ruby>高<rt>たか</rt></ruby>さ AD $= 5$',
+          formula:
+            '<ruby>底辺<rt>ていへん</rt></ruby> AP $= 2x$、<ruby>高<rt>たか</rt></ruby>さ AD $= 5$',
           animateInsert: true,
-          annotation: 'P が<ruby>動<rt>うご</rt></ruby>くと<ruby>底辺<rt>ていへん</rt></ruby>だけ<ruby>変<rt>か</rt></ruby>わる',
+          annotation:
+            'P が<ruby>動<rt>うご</rt></ruby>くと<ruby>底辺<rt>ていへん</rt></ruby>だけ<ruby>変<rt>か</rt></ruby>わる',
         },
         {
-          formula: '$y = \\dfrac{1}{2} \\times 2x \\times 5 = \\textcolor{#D97706}{5x}$',
+          formula:
+            '$y = \\dfrac{1}{2} \\times 2x \\times 5 = \\textcolor{#D97706}{5x}$',
           isResult: true,
           animateInsert: true,
-          annotation: '<ruby>面積<rt>めんせき</rt></ruby> $= \\dfrac{1}{2} \\times$ <ruby>底辺<rt>ていへん</rt></ruby> $\\times$ <ruby>高<rt>たか</rt></ruby>さ',
+          annotation:
+            '<ruby>面積<rt>めんせき</rt></ruby> $= \\dfrac{1}{2} \\times$ <ruby>底辺<rt>ていへん</rt></ruby> $\\times$ <ruby>高<rt>たか</rt></ruby>さ',
         },
       ],
     },
@@ -374,7 +439,8 @@ export const linearFuncApplicationsChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '<ruby>長方形<rt>ちょうほうけい</rt></ruby> ABCD で AB $= 6$、AD $= 4$。<ruby>点<rt>てん</rt></ruby> P が A から B に<ruby>向<rt>む</rt></ruby>かって<ruby>動<rt>うご</rt></ruby>く。AP $= x$ のとき $\\triangle$APD の<ruby>面積<rt>めんせき</rt></ruby> $y$ は？',
+      question:
+        '<ruby>長方形<rt>ちょうほうけい</rt></ruby> ABCD で AB $= 6$、AD $= 4$。<ruby>点<rt>てん</rt></ruby> P が A から B に<ruby>向<rt>む</rt></ruby>かって<ruby>動<rt>うご</rt></ruby>く。AP $= x$ のとき $\\triangle$APD の<ruby>面積<rt>めんせき</rt></ruby> $y$ は？',
       options: [
         { letter: 'A', text: '$y = 4x$', correct: false },
         { letter: 'B', text: '$y = 3x$', correct: false },

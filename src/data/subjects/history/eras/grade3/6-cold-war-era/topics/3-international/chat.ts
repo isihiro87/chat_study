@@ -158,6 +158,15 @@ export const postwarInternationalChat: HistoryChat = {
         '<strong>正解はB「<ruby>日中共同声明<rp>(</rp><rt>にっちゅうきょうどうせいめい</rt><rp>)</rp></ruby>」</strong>です。<strong>田中角栄</strong>首相が<ruby>訪中<rp>(</rp><rt>ほうちゅう</rt><rp>)</rp></ruby>し、中国との<ruby>国交<rp>(</rp><rt>こっこう</rt><rp>)</rp></ruby>が<ruby>正常化<rp>(</rp><rt>せいじょうか</rt><rp>)</rp></ruby>しました。',
     },
     {
+      type: 'comparison',
+      title: '日本の国際社会への復帰',
+      rows: [
+        ['1956年', '日ソ共同宣言、国際連合加盟'],
+        ['1965年', '日韓基本条約に調印'],
+        ['1972年', '沖縄の日本復帰、日中共同声明'],
+      ],
+    },
+    {
       type: 'end',
       points: [
         '<strong><ruby>アジア・アフリカ会議<rp>(</rp><rt>あじああふりかかいぎ</rt><rp>)</rp></ruby></strong>で<ruby>植民地<rp>(</rp><rt>しょくみんち</rt><rp>)</rp></ruby>からの独立国が<ruby>平和共存<rp>(</rp><rt>へいわきょうぞん</rt><rp>)</rp></ruby>を<ruby>訴<rp>(</rp><rt>うった</rt><rp>)</rp></ruby>えた',

@@ -1,9 +1,11 @@
 import { useState, useEffect, useCallback } from 'react';
 import { useParams } from 'react-router-dom';
+import { chatSeo } from '../utils/chatSeo';
+import { allTopics, getEra, loadChat } from '../data/subjects/registry';
+import { getSubject } from '../data/subjects';
 import { ChatContainer } from '../components/history-chat/ChatContainer';
 import { NotFoundPage } from './NotFoundPage';
 import { SEOHead } from '../components/common/SEOHead';
-import { loadChat } from '../data/subjects/registry';
 import { classifyError, handleChunkError } from '../utils/classifyError';
 import { ErrorScreen } from '../components/common/ErrorScreen';
 import type { LoadErrorType } from '../utils/classifyError';
@@ -89,12 +91,23 @@ export function HistoryChatPage() {
   }
 
   if (!chat) return <NotFoundPage />;
+  const topic = allTopics.find((t) => t.chatId === chatId);
+  const era = topic && getEra(topic.eraId);
+  const subject = era && getSubject(era.subjectId);
+  if (!topic || !era || !subject) return <NotFoundPage />;
+  const seo = chatSeo(
+    chat,
+    subject.name,
+    topic.name,
+    topic.subtitle,
+    era.grade
+  );
 
   return (
     <>
       <SEOHead
-        title={`${chat.title}｜中学生向けチャット解説`}
-        description={`${chat.title}（${chat.subtitle}）をチャット形式で楽しく学べます。`}
+        title={seo.title}
+        description={seo.description}
         path={`/chat/${chatId}`}
         breadcrumbs={[
           { name: 'ホーム', path: '/' },
@@ -102,7 +115,7 @@ export function HistoryChatPage() {
           { name: chat.title, path: `/chat/${chatId}` },
         ]}
       />
-      <ChatContainer chat={chat} />
+      <ChatContainer key={chat.id} chat={chat} subjectId={subject.id} />
     </>
   );
 }

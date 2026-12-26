@@ -61,7 +61,7 @@ export const japanInWw1Chat: HistoryChat = {
       side: 'left',
       characterId: 'teacher',
       expression: 'thinking',
-      text: 'ヨーロッパの<ruby>列強<rp>(</rp><rt>れっきょう</rt><rp>)</rp></ruby>が戦争に<ruby>集中<rp>(</rp><rt>しゅうちゅう</rt><rp>)</rp></ruby>している間に、ドイツが<ruby>支配<rp>(</rp><rt>しはい</rt><rp>)</rp></ruby>していた中国の<strong><span class="keyword"><ruby>山東省<rp>(</rp><rt>さんとうしょう</rt><rp>)</rp></ruby></span></strong>や太平洋の<strong><span class="keyword"><span data-tooltip="太平洋に点在する島々。ドイツが支配していたが日本が占領した"><ruby>南洋諸島<rp>(</rp><rt>なんようしょとう</rt><rp>)</rp></ruby></span></span></strong>を<ruby>占領<rp>(</rp><rt>せんりょう</rt><rp>)</rp></ruby>したんだ',
+      text: 'ヨーロッパで戦闘が続く間に、日本は山東半島のドイツの拠点・<ruby>青島<rt>チンタオ</rt></ruby>や、赤道より北のドイツ領南洋諸島を占領したんだ',
     },
     {
       type: 'message',
@@ -72,7 +72,7 @@ export const japanInWw1Chat: HistoryChat = {
     },
     {
       type: 'summary-point',
-      text: '日本は<span class="keyword">日英同盟</span>を理由に<span class="keyword">連合国</span>側で参戦 → <span class="keyword">山東省</span>・<span class="keyword">南洋諸島</span>を占領！',
+      text: '日本は<strong>日英同盟</strong>を理由に連合国側で参戦 → 青島などを占領',
     },
     {
       type: 'quiz',
@@ -169,10 +169,19 @@ export const japanInWw1Chat: HistoryChat = {
         '<strong>正解はB「<ruby>大戦景気<rp>(</rp><rt>たいせんけいき</rt><rp>)</rp></ruby>」</strong>です。ヨーロッパ<ruby>諸国<rp>(</rp><rt>しょこく</rt><rp>)</rp></ruby>が戦争に集中する中、日本はアジア市場への<ruby>輸出<rp>(</rp><rt>ゆしゅつ</rt><rp>)</rp></ruby>を伸ばしました。',
     },
     {
+      type: 'comparison',
+      title: '日本の参戦と中国への要求',
+      rows: [
+        ['1914年', '日英同盟を理由にドイツに宣戦。青島などを占領'],
+        ['1915年', '中国に二十一か条の要求を出す'],
+        ['大戦中の経済', '輸出が伸び、大戦景気が起こる'],
+      ],
+    },
+    {
       type: 'end',
       points: [
         '日本は<strong><ruby>日英同盟<rp>(</rp><rt>にちえいどうめい</rt><rp>)</rp></ruby></strong>を理由に<ruby>連合国<rp>(</rp><rt>れんごうこく</rt><rp>)</rp></ruby>側で参戦',
-        '中国の<strong><ruby>山東省<rp>(</rp><rt>さんとうしょう</rt><rp>)</rp></ruby></strong>と太平洋の<strong><ruby>南洋諸島<rp>(</rp><rt>なんようしょとう</rt><rp>)</rp></ruby></strong>を<ruby>占領<rp>(</rp><rt>せんりょう</rt><rp>)</rp></ruby>',
+        '山東半島の青島や、赤道より北のドイツ領南洋諸島を占領',
         '1915年、<strong><ruby>二十一か条<rp>(</rp><rt>にじゅういっかじょう</rt><rp>)</rp></ruby>の<ruby>要求<rp>(</rp><rt>ようきゅう</rt><rp>)</rp></ruby></strong>を中国の<ruby>袁世凱<rp>(</rp><rt>えんせいがい</rt><rp>)</rp></ruby>政府に突きつけた',
         '<strong><ruby>大戦景気<rp>(</rp><rt>たいせんけいき</rt><rp>)</rp></ruby></strong>で日本<ruby>経済<rp>(</rp><rt>けいざい</rt><rp>)</rp></ruby>は<ruby>空前<rp>(</rp><rt>くうぜん</rt><rp>)</rp></ruby>の<ruby>好景気<rp>(</rp><rt>こうけいき</rt><rp>)</rp></ruby>、<strong><ruby>成金<rp>(</rp><rt>なりきん</rt><rp>)</rp></ruby></strong>が登場',
         '中国の<ruby>反日感情<rp>(</rp><rt>はんにちかんじょう</rt><rp>)</rp></ruby>が高まった',

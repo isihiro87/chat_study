@@ -76,7 +76,8 @@ export const endOfWarChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '1945年にアメリカ軍が上陸し、住民を巻き込んだ激しい地上戦が行われた場所は？',
+      question:
+        '1945年にアメリカ軍が上陸し、住民を巻き込んだ激しい地上戦が行われた場所は？',
       options: [
         { letter: 'A', text: '広島', correct: false },
         { letter: 'B', text: 'サイパン', correct: false },
@@ -193,6 +194,16 @@ export const endOfWarChat: HistoryChat = {
       ],
       explanation:
         '<strong>正解はB「<ruby>玉音放送<rp>(</rp><rt>ぎょくおんほうそう</rt><rp>)</rp></ruby>」</strong>です。1945年8月15日、<ruby>天皇<rp>(</rp><rt>てんのう</rt><rp>)</rp></ruby>がラジオで<ruby>終戦<rp>(</rp><rt>しゅうせん</rt><rp>)</rp></ruby>を国民に伝えました。',
+    },
+    {
+      type: 'comparison',
+      title: '1945年8月の順序',
+      rows: [
+        ['6日', '広島に原子爆弾が投下される'],
+        ['8日', 'ソ連が日本に宣戦布告'],
+        ['9日', '長崎に原子爆弾が投下される'],
+        ['15日', 'ポツダム宣言の受諾が国民に放送で伝えられる'],
+      ],
     },
     {
       type: 'end',

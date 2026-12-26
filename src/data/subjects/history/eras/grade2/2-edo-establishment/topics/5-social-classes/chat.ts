@@ -40,7 +40,7 @@ export const socialClassesChat: HistoryChat = {
     },
     {
       type: 'narrator',
-      text: '<ruby>江戸時代<rp>(</rp><rt>えどじだい</rt><rp>)</rp></ruby>の社会は、<strong><span class="keyword"><ruby>武士<rp>(</rp><rt>ぶし</rt><rp>)</rp></ruby></span></strong>・<strong><span class="keyword"><ruby>百姓<rp>(</rp><rt>ひゃくしょう</rt><rp>)</rp></ruby></span></strong>・<strong><span class="keyword"><ruby>町人<rp>(</rp><rt>ちょうにん</rt><rp>)</rp></ruby></span></strong>の<ruby>身分<rp>(</rp><rt>みぶん</rt><rp>)</rp></ruby>に分けられていました。<strong>武士</strong>が<ruby>支配階級<rp>(</rp><rt>しはいかいきゅう</rt><rp>)</rp></ruby>として最上位に位置づけられました。',
+      text: '<ruby>江戸時代<rp>(</rp><rt>えどじだい</rt><rp>)</rp></ruby>の社会には、<strong><span class="keyword"><ruby>武士<rp>(</rp><rt>ぶし</rt><rp>)</rp></ruby></span></strong>・<strong><span class="keyword"><ruby>百姓<rp>(</rp><rt>ひゃくしょう</rt><rp>)</rp></ruby></span></strong>・<strong><span class="keyword"><ruby>町人<rp>(</rp><rt>ちょうにん</rt><rp>)</rp></ruby></span></strong>などの<ruby>身分<rp>(</rp><rt>みぶん</rt><rp>)</rp></ruby>がありました。<strong>武士</strong>が<ruby>支配階級<rp>(</rp><rt>しはいかいきゅう</rt><rp>)</rp></ruby>として政治を担いました。',
     },
     {
       type: 'message',
@@ -50,10 +50,13 @@ export const socialClassesChat: HistoryChat = {
       text: '<span data-tooltip="江戸時代の支配階級。苗字を名乗り刀を差す特権があった"><strong>武士</strong></span>には<ruby>苗字<rp>(</rp><rt>みょうじ</rt><rp>)</rp></ruby>を名乗り<ruby>刀<rp>(</rp><rt>かたな</rt><rp>)</rp></ruby>を差す<ruby>特権<rp>(</rp><rt>とっけん</rt><rp>)</rp></ruby>があったんだ。<strong>百姓</strong>や<strong>町人</strong>とは身分がはっきり分けられていたんだよ',
     },
     {
-      type: 'image',
-      src: '/images/history/grade2/2-edo-establishment/edo-class-system.png',
-      alt: '江戸の身分制度',
-      caption: '武士・百姓・町人の身分と役割',
+      type: 'comparison',
+      title: '身分ごとの役割を比べよう',
+      rows: [
+        ['武士', '幕府や藩の政治を担った。'],
+        ['百姓', '村に暮らし、農業や漁業などを営んだ。'],
+        ['町人', '町に暮らし、商人や職人などとして働いた。'],
+      ],
     },
     {
       type: 'message',
@@ -128,14 +131,14 @@ export const socialClassesChat: HistoryChat = {
       side: 'left',
       characterId: 'samurai',
       expression: 'explaining',
-      text: '<strong>本百姓</strong>は自分の田畑を持って年貢を納め、村の<ruby>運営<rp>(</rp><rt>うんえい</rt><rp>)</rp></ruby>にも参加できたんだ。一方、<strong>水のみ百姓</strong>は田畑を持てなくて、立場が弱かったんだよ',
+      text: '<strong>本百姓</strong>は自分の田畑を持って年貢を納め、村の<ruby>運営<rp>(</rp><rt>うんえい</rt><rp>)</rp></ruby>にも参加できたんだ。一方、<strong>水のみ百姓</strong>は自分の田畑がなくて、立場が弱かったんだよ',
     },
     {
       type: 'message',
       side: 'left',
       characterId: 'samurai',
       expression: 'thinking',
-      text: 'さらに百姓・町人の下には<strong><span class="keyword">えた・ひにん</span></strong>とされた人々がいたんだ。住む場所や<ruby>職業<rp>(</rp><rt>しょくぎょう</rt><rp>)</rp></ruby>を厳しく<ruby>制限<rp>(</rp><rt>せいげん</rt><rp>)</rp></ruby>されるなど、不当な<ruby>差別<rp>(</rp><rt>さべつ</rt><rp>)</rp></ruby>を受けていたんだ',
+      text: '百姓と町人の間に、職業による上下関係はなかったよ。また、当時、<strong><span class="keyword">えた・ひにん</span></strong>という差別的な呼び名で呼ばれた人々もいたんだ。住む場所や<ruby>職業<rp>(</rp><rt>しょくぎょう</rt><rp>)</rp></ruby>を厳しく<ruby>制限<rp>(</rp><rt>せいげん</rt><rp>)</rp></ruby>されるなど、不当な<ruby>差別<rp>(</rp><rt>さべつ</rt><rp>)</rp></ruby>を受けていたんだ',
     },
     {
       type: 'message',
@@ -170,7 +173,7 @@ export const socialClassesChat: HistoryChat = {
     {
       type: 'end',
       points: [
-        '<strong><ruby>武士<rp>(</rp><rt>ぶし</rt><rp>)</rp></ruby></strong>が<ruby>支配階級<rp>(</rp><rt>しはいかいきゅう</rt><rp>)</rp></ruby>、<strong><ruby>百姓<rp>(</rp><rt>ひゃくしょう</rt><rp>)</rp></ruby></strong>・<strong><ruby>町人<rp>(</rp><rt>ちょうにん</rt><rp>)</rp></ruby></strong>がその下の身分',
+        '<strong><ruby>武士<rp>(</rp><rt>ぶし</rt><rp>)</rp></ruby></strong>が<ruby>支配階級<rp>(</rp><rt>しはいかいきゅう</rt><rp>)</rp></ruby>、<strong><ruby>百姓<rp>(</rp><rt>ひゃくしょう</rt><rp>)</rp></ruby></strong>・<strong><ruby>町人<rp>(</rp><rt>ちょうにん</rt><rp>)</rp></ruby></strong>の間に職業による上下関係はない',
         '<strong><ruby>五人組<rp>(</rp><rt>ごにんぐみ</rt><rp>)</rp></ruby></strong>で連帯責任、<strong><ruby>年貢<rp>(</rp><rt>ねんぐ</rt><rp>)</rp></ruby></strong>の確保',
         '<strong><ruby>本百姓<rp>(</rp><rt>ほんびゃくしょう</rt><rp>)</rp></ruby></strong>（田畑あり）と<strong><ruby>水<rp>(</rp><rt>みず</rt><rp>)</rp></ruby>のみ百姓</strong>（田畑なし）の区別',
         '<strong>えた・ひにん</strong>とされた人々は不当な差別を受けた',

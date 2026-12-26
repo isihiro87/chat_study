@@ -61,7 +61,7 @@ export const plantGroupsChat: HistoryChat = {
       side: 'left',
       characterId: 'teacher',
       expression: 'happy',
-      text: '<strong><ruby>双子葉類<rp>(</rp><rt>そうしようるい</rt><rp>)</rp></ruby></strong>は<strong>アブラナ・サクラ・タンポポ・アサガオ・ヒマワリ</strong>など。<br/><strong><ruby>単子葉類<rp>(</rp><rt>たんしようるい</rt><rp>)</rp></ruby></strong>は<strong>トウモロコシ・ススメノカタビラ・イネ・ユリ</strong>などだよ',
+      text: '<strong><ruby>双子葉類<rp>(</rp><rt>そうしようるい</rt><rp>)</rp></ruby></strong>は<strong>アブラナ・サクラ・タンポポ・アサガオ・ヒマワリ</strong>など。<br/><strong><ruby>単子葉類<rp>(</rp><rt>たんしようるい</rt><rp>)</rp></ruby></strong>は<strong>トウモロコシ・スズメノカタビラ・イネ・ユリ</strong>などだよ',
     },
     {
       type: 'message',
@@ -69,6 +69,13 @@ export const plantGroupsChat: HistoryChat = {
       characterId: 'student',
       expression: 'thinking',
       text: '<ruby>葉脈<rp>(</rp><rt>ようみゃく</rt><rp>)</rp></ruby>と根でも見分けられるんでしたよね？',
+    },
+    {
+      type: 'image',
+      src: '/images/chat/plants.webp',
+      alt: '左は網状脈と主根・側根、右は平行脈とひげ根をもつ植物',
+      caption:
+        '左は双子葉類、右は単子葉類の例。葉脈の走り方と根の太さを比べよう。',
     },
     {
       type: 'message',

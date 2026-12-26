@@ -99,7 +99,7 @@ export const manchurianIncidentChat: HistoryChat = {
       side: 'left',
       characterId: 'teacher',
       expression: 'explaining',
-      text: 'いいや、日本はこれを<ruby>不服<rp>(</rp><rt>ふふく</rt><rp>)</rp></ruby>として、1933年に<strong><span class="keyword"><ruby>国際連盟<rp>(</rp><rt>こくさいれんめい</rt><rp>)</rp></ruby>を<ruby>脱退<rp>(</rp><rt>だったい</rt><rp>)</rp></ruby></span></strong>したんだ。これで日本は<ruby>国際的<rp>(</rp><rt>こくさいてき</rt><rp>)</rp></ruby>に<ruby>孤立<rp>(</rp><rt>こりつ</rt><rp>)</rp></ruby>していったんだよ',
+      text: '日本は国際連盟の決議を不服として、1933年に脱退を通告したんだ。これで国際的な孤立が深まったんだよ',
     },
     {
       type: 'narrator',
@@ -121,7 +121,7 @@ export const manchurianIncidentChat: HistoryChat = {
     },
     {
       type: 'summary-point',
-      text: '<span class="keyword">国際連盟脱退</span>（1933年）→ 国際的孤立 ／ <span class="keyword">五・一五事件</span>（1932年）→ <span class="keyword">政党内閣</span>の終わり',
+      text: '1932年の<strong>五・一五事件</strong>で政党内閣が終わる → 1933年に国際連盟脱退を通告',
     },
     {
       type: 'quiz',
@@ -170,11 +170,20 @@ export const manchurianIncidentChat: HistoryChat = {
         '<strong>正解はC「<ruby>二・二六事件<rp>(</rp><rt>にいにいろくじけん</rt><rp>)</rp></ruby>」</strong>です。<ruby>陸軍<rp>(</rp><rt>りくぐん</rt><rp>)</rp></ruby><ruby>青年将校<rp>(</rp><rt>せいねんしょうこう</rt><rp>)</rp></ruby>によるクーデターで、事件後は<ruby>軍部<rp>(</rp><rt>ぐんぶ</rt><rp>)</rp></ruby>の<ruby>政治的<rp>(</rp><rt>せいじてき</rt><rp>)</rp></ruby><ruby>発言力<rp>(</rp><rt>はつげんりょく</rt><rp>)</rp></ruby>がさらに強まりました。',
     },
     {
+      type: 'comparison',
+      title: '満州事変と日本の孤立',
+      rows: [
+        ['1931年', '柳条湖事件をきっかけに満州事変が始まる'],
+        ['1932年', '日本の支配下に「満州国」がつくられる'],
+        ['1933年', '日本が国際連盟からの脱退を通告'],
+      ],
+    },
+    {
       type: 'end',
       points: [
         '<strong><ruby>柳条湖事件<rp>(</rp><rt>りゅうじょうこじけん</rt><rp>)</rp></ruby></strong>（1931年）：<ruby>関東軍<rp>(</rp><rt>かんとうぐん</rt><rp>)</rp></ruby>の<ruby>自作自演<rp>(</rp><rt>じさくじえん</rt><rp>)</rp></ruby>で<strong><ruby>満州事変<rp>(</rp><rt>まんしゅうじへん</rt><rp>)</rp></ruby></strong>が始まる',
         '<strong><ruby>満州国<rp>(</rp><rt>まんしゅうこく</rt><rp>)</rp></ruby></strong><ruby>建国<rp>(</rp><rt>けんこく</rt><rp>)</rp></ruby>（1932年）：<ruby>溥儀<rp>(</rp><rt>ふぎ</rt><rp>)</rp></ruby>を<ruby>元首<rp>(</rp><rt>げんしゅ</rt><rp>)</rp></ruby>にしたが日本が<ruby>実質<rp>(</rp><rt>じっしつ</rt><rp>)</rp></ruby><ruby>支配<rp>(</rp><rt>しはい</rt><rp>)</rp></ruby>',
-        '<strong><ruby>国際連盟<rp>(</rp><rt>こくさいれんめい</rt><rp>)</rp></ruby><ruby>脱退<rp>(</rp><rt>だったい</rt><rp>)</rp></ruby></strong>（1933年）：<strong><ruby>リットン調査団<rp>(</rp><rt>リットンちょうさだん</rt><rp>)</rp></ruby></strong>の<ruby>勧告<rp>(</rp><rt>かんこく</rt><rp>)</rp></ruby>を<ruby>拒否<rp>(</rp><rt>きょひ</rt><rp>)</rp></ruby>し<ruby>孤立<rp>(</rp><rt>こりつ</rt><rp>)</rp></ruby>',
+        '国際連盟の決議に反発し、1933年に脱退を通告',
         '<strong><ruby>五・一五事件<rp>(</rp><rt>ごいちごじけん</rt><rp>)</rp></ruby></strong>（1932年）：<strong><ruby>犬養毅<rp>(</rp><rt>いぬかいつよし</rt><rp>)</rp></ruby></strong><ruby>暗殺<rp>(</rp><rt>あんさつ</rt><rp>)</rp></ruby>で<strong><ruby>政党内閣<rp>(</rp><rt>せいとうないかく</rt><rp>)</rp></ruby></strong>が<ruby>終焉<rp>(</rp><rt>しゅうえん</rt><rp>)</rp></ruby>',
         '<strong><ruby>二・二六事件<rp>(</rp><rt>にいにいろくじけん</rt><rp>)</rp></ruby></strong>（1936年）：<ruby>軍部<rp>(</rp><rt>ぐんぶ</rt><rp>)</rp></ruby>の<ruby>政治的<rp>(</rp><rt>せいじてき</rt><rp>)</rp></ruby><ruby>発言力<rp>(</rp><rt>はつげんりょく</rt><rp>)</rp></ruby>がさらに<ruby>強化<rp>(</rp><rt>きょうか</rt><rp>)</rp></ruby>',
       ],

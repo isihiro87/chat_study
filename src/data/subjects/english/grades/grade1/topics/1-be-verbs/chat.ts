@@ -92,7 +92,7 @@ export const beVerbsChat: HistoryChat = {
       side: 'left',
       characterId: 'teacher',
       expression: 'encouraging',
-      text: 'すごい！その<ruby>通<rt>とお</rt></ruby>り！<strong>「だれが」によって形がかわる</strong>んだよ。さっきの<ruby>例文<rt>れいぶん</rt></ruby>で<ruby>整理<rt>せいり</rt></ruby>してみよう。<br/><br/><strong>I</strong> am a student. → 👤 I（<ruby>私<rt>わたし</rt></ruby>）だけ<ruby>特別<rt>とくべつ</rt></ruby>で <strong>am</strong><br/><strong>She</strong> is happy. → 👆 She（<ruby>彼女<rt>かのじょ</rt></ruby>）は1人だから <strong>is</strong><br/><strong>They</strong> are friends. → 👥 They（<ruby>彼<rt>かれ</rt></ruby>ら）は2人<ruby>以上<rt>いじょう</rt></ruby>だから <strong>are</strong><br/><br/><ruby>迷<rt>まよ</rt></ruby>ったら<strong>「1人かな？2人<ruby>以上<rt>いじょう</rt></ruby>かな？」</strong>で決めればOK！',
+      text: 'すごい！その<ruby>通<rt>とお</rt></ruby>り！<strong>「だれが」によって形がかわる</strong>んだよ。さっきの<ruby>例文<rt>れいぶん</rt></ruby>で<ruby>整理<rt>せいり</rt></ruby>してみよう。<br/><br/><strong>I</strong> am a student. → 👤 I（<ruby>私<rt>わたし</rt></ruby>）だけ<ruby>特別<rt>とくべつ</rt></ruby>で <strong>am</strong><br/><strong>She</strong> is happy. → 👆 She（<ruby>彼女<rt>かのじょ</rt></ruby>）は1人だから <strong>is</strong><br/><strong>They</strong> are friends. → 👥 They（<ruby>彼<rt>かれ</rt></ruby>ら）は2人<ruby>以上<rt>いじょう</rt></ruby>だから <strong>are</strong><br/><br/>ただし、<strong>you は1人に話しかけるときも are</strong> だよ！',
     },
     {
       type: 'summary-point',
@@ -100,32 +100,36 @@ export const beVerbsChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '「We (　　) students.（私たちは生徒です。）」の (　　) に入るのは？',
+      question:
+        '「We (　　) students.（私たちは生徒です。）」の (　　) に入るのは？',
       options: [
         { letter: 'A', text: 'are', correct: true },
         { letter: 'B', text: 'is', correct: false },
         { letter: 'C', text: 'am', correct: false },
         { letter: 'D', text: 'be', correct: false },
       ],
-      explanation: '<strong>正解はA</strong>です。We（<ruby>私<rt>わたし</rt></ruby>たち）は2人<ruby>以上<rt>いじょう</rt></ruby>だから <strong>are</strong> を使うよ。',
+      explanation:
+        '<strong>正解はA</strong>です。We（<ruby>私<rt>わたし</rt></ruby>たち）は2人<ruby>以上<rt>いじょう</rt></ruby>だから <strong>are</strong> を使うよ。',
     },
     {
       type: 'message',
       side: 'right',
       characterId: 'student',
       expression: 'happy',
-      text: 'I だけ<ruby>特別<rt>とくべつ</rt></ruby>で、あとは<ruby>人数<rt>にんずう</rt></ruby>で決まるんですね！',
+      text: 'I は am、you は1人でも are なんですね！',
     },
     {
       type: 'quiz',
-      question: '「She (　　) a student.（彼女は生徒です。）」\nの (　　) に入るのは？',
+      question:
+        '「She (　　) a student.（彼女は生徒です。）」\nの (　　) に入るのは？',
       options: [
         { letter: 'A', text: 'am', correct: false },
         { letter: 'B', text: 'do', correct: false },
         { letter: 'C', text: 'are', correct: false },
         { letter: 'D', text: 'is', correct: true },
       ],
-      explanation: 'She（<ruby>彼女<rt>かのじょ</rt></ruby>）は1人なので <strong>is</strong> を使うよ。She is a student.（<ruby>彼女<rt>かのじょ</rt></ruby>は<ruby>生徒<rt>せいと</rt></ruby>です。）',
+      explanation:
+        'She（<ruby>彼女<rt>かのじょ</rt></ruby>）は1人なので <strong>is</strong> を使うよ。She is a student.（<ruby>彼女<rt>かのじょ</rt></ruby>は<ruby>生徒<rt>せいと</rt></ruby>です。）',
     },
     {
       type: 'date',
@@ -164,14 +168,16 @@ export const beVerbsChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '「He is a teacher.（彼は先生です。）」を「〜ではない」の文にすると？',
+      question:
+        '「He is a teacher.（彼は先生です。）」を「〜ではない」の文にすると？',
       options: [
         { letter: 'A', text: 'He not is a teacher.', correct: false },
         { letter: 'B', text: 'He do not a teacher.', correct: false },
         { letter: 'C', text: 'He is not a teacher.', correct: true },
         { letter: 'D', text: 'He am not a teacher.', correct: false },
       ],
-      explanation: 'He のbe<ruby>動詞<rt>どうし</rt></ruby>は is。その<ruby>後<rt>うし</rt></ruby>ろに not をつけて <strong>He is not a teacher.</strong> だよ。',
+      explanation:
+        'He のbe<ruby>動詞<rt>どうし</rt></ruby>は is。その<ruby>後<rt>うし</rt></ruby>ろに not をつけて <strong>He is not a teacher.</strong> だよ。',
     },
     {
       type: 'date',
@@ -224,14 +230,16 @@ export const beVerbsChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '「He is from Tokyo.（彼は東京出身です。）」を「〜ですか？」の文にすると？',
+      question:
+        '「He is from Tokyo.（彼は東京出身です。）」を「〜ですか？」の文にすると？',
       options: [
         { letter: 'A', text: 'Does he from Tokyo?', correct: false },
         { letter: 'B', text: 'Is he from Tokyo?', correct: true },
         { letter: 'C', text: 'He is from Tokyo?', correct: false },
         { letter: 'D', text: 'Are he from Tokyo?', correct: false },
       ],
-      explanation: 'He のbe<ruby>動詞<rt>どうし</rt></ruby>は is。is を文の<ruby>一番<rt>いちばん</rt></ruby><ruby>最初<rt>さいしょ</rt></ruby>にもってきて <strong>Is he from Tokyo?</strong> だよ。',
+      explanation:
+        'He のbe<ruby>動詞<rt>どうし</rt></ruby>は is。is を文の<ruby>一番<rt>いちばん</rt></ruby><ruby>最初<rt>さいしょ</rt></ruby>にもってきて <strong>Is he from Tokyo?</strong> だよ。',
     },
     {
       type: 'date',
@@ -246,7 +254,7 @@ export const beVerbsChat: HistoryChat = {
       side: 'left',
       characterId: 'teacher',
       expression: 'explaining',
-      text: 'この2つの<ruby>例文<rt>れいぶん</rt></ruby>を<ruby>比<rt>くら</rt></ruby>べてみよう！<br/><br/><strong>I am a student.</strong><br/><strong>I\'m a student.</strong><br/><br/><ruby>意味<rt>いみ</rt></ruby>は<ruby>同<rt>おな</rt></ruby>じだけど、下の文は <strong>I am</strong> が <strong>I\'m</strong> に<ruby>縮<rt>ちぢ</rt></ruby>まっているね。これが<strong><ruby>短<rt>みじか</rt></ruby>い形（<ruby>短縮形<rt>たんしゅくけい</rt></ruby>）</strong>だよ！',
+      text: "この2つの<ruby>例文<rt>れいぶん</rt></ruby>を<ruby>比<rt>くら</rt></ruby>べてみよう！<br/><br/><strong>I am a student.</strong><br/><strong>I'm a student.</strong><br/><br/><ruby>意味<rt>いみ</rt></ruby>は<ruby>同<rt>おな</rt></ruby>じだけど、下の文は <strong>I am</strong> が <strong>I'm</strong> に<ruby>縮<rt>ちぢ</rt></ruby>まっているね。これが<strong><ruby>短<rt>みじか</rt></ruby>い形（<ruby>短縮形<rt>たんしゅくけい</rt></ruby>）</strong>だよ！",
       speakable: ['I am a student.', "I'm a student."],
     },
     {
@@ -261,7 +269,7 @@ export const beVerbsChat: HistoryChat = {
       side: 'left',
       characterId: 'teacher',
       expression: 'encouraging',
-      text: 'たくさんあるよ！まとめて見てみよう。<br/><br/>📝 <strong>ふつうの形の<ruby>短<rt>みじか</rt></ruby>い形</strong><br/>・I am → <strong>I\'m</strong><br/>・You are → <strong>You\'re</strong><br/>・He is → <strong>He\'s</strong> / She is → <strong>She\'s</strong><br/><br/>📝 <strong>「〜ではない」の<ruby>短<rt>みじか</rt></ruby>い形</strong><br/>・is not → <strong>isn\'t</strong><br/>・are not → <strong>aren\'t</strong>',
+      text: "たくさんあるよ！まとめて見てみよう。<br/><br/>📝 <strong>ふつうの形の<ruby>短<rt>みじか</rt></ruby>い形</strong><br/>・I am → <strong>I'm</strong><br/>・You are → <strong>You're</strong><br/>・He is → <strong>He's</strong> / She is → <strong>She's</strong><br/><br/>📝 <strong>「〜ではない」の<ruby>短<rt>みじか</rt></ruby>い形</strong><br/>・is not → <strong>isn't</strong><br/>・are not → <strong>aren't</strong>",
       speakable: ["You're a student.", "He's happy."],
     },
     {
@@ -282,9 +290,20 @@ export const beVerbsChat: HistoryChat = {
         { letter: 'A', text: "They aren't students.", correct: true },
         { letter: 'B', text: "They isn't students.", correct: false },
         { letter: 'C', text: "They don't students.", correct: false },
-        { letter: 'D', text: "They not are students.", correct: false },
+        { letter: 'D', text: 'They not are students.', correct: false },
       ],
-      explanation: "They のbe<ruby>動詞<rt>どうし</rt></ruby>は are。are not の<ruby>短<rt>みじか</rt></ruby>い形は <strong>aren't</strong> だよ。They aren't students.（<ruby>彼<rt>かれ</rt></ruby>らは<ruby>生徒<rt>せいと</rt></ruby>ではないです。）",
+      explanation:
+        "They のbe<ruby>動詞<rt>どうし</rt></ruby>は are。are not の<ruby>短<rt>みじか</rt></ruby>い形は <strong>aren't</strong> だよ。They aren't students.（<ruby>彼<rt>かれ</rt></ruby>らは<ruby>生徒<rt>せいと</rt></ruby>ではないです。）",
+    },
+    {
+      type: 'comparison',
+      title: '主語を変えて読み比べよう',
+      rows: [
+        ['自分', 'I am a student.'],
+        ['相手', 'You are a student.'],
+        ['友達', 'Ken is a student.'],
+        ['複数', 'We are students.'],
+      ],
     },
     {
       type: 'end',

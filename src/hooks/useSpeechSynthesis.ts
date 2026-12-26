@@ -8,8 +8,9 @@ interface UseSpeechSynthesisReturn {
   isSupported: boolean;
 }
 
-export function useSpeechSynthesis(): UseSpeechSynthesisReturn {
-  const isSupported = typeof window !== 'undefined' && 'speechSynthesis' in window;
+export function useSpeechSynthesis(rate = 1): UseSpeechSynthesisReturn {
+  const isSupported =
+    typeof window !== 'undefined' && 'speechSynthesis' in window;
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [speakingText, setSpeakingText] = useState<string | null>(null);
   const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
@@ -37,20 +38,30 @@ export function useSpeechSynthesis(): UseSpeechSynthesisReturn {
 
       const utterance = new SpeechSynthesisUtterance(text);
       utterance.lang = 'en-US';
-      utterance.rate = 0.9;
+      utterance.rate = rate;
+      const voices = window.speechSynthesis
+        .getVoices()
+        .filter((v) => /^en-US/i.test(v.lang));
+      const voice =
+        voices.find((v) => /natural|neural|premium|enhanced/i.test(v.name)) ??
+        voices.find((v) => /google/i.test(v.name));
+      if (voice) utterance.voice = voice;
 
       utterance.onstart = () => {
+        if (utteranceRef.current !== utterance) return;
         setIsSpeaking(true);
         setSpeakingText(text);
       };
 
       utterance.onend = () => {
+        if (utteranceRef.current !== utterance) return;
         setIsSpeaking(false);
         setSpeakingText(null);
         utteranceRef.current = null;
       };
 
       utterance.onerror = () => {
+        if (utteranceRef.current !== utterance) return;
         setIsSpeaking(false);
         setSpeakingText(null);
         utteranceRef.current = null;
@@ -59,7 +70,7 @@ export function useSpeechSynthesis(): UseSpeechSynthesisReturn {
       utteranceRef.current = utterance;
       window.speechSynthesis.speak(utterance);
     },
-    [isSupported, isSpeaking, speakingText, stop],
+    [isSupported, isSpeaking, speakingText, stop, rate]
   );
 
   // コンポーネントアンマウント時にクリーンアップ

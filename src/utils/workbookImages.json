@@ -1,0 +1,1096 @@
+{
+  "geo1-world-countries": {
+    "16": {
+      "name": "indus",
+      "alt": "インダス川と流域の農地",
+      "caption": "インドという国名の由来になった川。",
+      "anchor": "たくさんあるよ！インドは"
+    },
+    "26": {
+      "name": "river-border",
+      "alt": "川を利用した自然的国境",
+      "caption": "川や山脈などの地形に沿って国境を定めることがある。",
+      "anchor": "それは自然的国境だね。ヒ"
+    }
+  },
+  "geo1-location-maps": {
+    "17": {
+      "name": "antipodes",
+      "alt": "東京の対蹠点",
+      "caption": "緯度・経度は概数。東経と西経の数値を足すと180度。",
+      "anchor": "そのイメージで合っている"
+    },
+    "24": {
+      "name": "midnight-sun",
+      "alt": "高緯度地方の白夜",
+      "caption": "夏の北極圏では、真夜中にも太陽が地平線の上に見える。",
+      "anchor": "地球の地軸は約23.4度"
+    },
+    "48": {
+      "name": "compass16",
+      "alt": "１６方位の方位盤",
+      "caption": "北と北東の中間は北北東。",
+      "anchor": "もっと正確に方向を伝えた"
+    }
+  },
+  "geo1-japan-position": {
+    "15": {
+      "name": "japan-east",
+      "alt": "東アジアと日本",
+      "caption": "大陸と太平洋の位置関係を確かめよう。",
+      "anchor": "日本はユーラシア大陸の東"
+    },
+    "27": {
+      "name": "cairo",
+      "alt": "カイロとナイル川",
+      "caption": "北緯約30度。日本の南部と近い緯度にある。",
+      "anchor": "北緯30〜40度付近には"
+    },
+    "29": {
+      "name": "shanghai",
+      "alt": "上海の水辺の風景",
+      "caption": "北緯約31度。カイロと緯度が近くても降水量は異なる。",
+      "anchor": "そうなんだ。同じ緯度でも"
+    },
+    "33": {
+      "name": "okinawa-latitude",
+      "alt": "沖縄の海岸",
+      "caption": "沖縄とサハラ砂漠は緯度が近くても、降水量が大きく違う。",
+      "anchor": "実は、アフリカのサハラ砂"
+    }
+  },
+  "geo1-climate-life": {
+    "13": {
+      "name": "mediterranean-grove",
+      "alt": "地中海沿岸の果樹園",
+      "caption": "夏の乾燥に強いオリーブなどが栽培される。",
+      "anchor": "地中海沿岸は夏に乾燥する"
+    },
+    "36": {
+      "name": "sahel-dry",
+      "alt": "サヘルの乾燥した土地",
+      "caption": "草が少なくなって、土がむき出しになった場所に注目。",
+      "anchor": "そうなんだ。サヘルでは人"
+    }
+  },
+  "geo1-climate-zones": {
+    "3": {
+      "name": "climate-zones",
+      "alt": "気候帯と植生の例",
+      "caption": "気温や降水量の違いに注目しよう。",
+      "anchor": "世界の気候は大きく五つの"
+    },
+    "11": {
+      "name": "equator-forest",
+      "alt": "熱帯雨林の景観",
+      "caption": "高温で雨の多い地域には、背の高い木が密集する。",
+      "anchor": "熱帯は二つに分かれるよ。"
+    },
+    "25": {
+      "name": "taiga",
+      "alt": "シベリアのタイガ",
+      "caption": "冬の寒さが厳しい亜寒帯には針葉樹林が広がる。",
+      "anchor": "その通り！次に亜寒帯（冷"
+    }
+  },
+  "geo1-culture-religion": {
+    "5": {
+      "name": "stilt-house",
+      "alt": "東南アジアの高床式住居",
+      "caption": "地面と床の間を風が通る。",
+      "anchor": "その通り！床を地面から高"
+    },
+    "18": {
+      "name": "steppe-ger",
+      "alt": "草原での遊牧",
+      "caption": "移動できる住居のそばで家畜を飼う。",
+      "anchor": "また、乾燥した草原地帯で"
+    },
+    "25": {
+      "name": "fast-food",
+      "alt": "世界に広がるファストフード",
+      "caption": "食文化の共通点を探そう。",
+      "anchor": "たとえば、世界中にファス"
+    }
+  },
+  "geo1-asia-basics": {
+    "15": {
+      "name": "tibet",
+      "alt": "チベット高原とヒマラヤ山脈",
+      "caption": "標高の高い草原でヤクなどを飼う。",
+      "anchor": "チベット高原はヒマラヤ山"
+    },
+    "25": {
+      "name": "semiconductor",
+      "alt": "半導体工場のクリーンルーム",
+      "caption": "小さなほこりも入らない環境で半導体を製造する。",
+      "anchor": "1970年代からハイテク"
+    }
+  },
+  "geo1-north-america-nature": {
+    "3": {
+      "name": "rockies",
+      "alt": "北アメリカ西部のロッキー山脈",
+      "caption": "大陸の西部を南北に走る険しい山脈。",
+      "anchor": "北アメリカの西部には、南"
+    },
+    "14": {
+      "name": "mississippi",
+      "alt": "ミシシッピ川と船による輸送",
+      "caption": "大陸の中央を流れる川は、大量の荷物を運ぶ水路にもなる。",
+      "anchor": "もちろん！大陸の中央を南"
+    },
+    "36": {
+      "name": "feedlot",
+      "alt": "牛を集めて飼育するフィードロット",
+      "caption": "牧草地に放す方法と違い、区画内でえさを与えて短期間で育てる。",
+      "anchor": "フィードロットという施設"
+    }
+  },
+  "geo1-north-america-industry": {
+    "15": {
+      "name": "us-suburbs",
+      "alt": "アメリカの郊外と高速道路",
+      "caption": "広がる住宅地と自動車の利用にはどんな関係があるかな。",
+      "anchor": "アメリカは「車の国」とも"
+    },
+    "26": {
+      "name": "manhattan",
+      "alt": "ニューヨークのマンハッタン",
+      "caption": "金融機関や企業が集まる地区には高層ビルが立ち並ぶ。",
+      "anchor": "ニューヨークは世界最大級"
+    },
+    "35": {
+      "name": "quebec",
+      "alt": "ケベックの街並み",
+      "caption": "フランス語が広く使われるカナダ東部の地域。",
+      "anchor": "そうだよ。カナダのケベッ"
+    }
+  },
+  "geo1-south-america-nature": {
+    "19": {
+      "name": "agroforest",
+      "alt": "高い木の下で育つカカオ",
+      "caption": "森林を生かして作物を育てるアグロフォレストリーの例。",
+      "anchor": "いい質問だね！そこで注目"
+    },
+    "30": {
+      "name": "pampas",
+      "alt": "パンパの牧畜",
+      "caption": "広い草原を生かした牛の放牧。",
+      "anchor": "パンパでは大規模な牧畜が"
+    },
+    "37": {
+      "name": "migrants-brazil",
+      "alt": "日本からブラジルへの移住",
+      "caption": "20世紀初めの移住を描いた想像図。",
+      "anchor": "20世紀初頭から、日本か"
+    }
+  },
+  "geo1-south-america-development": {
+    "18": {
+      "name": "brazil-coffee",
+      "alt": "ブラジルのコーヒー農園",
+      "caption": "赤く熟した果実の中にコーヒー豆がある。",
+      "anchor": "ブラジルはコーヒー豆の生"
+    },
+    "31": {
+      "name": "swidden",
+      "alt": "焼畑での作物栽培",
+      "caption": "草木を焼いた灰を肥料として使い、耕作後は土地を休ませる。",
+      "anchor": "焼いた灰が肥料の役割を果"
+    }
+  },
+  "geo1-oceania-nature": {
+    "3": {
+      "name": "outback",
+      "alt": "オーストラリア内陸部",
+      "caption": "乾燥した土地にはどんな植物が見えるかな。",
+      "anchor": "オーストラリア大陸は「乾"
+    },
+    "16": {
+      "name": "coral-reef",
+      "alt": "グレートバリアリーフ",
+      "caption": "オーストラリア北東部に広がるサンゴ礁。",
+      "anchor": "グレートバリアリーフはオ"
+    },
+    "41": {
+      "name": "iron-train",
+      "alt": "オーストラリアの資源輸送",
+      "caption": "内陸の鉱山から港へ、鉄鉱石を長い貨物列車で運ぶ。",
+      "anchor": "内陸部の鉱山から沿岸の港"
+    }
+  },
+  "geo1-oceania-society": {
+    "7": {
+      "name": "sydney",
+      "alt": "シドニーの学生たち",
+      "caption": "オーストラリアではさまざまな文化を持つ人々が暮らす。",
+      "anchor": "現在のオーストラリアは、"
+    },
+    "17": {
+      "name": "uluru",
+      "alt": "ウルル",
+      "caption": "先住民が大切にしてきたオーストラリア内陸の一枚岩。",
+      "anchor": "オーストラリアの内陸にあ"
+    },
+    "27": {
+      "name": "melbourne",
+      "alt": "メルボルンの街並み",
+      "caption": "文化的背景の異なる人々が暮らす都市の一例。",
+      "anchor": "シドニーやメルボルンには"
+    }
+  },
+  "geo1-asia-east-southeast": {
+    "7": {
+      "name": "car-line",
+      "alt": "韓国の自動車産業",
+      "caption": "車体を組み立てるロボットを使った生産ライン。",
+      "anchor": "韓国は輸出中心のハイテク"
+    },
+    "19": {
+      "name": "plateau-rail",
+      "alt": "中国西部の鉄道",
+      "caption": "高原と都市をつなぐ交通網の整備も西部開発の一例。",
+      "anchor": "西部大開発という政策だよ"
+    },
+    "38": {
+      "name": "mangrove",
+      "alt": "マングローブの林",
+      "caption": "海水と淡水が混じる土地に根が広がり、魚などのすみかになる。",
+      "anchor": "マングローブは魚介類の繁"
+    }
+  },
+  "geo1-asia-south-west": {
+    "18": {
+      "name": "ganges",
+      "alt": "ガンジス川のほとり",
+      "caption": "川岸の階段は沐浴などに使われる。",
+      "anchor": "ガンジス川はヒンドゥー教"
+    },
+    "30": {
+      "name": "oilfield",
+      "alt": "西アジアの油田",
+      "caption": "地下から原油をくみ上げる設備。",
+      "anchor": "いい着眼点だね。石油は限"
+    }
+  },
+  "geo1-europe-nature": {
+    "14": {
+      "name": "fjord",
+      "alt": "ノルウェーのフィヨルド",
+      "caption": "氷河が削った谷に海水が入り、細長い湾ができる。",
+      "anchor": "フィヨルドは、かつて氷河"
+    },
+    "27": {
+      "name": "mixed-farm",
+      "alt": "ヨーロッパの混合農業",
+      "caption": "作物の栽培と家畜の飼育を組み合わせる。",
+      "anchor": "北西ヨーロッパでは混合農"
+    },
+    "36": {
+      "name": "language-families",
+      "alt": "ヨーロッパの言語",
+      "caption": "言語の系統と代表例を組み合わせよう。",
+      "anchor": "ゲルマン系は英語やドイツ"
+    }
+  },
+  "geo1-europe-eu": {
+    "16": {
+      "name": "wind-power",
+      "alt": "ヨーロッパの風力発電",
+      "caption": "風の力で羽根を回して発電する。",
+      "anchor": "風力発電や太陽光発電など"
+    },
+    "25": {
+      "name": "rural-tourism",
+      "alt": "農村での滞在",
+      "caption": "農家に泊まったり自然の中を歩いたりして地域の生活にふれる。",
+      "anchor": "ルーラル・ツーリズムとい"
+    }
+  },
+  "geo1-africa-nature": {
+    "22": {
+      "name": "nile-belt",
+      "alt": "ナイル川流域",
+      "caption": "砂漠の中で緑の農地が川に沿って帯状に広がる。",
+      "anchor": "ナイル川はめずらしく南か"
+    },
+    "35": {
+      "name": "sahara",
+      "alt": "サハラ砂漠とオアシス",
+      "caption": "広大な砂漠は南北の地域を隔てる一方、交易路も発達した。",
+      "anchor": "サハラ砂漠が巨大な障壁に"
+    }
+  },
+  "geo1-africa-economy": {
+    "17": {
+      "name": "cacao",
+      "alt": "カカオの果実",
+      "caption": "果実の中にある種子がチョコレートの原料になる。",
+      "anchor": "みんなが食べるチョコレー"
+    },
+    "31": {
+      "name": "mobile-payment",
+      "alt": "携帯電話を使う支払い",
+      "caption": "市場などでも携帯電話を使って送金や支払いができる。",
+      "anchor": "ケニアのエムペサが有名だ"
+    }
+  },
+  "geo1-africa-society": {
+    "24": {
+      "name": "sahel-trees",
+      "alt": "乾燥地での植林",
+      "caption": "植物の根が土を支え、風や雨で表土が失われるのを防ぐ。",
+      "anchor": "「アフリカ緑の長城」とい"
+    },
+    "35": {
+      "name": "kigali",
+      "alt": "ルワンダの首都キガリ",
+      "caption": "丘陵に住宅が広がり、中心部には新しいビルが建つ。",
+      "anchor": "今のルワンダはICT産業"
+    }
+  },
+  "geo2-research-methods": {
+    "4": {
+      "name": "field-note",
+      "alt": "身近な地域の調査",
+      "caption": "歩いていて気になった場所や建物を記録しよう。",
+      "anchor": "まずは自分の住んでいる地"
+    },
+    "13": {
+      "name": "station-shops",
+      "alt": "駅前の店と人通り",
+      "caption": "駅から離れた場所と比べて店が多いか調べよう。",
+      "anchor": "たとえば「駅前に飲食店が"
+    }
+  },
+  "geo2-fieldwork": {
+    "14": {
+      "name": "survey-photo",
+      "alt": "現地での写真撮影",
+      "caption": "撮影場所や方向を記録し、必要な場合は許可を得る。",
+      "anchor": "まずは写真撮影だね。地域"
+    },
+    "25": {
+      "name": "survey-interview",
+      "alt": "地域での聞き取り調査",
+      "caption": "目的を伝え、了承を得てから話を聞く。",
+      "anchor": "まず事前に質問項目を準備"
+    }
+  },
+  "geo2-population": {
+    "21": {
+      "name": "empty-homes",
+      "alt": "山間の集落と空き家",
+      "caption": "人口が減ると、交通や買い物にはどんな影響があるかな。",
+      "anchor": "学校や病院が統廃合された"
+    }
+  },
+  "geo2-energy": {
+    "19": {
+      "name": "geo-heat",
+      "alt": "地熱発電所",
+      "caption": "地下の熱を利用し、蒸気でタービンを回す。",
+      "anchor": "鋭いね！日本は火山国で地"
+    },
+    "29": {
+      "name": "geo-recycle",
+      "alt": "使用済みの携帯電話",
+      "caption": "回収した機器から金属資源を取り出す。",
+      "anchor": "都市鉱山とは、使い終わっ"
+    }
+  },
+  "geo2-industry": {
+    "17": {
+      "name": "geo-industry",
+      "alt": "臨海部の工場と港",
+      "caption": "船で原料を運び入れ、製品を出荷できる。",
+      "anchor": "太平洋ベルトとよばれる、"
+    },
+    "27": {
+      "name": "geo-train",
+      "alt": "川を渡る新幹線",
+      "caption": "高速鉄道が都市間の移動時間を短縮する。",
+      "anchor": "新幹線や高速道路の整備で"
+    }
+  },
+  "geo2-kyushu": {
+    "19": {
+      "name": "beppu",
+      "alt": "別府の温泉街",
+      "caption": "地熱を観光にも利用している。",
+      "anchor": "そう！別府温泉や湯布院は"
+    },
+    "39": {
+      "name": "kita-recycle",
+      "alt": "北九州市のリサイクル工場",
+      "caption": "廃棄物を資源として再利用する。",
+      "anchor": "市民運動がきっかけで環境"
+    }
+  },
+  "geo2-tohoku": {
+    "13": {
+      "name": "shonai",
+      "alt": "庄内平野の水田",
+      "caption": "広い平地と豊富な水を生かした稲作が盛ん。",
+      "anchor": "庄内平野（山形県）や秋田"
+    },
+    "15": {
+      "name": "yamagata",
+      "alt": "山形県のさくらんぼ",
+      "caption": "盆地では果樹栽培が盛ん。",
+      "anchor": "山形県はさくらんぼの生産"
+    },
+    "30": {
+      "name": "tohoku-ic",
+      "alt": "半導体工場での作業",
+      "caption": "高速道路を使って小型で軽い電子部品を出荷できる。",
+      "anchor": "東北自動車道の沿線にはI"
+    }
+  },
+  "geo2-hokkaido": {
+    "13": {
+      "name": "hokkaido-fishing",
+      "alt": "北海道の漁港",
+      "caption": "水揚げされた魚はどこへ運ばれるかな。",
+      "anchor": "北海道は漁業が盛んで、さ"
+    }
+  },
+  "geo2-cs-industry": {
+    "13": {
+      "name": "kochi-pepper",
+      "alt": "高知のピーマン栽培",
+      "caption": "温暖な気候とハウスを利用して出荷を早める。",
+      "anchor": "高知県では温暖な気候とビ"
+    }
+  },
+  "geo2-kn-nature": {
+    "33": {
+      "name": "higashi-osaka",
+      "alt": "東大阪の町工場",
+      "caption": "高い技術を生かした金属加工が盛ん。",
+      "anchor": "よく知っているね！東大阪"
+    }
+  },
+  "geo2-cb-tokai": {
+    "18": {
+      "name": "waju",
+      "alt": "輪中の模式図",
+      "caption": "洪水に備え、集落を堤防で囲む。",
+      "anchor": "集落の周囲を堤防で囲んだ"
+    },
+    "25": {
+      "name": "chukyo-car",
+      "alt": "自動車の組立工場",
+      "caption": "周辺には部品を作る工場も集まる。",
+      "anchor": "中京工業地帯は自動車関連"
+    }
+  },
+  "geo2-kt-nature": {
+    "18": {
+      "name": "tokyo-diet",
+      "alt": "国会議事堂と都心のビル",
+      "caption": "東京には政治と経済の中心機能が集まる。",
+      "anchor": "東京は政治（国会・官庁）"
+    }
+  },
+  "geo2-kt-industry": {
+    "3": {
+      "name": "tokyo-shops",
+      "alt": "都心の百貨店やオフィス",
+      "caption": "商業やサービス業は第三次産業に含まれる。",
+      "anchor": "第三次産業が約8割を占め"
+    },
+    "19": {
+      "name": "tsumagoi",
+      "alt": "嬬恋村の高原野菜",
+      "caption": "夏でも涼しい気候を生かしたキャベツ栽培。",
+      "anchor": "群馬県はこんにゃくの生産"
+    }
+  },
+  "geo2-disasters": {
+    "15": {
+      "name": "typhoon-wind",
+      "alt": "暴風雨に見舞われる沿岸",
+      "caption": "台風が近づくと、風雨が強まり波も高くなる。",
+      "anchor": "台風は夏から秋にかけて日"
+    },
+    "26": {
+      "name": "hazard-family",
+      "alt": "家族でハザードマップを確認",
+      "caption": "自宅周辺の危険な場所や避難先を調べよう。",
+      "anchor": "まずハザードマップを活用"
+    }
+  },
+  "geo1-europe-issues": {
+    "7": {
+      "name": "dover",
+      "alt": "イギリスと大陸を結ぶ船",
+      "caption": "イギリスのＥＵ離脱は人や物の移動にどう影響するかな。",
+      "anchor": "そして2020年にはイギ"
+    }
+  },
+  "geo1-time-difference": {
+    "15": {
+      "name": "akashi-clock",
+      "alt": "明石の時計塔をイメージした図",
+      "caption": "東経135度の日本標準時子午線が明石市を通る。",
+      "anchor": "日本の標準時子午線は東経"
+    },
+    "28": {
+      "name": "dateline",
+      "alt": "日付変更線と移動方向",
+      "caption": "東へ越えると１日戻し、西へ越えると１日進める。",
+      "anchor": "そう！西から東へ越えると"
+    },
+    "39": {
+      "name": "time-zones",
+      "alt": "ロンドンと東京の時差",
+      "caption": "経度15度につき１時間の差が生じる。",
+      "anchor": "正解！では応用問題。ニュ"
+    }
+  },
+  "geo1-prefectures": {
+    "8": {
+      "name": "pref47",
+      "alt": "１都１道２府４３県",
+      "caption": "都・道・府の位置を確かめよう。",
+      "anchor": "「都」は首都の東京、「道"
+    },
+    "27": {
+      "name": "yokohama-city",
+      "alt": "横浜の港と市街地",
+      "caption": "神奈川県の県庁所在地は横浜市。",
+      "anchor": "県庁所在地は、都道府県庁"
+    },
+    "43": {
+      "name": "kanazawa",
+      "alt": "金沢の兼六園",
+      "caption": "石川県の県庁所在地は城下町として栄えた金沢市。",
+      "anchor": "歴史と結びつけるといいよ"
+    }
+  },
+  "sci1-observation": {
+    "24": {
+      "name": "whole-plant-tree",
+      "alt": "植物の分類図",
+      "caption": "共通点と相違点をもとに、順にグループを分ける。",
+      "anchor": "生物を分類するときは、共"
+    }
+  },
+  "sci1-microscope-detail": {
+    "16": {
+      "name": "sci1-microscope-detail-section-2-guide",
+      "alt": "低倍率と高倍率",
+      "caption": "観察したいものを中央に移してから倍率を上げる。",
+      "anchor": "そうだね、大きく見えるけ"
+    }
+  },
+  "sci1-plant-groups": {
+    "15": {
+      "name": "sci1-plant-groups-section-2-guide",
+      "alt": "シダ植物の地下茎",
+      "caption": "地下茎から葉と根が伸びる。",
+      "anchor": "そうだよ！地下茎から葉と"
+    },
+    "22": {
+      "name": "sci1-plant-groups-section-3-guide",
+      "alt": "コケ植物の仮根",
+      "caption": "仮根は体を固定し、水は体の表面から吸収する。",
+      "anchor": "コケ植物は茎・葉・根の区"
+    }
+  },
+  "sci1-vertebrates": {
+    "12": {
+      "name": "sci1-vertebrates-detail-1-guide",
+      "alt": "脊椎動物の体表の比較",
+      "caption": "うろこ・湿った皮膚・羽毛・毛を見比べよう。",
+      "anchor": "体表を比較してみよう！魚"
+    },
+    "32": {
+      "name": "egg-shells",
+      "alt": "カエルとニワトリの卵",
+      "caption": "左は水中のゼリー状の卵、右は陸上で産む殻のある卵。",
+      "anchor": "卵生の動物は4グループあ"
+    }
+  },
+  "sci1-substance-properties": {
+    "2": {
+      "name": "sci1-substance-properties-section-1-guide",
+      "alt": "物体と物質",
+      "caption": "形や用途と材料を区別しよう。",
+      "anchor": "アルミニウムの缶を例に考"
+    },
+    "35": {
+      "name": "white-powders-abc",
+      "alt": "似た外見の白い粉末",
+      "caption": "見た目だけで区別できるかな。",
+      "anchor": "白砂糖・食塩・デンプン・"
+    }
+  },
+  "sci1-solution-properties": {
+    "2": {
+      "name": "sci1-solution-properties-section-1-guide",
+      "alt": "食塩が水に溶ける様子",
+      "caption": "溶質と溶媒を合わせたものが溶液。",
+      "anchor": "砂糖を水に入れると見えな"
+    },
+    "22": {
+      "name": "mass-percent",
+      "alt": "食塩水の濃度",
+      "caption": "水だけでなく食塩も含めた質量で割る。",
+      "anchor": "溶液の質量は25g＋10"
+    }
+  },
+  "sci1-state-change": {
+    "10": {
+      "name": "freezing-water",
+      "alt": "水が凍るときの変化",
+      "caption": "体積が増えても質量は変わらない。",
+      "anchor": "状態変化すると体積は変わ"
+    },
+    "35": {
+      "name": "ice-heating-curve",
+      "alt": "氷を加熱したときの温度変化",
+      "caption": "温度が一定になる区間で状態変化が起こる。",
+      "anchor": "純粋な物質を加熱すると、"
+    }
+  },
+  "sci1-light": {
+    "24": {
+      "name": "plane-mirror-block",
+      "alt": "鏡に映る立方体",
+      "caption": "鏡の面から物体と像までの距離は等しい。",
+      "anchor": "鏡にうつる像は、鏡の面に"
+    }
+  },
+  "sci1-sound": {
+    "28": {
+      "name": "sci1-sound-section-3-guide",
+      "alt": "弦の長さ・太さ・張り方",
+      "caption": "音が高くなる条件を比べよう。",
+      "anchor": "弦が短いほど、細いほど、"
+    },
+    "36": {
+      "name": "sound-echo-path",
+      "alt": "音の往復",
+      "caption": "音が進む道のりは壁までの距離の２倍。",
+      "anchor": "いいポイント！ 反射の場"
+    }
+  },
+  "sci1-force": {
+    "2": {
+      "name": "sci1-force-section-1-guide",
+      "alt": "力の３つのはたらき",
+      "caption": "変形・運動の変化・支えるはたらきの例。",
+      "anchor": "力には3つのはたらきがあ"
+    }
+  },
+  "sci2-oxidation-reduction": {
+    "14": {
+      "name": "mass-copper-4",
+      "alt": "黒い酸化銅",
+      "caption": "銅が酸素と結びつくと黒くなる。",
+      "anchor": "銅を空気中で加熱すると、"
+    },
+    "38": {
+      "name": "sci2-oxidation-reduction-section-2-guide",
+      "alt": "酸化銅の還元",
+      "caption": "炭素が酸化銅から酸素を奪う。",
+      "anchor": "赤い物質が残るよ。これが"
+    }
+  },
+  "sci2-chemical-energy": {
+    "16": {
+      "name": "sci2-chemical-energy-section-2-guide",
+      "alt": "使い捨てカイロ",
+      "caption": "鉄の酸化で発生する熱を利用する。",
+      "anchor": "身のまわりの化学変化をい"
+    }
+  },
+  "sci2-cells": {
+    "5": {
+      "name": "cover-glass-pivot",
+      "alt": "カバーガラスのかけ方",
+      "caption": "気泡が入らないように片側から静かに下ろす。",
+      "anchor": "プレパラートを作るときは"
+    },
+    "33": {
+      "name": "respiration",
+      "alt": "細胞の呼吸",
+      "caption": "養分を分解しエネルギーを取り出す。",
+      "anchor": "細胞の中では、酸素を使っ"
+    }
+  },
+  "sci2-animal-body": {
+    "13": {
+      "name": "sci2-animal-body-section-2-guide",
+      "alt": "小腸の柔毛",
+      "caption": "多くの突起が養分を吸収する表面積を広げる。",
+      "anchor": "小腸の壁にはたくさんの柔"
+    },
+    "38": {
+      "name": "blood-parts",
+      "alt": "血液の成分",
+      "caption": "赤い円盤が赤血球、紫色の核があるのが白血球、小さな粒が血小板。",
+      "anchor": "血液の成分を覚えよう！・"
+    },
+    "46": {
+      "name": "vessels",
+      "alt": "３種類の血管",
+      "caption": "壁の厚さとはたらきを比べよう。",
+      "anchor": "血管は3種類！・動脈：壁"
+    }
+  },
+  "sci2-plant-transport": {
+    "18": {
+      "name": "stoma-surfaces-2",
+      "alt": "ワセリンを塗った葉の蒸散量",
+      "caption": "質量の減少を比べる実験例。",
+      "anchor": "葉にワセリンをぬって気孔"
+    }
+  },
+  "sci2-sensory": {
+    "10": {
+      "name": "sci2-sensory-detail-8-guide",
+      "alt": "目の断面",
+      "caption": "レンズを通った光が網膜に像を結ぶ。",
+      "anchor": "光はまず角膜を通って、虹"
+    },
+    "17": {
+      "name": "sci2-sensory-detail-9-guide",
+      "alt": "耳の断面",
+      "caption": "鼓膜の振動が耳小骨を通じてうずまき管に伝わる。",
+      "anchor": "耳は鼓膜で音の振動を受け"
+    },
+    "19": {
+      "name": "animal-eyes",
+      "alt": "ライオンとウサギの目",
+      "caption": "目が顔の前と横にあると、見える範囲はどう違うかな。",
+      "anchor": "ライオンは目が前向き→立"
+    }
+  },
+  "sci2-nerves": {
+    "18": {
+      "name": "sci2-nerves-section-3-guide",
+      "alt": "腕の骨と筋肉",
+      "caption": "筋肉はけんを介して骨についている。",
+      "anchor": "うでやあしの筋肉は、両端"
+    }
+  },
+  "sci2-pressure-atmosphere": {
+    "2": {
+      "name": "sci2-pressure-atmosphere-section-1-guide",
+      "alt": "大気圧のはたらき",
+      "caption": "紙を下から押す空気の力に注目しよう。",
+      "anchor": "大気圧は、上空にある空気"
+    },
+    "25": {
+      "name": "sci2-pressure-atmosphere-section-3-guide",
+      "alt": "吹き流しと方位",
+      "caption": "風が吹いてくる方角を風向とする。",
+      "anchor": "風向とは、風が吹いてくる"
+    }
+  },
+  "sci2-isobars-wind": {
+    "12": {
+      "name": "sci2-isobars-wind-section-2-guide",
+      "alt": "高気圧の空気の流れ",
+      "caption": "北半球の地表付近では時計回りに吹き出す。",
+      "anchor": "高気圧の中心では、上空か"
+    }
+  },
+  "sci2-fronts": {
+    "2": {
+      "name": "sci2-fronts-section-1-guide",
+      "alt": "気団の模式図",
+      "caption": "気温や湿度がほぼ一様な空気のかたまり。",
+      "anchor": "気温や湿度がほぼ一様な、"
+    }
+  },
+  "sci2-atmospheric-circulation": {
+    "2": {
+      "name": "sci2-atmospheric-circulation-section-1-guide",
+      "alt": "緯度と日射",
+      "caption": "同じ量の光でも当たる面積が違う。",
+      "anchor": "赤道付近は太陽のエネルギ"
+    },
+    "24": {
+      "name": "airmass",
+      "alt": "日本付近の気団",
+      "caption": "気温と湿り気に注目しよう。",
+      "anchor": "オホーツク海気団は寒冷・"
+    }
+  },
+  "sci1-invertebrates": {
+    "14": {
+      "name": "crab-body",
+      "alt": "甲殻類のカニ",
+      "caption": "脚の節や体をおおう外骨格に注目しよう。",
+      "anchor": "一方、甲殻類のエビやカニ"
+    }
+  },
+  "sci1-gas-properties": {
+    "38": {
+      "name": "btb-colors",
+      "alt": "ＢＴＢ溶液の色",
+      "caption": "左から酸性の黄色、中性の緑色、アルカリ性の青色。",
+      "anchor": "BTB溶液は酸性で黄色、"
+    }
+  },
+  "sci1-earthquake": {
+    "22": {
+      "name": "liquefaction",
+      "alt": "液状化の被害",
+      "caption": "地面から浮き上がったマンホールと傾いた家。",
+      "anchor": "そうなんだ。建物が傾いた"
+    }
+  },
+  "sci2-humidity-dewpoint": {
+    "20": {
+      "name": "dew-metal",
+      "alt": "金属製のコップと温度計",
+      "caption": "コップの外側がくもり始めたときの温度を読む。",
+      "anchor": "そのとおり！ コップのま"
+    },
+    "25": {
+      "name": "humidity-day",
+      "alt": "晴れた日の気温と湿度の変化",
+      "caption": "水蒸気量が同じなら、気温が上がると湿度は下がる。",
+      "anchor": "晴れた日は気温と湿度が反"
+    }
+  },
+  "sci2-cloud-formation": {
+    "14": {
+      "name": "cloud-flask",
+      "alt": "フラスコの中にできる雲",
+      "caption": "ピストンを引くと空気が膨張し、温度が下がる。",
+      "anchor": "ピストンを引くとフラスコ"
+    }
+  },
+  "sci2-electric-energy": {
+    "24": {
+      "name": "appliances",
+      "alt": "電球・ドライヤー・扇風機",
+      "caption": "電気エネルギーが光や熱、運動に変わる。",
+      "anchor": "電気エネルギーの変換の例"
+    }
+  },
+  "sci3-neutralization": {
+    "18": {
+      "name": "precipitate",
+      "alt": "白い沈殿",
+      "caption": "石灰水に二酸化炭素を通すと炭酸カルシウムができる。",
+      "anchor": "石灰水に二酸化炭素を通す"
+    }
+  },
+  "geo1-territory": {
+    "14": {
+      "name": "patrol",
+      "alt": "海を巡回する船",
+      "caption": "排他的経済水域では沿岸国に水産資源などを利用する権利がある。",
+      "anchor": "排他的経済水域（EEZ）"
+    },
+    "34": {
+      "name": "nemuro",
+      "alt": "北海道東部から島々を望むイメージ",
+      "caption": "北海道の北東に位置する北方四島を地図で確認しよう。",
+      "anchor": "まず北方領土について。択"
+    }
+  },
+  "geo2-regional-division": {
+    "16": {
+      "name": "plains",
+      "alt": "山地と平地の境目",
+      "caption": "標高と土地の使われ方の関係に注目しよう。",
+      "anchor": "たくさんあるよ！標高の違"
+    },
+    "26": {
+      "name": "regions7",
+      "alt": "日本の７地方区分",
+      "caption": "沖縄県は九州地方に含める。",
+      "anchor": "7つの地方区分だね。北海"
+    }
+  },
+  "geo2-topographic-maps": {
+    "15": {
+      "name": "contour",
+      "alt": "等高線の間隔と傾斜",
+      "caption": "中央付近が山頂。右側ほど等高線の間隔が狭い。",
+      "anchor": "等高線の間隔がせまいとこ"
+    },
+    "25": {
+      "name": "land-use-change",
+      "alt": "川沿いの土地利用の変化",
+      "caption": "左が昔、右が今の模式図。橋を目印に、田畑が何に変わったか確かめよう。",
+      "anchor": "土地利用の変化がわかるん"
+    }
+  },
+  "sci2-japan-seasons": {
+    "30": {
+      "name": "hazard-family",
+      "alt": "家族でハザードマップを確認",
+      "caption": "災害に備えて避難先と経路を確かめよう。",
+      "anchor": "ハザードマップで自分の住"
+    }
+  },
+  "sci2-static-electricity": {
+    "13": {
+      "name": "sci2-static-electricity-section-2-guide",
+      "alt": "雷による放電",
+      "caption": "雲と地面の間で電気が移動する例。",
+      "anchor": "雷を見たことがあるかな？"
+    }
+  },
+  "sci2-cathode-electron": {
+    "16": {
+      "name": "sci2-cathode-electron-section-2-guide",
+      "alt": "Ｘ線写真のしくみ",
+      "caption": "骨と周囲の組織ではＸ線の通りやすさが違う。",
+      "anchor": "放射線は目に見えないけど"
+    }
+  },
+  "sci2-circuit-ohm": {
+    "12": {
+      "name": "sci2-circuit-ohm-detail-12-guide",
+      "alt": "直列・並列回路の電流",
+      "caption": "並列回路では枝分かれした電流の和に注目。",
+      "anchor": "まず直列回路から。電流は"
+    }
+  },
+  "sci2-ohms-law": {
+    "14": {
+      "name": "sci2-ohms-law-section-2-guide",
+      "alt": "直列回路の合成抵抗",
+      "caption": "直列につないだ抵抗は足し合わせる。",
+      "anchor": "直列回路の合成抵抗は簡単"
+    }
+  },
+  "sci2-current-magnetism": {
+    "2": {
+      "name": "sci2-current-magnetism-section-1-guide",
+      "alt": "棒磁石の磁力線",
+      "caption": "磁石の外ではＮ極からＳ極に向かう。",
+      "anchor": "磁界の向きは「その場所に"
+    },
+    "22": {
+      "name": "motor-force",
+      "alt": "磁界の中で電流が受ける力",
+      "caption": "磁界が右向きで電流が手前向きなら、力は上向き。",
+      "anchor": "磁界の中で電流が流れると"
+    }
+  },
+  "sci2-electromagnetic-induction": {
+    "12": {
+      "name": "sci2-electromagnetic-induction-section-2-guide",
+      "alt": "直流と交流",
+      "caption": "電流の向きが周期的に変わるのは交流。",
+      "anchor": "交流の1秒あたりの振動回"
+    }
+  },
+  "sci3-atom-ion": {
+    "10": {
+      "name": "sci3-atom-ion-section-2-guide",
+      "alt": "ナトリウムイオン",
+      "caption": "電子を１個失い陽イオンになる。",
+      "anchor": "電子を失うと＋の電気が余"
+    },
+    "21": {
+      "name": "sci3-atom-ion-section-3-guide",
+      "alt": "食塩の電離",
+      "caption": "水の中で陽イオンと陰イオンに分かれる。",
+      "anchor": "代表的な電離式を覚えよう"
+    }
+  },
+  "sci3-acid-alkali-property": {
+    "16": {
+      "name": "sci3-acid-alkali-property-section-4-guide",
+      "alt": "塩化水素の電離",
+      "caption": "水素イオンと塩化物イオンが生じる。",
+      "anchor": "酸が水に溶けるとH+を出"
+    },
+    "36": {
+      "name": "hydrogen-migration",
+      "alt": "水素イオンが移動する方向",
+      "caption": "陽イオンは陰極に向かう。",
+      "anchor": "そのとおり！H+は＋の電"
+    }
+  },
+  "sci3-celestial-observation": {
+    "3": {
+      "name": "sci3-celestial-observation-section-1-guide",
+      "alt": "天球と観測者",
+      "caption": "星を仮想の球面に投影して考える。",
+      "anchor": "天球は実際にはないよ。観"
+    }
+  },
+  "sci3-moon-venus-basic": {
+    "20": {
+      "name": "sci3-moon-venus-basic-section-3-guide",
+      "alt": "日食の位置関係",
+      "caption": "太陽と地球の間に月が入る。",
+      "anchor": "そう！日食は太陽−月−地"
+    }
+  },
+  "sci3-moon-venus-detail": {
+    "3": {
+      "name": "sci3-moon-venus-detail-section-1-guide",
+      "alt": "月の公転と自転",
+      "caption": "月は地球にほぼ同じ面を向けている。",
+      "anchor": "北極側から見ると反時計回"
+    }
+  },
+  "sci3-solar-system-planets": {
+    "13": {
+      "name": "sci3-solar-system-planets-section-2-guide",
+      "alt": "水星の表面",
+      "caption": "大気がほとんどなく、クレーターが多い。",
+      "anchor": "まず水星は太陽に最も近い"
+    }
+  },
+  "sci3-universe": {
+    "16": {
+      "name": "sci3-universe-section-2-guide",
+      "alt": "銀河系の中の太陽系",
+      "caption": "太陽系は銀河系の中心から離れたところにある。",
+      "anchor": "銀河系の直径は約10万光"
+    }
+  },
+  "geo2-landforms": {
+    "18": {
+      "name": "alluvial-fan",
+      "alt": "扇状地の地形",
+      "caption": "川が山地から平地に出る所に土砂が扇形に積もる。",
+      "anchor": "河川が山地から平地に出る"
+    },
+    "28": {
+      "name": "rias-coast",
+      "alt": "リアス海岸",
+      "caption": "山地の谷に海水が入り、複雑な海岸線になる。",
+      "anchor": "代表的なのはリアス海岸だ"
+    }
+  },
+  "geo1-earth-shape": {
+    "3": {
+      "name": "land-sea",
+      "alt": "地球の表面積",
+      "caption": "海洋は陸地の２倍以上を占める。",
+      "anchor": "地球の表面は、陸地が約3"
+    },
+    "34": {
+      "name": "asia-groups",
+      "alt": "アジアの５地域",
+      "caption": "日本が属するのは東アジア。",
+      "anchor": "そうだよ！アジア州は大き"
+    }
+  },
+  "sci2-weather-observation": {
+    "16": {
+      "name": "pressure-example",
+      "alt": "力と圧力の関係",
+      "caption": "同じ力なら面積が半分になると圧力は２倍。",
+      "anchor": "公式はこれだよ！圧力〔P"
+    }
+  }
+}

@@ -89,12 +89,21 @@ export const relativePronounsChat: HistoryChat = {
       type: 'quiz',
       question: '「アメリカに住んでいる友達」を英語にすると？',
       options: [
-        { letter: 'A', text: 'a friend which lives in America', correct: false },
+        {
+          letter: 'A',
+          text: 'a friend which lives in America',
+          correct: false,
+        },
         { letter: 'B', text: 'a friend who live in America', correct: false },
         { letter: 'C', text: 'a friend who lives in America', correct: true },
-        { letter: 'D', text: 'a friend whose lives in America', correct: false },
+        {
+          letter: 'D',
+          text: 'a friend whose lives in America',
+          correct: false,
+        },
       ],
-      explanation: '「<ruby>友達<rt>ともだち</rt></ruby>」は人だから <strong>who</strong> を使うよ。who のうしろは<ruby>動詞<rt>どうし</rt></ruby>がくるよ。a friend who lives in America が<ruby>正<rt>ただ</rt></ruby>しいよ。',
+      explanation:
+        '「<ruby>友達<rt>ともだち</rt></ruby>」は人だから <strong>who</strong> を使うよ。who のうしろは<ruby>動詞<rt>どうし</rt></ruby>がくるよ。a friend who lives in America が<ruby>正<rt>ただ</rt></ruby>しいよ。',
     },
     // === セクション2: which / that で「もの」を説明しよう ===
     {
@@ -169,7 +178,8 @@ export const relativePronounsChat: HistoryChat = {
         { letter: 'C', text: 'This is the cat which I found.', correct: false },
         { letter: 'D', text: 'This is the cat what I found.', correct: false },
       ],
-      explanation: '<ruby>猫<rt>ねこ</rt></ruby>は「もの」だから which か that を使えるよ。who は人にしか使えないよ。which でもOKだけど、<strong>that</strong> が一番よく使われるよ。',
+      explanation:
+        '<ruby>猫<rt>ねこ</rt></ruby>は「もの」だから which か that を使えるよ。who は人にしか使えないよ。which でもOKだけど、<strong>that</strong> が一番よく使われるよ。',
     },
     // === セクション3: 目的格の関係代名詞 ===
     {
@@ -214,8 +224,11 @@ export const relativePronounsChat: HistoryChat = {
       side: 'left',
       characterId: 'teacher',
       expression: 'explaining',
-      text: 'そして<ruby>目的格<rt>もくてきかく</rt></ruby>には<ruby>大事<rt>だいじ</rt></ruby>なルールがあるよ！<br/><br/><strong><ruby>目的格<rt>もくてきかく</rt></ruby>の<ruby>関係代名詞<rt>かんけいだいめいし</rt></ruby>は<ruby>省略<rt>しょうりゃく</rt></ruby>できる！</strong><br/><br/>The anime <strong>which</strong> my sister likes is popular.<br/>= The anime my sister likes is popular.<br/><br/>This is the best pizza <strong>(that)</strong> I\'ve ever had.<br/>= This is the best pizza I\'ve ever had.<br/><br/><ruby>会話<rt>かいわ</rt></ruby>では<ruby>省略<rt>しょうりゃく</rt></ruby>するのがふつうだよ。',
-      speakable: ['The anime which my sister likes is popular.', 'This is the best pizza I\'ve ever had.'],
+      text: "そして<ruby>目的格<rt>もくてきかく</rt></ruby>には<ruby>大事<rt>だいじ</rt></ruby>なルールがあるよ！<br/><br/><strong><ruby>目的格<rt>もくてきかく</rt></ruby>の<ruby>関係代名詞<rt>かんけいだいめいし</rt></ruby>は<ruby>省略<rt>しょうりゃく</rt></ruby>できる！</strong><br/><br/>The anime <strong>which</strong> my sister likes is popular.<br/>= The anime my sister likes is popular.<br/><br/>This is the best pizza <strong>(that)</strong> I've ever had.<br/>= This is the best pizza I've ever had.<br/><br/><ruby>会話<rt>かいわ</rt></ruby>では<ruby>省略<rt>しょうりゃく</rt></ruby>するのがふつうだよ。",
+      speakable: [
+        'The anime which my sister likes is popular.',
+        "This is the best pizza I've ever had.",
+      ],
     },
     {
       type: 'summary-point',
@@ -225,12 +238,29 @@ export const relativePronounsChat: HistoryChat = {
       type: 'quiz',
       question: '「姉が好きなアニメは人気があります。」を英語にすると？',
       options: [
-        { letter: 'A', text: 'The anime which my sister likes is popular.', correct: true },
-        { letter: 'B', text: 'The anime who my sister likes is popular.', correct: false },
-        { letter: 'C', text: 'The anime whose my sister likes is popular.', correct: false },
-        { letter: 'D', text: 'The anime what my sister likes is popular.', correct: false },
+        {
+          letter: 'A',
+          text: 'The anime which my sister likes is popular.',
+          correct: true,
+        },
+        {
+          letter: 'B',
+          text: 'The anime who my sister likes is popular.',
+          correct: false,
+        },
+        {
+          letter: 'C',
+          text: 'The anime whose my sister likes is popular.',
+          correct: false,
+        },
+        {
+          letter: 'D',
+          text: 'The anime what my sister likes is popular.',
+          correct: false,
+        },
       ],
-      explanation: 'アニメは「もの」だから <strong>which</strong> か that を使うよ。my sister likes の<ruby>目的語<rt>もくてきご</rt></ruby>になっているから<ruby>目的格<rt>もくてきかく</rt></ruby>。<ruby>省略<rt>しょうりゃく</rt></ruby>もOKだよ。',
+      explanation:
+        'アニメは「もの」だから <strong>which</strong> か that を使うよ。my sister likes の<ruby>目的語<rt>もくてきご</rt></ruby>になっているから<ruby>目的格<rt>もくてきかく</rt></ruby>。<ruby>省略<rt>しょうりゃく</rt></ruby>もOKだよ。',
     },
     // === セクション4: 関係代名詞節が主語になる文 ===
     {
@@ -295,10 +325,24 @@ export const relativePronounsChat: HistoryChat = {
       options: [
         { letter: 'A', text: 'The bus', correct: false },
         { letter: 'B', text: 'The bus that goes', correct: false },
-        { letter: 'C', text: 'The bus that goes to the zoo has', correct: false },
+        {
+          letter: 'C',
+          text: 'The bus that goes to the zoo has',
+          correct: false,
+        },
         { letter: 'D', text: 'The bus that goes to the zoo', correct: true },
       ],
-      explanation: '「<ruby>動物園<rt>どうぶつえん</rt></ruby>に行くバス」= <strong>The bus that goes to the zoo</strong> が<ruby>主語<rt>しゅご</rt></ruby>だよ。has already left が<ruby>述語<rt>じゅつご</rt></ruby>。<ruby>関係代名詞節<rt>かんけいだいめいしせつ</rt></ruby>をカッコでくくって<ruby>考<rt>かんが</rt></ruby>えよう！',
+      explanation:
+        '「<ruby>動物園<rt>どうぶつえん</rt></ruby>に行くバス」= <strong>The bus that goes to the zoo</strong> が<ruby>主語<rt>しゅご</rt></ruby>だよ。has already left が<ruby>述語<rt>じゅつご</rt></ruby>。<ruby>関係代名詞節<rt>かんけいだいめいしせつ</rt></ruby>をカッコでくくって<ruby>考<rt>かんが</rt></ruby>えよう！',
+    },
+    {
+      type: 'comparison',
+      title: '説明する名詞と関係代名詞',
+      rows: [
+        ['人が主語', 'I know a boy who plays tennis.'],
+        ['物が主語', 'I have a dog that runs fast.'],
+        ['物が目的語', 'This is the book which I bought.'],
+      ],
     },
     {
       type: 'end',

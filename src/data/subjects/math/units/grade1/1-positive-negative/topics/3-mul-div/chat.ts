@@ -3,8 +3,10 @@ import type { HistoryChat } from '../../../../../../../../data/history-chat/type
 export const mulDivChat: HistoryChat = {
   id: 'math-g1-mul-div',
   icon: '✖️',
-  title: '<ruby>乗法<rt>じょうほう</rt></ruby>と<ruby>除法<rt>じょほう</rt></ruby>',
-  subtitle: '〜<ruby>中<rt>ちゅう</rt></ruby>1<ruby>数学<rt>すうがく</rt></ruby>〜 <ruby>正負<rt>せいふ</rt></ruby>の<ruby>数<rt>かず</rt></ruby>のかけ<ruby>算<rt>ざん</rt></ruby>・わり<ruby>算<rt>ざん</rt></ruby>',
+  title:
+    '<ruby>乗法<rt>じょうほう</rt></ruby>と<ruby>除法<rt>じょほう</rt></ruby>',
+  subtitle:
+    '〜<ruby>中<rt>ちゅう</rt></ruby>1<ruby>数学<rt>すうがく</rt></ruby>〜 <ruby>正負<rt>せいふ</rt></ruby>の<ruby>数<rt>すう</rt></ruby>のかけ<ruby>算<rt>ざん</rt></ruby>・わり<ruby>算<rt>ざん</rt></ruby>',
   characters: [
     {
       id: 'teacher',
@@ -41,7 +43,7 @@ export const mulDivChat: HistoryChat = {
     },
     {
       type: 'narrator',
-      text: '<ruby>正負<rt>せいふ</rt></ruby>の<ruby>数<rt>かず</rt></ruby>のかけ<ruby>算<rt>ざん</rt></ruby>には、<ruby>大事<rt>だいじ</rt></ruby>な<ruby>符号<rt>ふごう</rt></ruby>のルールがあるよ。しっかり<ruby>覚<rt>おぼ</rt></ruby>えよう！',
+      text: '<ruby>正負<rt>せいふ</rt></ruby>の<ruby>数<rt>すう</rt></ruby>のかけ<ruby>算<rt>ざん</rt></ruby>には、<ruby>大事<rt>だいじ</rt></ruby>な<ruby>符号<rt>ふごう</rt></ruby>のルールがあるよ。しっかり<ruby>覚<rt>おぼ</rt></ruby>えよう！',
     },
     {
       type: 'message',
@@ -52,24 +54,29 @@ export const mulDivChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '<ruby>乗法<rt>じょうほう</rt></ruby>の<ruby>符号<rt>ふごう</rt></ruby>ルール',
+      title:
+        '<ruby>乗法<rt>じょうほう</rt></ruby>の<ruby>符号<rt>ふごう</rt></ruby>ルール',
       steps: [
         {
           formula: '$(+) \\times (+) = \\textcolor{#D97706}{+}$',
-          annotation: '<ruby>同符号<rt>どうふごう</rt></ruby> → <ruby>正<rt>せい</rt></ruby>',
+          annotation:
+            '<ruby>同符号<rt>どうふごう</rt></ruby> → <ruby>正<rt>せい</rt></ruby>',
         },
         {
           formula: '$(-) \\times (-) = \\textcolor{#D97706}{+}$',
-          annotation: '<ruby>同符号<rt>どうふごう</rt></ruby> → <ruby>正<rt>せい</rt></ruby>',
+          annotation:
+            '<ruby>同符号<rt>どうふごう</rt></ruby> → <ruby>正<rt>せい</rt></ruby>',
         },
         {
           formula: '$(+) \\times (-) = \\textcolor{#D97706}{-}$',
-          annotation: '<ruby>異符号<rt>いふごう</rt></ruby> → <ruby>負<rt>ふ</rt></ruby>',
+          annotation:
+            '<ruby>異符号<rt>いふごう</rt></ruby> → <ruby>負<rt>ふ</rt></ruby>',
         },
         {
           formula: '$(-) \\times (+) = \\textcolor{#D97706}{-}$',
           animateInsert: true,
-          annotation: '<ruby>異符号<rt>いふごう</rt></ruby> → <ruby>負<rt>ふ</rt></ruby>',
+          annotation:
+            '<ruby>異符号<rt>いふごう</rt></ruby> → <ruby>負<rt>ふ</rt></ruby>',
         },
       ],
     },
@@ -100,7 +107,8 @@ export const mulDivChat: HistoryChat = {
       steps: [
         {
           formula: '$(-4) \\times (+3)$',
-          annotation: '<ruby>異符号<rt>いふごう</rt></ruby>だから<ruby>結果<rt>けっか</rt></ruby>は<ruby>負<rt>ふ</rt></ruby>',
+          annotation:
+            '<ruby>異符号<rt>いふごう</rt></ruby>だから<ruby>結果<rt>けっか</rt></ruby>は<ruby>負<rt>ふ</rt></ruby>',
         },
         {
           formula: '$= -(4 \\times 3)$',
@@ -120,7 +128,8 @@ export const mulDivChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '$(-6) \\times (-5)$ の<ruby>計算結果<rt>けいさんけっか</rt></ruby>は？',
+      question:
+        '$(-6) \\times (-5)$ の<ruby>計算結果<rt>けいさんけっか</rt></ruby>は？',
       options: [
         { letter: 'A', text: '$-30$', correct: false },
         { letter: 'B', text: '$-11$', correct: false },
@@ -136,38 +145,45 @@ export const mulDivChat: HistoryChat = {
     },
     {
       type: 'narrator',
-      text: '3つ<ruby>以上<rt>いじょう</rt></ruby>の<ruby>数<rt>かず</rt></ruby>をかけるときは、<ruby>負<rt>ふ</rt></ruby>の<ruby>数<rt>かず</rt></ruby>の<ruby>個数<rt>こすう</rt></ruby>に<ruby>注目<rt>ちゅうもく</rt></ruby>しよう！',
+      text: '3つ<ruby>以上<rt>いじょう</rt></ruby>の<ruby>数<rt>かず</rt></ruby>をかけるときは、<ruby>負<rt>ふ</rt></ruby>の<ruby>数<rt>すう</rt></ruby>の<ruby>個数<rt>こすう</rt></ruby>に<ruby>注目<rt>ちゅうもく</rt></ruby>しよう！',
     },
     {
       type: 'message',
       side: 'left',
       characterId: 'teacher',
       expression: 'explaining',
-      text: '3つ<ruby>以上<rt>いじょう</rt></ruby>の<ruby>数<rt>かず</rt></ruby>をかけるときは、<ruby>負<rt>ふ</rt></ruby>の<ruby>数<rt>かず</rt></ruby>が<ruby>何個<rt>なんこ</rt></ruby>あるかで<ruby>符号<rt>ふごう</rt></ruby>が<ruby>決<rt>き</rt></ruby>まるよ。',
+      text: '3つ<ruby>以上<rt>いじょう</rt></ruby>の<ruby>数<rt>かず</rt></ruby>をかけるときは、<ruby>負<rt>ふ</rt></ruby>の<ruby>数<rt>すう</rt></ruby>が<ruby>何個<rt>なんこ</rt></ruby>あるかで<ruby>符号<rt>ふごう</rt></ruby>が<ruby>決<rt>き</rt></ruby>まるよ。',
     },
     {
       type: 'whiteboard',
-      title: '<ruby>負<rt>ふ</rt></ruby>の<ruby>数<rt>かず</rt></ruby>の<ruby>個数<rt>こすう</rt></ruby>と<ruby>符号<rt>ふごう</rt></ruby>',
+      title:
+        '<ruby>負<rt>ふ</rt></ruby>の<ruby>数<rt>すう</rt></ruby>の<ruby>個数<rt>こすう</rt></ruby>と<ruby>符号<rt>ふごう</rt></ruby>',
       steps: [
         {
           formula: '$(-2) \\times (-3) \\times (+5)$',
-          annotation: '<ruby>負<rt>ふ</rt></ruby>の<ruby>数<rt>かず</rt></ruby>が $2$ <ruby>個<rt>こ</rt></ruby>（<ruby>偶数<rt>ぐうすう</rt></ruby>）',
+          annotation:
+            '<ruby>負<rt>ふ</rt></ruby>の<ruby>数<rt>すう</rt></ruby>が $2$ <ruby>個<rt>こ</rt></ruby>（<ruby>偶数<rt>ぐうすう</rt></ruby>）',
         },
         {
-          formula: '$= \\textcolor{#D97706}{+}(2 \\times 3 \\times 5) = \\textcolor{#D97706}{+30}$',
+          formula:
+            '$= \\textcolor{#D97706}{+}(2 \\times 3 \\times 5) = \\textcolor{#D97706}{+30}$',
           animateInsert: true,
           isResult: true,
-          annotation: '<ruby>偶数個<rt>ぐうすうこ</rt></ruby> → <ruby>正<rt>せい</rt></ruby>！',
+          annotation:
+            '<ruby>偶数個<rt>ぐうすうこ</rt></ruby> → <ruby>正<rt>せい</rt></ruby>！',
         },
         {
           formula: '$(-2) \\times (-3) \\times (-5)$',
-          annotation: '<ruby>負<rt>ふ</rt></ruby>の<ruby>数<rt>かず</rt></ruby>が $3$ <ruby>個<rt>こ</rt></ruby>（<ruby>奇数<rt>きすう</rt></ruby>）',
+          annotation:
+            '<ruby>負<rt>ふ</rt></ruby>の<ruby>数<rt>すう</rt></ruby>が $3$ <ruby>個<rt>こ</rt></ruby>（<ruby>奇数<rt>きすう</rt></ruby>）',
         },
         {
-          formula: '$= \\textcolor{#D97706}{-}(2 \\times 3 \\times 5) = \\textcolor{#D97706}{-30}$',
+          formula:
+            '$= \\textcolor{#D97706}{-}(2 \\times 3 \\times 5) = \\textcolor{#D97706}{-30}$',
           animateInsert: true,
           isResult: true,
-          annotation: '<ruby>奇数個<rt>きすうこ</rt></ruby> → <ruby>負<rt>ふ</rt></ruby>！',
+          annotation:
+            '<ruby>奇数個<rt>きすうこ</rt></ruby> → <ruby>負<rt>ふ</rt></ruby>！',
         },
       ],
     },
@@ -195,19 +211,24 @@ export const mulDivChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '<ruby>逆数<rt>ぎゃくすう</rt></ruby>と<ruby>除法<rt>じょほう</rt></ruby>',
+      title:
+        '<ruby>逆数<rt>ぎゃくすう</rt></ruby>と<ruby>除法<rt>じょほう</rt></ruby>',
       steps: [
         {
-          formula: '$\\frac{2}{3}$ の<ruby>逆数<rt>ぎゃくすう</rt></ruby>は $\\frac{3}{2}$',
-          annotation: '<ruby>分子<rt>ぶんし</rt></ruby>と<ruby>分母<rt>ぶんぼ</rt></ruby>を<ruby>入<rt>い</rt></ruby>れかえる',
+          formula:
+            '$\\frac{2}{3}$ の<ruby>逆数<rt>ぎゃくすう</rt></ruby>は $\\frac{3}{2}$',
+          annotation:
+            '<ruby>分子<rt>ぶんし</rt></ruby>と<ruby>分母<rt>ぶんぼ</rt></ruby>を<ruby>入<rt>い</rt></ruby>れかえる',
         },
         {
-          formula: '$5$ の<ruby>逆数<rt>ぎゃくすう</rt></ruby>は $\\frac{1}{5}$',
+          formula:
+            '$5$ の<ruby>逆数<rt>ぎゃくすう</rt></ruby>は $\\frac{1}{5}$',
           annotation: '$5 = \\frac{5}{1}$ だから',
         },
         {
           formula: '$(-8) \\div (+4)$',
-          annotation: 'わり<ruby>算<rt>ざん</rt></ruby>をかけ<ruby>算<rt>ざん</rt></ruby>に！',
+          annotation:
+            'わり<ruby>算<rt>ざん</rt></ruby>をかけ<ruby>算<rt>ざん</rt></ruby>に！',
         },
         {
           formula: '$= (-8) \\times \\frac{1}{4} = \\textcolor{#D97706}{-2}$',
@@ -237,7 +258,8 @@ export const mulDivChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '$(-3) \\times (-2) \\times (-4)$ の<ruby>計算結果<rt>けいさんけっか</rt></ruby>は？',
+      question:
+        '$(-3) \\times (-2) \\times (-4)$ の<ruby>計算結果<rt>けいさんけっか</rt></ruby>は？',
       options: [
         { letter: 'A', text: '$+24$', correct: false },
         { letter: 'B', text: '$-9$', correct: false },
@@ -245,13 +267,13 @@ export const mulDivChat: HistoryChat = {
         { letter: 'D', text: '$-24$', correct: true },
       ],
       explanation:
-        '<ruby>負<rt>ふ</rt></ruby>の<ruby>数<rt>かず</rt></ruby>が $3$ <ruby>個<rt>こ</rt></ruby>（<ruby>奇数<rt>きすう</rt></ruby>）だから<ruby>結果<rt>けっか</rt></ruby>は<ruby>負<rt>ふ</rt></ruby>。$3 \\times 2 \\times 4 = 24$ で、<ruby>答<rt>こた</rt></ruby>えは $\\textcolor{#D97706}{-24}$ だよ。',
+        '<ruby>負<rt>ふ</rt></ruby>の<ruby>数<rt>すう</rt></ruby>が $3$ <ruby>個<rt>こ</rt></ruby>（<ruby>奇数<rt>きすう</rt></ruby>）だから<ruby>結果<rt>けっか</rt></ruby>は<ruby>負<rt>ふ</rt></ruby>。$3 \\times 2 \\times 4 = 24$ で、<ruby>答<rt>こた</rt></ruby>えは $\\textcolor{#D97706}{-24}$ だよ。',
     },
     {
       type: 'end',
       points: [
         '<ruby>同符号<rt>どうふごう</rt></ruby>のかけ<ruby>算<rt>ざん</rt></ruby>は<ruby>正<rt>せい</rt></ruby>、<ruby>異符号<rt>いふごう</rt></ruby>は<ruby>負<rt>ふ</rt></ruby>',
-        '<ruby>負<rt>ふ</rt></ruby>の<ruby>数<rt>かず</rt></ruby>が<ruby>偶数個<rt>ぐうすうこ</rt></ruby>→<ruby>正<rt>せい</rt></ruby>、<ruby>奇数個<rt>きすうこ</rt></ruby>→<ruby>負<rt>ふ</rt></ruby>',
+        '<ruby>負<rt>ふ</rt></ruby>の<ruby>数<rt>すう</rt></ruby>が<ruby>偶数個<rt>ぐうすうこ</rt></ruby>→<ruby>正<rt>せい</rt></ruby>、<ruby>奇数個<rt>きすうこ</rt></ruby>→<ruby>負<rt>ふ</rt></ruby>',
         '<ruby>逆数<rt>ぎゃくすう</rt></ruby> = かけて $1$ になる<ruby>数<rt>かず</rt></ruby>（<ruby>分子<rt>ぶんし</rt></ruby>と<ruby>分母<rt>ぶんぼ</rt></ruby>を<ruby>入<rt>い</rt></ruby>れかえる）',
         '<ruby>除法<rt>じょほう</rt></ruby>は<ruby>逆数<rt>ぎゃくすう</rt></ruby>の<ruby>乗法<rt>じょうほう</rt></ruby>に<ruby>変換<rt>へんかん</rt></ruby>して<ruby>計算<rt>けいさん</rt></ruby>',
       ],

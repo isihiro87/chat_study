@@ -64,6 +64,12 @@ export const microscopeDetailChat: HistoryChat = {
       text: 'そう！<strong><span class="keyword">カバーガラス</span></strong>をかぶせるんだ。このとき大事なポイントがあるよ。カバーガラスの<ruby>端<rp>(</rp><rt>はし</rt><rp>)</rp></ruby>をスライドガラスにつけて、<strong>ゆっくり<ruby>静<rp>(</rp><rt>しず</rt><rp>)</rp></ruby>かに下ろす</strong>こと！',
     },
     {
+      type: 'image',
+      src: '/images/chat/slide.webp',
+      alt: '水滴の端にカバーガラスを当て、ピンセットで支える様子',
+      caption: 'カバーガラスを斜めにして、端からゆっくり下ろす。',
+    },
+    {
       type: 'message',
       side: 'right',
       characterId: 'student',
@@ -85,7 +91,11 @@ export const microscopeDetailChat: HistoryChat = {
       type: 'quiz',
       question: 'カバーガラスをゆっくり下ろす理由は？',
       options: [
-        { letter: 'A', text: 'スライドガラスが割れないようにするため', correct: false },
+        {
+          letter: 'A',
+          text: 'スライドガラスが割れないようにするため',
+          correct: false,
+        },
         { letter: 'B', text: '水がこぼれないようにするため', correct: false },
         { letter: 'C', text: '観察物が動かないようにするため', correct: false },
         { letter: 'D', text: '気泡が入らないようにするため', correct: true },

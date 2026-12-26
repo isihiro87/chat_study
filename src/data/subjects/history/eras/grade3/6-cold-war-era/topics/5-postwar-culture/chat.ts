@@ -151,6 +151,15 @@ export const postwarCultureChat: HistoryChat = {
         '<strong>正解はC「<ruby>湯川秀樹<rp>(</rp><rt>ゆかわひでき</rt><rp>)</rp></ruby>」</strong>です。<ruby>中間子理論<rp>(</rp><rt>ちゅうかんしりろん</rt><rp>)</rp></ruby>の<ruby>研究<rp>(</rp><rt>けんきゅう</rt><rp>)</rp></ruby>で日本人初のノーベル<ruby>物理学賞<rp>(</rp><rt>ぶつりがくしょう</rt><rp>)</rp></ruby>を<ruby>受賞<rp>(</rp><rt>じゅしょう</rt><rp>)</rp></ruby>しました。',
     },
     {
+      type: 'comparison',
+      title: '戦後文化の担い手',
+      rows: [
+        ['湯川秀樹', '日本人初のノーベル賞受賞者。受賞分野は物理学'],
+        ['黒澤明', '映画監督として国際的に評価された'],
+        ['手塚治虫', '漫画やテレビアニメの発展に貢献'],
+      ],
+    },
+    {
       type: 'end',
       points: [
         '<strong><ruby>湯川秀樹<rp>(</rp><rt>ゆかわひでき</rt><rp>)</rp></ruby></strong>が1949年に日本人初のノーベル<ruby>物理学賞<rp>(</rp><rt>ぶつりがくしょう</rt><rp>)</rp></ruby>を<ruby>受賞<rp>(</rp><rt>じゅしょう</rt><rp>)</rp></ruby>',

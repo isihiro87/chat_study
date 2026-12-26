@@ -108,7 +108,8 @@ export const pastParticipleModifierChat: HistoryChat = {
         { letter: 'C', text: 'a book writing in English', correct: false },
         { letter: 'D', text: 'a English written book', correct: false },
       ],
-      explanation: '「<ruby>書<rt>か</rt></ruby>かれた」は<ruby>過去分詞<rt>かこぶんし</rt></ruby> written。in English がつくので名詞のうしろに<ruby>置<rt>お</rt></ruby>いて <strong>a book written in English</strong> だよ。',
+      explanation:
+        '「<ruby>書<rt>か</rt></ruby>かれた」は<ruby>過去分詞<rt>かこぶんし</rt></ruby> written。in English がつくので名詞のうしろに<ruby>置<rt>お</rt></ruby>いて <strong>a book written in English</strong> だよ。',
     },
     {
       type: 'date',
@@ -168,7 +169,17 @@ export const pastParticipleModifierChat: HistoryChat = {
         { letter: 'C', text: 'a photo taking by her', correct: false },
         { letter: 'D', text: 'a photo taken by her', correct: true },
       ],
-      explanation: '「<ruby>撮<rt>と</rt></ruby>られた」は<ruby>過去分詞<rt>かこぶんし</rt></ruby> taken。by her で「<ruby>彼女<rt>かのじょ</rt></ruby>によって」。名詞のうしろに<ruby>置<rt>お</rt></ruby>いて <strong>a photo taken by her</strong> だよ。',
+      explanation:
+        '「<ruby>撮<rt>と</rt></ruby>られた」は<ruby>過去分詞<rt>かこぶんし</rt></ruby> taken。by her で「<ruby>彼女<rt>かのじょ</rt></ruby>によって」。名詞のうしろに<ruby>置<rt>お</rt></ruby>いて <strong>a photo taken by her</strong> だよ。',
+    },
+    {
+      type: 'comparison',
+      title: '何が書かれたのかな？',
+      rows: [
+        ['受け身の文', 'This letter was written by Ken.'],
+        ['名詞を説明', 'the letter written by Ken'],
+        ['文の中で', 'I read the letter written by Ken.'],
+      ],
     },
     {
       type: 'end',

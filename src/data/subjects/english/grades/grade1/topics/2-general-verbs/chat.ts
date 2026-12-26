@@ -86,14 +86,16 @@ export const generalVerbsChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '「I (　　) music.（私は音楽が好きです。）」の (　　) に入るのは？',
+      question:
+        '「I (　　) music.（私は音楽が好きです。）」の (　　) に入るのは？',
       options: [
         { letter: 'A', text: 'like', correct: true },
         { letter: 'B', text: 'am like', correct: false },
         { letter: 'C', text: 'is like', correct: false },
         { letter: 'D', text: 'are like', correct: false },
       ],
-      explanation: '<strong>正解はA</strong>です。「<ruby>好<rt>す</rt></ruby>き」は<ruby>一般動詞<rt>いっぱんどうし</rt></ruby> like を使うよ。be<ruby>動詞<rt>どうし</rt></ruby>と<ruby>一般動詞<rt>いっぱんどうし</rt></ruby>は1つの文に<ruby>両方<rt>りょうほう</rt></ruby>つかわないよ。',
+      explanation:
+        '<strong>正解はA</strong>です。「<ruby>好<rt>す</rt></ruby>き」は<ruby>一般動詞<rt>いっぱんどうし</rt></ruby> like を使うよ。be<ruby>動詞<rt>どうし</rt></ruby>と<ruby>一般動詞<rt>いっぱんどうし</rt></ruby>は1つの文に<ruby>両方<rt>りょうほう</rt></ruby>つかわないよ。',
     },
     {
       type: 'message',
@@ -134,14 +136,16 @@ export const generalVerbsChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '「She (　　) English every day.（彼女は毎日英語を勉強します。）」\nの (　　) に入るのは？',
+      question:
+        '「She (　　) English every day.（彼女は毎日英語を勉強します。）」\nの (　　) に入るのは？',
       options: [
         { letter: 'A', text: 'study', correct: false },
         { letter: 'B', text: 'is study', correct: false },
         { letter: 'C', text: 'studys', correct: false },
         { letter: 'D', text: 'studies', correct: true },
       ],
-      explanation: 'She は1人なので s つき形にするよ。study は y で<ruby>終<rt>お</rt></ruby>わるから y を i にかえて es → <strong>studies</strong>',
+      explanation:
+        'She は1人なので s つき形にするよ。study は y で<ruby>終<rt>お</rt></ruby>わるから y を i にかえて es → <strong>studies</strong>',
     },
     {
       type: 'date',
@@ -156,7 +160,7 @@ export const generalVerbsChat: HistoryChat = {
       side: 'left',
       characterId: 'teacher',
       expression: 'explaining',
-      text: 'この<ruby>例文<rt>れいぶん</rt></ruby>を見てみよう！<br/><br/><strong>I don\'t like fish.</strong><br/>（<ruby>私<rt>わたし</rt></ruby>は<ruby>魚<rt>さかな</rt></ruby>が<ruby>好<rt>す</rt></ruby>きじゃないです。）<br/><br/>be<ruby>動詞<rt>どうし</rt></ruby>の「〜ではない」は not をつけるだけだったよね。でも<ruby>一般動詞<rt>いっぱんどうし</rt></ruby>はちがうやり方だよ。',
+      text: "この<ruby>例文<rt>れいぶん</rt></ruby>を見てみよう！<br/><br/><strong>I don't like fish.</strong><br/>（<ruby>私<rt>わたし</rt></ruby>は<ruby>魚<rt>さかな</rt></ruby>が<ruby>好<rt>す</rt></ruby>きじゃないです。）<br/><br/>be<ruby>動詞<rt>どうし</rt></ruby>の「〜ではない」は not をつけるだけだったよね。でも<ruby>一般動詞<rt>いっぱんどうし</rt></ruby>はちがうやり方だよ。",
       speakable: ["I don't like fish."],
     },
     {
@@ -164,14 +168,14 @@ export const generalVerbsChat: HistoryChat = {
       side: 'right',
       characterId: 'student',
       expression: 'curious',
-      text: 'not じゃなくて don\'t がついてますね！',
+      text: "not じゃなくて don't がついてますね！",
     },
     {
       type: 'message',
       side: 'left',
       characterId: 'teacher',
       expression: 'happy',
-      text: 'その<ruby>通<rt>とお</rt></ruby>り！<ruby>一般動詞<rt>いっぱんどうし</rt></ruby>の「〜しない」は、<ruby>動詞<rt>どうし</rt></ruby>の前に<strong>don\'t</strong>をつけるんだ。<br/><br/>I <strong>like</strong> fish. → I <strong>don\'t like</strong> fish.<br/><br/>じゃあ<ruby>次<rt>つぎ</rt></ruby>の<ruby>例文<rt>れいぶん</rt></ruby>はどうかな？<br/><br/><strong>He doesn\'t like fish.</strong><br/>（<ruby>彼<rt>かれ</rt></ruby>は<ruby>魚<rt>さかな</rt></ruby>が<ruby>好<rt>す</rt></ruby>きじゃないです。）',
+      text: "その<ruby>通<rt>とお</rt></ruby>り！<ruby>一般動詞<rt>いっぱんどうし</rt></ruby>の「〜しない」は、<ruby>動詞<rt>どうし</rt></ruby>の前に<strong>don't</strong>をつけるんだ。<br/><br/>I <strong>like</strong> fish. → I <strong>don't like</strong> fish.<br/><br/>じゃあ<ruby>次<rt>つぎ</rt></ruby>の<ruby>例文<rt>れいぶん</rt></ruby>はどうかな？<br/><br/><strong>He doesn't like fish.</strong><br/>（<ruby>彼<rt>かれ</rt></ruby>は<ruby>魚<rt>さかな</rt></ruby>が<ruby>好<rt>す</rt></ruby>きじゃないです。）",
       speakable: ["He doesn't like fish."],
     },
     {
@@ -179,14 +183,14 @@ export const generalVerbsChat: HistoryChat = {
       side: 'right',
       characterId: 'student',
       expression: 'confused',
-      text: 'あれ？ He のときは don\'t じゃなくて doesn\'t なんですか？あと likes じゃなくて like になってる…！',
+      text: "あれ？ He のときは don't じゃなくて doesn't なんですか？あと likes じゃなくて like になってる…！",
     },
     {
       type: 'message',
       side: 'left',
       characterId: 'teacher',
       expression: 'explaining',
-      text: 'いいところに<ruby>気<rt>き</rt></ruby>づいたね！<ruby>詳<rt>くわ</rt></ruby>しく見てみよう。<br/><br/>He like<strong>s</strong> fish.<br/>→ He <strong>doesn\'t</strong> like fish.<br/><br/>he/she/it のときは don\'t じゃなくて <strong>doesn\'t</strong>。そして likes の s が<ruby>消<rt>き</rt></ruby>えて <strong>like</strong> にもどるよ。<br/><br/>s が doesn\'t に<ruby>引<rt>ひ</rt></ruby>っこしたイメージだね！',
+      text: "いいところに<ruby>気<rt>き</rt></ruby>づいたね！<ruby>詳<rt>くわ</rt></ruby>しく見てみよう。<br/><br/>He like<strong>s</strong> fish.<br/>→ He <strong>doesn't</strong> like fish.<br/><br/>he/she/it のときは don't じゃなくて <strong>doesn't</strong>。そして likes の s が<ruby>消<rt>き</rt></ruby>えて <strong>like</strong> にもどるよ。<br/><br/>s が doesn't に<ruby>引<rt>ひ</rt></ruby>っこしたイメージだね！",
     },
     {
       type: 'message',
@@ -200,7 +204,7 @@ export const generalVerbsChat: HistoryChat = {
       side: 'left',
       characterId: 'teacher',
       expression: 'explaining',
-      text: '<ruby>次<rt>つぎ</rt></ruby>はこの<ruby>例文<rt>れいぶん</rt></ruby>！<br/><br/><strong>Do you play soccer?</strong><br/>（あなたはサッカーをしますか？）<br/><br/>「〜しますか？」は<strong>Do</strong>を文の<ruby>一番<rt>いちばん</rt></ruby><ruby>最初<rt>さいしょ</rt></ruby>におくよ！<br/><br/><ruby>答<rt>こた</rt></ruby>え方: <strong>Yes, I do.</strong> / <strong>No, I don\'t.</strong>',
+      text: "<ruby>次<rt>つぎ</rt></ruby>はこの<ruby>例文<rt>れいぶん</rt></ruby>！<br/><br/><strong>Do you play soccer?</strong><br/>（あなたはサッカーをしますか？）<br/><br/>「〜しますか？」は<strong>Do</strong>を文の<ruby>一番<rt>いちばん</rt></ruby><ruby>最初<rt>さいしょ</rt></ruby>におくよ！<br/><br/><ruby>答<rt>こた</rt></ruby>え方: <strong>Yes, I do.</strong> / <strong>No, I don't.</strong>",
       speakable: ['Do you play soccer?', 'Yes, I do.'],
     },
     {
@@ -215,23 +219,25 @@ export const generalVerbsChat: HistoryChat = {
       side: 'left',
       characterId: 'teacher',
       expression: 'happy',
-      text: 'いい<ruby>質問<rt>しつもん</rt></ruby>！<ruby>例文<rt>れいぶん</rt></ruby>で<ruby>確認<rt>かくにん</rt></ruby>しよう。<br/><br/><strong>Does she play soccer?</strong><br/>（<ruby>彼女<rt>かのじょ</rt></ruby>はサッカーをしますか？）<br/><br/>he/she/it のときは Do じゃなくて <strong>Does</strong> をつかうんだよ。plays の s は Does に<ruby>引<rt>ひ</rt></ruby>っこしてるから、<ruby>動詞<rt>どうし</rt></ruby>はもとの形の play にもどるよ。<br/><br/><ruby>答<rt>こた</rt></ruby>え方: <strong>Yes, she does.</strong> / <strong>No, she doesn\'t.</strong>',
+      text: "いい<ruby>質問<rt>しつもん</rt></ruby>！<ruby>例文<rt>れいぶん</rt></ruby>で<ruby>確認<rt>かくにん</rt></ruby>しよう。<br/><br/><strong>Does she play soccer?</strong><br/>（<ruby>彼女<rt>かのじょ</rt></ruby>はサッカーをしますか？）<br/><br/>he/she/it のときは Do じゃなくて <strong>Does</strong> をつかうんだよ。plays の s は Does に<ruby>引<rt>ひ</rt></ruby>っこしてるから、<ruby>動詞<rt>どうし</rt></ruby>はもとの形の play にもどるよ。<br/><br/><ruby>答<rt>こた</rt></ruby>え方: <strong>Yes, she does.</strong> / <strong>No, she doesn't.</strong>",
       speakable: ['Does she play soccer?', 'Yes, she does.'],
     },
     {
       type: 'summary-point',
-      text: '「〜しない」: <strong>don\'t / doesn\'t</strong> + もとの形 ／ 「〜しますか？」: <strong>Do / Does</strong> を<ruby>一番<rt>いちばん</rt></ruby><ruby>最初<rt>さいしょ</rt></ruby>に',
+      text: "「〜しない」: <strong>don't / doesn't</strong> + もとの形 ／ 「〜しますか？」: <strong>Do / Does</strong> を<ruby>一番<rt>いちばん</rt></ruby><ruby>最初<rt>さいしょ</rt></ruby>に",
     },
     {
       type: 'quiz',
-      question: '「He likes cats.（彼はネコが好きです。）」を「〜しない」の文にすると？',
+      question:
+        '「He likes cats.（彼はネコが好きです。）」を「〜しない」の文にすると？',
       options: [
         { letter: 'A', text: "He don't like cats.", correct: false },
         { letter: 'B', text: "He doesn't likes cats.", correct: false },
         { letter: 'C', text: "He doesn't like cats.", correct: true },
         { letter: 'D', text: "He isn't like cats.", correct: false },
       ],
-      explanation: "He は1人だから <strong>doesn't</strong> を使うよ。そして likes の s が<ruby>消<rt>き</rt></ruby>えて <strong>like</strong> にもどるよ。",
+      explanation:
+        "He は1人だから <strong>doesn't</strong> を使うよ。そして likes の s が<ruby>消<rt>き</rt></ruby>えて <strong>like</strong> にもどるよ。",
     },
     {
       type: 'message',
@@ -245,8 +251,18 @@ export const generalVerbsChat: HistoryChat = {
       side: 'left',
       characterId: 'teacher',
       expression: 'encouraging',
-      text: 'よくまとめたね！<ruby>最後<rt>さいご</rt></ruby>に2つの<ruby>例文<rt>れいぶん</rt></ruby>でおさらいしよう。<br/><br/>✅ <strong>She is not happy.</strong>（be<ruby>動詞<rt>どうし</rt></ruby> → not をつける）<br/>✅ <strong>She doesn\'t play tennis.</strong>（<ruby>一般動詞<rt>いっぱんどうし</rt></ruby> → doesn\'t をつかう）<br/><br/>このつかい<ruby>分<rt>わ</rt></ruby>けができれば、<ruby>英語<rt>えいご</rt></ruby>の<ruby>基本<rt>きほん</rt></ruby>はバッチリ！',
+      text: "よくまとめたね！<ruby>最後<rt>さいご</rt></ruby>に2つの<ruby>例文<rt>れいぶん</rt></ruby>でおさらいしよう。<br/><br/>✅ <strong>She is not happy.</strong>（be<ruby>動詞<rt>どうし</rt></ruby> → not をつける）<br/>✅ <strong>She doesn't play tennis.</strong>（<ruby>一般動詞<rt>いっぱんどうし</rt></ruby> → doesn't をつかう）<br/><br/>このつかい<ruby>分<rt>わ</rt></ruby>けができれば、<ruby>英語<rt>えいご</rt></ruby>の<ruby>基本<rt>きほん</rt></ruby>はバッチリ！",
       speakable: ['She is not happy.', "She doesn't play tennis."],
+    },
+    {
+      type: 'comparison',
+      title: '相手に好きなものを聞こう',
+      rows: [
+        ['肯定文', 'You like cats.'],
+        ['疑問文', 'Do you like cats?'],
+        ['はい', 'Yes, I do.'],
+        ['いいえ', 'No, I do not.'],
+      ],
     },
     {
       type: 'end',

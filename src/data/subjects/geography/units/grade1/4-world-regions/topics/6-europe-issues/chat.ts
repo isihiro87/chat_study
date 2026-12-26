@@ -39,10 +39,8 @@ export const europeIssuesChat: HistoryChat = {
       text: '統合の課題',
     },
     {
-      type: 'image',
-      src: '/images/geography/grade1/world-regions/eu-challenges-russia.png',
-      alt: 'EUの課題とロシアの概観',
-      caption: 'EU統合の課題（経済格差・移民問題・ブレグジット）とロシアの資源',
+      type: 'narrator',
+      text: '<strong>資料を読むポイント</strong><br/>国による経済の違いと、人の移動の関係を考えよう。',
     },
     {
       type: 'narrator',
@@ -91,10 +89,12 @@ export const europeIssuesChat: HistoryChat = {
       text: 'イギリスが離脱！統合にはメリットもあるけど、課題も大きいんですね',
     },
     {
-      type: 'image',
-      src: '/images/geography/grade1/world-regions/eu-renewable-energy-chart.svg',
-      alt: 'EU主要国の再生可能エネルギー比率グラフ（準備中）',
-      caption: 'ドイツ・フランス・スウェーデンなどの再エネ比率の比較（準備中）出典：Eurostat',
+      type: 'comparison',
+      title: '自然条件と発電の組み合わせ',
+      rows: [
+        ['風が安定して吹く沿岸', '風力発電'],
+        ['落差と水量のある川', '水力発電'],
+      ],
     },
     {
       type: 'message',
@@ -116,7 +116,8 @@ export const europeIssuesChat: HistoryChat = {
         { letter: 'C', text: 'イギリス', correct: true },
         { letter: 'D', text: 'イタリア', correct: false },
       ],
-      explanation: '<strong>正解はC</strong>です。イギリスは2020年にEUを<ruby>離脱<rp>(</rp><rt>りだつ</rt><rp>)</rp></ruby>し、これはブレグジットとよばれています。',
+      explanation:
+        '<strong>正解はC</strong>です。イギリスは2020年にEUを<ruby>離脱<rp>(</rp><rt>りだつ</rt><rp>)</rp></ruby>し、これはブレグジットとよばれています。',
     },
     {
       type: 'date',
@@ -187,14 +188,16 @@ export const europeIssuesChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: 'ロシアがパイプラインでヨーロッパに供給しているエネルギー資源は？',
+      question:
+        'ロシアがパイプラインでヨーロッパに供給しているエネルギー資源は？',
       options: [
         { letter: 'A', text: '鉄鉱石と石炭', correct: false },
         { letter: 'B', text: '石油と天然ガス', correct: true },
         { letter: 'C', text: 'ボーキサイトとレアメタル', correct: false },
         { letter: 'D', text: '木材と羊毛', correct: false },
       ],
-      explanation: '<strong>正解はB</strong>です。ロシアは<ruby>石油<rp>(</rp><rt>せきゆ</rt><rp>)</rp></ruby>と<ruby>天然<rp>(</rp><rt>てんねん</rt><rp>)</rp></ruby>ガスをパイプラインでヨーロッパに<ruby>供給<rp>(</rp><rt>きょうきゅう</rt><rp>)</rp></ruby>しています。',
+      explanation:
+        '<strong>正解はB</strong>です。ロシアは<ruby>石油<rp>(</rp><rt>せきゆ</rt><rp>)</rp></ruby>と<ruby>天然<rp>(</rp><rt>てんねん</rt><rp>)</rp></ruby>ガスをパイプラインでヨーロッパに<ruby>供給<rp>(</rp><rt>きょうきゅう</rt><rp>)</rp></ruby>しています。',
     },
     {
       type: 'end',

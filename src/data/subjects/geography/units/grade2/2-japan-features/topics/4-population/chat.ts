@@ -39,10 +39,8 @@ export const populationChat: HistoryChat = {
       text: '都市への人口集中と過密',
     },
     {
-      type: 'image',
-      src: '/images/geography/grade2/japan-features/population.png',
-      alt: '日本の人口分布と少子高齢化の全体図',
-      caption: '日本の人口の全体像：三大都市圏への集中と少子高齢化',
+      type: 'narrator',
+      text: '<strong>資料を読むポイント</strong><br/>人口が集中する場所と、年齢別の人口構成を分けて読み取ろう。',
     },
     {
       type: 'narrator',
@@ -102,14 +100,16 @@ export const populationChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '人口が集中しすぎて通勤ラッシュや住宅不足などが起こる問題を何というか？',
+      question:
+        '人口が集中しすぎて通勤ラッシュや住宅不足などが起こる問題を何というか？',
       options: [
         { letter: 'A', text: '過疎', correct: false },
         { letter: 'B', text: '過密', correct: true },
         { letter: 'C', text: '少子化', correct: false },
         { letter: 'D', text: '高齢化', correct: false },
       ],
-      explanation: '<strong>正解はB</strong>です。<ruby>過密<rp>(</rp><rt>かみつ</rt><rp>)</rp></ruby>とは人口が集中しすぎて<ruby>交通渋滞<rp>(</rp><rt>こうつうじゅうたい</rt><rp>)</rp></ruby>や<ruby>住宅不足<rp>(</rp><rt>じゅうたくぶそく</rt><rp>)</rp></ruby>が発生する問題です。',
+      explanation:
+        '<strong>正解はB</strong>です。<ruby>過密<rp>(</rp><rt>かみつ</rt><rp>)</rp></ruby>とは人口が集中しすぎて<ruby>交通渋滞<rp>(</rp><rt>こうつうじゅうたい</rt><rp>)</rp></ruby>や<ruby>住宅不足<rp>(</rp><rt>じゅうたくぶそく</rt><rp>)</rp></ruby>が発生する問題です。',
     },
     {
       type: 'summary-point',
@@ -117,26 +117,32 @@ export const populationChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '札幌・仙台・広島・福岡のように、地方の中心となる都市を何というか？',
+      question:
+        '札幌・仙台・広島・福岡のように、地方の中心となる都市を何というか？',
       options: [
         { letter: 'A', text: '地方中枢都市', correct: true },
         { letter: 'B', text: '三大都市圏', correct: false },
         { letter: 'C', text: '政令指定都市', correct: false },
         { letter: 'D', text: '衛星都市', correct: false },
       ],
-      explanation: '<strong>正解はA</strong>です。<ruby>地方中枢都市<rp>(</rp><rt>ちほうちゅうすうとし</rt><rp>)</rp></ruby>は各地方の中心となる都市で、<ruby>札幌<rp>(</rp><rt>さっぽろ</rt><rp>)</rp></ruby>・<ruby>仙台<rp>(</rp><rt>せんだい</rt><rp>)</rp></ruby>・<ruby>広島<rp>(</rp><rt>ひろしま</rt><rp>)</rp></ruby>・<ruby>福岡<rp>(</rp><rt>ふくおか</rt><rp>)</rp></ruby>が代表的です。',
+      explanation:
+        '<strong>正解はA</strong>です。<ruby>地方中枢都市<rp>(</rp><rt>ちほうちゅうすうとし</rt><rp>)</rp></ruby>は各地方の中心となる都市で、<ruby>札幌<rp>(</rp><rt>さっぽろ</rt><rp>)</rp></ruby>・<ruby>仙台<rp>(</rp><rt>せんだい</rt><rp>)</rp></ruby>・<ruby>広島<rp>(</rp><rt>ひろしま</rt><rp>)</rp></ruby>・<ruby>福岡<rp>(</rp><rt>ふくおか</rt><rp>)</rp></ruby>が代表的です。',
     },
     {
-      type: 'image',
-      src: '/images/geography/grade2/japan-features/population-pyramid-chart.svg',
-      alt: '日本の人口ピラミッドグラフ（準備中）',
-      caption: '少子高齢化が進む日本の人口構成（準備中）出典：総務省統計局',
+      type: 'comparison',
+      title: '人口ピラミッドの読み方',
+      rows: [
+        ['下の部分', '子どもの世代。細いほど子どもの割合が小さい'],
+        ['上の部分', '高齢の世代。幅が広いほど高齢者の割合が大きい'],
+      ],
     },
     {
-      type: 'image',
-      src: '/images/geography/grade2/japan-features/urbanization-rate-chart.svg',
-      alt: '日本の都市化率の推移グラフ（準備中）',
-      caption: '三大都市圏への人口集中と都市化率の変化（準備中）出典：総務省統計局',
+      type: 'comparison',
+      title: '人口分布の偏り',
+      rows: [
+        ['過密地域', '交通渋滞や住宅不足が起こりやすい'],
+        ['過疎地域', '商店や公共交通の維持が難しくなる'],
+      ],
     },
     {
       type: 'date',
@@ -215,7 +221,8 @@ export const populationChat: HistoryChat = {
         { letter: 'C', text: '星型', correct: false },
         { letter: 'D', text: 'つぼ型', correct: true },
       ],
-      explanation: '<strong>正解はD</strong>です。<ruby>少子高齢化<rp>(</rp><rt>しょうしこうれいか</rt><rp>)</rp></ruby>で上が広く下が<ruby>狭<rp>(</rp><rt>せま</rt><rp>)</rp></ruby>い「つぼ型」に変化しています。',
+      explanation:
+        '<strong>正解はD</strong>です。<ruby>少子高齢化<rp>(</rp><rt>しょうしこうれいか</rt><rp>)</rp></ruby>で上が広く下が<ruby>狭<rp>(</rp><rt>せま</rt><rp>)</rp></ruby>い「つぼ型」に変化しています。',
     },
     {
       type: 'summary-point',
@@ -230,7 +237,8 @@ export const populationChat: HistoryChat = {
         { letter: 'C', text: 'ドーナツ化現象', correct: true },
         { letter: 'D', text: '都心回帰', correct: false },
       ],
-      explanation: '<strong>正解はC「ドーナツ化現象」</strong>です。<ruby>都心<rp>(</rp><rt>としん</rt><rp>)</rp></ruby>の<ruby>地価<rp>(</rp><rt>ちか</rt><rp>)</rp></ruby>が高いため<ruby>郊外<rp>(</rp><rt>こうがい</rt><rp>)</rp></ruby>に住む人が増え、都心の人口が減少する現象です。',
+      explanation:
+        '<strong>正解はC「ドーナツ化現象」</strong>です。<ruby>都心<rp>(</rp><rt>としん</rt><rp>)</rp></ruby>の<ruby>地価<rp>(</rp><rt>ちか</rt><rp>)</rp></ruby>が高いため<ruby>郊外<rp>(</rp><rt>こうがい</rt><rp>)</rp></ruby>に住む人が増え、都心の人口が減少する現象です。',
     },
     {
       type: 'end',

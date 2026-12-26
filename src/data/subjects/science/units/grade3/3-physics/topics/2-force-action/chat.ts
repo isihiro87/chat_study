@@ -112,10 +112,12 @@ export const forceActionChat: HistoryChat = {
       text: '斜面が急だと物が速く滑り落ちるのは、斜面に平行な分力が大きくなるからなんですね！',
     },
     {
-      type: 'image',
-      src: '/images/science/grade3/physics/water-pressure-buoyancy.png',
-      alt: '水圧と浮力',
-      caption: '下面の水圧−上面の水圧＝浮力',
+      type: 'comparison',
+      title: '斜面上の重力の分解',
+      rows: [
+        ['斜面に平行な分力', '斜面が急になるほど大きくなる'],
+        ['斜面に垂直な分力', '斜面が急になるほど小さくなる'],
+      ],
     },
     {
       type: 'summary-point',
@@ -213,7 +215,11 @@ export const forceActionChat: HistoryChat = {
       question: '電車が急ブレーキをかけたとき、乗客の体が前に倒れる理由は？',
       options: [
         { letter: 'A', text: '重力が大きくなるから', correct: false },
-        { letter: 'B', text: '慣性で体が前に進み続けようとするから', correct: true },
+        {
+          letter: 'B',
+          text: '慣性で体が前に進み続けようとするから',
+          correct: true,
+        },
         { letter: 'C', text: '摩擦力が働くから', correct: false },
         { letter: 'D', text: '作用・反作用の法則のため', correct: false },
       ],
@@ -269,7 +275,11 @@ export const forceActionChat: HistoryChat = {
       type: 'quiz',
       question: '作用・反作用の法則とつり合いの違いとして正しいのはどれ？',
       options: [
-        { letter: 'A', text: '作用・反作用は別々の物体にはたらく', correct: true },
+        {
+          letter: 'A',
+          text: '作用・反作用は別々の物体にはたらく',
+          correct: true,
+        },
         { letter: 'B', text: 'つり合いは別々の物体にはたらく', correct: false },
         { letter: 'C', text: '作用・反作用は大きさが異なる', correct: false },
         { letter: 'D', text: 'どちらも同じ物体にはたらく', correct: false },

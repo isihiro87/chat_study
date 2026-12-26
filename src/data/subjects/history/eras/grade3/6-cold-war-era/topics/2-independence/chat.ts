@@ -76,11 +76,11 @@ export const japanIndependenceChat: HistoryChat = {
     },
     {
       type: 'summary-point',
-      text: '<span class="keyword">サンフランシスコ平和条約</span>で主権回復 → <span class="keyword">日米安全保障条約</span>で米軍駐留 → <span class="keyword">特需景気</span>で経済復興 → <span class="keyword">自衛隊</span>発足！',
+      text: '<strong>特需景気</strong> → 1951年に平和条約・日米安全保障条約の調印 → 翌年に主権回復 → 自衛隊発足',
     },
     {
       type: 'quiz',
-      question: '1951年に日本が主権を回復した条約は？',
+      question: '1951年に調印され、翌年の発効で日本が主権を回復した条約は？',
       options: [
         { letter: 'A', text: 'ポーツマス条約', correct: false },
         { letter: 'B', text: '日ソ共同宣言', correct: false },
@@ -88,7 +88,7 @@ export const japanIndependenceChat: HistoryChat = {
         { letter: 'D', text: 'サンフランシスコ平和条約', correct: true },
       ],
       explanation:
-        '<strong>正解はD「<ruby>サンフランシスコ平和条約<rp>(</rp><rt>さんふらんしすこへいわじょうやく</rt><rp>)</rp></ruby>」</strong>です。<strong>吉田茂</strong>首相が<ruby>調印<rp>(</rp><rt>ちょういん</rt><rp>)</rp></ruby>し、日本は<ruby>独立<rp>(</rp><rt>どくりつ</rt><rp>)</rp></ruby>を回復しました。',
+        '正解はD「サンフランシスコ平和条約」です。1951年に調印され、1952年4月28日に発効しました。',
     },
     {
       type: 'date',
@@ -151,9 +151,17 @@ export const japanIndependenceChat: HistoryChat = {
         '<strong>正解はC「<ruby>安保闘争<rp>(</rp><rt>あんぽとうそう</rt><rp>)</rp></ruby>」</strong>です。1960年に<strong>岸信介</strong>首相のもとで<ruby>安保条約<rp>(</rp><rt>あんぽじょうやく</rt><rp>)</rp></ruby><ruby>改定<rp>(</rp><rt>かいてい</rt><rp>)</rp></ruby>に反対する大規模な運動が起こりました。',
     },
     {
+      type: 'comparison',
+      title: '条約の調印と発効を区別しよう',
+      rows: [
+        ['1951年9月', 'サンフランシスコ平和条約と日米安全保障条約に調印'],
+        ['1952年4月', '平和条約が発効し、日本が主権を回復'],
+      ],
+    },
+    {
       type: 'end',
       points: [
-        '<strong><ruby>サンフランシスコ平和条約<rp>(</rp><rt>さんふらんしすこへいわじょうやく</rt><rp>)</rp></ruby></strong>（1951年）で日本が<ruby>主権<rp>(</rp><rt>しゅけん</rt><rp>)</rp></ruby>を回復',
+        '<strong>サンフランシスコ平和条約</strong>は1951年に調印、1952年の発効で主権を回復',
         '<strong><ruby>日米安全保障条約<rp>(</rp><rt>にちべいあんぜんほしょうじょうやく</rt><rp>)</rp></ruby></strong>でアメリカ軍が日本に<ruby>駐留<rp>(</rp><rt>ちゅうりゅう</rt><rp>)</rp></ruby>',
         '<strong><ruby>特需景気<rp>(</rp><rt>とくじゅけいき</rt><rp>)</rp></ruby></strong>で<ruby>経済復興<rp>(</rp><rt>けいざいふっこう</rt><rp>)</rp></ruby>、<strong><ruby>自衛隊<rp>(</rp><rt>じえいたい</rt><rp>)</rp></ruby></strong>が<ruby>発足<rp>(</rp><rt>ほっそく</rt><rp>)</rp></ruby>',
         '<strong>55年体制</strong>：<strong><ruby>自由民主党<rp>(</rp><rt>じゆうみんしゅとう</rt><rp>)</rp></ruby></strong>と<ruby>社会党<rp>(</rp><rt>しゃかいとう</rt><rp>)</rp></ruby>の対立構造',

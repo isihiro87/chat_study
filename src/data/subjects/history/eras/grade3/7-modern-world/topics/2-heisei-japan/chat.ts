@@ -161,6 +161,15 @@ export const heiseiJapanChat: HistoryChat = {
         '<strong>正解はD「<ruby>55年体制<rp>(</rp><rt>ごじゅうごねんたいせい</rt><rp>)</rp></ruby>」</strong>です。1955年から<ruby>続<rp>(</rp><rt>つづ</rt><rp>)</rp></ruby>いた<ruby>自民党<rp>(</rp><rt>じみんとう</rt><rp>)</rp></ruby>の<ruby>長期政権体制<rp>(</rp><rt>ちょうきせいけんたいせい</rt><rp>)</rp></ruby>が、1993年に<ruby>非自民連立政権<rp>(</rp><rt>ひじみんれんりつせいけん</rt><rp>)</rp></ruby>の<ruby>誕生<rp>(</rp><rt>たんじょう</rt><rp>)</rp></ruby>で<ruby>崩壊<rp>(</rp><rt>ほうかい</rt><rp>)</rp></ruby>しました。',
     },
     {
+      type: 'comparison',
+      title: '平成の政治の転換点',
+      rows: [
+        ['1992年', '国際平和協力法（PKO協力法）が成立'],
+        ['1993年', '非自民連立政権が成立し、55年体制が崩れる'],
+        ['2009年', '民主党を中心とする政権が成立'],
+      ],
+    },
+    {
       type: 'end',
       points: [
         '<strong>PKO<ruby>協力法<rp>(</rp><rt>きょうりょくほう</rt><rp>)</rp></ruby></strong>（1992年）で<ruby>自衛隊<rp>(</rp><rt>じえいたい</rt><rp>)</rp></ruby>が<strong>カンボジア</strong>へ<ruby>初派遣<rp>(</rp><rt>はつはけん</rt><rp>)</rp></ruby>',

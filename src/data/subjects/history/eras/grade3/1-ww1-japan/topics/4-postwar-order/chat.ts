@@ -58,7 +58,7 @@ export const postwarOrderChat: HistoryChat = {
     },
     {
       type: 'narrator',
-      text: '世界平和を目指す<strong><span class="keyword"><span data-tooltip="1920年に設立された世界平和を目指す国際組織。アメリカは不参加だった"><ruby>国際連盟<rp>(</rp><rt>こくさいれんめい</rt><rp>)</rp></ruby></span></span></strong>が<ruby>設立<rp>(</rp><rt>せつりつ</rt><rp>)</rp></ruby>され、日本はイギリス・フランス・イタリアとともに<strong><span class="keyword"><ruby>常任理事国<rp>(</rp><rt>じょうにんりじこく</rt><rp>)</rp></ruby></span></strong>となりました。',
+      text: '1920年、世界平和を目指す<strong><span class="keyword"><span data-tooltip="1920年に設立された世界平和を目指す国際組織。アメリカは不参加だった"><ruby>国際連盟<rp>(</rp><rt>こくさいれんめい</rt><rp>)</rp></ruby></span></span></strong>が<ruby>設立<rp>(</rp><rt>せつりつ</rt><rp>)</rp></ruby>され、日本はイギリス・フランス・イタリアとともに<strong><span class="keyword"><ruby>常任理事国<rp>(</rp><rt>じょうにんりじこく</rt><rp>)</rp></ruby></span></strong>となりました。',
     },
     {
       type: 'message',
@@ -184,10 +184,19 @@ export const postwarOrderChat: HistoryChat = {
         '<strong>正解はA「ガンディー」</strong>です。<ruby>暴力<rp>(</rp><rt>ぼうりょく</rt><rp>)</rp></ruby>を使わずに<ruby>不当<rp>(</rp><rt>ふとう</rt><rp>)</rp></ruby>な<ruby>支配<rp>(</rp><rt>しはい</rt><rp>)</rp></ruby>に従わないという方法でイギリスからの<ruby>独立<rp>(</rp><rt>どくりつ</rt><rp>)</rp></ruby>を目指しました。',
     },
     {
+      type: 'comparison',
+      title: '第一次世界大戦後の動き',
+      rows: [
+        ['1919年', 'パリ講和会議、ベルサイユ条約の調印'],
+        ['同じ年のアジア', '朝鮮で三・一独立運動、中国で五・四運動'],
+        ['1920年', '国際連盟が発足。アメリカは参加しなかった'],
+      ],
+    },
+    {
       type: 'end',
       points: [
-        '1919年<strong><ruby>パリ講和会議<rp>(</rp><rt>ぱりこうわかいぎ</rt><rp>)</rp></ruby></strong>で<strong><ruby>ベルサイユ条約<rp>(</rp><rt>べるさいゆじょうやく</rt><rp>)</rp></ruby></strong>、<strong><ruby>国際連盟<rp>(</rp><rt>こくさいれんめい</rt><rp>)</rp></ruby></strong><ruby>設立<rp>(</rp><rt>せつりつ</rt><rp>)</rp></ruby>（日本は<ruby>常任理事国<rp>(</rp><rt>じょうにんりじこく</rt><rp>)</rp></ruby>）',
-        '<strong><ruby>民族自決<rp>(</rp><rt>みんぞくじけつ</rt><rp>)</rp></ruby></strong>は東ヨーロッパのみ<ruby>適用<rp>(</rp><rt>てきよう</rt><rp>)</rp></ruby>、アジアには<ruby>適用<rp>(</rp><rt>てきよう</rt><rp>)</rp></ruby>されず',
+        '1919年に<strong>ベルサイユ条約</strong>の調印。1920年に<strong>国際連盟</strong>発足（日本は常任理事国）',
+        '<strong>民族自決</strong>の原則は、アジアやアフリカの植民地には広く適用されなかった',
         '<ruby>朝鮮<rp>(</rp><rt>ちょうせん</rt><rp>)</rp></ruby>の<strong><ruby>三・一独立運動<rp>(</rp><rt>さんいちどくりつうんどう</rt><rp>)</rp></ruby></strong>、中国の<strong><ruby>五・四運動<rp>(</rp><rt>ごしうんどう</rt><rp>)</rp></ruby></strong>（ともに1919年）',
         'インドの<strong>ガンディー</strong>による<strong><ruby>非暴力<rp>(</rp><rt>ひぼうりょく</rt><rp>)</rp></ruby>・<ruby>不服従<rp>(</rp><rt>ふふくじゅう</rt><rp>)</rp></ruby></strong>運動',
         'アジア各地で<ruby>民族<rp>(</rp><rt>みんぞく</rt><rp>)</rp></ruby>意識が目覚め、<ruby>独立<rp>(</rp><rt>どくりつ</rt><rp>)</rp></ruby>運動が広がった',

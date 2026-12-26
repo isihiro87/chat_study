@@ -65,9 +65,10 @@ export const moonVenusBasicChat: HistoryChat = {
     },
     {
       type: 'image',
-      src: '/images/science/grade3/earth/moon-phases.svg',
-      alt: '月の満ち欠けのしくみ',
-      caption: '太陽・地球・月の位置関係で満ち欠けが起こる',
+      src: '/images/chat/lunar-cycle.webp',
+      alt: '太陽の方向から順に、新月、上弦、満月、下弦。地球から見える明るい部分の変化',
+      caption:
+        '太陽に照らされるのはいつも月の半分。地球からは、そのうちどこまで見えるかな？',
     },
     {
       type: 'summary-point',
@@ -135,7 +136,11 @@ export const moonVenusBasicChat: HistoryChat = {
       type: 'quiz',
       question: '金星が真夜中に見えない理由はどれ？',
       options: [
-        { letter: 'A', text: '地球より内側を公転しているため太陽から大きく離れないから', correct: true },
+        {
+          letter: 'A',
+          text: '地球より内側を公転しているため太陽から大きく離れないから',
+          correct: true,
+        },
         { letter: 'B', text: '地球より外側を公転しているから', correct: false },
         { letter: 'C', text: '金星が暗すぎるから', correct: false },
         { letter: 'D', text: '金星は自ら光を出さないから', correct: false },

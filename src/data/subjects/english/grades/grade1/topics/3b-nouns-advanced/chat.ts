@@ -79,14 +79,16 @@ export const nounsAdvancedChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '「I have two (　　).（私は足が2本あります。）」\nの (　　) に入るのは？',
+      question:
+        '「I have two (　　).（私は足が2本あります。）」\nの (　　) に入るのは？',
       options: [
         { letter: 'A', text: 'feet', correct: true },
         { letter: 'B', text: 'foot', correct: false },
         { letter: 'C', text: 'foots', correct: false },
         { letter: 'D', text: 'feets', correct: false },
       ],
-      explanation: 'foot の<ruby>複数形<rt>ふくすうけい</rt></ruby>は<ruby>不規則<rt>ふきそく</rt></ruby>で <strong>feet</strong> だよ。foots ではないので<ruby>注意<rt>ちゅうい</rt></ruby>！',
+      explanation:
+        'foot の<ruby>複数形<rt>ふくすうけい</rt></ruby>は<ruby>不規則<rt>ふきそく</rt></ruby>で <strong>feet</strong> だよ。foots ではないので<ruby>注意<rt>ちゅうい</rt></ruby>！',
     },
     {
       type: 'date',
@@ -113,7 +115,12 @@ export const nounsAdvancedChat: HistoryChat = {
       characterId: 'teacher',
       expression: 'happy',
       text: '<ruby>数字<rt>すうじ</rt></ruby>を使って<ruby>答<rt>こた</rt></ruby>えるよ！<br/><br/><strong>How many books do you have?</strong><br/>→ <strong>I have three books.</strong>（3<ruby>冊<rt>さつ</rt></ruby>もっています。）<br/><br/><strong>How many children do you see?</strong><br/>→ <strong>I see five children.</strong>（<ruby>子<rt>こ</rt></ruby>どもが5人見えます。）<br/><br/>さっき<ruby>覚<rt>おぼ</rt></ruby>えた<ruby>不規則<rt>ふきそく</rt></ruby><ruby>複数形<rt>ふくすうけい</rt></ruby>もそのまま使うよ！',
-      speakable: ['How many books do you have?', 'I have three books.', 'How many children do you see?', 'I see five children.'],
+      speakable: [
+        'How many books do you have?',
+        'I have three books.',
+        'How many children do you see?',
+        'I see five children.',
+      ],
     },
     {
       type: 'message',
@@ -135,7 +142,8 @@ export const nounsAdvancedChat: HistoryChat = {
         { letter: 'C', text: 'How much pens do you have?', correct: false },
         { letter: 'D', text: 'How many pens do you have?', correct: true },
       ],
-      explanation: 'How many のあとには<strong><ruby>複数形<rt>ふくすうけい</rt></ruby></strong>がくるよ。pen → <strong>pens</strong> にするのがポイント！',
+      explanation:
+        'How many のあとには<strong><ruby>複数形<rt>ふくすうけい</rt></ruby></strong>がくるよ。pen → <strong>pens</strong> にするのがポイント！',
     },
     {
       type: 'date',
@@ -177,7 +185,11 @@ export const nounsAdvancedChat: HistoryChat = {
       characterId: 'teacher',
       expression: 'encouraging',
       text: 'その<ruby>通<rt>とお</rt></ruby>り！<ruby>疑問文<rt>ぎもんぶん</rt></ruby>もかんたんだよ。<br/><br/><strong>Are these your books?</strong>（これらはあなたの本ですか？）<br/>→ <strong>Yes, they are.</strong> / <strong>No, they are not.</strong><br/><br/>this / that は <strong>it</strong> で<ruby>答<rt>こた</rt></ruby>えたけど、these / those は <strong>they</strong> で<ruby>答<rt>こた</rt></ruby>えるよ！',
-      speakable: ['Are these your books?', 'Yes, they are.', 'No, they are not.'],
+      speakable: [
+        'Are these your books?',
+        'Yes, they are.',
+        'No, they are not.',
+      ],
     },
     {
       type: 'summary-point',
@@ -185,14 +197,25 @@ export const nounsAdvancedChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '（近くのノートを2冊指して）「これらはあなたのノートですか？」を英語にすると？',
+      question:
+        '（近くのノートを2冊指して）「これらはあなたのノートですか？」を英語にすると？',
       options: [
         { letter: 'A', text: 'Is this your notebook?', correct: false },
         { letter: 'B', text: 'Are those your notebooks?', correct: false },
         { letter: 'C', text: 'Are these your notebooks?', correct: true },
         { letter: 'D', text: 'These are your notebooks?', correct: false },
       ],
-      explanation: '近くのものが<ruby>複数<rt>ふくすう</rt></ruby>なので <strong>these</strong> を使うよ。<ruby>疑問文<rt>ぎもんぶん</rt></ruby>は are を前にもってきて <strong>Are these your notebooks?</strong>',
+      explanation:
+        '近くのものが<ruby>複数<rt>ふくすう</rt></ruby>なので <strong>these</strong> を使うよ。<ruby>疑問文<rt>ぎもんぶん</rt></ruby>は are を前にもってきて <strong>Are these your notebooks?</strong>',
+    },
+    {
+      type: 'comparison',
+      title: '遠くにいる子どもを数えよう',
+      rows: [
+        ['1人', 'That is a child.'],
+        ['複数', 'Those are children.'],
+        ['人数を聞く', 'How many children are there?'],
+      ],
     },
     {
       type: 'end',

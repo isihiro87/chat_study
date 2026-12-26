@@ -39,10 +39,8 @@ export const northAmericaIndustryChat: HistoryChat = {
       text: '工業の変化とICT産業',
     },
     {
-      type: 'image',
-      src: '/images/geography/grade1/world-regions/north-america-industry-shift.png',
-      alt: '北アメリカの工業と生活文化の概観',
-      caption: 'ラストベルトからサンベルト・シリコンバレーへの産業移動と多文化社会',
+      type: 'narrator',
+      text: '<strong>資料を読むポイント</strong><br/>五大湖周辺と西海岸では、発達した工業にどんな違いがあるかな？',
     },
     {
       type: 'narrator',
@@ -94,13 +92,16 @@ export const northAmericaIndustryChat: HistoryChat = {
       type: 'image',
       src: '/images/geography/grade1/world-regions/north-america-industry-shift.png',
       alt: '北アメリカの産業構造の変化',
-      caption: '五大湖周辺の旧工業地帯からシリコンバレー・サンベルトへの産業移動',
+      caption:
+        '五大湖周辺の旧工業地帯からシリコンバレー・サンベルトへの産業移動',
     },
     {
-      type: 'image',
-      src: '/images/geography/grade1/world-regions/us-industry-output-chart.svg',
-      alt: 'アメリカの産業別GDPの推移グラフ（準備中）',
-      caption: '製造業からICT・サービス業中心への産業構造の変化（準備中）出典：Bureau of Economic Analysis',
+      type: 'comparison',
+      title: 'アメリカの工業地域',
+      rows: [
+        ['五大湖周辺', '鉄鋼業や自動車工業が発達'],
+        ['シリコンバレー', '情報通信技術に関わる企業が集まる'],
+      ],
     },
     {
       type: 'summary-point',
@@ -115,7 +116,8 @@ export const northAmericaIndustryChat: HistoryChat = {
         { letter: 'C', text: 'ウォール街', correct: false },
         { letter: 'D', text: 'サンベルト', correct: false },
       ],
-      explanation: '<strong>正解はA</strong>です。シリコンバレーにはGoogleやAppleなどのICT企業が集中しています。',
+      explanation:
+        '<strong>正解はA</strong>です。シリコンバレーにはGoogleやAppleなどのICT企業が集中しています。',
     },
     {
       type: 'date',
@@ -180,7 +182,8 @@ export const northAmericaIndustryChat: HistoryChat = {
         { letter: 'C', text: 'イヌイット', correct: false },
         { letter: 'D', text: 'ヒスパニック', correct: true },
       ],
-      explanation: '<strong>正解はD</strong>です。ヒスパニックは<ruby>中南米<rp>(</rp><rt>ちゅうなんべい</rt><rp>)</rp></ruby>出身のスペイン語を話す人々で、アメリカの重要な<ruby>労働力<rp>(</rp><rt>ろうどうりょく</rt><rp>)</rp></ruby>になっています。',
+      explanation:
+        '<strong>正解はD</strong>です。ヒスパニックは<ruby>中南米<rp>(</rp><rt>ちゅうなんべい</rt><rp>)</rp></ruby>出身のスペイン語を話す人々で、アメリカの重要な<ruby>労働力<rp>(</rp><rt>ろうどうりょく</rt><rp>)</rp></ruby>になっています。',
     },
     {
       type: 'date',
@@ -238,7 +241,8 @@ export const northAmericaIndustryChat: HistoryChat = {
         { letter: 'C', text: '国連（国際連合）', correct: true },
         { letter: 'D', text: 'OPEC', correct: false },
       ],
-      explanation: '<strong>正解はC</strong>です。<ruby>国連<rp>(</rp><rt>こくれん</rt><rp>)</rp></ruby>（<ruby>国際連合<rp>(</rp><rt>こくさいれんごう</rt><rp>)</rp></ruby>）の本部はニューヨークに置かれています。',
+      explanation:
+        '<strong>正解はC</strong>です。<ruby>国連<rp>(</rp><rt>こくれん</rt><rp>)</rp></ruby>（<ruby>国際連合<rp>(</rp><rt>こくさいれんごう</rt><rp>)</rp></ruby>）の本部はニューヨークに置かれています。',
     },
     {
       type: 'date',
@@ -296,7 +300,8 @@ export const northAmericaIndustryChat: HistoryChat = {
         { letter: 'C', text: 'ブロードウェイ', correct: false },
         { letter: 'D', text: 'ハリウッド', correct: false },
       ],
-      explanation: '<strong>正解はB「ウォール<ruby>街<rp>(</rp><rt>がい</rt><rp>)</rp></ruby>」</strong>です。ニューヨーク<ruby>証券取引所<rp>(</rp><rt>しょうけんとりひきじょ</rt><rp>)</rp></ruby>があり、世界中の<ruby>金融<rp>(</rp><rt>きんゆう</rt><rp>)</rp></ruby>取引の中心地です。',
+      explanation:
+        '<strong>正解はB「ウォール<ruby>街<rp>(</rp><rt>がい</rt><rp>)</rp></ruby>」</strong>です。ニューヨーク<ruby>証券取引所<rp>(</rp><rt>しょうけんとりひきじょ</rt><rp>)</rp></ruby>があり、世界中の<ruby>金融<rp>(</rp><rt>きんゆう</rt><rp>)</rp></ruby>取引の中心地です。',
     },
     {
       type: 'end',

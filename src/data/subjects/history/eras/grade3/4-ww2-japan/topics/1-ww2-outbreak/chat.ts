@@ -183,6 +183,15 @@ export const ww2OutbreakChat: HistoryChat = {
         '<strong>正解はA「<ruby>日独伊三国同盟<rp>(</rp><rt>にちどくいさんごくどうめい</rt><rp>)</rp></ruby>」</strong>です。日本・ドイツ・イタリアが<ruby>枢軸国<rp>(</rp><rt>すうじくこく</rt><rp>)</rp></ruby>として連合国と対立しました。',
     },
     {
+      type: 'comparison',
+      title: 'ヨーロッパと日本の動き',
+      rows: [
+        ['1939年', 'ドイツがポーランドに侵攻。第二次世界大戦が始まる'],
+        ['1940年', '日独伊三国同盟を結ぶ'],
+        ['1941年', 'ドイツがソ連に侵攻。日本はアメリカ・イギリスと開戦'],
+      ],
+    },
+    {
       type: 'end',
       points: [
         '<strong>1939年ドイツのポーランド<ruby>侵攻<rp>(</rp><rt>しんこう</rt><rp>)</rp></ruby></strong>で<ruby>第二次世界大戦<rp>(</rp><rt>だいにじせかいたいせん</rt><rp>)</rp></ruby>が始まった',

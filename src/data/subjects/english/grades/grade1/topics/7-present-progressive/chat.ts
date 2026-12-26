@@ -73,12 +73,23 @@ export const presentProgressiveChat: HistoryChat = {
       text: 'He や She や They のときはどうなりますか？',
     },
     {
+      type: 'image',
+      src: '/images/chat/actions.webp',
+      alt: '本を読んでいる男子と昼食を食べている女子',
+      caption: '今していることを、He is … と She is … で言ってみよう。',
+    },
+    {
       type: 'message',
       side: 'left',
       characterId: 'teacher',
       expression: 'explaining',
       text: '<ruby>例文<rt>れいぶん</rt></ruby>で<ruby>確認<rt>かくにん</rt></ruby>しよう！<br/><br/><strong>He is reading a book now.</strong>（<ruby>彼<rt>かれ</rt></ruby>は今、本を読んでいます。）<br/><strong>She is eating lunch now.</strong>（<ruby>彼女<rt>かのじょ</rt></ruby>は今、昼食を食べています。）<br/><strong>We are playing soccer now.</strong>（<ruby>私<rt>わたし</rt></ruby>たちは今、サッカーをしています。）<br/><strong>They are listening to music now.</strong>（<ruby>彼<rt>かれ</rt></ruby>らは今、音楽を聞いています。）<br/><br/>be<ruby>動詞<rt>どうし</rt></ruby>は「だれが」でかわるよ。I → am、he/she → is、we/they → are！',
-      speakable: ['He is reading a book now.', 'She is eating lunch now.', 'We are playing soccer now.', 'They are listening to music now.'],
+      speakable: [
+        'He is reading a book now.',
+        'She is eating lunch now.',
+        'We are playing soccer now.',
+        'They are listening to music now.',
+      ],
     },
     {
       type: 'summary-point',
@@ -86,14 +97,16 @@ export const presentProgressiveChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '「She is (　　) lunch now.（彼女は今、昼食を食べています。）」\nの (　　) に入るのは？',
+      question:
+        '「She is (　　) lunch now.（彼女は今、昼食を食べています。）」\nの (　　) に入るのは？',
       options: [
         { letter: 'A', text: 'eat', correct: false },
         { letter: 'B', text: 'eats', correct: false },
         { letter: 'C', text: 'eating', correct: true },
         { letter: 'D', text: 'ate', correct: false },
       ],
-      explanation: '「今〜している」は be<ruby>動詞<rt>どうし</rt></ruby> + <ruby>動詞<rt>どうし</rt></ruby>ing。eat の ing形は <strong>eating</strong>。',
+      explanation:
+        '「今〜している」は be<ruby>動詞<rt>どうし</rt></ruby> + <ruby>動詞<rt>どうし</rt></ruby>ing。eat の ing形は <strong>eating</strong>。',
     },
     {
       type: 'date',
@@ -139,7 +152,8 @@ export const presentProgressiveChat: HistoryChat = {
         { letter: 'C', text: 'using', correct: true },
         { letter: 'D', text: 'ussing', correct: false },
       ],
-      explanation: 'use は語尾の e をとって <strong>using</strong>。e で<ruby>終<rt>お</rt></ruby>わる<ruby>動詞<rt>どうし</rt></ruby>のルール。',
+      explanation:
+        'use は語尾の e をとって <strong>using</strong>。e で<ruby>終<rt>お</rt></ruby>わる<ruby>動詞<rt>どうし</rt></ruby>のルール。',
     },
     {
       type: 'date',
@@ -169,8 +183,13 @@ export const presentProgressiveChat: HistoryChat = {
       side: 'left',
       characterId: 'teacher',
       expression: 'encouraging',
-      text: 'バッチリ！<ruby>現在進行形<rt>げんざいしんこうけい</rt></ruby>は be<ruby>動詞<rt>どうし</rt></ruby>を使うから、<ruby>否定文<rt>ひていぶん</rt></ruby>も<ruby>疑問文<rt>ぎもんぶん</rt></ruby>も、be<ruby>動詞<rt>どうし</rt></ruby>のときと<ruby>同<rt>おな</rt></ruby>じやり方だよ。<br/><br/>❌ She <strong>is not</strong> playing the piano now.（弾いていない）<br/>　　＝ She <strong>isn\'t</strong> playing the piano now.（短縮形）<br/>❓ <strong>Are</strong> you studying English now?（勉強していますか？）<br/>　　<ruby>答<rt>こた</rt></ruby>え: <strong>Yes, I am.</strong> / <strong>No, I\'m not.</strong><br/>❓ <strong>Are</strong> they swimming in the park now?<br/>　　<ruby>答<rt>こた</rt></ruby>え: <strong>Yes, they are.</strong> / <strong>No, they aren\'t.</strong>',
-      speakable: ['Are you studying English now?', 'Yes, I am.', 'Are they swimming in the park now?', "No, they aren't."],
+      text: "バッチリ！<ruby>現在進行形<rt>げんざいしんこうけい</rt></ruby>は be<ruby>動詞<rt>どうし</rt></ruby>を使うから、<ruby>否定文<rt>ひていぶん</rt></ruby>も<ruby>疑問文<rt>ぎもんぶん</rt></ruby>も、be<ruby>動詞<rt>どうし</rt></ruby>のときと<ruby>同<rt>おな</rt></ruby>じやり方だよ。<br/><br/>❌ She <strong>is not</strong> playing the piano now.（弾いていない）<br/>　　＝ She <strong>isn't</strong> playing the piano now.（短縮形）<br/>❓ <strong>Are</strong> you studying English now?（勉強していますか？）<br/>　　<ruby>答<rt>こた</rt></ruby>え: <strong>Yes, I am.</strong> / <strong>No, I'm not.</strong><br/>❓ <strong>Are</strong> they swimming in the park now?<br/>　　<ruby>答<rt>こた</rt></ruby>え: <strong>Yes, they are.</strong> / <strong>No, they aren't.</strong>",
+      speakable: [
+        'Are you studying English now?',
+        'Yes, I am.',
+        'Are they swimming in the park now?',
+        "No, they aren't.",
+      ],
     },
     {
       type: 'summary-point',
@@ -178,14 +197,16 @@ export const presentProgressiveChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '「Are you studying English now?（あなたは今、英語を勉強していますか？）」に「はい」で答えるとき、正しいのは？',
+      question:
+        '「Are you studying English now?（あなたは今、英語を勉強していますか？）」に「はい」で答えるとき、正しいのは？',
       options: [
         { letter: 'A', text: 'Yes, I do.', correct: false },
         { letter: 'B', text: 'Yes, I am.', correct: true },
         { letter: 'C', text: 'Yes, I studying.', correct: false },
         { letter: 'D', text: 'Yes, you are.', correct: false },
       ],
-      explanation: 'Are で<ruby>聞<rt>き</rt></ruby>かれたから be<ruby>動詞<rt>どうし</rt></ruby>で<ruby>答<rt>こた</rt></ruby>えるよ。you → I にかえて <strong>Yes, I am.</strong>',
+      explanation:
+        'Are で<ruby>聞<rt>き</rt></ruby>かれたから be<ruby>動詞<rt>どうし</rt></ruby>で<ruby>答<rt>こた</rt></ruby>えるよ。you → I にかえて <strong>Yes, I am.</strong>',
     },
     {
       type: 'date',
@@ -216,7 +237,10 @@ export const presentProgressiveChat: HistoryChat = {
       characterId: 'teacher',
       expression: 'happy',
       text: 'その<ruby>通<rt>とお</rt></ruby>り！ 文の<ruby>中<rt>なか</rt></ruby>のことば（now / every day など）で見分けるんだ。<br/><br/>🕐 <strong>now / right now</strong>（今） → <ruby>現在進行形<rt>げんざいしんこうけい</rt></ruby>（be + ing）<br/>📅 <strong>every day / every morning / always / usually</strong>（ふだん） → <ruby>現在形<rt>げんざいけい</rt></ruby>（三人称単数なら s）<br/><br/>もう1つ<ruby>例<rt>れい</rt></ruby>を見てみよう！<br/><strong>The students go to school every morning.</strong>（生徒たちは毎朝、学校へ行きます。）<br/><strong>The students are going to school now.</strong>（生徒たちは今、学校へ行っています。）',
-      speakable: ['The students go to school every morning.', 'The students are going to school now.'],
+      speakable: [
+        'The students go to school every morning.',
+        'The students are going to school now.',
+      ],
     },
     {
       type: 'summary-point',
@@ -224,14 +248,16 @@ export const presentProgressiveChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '「She (　　) English every day.（彼女は毎日、英語を勉強します。）」\nの (　　) に入るのは？',
+      question:
+        '「She (　　) English every day.（彼女は毎日、英語を勉強します。）」\nの (　　) に入るのは？',
       options: [
         { letter: 'A', text: 'is studying', correct: false },
         { letter: 'B', text: 'study', correct: false },
         { letter: 'C', text: 'studies', correct: true },
         { letter: 'D', text: 'studying', correct: false },
       ],
-      explanation: '「every day」はふだんのことなので<ruby>現在形<rt>げんざいけい</rt></ruby>。She は<ruby>三人称単数<rt>さんにんしょうたんすう</rt></ruby>なので <strong>studies</strong>。',
+      explanation:
+        '「every day」はふだんのことなので<ruby>現在形<rt>げんざいけい</rt></ruby>。She は<ruby>三人称単数<rt>さんにんしょうたんすう</rt></ruby>なので <strong>studies</strong>。',
     },
     {
       type: 'date',
@@ -247,7 +273,10 @@ export const presentProgressiveChat: HistoryChat = {
       characterId: 'teacher',
       expression: 'explaining',
       text: '<ruby>例文<rt>れいぶん</rt></ruby>を見てみよう！<br/><br/><strong>What are they reading in the library now?</strong><br/>（<ruby>彼<rt>かれ</rt></ruby>らは今、図書館で何を読んでいますか。）<br/><strong>Where is your brother running now?</strong><br/>（あなたのお<ruby>兄<rt>にい</rt></ruby>さんは今、どこで走っていますか。）<br/><br/>語順は <strong><ruby>疑問詞<rt>ぎもんし</rt></ruby> + be<ruby>動詞<rt>どうし</rt></ruby> + 主語 + ing ~?</strong> だよ。',
-      speakable: ['What are they reading in the library now?', 'Where is your brother running now?'],
+      speakable: [
+        'What are they reading in the library now?',
+        'Where is your brother running now?',
+      ],
     },
     {
       type: 'summary-point',
@@ -255,14 +284,25 @@ export const presentProgressiveChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '「Where are they (　　) soccer now?（彼らは今、どこでサッカーをしていますか？）」\nの (　　) に入るのは？',
+      question:
+        '「Where are they (　　) soccer now?（彼らは今、どこでサッカーをしていますか？）」\nの (　　) に入るのは？',
       options: [
         { letter: 'A', text: 'play', correct: false },
         { letter: 'B', text: 'plays', correct: false },
         { letter: 'C', text: 'playing', correct: true },
         { letter: 'D', text: 'played', correct: false },
       ],
-      explanation: '<ruby>疑問詞<rt>ぎもんし</rt></ruby>があっても<ruby>現在進行形<rt>げんざいしんこうけい</rt></ruby>は <strong>are + ing</strong>。',
+      explanation:
+        '<ruby>疑問詞<rt>ぎもんし</rt></ruby>があっても<ruby>現在進行形<rt>げんざいしんこうけい</rt></ruby>は <strong>are + ing</strong>。',
+    },
+    {
+      type: 'comparison',
+      title: 'いつの動作かな？',
+      rows: [
+        ['毎朝', 'I walk to school every morning.'],
+        ['今', 'I am walking to school now.'],
+        ['今の動作を聞く', 'Are you walking to school now?'],
+      ],
     },
     {
       type: 'end',

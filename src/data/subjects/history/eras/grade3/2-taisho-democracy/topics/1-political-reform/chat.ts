@@ -184,6 +184,17 @@ export const politicalReformChat: HistoryChat = {
         '<strong>正解はC「25<ruby>歳<rp>(</rp><rt>さい</rt><rp>)</rp></ruby>以上のすべての<ruby>男性<rp>(</rp><rt>だんせい</rt><rp>)</rp></ruby>」</strong>です。<ruby>財産<rp>(</rp><rt>ざいさん</rt><rp>)</rp></ruby>による<ruby>制限<rp>(</rp><rt>せいげん</rt><rp>)</rp></ruby>はなくなりましたが、<ruby>女性参政権<rp>(</rp><rt>じょせいさんせいけん</rt><rp>)</rp></ruby>はまだ<ruby>認<rp>(</rp><rt>みと</rt><rp>)</rp></ruby>められていませんでした。',
     },
     {
+      type: 'comparison',
+      title: '1925年の二つの法律',
+      rows: [
+        ['普通選挙法', '満25歳以上の男子に衆議院議員の選挙権を認める'],
+        [
+          '治安維持法',
+          '国体の変革や私有財産制度の否認を目的とする結社などを取り締まる',
+        ],
+      ],
+    },
+    {
       type: 'end',
       points: [
         '<strong><ruby>第一次護憲運動<rp>(</rp><rt>だいいちじごけんうんどう</rt><rp>)</rp></ruby></strong>で<strong><ruby>桂太郎<rp>(</rp><rt>かつらたろう</rt><rp>)</rp></ruby></strong>内閣が退陣',
