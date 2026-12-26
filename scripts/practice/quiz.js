@@ -144,7 +144,12 @@
     bank.open = false;
     bank.hidden = false;
     const size = scope().length;
-    const sizes = [5, 10, 20].filter((n) => n < size).concat(size);
+    const world =
+      !mix?.wanted &&
+      location.pathname.replace(/\/index\.html$|\/$/, '') ===
+        '/practice/qa/kokki/all';
+    const presets = world ? [10, 30, 50] : [5, 10, 20, 30, 50];
+    const sizes = presets.filter((n) => n < size).concat(size);
     $('#counts').innerHTML = sizes
       .map(
         (n) =>

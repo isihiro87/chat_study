@@ -269,6 +269,7 @@ function bindChips(rowId, cb){
     if(e.detail) c.blur();   // マウスで選んだあとは、Enter ですぐ始められるように
   }));
 }
+const syncCounts = setupTypingCounts($('countRow'));
 bindChips('countRow', c=>{ cfg.count=+c.dataset.count; if(S.forceTest){ cfg.flow='test'; S.forceTest=false; } });
 bindChips('flowRow', c=>{ cfg.flow=c.dataset.flow; S.forceTest=false; });
 bindChips('kbRow', c=>{ cfg.keyboard = c.dataset.kb==='1'; });
@@ -277,7 +278,7 @@ const ALLQ=99999;   // 「全問」を表す問題数
 function saveCfg(){ LS.set(CFG_KEY, {count:cfg.count, flow:cfg.flow, sound:cfg.sound, keyboard:cfg.keyboard}); }
 function loadCfg(){
   const c=LS.get(CFG_KEY, {})||{};
-  if(c.count===ALLQ) cfg.count=ALLQ;                       // 旧設定の5問・20問は10問に
+  if(c.count===ALLQ || typingCounts.includes(c.count)) cfg.count=c.count;
   cfg.flow = (c.flow==='test' || (!c.flow && c.hide)) ? 'test' : 'auto';   // 旧「テストモード」は引きつぐ
   if(typeof c.sound==='boolean') cfg.sound=c.sound;
   if(typeof c.keyboard==='boolean') cfg.keyboard=c.keyboard;
@@ -286,7 +287,6 @@ function setChipPressed(rowId, attr, val){
   $(rowId).querySelectorAll('.chip').forEach(x=> x.setAttribute('aria-pressed', String(x.dataset[attr]===String(val))));
 }
 function applyCfgToUI(){
-  setChipPressed('countRow','count', S.forceTest?10:cfg.count);
   setChipPressed('flowRow','flow', S.forceTest?'test':cfg.flow);
   setChipPressed('kbRow','kb', cfg.keyboard?'1':'0');
   updateSoundBtn();
@@ -739,7 +739,8 @@ function updateReadyText(){
     game          ? '西暦57年、弥生時代から出発。60秒で何年まで行ける？<br><b>答えを見ずに打てたら、1問でつぎの時代へ！</b><br>正しいキーを3秒間打てないと答えが出るよ。スペースキーでも表示できます。見て打つと半分だけ進む。' :
     n+'問';
   if(S.subject.mixNames){const label=document.createElement('div');label.className='mix-label';label.textContent=S.subject.mixNames;$('readyFlow').append(label);}
-  $('countRow').hidden=game;
+  syncCounts(S.subject.q.length, S.forceTest ? 10 : cfg.count);
+  if(game) $('countRow').hidden=true;
   $('flowRow').hidden=game || !!S.subject._weak;
 }
 

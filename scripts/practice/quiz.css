@@ -994,6 +994,15 @@ progress::-webkit-progress-value {
   display: flex;
   gap: 6px;
 }
+@media (max-width: 560px) {
+  #setup #counts:has(label:nth-child(5)) {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  #counts label:last-child:nth-child(5) {
+    grid-column: span 2;
+  }
+}
 #setup label {
   flex: 1;
   position: relative;

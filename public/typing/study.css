@@ -510,6 +510,7 @@ body:has(#play.active:not(.ready)) #openRecordsBtn{display:none}
 #flowRow,#countRow{width:min(100%,430px)}
 :is(#flowRow,#countRow)[hidden],.study-only :is(#flowRow,#countRow){display:none}
 :is(#flowRow,#countRow) .chip{flex:1;padding:10px 5px}
+#countRow .chip{min-width:0;white-space:nowrap}
 
 /* かくして打つときの、1問ごとののこり時間（study.js armRevealTimer） */
 .reveal-time{height:6px;width:min(320px,80%);margin:0 auto 8px;background:#e3ecf8;border-radius:99px;overflow:hidden}

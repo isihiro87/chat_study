@@ -71,6 +71,27 @@ class TypingSession {
 const uncountedMessage = '自動入力の可能性があるため、この回は記録されません。';
 
 // 各教科のスコアとランキング。旧 count の記録とは分ける。
+// 全問と重複する問題数は表示しない。短い範囲に移った場合も保存した設定は残す。
+const typingCounts = [10, 30, 50];
+function setupTypingCounts(row) {
+  const all = row.querySelector('[data-count="99999"]');
+  for (const count of typingCounts.slice(1)) {
+    const button = all.cloneNode(false);
+    button.dataset.count = count;
+    button.textContent = count + '問';
+    all.before(button);
+  }
+  return (size, preferred) => {
+    const active = preferred >= size ? 99999 : preferred;
+    for (const button of row.querySelectorAll('[data-count]')) {
+      const count = Number(button.dataset.count);
+      button.hidden = count !== 99999 && count >= size;
+      button.classList.toggle('on', count === active);
+      button.setAttribute('aria-pressed', String(count === active));
+    }
+    row.hidden = size <= 10;
+  };
+}
 function typingResult(hidden, recalled, total, acc, kpm) {
   const rate = total ? recalled / total : 0;
   // 正しい打鍵数/分を基準に、正確さと自力で答えた割合を反映する。

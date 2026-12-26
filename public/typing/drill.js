@@ -577,12 +577,8 @@
     $('tileCount').textContent = D.items.filter(it => isCleared(it.id)).length + '/47';
   }
 
+  const syncCounts = setupTypingCounts($('countRow'));
   function syncChips() {
-    for (const b of document.querySelectorAll('[data-count]')) {
-      const selected = Number(b.dataset.count) === prefs.count;
-      b.classList.toggle('on', selected);
-      b.setAttribute('aria-pressed', String(selected));
-    }
     for (const b of document.querySelectorAll('[data-flow]')) {
       b.classList.toggle('on', b.dataset.flow === prefs.flow);
       b.setAttribute('aria-pressed', String(b.dataset.flow === prefs.flow));
@@ -623,13 +619,12 @@
     $('prepareBtn').hidden = !setId || window.typingStudyOnly;
     if (!setId) return;
     $('chosenLesson').textContent = lesson ? D.label + ' ・ 単元' + (D.sets.indexOf(s) + 1) : EN ? '学年のまとめ' : TITLE;
-    if (sentences || science || D.subject === 'graph') $('countRow').hidden = s.items.length <= 10;
+    syncCounts(pool.length, prefs.count);
     $('startSub').textContent = s.name + '・' + n + '問';
     $('readyLabel').textContent = window.typingStudyOnly ? '予習・復習' : lesson ? D.label + ' ・ 単元' + (D.sets.indexOf(s) + 1) : 'タイピング練習';
     $('readyName').textContent = s.name;
     $('readyFlow').textContent = n + '問';
     if (sentences) {
-      $('countRow').hidden = pool.length <= 10;
       $('startBtn').disabled = !n;
       $('readyFlow').textContent = n
         ? '該当 ' + pool.length + '文 ／ 出題 ' + n + '問'
@@ -857,7 +852,7 @@
       running: true, hide, k: 0, list, original, session, metrics:window.itemStats?.typing(), pending: [], committed: false,
       keys: 0, miss: 0, t0: performance.now(), recalled: new Set(),
     });
-    if(!composite&&(list.length===s.items.length||list.length===10))
+    if(!composite && (list.length === s.items.length || typingCounts.includes(list.length)))
       session.begin(D.subject+'-'+s.id,hide?'recall-v2':'copy-v2',list.length);
     show('play');
     $('plSet').textContent = D.subject === 'kokki' ? '国旗' : s.name;
@@ -1172,7 +1167,7 @@
     commitProgress();
     $('reviewBox-practice')?.remove();
     $('rankEntries').replaceChildren();
-    const eligible = !composite && !S.session.excluded && (S.list.length === scope.items.length || S.list.length === 10);
+    const eligible = !composite && !S.session.excluded && (S.list.length === scope.items.length || typingCounts.includes(S.list.length));
     if (S.session.excluded) $('resMsg').textContent = uncountedMessage;
     $('drillRanking').hidden = !eligible;
     rankingEntry = null;
