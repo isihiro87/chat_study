@@ -10,21 +10,10 @@ import { resolve } from 'path';
 // データを直接importして全ルートを列挙
 import { subjects } from '../src/data/subjects/index.js';
 import {
-  eras as historyEras,
-  allTopics as historyTopics,
-} from '../src/data/subjects/history/eras/index.js';
-import {
-  eras as englishEras,
-  allTopics as englishTopics,
-} from '../src/data/subjects/english/grades/index.js';
-import {
-  eras as mathEras,
-  allTopics as mathTopics,
-} from '../src/data/subjects/math/units/index.js';
-import { getAllHistoryChats } from '../src/data/history-chat/index.js';
-import { getAllEnglishChats } from '../src/data/english-chat/index.js';
-import { getAllMathChats } from '../src/data/math-chat/index.js';
-
+  eraMetas,
+  topicMetas,
+  chatLoaders,
+} from '../src/data/generated/topic-registry.generated.js';
 const BASE_URL = 'https://www.chatstudy.jp';
 
 interface SitemapEntry {
@@ -45,16 +34,6 @@ function collectRoutes(): SitemapEntry[] {
   // プレミアム申込誘導LP（公開）
   routes.push({ loc: '/premium', priority: '0.7', changefreq: 'monthly' });
 
-  // 科目データをまとめる
-  const subjectData: Record<
-    string,
-    { eras: typeof historyEras; topics: typeof historyTopics }
-  > = {
-    history: { eras: historyEras, topics: historyTopics },
-    english: { eras: englishEras, topics: englishTopics },
-    math: { eras: mathEras, topics: mathTopics },
-  };
-
   for (const subject of subjects) {
     if (!subject.isAvailable) continue;
 
@@ -65,37 +44,25 @@ function collectRoutes(): SitemapEntry[] {
       changefreq: 'weekly',
     });
 
-    const data = subjectData[subject.id];
-    if (!data) continue;
-
-    // 時代ページ
-    for (const era of data.eras) {
+    for (const era of eraMetas.filter((e) => e.subjectId === subject.id)) {
       routes.push({
         loc: `/subjects/${subject.id}/eras/${era.id}`,
         priority: '0.7',
         changefreq: 'weekly',
       });
-    }
-
-    // トピックページ
-    for (const topic of data.topics) {
-      routes.push({
-        loc: `/subjects/${subject.id}/eras/${topic.eraId}/topics/${topic.id}`,
-        priority: '0.6',
-        changefreq: 'monthly',
-      });
+      // トピックページ
+      for (const topic of topicMetas.filter((t) => t.eraId === era.id)) {
+        routes.push({
+          loc: `/subjects/${subject.id}/eras/${topic.eraId}/topics/${topic.id}`,
+          priority: '0.6',
+          changefreq: 'monthly',
+        });
+      }
     }
   }
-
-  // チャットページ
-  const allChats = [
-    ...getAllHistoryChats(),
-    ...getAllEnglishChats(),
-    ...getAllMathChats(),
-  ];
-  for (const chat of allChats) {
+  for (const chatId of Object.keys(chatLoaders)) {
     routes.push({
-      loc: `/chat/${chat.id}`,
+      loc: `/chat/${chatId}`,
       priority: '0.5',
       changefreq: 'monthly',
     });

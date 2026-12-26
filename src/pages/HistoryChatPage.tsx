@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { useParams } from 'react-router-dom';
 import { ChatContainer } from '../components/history-chat/ChatContainer';
+import { NotFoundPage } from './NotFoundPage';
 import { SEOHead } from '../components/common/SEOHead';
 import { loadChat } from '../data/subjects/registry';
 import { classifyError, handleChunkError } from '../utils/classifyError';
@@ -87,27 +88,7 @@ export function HistoryChatPage() {
     );
   }
 
-  if (!chat) {
-    return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-[#FAF9F7] px-4">
-        <span className="mb-4 text-6xl">📜</span>
-        <h1
-          className="mb-2 text-xl font-bold text-gray-800"
-          style={{ fontFamily: "'Zen Maru Gothic', sans-serif" }}
-        >
-          チャットが見つかりません
-        </h1>
-        <p
-          className="text-center text-sm text-gray-500"
-          style={{ fontFamily: "'Noto Sans JP', sans-serif" }}
-        >
-          指定されたチャットは存在しないか、
-          <br />
-          削除された可能性があります。
-        </p>
-      </div>
-    );
-  }
+  if (!chat) return <NotFoundPage />;
 
   return (
     <>
@@ -117,6 +98,7 @@ export function HistoryChatPage() {
         path={`/chat/${chatId}`}
         breadcrumbs={[
           { name: 'ホーム', path: '/' },
+          { name: 'チャット解説一覧', path: '/practice/chats/' },
           { name: chat.title, path: `/chat/${chatId}` },
         ]}
       />

@@ -21,6 +21,7 @@ import {
   getEra,
 } from '../data/subjects/registry';
 import { getSubject } from '../data/subjects';
+import { NotFoundPage } from './NotFoundPage';
 import { SEOHead } from '../components/common/SEOHead';
 import { saveQuizAttempt, saveFlashcardSession } from '../firebase/firestore';
 import { estimateReadingTime } from '../utils/estimateReadingTime';
@@ -45,8 +46,12 @@ export function LearningPage() {
   }>();
   const navigate = useNavigate();
 
-  const topic = topicId ? getTopic(topicId) : undefined;
+  const candidate = topicId ? getTopic(topicId) : undefined;
   const era = eraId ? getEra(eraId) : undefined;
+  const topic =
+    era && era.subjectId === subjectId && candidate?.eraId === era.id
+      ? candidate
+      : undefined;
   const subject = subjectId ? getSubject(subjectId) : undefined;
   const { prevTopic, nextTopic } = useTopicNavigation(topicId);
 
@@ -341,13 +346,7 @@ export function LearningPage() {
     [topicId, subjectId, eraId]
   );
 
-  if (!topic) {
-    return (
-      <div className="flex min-h-screen items-center justify-center">
-        <p className="text-gray-500">トピックが見つかりません</p>
-      </div>
-    );
-  }
+  if (!topic) return <NotFoundPage />;
 
   if (loadError) {
     return (
@@ -412,8 +411,16 @@ export function LearningPage() {
             {topic.name}
           </h1>
           <p className="truncate text-xs text-gray-400">
-            {subject?.name}
-            {era ? ` › ${era.name}` : ''}
+            <a href={`/subjects/${subjectId}/`}>{subject?.name}</a>
+            {era && (
+              <>
+                {' '}
+                ›{' '}
+                <a href={`/subjects/${subjectId}/eras/${era.id}/`}>
+                  {era.name}
+                </a>
+              </>
+            )}
           </p>
         </div>
         <div className="flex-shrink-0 rounded-full bg-primary/10 px-3 py-1 text-sm font-medium text-primary">

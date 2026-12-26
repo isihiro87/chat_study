@@ -25,7 +25,11 @@
       return;
     }
   }
-  const range = $('#range');
+  const reigns = $('#reigns');
+  const range = reigns || $('#range');
+  const levels = [...document.querySelectorAll('input[name=level]')];
+  const selectedLevels = () =>
+    levels.filter((el) => el.checked).map((el) => el.value);
   const rows = Array.from(bank.querySelectorAll('article'), (article) => {
     const fragment = article.cloneNode(true);
     const answers = [...fragment.querySelectorAll('li')].map(
@@ -40,6 +44,8 @@
       answers,
       detail,
       part: article.dataset.part,
+      level: article.dataset.level,
+      reign: article.dataset.reign,
       correct: Number(article.dataset.index),
       media: fragment.innerHTML,
     };
@@ -56,11 +62,24 @@
     location.pathname +
     (mix?.wanted ? '?mix=' + mix.wanted : '') +
     ':' +
-    (range?.value || 'all');
-  const scope = () =>
-    rows.flatMap((r, i) =>
-      !range?.value || r.part === range.value ? [i] : []
-    );
+    (levels.length
+      ? 'levels-' + selectedLevels().join('')
+      : range?.value || 'all');
+  const scope = () => {
+    const [from, to] = (reigns?.value || '').split('-').map(Number);
+    const active = selectedLevels();
+    return rows.flatMap((r, i) => {
+      if (levels.length && !active.includes(r.level)) return [];
+      if (!range?.value) return [i];
+      return (
+        reigns
+          ? Number(r.reign) >= from && Number(r.reign) <= to
+          : r.part === range.value
+      )
+        ? [i]
+        : [];
+    });
+  };
   const esc = (s) =>
     s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
   let session, signature;
@@ -143,19 +162,22 @@
     if (range) range.parentElement.hidden = false;
     bank.open = false;
     bank.hidden = false;
-    const size = scope().length;
-    const world =
-      !mix?.wanted &&
-      location.pathname.replace(/\/index\.html$|\/$/, '') ===
-        '/practice/qa/kokki/all';
-    const presets = world ? [10, 30, 50] : [5, 10, 20, 30, 50];
-    const sizes = presets.filter((n) => n < size).concat(size);
-    $('#counts').innerHTML = sizes
-      .map(
-        (n) =>
-          `<label><input type="radio" name="count" value="${n}" ${n === Math.min(10, size) ? 'checked' : ''}><span>${n === size ? '全' : ''}${n}問</span></label>`
-      )
-      .join('');
+    const included = new Set(scope());
+    const size = included.size;
+    if (!reigns) {
+      const world =
+        !mix?.wanted &&
+        location.pathname.replace(/\/index\.html$|\/$/, '') ===
+          '/practice/qa/kokki/all';
+      const presets = world ? [10, 30, 50] : [5, 10, 20, 30, 50];
+      const sizes = presets.filter((n) => n < size).concat(size);
+      $('#counts').innerHTML = sizes
+        .map(
+          (n) =>
+            `<label><input type="radio" name="count" value="${n}" ${n === Math.min(10, size) ? 'checked' : ''}><span>${n === size ? '全' : ''}${n}問</span></label>`
+        )
+        .join('');
+    }
     const resume = $('#resume');
     resume.hidden = !session.answers.length;
     resume.textContent =
@@ -167,16 +189,16 @@
           session.ids.length +
           '問）';
     for (const [i, article] of [...bank.querySelectorAll('article')].entries())
-      article.hidden = !!range?.value && rows[i].part !== range.value;
+      article.hidden = !included.has(i);
     bank.querySelector('summary').textContent =
       '問題と答えの一覧（全' + size + '問）';
     window.scrollTo(0, 0);
   }
   $('#begin').onclick = () => {
     const ids = scope();
-    if ($('input[name=order]:checked').value === 'random') shuffle(ids);
+    if ($('input[name=order]:checked')?.value === 'random') shuffle(ids);
     start(
-      ids.slice(0, Number($('input[name=count]:checked').value)),
+      reigns ? ids : ids.slice(0, Number($('input[name=count]:checked').value)),
       false,
       $('input[name=pace]:checked').value === 'continuous'
     );
@@ -270,14 +292,15 @@
     stage.hidden = false;
     bank.open = false;
     bank.hidden = !end;
-    const canChooseCount = end && scope().length > 5;
+    const canChooseCount =
+      end && (reigns || levels.length || scope().length > 5);
     $('#restart').hidden = canChooseCount;
     if (end) {
       const wrong = misses();
       stage.innerHTML = `<div class="result"><img src="/typing/art/${wrong.length ? 'noa-guide' : 'noa-joy'}.webp" alt=""><h2 tabindex="-1">${wrong.length ? 'おつかれさま！' : '全問正解！'}</h2><p><strong>${good}</strong> / ${count} 問正解</p>${wrong.length ? `<button class="primary" data-action="retry">間違えた ${wrong.length} 問だけ解き直す</button>` : ''}
         <button class="${wrong.length ? 'secondary' : 'primary'}" data-action="all">全${scope().length}問を最初からやり直す</button>
-        ${canChooseCount ? '<button class="secondary" data-action="count">問題数を選ぶ</button>' : ''}</div>
-        <section class="review"><h3>今回の問題を復習（全${count}問）</h3><label><input type="checkbox" id="onlyWrong">間違えた問題だけ表示（${wrong.length}問）</label><p id="perfect" hidden>間違えた問題はありません。</p>${ids
+        ${canChooseCount ? `<button class="secondary" data-action="count">${reigns ? '出題範囲を選ぶ' : levels.length ? '難易度・問題数を選ぶ' : '問題数を選ぶ'}</button>` : ''}</div>
+        <details class="review"><summary>今回の問題を復習（全${count}問）</summary><label><input type="checkbox" id="onlyWrong">間違えた問題だけ表示（${wrong.length}問）</label><p id="perfect" hidden>間違えた問題はありません。</p>${ids
           .map((i, j) => {
             const item = rows[i],
               ok = answers[j] === item.correct;
@@ -285,7 +308,7 @@
             ${ok ? '' : '<p class="wrong">自分の答え　' + esc(item.answers[answers[j]] ?? 'わからない') + '</p>'}
             <p class="right">${ok ? '自分の答え（正解）' : '正解'}　${esc(item.answers[item.correct])}</p>${item.detail ? '<small>' + esc(item.detail) + '</small>' : ''}</div>`;
           })
-          .join('')}</section>`;
+          .join('')}</details>`;
       const filter = $('#onlyWrong');
       filter.onchange = () => {
         stage
@@ -334,6 +357,7 @@
     if (b.dataset.action === 'count') {
       const previous = $('input[name=count]:checked')?.value;
       prepare();
+      if (reigns) return reigns.focus({ preventScroll: true });
       const selected = [...document.querySelectorAll('input[name=count]')].find(
         (input) => input.value === previous
       );
@@ -365,10 +389,29 @@
       stage.querySelector('[data-action=next]').click();
   });
   function route() {
-    if (range) range.value = location.hash.match(/^#part-(\d+)$/)?.[1] || '';
+    if (range && !reigns)
+      range.value = location.hash.match(/^#part-(\d+)$/)?.[1] || '';
     load();
   }
-  if (range) {
+  if (levels.length) {
+    const refresh = () => {
+      $('#allLevels').textContent =
+        selectedLevels().length === levels.length ? 'リセット' : 'すべて選択';
+      load();
+    };
+    for (const el of levels)
+      el.onchange = () => {
+        if (!selectedLevels().length) el.checked = true;
+        refresh();
+      };
+    $('#allLevels').onclick = () => {
+      const reset = selectedLevels().length === levels.length;
+      for (const el of levels) el.checked = !reset || el.defaultChecked;
+      refresh();
+    };
+  }
+  if (reigns) reigns.onchange = load;
+  else if (range) {
     range.onchange = () => {
       history.replaceState(
         null,

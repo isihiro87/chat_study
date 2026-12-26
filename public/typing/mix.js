@@ -201,7 +201,7 @@ window.studyMix = (() => {
     bank.replaceChildren(bank.querySelector('summary'), ...articles.values());
     document.querySelector('#range')?.parentElement.remove();
     document.querySelector('.explore')?.remove();
-    document.querySelector('.lookup-link')?.remove();
+    document.querySelectorAll('.lookup-link').forEach((link) => link.remove());
     document.querySelector('.quiz-heading h1').textContent =
       'まとめて復習（' + selected.length + '単元）';
     const links = document.querySelectorAll('.below a');

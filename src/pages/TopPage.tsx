@@ -59,7 +59,7 @@ function TopicLinkCard({
 
   return (
     <Link
-      to={`/subjects/${subjectId}/eras/${topic.eraId}/topics/${topic.id}`}
+      to={`/subjects/${subjectId}/eras/${topic.eraId}/topics/${topic.id}/`}
       className="flex items-center gap-3 rounded-xl bg-white p-3 shadow-sm transition-transform active:scale-98"
     >
       <div
@@ -270,6 +270,18 @@ export function TopPage() {
           <div className="mt-3 grid grid-cols-2 gap-2 text-center text-sm font-bold text-slate-700">
             <a
               className="rounded-xl border border-slate-200 bg-white py-3 hover:bg-teal-50"
+              href="/practice/terms/"
+            >
+              重要用語・英単語一覧
+            </a>
+            <a
+              className="rounded-xl border border-slate-200 bg-white py-3 hover:bg-teal-50"
+              href="/practice/lab/"
+            >
+              学習ツール
+            </a>
+            <a
+              className="rounded-xl border border-slate-200 bg-white py-3 hover:bg-teal-50"
               href="/practice/test/"
             >
               確認テストを作る
@@ -361,7 +373,7 @@ export function TopPage() {
                     return (
                       <Link
                         key={topic.id}
-                        to={`/subjects/${subjectId}/eras/${topic.eraId}/topics/${topic.id}`}
+                        to={`/subjects/${subjectId}/eras/${topic.eraId}/topics/${topic.id}/`}
                         className="flex items-center gap-3 rounded-xl border border-gray-200 bg-white p-3 transition-transform active:scale-98"
                       >
                         <span className="text-lg">{topic.icon}</span>
@@ -464,7 +476,7 @@ export function TopPage() {
                   return (
                     <Link
                       key={subject.id}
-                      to={`/subjects/${subject.id}`}
+                      to={`/subjects/${subject.id}/`}
                       className="flex items-center gap-4 rounded-xl bg-white p-4 shadow-sm transition-transform active:scale-98"
                     >
                       <div className="flex h-14 w-14 items-center justify-center rounded-full bg-primary/10">
@@ -659,7 +671,7 @@ export function TopPage() {
                                 <Clock className="h-4 w-4" />
                               </button>
                               <Link
-                                to={`/subjects/${sid}/eras/${r.topic.eraId}/topics/${r.topic.id}`}
+                                to={`/subjects/${sid}/eras/${r.topic.eraId}/topics/${r.topic.id}/`}
                                 className="flex h-8 w-8 items-center justify-center rounded-full text-gray-400 hover:bg-gray-100"
                               >
                                 <ChevronRight className="h-4 w-4" />

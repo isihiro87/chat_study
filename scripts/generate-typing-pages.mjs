@@ -107,13 +107,31 @@ const GA = `<script async src="https://www.googletagmanager.com/gtag/js?id=G-5QP
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
 if(!/^(localhost|127\\.0\\.0\\.1|\\[::1\\])$/.test(location.hostname)){gtag('js',new Date());gtag('config','G-5QPYB27572');}</script>`;
 
+// Link each theme to the matching question bank, in textbook order.
+const highlights = {
+  edo: ['江戸時代のキーワード','参勤交代や鎖国のしくみ、享保・寛政・天保の改革を進めた人物、元禄文化と化政文化の違い'],
+  'asuka-nara-heian': ['飛鳥時代・奈良時代・平安時代のキーワード','飛鳥時代の聖徳太子と大化の改新、奈良時代の律令政治、平安時代の摂関政治と国風文化'],
+  'jomon-yayoi-kofun': ['縄文時代・弥生時代・古墳時代のキーワード','縄文時代の貝塚、弥生時代の稲作と高床倉庫、古墳時代の前方後円墳や埴輪'],
+  kamakura: ['鎌倉時代のキーワード','源頼朝と鎌倉幕府、守護と地頭の役割、御恩と奉公、鎌倉仏教の宗派と開祖'],
+};
+function keywordGuide(page, sections, parts, index) {
+  if (!highlights[page.slug]) return '';
+  const order = [...new Set(sections.flatMap(([,rows])=>rows.map(row=>index.get(row))))];
+  const links = order.map(n => {
+    const {title,from,to} = parts[n-1];
+    const terms = SUBJECTS[page.id].q.slice(from,to).map(row=>row[2]||row[1]);
+    return `<li><a href="/practice/qa/history/${page.slug}/#part-${n}">${esc(title)}の一問一答（${terms.length}問）</a><span>${esc(terms.slice(0,4).join('・'))}</span></li>`;
+  });
+  return `<details class="keyword-guide"><summary>${highlights[page.slug][0]}と一問一答</summary><ul>${links.join('')}</ul></details>\n`;
+}
+
 function render(page) {
   const secs = sectionsOf(page);
   const count = secs.reduce((n, [, q]) => n + q.length, 0);
   const url = `${BASE}${page.slug}/`;
   const people = page.slug === 'jinbutsu';
   const title = people ? '中学歴史の人物一覧｜読み方・主な業績と歴史人物タイピング' : `${page.h}の用語一覧｜中学歴史タイピング 全${count}問`;
-  const desc = people ? `中学歴史の人物を古代から現代まで時代順に掲載。何をした人か、名前の読み方とローマ字を確認し、答えを隠して全${count}問を復習できます。` : `中学歴史「${page.h}」のタイピング練習、全${count}問。${secs.slice(0,3).map(([name])=>name).join("・")}の用語を、読み方とローマ字つきで確認。スマホで予習でき、PCでは無料でタイピング練習ができます。`;
+  const desc = highlights[page.slug] ? `中学歴史「${page.h}」の重要用語一覧。${highlights[page.slug][1]}を読み方つきで確認。全${count}問のタイピングとテーマ別の一問一答で復習できます。` : people ? `中学歴史の人物を古代から現代まで時代順に掲載。何をした人か、名前の読み方とローマ字を確認し、答えを隠して全${count}問を復習できます。` : `中学歴史「${page.h}」のタイピング練習、全${count}問。${secs.slice(0,3).map(([name])=>name).join("・")}の用語を、読み方とローマ字つきで確認。スマホで予習でき、PCでは無料でタイピング練習ができます。`;
   const jsonLd = {
     '@context': 'https://schema.org', '@type': 'BreadcrumbList',
     itemListElement: [
@@ -168,7 +186,7 @@ ${GA}
   <span>出てくる用語をここで学習しよう！</span>
 </div>
 <p id="unitIntro">${esc(page.intro)}</p>${people ? '\n<p class="other-units"><a href="/practice/qa/history/jinbutsu/">歴史人物の一問一答</a>　<a href="/practice/terms/history/">時代別の重要用語一覧</a></p>' : ''}
-<div class="answer-tools">
+${keywordGuide(page, secs, parts, index)}<div class="answer-tools">
   <button id="toggleAnswers" type="button" class="btn" aria-controls="termList" aria-pressed="false">答えをかくす</button>
   <span class="mask-hint">問題を押すと答えが出ます</span>
 </div>

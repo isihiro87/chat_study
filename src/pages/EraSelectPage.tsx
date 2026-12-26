@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ChevronRight, Check, Clock, Shuffle } from 'lucide-react';
 import { Header } from '../components/common/Header';
+import { NotFoundPage } from './NotFoundPage';
 import { SEOHead } from '../components/common/SEOHead';
 import { getSubject } from '../data/subjects';
 import { getErasBySubject, getTopicsByEra } from '../data/subjects/registry';
@@ -42,13 +43,7 @@ export function EraSelectPage() {
   const singleEra = filteredEras.length === 1 ? filteredEras[0] : null;
   const directTopics = singleEra ? getTopicsByEra(singleEra.id) : [];
 
-  if (!subject) {
-    return (
-      <div className="flex min-h-screen items-center justify-center">
-        <p className="text-gray-500">科目が見つかりません</p>
-      </div>
-    );
-  }
+  if (!subject) return <NotFoundPage />;
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -128,7 +123,7 @@ export function EraSelectPage() {
               return (
                 <Link
                   key={topic.id}
-                  to={`/subjects/${subjectId}/eras/${singleEra.id}/topics/${topic.id}`}
+                  to={`/subjects/${subjectId}/eras/${singleEra.id}/topics/${topic.id}/`}
                   className="flex items-center gap-3 rounded-xl bg-white p-4 shadow-sm transition-transform active:scale-98"
                 >
                   <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-2xl">
@@ -173,7 +168,7 @@ export function EraSelectPage() {
               return (
                 <Link
                   key={era.id}
-                  to={`/subjects/${subjectId}/eras/${era.id}`}
+                  to={`/subjects/${subjectId}/eras/${era.id}/`}
                   className="flex items-center gap-3 rounded-xl bg-white p-4 shadow-sm transition-transform active:scale-98"
                 >
                   <div className="flex h-12 w-12 items-center justify-center rounded-full bg-secondary/10 text-2xl">

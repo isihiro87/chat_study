@@ -2,6 +2,7 @@ import { plainLabel } from '../utils/ruby';
 import { Link, useParams } from 'react-router-dom';
 import { ChevronRight, Check, Clock } from 'lucide-react';
 import { Header } from '../components/common/Header';
+import { NotFoundPage } from './NotFoundPage';
 import { SEOHead } from '../components/common/SEOHead';
 import { getEra, getTopicsByEra } from '../data/subjects/registry';
 import { getSubject } from '../data/subjects';
@@ -18,13 +19,8 @@ export function TopicSelectPage() {
   const { getCompletionStatus, getTopicProgress, getEraProgress } =
     useStudyProgress();
 
-  if (!era || !subjectId) {
-    return (
-      <div className="flex min-h-screen items-center justify-center">
-        <p className="text-gray-500">ページが見つかりません</p>
-      </div>
-    );
-  }
+  if (!era || !subjectId || era.subjectId !== subjectId)
+    return <NotFoundPage />;
 
   const eraProgress = eraId ? getEraProgress(eraId) : null;
   const allCompleted =
@@ -82,7 +78,7 @@ export function TopicSelectPage() {
             return (
               <Link
                 key={topic.id}
-                to={`/subjects/${subjectId}/eras/${eraId}/topics/${topic.id}`}
+                to={`/subjects/${subjectId}/eras/${eraId}/topics/${topic.id}/`}
                 className="flex items-center gap-3 rounded-xl bg-white p-4 shadow-sm transition-transform active:scale-98"
               >
                 <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-2xl">

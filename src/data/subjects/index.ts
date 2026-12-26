@@ -19,14 +19,14 @@ export const subjects: Subject[] = [
     id: 'math',
     name: '数学',
     icon: 'calculator',
-    description: '代数を中心に学ぼう（準備中）',
+    description: '数と式・方程式・関数',
     isAvailable: true,
   },
   {
     id: 'science',
     name: '理科',
     icon: 'flask-conical',
-    description: '化学・生物・物理・地学（準備中）',
+    description: '化学・生物・物理・地学',
     isAvailable: true,
   },
   {

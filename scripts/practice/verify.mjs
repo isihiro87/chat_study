@@ -11,6 +11,12 @@ const titles = new Set();
 const descriptions = new Set();
 const links = new Set();
 let total = 0;
+const prompts = new Map();
+const normalize = (text) =>
+  text
+    .normalize('NFKC')
+    .toLowerCase()
+    .replace(/[\s.?!・「」、]/g, '');
 assert.ok(read('index.html').includes('href="/practice/"'));
 for (const path of paths) {
   const html = read('.' + path + 'index.html');
@@ -28,7 +34,9 @@ for (const path of paths) {
   for (const [, url] of html.matchAll(/(?:href|src)="(\/[^"]+)"/g))
     links.add(url);
   if (path.startsWith('/practice/terms/') && path !== '/practice/terms/') {
-    const rows = html.match(/<li>/g) || [];
+    const rows = [
+      ...html.matchAll(/<section id="unit-[^>]+>([\s\S]*?)<\/section>/g),
+    ].flatMap((m) => m[1].match(/<li>/g) || []);
     assert.ok(
       rows.length > 0 && html.includes('全' + rows.length + '件'),
       path
@@ -63,11 +71,53 @@ for (const path of paths) {
       assert.match(html, /name="pace" value="continuous" checked/, path);
       assert.match(html, /name="pace" value="each"/, path);
     }
-    for (const [, index, list, answer] of rows) {
+    if (rows.length && path.includes('/grammar/')) {
+      assert.match(html, /id="levels"/, path);
+      const levels = [1, 2, 3].map(
+        (level) => html.split('data-level="' + level + '"').length - 1
+      );
+      assert.equal(
+        levels.reduce((a, b) => a + b),
+        rows.length,
+        path
+      );
+      if (!path.endsWith('/all/'))
+        assert(
+          levels.every((n) => n >= 6 && n <= 8),
+          path
+        );
+    }
+    if (rows.length && /\/(souri|tenno)\//.test(path)) {
+      assert.doesNotMatch(html, /name="order"|id="counts"/, path);
+      const ids = [...html.matchAll(/data-reign="(\d+)"/g)].map((m) => +m[1]);
+      const spans = [...html.matchAll(/<option value="(\d+)-(\d+)"/g)].flatMap(
+        ([, a, b]) => ids.filter((n) => n >= +a && n <= +b)
+      );
+      assert.equal(ids.length, rows.length, path);
+      assert.deepEqual(spans, ids, path);
+    }
+    for (const [article, index, list, answer] of rows) {
       const options = [...list.matchAll(/<li>(.*?)<\/li>/gs)].map((m) => m[1]);
       assert.equal(options.length, 4, path);
       assert.equal(new Set(options).size, 4, path);
       assert.equal(options[index], answer, path);
+      if (!/\/(kokki|chizu|graph)\//.test(path)) {
+        const q = article.match(/<h2>(.*?)<\/h2>/s)[1];
+        const key = path.split('/')[3] + ':' + normalize(q);
+        if (!prompts.has(key))
+          prompts.set(key, { right: new Set(), wrong: new Set() });
+        const entry = prompts.get(key);
+        entry.right.add(normalize(answer));
+        options.forEach((v, i) => {
+          if (i !== Number(index)) entry.wrong.add(normalize(v));
+        });
+        if (answer === '黄河')
+          assert(!options.includes('長江') && q.includes('畑作'), path);
+        if (answer === '快慶')
+          assert(!options.includes('湛慶') && !options.includes('定覚'), path);
+        if (answer === 'ガンディー' && options.includes('ネルー'))
+          assert.match(q, /塩の行進|非暴力/, path);
+      }
       if (path.includes('/eitango/') && answer === 'has')
         assert.deepEqual(
           options.sort(),
@@ -117,5 +167,10 @@ for (const target of links) {
     link
   );
 }
+for (const [key, { right, wrong }] of prompts) {
+  for (const a of right)
+    assert(!wrong.has(a), '別の正答が誤答に含まれています ' + key + ' ' + a);
+}
+console.log('Checked', prompts.size, 'text prompts for conflicting answers');
 assert.ok(total > 0);
 console.log(`Verified ${paths.length} practice pages and ${total} questions.`);

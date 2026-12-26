@@ -156,9 +156,11 @@ export function buildChoices({ topics, esc }) {
     for (const unit of units) {
       const path = home + unit.id + '/';
       const title =
-        slug === 'history' || slug === 'rika'
-          ? unit.name
-          : label + '・' + unit.name;
+        slug === 'grammar' && !unit.id.endsWith('/all')
+          ? unit.name.replace(/^(中[123]) /, '$1英語・')
+          : slug === 'history' || slug === 'rika'
+            ? unit.name
+            : label + '・' + unit.name;
       const size = unit.items.length;
       const questions = unit.items.map((it, i) => {
         const seat =
@@ -291,7 +293,7 @@ export function buildChoices({ topics, esc }) {
           ? '<p>ヒント　' + esc(it.note) + '</p>'
           : '';
         const pic = (pictures.get(it.id) || '') + clue;
-        return `<article data-item="${esc(it.id || it.ask)}"${it.part ? ` data-part="${it.part}"` : ''} data-index="${pos}"><h2>${esc(q)}</h2>${pic}<ol>${choices.map((v) => '<li>' + esc(v) + '</li>').join('')}</ol><details><summary>答え</summary><strong>${esc(answer)}</strong><span>${note}</span></details></article>`;
+        return `<article data-item="${esc(it.id || it.ask)}"${it.part ? ` data-part="${it.part}"` : ''}${slug === 'grammar' ? ` data-level="${it.level}"` : ''}${['tenno', 'souri'].includes(slug) ? ` data-reign="${Number(it.id.split('-').at(-1))}"` : ''} data-index="${pos}"><h2>${esc(q)}</h2>${pic}<ol>${choices.map((v) => '<li>' + esc(v) + '</li>').join('')}</ol><details><summary>答え</summary><strong>${esc(answer)}</strong><span>${note}</span></details></article>`;
       });
       const desc =
         title +

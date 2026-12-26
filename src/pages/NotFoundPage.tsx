@@ -1,6 +1,20 @@
+import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 
 export function NotFoundPage() {
+  useEffect(() => {
+    const robots = document.createElement('meta');
+    robots.name = 'robots';
+    robots.content = 'noindex';
+    document.head.appendChild(robots);
+    const previousTitle = document.title;
+    document.title = 'ページが見つかりません | チャットでスタディ';
+    return () => {
+      robots.remove();
+      document.title = previousTitle;
+    };
+  }, []);
+
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-[#FAF9F7] px-4">
       <span className="mb-4 text-6xl">🔍</span>

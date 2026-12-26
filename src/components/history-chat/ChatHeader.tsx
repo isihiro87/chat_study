@@ -1,5 +1,8 @@
 import { ArrowLeft, Clock, Home } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
+import { allTopics, getEra } from '../../data/subjects/registry';
+import { getSubject } from '../../data/subjects';
+import { plainLabel } from '../../utils/ruby';
 
 interface ChatHeaderProps {
   icon: string;
@@ -9,8 +12,18 @@ interface ChatHeaderProps {
   estimatedMinutes: number; // 推定読了時間（分）
 }
 
-export function ChatHeader({ icon, title, subtitle, progress, estimatedMinutes }: ChatHeaderProps) {
+export function ChatHeader({
+  icon,
+  title,
+  subtitle,
+  progress,
+  estimatedMinutes,
+}: ChatHeaderProps) {
   const navigate = useNavigate();
+  const { chatId } = useParams();
+  const topic = allTopics.find((t) => t.chatId === chatId);
+  const era = topic && getEra(topic.eraId);
+  const subject = era && getSubject(era.subjectId);
 
   return (
     <header className="flex-shrink-0">
@@ -39,13 +52,13 @@ export function ChatHeader({ icon, title, subtitle, progress, estimatedMinutes }
                 className="text-base font-bold text-white"
                 style={{ fontFamily: "'Zen Maru Gothic', sans-serif" }}
               >
-                {title}
+                {plainLabel(title)}
               </h1>
               <p
                 className="text-xs text-white/70"
                 style={{ fontFamily: "'Noto Sans JP', sans-serif" }}
               >
-                {subtitle}
+                {plainLabel(subtitle)}
               </p>
             </div>
           </div>
@@ -54,13 +67,17 @@ export function ChatHeader({ icon, title, subtitle, progress, estimatedMinutes }
           <div className="flex items-center gap-2">
             {estimatedMinutes > 0 && (
               <span className="flex items-center gap-1 rounded-full bg-white/15 px-2.5 py-1 text-xs font-medium text-white/90">
-                <Clock className="h-3 w-3" />
-                約{estimatedMinutes}分
+                <Clock className="h-3 w-3" />約{estimatedMinutes}分
               </span>
             )}
-            <span className="rounded-full bg-white/20 px-3 py-1 text-xs font-medium text-white">
-              中学歴史
-            </span>
+            {subject && (
+              <Link
+                className="whitespace-nowrap rounded-full bg-white/15 px-2 py-1 text-xs font-medium text-white"
+                to={`/subjects/${subject.id}/`}
+              >
+                中学{subject.name}
+              </Link>
+            )}
             <button
               onClick={() => navigate('/')}
               className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 transition-colors hover:bg-white/20 active:bg-white/30"
@@ -72,6 +89,19 @@ export function ChatHeader({ icon, title, subtitle, progress, estimatedMinutes }
         </div>
       </div>
 
+      {subject && era && topic && (
+        <nav
+          className="flex justify-between gap-2 bg-white px-4 py-2 text-xs font-bold text-amber-900"
+          aria-label="関連教材"
+        >
+          <a href="/practice/chats/">‹ チャット解説一覧</a>
+          <Link
+            to={`/subjects/${subject.id}/eras/${era.id}/topics/${topic.id}/`}
+          >
+            この単元を復習する ›
+          </Link>
+        </nav>
+      )}
       {/* プログレスバー + 進捗テキスト */}
       <div className="relative">
         <div className="h-1 w-full bg-gray-200">

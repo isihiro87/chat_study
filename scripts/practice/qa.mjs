@@ -32,6 +32,48 @@ const visuals = {
 };
 const icon = (id, size = 72) =>
   `<img src="${art}${visuals[id][0]}.webp" alt="" width="${size}" height="${size}">`;
+const introductions = {
+  'chizu/nihon': [
+    '都道府県クイズ',
+    '日本地図で47都道府県の位置を当てよう',
+    '日本地図の赤い部分はどこ？ 北海道・東北から九州・沖縄まで地方別に挑戦。全国47都道府県からランダムに10問ずつ練習できます。',
+    'all',
+    '全国から出題',
+  ],
+  kokki: [
+    '国旗クイズ',
+    '世界197か国の国旗から国名を当てよう',
+    '世界197か国の国旗を見て国名を選ぶ4択クイズ。地域別、似ている国旗、よく出る国のほか、世界ミックスは10問・30問・50問・全問から選べます。',
+    'all',
+    '世界ミックスで挑戦',
+  ],
+  kenchou: [
+    '県庁所在地クイズ',
+    '全国47都道府県の一問一答',
+    '47都道府県の県庁所在地を4択で確認。地方別の練習に加え、香川県と高松市のように県名と市名が違う範囲だけでも復習できます。',
+    'diff',
+    '県名と違う18問に挑戦',
+  ],
+  'chizu/sekai': [
+    '世界地図クイズ',
+    '地図の位置から国名を当てよう',
+    '世界地図で色のついた国を選ぶ地理の一問一答。地域を選んで、国の形や周りの国との位置関係を手がかりに練習できます。',
+  ],
+  shuto: [
+    '世界の首都クイズ',
+    '国名から首都を選ぶ一問一答',
+    '日本の首都は東京。世界の国名から首都を選ぶ無料の4択クイズです。はじめの10か国や地域別の問題で覚え、国旗つきの一覧で復習できます。',
+    'first',
+    'はじめの10か国に挑戦',
+  ],
+  genso: [
+    '元素記号クイズ',
+    '元素名から記号を選ぶ一問一答',
+    '中学理科の基本20元素、原子番号1〜20、全118元素から選べる4択クイズ。元素記号の覚え方と一覧を確認し、間違えた記号だけ解き直せます。',
+    'first',
+    '原子番号1〜20に挑戦',
+  ],
+};
 const home = ['一問一答', root];
 const tile = (path, name, count, extra = '') =>
   `<a class="lesson" href="${path}">${extra}<strong>${escape(name)}</strong><small>${count}</small></a>`;
@@ -189,7 +231,15 @@ export function buildQA({
         path,
       ],
     ];
-    const groupTitle = label + 'の一問一答';
+    const [
+      groupTitle = label + 'の一問一答',
+      tagline,
+      description,
+      shortcut,
+      linkLabel,
+    ] = introductions[slug] || [];
+    if (shortcut && !units.some((u) => u.id === shortcut))
+      throw Error('Invalid quiz link: ' + slug);
     const grades = ['chu1', 'chu2', 'chu3'].filter((k) =>
       units.some((u) => u.grade === k)
     );
@@ -215,27 +265,38 @@ export function buildQA({
       .join('');
     publish(
       path,
-      groupTitle + '｜単元別4択クイズ',
-      groupTitle +
-        'を' +
-        units.length +
-        'の範囲から選んで練習。' +
-        units
-          .slice(0, 3)
-          .map((u) => u.name)
-          .join('、') +
-        'などを収録。',
+      groupTitle + '｜' + (tagline || '単元別4択クイズ'),
+      description ||
+        groupTitle +
+          'を' +
+          units.length +
+          'の範囲から選んで練習。' +
+          units
+            .slice(0, 3)
+            .map((u) => u.name)
+            .join('、') +
+          'などを収録。',
       trail,
       heading(
         groupTitle,
-        grades.length ? '学年を選ぼう' : '練習する範囲を選ぼう'
+        tagline
+          ? escape(tagline) +
+              (shortcut
+                ? `<br><a href="${path}${shortcut}/">${escape(linkLabel)} ›</a>`
+                : '')
+          : grades.length
+            ? '学年を選ぼう'
+            : '練習する範囲を選ぼう'
       ) +
         (grades.length
           ? '<div class="grades">' +
             gradeMenu +
             '</div>' +
             list(units.filter((u) => !grades.includes(u.grade)))
-          : sections(units))
+          : sections(units)) +
+        (slug === 'genso'
+          ? '<a class="archive" href="/practice/terms/genso/#remember">元素記号の覚え方を見る ›</a>'
+          : '')
     );
     for (const g of grades) {
       const set = units.filter((u) => u.grade === g);
@@ -274,17 +335,50 @@ export function buildQA({
       const explain = related.length
         ? `<details class="explore"><summary>この範囲をチャットで学ぶ</summary>${related.map((t) => `<a href="/chat/${chatId(t)}/">${escape(t.title)}　›</a>`).join('')}</details>`
         : '';
+      const siblings = units.filter((u) => (u.grade || '') === (grade || ''));
+      const position = siblings.indexOf(unit);
+      const neighbors = [siblings[position - 1], siblings[position + 1]]
+        .filter(Boolean)
+        .map(
+          (other) =>
+            `<a class="archive lookup-link" href="${other.path}">${escape(other.name)}の一問一答 ›</a>`
+        )
+        .join('');
+      const worksheet =
+        slug === 'grammar'
+          ? topics.find(
+              (t) =>
+                t.subject === 'english' &&
+                t.slug === 'eng-' + unit.id.split('/').at(-1)
+            )
+          : null;
+      const succession = ['tenno', 'souri'].includes(slug);
+      const spans = [];
+      if (succession) {
+        for (let from = 1; from <= questions.length; from += 10) {
+          const to = Math.min(from + 9, questions.length);
+          spans.push(
+            `<option value="${from}-${to}">第${from}〜${to}代</option>`
+          );
+        }
+        if (unit.id === 'reverse') spans.reverse();
+      }
       const body = `<div class="quiz-heading">${icon(slug, 42)}<h1>${escape(title)}の一問一答</h1></div>${picker}
     <section id="setup" hidden>
       <div class="greeting"><img src="/typing/art/noa-guide.webp" width="86" height="88" alt=""><span>4つの中から答えを選ぼう！</span></div>
+      ${
+        succession
+          ? `<label class="range">出題範囲<select id="reigns">${spans.join('')}<option value="">全範囲（第1〜${questions.length}代）</option></select></label>`
+          : `${slug === 'grammar' ? '<fieldset id="levels"><legend>難易度（複数選択可）</legend><div>' + ['低い', 'ふつう', '高い'].map((name, i) => '<label><input type="checkbox" name="level" value="' + (i + 1) + '" ' + (i < 2 ? 'checked' : '') + '><span>' + name + '</span></label>').join('') + '</div><button type="button" id="allLevels">すべて選択</button></fieldset>' : ''}
       <fieldset><legend>問題数</legend><div id="counts"></div></fieldset>
-      <fieldset><legend>出題順</legend><div><label><input type="radio" name="order" value="sequence" ${['tenno', 'souri'].includes(slug) ? 'checked' : ''}><span>順番どおり</span></label><label><input type="radio" name="order" value="random" ${['tenno', 'souri'].includes(slug) ? '' : 'checked'}><span>ランダム</span></label></div></fieldset>
+      <fieldset><legend>出題順</legend><div><label><input type="radio" name="order" value="sequence" ><span>順番どおり</span></label><label><input type="radio" name="order" value="random" checked><span>ランダム</span></label></div></fieldset>`
+      }
       <fieldset class="pace"><legend>解き方</legend><div><label><input type="radio" name="pace" value="continuous" checked><span>続けて問題を解く</span></label><label><input type="radio" name="pace" value="each"><span>一問ずつ答えを確認する</span></label></div></fieldset>
       <button class="primary" id="begin">スタート　▶</button><button class="secondary" id="resume" hidden></button>
     </section>
     <div id="stage" hidden></div>
     <div class="below"><a href="${back}">‹ 単元を選ぶ</a><button id="restart" hidden>設定に戻る</button><a href="${typing}">タイピングで練習</a></div>
-    <details id="bank"><summary>問題と答えの一覧（全${questions.length}問）</summary>${questions.join('\n')}</details>${explain}`;
+    <details id="bank"><summary>問題と答えの一覧（全${questions.length}問）</summary>${questions.join('\n')}</details>${explain}${neighbors}${worksheet ? `<a class="archive lookup-link" href="${url(worksheet)}">${escape(worksheet.title)}の練習問題・無料プリント ›</a>` : ''}`;
       publish(
         unit.path,
         title +

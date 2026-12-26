@@ -210,7 +210,35 @@ const prompts = {
     'エンドウの未熟なさやの色で顕性なのは？',
   ],
 };
+// An answer can be correct for the original wording even if it differs from the key.
+const historyQuestions = new Map([
+  [
+    '中国文明が発生した代表的な川は？',
+    '古代中国の北部で、アワなどの畑作が発達した川は？',
+  ],
+  [
+    '黄河とともに中国文明が発生した川は？',
+    '古代中国の南部で、稲作が発達した川は？',
+  ],
+  [
+    'イギリスから独立を目指したインドの指導者は？',
+    '「塩の行進」を率いたインド独立運動の指導者は？',
+  ],
+  [
+    '運慶とともに金剛力士像を制作した仏師は？',
+    '運慶らと東大寺南大門の金剛力士像を作った仏師は？',
+  ],
+  [
+    '三国干渉を主導した国は？',
+    '三国干渉を主導し、のちに旅順・大連を租借した国は？',
+  ],
+  [
+    'メソポタミアで発明された、月の満ち欠けを基準にした暦は？',
+    '古代メソポタミアで月の満ち欠けをもとにした暦は？',
+  ],
+]);
 export function questionFor(item, slug) {
+  if (slug === 'history') return historyQuestions.get(item.ask) || item.ask;
   if (slug === 'eitango')
     return (
       {
@@ -265,6 +293,13 @@ export function distractors(it, slug, pool) {
   }
   const geo = geography(it, slug, pool);
   if (geo) return geo;
+  if (slug === 'history' && a === '快慶') return ['定朝', '行基', '雪舟'];
+  if (slug === 'history' && a === '黄河')
+    return ['ナイル川', 'インダス川', 'ユーフラテス川'];
+  if (slug === 'history' && a === '太陰暦')
+    return ['太陽暦', 'グレゴリオ暦', 'ユリウス暦'];
+  if (slug === 'history' && a === '日独伊三国同盟')
+    return ['三国協商', '日英同盟', '日独伊防共協定'];
   if (slug === 'history' && a === '臣民') return ['市民', '人民', '公民'];
   if (slug === 'grammar' || slug === 'eitango') {
     let choices;

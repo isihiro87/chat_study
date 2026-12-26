@@ -1043,7 +1043,26 @@ progress::-webkit-progress-value {
   text-align: left;
   overflow-wrap: anywhere;
 }
-.review h3 {
+.review summary {
+  cursor: pointer;
+  font-weight: 800;
+  font-size: 17px;
+  color: #20416a;
+  padding: 8px 0;
+}
+#allLevels {
+  color: #1661b9;
+  margin-top: 6px;
+  background: none;
+  border: none;
+  font-weight: bold;
+  padding: 6px;
+}
+#setup .range {
+  margin: 14px auto;
+  justify-content: center;
+}
+.review[open] summary {
   margin: 0 0 6px;
 }
 .review label {
@@ -1131,4 +1150,12 @@ progress::-webkit-progress-value {
 
 #stage:not([hidden]) ~ .lookup-link {
   display: none;
+}
+
+.caption p a {
+  display: inline-block;
+  color: #155fa8;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding: 5px 0;
 }

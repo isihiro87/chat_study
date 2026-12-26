@@ -1,5 +1,10 @@
 import fs from 'node:fs';
 
+const remember = `<aside id="remember"><h2>元素記号の覚え方</h2>
+<p>まずは原子番号1〜20を、周期表の行に合わせて区切ろう。最後の2つは第4周期の始まりです。</p>
+<ol><li>1〜2　H・He</li><li>3〜10　Li・Be・B・C・N・O・F・Ne</li><li>11〜18　Na・Mg・Al・Si・P・S・Cl・Ar</li><li>19〜20　K・Ca</li></ol>
+<p>記号の1文字目は大文字、2文字目は小文字です。炭素の C とカルシウムの Ca、窒素の N とナトリウムの Na をペアで書いてみよう。</p>
+<a href="/practice/qa/genso/first/">原子番号1〜20のクイズで確認 ›</a>　<a href="/typing/genso/">タイピングで練習 ›</a></aside>`;
 const root = '/practice/terms/';
 const trail = [
   ['/', 'ホーム'],
@@ -87,9 +92,11 @@ export function buildTerms({ choices, page, esc, names }) {
               : '';
     page(
       path,
-      title + '｜' + subtitle,
+      title +
+        '｜' +
+        (slug === 'genso' ? '元素記号の覚え方と原子番号1〜118' : subtitle),
       description,
-      `<div class="reference"><h1>${esc(title)}</h1><p>${esc(subtitle)}（全${total}件）</p>${related}
+      `<div class="reference"><h1>${esc(title)}</h1><p>${esc(subtitle)}（全${total}件）</p>${related}${slug === 'genso' ? remember : ''}
        <div id="lookup"><label hidden>一覧を絞り込む<input type="search" placeholder="キーワードを入力"></label><output aria-live="polite"></output></div>
        ${units.length > 1 ? `<nav aria-label="単元の目次">${toc.join('')}</nav>` : ''}
        ${rows}<a href="${root}">ほかの用語一覧を見る ›</a></div>`,

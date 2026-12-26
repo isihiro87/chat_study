@@ -126,3 +126,24 @@
     font-size: 14pt;
   }
 }
+
+#remember {
+  scroll-margin-top: 88px;
+  margin-top: 18px;
+  padding: 16px;
+  background: white;
+  border-radius: 14px;
+}
+#remember li {
+  padding: 3px;
+  border: none;
+}
+#remember a {
+  display: inline-block;
+  margin-top: 12px;
+}
+@media print {
+  #remember {
+    display: none;
+  }
+}

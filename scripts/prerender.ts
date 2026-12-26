@@ -5,29 +5,24 @@ import { plainLabel } from '../src/utils/ruby.js';
  *
  * 使用方法: npx tsx scripts/prerender.ts
  */
-import { readFileSync, writeFileSync, mkdirSync } from 'fs';
+import {
+  readFileSync,
+  writeFileSync,
+  mkdirSync,
+  existsSync,
+  unlinkSync,
+} from 'fs';
 import { resolve, dirname } from 'path';
 
 import { subjects } from '../src/data/subjects/index.js';
 import {
-  eras as historyEras,
-  allTopics as historyTopics,
-} from '../src/data/subjects/history/eras/index.js';
-import {
-  eras as englishEras,
-  allTopics as englishTopics,
-} from '../src/data/subjects/english/grades/index.js';
-import {
-  eras as mathEras,
-  allTopics as mathTopics,
-} from '../src/data/subjects/math/units/index.js';
-
+  eraMetas,
+  topicMetas,
+  chatLoaders,
+  contentLoaders,
+} from '../src/data/generated/topic-registry.generated.js';
 import type { Era, Topic, Subject } from '../src/data/types.js';
 import type { HistoryChat } from '../src/data/history-chat/types.js';
-import { getAllHistoryChats } from '../src/data/history-chat/index.js';
-import { getAllEnglishChats } from '../src/data/english-chat/index.js';
-import { getAllMathChats } from '../src/data/math-chat/index.js';
-
 const BASE_URL = 'https://www.chatstudy.jp';
 
 /** 本番の転送先（末尾スラッシュ付き）にそろえた正式URL。src/utils/seo.ts と同じ規則 */
@@ -47,28 +42,33 @@ interface SubjectData {
   topics: Topic[];
 }
 
-const subjectDataMap: Record<string, SubjectData> = {
-  history: {
-    subject: subjects.find((s) => s.id === 'history')!,
-    eras: historyEras,
-    topics: historyTopics,
-  },
-  english: {
-    subject: subjects.find((s) => s.id === 'english')!,
-    eras: englishEras,
-    topics: englishTopics,
-  },
-  math: {
-    subject: subjects.find((s) => s.id === 'math')!,
-    eras: mathEras,
-    topics: mathTopics,
-  },
-};
+const subjectDataMap: Record<string, SubjectData> = {};
+for (const subject of subjects.filter((s) => s.isAvailable)) {
+  const eras = eraMetas
+    .filter((e) => e.subjectId === subject.id)
+    .sort((a, b) => a.order - b.order);
+  const topics: Topic[] = [];
+  for (const era of eras) {
+    const metas = topicMetas
+      .filter((t) => t.eraId === era.id)
+      .sort((a, b) => a.order - b.order);
+    topics.push(
+      ...(await Promise.all(
+        metas.map(async (meta) => ({
+          ...meta,
+          content: await contentLoaders[meta.id](),
+        }))
+      ))
+    );
+  }
+  subjectDataMap[subject.id] = { subject, eras, topics };
+}
 
 // --- HTMLエスケープ ---
 
 function esc(text: string): string {
   return plainLabel(text)
+    .replace(/\*\*([^*]+)\*\*/g, '$1')
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
@@ -135,6 +135,7 @@ function buildTopPage(): PageData {
       <ul>${subjectLinks}</ul>
       <h2><a href="/practice/">中学生の練習問題・無料プリント</a></h2>
       <p><a href="/practice/history/">中学歴史の一問一答</a>・<a href="/practice/geography/">中学地理の練習問題</a>・<a href="/practice/math/">数学</a>・<a href="/practice/science/">理科</a>・<a href="/practice/english/">英語</a></p>
+      <p><a href="/practice/qa/">教科別の一問一答クイズ</a>・<a href="/practice/terms/">重要用語・英単語の一覧</a>・<a href="/practice/lab/">学習ツール</a></p>
       <h2><a href="/practice/chats/">チャット解説一覧</a></h2><a href="/for-parents/">保護者の方へ</a>・<a href="/premium/">プレミアムコース</a><h2>ゲームで覚える</h2>
       <ul><li><a href="/flashcards/">社会・理科・英語の暗記カード</a></li><li><a href="/game/">中学生の勉強ゲーム・4択クイズ</a></li><li><a href="/typing/top/">地理・歴史・英語・理科のタイピングゲーム</a></li></ul>
     `,
@@ -196,6 +197,7 @@ function buildEraPage(subjectId: string, era: Era): PageData {
     contentHtml: `
       <h1>${esc(era.name)}</h1>
       <p>${esc(era.subtitle)} （${esc(era.period)}）</p>
+      <p><a href="/practice/${subjectId}/">中学${esc(subject.name)}の練習問題</a></p>
       <h2>トピック一覧</h2>
       <ul>${topicLinks}</ul>
     `,
@@ -207,6 +209,15 @@ function buildTopicPage(subjectId: string, era: Era, topic: Topic): PageData {
   if (!data) throw new Error(`Unknown subject: ${subjectId}`);
   const { subject } = data;
 
+  const neighbors = data.topics.filter((t) => t.eraId === era.id);
+  const position = neighbors.indexOf(topic);
+  const adjacent = [neighbors[position - 1], neighbors[position + 1]]
+    .filter(Boolean)
+    .map(
+      (t) =>
+        `<a href="/subjects/${subject.id}/eras/${era.id}/topics/${t.id}/">${esc(t.name)}</a>`
+    )
+    .join('・');
   // 説明セクションからテキストを抽出
   const explanationHtml = topic.content.explanation.sections
     .map((section) => {
@@ -251,20 +262,28 @@ function buildTopicPage(subjectId: string, era: Era, topic: Topic): PageData {
     contentHtml: `
       <h1>${esc(topic.name)}</h1>
       <p>${esc(topic.subtitle)}</p>
+      <p>${topic.content.chatId ? `<a href="/chat/${topic.content.chatId}/">${esc(topic.name)}をチャットで読む</a>・` : ''}<a href="/practice/${subjectId}/">中学${esc(subject.name)}の練習問題</a></p>
       <article>
         <h2>解説</h2>
         ${explanationHtml}
       </article>
       ${flashcardHtml}
       ${quizHtml}
+      ${adjacent ? `<nav aria-label="同じ範囲の単元">${adjacent}</nav>` : ''}
     `,
   };
 }
 
 function buildChatPage(chat: HistoryChat): PageData {
+  const topic = topicMetas.find((t) => t.chatId === chat.id);
+  const era = eraMetas.find((e) => e.id === topic?.eraId);
+  if (!topic || !era) throw Error('Missing topic for ' + chat.id);
+  const subject = subjectDataMap[era.subjectId].subject;
+  const topicPath =
+    '/subjects/' + subject.id + '/eras/' + era.id + '/topics/' + topic.id + '/';
   // チャットからテキストコンテンツを抽出
   const textParts: string[] = [];
-  for (const item of chat.content.slice(0, 20)) {
+  for (const item of chat.content) {
     if (item.type === 'narrator') {
       // ルビ注釈(rt/rp)の中身を除去してからHTMLタグを除去（SEO用テキスト抽出）
       textParts.push(
@@ -286,7 +305,7 @@ function buildChatPage(chat: HistoryChat): PageData {
   }
 
   const contentText = textParts
-    .slice(0, 10)
+    .slice(0, 16)
     .map((t) => `<p>${esc(plainLabel(t).substring(0, 200))}</p>`)
     .join('\n');
 
@@ -296,11 +315,13 @@ function buildChatPage(chat: HistoryChat): PageData {
     description: `${chat.title}（${chat.subtitle}）をチャット形式で楽しく学べます。`,
     breadcrumbs: [
       { name: 'ホーム', path: '/' },
+      { name: 'チャット解説一覧', path: '/practice/chats/' },
       { name: chat.title, path: `/chat/${chat.id}` },
     ],
     contentHtml: `
       <h1>${esc(chat.title)}</h1>
       <p>${esc(chat.subtitle)}</p>
+      <p><a href="/subjects/${subject.id}/">中学${esc(subject.name)}</a>・<a href="${topicPath}">${esc(topic.name)}の確認クイズ</a></p>
       <article>
         ${contentText}
       </article>
@@ -316,7 +337,14 @@ function applyTemplate(template: string, page: PageData): string {
   const jsonLd = buildBreadcrumbJsonLd(page.breadcrumbs);
 
   // React の初回描画まで、本文とページ間のリンクを通常の HTML で表示する。
-  const initialContent = `<main style="max-width:640px;margin:0 auto;padding:16px;line-height:1.8;overflow-wrap:anywhere">${page.contentHtml}</main>`;
+  const trail = page.breadcrumbs
+    .slice(0, -1)
+    .map(
+      ({ name, path }) =>
+        `<a href="${path === '/' ? '/' : path + '/'}">${esc(name)}</a>`
+    )
+    .join(' › ');
+  const initialContent = `<main style="max-width:640px;margin:0 auto;padding:16px;line-height:1.8;overflow-wrap:anywhere">${trail ? `<nav aria-label="パンくず">${trail}</nav>` : ''}${page.contentHtml}</main>`;
 
   let html = template;
 
@@ -364,7 +392,7 @@ function applyTemplate(template: string, page: PageData): string {
   // JSON-LD を挿入（</head> の前）
   html = html.replace(
     '</head>',
-    `<script id="seo-jsonld" type="application/ld+json">${jsonLd}</script>\n</head>`
+    `<script id="seo-jsonld" type="application/ld+json">${jsonLd.replaceAll('<', '\\u003c')}</script>\n</head>`
   );
 
   html = html.replace(
@@ -377,7 +405,7 @@ function applyTemplate(template: string, page: PageData): string {
 
 // --- メイン処理 ---
 
-function collectAllPages(): PageData[] {
+async function collectAllPages(): Promise<PageData[]> {
   const pages: PageData[] = [];
 
   // トップページ
@@ -396,20 +424,6 @@ function collectAllPages(): PageData[] {
       '選んだ時間に毎日1問を公式LINEへお届けするプレミアムコースのご案内です。無料の教材も引き続きご利用いただけます。',
       '/for-parents/',
       '保護者の方へ',
-    ],
-    [
-      '/subjects/science',
-      '理科 - 中学理科',
-      '中学理科の生物・化学・物理・地学を学年別に学べます。重要な用語を覚えて、確認問題で理解を確かめましょう。',
-      '/practice/science/',
-      '理科の一問一答と練習問題',
-    ],
-    [
-      '/subjects/geography',
-      '地理 - 中学地理',
-      '中学地理で学ぶ世界の地域や日本の各地方を学び、地形や気候、産業の特色を復習しましょう。',
-      '/practice/geography/',
-      '地理の一問一答と練習問題',
     ],
   ];
   for (const [path, title, description, href, label] of guides) {
@@ -453,13 +467,9 @@ function collectAllPages(): PageData[] {
   }
 
   // チャットページ
-  const allChats = [
-    ...getAllHistoryChats(),
-    ...getAllEnglishChats(),
-    ...getAllMathChats(),
-  ];
-  for (const chat of allChats) {
-    pages.push(buildChatPage(chat));
+  for (const [chatId, load] of Object.entries(chatLoaders)) {
+    const chat = await load();
+    pages.push(buildChatPage({ ...chat, id: chatId }));
   }
 
   return pages;
@@ -483,8 +493,13 @@ function writePageFile(page: PageData, template: string): void {
 }
 
 // 実行
+// Local Search Console exports can be stored beside the public assets.
+for (const name of ['SEO改善案.md', 'サーチコンソールランキング.md']) {
+  const copy = resolve(DIST_DIR, name);
+  if (existsSync(copy)) unlinkSync(copy);
+}
 const template = readFileSync(resolve(DIST_DIR, 'index.html'), 'utf-8');
-const pages = collectAllPages();
+const pages = await collectAllPages();
 
 for (const page of pages) {
   writePageFile(page, template);

@@ -10,17 +10,29 @@ const { plainLabel } = await tsImport(
   '../../src/utils/ruby.ts',
   import.meta.url
 );
-const chatIds = new Set();
+const { eraMetas, topicMetas, chatLoaders } = await tsImport(
+  '../../src/data/generated/topic-registry.generated.ts',
+  import.meta.url
+);
+const chatIds = new Set(Object.keys(chatLoaders));
 const bySubject = {};
-for (const subject of ['history', 'english', 'math']) {
-  const mod = await tsImport(
-    '../../src/data/' + subject + '-chat/index.ts',
-    import.meta.url
-  );
-  const getChats =
-    mod['getAll' + subject[0].toUpperCase() + subject.slice(1) + 'Chats'];
-  bySubject[subject] = getChats();
-  for (const chat of bySubject[subject]) chatIds.add(chat.id);
+const byTopic = new Map();
+for (const era of eraMetas) {
+  const list = (bySubject[era.subjectId] ??= []);
+  for (const t of topicMetas
+    .filter((t) => t.eraId === era.id)
+    .sort((a, b) => a.order - b.order)) {
+    const path =
+      '/subjects/' +
+      era.subjectId +
+      '/eras/' +
+      era.id +
+      '/topics/' +
+      t.id +
+      '/';
+    byTopic.set(t.id, { path, chatId: t.chatId });
+    if (chatIds.has(t.chatId)) list.push({ id: t.chatId, title: t.name, path });
+  }
 }
 
 import topics from './data.mjs';
@@ -226,8 +238,8 @@ function lesson(t) {
 }
 page(
   '/practice/chats/',
-  '中学生のチャット解説一覧｜歴史・英語・数学',
-  '歴史の出来事や英文法、計算の手順を会話形式で学べます。教科ごとに単元を選んで、つまずいたところから復習できます。',
+  '中学生のチャット解説一覧｜歴史・地理・理科・英語・数学',
+  '歴史と地理、理科の実験、英文法、数学の解き方を会話形式で学べます。教科ごとに単元を選んで、つまずいたところから復習できます。',
   '<h1>チャット解説一覧</h1><p>先生と生徒の会話を読みながら、考え方を確認しよう。</p><div class="actions">' +
     Object.keys(bySubject)
       .map((s) => '<a href="#' + s + '">' + names[s] + '</a>')
@@ -258,10 +270,11 @@ page(
       .join('')
 );
 const choices = buildChoices({ topics, esc });
-const chatId = (t) =>
+const topicId = (t) =>
   t.slug === '12-industrial-revolution'
     ? 'japan-industrial-revolution'
     : t.slug.replace(/^\d+-/, '');
+const chatId = (t) => byTopic.get(topicId(t))?.chatId ?? topicId(t);
 const references = buildTerms({ choices, page, esc, names });
 buildQA({ topics, url, choices, paths, eras, chatIds, chatId, references });
 const quizPaths = new Map(
@@ -336,6 +349,8 @@ fs.writeFileSync(
   )
 );
 const titles = {
+  'sci2-weather-observation': '天気と気象観測の問題｜天気記号・乾湿計・圧力',
+  'math-g1-inverse': '反比例のグラフと式の練習問題・無料プリント',
   '16-ww2-outbreak': '第二次世界大戦の一問一答・練習問題',
   'math-g3-factoring-formulas': '因数分解の練習問題と解き方・自動出題ドリル',
   'sci1-solution-properties':
@@ -410,6 +425,7 @@ for (const s of subjects) {
     s
   );
   for (const [index, t] of list.entries()) {
+    const topicLink = byTopic.get(topicId(t))?.path;
     const id = chatId(t);
     const chat = chatIds.has(id)
       ? '<a href="/chat/' + id + '/">チャット解説</a>'
@@ -450,7 +466,7 @@ for (const s of subjects) {
  ${t.qs.map(renderQuestion).join('')}
  <div id="step" hidden><button id="prev">前の問題</button><span></span><button id="next">次の問題</button></div><div id="done" hidden></div>
  ${t.cards.length ? `<section id="cards"><h2>${esc(t.title)}の一問一答</h2><div class="actions"><button id="shuffleCards">順番を混ぜる</button><button id="hideCards">答えをすべて表示</button><a href="/practice/qa/">他の単元へ</a></div>${t.cards.map(([q, a]) => `<details><summary>${q}</summary><strong>${a}</strong></details>`).join('')}</section>` : ''}
- <section class="related"><div class="tool-links">${reference ? `<a href="${reference.href}">${esc(reference.title)}　›</a>` : ''}${choiceLink ? `<a href="${choiceLink}">一問一答で復習　›</a>` : ''}<a href="/game/${s}/#${t.slug}">この単元で4択クイズ　›</a>${t.deck?.length ? `<a href="/flashcards/${s}/#${t.slug}">暗記カードで復習　›</a>` : ''}<a href="/practice/test/?unit=${url(t)}">この範囲で確認テストを作る　›</a><a href="/practice/plan/">1週間の計画表　›</a></div><h2>続けて解く</h2><div class="rows">${related.map(card).join('')}</div><p><a href="${hub(s)}">${names[s]}の単元一覧へ →</a></p></section></article>`,
+ <section class="related"><div class="tool-links">${topicLink ? `<a href="${topicLink}">${esc(name)}の解説と確認クイズ　›</a>` : ''}${reference ? `<a href="${reference.href}">${esc(reference.title)}　›</a>` : ''}${choiceLink ? `<a href="${choiceLink}">一問一答で復習　›</a>` : ''}<a href="/game/${s}/#${t.slug}">この単元で4択クイズ　›</a>${t.deck?.length ? `<a href="/flashcards/${s}/#${t.slug}">暗記カードで復習　›</a>` : ''}<a href="/practice/test/?unit=${url(t)}">この範囲で確認テストを作る　›</a><a href="/practice/plan/">1週間の計画表　›</a></div><h2>続けて解く</h2><div class="rows">${related.map(card).join('')}</div><p><a href="${hub(s)}">${names[s]}の単元一覧へ →</a></p></section></article>`,
       s,
       t
     );

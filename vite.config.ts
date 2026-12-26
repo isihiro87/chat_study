@@ -5,6 +5,19 @@ import { VitePWA } from 'vite-plugin-pwa';
 import { visualizer } from 'rollup-plugin-visualizer';
 
 export default defineConfig({
+  build: {
+    rollupOptions: {
+      output: {
+        // Keep the app shell available offline. Fetch individual lessons when opened.
+        chunkFileNames: (chunk) =>
+          /\/src\/data\/(subjects\/|generated\/line-study-)/.test(
+            chunk.facadeModuleId?.replaceAll('\\', '/') || ''
+          )
+            ? 'assets/lessons/[name]-[hash].js'
+            : 'assets/[name]-[hash].js',
+      },
+    },
+  },
   plugins: [
     tailwindcss(),
     react(),
@@ -15,7 +28,14 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,ico,svg,webp,woff,woff2}'],
         // /typing（タイプでスタディ）と /mubista はSWで先読み保存しない。保存すると公開しても
         // 一度来た人には古いページが出続ける（2026-12-22 に /typing で数日前の版が出ていた）
-        globIgnores: ['**/node_modules/**/*', 'typing/**', 'mubista/**'],
+        globIgnores: [
+          '**/node_modules/**/*',
+          'typing/**',
+          'mubista/**',
+          'assets/lessons/**',
+          'images/**',
+          'graphs/**',
+        ],
         // 静的同梱した /typing（外部タイピングアプリ）と、/mubista（Firebase Hosting へ
         // プロキシする外部の授業動画アプリ「ムビスタ」）はSWのSPAフォールバックで奪わない
         navigateFallbackDenylist: [
@@ -25,6 +45,24 @@ export default defineConfig({
         ],
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024, // 3MB
         runtimeCaching: [
+          {
+            urlPattern: ({ url, sameOrigin }) =>
+              sameOrigin && url.pathname.startsWith('/assets/lessons/'),
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'lessons-v1',
+              expiration: { maxEntries: 160, maxAgeSeconds: 30 * 86400 },
+            },
+          },
+          {
+            urlPattern: ({ url, sameOrigin }) =>
+              sameOrigin && /^\/(images|graphs)\//.test(url.pathname),
+            handler: 'StaleWhileRevalidate',
+            options: {
+              cacheName: 'lesson-media-v1',
+              expiration: { maxEntries: 150, maxAgeSeconds: 30 * 86400 },
+            },
+          },
           {
             urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
             handler: 'CacheFirst',
@@ -58,11 +96,12 @@ export default defineConfig({
         ],
       },
     }),
-    visualizer({
-      filename: 'dist/stats.html',
-      open: false,
-      gzipSize: true,
-    }),
+    process.env.ANALYZE === '1' &&
+      visualizer({
+        filename: 'tmp/stats.html',
+        open: false,
+        gzipSize: true,
+      }),
   ],
   resolve: {
     alias: {
