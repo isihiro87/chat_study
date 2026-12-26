@@ -791,6 +791,7 @@ function beginPlay(retest, originalDeck){
     hiddenClear:0, clearedItems:[], keyMisses:{}, cur:null, deckPos:0});
   S.review.clear();
   S.session=new TypingSession();
+  S.metrics=window.itemStats?.typing();
   $('studyActions').hidden=true;
   if(S.flow===GAME_KEY) initTravel();
   if(originalDeck && S.flow!==GAME_KEY){
@@ -855,6 +856,7 @@ function nextQuestion(){
   S.hide=d.hide;
   const [ask, ans, term] = d.item;
   const units=compileAnswer(ans, S.subject.mode);
+  S.metrics?.begin(qKey(d.item),ask,term||ans,d.hide);
   S.cur={ ask, ans, term:term||ans, units, idx:0, buf:'', revealed: d.hide?0:units.length, missed:false, missRun:0 };
   clearTimeout(missTimer); $('romanLine').classList.remove('bad'); $('stage').classList.remove('shake');
   $('ask').textContent=ask;
@@ -869,10 +871,11 @@ function nextQuestion(){
 // それよりゆとりを持たせ、ふつうの中学生が思い出して打ち切れる長さにしている。最低8秒、0.5秒きざみ
 // 年表ゲームだけは、最後の正しい打鍵から3秒（急いで進むゲームなので）。
 // かくしているとき、3回続けてまちがえても答えを出す。
-function revealAnswer(){
+function revealAnswer(reason='manual'){
   if(!S.running || !S.hide || !S.cur || S.cur.revealed || $('pauseDialog').open) return;
   clearRevealTimer();
   $('revealBar').style.width='0';
+  S.metrics?.reveal(typeof reason==='string'?reason:'manual');
   S.cur.revealed=S.cur.units.length;
   renderGuide();
 }
@@ -884,7 +887,7 @@ function armRevealTimer(remaining){
   const total=(S.flow===GAME_KEY ? TRAVEL_REVEAL_SEC : revealSecOf(S.cur.units))*1000;
   const ms=remaining ?? total;
   S.revealAt=performance.now()+ms;
-  S.revealTimeout=setTimeout(revealAnswer, ms);
+  S.revealTimeout=setTimeout(()=>revealAnswer('timeout'), ms);
   // 残り時間のバー（のこりから0まで、一定の速さで減る）
   const bar=$('revealBar');
   bar.style.transition='none'; bar.style.width=(ms/total*100)+'%'; void bar.offsetWidth;
@@ -990,13 +993,15 @@ function handleChar(ch){
   }
   else if(r.type==='carry'){ c.idx++; c.buf=''; handleChar(ch); }
   else {
+    S.metrics?.miss(c.idx,c.units[c.idx]?.disp);
     S.wrong++; c.missed=true; S.combo=0;
     if(expected && /[a-z-]/.test(expected)) S.keyMisses[expected]=(S.keyMisses[expected]||0)+1;
     SFX.miss(); updateStats(); shake(); flashMiss();
-    if(++c.missRun>=REVEAL_MISSES) revealAnswer();
+    if(++c.missRun>=REVEAL_MISSES) revealAnswer('misses');
   }
 }
 function onClear(){
+  S.metrics?.complete();
   const c=S.cur;
   clearRevealTimer();
   if(S.hide){   // 点数と記録は「かくして答える」ときだけ
@@ -1094,6 +1099,7 @@ function endGame(){
   const mode=game?GAME_KEY:outcome.mode;
   const bestKey=mode+'-'+(game?TRAVEL_SEC:n);
   const counted=!S.session.excluded;
+  S.metrics?.finish('history/'+cfg.subjectId,isWeak||!!S.original,!counted);
   const prevBest=getStats().byEra[cfg.subjectId]?.bests?.[bestKey]||0;
   $('bestBanner').style.display = (counted && !isWeak && !S.subject._mix && prevBest>0 && S.score>prevBest) ? '' : 'none';
   renderReview();
@@ -1196,12 +1202,14 @@ $('restartBtn').addEventListener('click', restartUnit);
 $('startBtn').addEventListener('click', ()=>beginPlay());
 function pauseStudy(){
   if(!S.running || !S.cur || S.flow===GAME_KEY || $('pauseDialog').open) return;
+  window.itemStats?.pause(true);
   S.pauseAt=performance.now();
   clearRevealTimer();
   $('pauseDialog').showModal();
 }
 function resumeStudy(){
   if(!$('pauseDialog').open) return;
+  window.itemStats?.pause(false);
   $('pauseDialog').close();
   $('homeBtn').blur();
   S.startAt+=performance.now()-S.pauseAt;

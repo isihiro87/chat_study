@@ -40,7 +40,18 @@ service cloud.firestore {
       return proof.at == request.time &&
         (!exists(/databases/$(database)/documents/creatorPrivate/proof) ||
           get(/databases/$(database)/documents/creatorPrivate/proof).data.at != proof.at) &&
-        hashing.sha256(proof.token).toHexString().lower() == '591977396fbdf30d483ab184756041537ade93f3c506020a3512f5c003541569';
+        proof.token == get(/databases/$(database)/documents/creatorPrivate/browser).data.token;
+    }
+    // First successful activation binds the one browser. Retries must use its same key.
+    match /creatorPrivate/browser {
+      function activation() {
+        let d = request.resource.data;
+        return d.keys().hasOnly(['code','token']) && d.code is string && d.code.size() == 64
+          && d.token is string && d.token.matches('[a-f0-9]{64}')
+          && hashing.sha256(d.code).toHexString().lower() == '591977396fbdf30d483ab184756041537ade93f3c506020a3512f5c003541569';
+      }
+      allow create: if activation();
+      allow update: if activation() && request.resource.data == resource.data;
     }
     match /creatorPrivate/proof {
       allow create, update: if request.resource.data.keys().hasOnly(['at','token'])
@@ -138,6 +149,14 @@ service cloud.firestore {
       allow read: if false;
       allow update, delete: if false;
       allow create: if isValidSession(request.resource.data);
+    }
+
+    // Quiz/typing attempts are write-only. Admin reporting validates each row.
+    match /itemStats/{doc} {
+      allow create: if request.resource.data.keys().hasOnly(['unit','date','review','items'])
+        && request.resource.data.unit is string && request.resource.data.unit.size() <= 160
+        && request.resource.data.date is timestamp && request.resource.data.review is bool
+        && request.resource.data.items is string && request.resource.data.items.size() <= 32000;
     }
 
     // ---- それ以外は全面拒否 ----

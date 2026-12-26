@@ -59,41 +59,13 @@ const onlineReady =
   (RC.provider==='supabase' && !!RC.supabaseUrl && !!RC.supabaseKey) ||
   (RC.provider==='firebase' && !!RC.firebaseProjectId && !!RC.firebaseApiKey);
 
-/* ---------- App Check（不正書き込み・コスト悪用の抑止） ----------
-   ranking-config.js の recaptchaSiteKey と appId を設定すると有効化。
-   未設定なら完全に無効＝従来どおり書き込めます。
-   Firestore で App Check を「適用（Enforce）」する前に、このコードを本番反映し、
-   App Check の指標が緑（成功）になったのを確認してから適用してください。 */
-let _acReady=false;
-function _loadScript(src){ return new Promise((res,rej)=>{ const s=document.createElement('script'); s.src=src; s.async=true; s.onload=res; s.onerror=rej; document.head.appendChild(s); }); }
-const appCheckInit = (async ()=>{
-  try{
-    if(RC.provider!=='firebase' || !RC.recaptchaSiteKey || !RC.appId || !RC.firebaseApiKey) return;
-    await _loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js');
-    await _loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check-compat.js');
-    if(!window.firebase) return;
-    firebase.initializeApp({ apiKey:RC.firebaseApiKey, projectId:RC.firebaseProjectId, appId:RC.appId });
-    firebase.appCheck().activate(RC.recaptchaSiteKey, true);   // true=トークン自動更新
-    _acReady=true;
-  }catch(e){ /* 読み込み失敗時は素通り（適用OFFなら従来どおり動く） */ }
-})();
-// Firestore REST 各呼び出しに付ける App Check ヘッダ（無効時は空オブジェクト）
-async function appCheckHeader(){
-  try{
-    await appCheckInit;
-    if(!_acReady || !window.firebase || !firebase.appCheck) return {};
-    const t=await firebase.appCheck().getToken(false);
-    return (t && t.token) ? {'X-Firebase-AppCheck': t.token} : {};
-  }catch(e){ return {}; }
-}
+function appCheckHeader(){return window.itemStats?.appCheckHeader() || Promise.resolve({});}
 
 const LS = {
   get(k,d){ try{ const v=localStorage.getItem(k); return v==null? d : JSON.parse(v); }catch(e){ return d; } },
   set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} },
 };
 const PROFILE_KEY='tq_profile_v1', STATS_KEY='tq_stats_v1', HIST_KEY='tq_history_v1', LBOARD_KEY='tq_localboard_v1', CFG_KEY='tq_cfg_v1', PID_KEY='tq_pid_v1', SETTINGS_OPEN_KEY='tq_settings_open_v1';
-// The creator token is separate from profile backups and never goes into a public row.
-const CREATOR_KEY='tq_creator_v1';
 const CREATOR_NAME='いっしー';
 const CREATOR_DIGEST='591977396fbdf30d483ab184756041537ade93f3c506020a3512f5c003541569';
 const CREATOR_BADGE='<span class="creator-mark">作成者</span>';
@@ -109,20 +81,72 @@ function isAdminName(name){
 function canRegisterName(name){
   return !isReservedName(name) || (name===CREATOR_NAME && isAdminUnlocked());
 }
+// One browser profile per origin. No credential in localStorage or transfer codes.
+function creatorStore() {
+  return new Promise((resolve,reject)=>{
+    const request=indexedDB.open('typing-creator',1);
+    request.onupgradeneeded=()=>request.result.createObjectStore('device');
+    request.onsuccess=()=>resolve(request.result);
+    request.onerror=()=>reject(request.error);
+  });
+}
+async function creatorKey(value){
+  const db=await creatorStore();
+  try{
+    return await new Promise((resolve,reject)=>{
+      const tx=db.transaction('device', value?'readwrite':'readonly');
+      const store=tx.objectStore('device');
+      const req=value?store.put(value,'owner'):store.get('owner');
+      tx.oncomplete=()=>resolve(req.result);
+      tx.onabort=()=>reject(tx.error);
+    });
+  }finally{db.close();}
+}
+async function browserCredential(key){
+  const bytes=await crypto.subtle.sign('HMAC',key,new TextEncoder().encode('typing-creator-v2:'+location.origin));
+  return Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('');
+}
+async function registerCreator(){
+  const code=prompt('このブラウザを登録するため、作成者専用コードを入力してください。')?.trim();
+  if(!code)return;
+  const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(code));
+  if(Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('')!==CREATOR_DIGEST){
+    alert('作成者コードが違います。');return;
+  }
+  const current=await creatorKey();
+  const key=current?.key||await crypto.subtle.generateKey({name:'HMAC',hash:'SHA-256',length:256},false,['sign']);
+  // Persist before claiming, so a dropped response can be retried with the same key.
+  await creatorKey({key,active:false});
+  if(!localGame){
+    if(!onlineReady || RC.provider!=='firebase')throw Error('Firebase unavailable');
+    const token=await browserCredential(key);
+    const r=await fetch(fbBase()+'/creatorPrivate/browser?key='+RC.firebaseApiKey,{
+      method:'PATCH',headers:{'Content-Type':'application/json',...await appCheckHeader()},
+      body:JSON.stringify({fields:{code:{stringValue:code},token:{stringValue:token}}})
+    });
+    if(!r.ok){alert('登録できませんでした。登録済みのブラウザか通信状況を確認してください。');return;}
+  }
+  LS.set('tq_creator_enrolled_v2',true);
+  await creatorKey({key,active:true});
+  creatorReady=true;
+  setProfile(CREATOR_NAME);
+  location.reload();
+}
 window.addEventListener('hashchange',()=>{if(location.hash==='#creator')location.reload();});
+const creatorActivation=location.hash==='#creator';
 const creatorInit=(async()=>{
-  const activate=location.hash==='#creator';
+  const activate=creatorActivation;
   if(activate) history.replaceState(null,'',location.pathname+location.search);
-  const supplied=activate && prompt('作成者専用コードを入力してください。')?.trim();
-  const token=supplied || LS.get(CREATOR_KEY,'');
-  if(!token) return;
-  const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token));
-  const hex=Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('');
-  if(hex!==CREATOR_DIGEST){if(supplied)alert('作成者コードが違います。');return;}
-  if(supplied) LS.set(CREATOR_KEY,token);
-  creatorReady=LS.get(CREATOR_KEY,'')===token;
-  if(supplied && creatorReady){setProfile(CREATOR_NAME);location.reload();}
-})().catch(()=>{});
+  try{localStorage.removeItem('tq_creator_v1');}catch{}
+  if(!activate&&!LS.get('tq_creator_enrolled_v2',false))return;
+  const stored=await creatorKey();
+  if(stored?.active && stored.key){
+    creatorReady=true;
+    if(activate){setProfile(CREATOR_NAME);location.reload();}
+    return;
+  }
+  if(activate) await registerCreator();
+})().catch(()=>{if(creatorActivation) alert('ブラウザの登録に失敗しました。');});
 
 // Only the private proof receives the token. Rules require the same atomic write
 // and server timestamp for any creator profile or ranking change.
@@ -131,7 +155,7 @@ async function writeCreatorDocument(path,fields){
   if(!creatorReady)throw Error('作成者の認証が必要です。');
   const base=fbBase().split('/v1/')[1]+'/';
   const writes=[
-    {update:{name:base+'creatorPrivate/proof',fields:{token:{stringValue:LS.get(CREATOR_KEY,'')}}},
+    {update:{name:base+'creatorPrivate/proof',fields:{token:{stringValue:await browserCredential((await creatorKey()).key)}}},
       updateTransforms:[{fieldPath:'at',setToServerValue:'REQUEST_TIME'}]},
     {update:{name:base+path,fields}}
   ];

@@ -308,11 +308,11 @@ ${['kokki', 'shuto'].includes(nav) ? '    <img class="ask-flag" id="askFlag" alt
 </div>
 <script type="application/json" id="drillData">${json(data)}</script>
 <script src="/typing/ranking-config.js"></script>
-<script src="/typing/ranking.js?v=13"></script>
+<script src="/typing/item-stats.js"></script><script src="/typing/ranking.js?v=14"></script>
 <script src="/typing/device.js"></script>
 <script src="/typing/romaji.js"></script>
 <script src="/typing/review-timing.js?v=1"></script>
-<script src="/typing/drill.js?v=57"></script>
+<script src="/typing/drill.js?v=58"></script>
 <script defer src="/typing/recommend.js?v=1"></script>
 </body>
 </html>

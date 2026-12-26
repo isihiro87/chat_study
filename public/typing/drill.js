@@ -853,7 +853,7 @@
     const session = new TypingSession();
     const list = indices || pick(pool, Math.min(prefs.count, pool.length));
     Object.assign(S, {
-      running: true, hide, k: 0, list, original, session, pending: [], committed: false,
+      running: true, hide, k: 0, list, original, session, metrics:window.itemStats?.typing(), pending: [], committed: false,
       keys: 0, miss: 0, t0: performance.now(), recalled: new Set(),
     });
     show('play');
@@ -897,6 +897,7 @@
     const it = current();
     S.units = raw ? R.compileRaw(it.ans) : R.compileKana(it.ans);
     if (EN && rules.case) for (const unit of S.units) unit.romans = [unit.disp];
+    S.metrics?.begin(it.id,it.ask,it.term||it.ans,S.hide);
     S.u = 0; S.buf = ''; S.revealed = !S.hide; S.lookedNow = false; S.missRun = 0;
     $('ask').textContent = it.ask;
     if (D.subject === 'graph') $('ask').prepend(graphCopy(it));
@@ -936,12 +937,13 @@
     void bar.offsetWidth;
     const sec = revealSecOf(S.units);
     bar.style.transition = `width ${sec}s linear`; bar.style.width = '0';
-    S.timer = setTimeout(reveal, sec * 1000);
+    S.timer = setTimeout(()=>reveal('timeout'), sec * 1000);
   }
 
-  function reveal() {
+  function reveal(reason='manual') {
     if (!S.running || S.revealed) return;
     clearTimeout(S.timer);
+    S.metrics?.reveal(reason);
     S.revealed = true; S.lookedNow = true;
     const it = current();
     $('term').textContent = it.term; $('term').hidden = it.term === it.ans;
@@ -966,8 +968,9 @@
       const nu = S.units[S.u + 1];
       if (nu && nu.romans.some((r) => r.startsWith(ch))) { advance(); handleChar(ch); return; }
     }
+    S.metrics?.miss(S.u,unit.disp);
     S.miss++;
-    if (++S.missRun >= REVEAL_MISSES) reveal();
+    if (++S.missRun >= REVEAL_MISSES) reveal('misses');
     const box = $('answerBox');
     box.classList.remove('ng'); void box.offsetWidth; box.classList.add('ng');
   }
@@ -982,6 +985,7 @@
   function advance() { S.units[S.u].done = S.buf; S.u++; S.buf = ''; }
 
   function complete() {
+    S.metrics?.complete();
     clearTimeout(S.timer);
     const it = current();
     render();
@@ -1134,6 +1138,7 @@
   });
 
   function finish() {
+    S.metrics?.finish([D.subject,D.grade,setId].filter(Boolean).join('/'),!!S.original,S.session.excluded);
     commitProgress();
     S.running = false;
     clearTimeout(S.timer);

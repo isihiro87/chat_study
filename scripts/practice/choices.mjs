@@ -288,7 +288,7 @@ export function buildChoices({ topics, esc }) {
           ? '<p>ヒント　' + esc(it.note) + '</p>'
           : '';
         const pic = (pictures.get(it.id) || '') + clue;
-        return `<article${it.part ? ` data-part="${it.part}"` : ''} data-index="${pos}"><h2>${esc(q)}</h2>${pic}<ol>${choices.map((v) => '<li>' + esc(v) + '</li>').join('')}</ol><details><summary>答え</summary><strong>${esc(answer)}</strong><span>${note}</span></details></article>`;
+        return `<article data-item="${esc(it.id || it.ask)}"${it.part ? ` data-part="${it.part}"` : ''} data-index="${pos}"><h2>${esc(q)}</h2>${pic}<ol>${choices.map((v) => '<li>' + esc(v) + '</li>').join('')}</ol><details><summary>答え</summary><strong>${esc(answer)}</strong><span>${note}</span></details></article>`;
       });
       const desc =
         title +

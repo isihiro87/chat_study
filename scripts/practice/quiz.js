@@ -24,6 +24,7 @@
     const detail = fragment.querySelector('details span').textContent;
     fragment.querySelectorAll('h2,ol,details').forEach((el) => el.remove());
     return {
+      id: article.dataset.item,
       question,
       answers,
       detail,
@@ -165,6 +166,30 @@
     session.ids.filter((i, j) => session.answers[j] !== rows[i].correct);
   function choose(index) {
     if (session.screen !== 'question' || advanceTimer !== undefined) return;
+    const item = rows[session.ids[session.answers.length]];
+    const metrics = window.itemStats;
+    if (metrics) {
+      const attempts = (session.attempts ??= []);
+      attempts.push({
+        id: item.id,
+        question: item.question,
+        term: item.answers[item.correct],
+        mode: 'quiz',
+        ms: metrics.tick(),
+        correct: index === item.correct,
+        wrong:
+          index !== item.correct && index !== -1 ? item.answers[index] : null,
+        reason: index === -1 ? 'unknown' : '',
+      });
+      if (session.answers.length + 1 === session.ids.length) {
+        metrics.save(
+          location.pathname.slice('/practice/qa/'.length, -1),
+          session.review,
+          attempts
+        );
+        delete session.attempts;
+      }
+    }
     session.answers.push(index);
     delete session.choiceOrder;
     session.screen = !session.continuous
@@ -262,6 +287,7 @@
           `<div class="prompt">${prompt}</div><div class="options">${session.choiceOrder.map((i, position) => `<button data-choice="${i}"><i>${'ABCD'[position]}</i>${esc(row.answers[i])}</button>`).join('')}</div><button class="unknown" data-choice="-1">わからない</button>`;
       }
     }
+    if (screen === 'question') window.itemStats?.start();
     stage.querySelector('h2').focus({ preventScroll: true });
     window.scrollTo(0, 0);
   }
