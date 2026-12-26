@@ -1855,6 +1855,25 @@ function decorateKnown(){
     box.id='knownTools'; box.className='known-tools';
     box.innerHTML='<label><input type="checkbox" id="onlyUnknown"> 覚えていないものだけ表示</label><span id="knownCount"></span><button type="button" class="known-reset" id="knownReset">リセット</button>';
     tools.appendChild(box);
+    box.style.flexWrap='wrap';
+    const printButton = document.createElement('button');
+    printButton.type = 'button';
+    printButton.id = 'printUnknown';
+    printButton.className = 'btn';
+    printButton.setAttribute('aria-haspopup', 'dialog');
+    printButton.style.cssText = 'display:block;margin:16px auto 0;max-width:100%;padding:11px 20px;background:#eaf3ff;color:#175ab4;border-color:#aacdfb';
+    $('termList').after(printButton);
+    printButton.onclick=async()=>{
+      const rows=[...guide.querySelectorAll('.terms li')].filter(row=>!row.classList.contains('known'));
+      if(!rows.length)return;
+      try{
+        const {preview}=await import('/typing/worksheet.js');
+        await preview(guide.querySelector('h1').textContent.trim(), rows);
+      }catch(error){
+        console.error(error);
+        alert('印刷プレビューを開けませんでした。通信環境を確認してから、もう一度お試しください。');
+      }
+    };
     $('onlyUnknown').addEventListener('change',()=>updateKnown());
     // 「リセット」: この一覧（単元・パート）の「覚えた」をぜんぶ外す
   {
@@ -1887,6 +1906,10 @@ function updateKnown(){
   if(!list || !$('knownCount')) return;
   list.classList.toggle('only-unknown',$('onlyUnknown').checked);
   const rows=[...list.querySelectorAll('li')];
+  const remaining=rows.filter(row=>!row.classList.contains('known')).length;
+  $('printUnknown').disabled=!remaining;
+  $('printUnknown').style.opacity=remaining?'1':'.5';
+  $('printUnknown').textContent=remaining?'未暗記の'+remaining+'件を印刷':'未暗記の項目はありません';
   $('knownCount').textContent='覚えた '+rows.filter(r=>r.classList.contains('known')).length+' / '+rows.length;
   syncAnswers();
 }

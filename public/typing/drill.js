@@ -656,7 +656,8 @@
   if (!D.ordered) document.querySelector('.list-tools')?.insertBefore(mix, toggle?.nextSibling || null);
   mix.addEventListener('click', () => {
     const list = $('termList');
-    const groups = [...list.querySelectorAll('tbody, .chip-group ul')].filter(g => g.offsetParent !== null);
+    // 国旗の tbody は display:contents なので、表示中の行で判定する。
+    const groups = [...list.querySelectorAll('tbody, .chip-group ul')].filter(g => [...g.children].some(row => row.offsetParent !== null));
     const rows = groups.flatMap(g => [...g.children]).filter(row => row.offsetParent !== null);
     if (rows.length < 2) return;
     if (!restoreList) {
@@ -732,6 +733,10 @@
     rows.forEach(addKnownButton);
     const shown = rows.filter((row) => !row.hidden && !row.closest('table').hidden);
     $('knownCount').textContent = '覚えた ' + shown.filter((row) => known()[row.dataset.id]).length + ' / ' + shown.length;
+    const remaining = shown.filter(row => !row.classList.contains('known')).length;
+    $('printUnknown').disabled = !remaining;
+    $('printUnknown').style.opacity = remaining ? '1' : '.5';
+    $('printUnknown').textContent = remaining ? '未暗記の' + remaining + '件を印刷' : '未暗記の項目はありません';
     const only = $('termList').classList.contains('only-unknown');
     for (const table of $('termList').querySelectorAll('table')) {
       table.classList.toggle('all-known', only && ![...table.tBodies[0].rows].some((row) => !row.hidden && !row.classList.contains('known')));
@@ -743,6 +748,25 @@
     box.className = 'known-tools';
     box.innerHTML = '<label><input type="checkbox" id="onlyUnknown"> 覚えていないものだけ表示</label><span id="knownCount"></span><button type="button" class="known-reset" id="knownReset">リセット</button>';
     document.querySelector('.list-tools').after(box);
+    box.style.flexWrap='wrap';
+    const printButton = document.createElement('button');
+    printButton.type = 'button';
+    printButton.id = 'printUnknown';
+    printButton.className = 'btn';
+    printButton.setAttribute('aria-haspopup', 'dialog');
+    printButton.style.cssText = 'display:block;margin:16px auto 0;max-width:100%;padding:11px 20px;background:#eaf3ff;color:#175ab4;border-color:#aacdfb';
+    $('termList').after(printButton);
+    printButton.onclick=async()=>{
+      const rows=knownRows().filter(row=>!row.hidden && !row.closest('table').hidden).filter(row=>!row.classList.contains('known'));
+      if(!rows.length)return;
+      try{
+        const {preview}=await import('/typing/worksheet.js');
+        await preview($('previewName').textContent.trim(), rows);
+      }catch(error){
+        console.error(error);
+        alert('印刷プレビューを開けませんでした。通信環境を確認してから、もう一度お試しください。');
+      }
+    };
     $('onlyUnknown').addEventListener('change', (e) => { $('termList').classList.toggle('only-unknown', e.target.checked); updateKnownCount(); });
     // 「リセット」: いま一覧に出ている範囲の「覚えた」をぜんぶ外す
   {

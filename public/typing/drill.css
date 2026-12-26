@@ -358,14 +358,16 @@ table.terms.flags,.terms.flags tbody{display:block}
 .terms.flags:not([hidden]){display:block}
 .terms.flags[hidden]{display:none}
 .terms.flags thead{display:none}
-.terms.flags tbody{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
+/* 地域ごとの表をまたいで、表示中の国旗を左上から詰める。 */
+#termList:has(> .terms.flags){display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
+#termList .terms.flags:not([hidden]),#termList .terms.flags tbody{display:contents}
 .terms.flags tr{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--panel2);border-radius:12px;padding:10px 6px}
 .terms.flags tr[hidden]{display:none}
 .terms.flags td,.terms.flags td:first-child,.terms.flags td.a{display:block;width:auto;padding:0;background:none;border-radius:0;text-align:center}
 .terms.flags td.a{font-size:13px;line-height:1.35;min-height:1.35em}
 .terms.flags img.flag{height:40px;width:auto;max-width:96px}
 .terms.flags td.a,.masked .terms.flags td.a{padding:0 6px;border-radius:6px}   /* かくす・見せるで幅が変わると長い国名の折り返しが変わり、カードの高さがずれる */
-@media(max-width:560px){.terms.flags tbody{grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px}.terms.flags img.flag{height:34px}}
+@media(max-width:560px){#termList:has(> .terms.flags){grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px}.terms.flags img.flag{height:34px}}
 /* 一覧の「覚えた」チェック */
 .known-tools{display:flex;align-items:center;gap:14px;margin:0 0 10px;font-size:13px;color:#536785;flex-wrap:wrap}
 .known-tools label{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--text);cursor:pointer}
