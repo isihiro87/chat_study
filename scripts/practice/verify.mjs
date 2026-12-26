@@ -31,6 +31,25 @@ for (const path of paths) {
     /data-index="(\d+)">.*?<div class="opts">(.*?)<\/div>/gs
   )) {
     assert.ok(Number(index) < opts.match(/<button>/g).length, path);
+    if (path.startsWith('/practice/qa/')) {
+      const values = [
+        ...opts.matchAll(/<button><b>.<\/b> (.*?)<\/button>/gs),
+      ].map((m) => m[1]);
+      assert.equal(values.length, 4, path);
+      assert.equal(new Set(values).size, 4, path);
+      assert.ok(
+        html.includes(
+          '<div class="opts">' +
+            opts +
+            '</div><details><summary>答え</summary><strong>' +
+            '①②③④'[index] +
+            ' ' +
+            values[index] +
+            '</strong>'
+        ),
+        path
+      );
+    }
     total++;
   }
 }

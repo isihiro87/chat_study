@@ -101,14 +101,26 @@ function initQuiz(custom = false) {
     const key = 'practice:v1:' + location.pathname;
     const record = custom ? null : read(key);
     const answers = qs.map((q, i) =>
-      record?.[i]?.question === q.querySelector('h3').textContent
+      record?.[i]?.question === q.querySelector('h3').textContent &&
+      (!record[i].options ||
+        record[i].options === q.querySelector('.opts').textContent)
         ? record[i].choice
         : null
     );
-    let active = qs.map((_, i) => i),
-      one = read('practice:one') ?? matchMedia('(max-width:680px)').matches,
+    const range = $('#qaRange');
+    const indices = qs.map((_, i) => i);
+    const scope = () =>
+      range?.value
+        ? indices.filter((i) => qs[i].dataset.part === range.value)
+        : indices;
+    if (range) range.value = location.hash.match(/^#part-(\d+)$/)?.[1] || '';
+    let active = scope(),
+      one =
+        read('practice:one') ??
+        (location.pathname.startsWith('/practice/qa/') ||
+          matchMedia('(max-width:680px)').matches),
       pos = 0;
-    const unanswered = answers.findIndex((a) => a == null);
+    const unanswered = active.findIndex((i) => answers[i] == null);
     if (unanswered >= 0) pos = unanswered;
     if (location.hash === '#retry') {
       const wrong = active.filter(
@@ -126,6 +138,7 @@ function initQuiz(custom = false) {
         key,
         qs.map((q, i) => ({
           question: q.querySelector('h3').textContent,
+          options: q.querySelector('.opts').textContent,
           choice: answers[i],
         }))
       );
@@ -189,7 +202,9 @@ function initQuiz(custom = false) {
         b.setAttribute('aria-pressed', j === choice);
       });
       q.querySelector('summary').textContent = !state
-        ? '答えと解説'
+        ? location.pathname.startsWith('/practice/qa/')
+          ? '答え'
+          : '答えと解説'
         : state === 'ok'
           ? '正解！'
           : '不正解　答えを確認しよう';
@@ -215,6 +230,28 @@ function initQuiz(custom = false) {
       if (one) pos = Math.max(0, first);
       show(true);
     };
+    if (range) {
+      const applyRange = () => {
+        active = scope();
+        pos = Math.max(
+          0,
+          active.findIndex((i) => answers[i] == null)
+        );
+        show();
+      };
+      range.onchange = () => {
+        history.replaceState(
+          null,
+          '',
+          location.pathname + (range.value ? '#part-' + range.value : '')
+        );
+        applyRange();
+      };
+      window.addEventListener('hashchange', () => {
+        range.value = location.hash.match(/^#part-(\d+)$/)?.[1] || '';
+        applyRange();
+      });
+    }
     $('#prev').onclick = () => {
       pos--;
       show(true);
@@ -238,13 +275,13 @@ function initQuiz(custom = false) {
     };
     $('#reset').onclick = () => {
       if (
-        answers.some((a) => a != null) &&
+        scope().some((i) => answers[i] != null) &&
         !confirm('この単元の解答を消して、最初から解きますか？')
       )
         return;
-      active = qs.map((_, i) => i);
+      active = scope();
       pos = 0;
-      answers.fill(null);
+      active.forEach((i) => (answers[i] = null));
       active.forEach((i) => render(i, false));
       persist();
       show(true);

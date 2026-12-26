@@ -84,6 +84,7 @@ vm.runInContext(
    this.romaji = s => compileKana(s).map(u => u.disp).join('');
    this.isPerson = isPersonQuestion;`, ctx);
 const SUBJECTS = ctx.window.HISTORY_SUBJECTS;
+vm.runInContext(between('const PART_MIN =', 'function buildPartSubject('), ctx);
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[m]);
 
@@ -115,12 +116,20 @@ function render(page) {
   const jsonLd = {
     '@context': 'https://schema.org', '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'タイプでスタディ', item: BASE },
-      { '@type': 'ListItem', position: 2, name: page.h, item: url },
+      { '@type': 'ListItem', position: 1, name: 'タイプでスタディ', item: BASE + 'top/' },
+      { '@type': 'ListItem', position: 2, name: '歴史タイピング', item: BASE },
+      { '@type': 'ListItem', position: 3, name: page.h, item: url },
     ],
   };
-  const list = secs.flatMap(([, qs]) => qs.map(([ask, yomi, term]) =>
-    `<li><button type="button" class="term-question" aria-expanded="true">${esc(ask)}</button><div class="term-answer"><b>${esc(term || yomi)}</b><span>${esc(yomi)}</span><span class="r">${esc(ctx.romaji(yomi))}</span></div></li>`)).join('\n');
+  const parts = ctx.eraParts(page.id);
+  const index = new Map();
+  for(const p of parts) {
+    for(const q of SUBJECTS[page.id].q.slice(p.from,p.to)) index.set(q,p.idx+1);
+  }
+  const list = secs.flatMap(([, qs]) => qs.map((row) => {
+    const [ask, yomi, term] = row;
+    const part = index.get(row);
+    return `<li${part ? ` data-qa-part="${part}"` : ''}><button type="button" class="term-question" aria-expanded="true">${esc(ask)}</button><div class="term-answer"><b>${esc(term || yomi)}</b><span>${esc(yomi)}</span><span class="r">${esc(ctx.romaji(yomi))}</span></div></li>`; })).join('\n');
 
   return { count, url, html: `<!DOCTYPE html>
 <!-- 自動生成: scripts/generate-typing-pages.mjs（直接編集しない） -->
@@ -128,7 +137,7 @@ function render(page) {
 <head>
 <meta charset="UTF-8">
 <base href="../">
-<meta name="robots" content="index,follow">
+<meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
@@ -151,7 +160,7 @@ ${GA}
 </head>
 <body>
 <div id="shell"></div>
-<main id="guide" data-unit="${page.id}">
+<main id="guide" data-unit="${page.id}" data-parts="${esc(JSON.stringify(parts.map(p=>p.title)))}">
 <header class="terms-head"><img src="art/book.webp" alt="" width="46" height="36"><h1 tabindex="-1">${esc(page.h)}の用語一覧</h1><span id="termCount">${count}問</span></header>
 <div class="preview-tip">
   <img src="art/noa-point.webp" alt="" width="76" height="96">
@@ -182,7 +191,7 @@ function otherUnits(page) {
     : `<li><a href="/typing/${p.slug}/">${esc(p.h)}</a></li>`).join('');
   return `<nav class="other-units" aria-label="ほかの時代の用語一覧"><span class="ou-label">ほかの時代：</span><ul>${items}</ul></nav>`;
 }
-const scripts = '<script src="device.js"></script><script src="shell.js?v=5"></script><script src="data-history.js"></script><script src="ranking-config.js"></script><script src="ranking.js?v=9"></script><script src="study.js?v=26"></script>';
+const scripts = '<script src="device.js"></script><script defer src="/typing/recommend.js?v=1"></script><script src="shell.js?v=5"></script><script src="data-history.js"></script><script src="ranking-config.js"></script><script src="ranking.js?v=9"></script><script src="study.js?v=27"></script>';
 const built = PAGES.map((page) => {
   const r = render(page);
   mkdirSync(resolve(TYPING, page.slug), { recursive: true });

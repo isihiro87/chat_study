@@ -5,7 +5,7 @@ const groups = [
     ['chizu/nihon/', '日本地図'], ['chizu/sekai/', '世界地図'], ['graph/', '地理グラフ'],
   ]],
   ['社会・歴史', [['', '歴史'], ['jinbutsu/', '歴史人物'], ['tenno/', '歴代天皇'], ['souri/', '歴代総理大臣']]],
-  ['英語', [['eitango/', '英単語']]],
+  ['英語', [['eitango/', '英単語'], ['grammar/', '英文法・例文']]],
   ['理科', [['rika/', '理科の一問一答'], ['genso/', '元素記号']]],
 ];
 
@@ -13,7 +13,7 @@ export function gameMenu(path) {
   const links = groups.map(([title, games]) => {
     const items = games.map(([slug, label]) => {
       const href = '/typing/' + slug;
-      const current = path === href || (slug === 'eitango/' && path.startsWith(href));
+      const current = path === href || (['eitango/', 'grammar/'].includes(slug) && path.startsWith(href));
       return `<a href="${href}"${current ? ' aria-current="page"' : ''}>${label}</a>`;
     });
     return `<section><strong>${title}</strong><div>${items.join('')}</div></section>`;

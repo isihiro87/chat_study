@@ -1,5 +1,6 @@
 import { buildActivities } from './activities.mjs';
 import { buildLab } from './lab/build.mjs';
+import { buildChoices } from './choices.mjs';
 import { buildQA } from './qa.mjs';
 import fs from 'node:fs';
 import { buildReview } from './review.mjs';
@@ -143,8 +144,8 @@ function page(path, title, desc, body, s, t, trail) {
   fs.writeFileSync(
     'dist' + path + 'index.html',
     `<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${esc(title)}｜チャットでスタディ</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${base + path}"><meta property="og:image" content="${image}"><meta property="og:site_name" content="チャットでスタディ"><meta property="og:type" content="website"><meta property="og:locale" content="ja_JP"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${image}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${base + path}"><link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/practice/style.css">${path.startsWith('/practice/lab/') ? '<link rel="stylesheet" href="/practice/lab/style.css"><script defer src="/practice/lab/tools.js"></script>' : trail ? '<link rel="stylesheet" href="/practice/activity.css"><script defer src="/practice/activity.js"></script>' : '<script defer src="/practice/app.js"></script>'}<script type="application/ld+json">${JSON.stringify(meta).replaceAll('<', '\\u003c')}</script></head>
-<body><header><div><a href="/" class="logo"><b>•••</b>チャットでスタディ</a><nav><a href="/practice/">練習問題</a>${trail ? '<a href="/flashcards/">暗記カード</a><a href="/game/">勉強ゲーム</a>' : s ? nav.replace('href="' + hub(s) + '"', 'aria-current="page" href="' + hub(s) + '"') : nav}</nav><a href="/typing/" class="type">⌨ タイピング</a></div></header>
+<title>${esc(title)}｜チャットでスタディ</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${base + path}"><meta property="og:image" content="${image}"><meta property="og:site_name" content="チャットでスタディ"><meta property="og:type" content="website"><meta property="og:locale" content="ja_JP"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${image}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${base + path}"><link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/practice/style.css">${path.startsWith('/practice/lab/') ? '<link rel="stylesheet" href="/practice/lab/style.css"><script defer src="/practice/lab/tools.js"></script>' : trail && !path.startsWith('/practice/qa/') ? '<link rel="stylesheet" href="/practice/activity.css"><script defer src="/practice/activity.js"></script>' : '<script defer src="/practice/app.js"></script>'}<script type="application/ld+json">${JSON.stringify(meta).replaceAll('<', '\\u003c')}</script></head>
+<body><header><div><a href="/" class="logo"><b>•••</b>チャットでスタディ</a><nav><a href="/practice/">練習問題</a>${trail ? '<a href="/flashcards/">暗記カード</a><a href="/game/">勉強ゲーム</a>' : s ? nav.replace('href="' + hub(s) + '"', 'aria-current="page" href="' + hub(s) + '"') : nav}</nav><a href="/typing/top/" class="type">⌨ タイピング</a></div></header>
 <main class="${s || ''}">${
       path !== root
         ? `<div class="crumb">${crumbs
@@ -255,7 +256,8 @@ page(
       )
       .join('')
 );
-buildQA({ page, topics, names, url, esc });
+const choices = buildChoices({ page, topics, names, esc });
+buildQA({ page, topics, names, url, esc, choices });
 const search = `<form role="search" action="/practice/"><input type="search" name="q" aria-label="単元を検索" placeholder="単元を検索　例：因数分解"><button>検索</button></form>`;
 const card = (t, compact = false) => {
   const img = materials[t.slug];
@@ -302,7 +304,7 @@ page(
   '中学生の無料練習問題・プリント｜数学・英語・理科・社会',
   `中学の数学・英語・理科・歴史・地理を全${topics.length}単元から検索。解説付きの問題をその場で採点し、間違えた問題を復習。問題と解答の印刷にも対応。`,
   `<div class="hero"><div><small>中学 1〜3 年　／　全 ${count(topics)} 問</small><h1>中学生の<span>練習問題</span></h1><p>その場で採点。解説付きで印刷も無料。</p>${search}</div><img src="/practice/hero.svg" width="430" height="270" alt=""></div>
-${results}<div id="recent" hidden></div><a class="qa-entry" href="/practice/qa/"><strong>中学社会・理科の一問一答</strong><span>重要語句を復習　→</span></a><div class="tool-links"><a href="/flashcards/">暗記カード　›<small>めくって覚えて、翌日に復習</small></a><a href="/game/">勉強ゲーム　›<small>4択クイズ・60秒チャレンジ</small></a></div><section><h2>教科から探す</h2><div class="tiles">${school}</div><div class="shortcuts">${[1, 2, 3].map((n) => `<a href="/practice/grade${n}/">中${n}の問題　›</a>`).join('')}</div></section>
+${results}<div id="recent" hidden></div><a class="qa-entry" href="/practice/qa/"><strong>地理・歴史・英語・理科の一問一答</strong><span>重要語句を復習　→</span></a><div class="tool-links"><a href="/flashcards/">暗記カード　›<small>めくって覚えて、翌日に復習</small></a><a href="/game/">勉強ゲーム　›<small>4択クイズ・60秒チャレンジ</small></a></div><section><h2>教科から探す</h2><div class="tiles">${school}</div><div class="shortcuts">${[1, 2, 3].map((n) => `<a href="/practice/grade${n}/">中${n}の問題　›</a>`).join('')}</div></section>
 <section><h2>定期テスト対策</h2><div class="tool-links"><a href="/practice/lab/">学習ツール・クイズ　›<small>計算、並べ替え、雨温図、グラフ作成</small></a><a href="/practice/chats/">チャットで復習　›<small>歴史・英語・数学の解説一覧</small></a><a href="/typing/">タイピングで暗記　›<small>パソコンで用語を練習</small></a><a href="/practice/test/">確認テストを作る　›<small>単元・難易度・問題数を選択</small></a><a href="/practice/plan/">1週間の学習計画表　›<small>予定を記入して印刷</small></a></div><div class="rows">${featured.map(card).join('')}<a class="row game" href="/typing/"><small>パソコンで挑戦</small><strong>歴史タイピング</strong><span>⌨　›</span></a></div><div class="methods"><a href="/practice/social/">社会の一問一答</a><a href="/practice/qa/#science">理科の一問一答</a><a href="/practice/math/math-g3-factoring-formulas/#drill">因数分解ドリル</a><a href="/practice/science/sci1-solution-properties/#calc">濃度計算機</a></div></section>`
 );
 fs.writeFileSync(

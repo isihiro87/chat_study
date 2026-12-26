@@ -22,8 +22,25 @@
   const store = load();
   store.s = store.s || {};
   store.p = store.p || {};
+  const sentences = !!data.sentences;
+  const counter = sentences ? '文' : '語';
+  const gradeKey = sentences ? 'lastGrammarGrade' : 'lastPlayedGrade';
+  const rules = store.englishRules ||= {};
+  const spaceKey = sentences ? 'grammarSpace' : 'space';
+  if (sentences) rules.grammarSpace ??= true;
+  function optionalChar(ch) {
+    return EN && ((ch === ' ' && !rules[spaceKey]) || (ch === ',' && !rules.comma) ||
+      (ch === '.' && !rules.period) || ch === '?' || ch === '!');
+  }
+  function syncEnglishRules() {
+    const enabled = [...document.querySelectorAll('[data-rule]')].filter(box=>box.checked);
+    const labels = enabled.map(box => box.parentNode.textContent);
+    $('inputSummary').textContent = labels.join('・') || '小文字でOK・空白や句読点は省略可';
+  }
   function initialCourse(courses) {
-    const last = courses.find(c => c.grade === store.lastPlayedGrade);
+    const linked = sentences && courses.find(c => '#' + c.grade === location.hash);
+    if (linked) return linked;
+    const last = courses.find(c => c.grade === store[gradeKey]);
     if (last) return last;
     // 以前は学年別ページと入口で別々に記録していた。
     let recent = courses[0], latest = 0;
@@ -49,12 +66,24 @@
   const needed = () => Math.max(0, Math.ceil(D.items.length * 0.75) - D.items.filter(it => isCleared(it.id)).length);
   let setId = null;
   if (EN) {
+    for (const box of document.querySelectorAll('[data-rule]')) {
+      const key = box.dataset.rule === 'space' ? spaceKey : box.dataset.rule;
+      box.checked = !!rules[key];
+      box.addEventListener('change', () => {
+        rules[key] = box.checked;
+        save();
+        syncEnglishRules();
+      });
+    }
+    syncEnglishRules();
     for (const tab of document.querySelectorAll('[data-grade]')) {
+      if (data.lessonId && sentences) tab.href = '/typing/grammar/#' + tab.dataset.grade;
       if (!data.courses) continue;
       tab.addEventListener('click', e => {
         if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
         e.preventDefault();
         D = data.courses.find(c => c.grade === tab.dataset.grade);
+        if (sentences) history.replaceState(null, '', '#' + D.grade);
         setId = null;
         renderSets();
       });
@@ -69,7 +98,7 @@
   function renderPreview() {
     const list = $('termList');
     const selected = setById(setId);
-    const index = D.sets.indexOf(selected);
+    const index = data.lessonId ? 0 : D.sets.indexOf(selected);
     // 学年別ページでは生成済みの表を利用。入口とまとめ復習では選択範囲から作る。
     const tables = list.querySelectorAll('table:not(.dynamic)');
     list.querySelector('.dynamic')?.remove();
@@ -136,17 +165,17 @@
         if (course) {
           const words = store.s[course.subject];
           const count = course.items.filter(it => words?.[it.id]?.c > 0 || store.s.eitango?.[it.id]?.c > 0).length;
-          tab.querySelector('small').textContent = count + ' / ' + course.items.length + '語';
+          tab.querySelector('small').textContent = count + ' / ' + course.items.length + counter;
         }
         if (tab.dataset.grade === D.grade) tab.setAttribute('aria-current', 'true');
         else tab.removeAttribute('aria-current');
       }
       const left = needed();
       const done = D.items.filter(it => isCleared(it.id)).length;
-      $('gradeProgress').textContent = D.label + ' ・ 見ずに打てた ' + done + ' / ' + D.items.length + '語';
+      $('gradeProgress').textContent = D.label + ' ・ 見ずに打てた ' + done + ' / ' + D.items.length + counter;
       const review = $('gradeReview');
       review.replaceChildren();
-      if (left) review.textContent = '🔒 あと' + left + '語で「' + D.label + 'ぜんぶ」に挑戦！（75％で解放）';
+      if (left) review.textContent = '🔒 あと' + left + counter + 'で「' + D.label + 'ぜんぶ」に挑戦！（75％で解放）';
       updateStartLabel();
     }
     if (science) {
@@ -174,8 +203,9 @@
       const review = EN && s.id === 'all';
       if (review && needed()) continue;
       const done = s.items.filter((i) => isCleared(D.items[i].id)).length;
-      const b = document.createElement('button');
-      b.type = 'button';
+      const b = document.createElement(s.path ? 'a' : 'button');
+      if (s.path) b.href = s.path;
+      else b.type = 'button';
       b.className = 'set' + (s.id === setId ? ' on' : '') + (done === s.items.length ? ' full' : '');
       b.setAttribute('aria-pressed', s.id === setId ? 'true' : 'false');
       b.innerHTML = `<span class="set-name"></span><span class="set-meta">${done}/${s.items.length}</span>`;
@@ -211,7 +241,7 @@
           if (done) b.querySelector('.set-meta').prepend('つづきから ・ ');
         }
       }
-      b.addEventListener('click', () => {
+      if (!s.path) b.addEventListener('click', () => {
         // もう選んである範囲をもう一度押したら、スタートボタンを押したのと同じ（スタート画面へ）
         if (setId === s.id && !window.typingStudyOnly) return prepare();
         setId = s.id;
@@ -544,18 +574,52 @@
     }
   }
 
+  // 単元の習得率は全例文で計算し、出題とプレビューだけを絞り込む。
+  const filters = [...document.querySelectorAll('#sentenceFilters [data-filter]')];
+  function matchingItems(set) {
+    if (!sentences) return set.items;
+    return set.items.filter(i => filters.some(box => box.checked && D.items[i].level === Number(box.value)));
+  }
+  function filterPreview() {
+    const ids = new Set(matchingItems(setById(setId)).map(i => D.items[i].id));
+    for (const row of knownRows()) row.hidden = !ids.has(row.dataset.id);
+    $('previewCount').textContent = ids.size + '文';
+    updateKnownCount();
+  }
+  if (sentences) {
+    const refresh = () => {
+      $('resetFilters').textContent = filters.every(box => box.checked) ? 'リセット' : 'すべて選択';
+      updateStartLabel();
+      filterPreview();
+    };
+    $('sentenceFilters').addEventListener('change', refresh);
+    $('resetFilters').addEventListener('click', () => {
+      const all = filters.every(box => box.checked);
+      for (const box of filters) box.checked = !all || box.defaultChecked;
+      refresh();
+    });
+  }
+
   function updateStartLabel() {
     const s = setById(setId);
-    const n = Math.min(prefs.count, s.items.length);
+    const pool = matchingItems(s);
+    const n = Math.min(prefs.count, pool.length);
     const lesson = EN && s.id !== 'all';
     $('prepareBtn').hidden = !setId || window.typingStudyOnly;
     if (!setId) return;
     $('chosenLesson').textContent = lesson ? D.label + ' ・ 単元' + (D.sets.indexOf(s) + 1) : EN ? '学年のまとめ' : TITLE;
-    if (science || D.subject === 'graph') $('countRow').hidden = s.items.length <= 10;
+    if (sentences || science || D.subject === 'graph') $('countRow').hidden = s.items.length <= 10;
     $('startSub').textContent = s.name + '・' + n + '問';
     $('readyLabel').textContent = window.typingStudyOnly ? '予習・復習' : lesson ? D.label + ' ・ 単元' + (D.sets.indexOf(s) + 1) : 'タイピング練習';
     $('readyName').textContent = s.name;
     $('readyFlow').textContent = n + '問';
+    if (sentences) {
+      $('countRow').hidden = pool.length <= 10;
+      $('startBtn').disabled = !n;
+      $('readyFlow').textContent = n
+        ? '該当 ' + pool.length + '文 ／ 出題 ' + n + '問'
+        : '該当する例文がありません。条件を変えてください。';
+    }
   }
 
   document.addEventListener('click', (e) => {
@@ -631,7 +695,7 @@
     $('termList').querySelectorAll('table:not(.dynamic)').forEach((t, ti) => {
       [...t.tBodies[0].rows].forEach((row, j) => {
         if (row.dataset.id) return;
-        const id = EN ? D.items[D.sets[ti]?.items[j]]?.id : byName.get(row.cells[0].textContent);
+        const id = EN ? D.items[(data.lessonId ? setById(data.lessonId) : D.sets[ti])?.items[j]]?.id : byName.get(row.cells[0].textContent);
         if (id) row.dataset.id = id;
         if (D.mode === 'symbol') row.dataset.atomicNumber = String(j + 1);
       });
@@ -721,11 +785,14 @@
       if (D.views) renderMapPreview(selected);
       updateKnownCount();
     }
-    $('previewName').textContent = selected.name + (EN ? 'の英単語一覧' : D.listSuffix || 'の' + TITLE);
+    $('previewName').textContent = selected.name + (sentences ? 'の例文一覧' : EN ? 'の英単語一覧' : D.listSuffix || 'の' + TITLE);
     if (toggle?.getAttribute('aria-pressed') === 'true') toggle.click();
-    $('previewCount').textContent = selected.items.length + '問';
+    if (sentences) filterPreview();
+    else $('previewCount').textContent = selected.items.length + '問';
     $('ready').hidden = false;
     document.body.dataset.screen = 'ready';
+    window.qaSet = data.lessonId ? '' : (data.courses ? D.grade + '/' : '') + selected.id;
+    window.updateQuizLink?.();
     window.scrollTo(0, 0);
     $(window.typingStudyOnly ? 'backToSets' : 'startBtn').focus({ preventScroll: true });
   }
@@ -735,6 +802,8 @@
     $('ready').hidden = true;
     for (const k in screens) screens[k].hidden = k !== name;
     document.body.dataset.screen = name;
+    window.qaSet = '';
+    window.updateQuizLink?.();
     window.scrollTo(0, 0);
   }
 
@@ -765,8 +834,10 @@
     if (window.typingStudyOnly || S.running || !setId) return;
     const s = setById(setId);
     if (reviewRemaining(s) || (EN && s.id === 'all' && needed())) return;
+    const pool = indices || matchingItems(s);
+    if (!pool.length) return;
     const session = new TypingSession();
-    const list = indices || pick(s.items, Math.min(prefs.count, s.items.length));
+    const list = indices || pick(pool, Math.min(prefs.count, pool.length));
     Object.assign(S, {
       running: true, hide, k: 0, list, original, session, pending: [], committed: false,
       keys: 0, miss: 0, t0: performance.now(), recalled: new Set(),
@@ -811,6 +882,7 @@
     if (!first && ++S.k >= S.list.length) return finish();
     const it = current();
     S.units = raw ? R.compileRaw(it.ans) : R.compileKana(it.ans);
+    if (EN && rules.case) for (const unit of S.units) unit.romans = [unit.disp];
     S.u = 0; S.buf = ''; S.revealed = !S.hide; S.lookedNow = false; S.missRun = 0;
     $('ask').textContent = it.ask;
     if (D.subject === 'graph') $('ask').prepend(graphCopy(it));
@@ -888,6 +960,7 @@
 
   function ok() {
     S.missRun = 0;
+    while (S.u < S.units.length && optionalChar(S.units[S.u].disp)) advance();
     if (S.u >= S.units.length) return complete();
     render();
   }
@@ -917,6 +990,14 @@
     if (raw) {
       let h = '';
       S.units.forEach((u, i) => {
+        if (EN && u.disp === ' ') {
+          h += '<span class="' + (i === S.u ? 'cur' : 'rest') + '">' + (i === S.u ? '␣' : '&nbsp;') + '</span><wbr>';
+          return;
+        }
+        if (EN && /[,.!?]/.test(u.disp)) {
+          h += '<span class="' + (i === S.u ? 'cur' : i < S.u ? 'typed' : 'rest') + '">' + u.disp + '</span>';
+          return;
+        }
         const ch = u.disp === ' ' ? '&nbsp;' : esc(u.disp);
         if (i < S.u) h += `<span class="typed">${ch}</span>`;
         else if (i === S.u) h += `<span class="cur">${hideRest ? (u.disp === ' ' ? '&nbsp;' : '_') : ch}</span>`;
@@ -951,7 +1032,7 @@
   let rankingEntry = null;
   function setupRanking(outcome, scope, acc, kpm) {
     const index = D.sets.indexOf(scope);
-    const era = EN ? (scope.id === 'all' ? '英単語 ' + scope.name : '英単語 ' + D.label + ' 単元' + (index + 1) + ' ' + scope.name) : TITLE + ' ' + scope.name;
+    const era = EN ? (sentences ? '英文法 ' : '英単語 ') + (scope.id === 'all' ? scope.name : D.label + ' 単元' + (index + 1) + ' ' + scope.name) : TITLE + ' ' + scope.name;
     rankingEntry = { ...outcome, subjectId: D.subject + '-' + scope.id, era, param: S.list.length, acc, kpm };
     $('rankingTitle').textContent = (onlineReady ? '全国' : '端末内') + 'ランキング ・ ' + rankingLabel(outcome.mode, S.list.length);
     $('registerRank').disabled = false;
@@ -1007,7 +1088,7 @@
     if (S.session.excluded || S.committed) return;
     S.committed = true;
     ga('drill_start', { subject: D.subject, set: setId, count: S.list.length });
-    if (EN) store.lastPlayedGrade = D.grade;
+    if (EN) store[gradeKey] = D.grade;
     if (!EN && !S.pending.length) return;
     for (const {id, looked, t} of S.pending) {
       const rec = (records()[id] ||= { c: 0, l: 0 });
@@ -1100,14 +1181,15 @@
     }
     if (!S.session.excluded && EN && setId !== 'all') {
       const currentSet = setById(setId);
-      const rest = remaining(currentSet);
+      const rest = matchingItems(currentSet).filter(i => !isCleared(D.items[i].id));
       const next = rest.length ? currentSet : recommended();
       const button = $('nextLesson');
-      button.hidden = !remaining(next).length;
-      button.textContent = rest.length ? '残り' + rest.length + '語を練習' : '単元' + (D.sets.indexOf(next) + 1) + 'へ進む';
+      button.hidden = !remaining(next).length || (sentences && !rest.length && next === currentSet);
+      button.textContent = rest.length ? '残り' + rest.length + counter + 'を練習' : '単元' + (D.sets.indexOf(next) + 1) + 'へ進む';
       button.onclick = () => {
+        if (next.path && next.id !== setId) { location.assign(next.path); return; }
         setId = next.id;
-        start(pick(remaining(next), prefs.count));
+        start(pick(rest.length ? rest : remaining(next), prefs.count));
       };
       if (!button.hidden) { button.focus(); return; }
     } else if (EN) $('nextLesson').hidden = true;
@@ -1124,9 +1206,12 @@
   function keyChar(e) {
     if (e.ctrlKey || e.metaKey || e.altKey) return '';
     // 英語は e.key（JIS配列の ' など）を優先。日本語入力中は物理キーで判定
-    if (raw && e.key && e.key.length === 1 && /[ -~]/.test(e.key)) return e.key.toLowerCase();
+    if (EN && e.code === 'Space') return ' ';
+    if (raw && e.key && e.key.length === 1 && /[ -~]/.test(e.key)) return EN && rules.case ? e.key : e.key.toLowerCase();
     if (e.code === 'Digit7' && e.shiftKey && EN) return "'";
-    return CODE_CHAR[e.code] || '';
+    if (EN && e.code === 'Comma') return ',';
+    const key = CODE_CHAR[e.code] || '';
+    return EN && rules.case && e.shiftKey ? key.toUpperCase() : key;
   }
 
   window.addEventListener('keydown', (e) => {
@@ -1136,9 +1221,12 @@
       if (e.key === 'Escape') { e.preventDefault(); if (!e.repeat) restartUnit(); return; }
       if (S.counting) { if (e.key.length === 1 || e.code === 'Space') e.preventDefault(); return; }
       if (e.target.closest && e.target.closest('button') && e.key === 'Enter') return;
-      const unit = S.units && S.units[S.u];
-      const spaceIsChar = EN && unit && unit.romans.includes(' ');
-      if ((e.code === 'Space' || e.key === ' ') && !spaceIsChar) {
+      if (EN && e.key === 'Enter') {
+        e.preventDefault();
+        if (!e.repeat && !S.revealed) reveal();
+        return;
+      }
+      if (!EN && (e.code === 'Space' || e.key === ' ')) {
         e.preventDefault();
         if (!e.repeat && !S.revealed) reveal();
         return;
@@ -1146,10 +1234,10 @@
       const ch = keyChar(e);
       if (!ch) return;
       e.preventDefault();
-      if (!e.repeat) { S.session.observe(e); handleChar(ch); }
+      if (!e.repeat && !optionalChar(ch)) { S.session.observe(e); handleChar(ch); }
       return;
     }
-    if (e.key === 'Escape' && !e.repeat && !$('ready').hidden) { show('home'); return; }
+    if (e.key === 'Escape' && !e.repeat && !$('ready').hidden) { returnToSets(); return; }
     const onControl = e.target.closest && e.target.closest('button,a,summary,input,textarea,select');
     if ((e.key === 'Enter') && !onControl && !e.repeat) {
       e.preventDefault();
@@ -1161,6 +1249,7 @@
 
   $('prepareBtn').addEventListener('click', prepare);
   function returnToSets() {
+    if (data.lessonId) { location.assign(data.back); return; }
     show('home');
     document.querySelector('.set.on')?.focus({ preventScroll: true });
   }
@@ -1192,4 +1281,8 @@
   });
 
   renderSets(); renderTiles(); syncChips(); updateStartLabel(); show('home');
+  if (data.lessonId) {
+    setId = data.lessonId;
+    prepare();
+  }
 })();

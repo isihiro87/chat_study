@@ -135,21 +135,27 @@ for (const g of GRADES) {
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const json = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
 
-const CSS_V = 40;
+const CSS_V = 44;
 // ヘッダー左上（○○タイピング）はそのゲームのはじめへ、右上の「ホーム」はゲーム一覧（/typing/top/）へ。
 // 地図は日本地図・世界地図それぞれのページがはじめ（GAME_TOP に無いときは今のページ）
 // SNS で共有したときの画像（scripts/generate-typing-og.mjs で作る）。歴史は public/typing/og-image.png
 const OG_IMAGE = { shuto: () => 'shuto', kenchou: () => 'kenchou', eitango: () => 'eitango', kokki: () => 'kokki', chizu: (path) => (path.includes('/sekai/') ? 'sekai' : 'nihon') };
-const GAME_TOP = { shuto: '/typing/shuto/', kenchou: '/typing/kenchou/', eitango: '/typing/eitango/', kokki: '/typing/kokki/' };
+const GAME_TOP = { grammar:'/typing/grammar/', shuto: '/typing/shuto/', kenchou: '/typing/kenchou/', eitango: '/typing/eitango/', kokki: '/typing/kokki/' };
 import { graphItems, graphSets, chart, source } from './lib/typing-graphs.mjs';
 import { emperors, premiers } from './lib/typing-leaders.mjs';
-const BRAND = { tenno:'歴代天皇タイピング', souri:'歴代総理大臣タイピング', graph: '地理グラフタイピング', rika: '理科タイピング', genso: '元素記号タイピング', shuto: '世界の首都タイピング', kenchou: '県庁所在地タイピング', eitango: '英単語タイピング', kokki: '国旗タイピング', chizu: '地図タイピング' };
+const BRAND = { grammar:'英文法タイピング', tenno:'歴代天皇タイピング', souri:'歴代総理大臣タイピング', graph: '地理グラフタイピング', rika: '理科タイピング', genso: '元素記号タイピング', shuto: '世界の首都タイピング', kenchou: '県庁所在地タイピング', eitango: '英単語タイピング', kokki: '国旗タイピング', chizu: '地図タイピング' };
 // 一覧の見出しと、プレイ画面の案内。教科ごとにちがう文
-const LIST_WORD = { tenno:'歴代天皇', souri:'歴代総理大臣', graph: '地理グラフ', rika: '理科用語', genso: '元素記号', shuto: '首都', kenchou: '県庁所在地', eitango: '英単語', kokki: '国旗', chizu: '場所' };
+const LIST_WORD = { grammar:'英語の例文', tenno:'歴代天皇', souri:'歴代総理大臣', graph: '地理グラフ', rika: '理科用語', genso: '元素記号', shuto: '首都', kenchou: '県庁所在地', eitango: '英単語', kokki: '国旗', chizu: '場所' };
 
 function page({ path, nav, title, description, h1, catch: lead, crumbs, data, listHtml, extraPanel = '', speak = false, about = '', faq = [], switcher = '', listNote = '' }) {
   const url = SITE + path;
   const brandName = BRAND[nav];
+  const resource = {
+    '@context': 'https://schema.org', '@type': 'LearningResource',
+    name: h1, url, description, inLanguage: 'ja', isAccessibleForFree: true,
+    learningResourceType: 'タイピングゲーム', educationalLevel: '中学校',
+    teaches: data.lessonId ? data.sets.find(set => set.id === data.lessonId).name : LIST_WORD[nav],
+  };
   const faqLd = faq.length ? `\n<script type="application/ld+json">${json({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, ans]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: ans.replace(/<[^>]+>/g, '') } })) })}</script>` : '';
   const ld = {
     '@context': 'https://schema.org', '@type': 'BreadcrumbList',
@@ -161,7 +167,7 @@ function page({ path, nav, title, description, h1, catch: lead, crumbs, data, li
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="index,follow">
+<meta name="robots" content="index,follow,max-image-preview:large">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${url}">
@@ -176,7 +182,8 @@ function page({ path, nav, title, description, h1, catch: lead, crumbs, data, li
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">${json(ld)}</script>${faqLd}
+<script type="application/ld+json">${json(ld)}</script>
+<script type="application/ld+json">${json(resource)}</script>${faqLd}
 <script async src="https://www.googletagmanager.com/gtag/js?id=${GA}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
 if(!/^(localhost|127\\.0\\.0\\.1|\\[::1\\])$/.test(location.hostname)){gtag('js',new Date());gtag('config','${GA}');}</script>
@@ -187,6 +194,7 @@ if(!/^(localhost|127\\.0\\.0\\.1|\\[::1\\])$/.test(location.hostname)){gtag('js'
 <link rel="stylesheet" href="/typing/selection.css?v=3">
 </head>
 <body class="subj-${nav}">
+  <noscript><style>body:not([data-screen]) .lesson-preview{display:block}.list-tools,.preview-tip,.lesson-menu,#ready>:not(h1){display:none}</style><p>ゲームにはJavaScriptが必要です。学習用の一覧はそのまま読めます。</p></noscript>
 <header id="siteHeader"><nav aria-label="メインメニュー">
   <a class="brand" href="${GAME_TOP[nav] || path}" aria-label="${esc(brandName)}のはじめへ"><img src="/typing/favicon.svg" width="32" height="32" alt=""><span class="brand-copy">${esc(brandName)}<small>タイプでスタディ</small></span></a>
 ${gameMenu(path)}
@@ -194,11 +202,11 @@ ${gameMenu(path)}
 </nav></header>
 <div class="wrap">
 <section id="home">
-  <div class="logo"><h1>${esc(h1)}</h1><p>${esc(lead)}</p></div>
-  <section class="panel ready-card" id="ready" hidden>
+  ${data.lessonId ? '' : `<div class="logo"><h1>${esc(h1)}</h1><p>${esc(lead)}</p></div>`}
+  <section class="panel ready-card" id="ready"${data.lessonId ? '' : ' hidden'}>
     <button class="btn" type="button" id="backToSets">← 選びなおす</button>
     <div id="readyLabel">タイピング練習</div>
-    <h2 id="readyName"></h2>
+    ${data.lessonId ? `<h1 id="readyName">${esc(h1)}</h1>` : '<h2 id="readyName"></h2>'}
     <div class="flow-switch" aria-label="練習方法" role="group">
       <button type="button" class="chip" data-flow="auto">見て打つ</button>
       <button type="button" class="chip" data-flow="test">かくして打つ</button>
@@ -207,18 +215,37 @@ ${gameMenu(path)}
       <button type="button" class="chip" data-count="10">10問</button>
       <button type="button" class="chip" data-count="99999">全問</button>
     </div>
-    <p id="readyFlow"></p>
+    ${data.sentences ? `<div id="sentenceFilters">
+      <div class="filters-title"><strong>難易度</strong><small>複数選択OK</small><button type="button" id="resetFilters">すべて選択</button></div>
+      <div class="sentence-row" role="group" aria-label="難易度">${['低い','ふつう','高い'].map((label,i) =>
+        `<label><input type="checkbox" data-filter="level" value="${i+1}"${i < 2 ? ' checked' : ''}><span>${label}</span></label>`).join('')}</div>
+    </div>` : ''}
+    ${speak ? `<details class="english-settings">
+      <summary>入力設定 <span id="inputSummary"></span></summary>
+      <fieldset><legend>正確に入力する項目を選択</legend>
+      <label><input type="checkbox" data-rule="space">スペース</label>
+      <label><input type="checkbox" data-rule="case">大文字・小文字</label>
+      <label><input type="checkbox" data-rule="comma">カンマ（,）</label>
+      <label><input type="checkbox" data-rule="period">ピリオド（.）</label>
+      </fieldset><small>チェックなしなら省略OK。設定はこの端末に保存します。</small>
+    </details>` : ''}
+    <p id="readyFlow" aria-live="polite"></p>
     <button type="button" class="quick" id="startBtn">
       <img src="/typing/art/haru-joy.webp" alt="" width="84" height="90">
       <span>スタート<small>Enter でもOK</small></span>
     </button>
   </section>
-  <p class="touch-note">スマホでは「答えをかくす」で復習できます。タイピングはパソコンで遊んでね。</p>
+  <p class="touch-note">このページでは「答えをかくす」で復習できます。</p>
   <div class="panel choice-panel">
 ${switcher}    ${speak ? '<h2>単元をえらぶ</h2><p id="gradeProgress"></p>' : '<h2>' + (data.ordered ? '打つ順番をえらぶ' : '練習する範囲をえらぶ') + '</h2><div class="set-grid" id="setGrid"></div>'}
-    ${speak ? `<nav class="grades" aria-label="学年をえらぶ">${GRADES.map(g => `<a href="/typing/eitango/${g.slug}/" data-grade="${g.slug}"><strong>${g.name}</strong><small>${g.lessons.length}単元</small></a>`).join('')}</nav>` : ''}
+    ${speak ? `<nav class="grades" aria-label="学年をえらぶ">${GRADES.map(g => `<a href="${data.sentences ? '/typing/grammar/#' + g.slug : '/typing/eitango/' + g.slug + '/'}" data-grade="${g.slug}"><strong>${g.name}</strong><small>${data.sentences ? grammarCourses.find(c=>c.grade===g.slug).sets.length-1 : g.lessons.length}単元</small></a>`).join('')}</nav>` : ''}
     ${speak ? '<div class="lesson-menu"><div class="set-grid lessons" id="setGrid"></div><div id="gradeReview"></div></div>' : ''}
   </div>
+  ${speak && !data.lessonId ? `<details class="panel unit-index"><summary>${esc(h1)}の単元一覧</summary>
+    ${(data.courses || [data]).map(c => `<nav aria-label="${esc(c.label)}の単元"><h3>${esc(c.label)}</h3>
+      ${c.sets.filter(s => s.path).map(s => `<a href="${s.path}">${esc(s.name)}</a>`).join('\n      ')}
+    </nav>`).join('\n    ')}
+  </details>` : ''}
   <button class="lesson-start" type="button" id="prepareBtn" hidden>
     <img src="/typing/art/noa-run.webp" alt="" width="76" height="78">
     <span class="lesson-summary"><strong id="chosenLesson"></strong><span id="startSub"></span></span>
@@ -245,8 +272,8 @@ ${['kokki', 'shuto'].includes(nav) ? '    <img class="ask-flag" id="askFlag" alt
     <div class="ask-note" id="askNote"></div>
     <div class="term" id="term"></div>
     <div class="answerbox" id="answerBox"><div class="kana-line" id="kanaLine"></div><div class="roman-line" id="romanLine"></div></div>
-    <div class="study-actions"><button type="button" class="btn" id="revealBtn">わからない（スペース）</button></div>
-    <p class="help-line">${nav === 'genso' ? '元素記号を半角英字で打とう。Na は na でもOK。' : speak ? '英語のつづりを打とう。大文字・小文字はどちらでもOK。' : 'ローマ字で打とう。shi でも si でもOK。日本語入力はオンでもオフでも遊べます。'} Esc でスタート画面に戻れます。</p>
+    <div class="study-actions"><button type="button" class="btn" id="revealBtn">${speak ? '答えを見る（Enter）' : 'わからない（スペース）'}</button></div>
+    <p class="help-line">${data.sentences ? '入力設定はスタート画面で変更できます。' : nav === 'genso' ? '元素記号を半角英字で打とう。Na は na でもOK。' : speak ? '英語のつづりを打とう。入力設定はスタート画面で変更できます。' : 'ローマ字で打とう。shi でも si でもOK。日本語入力はオンでもオフでも遊べます。'} Esc でスタート画面に戻れます。</p>
   </div>
 </section>
 
@@ -284,7 +311,8 @@ ${['kokki', 'shuto'].includes(nav) ? '    <img class="ask-flag" id="askFlag" alt
 <script src="/typing/ranking.js?v=13"></script>
 <script src="/typing/device.js"></script>
 <script src="/typing/romaji.js"></script>
-<script src="/typing/drill.js?v=48"></script>
+<script src="/typing/drill.js?v=56"></script>
+<script defer src="/typing/recommend.js?v=1"></script>
 </body>
 </html>
 `;
@@ -303,9 +331,9 @@ const tilesPanel = `  <section class="panel map-panel"><div class="head-row"><h2
 const FAQ_COMMON = [
   ['無料で遊べますか？', 'はい。会員登録なしで、すべての問題を練習できます。学習の進み具合はこの端末に保存します。'],
   ['スマホでも練習できますか？', 'スマホでは範囲を選び、一覧で「答えをかくす」を押すと、答えを思い出す練習ができます。'],
-  ['答えがわからないときは？', '「わからない」を押すか、スペースキーを押すと答えが出ます。1問ごとの時間（答えの長さに合わせて8秒から）がなくなったときや、3回続けてまちがえたときも、自動で答えが表示されます。のこり時間はバーでわかります。答えを見た問題は、結果画面の「おぼえなおす」に出ます。'],
+  ['答えがわからないときは？', '答えを表示するボタンを押すと確認できます。1問ごとの時間（答えの長さに合わせて8秒から）がなくなったときや、3回続けてまちがえたときも、自動で答えが表示されます。のこり時間はバーでわかります。答えを見た問題は、結果画面の「おぼえなおす」に出ます。'],
 ];
-const OTHER = (except) => [['/typing/top/', 'タイピングゲーム一覧'], ['/typing/', '歴史タイピング（中学歴史の用語1,158問）'], ['/typing/rika/', '理科タイピング'], ['/typing/genso/', '元素記号タイピング'], ['/typing/tenno/', BRAND.tenno], ['/typing/souri/', BRAND.souri], ['/typing/graph/', '地理グラフタイピング'], ['/typing/kenchou/', '県庁所在地タイピング'], ['/typing/eitango/', '中学英単語タイピング'], ['/typing/kokki/', '国旗タイピング'], ['/typing/shuto/', '世界の首都タイピング'], ['/typing/chizu/nihon/', '日本地図タイピング'], ['/typing/chizu/sekai/', '世界地図タイピング']]
+const OTHER = (except) => [['/typing/top/', 'タイピングゲーム一覧'], ['/typing/', '歴史タイピング（中学歴史の用語1,158問）'], ['/typing/rika/', '理科タイピング'], ['/typing/genso/', '元素記号タイピング'], ['/typing/tenno/', BRAND.tenno], ['/typing/souri/', BRAND.souri], ['/typing/graph/', '地理グラフタイピング'], ['/typing/kenchou/', '県庁所在地タイピング'], ['/typing/eitango/', '中学英単語タイピング'], ['/typing/grammar/', BRAND.grammar], ['/typing/kokki/', '国旗タイピング'], ['/typing/shuto/', '世界の首都タイピング'], ['/typing/chizu/nihon/', '日本地図タイピング'], ['/typing/chizu/sekai/', '世界地図タイピング']]
   .filter(([h]) => h !== except).map(([h, t]) => `<a href="${h}">${t}</a>`).join('');
 const aboutPanel = (heading, body, except) => `  <section class="panel about"><h2>${esc(heading)}</h2>\n${body}\n    <h3>ほかのタイピング</h3><div class="links">${OTHER(except)}</div>\n  </section>`;
 
@@ -688,12 +716,117 @@ ${flagItems.filter((it) => it.group === r).map((it) => `<tr data-id="${it.id}"><
   }));
 }
 
+// 文法別の英文。例文は data/content/english/grade1〜3 の教材から選び、補足したもの。
+const grammar = JSON.parse(readFileSync(resolve(REPO, 'scripts/lib/typing-grammar.json'), 'utf8'));
+const grammarCourses = GRADES.map((g, index) => {
+  const items = [];
+  const sets = grammar.filter(unit => unit.grade === index + 1).map(unit => {
+    for (const level of [1, 2, 3]) {
+      const count = unit.items.filter(item => item[2] === level).length;
+      if (count < 6 || count > 8) throw Error(unit.name + ' は難易度ごとに6〜8文にしてください');
+    }
+    if (new Set(unit.items.map(item => item[0])).size !== unit.items.length) throw Error(unit.name + ' に重複した例文があります');
+    // [英文, 日本語訳, 単元内の難易度（1〜3）]
+    const indices = unit.items.map(([ans, ask, level], i) => {
+      if (![1,2,3].includes(level)) throw Error(unit.name + 'の難易度を確認してください');
+      if (!ask || !/^[A-Z][a-zA-Z ,]+[.?!]$/.test(ans) || /  /.test(ans)) throw Error('英文を確認してください ' + ans);
+      return items.push({ id: 'sentence-' + unit.id + '-' + i, ask, term: ans, ans, level }) - 1;
+    });
+    return { id: unit.id, name: unit.name, items: indices };
+  });
+  if (new Set(sets.map(s => s.id)).size !== sets.length) throw Error('英文の単元IDが重複しています');
+  sets.push({id:'all', name:g.name+'ぜんぶ', items:items.map((_,i)=>i)});
+  return {grade:g.slug, label:g.name, subject:'grammar-'+g.slug, mode:'en', title:'英文法', sets, items};
+});
+// 各学年の一覧と個別ページで同じ単元ID・記録を使用する。
+function attachLessonPaths(list, nav) {
+  for (const c of list) {
+    for (const s of c.sets) {
+      if (s.id !== 'all') s.path = '/typing/' + nav + '/' + c.grade + '/' + s.id + '/';
+    }
+  }
+}
+const grammarTips = {
+  'be-verbs': '主語が I なら am、you なら are、he や she なら is を使います。',
+  'general-verbs': '「だれが・何をする・何を」の順に、主語と動詞を見つけてみましょう。',
+  can: 'can の後ろは動詞の原形です。疑問文では Can を主語の前に置きます。',
+  nouns: '数えられる名詞は、1つなら a や an、複数なら語尾の s などに注目しましょう。',
+  'question-words': '人は who、場所は where、時は when。何をたずねるかで最初の語が決まります。',
+  'nouns-advanced': '数えられるものは how many、量をたずねるときは how much を使います。',
+  'question-patterns': 'what time や how old をひとまとまりで覚え、後ろの疑問文の語順を確認しましょう。',
+  imperatives: '命令文は動詞の原形で始めます。丁寧に頼むときは please を添えます。',
+  'third-person-singular': '主語が he や she の現在形では、一般動詞の語尾に s や es を付けます。',
+  pronouns: '「彼女は」は she、「彼女を」は her、「彼女のもの」は hers。文の中の役割で使い分けます。',
+  'present-progressive': '今している動作は「be動詞＋動詞のing形」で表します。',
+  exclamatives: 'How の直後には形容詞や副詞を置き、What では名詞を含むまとまりを続けます。',
+  'past-tense': '「〜していた」は was や were に動詞のing形を続けます。過去形との違いに注目しましょう。',
+  future: 'will と be going to の後ろはどちらも動詞の原形です。',
+  'sentence-structures': '動詞の後ろに「何を」が続くか、主語の状態を説明する語が続くかを確認しましょう。',
+  conjunctions: 'when は時、if は条件、because は理由を表します。接続詞の後ろの主語と動詞を探しましょう。',
+  infinitives: 'to に動詞の原形を続けます。「〜すること」「〜するために」など、文に合う訳を考えましょう。',
+  gerund: '「〜すること」を表す動詞のing形が、主語になる文と動詞の後ろに来る文を比べましょう。',
+  there: 'There の後ろの be動詞は、続く名詞が単数なら is、複数なら are が基本です。',
+  'modal-verbs': 'must は義務、should は助言、may は可能性などを表します。直後の動詞は原形です。',
+  comparison: '比較級の than は「〜より」、最上級の the は「最も〜」の目印です。as … as は「同じくらい」を表します。',
+  'passive-voice': '「〜される」は「be動詞＋過去分詞」で表し、誰による動作かを示すときは by を使います。',
+  'present-perfect': 'have または has に過去分詞を続けます。since は始まった時点、for は期間を示します。',
+  'make-show': 'make の後ろに人と形容詞を置くと「人を〜な状態にする」という意味になります。',
+  'present-perfect-progressive': '過去から今まで続く動作は「have または has＋been＋動詞のing形」で表せます。',
+  'infinitives-advanced': 'want 人 to … と let 人 … を比べて、動詞の前に to が入るか確認しましょう。',
+  'indirect-questions': '文の中に入る疑問文では、where she lives のように疑問詞の後ろが「主語＋動詞」の順になります。',
+  'past-participle-modifier': 'a book written in English のように、何かを「される」側の名詞を過去分詞から始まる語句で説明します。',
+  'present-participle-modifier': 'the girl playing the piano では、playing 以下が直前の女の子の動作を説明します。',
+  'contact-clause': 'the book I bought では I bought が直前の book を説明します。文全体の動詞と区別しましょう。',
+  'relative-pronouns': '人を説明する who、ものを説明する which、どちらにも使える that に注目しましょう。',
+  subjunctive: '今の事実と違う願いは I wish の後ろに過去形を置いて表せます。',
+};
+function writeEnglishLessons(list, nav) {
+  const sentences = nav === 'grammar';
+  const root = '/typing/' + nav + '/';
+  for (const course of list) {
+    const back = root + (sentences ? '#' + course.grade : course.grade + '/');
+    const lessons = course.sets.filter(s => s.path);
+    lessons.forEach((unit, index) => {
+      const name = course.label + ' ' + unit.name;
+      const rows = unit.items.map(i => course.items[i]);
+      const count = rows.length + (sentences ? '文' : '語');
+      const heading = name + '｜' + BRAND[nav];
+      const link = (s, text) => s ? '<a href="' + s.path + '">' + text + ' ' + esc(s.name) + '</a>' : '';
+      const neighbors = '<nav class="lesson-links" aria-label="単元の移動">' +
+        link(lessons[index-1], '←') + '<a href="' + back + '">単元一覧</a>' + link(lessons[index+1], '次へ →') + '</nav>';
+      write(unit.path, page({
+        path:unit.path, nav, title:heading + '｜日本語訳付き' + (sentences ? '例文' : '') + count,
+        description:name + 'の' + (sentences ? '例文' : '英単語・熟語') + count + 'を日本語訳から練習。「' + rows[0].ans + '」などを見て打つ・かくして打つの2通りで復習できます。',
+        h1:heading, catch:count+'のタイピング練習', crumbs:[[BRAND[nav],SITE+root],[name,SITE+unit.path]],
+        data:{...course, sentences, lessonId:unit.id, back}, speak:true,
+        listHtml:(sentences ? '<p class="grammar-tip">' + esc(grammarTips[unit.id]) + '</p>' : '') + table(unit.name,['意味',sentences?'例文':'英語'],rows.map(it=>[esc(it.ask)+(it.note?'（'+esc(it.note)+'）':''),esc(it.ans)]))+neighbors,
+      }));
+    });
+  }
+}
+attachLessonPaths(grammarCourses, 'grammar');
+writeEnglishLessons(grammarCourses, 'grammar');
+const sentenceCount = grammarCourses.reduce((n,c)=>n+c.items.length,0);
+{
+  const path = '/typing/grammar/';
+  write(path, page({
+    path, nav:'grammar', title:'英文法タイピング｜中学英語の例文'+sentenceCount+'文を学年別に練習',
+    description:'中1のbe動詞から中3の仮定法まで、文法別に日本語を見て英語の例文を打つ無料ゲーム。1単元18文で、例文一覧と復習機能つき。',
+    h1:BRAND.grammar, catch:'日本語を見て英文を打とう（中1〜中3・'+grammar.length+'単元・'+sentenceCount+'文）',
+    crumbs:[[BRAND.grammar,SITE+path]],
+    data:{courses:grammarCourses, sentences:true}, speak:true, listHtml:'',
+    about:aboutPanel('英文の打ち方','<p>各単元は18文です。まず「見て打つ」で語順を確認し、次は「かくして打つ」で例文を思い出しましょう。日本語訳に合う別の表現もありますが、ここでは一覧の英文を練習します。</p><p>初期設定では単語の間にスペースを1回入れます。スペース、大文字・小文字、カンマ、ピリオドの判定は「入力設定」で変更できます。疑問符と感嘆符は自動で入ります。答えを見るときはEnterを押してください。</p>',path),
+  }));
+}
+
 // 英単語（学年別）
 const totalWords = GRADES.reduce((n, g) => n + g.items.length, 0);
 const courses = GRADES.map(g => ({
   grade: g.slug, label: g.name, subject: 'eitango-' + g.slug, mode: 'en', items: g.items,
   sets: [...g.lessons, { id: 'all', name: `${g.name}ぜんぶ`, items: g.items.map((_, i) => i) }],
 }));
+attachLessonPaths(courses, 'eitango');
+writeEnglishLessons(courses, 'eitango');
 for (const g of GRADES) {
   const tables = g.lessons.map((l) => table(l.name, ['意味', '英語'],
     l.items.map((i) => [esc(g.items[i].ask) + (g.items[i].note ? `<small style="color:var(--sub)">（${esc(g.items[i].note)}）</small>` : ''), esc(g.items[i].ans)])));
@@ -709,7 +842,7 @@ for (const g of GRADES) {
     listHtml: tables.join('\n'),
     about: aboutPanel(`${g.name}英単語タイピングについて`, `    <p>${g.name}の英語で習う単語・熟語${g.items.length}語を、${g.lessons.length}の単元に分けてあります。単元は「${g.lessons.slice(0, 3).map((l) => esc(l.name)).join('」「')}」など。授業で習ったところを選んで練習しましょう。</p>
     <p>日本語の意味を見て、英語のつづりを打ちます。「見て打つ」のあと、同じ問題で「かくして打つ」に挑戦できるので、<b>読めるだけでなく書ける</b>ようになります。</p>`, '/typing/eitango/'),
-    faq: [['大文字と小文字は区別しますか？', 'しません。New Zealand なども、すべて小文字で打ってOKです。'], ...FAQ_COMMON],
+    faq: [['大文字と小文字は区別しますか？', '初期設定では区別しません。「入力設定」で変更できます。'], ...FAQ_COMMON],
   }));
 }
 
@@ -730,7 +863,7 @@ for (const g of GRADES) {
       <li><b>まちがえた単語だけもう一回</b>: 結果画面のボタンで、まちがえた単語だけをすぐに練習できます。</li>
     </ul>
     <p>中1・中2・中3の${totalWords.toLocaleString()}語を収録しています。各学年の75％の単語を見ずに打てると、その学年の「ぜんぶ」で復習できます。</p>`, '/typing/eitango/'),
-    faq: [['何年生向けですか？', `中学1年生から3年生までです。中1は${GRADES[0].items.length}語、中2は${GRADES[1].items.length}語、中3は${GRADES[2].items.length}語あります。`], ['大文字と小文字は区別しますか？', 'しません。すべて小文字で打ってOKです。'], ...FAQ_COMMON],
+    faq: [['何年生向けですか？', `中学1年生から3年生までです。中1は${GRADES[0].items.length}語、中2は${GRADES[1].items.length}語、中3は${GRADES[2].items.length}語あります。`], ['大文字と小文字は区別しますか？', '初期設定では区別しません。「入力設定」で変更できます。'], ...FAQ_COMMON],
     listHtml: '',
   }));
 }
@@ -740,7 +873,7 @@ for (const g of GRADES) {
   const path = '/typing/top/';
   const url = SITE + path;
   const title = '中学生の勉強タイピング｜地理・歴史・英語・理科｜タイプでスタディ';
-  const description = `中学の勉強をローマ字で打って覚える無料タイピングゲームの一覧です。47都道府県の県庁所在地、世界${flagItems.length}か国の国旗と首都、日本地図・世界地図、歴史の用語1,158問、中学英単語${totalWords.toLocaleString()}語、理科${scienceCount}問、元素記号118問。登録不要で、すぐに遊べます。`;
+  const description = `中学生向けの無料タイピングゲーム。地図・国旗・地理グラフ、時代別の歴史用語、英単語${totalWords.toLocaleString()}語、英文法の例文${sentenceCount}文、理科の一問一答と元素記号を練習できます。定期テストの範囲を選んで、登録なしでスタート。`;
   const GAMES = [
     { href: '/typing/kenchou/', img: 'kenchou', name: '県庁所在地タイピング', count: '47都道府県', text: '都道府県から県庁所在地を打つ。地方ごとに練習。', subs: [] },
     { href: '/typing/kokki/', img: 'kokki', name: '国旗タイピング', count: `${flagItems.length}か国`, text: '国旗を見て国名を打つ。国旗ずかんつき。', subs: [] },
@@ -752,6 +885,7 @@ for (const g of GRADES) {
     { href: '/typing/tenno/', img: 'scroll', art:'scroll', name: BRAND.tenno, count: emperors.length+'代', text:'神武天皇から順番に。今上天皇から逆順にも挑戦。', subs: [] },
     { href: '/typing/souri/', img: 'book', art:'book', name: BRAND.souri, count: premiers.length+'代', text:'初代から、または現在から。歴代首相の名前を打とう。', subs: [] },
     { href: '/typing/eitango/', img: 'eitango', name: '英単語タイピング', count: `${totalWords.toLocaleString()}語`, text: '意味を見てつづりを打つ。', subs: GRADES.map((g) => [`/typing/eitango/${g.slug}/`, g.name]) },
+    { href: '/typing/grammar/', img:'book', art:'book', name:BRAND.grammar, count:sentenceCount+'文', text:'中学英語の例文を文法別に練習。1単元18文。', subs:[] },
     { href: '/typing/rika/', img: 'rika', name: '理科タイピング', count: scienceCount.toLocaleString('ja-JP') + '問', text: '中1〜中3の理科。一問一答で重要語句を復習。', subs: [] },
     { href: '/typing/genso/', img: 'genso', name: '元素記号タイピング', count: '118元素', text: '元素名から記号を打つ。まずは基本の20元素から。', subs: [] },
   ];
@@ -772,7 +906,7 @@ for (const g of GRADES) {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="index,follow">
+<meta name="robots" content="index,follow,max-image-preview:large">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${url}">
@@ -813,7 +947,7 @@ ${g.subs.length ? `      <div class="game-subs">${g.subs.map(([h, t]) => `<a hre
   <section class="panel about"><h2>タイプでスタディのあそび方</h2>
     <ul>
       <li><b>見て打つ</b>: 答えと打つキーを見ながら打って、指と頭で覚えます。</li>
-      <li><b>かくして打つ</b>: 答えをかくして、思い出しながら打ちます。わからないときはスペースキーで答えが出ます。</li>
+      <li><b>かくして打つ</b>: 答えをかくして、思い出しながら打ちます。わからないときは答えを表示するボタンを押しましょう。</li>
       <li><b>おぼえなおす</b>: 結果画面で、まちがえた問題だけをすぐにやり直せます。</li>
     </ul>
     <p>どのゲームも、見ずに打てた問題が増えるほど記録が育ちます。ランキングにも挑戦できます。</p>
@@ -823,6 +957,8 @@ ${faq.map(([q, ans]) => `    <details><summary>${esc(q)}</summary><p>${esc(ans)}
   </section>
   <div class="foot">© タイプでスタディ<br>学習の進み具合はこの端末に保存します。<a href="/typing/privacy.html">プライバシーポリシー</a></div>
 </div>
+<script src="/typing/device.js"></script>
+<script defer src="/typing/recommend.js?v=1"></script>
 </body>
 </html>
 `);
@@ -872,6 +1008,8 @@ ${cards.map((g) => `    <li class="game-card">
   </ul>
   <div class="foot">© タイプでスタディ<br><a href="/typing/top/">タイピングゲーム一覧へ</a></div>
 </div>
+<script src="/typing/device.js"></script>
+<script defer src="/typing/recommend.js?v=1"></script>
 </body>
 </html>
 `);

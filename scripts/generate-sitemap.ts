@@ -26,7 +26,6 @@ import { getAllEnglishChats } from '../src/data/english-chat/index.js';
 import { getAllMathChats } from '../src/data/math-chat/index.js';
 
 const BASE_URL = 'https://www.chatstudy.jp';
-const TODAY = new Date().toISOString().split('T')[0];
 
 interface SitemapEntry {
   loc: string;
@@ -112,7 +111,6 @@ function buildSitemapXml(routes: SitemapEntry[]): string {
       const loc = r.loc.endsWith('/') ? r.loc : `${r.loc}/`;
       return `  <url>
     <loc>${BASE_URL}${loc}</loc>
-    <lastmod>${TODAY}</lastmod>
     <changefreq>${r.changefreq}</changefreq>
     <priority>${r.priority}</priority>
   </url>`;

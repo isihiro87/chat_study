@@ -136,7 +136,7 @@ function buildTopPage(): PageData {
       <h2><a href="/practice/">中学生の練習問題・無料プリント</a></h2>
       <p><a href="/practice/history/">中学歴史の一問一答</a>・<a href="/practice/geography/">中学地理の練習問題</a>・<a href="/practice/math/">数学</a>・<a href="/practice/science/">理科</a>・<a href="/practice/english/">英語</a></p>
       <h2><a href="/practice/chats/">チャット解説一覧</a></h2><a href="/for-parents/">保護者の方へ</a>・<a href="/premium/">プレミアムコース</a><h2>ゲームで覚える</h2>
-      <ul><li><a href="/flashcards/">社会・理科・英語の暗記カード</a></li><li><a href="/game/">中学生の勉強ゲーム・4択クイズ</a></li><li><a href="/typing/">中学歴史タイピング「タイプでスタディ」</a></li></ul>
+      <ul><li><a href="/flashcards/">社会・理科・英語の暗記カード</a></li><li><a href="/game/">中学生の勉強ゲーム・4択クイズ</a></li><li><a href="/typing/top/">地理・歴史・英語・理科のタイピングゲーム</a></li></ul>
     `,
   };
 }
@@ -315,8 +315,8 @@ function applyTemplate(template: string, page: PageData): string {
   const canonicalUrl = canonicalOf(page.path);
   const jsonLd = buildBreadcrumbJsonLd(page.breadcrumbs);
 
-  // noscriptコンテンツ（React未ロード時に表示）
-  const noscriptContent = `<noscript><div style="max-width:480px;margin:0 auto;padding:16px;font-family:sans-serif">${page.contentHtml}</div></noscript>`;
+  // React の初回描画まで、本文とページ間のリンクを通常の HTML で表示する。
+  const initialContent = `<main style="max-width:640px;margin:0 auto;padding:16px;line-height:1.8;overflow-wrap:anywhere">${page.contentHtml}</main>`;
 
   let html = template;
 
@@ -367,10 +367,9 @@ function applyTemplate(template: string, page: PageData): string {
     `<script id="seo-jsonld" type="application/ld+json">${jsonLd}</script>\n</head>`
   );
 
-  // <div id="root"></div> 内にnoscriptコンテンツを挿入
   html = html.replace(
     '<div id="root"></div>',
-    `<div id="root"></div>\n${noscriptContent}`
+    () => `<div id="root">${initialContent}</div>`
   );
 
   return html;

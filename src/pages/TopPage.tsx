@@ -261,7 +261,7 @@ export function TopPage() {
             社会・理科の一問一答 <ChevronRight aria-hidden="true" />
           </a>
           <a
-            href="/typing/"
+            href="/typing/top/"
             className="mt-3 flex items-center gap-3 rounded-xl bg-amber-100 p-3 font-bold text-amber-950"
           >
             <Keyboard aria-hidden="true" /> タイピングで覚える{' '}

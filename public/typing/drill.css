@@ -483,3 +483,42 @@ table.terms.flags,.terms.flags tbody{display:block}
 #backToSettings:hover,#backToSettings:focus-visible{text-decoration:underline}
 
 .set-grid .set-heading{grid-column:1/-1;margin:10px 0 0;font-size:15px}
+
+/* 文法別の例文は単語の切れ目で折り返す */
+body.subj-grammar::before{background-color:#bae5fc;background-image:url(/typing/art/bg-eitango.webp)}
+.subj-grammar .answerbox{max-width:100%}
+.subj-grammar .roman-line.en{font-size:clamp(19px,3vw,30px);letter-spacing:0;line-height:1.65;word-break:normal;overflow-wrap:anywhere}
+.subj-grammar .terms td.a{font-size:17px;line-height:1.5;overflow-wrap:anywhere}
+.subj-grammar .terms td:first-child{width:40%}
+.subj-grammar .ask{font-size:clamp(18px,3vw,26px)}
+.subj-grammar .rv-term{overflow-wrap:anywhere}
+@media(max-width:600px){.subj-grammar .lessons{grid-template-columns:repeat(2,minmax(0,1fr))}.subj-grammar .terms td{padding:8px 5px}.subj-grammar .terms td.a{font-size:14px}}
+
+.english-settings{width:min(100%,580px);margin:10px auto 14px;font-size:14px;text-align:left;background:#f1f7ff;border:1px solid #d3e2fa;border-radius:12px;padding:10px 14px}
+.english-settings summary{font-weight:800;cursor:pointer;color:#1852ab}
+.english-settings summary span{font-size:12px;color:#405579;margin-left:10px}
+.english-settings fieldset{border:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0}
+.english-settings legend{font-size:13px;margin-bottom:6px}
+.english-settings label{display:flex;align-items:center;cursor:pointer;gap:5px;background:white;padding:7px;border-radius:7px}
+.english-settings input{width:17px;height:17px;accent-color:#1852ab}
+.lessons a.set{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;text-decoration:none;color:inherit}
+.lesson-links{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin:18px 0 4px}
+@media(max-width:440px){.english-settings fieldset{grid-template-columns:1fr}.english-settings summary span{display:block;margin:5px 0 0}}
+
+#sentenceFilters{max-width:580px;margin:15px auto;text-align:left;color:var(--ink);font-size:14px}
+.filters-title,.sentence-row,.sentence-row label{display:flex;align-items:center;gap:8px}
+.filters-title button{margin-left:auto;background:none;border:0;color:#1852ab;font:inherit;cursor:pointer;text-decoration:underline}
+#sentenceFilters small{color:#536681;font-size:12px;line-height:1.6}
+.sentence-row{margin:8px 0}
+.grammar-tip{margin:12px auto;text-align:left;line-height:1.8;font-size:14px}
+.unit-index summary{cursor:pointer;font-weight:700}
+.unit-index nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px;text-align:left}
+.unit-index h3{grid-column:1/-1;margin:14px 0 0}
+.unit-index a{color:#1852ab}
+[data-screen="ready"] .unit-index{display:none}
+.sentence-row label{justify-content:center;flex:1;padding:9px 0;border-radius:10px;border:1px solid #d2dfeb;cursor:pointer;font-weight:700}
+.sentence-row label:has(:checked){color:#144ea6;background:#edf5ff;border-color:#6398ef}
+.sentence-row input{accent-color:#1852ab;width:16px;height:16px;margin:0}
+#startBtn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.subj-grammar #readyFlow{font-weight:700}
+@media(max-width:460px){.sentence-row,.sentence-row label{gap:4px}.sentence-row label{font-size:13px}#sentenceFilters{font-size:13px}}

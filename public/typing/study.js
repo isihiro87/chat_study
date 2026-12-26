@@ -1871,9 +1871,10 @@ function setStudyRoute(id){
     history[restoring?'replaceState':'pushState'](null,'',url);
   }
   currentRoute=location.pathname+location.search;
+  window.updateQuizLink?.();
   document.title=id?(id==='records'?'学習記録':S.subject.name)+'｜中学歴史タイピング｜タイプでスタディ':homeTitle;
   document.querySelector('link[rel=canonical]').href='https://www.chatstudy.jp/typing/'+(slug?slug+'/':'');
-  document.querySelector('meta[name=robots]').content=id&&!slug?'noindex,follow':'index,follow';
+  document.querySelector('meta[name=robots]').content=id&&!slug?'noindex,follow':'index,follow,max-image-preview:large';
   description.content=slug ? '' : homeDescription;
   guide.hidden=!slug;
   if(!slug) return;

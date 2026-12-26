@@ -57,7 +57,8 @@ for (const path of paths) {
       fail('invalid JSON-LD');
     }
   const targets = [];
-  for (const [, href] of html.matchAll(/<a\b[^>]*?href="([^"]+)"/g)) {
+  const body = html.replace(/<(noscript|script)\b[^>]*>[\s\S]*?<\/\1>/gi, '');
+  for (const [, href] of body.matchAll(/<a\b[^>]*?href="([^"]+)"/g)) {
     const url = new URL(href, origin + path);
     if (url.origin === origin) targets.push(url.pathname.replace(/\/?$/, '/'));
   }
