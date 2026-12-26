@@ -68,7 +68,7 @@ const LS = {
 const PROFILE_KEY='tq_profile_v1', STATS_KEY='tq_stats_v1', HIST_KEY='tq_history_v1', LBOARD_KEY='tq_localboard_v1', CFG_KEY='tq_cfg_v1', PID_KEY='tq_pid_v1', SETTINGS_OPEN_KEY='tq_settings_open_v1';
 const CREATOR_NAME='いっしー';
 const CREATOR_DIGEST='591977396fbdf30d483ab184756041537ade93f3c506020a3512f5c003541569';
-const CREATOR_BADGE='<span class="creator-mark">作成者</span>';
+const CREATOR_BADGE='<span class="creator-mark">管理人</span>';
 let creatorReady=false;
 function isAdminUnlocked(){return creatorReady;}
 function isReservedName(name){
@@ -107,11 +107,11 @@ async function browserCredential(key){
   return Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('');
 }
 async function registerCreator(){
-  const code=prompt('このブラウザを登録するため、作成者専用コードを入力してください。')?.trim();
+  const code=prompt('このブラウザを登録するため、管理人専用コードを入力してください。')?.trim();
   if(!code)return;
   const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(code));
   if(Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('')!==CREATOR_DIGEST){
-    alert('作成者コードが違います。');return;
+    alert('管理人コードが違います。');return;
   }
   const current=await creatorKey();
   const key=current?.key||await crypto.subtle.generateKey({name:'HMAC',hash:'SHA-256',length:256},false,['sign']);
@@ -152,7 +152,7 @@ const creatorInit=(async()=>{
 // and server timestamp for any creator profile or ranking change.
 async function writeCreatorDocument(path,fields){
   await creatorInit;
-  if(!creatorReady)throw Error('作成者の認証が必要です。');
+  if(!creatorReady)throw Error('管理人の認証が必要です。');
   const base=fbBase().split('/v1/')[1]+'/';
   const writes=[
     {update:{name:base+'creatorPrivate/proof',fields:{token:{stringValue:await browserCredential((await creatorKey()).key)}}},
@@ -163,7 +163,7 @@ async function writeCreatorDocument(path,fields){
     method:'POST',headers:{'Content-Type':'application/json',...await appCheckHeader()},
     body:JSON.stringify({writes})
   });
-  if(!response.ok)throw Error('作成者の記録を保存できませんでした。');
+  if(!response.ok)throw Error('管理人の記録を保存できませんでした。');
 }
 
 const WEAK_KEY='__weak';
@@ -323,7 +323,7 @@ async function submitScore(entry){
       pb[ck]=Math.max(pb[ck]||0, entry.score|0); LS.set(SUBMITTED_BEST_KEY, pb);
       bustBoardCache();        // 登録直後は再取得して自分のスコアを反映
       return {ok:true, online:true};
-    }catch(e){ if(entry.name===CREATOR_NAME)return {ok:false,online:false,error:'作成者の登録に失敗しました。認証と通信状況を確認してください。'}; saveLocalBoard(entry); return {ok:true, online:false, error:String(e)}; }
+    }catch(e){ if(entry.name===CREATOR_NAME)return {ok:false,online:false,error:'管理人の登録に失敗しました。認証と通信状況を確認してください。'}; saveLocalBoard(entry); return {ok:true, online:false, error:String(e)}; }
   }
   saveLocalBoard(entry);
   return {ok:true, online:false};
