@@ -255,7 +255,8 @@ main {
 .grades a,
 .caption,
 .archive,
-#stage,
+#stage:not(:has(> progress)),
+.question-card,
 #bank,
 .review {
   background: white;
@@ -426,7 +427,8 @@ footer a {
   border: 1px solid #bad5ef;
   background: white;
 }
-#stage {
+#stage:not(:has(> progress)),
+.question-card {
   padding: 22px 30px 18px;
   border-radius: 24px;
 }
@@ -445,21 +447,21 @@ footer a {
 }
 progress {
   width: 100%;
-  height: 10px;
+  height: 6px;
   border-radius: 20px;
   overflow: hidden;
   appearance: none;
-  background: #e3edf9;
+  background: white;
   border: none;
   display: block;
-  margin: 8px auto 0;
-  accent-color: #3987f2;
+  margin: 8px auto 14px;
+  accent-color: #f5a623;
 }
 progress::-webkit-progress-bar {
-  background: #e3edf9;
+  background: white;
 }
 progress::-webkit-progress-value {
-  background: #3987f2;
+  background: #f5a623;
   border-radius: 20px;
 }
 .prompt {
@@ -517,11 +519,19 @@ progress::-webkit-progress-value {
 .unknown {
   display: block;
   margin: 14px auto 0;
-  font-size: 15px;
-  color: #526884;
-  padding: 10px 24px;
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #21324e;
+  background: white;
+  border: 2px solid #dbe4f1;
+  border-radius: 12px;
+  padding: 8px 14px;
+  min-height: 40px;
+}
+@media (pointer: coarse) {
+  .unknown .shortcut {
+    display: none;
+  }
 }
 .below {
   margin: 20px 0;
@@ -855,7 +865,8 @@ progress::-webkit-progress-value {
   .range select {
     padding: 7px;
   }
-  #stage {
+  #stage:not(:has(> progress)),
+  .question-card {
     padding: 13px 14px 10px;
     border-radius: 19px;
   }
@@ -1158,4 +1169,21 @@ progress::-webkit-progress-value {
   text-decoration: underline;
   text-underline-offset: 3px;
   padding: 5px 0;
+}
+
+.gap-sentence {
+  display: block;
+  margin-top: 0.6em;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+h2 .gap-sentence {
+  font-size: 1.12em;
+  color: #153960;
+}
+.gap-space {
+  white-space: nowrap;
+  color: #1864be;
+  background: #eaf4ff;
+  border-radius: 6px;
 }

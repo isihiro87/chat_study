@@ -46,7 +46,7 @@ function log(obj) {
 let nextRequest=0, pauseUntil=0;
 let spacing=original ? 12000 : 20000;
 const batchSize = 20;
-const retries = new Map();
+
 async function throttle() {
  while (failures < 12 && Math.max(nextRequest,pauseUntil)>Date.now()) {
    await wait(Math.min(5000, Math.max(nextRequest,pauseUntil)-Date.now()+5));
@@ -104,28 +104,30 @@ async function worker() {
             }),
           }
         );
-        const data = await res.json();
+        const data = res.status === 429 ? await res.json().catch(() => ({})) : await res.json();
         const audio =
-          data.steps
+          data?.steps
             ?.filter((x) => x.type === 'model_output')
             .flatMap((x) => x.content)
-            .find((x) => x.type === 'audio') || data.output_audio;
+            .find((x) => x.type === 'audio') || data?.output_audio;
         if (!audio?.data) {
           if ([401, 402, 403].includes(res.status)) failures = 12;
           if (res.status === 429) {
-            const times = retries.get(base) || 0;
-            const retry = res.headers.get('retry-after');
-            const retryAt = Number(retry) > 0 ? Date.now() + Number(retry) * 1000 : Date.parse(retry) || 0;
-            pauseUntil = Math.max(Date.now() + 300000, retryAt);
-            spacing=Math.min(60000,spacing+10000);
-            if(times<3 && !/per.day|daily|perday/i.test(data.error?.message || '')){
-              retries.set(base,times+1);
-              queue.splice(cursor,0,row);
-              log({id,i,rateLimited:true,retryAt:pauseUntil});
-              continue;
-            }
-            log({id,i,quotaPause:true,retryAt:Math.max(pauseUntil,Date.now()+12*3600000)});
-            failures=12;
+            const now = Date.now();
+            const header = res.headers.get('retry-after')?.trim();
+            const deadline = header && /^\d+(?:\.\d+)?$/.test(header)
+              ? now + Number(header) * 1000 : Date.parse(header || '');
+            const details = data?.error?.details;
+            const delay = Array.isArray(details) && details.find(d => d?.retryDelay)?.retryDelay;
+            const seconds = /^(\d+(?:\.\d+)?)s$/.exec(delay || '') ||
+              /retry in (\d+(?:\.\d+)?)s\b/i.exec(data?.error?.message || '');
+            const serverTime = Math.max(deadline || 0, seconds ? now + Number(seconds[1])*1000 : 0);
+            pauseUntil = serverTime > now ? serverTime : now + 30*60000;
+            const source = serverTime > now ? 'api' : 'fallback';
+            cursor--;
+            log({id,i,rateLimited:true,retryAt:pauseUntil,source});
+            console.log(profile, '429', source, 'retry', new Date(pauseUntil).toISOString());
+            continue;
           }
           throw Error(
             String(res.status) + ' ' + (data.error?.status || 'no audio')

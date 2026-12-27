@@ -103,7 +103,8 @@ export const kamakuraSocietyChat: HistoryChat = {
         { letter: 'C', text: '二期作', correct: false },
         { letter: 'D', text: '二毛作', correct: true },
       ],
-      explanation: '<strong>正解はD「<ruby>二毛作<rp>(</rp><rt>にもうさく</rt><rp>)</rp></ruby>」</strong>です。同じ田んぼで米と麦など<ruby>異<rp>(</rp><rt>こと</rt><rp>)</rp></ruby>なる作物を年に2回作る農法で、西日本を中心に広まりました。',
+      explanation:
+        '<strong>正解はD「<ruby>二毛作<rp>(</rp><rt>にもうさく</rt><rp>)</rp></ruby>」</strong>です。同じ田んぼで米と麦など<ruby>異<rp>(</rp><rt>こと</rt><rp>)</rp></ruby>なる作物を年に2回作る農法で、西日本を中心に広まりました。',
     },
     {
       type: 'narrator',
@@ -118,13 +119,6 @@ export const kamakuraSocietyChat: HistoryChat = {
     },
     {
       type: 'message',
-      side: 'right',
-      characterId: 'student',
-      expression: 'curious',
-      text: '武士の暮らしはどうだったんですか？',
-    },
-    {
-      type: 'message',
       side: 'left',
       characterId: 'teacher',
       expression: 'explaining',
@@ -136,6 +130,13 @@ export const kamakuraSocietyChat: HistoryChat = {
       characterId: 'student',
       expression: 'happy',
       text: '農業も商業も発展して、どんどん<ruby>便利<rp>(</rp><rt>べんり</rt><rp>)</rp></ruby>になっていったんですね！',
+    },
+    {
+      type: 'message',
+      side: 'right',
+      characterId: 'student',
+      expression: 'curious',
+      text: '武士の暮らしはどうだったんですか？',
     },
     {
       type: 'message',
@@ -178,7 +179,8 @@ export const kamakuraSocietyChat: HistoryChat = {
         { letter: 'C', text: '宋銭', correct: true },
         { letter: 'D', text: '寛永通宝', correct: false },
       ],
-      explanation: '<strong>正解はC「<ruby>宋銭<rp>(</rp><rt>そうせん</rt><rp>)</rp></ruby>」</strong>です。<ruby>日宋貿易<rp>(</rp><rt>にっそうぼうえき</rt><rp>)</rp></ruby>で<ruby>輸入<rp>(</rp><rt>ゆにゅう</rt><rp>)</rp></ruby>された<strong>宋銭</strong>が<ruby>鎌倉時代<rp>(</rp><rt>かまくらじだい</rt><rp>)</rp></ruby>に広く<ruby>流通<rp>(</rp><rt>りゅうつう</rt><rp>)</rp></ruby>し、<ruby>貨幣経済<rp>(</rp><rt>かへいけいざい</rt><rp>)</rp></ruby>が発展しました。',
+      explanation:
+        '<strong>正解はC「<ruby>宋銭<rp>(</rp><rt>そうせん</rt><rp>)</rp></ruby>」</strong>です。<ruby>日宋貿易<rp>(</rp><rt>にっそうぼうえき</rt><rp>)</rp></ruby>で<ruby>輸入<rp>(</rp><rt>ゆにゅう</rt><rp>)</rp></ruby>された<strong>宋銭</strong>が<ruby>鎌倉時代<rp>(</rp><rt>かまくらじだい</rt><rp>)</rp></ruby>に広く<ruby>流通<rp>(</rp><rt>りゅうつう</rt><rp>)</rp></ruby>し、<ruby>貨幣経済<rp>(</rp><rt>かへいけいざい</rt><rp>)</rp></ruby>が発展しました。',
     },
     {
       type: 'end',

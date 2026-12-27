@@ -80,6 +80,21 @@
         : [];
     });
   };
+  function formatQuestion(question) {
+    const mark = 'に合うように空欄を埋めよう。';
+    const split = question.indexOf(mark) + mark.length;
+    if (split < mark.length || !question.includes('（　　　）'))
+      return esc(question);
+    return (
+      esc(question.slice(0, split)) +
+      '<span class="gap-sentence" lang="en">' +
+      esc(question.slice(split)).replace(
+        '（　　　）',
+        '<span class="gap-space">（　　　）</span>'
+      ) +
+      '</span>'
+    );
+  }
   const esc = (s) =>
     s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
   let session, signature;
@@ -304,7 +319,7 @@
           .map((i, j) => {
             const item = rows[i],
               ok = answers[j] === item.correct;
-            return `<div data-correct="${ok}"><b class="${ok ? 'right' : 'wrong'}">${ok ? '○' : '×'} 第${j + 1}問</b> ${esc(item.question)}${item.media}
+            return `<div data-correct="${ok}"><b class="${ok ? 'right' : 'wrong'}">${ok ? '○' : '×'} 第${j + 1}問</b> ${formatQuestion(item.question)}${item.media}
             ${ok ? '' : '<p class="wrong">自分の答え　' + esc(item.answers[answers[j]] ?? 'わからない') + '</p>'}
             <p class="right">${ok ? '自分の答え（正解）' : '正解'}　${esc(item.answers[item.correct])}</p>${item.detail ? '<small>' + esc(item.detail) + '</small>' : ''}</div>`;
           })
@@ -320,7 +335,7 @@
       const row = rows[ids[number - 1]];
       const chosen = answers.at(-1),
         ok = chosen === row.correct;
-      const prompt = `<h2 tabindex="-1">${esc(row.question)}</h2>${row.media}`;
+      const prompt = `<h2 tabindex="-1">${formatQuestion(row.question)}</h2>${row.media}`;
       if (judged) {
         const verdict = ok
           ? '正解！'
@@ -329,16 +344,18 @@
             : '不正解';
         stage.innerHTML =
           bar +
+          '<div class="question-card">' +
           `<div class="feedback ${ok ? 'yes' : 'no'}"><div class="verdict"><img src="/typing/art/${ok ? 'noa-joy' : 'noa-point'}.webp" alt=""><h2 tabindex="-1">${verdict}</h2></div>
           <div class="recap">${prompt}</div>
           ${ok ? '' : '<div class="answer wrong"><small>自分の答え</small>' + esc(row.answers[chosen] ?? 'わからない') + '</div>'}
           <div class="answer right"><small>正しい答え</small>${esc(row.answers[row.correct])}</div>
           ${row.detail ? '<p class="detail">' + esc(row.detail) + '</p>' : ''}
-          <div class="dock"><button class="primary" data-action="next">${number === count ? '結果を見る' : '次の問題へ'}　→</button></div></div>`;
+          <div class="dock"><button class="primary" data-action="next">${number === count ? '結果を見る' : '次の問題へ'}　→</button></div></div></div>`;
       } else {
         stage.innerHTML =
           bar +
-          `<div class="prompt">${prompt}</div><div class="options">${session.choiceOrder.map((i, position) => `<button data-choice="${i}"><i>${'ABCD'[position]}</i>${esc(row.answers[i])}</button>`).join('')}</div><button class="unknown" data-choice="-1">わからない</button>`;
+          '<div class="question-card">' +
+          `<div class="prompt">${prompt}</div><div class="options">${session.choiceOrder.map((i, position) => `<button data-choice="${i}"><i>${'ABCD'[position]}</i>${esc(row.answers[i])}</button>`).join('')}</div><button class="unknown" data-choice="-1" aria-keyshortcuts="Space">わからない<span class="shortcut">（スペース）</span></button></div>`;
       }
     }
     if (screen === 'question') window.itemStats?.start();
@@ -381,6 +398,11 @@
       return;
     if (!setup.hidden) {
       if (e.key === 'Enter') $('#begin').click();
+      return;
+    }
+    if (session.screen === 'question' && e.key === ' ') {
+      e.preventDefault();
+      choose(-1);
       return;
     }
     if (session.screen === 'question' && /^[1-4]$/.test(e.key))

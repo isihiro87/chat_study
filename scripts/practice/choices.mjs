@@ -1,3 +1,7 @@
+import { readFileSync } from 'node:fs';
+const clozeItems = JSON.parse(
+  readFileSync(new URL('./grammar-cloze.json', import.meta.url), 'utf8')
+);
 import { distractors, questionFor, relatedTerms } from './distractors.mjs';
 import { seatQuiz, capitalWrong } from './geo-options.mjs';
 import { PREFS } from '../lib/prefectures.mjs';
@@ -167,28 +171,51 @@ export function buildChoices({ topics, esc }) {
           slug === 'kenchou'
             ? seatQuiz(PREFS[Number(it.id.slice(1)) - 1][0])
             : null;
-        const answer = seat?.answer || it.term;
-        const q = seat
-          ? seat.question
-          : slug === 'genso'
-            ? it.ask + 'の元素記号は？'
-            : subject === 'english'
-              ? '「' +
-                questionFor(it, slug) +
-                '」' +
-                (it.note ? '（' + it.note + '）' : '') +
-                'に合う' +
-                (slug === 'grammar' ? '英文' : '英語') +
-                'は？'
-              : ['souri', 'tenno'].includes(slug)
-                ? it.ask + 'は誰？'
-                : questionFor(it, slug);
+        const gap =
+          slug === 'grammar' && Number(it.level) < 3
+            ? clozeItems[
+                it.id.replace(/^sentence-/, '').replace(/-\d+$/, '') +
+                  '|' +
+                  it.term
+              ]
+            : null;
+        const answer = gap ? gap[0] : seat?.answer || it.term;
+        const masked =
+          gap &&
+          it.term.replace(new RegExp('\\b' + answer + '\\b'), '（　　　）');
+        if (
+          gap &&
+          (masked === it.term ||
+            masked.replace('（　　　）', answer) !== it.term)
+        )
+          throw Error('穴埋め ' + it.id);
+        const q = gap
+          ? '「' +
+            questionFor(it, slug) +
+            '」に合うように空欄を埋めよう。' +
+            masked
+          : seat
+            ? seat.question
+            : slug === 'genso'
+              ? it.ask + 'の元素記号は？'
+              : subject === 'english'
+                ? '「' +
+                  questionFor(it, slug) +
+                  '」' +
+                  (it.note ? '（' + it.note + '）' : '') +
+                  'に合う' +
+                  (slug === 'grammar' ? '英文' : '英語') +
+                  'は？'
+                : ['souri', 'tenno'].includes(slug)
+                  ? it.ask + 'は誰？'
+                  : questionFor(it, slug);
         const seed = path + i + q;
         const correct = norm(answer);
         const forbidden = pictures.has(it.id)
           ? new Set([correct])
           : new Set(answers.get(norm(it.ask)));
         const curated =
+          gap?.slice(1) ||
           seat?.wrong ||
           distractors(it, slug, pool) ||
           (slug === 'shuto' ? capitalWrong(it, pool) : null);
@@ -281,11 +308,13 @@ export function buildChoices({ topics, esc }) {
         const pos = (hash(seed + answer) >>> 14) % 4;
         [choices[pos], choices[0]] = [choices[0], choices[pos]];
         total++;
-        const note = seat
-          ? esc(seat.note)
-          : it.note && it.note !== answer && subject !== 'english'
-            ? '（' + esc(it.note) + '）'
-            : '';
+        const note = gap
+          ? esc(it.term)
+          : seat
+            ? esc(seat.note)
+            : it.note && it.note !== answer && subject !== 'english'
+              ? '（' + esc(it.note) + '）'
+              : '';
         // A single region at 100% cannot identify a crop on its own.
         const clue = graphById
           .get(it.id)

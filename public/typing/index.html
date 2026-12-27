@@ -57,7 +57,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="study.css?v=15">
+<link rel="stylesheet" href="study.css?v=16">
 <link rel="stylesheet" href="selection.css?v=4">
 </head>
 <body>
@@ -150,7 +150,7 @@
       </details>
       <details>
         <summary>答えがわからないときは？</summary>
-        <p>「わからない」を押すか、スペースキーを押すと答えが出ます。1問ごとの時間（答えの長さに合わせて8秒から。短い答えほど短い）がなくなったときや、3回続けてまちがえたときも、自動で答えが表示されます。のこり時間は「わからない」の上のバーでわかります。</p>
+        <p>「わからない」を押すか、スペースキーを押すと答えが出ます。1問ごとの時間（答えの長さに合わせて8秒から。短い答えほど短い）がなくなったときや、3回続けてまちがえたときも、自動で答えが表示されます。のこり時間は問題カードの上のオレンジ色のバーでわかります。</p>
       </details>
       <details>
         <summary>全国ランキングにはどうやって参加しますか？</summary>
@@ -176,7 +176,7 @@
       <span class="pos mono" id="plPos"></span>
       <span class="playbar-end"><span class="combo" id="combo"></span><button type="button" class="sound-toggle" data-sound-toggle title="音のオン／オフ" aria-label="音" aria-pressed="true">🔊</button></span>
     </div>
-    <div class="timewrap"><div id="timebar"></div></div>
+    <div class="timewrap"><div id="timebar"></div><div id="revealBar" hidden title="のこり時間。なくなると答えが出ます"></div></div>
 
     <div class="stage" id="stage">
       <ol class="nenpyo" id="nenpyo" style="display:none;" aria-label="年表"></ol>
@@ -187,7 +187,6 @@
       </div>
       <div class="hintline" id="hintLine"></div>
       <div class="study-actions" id="studyActions" hidden>
-        <div class="reveal-time" title="のこり時間。なくなると答えが出ます"><i id="revealBar"></i></div>
         <button class="btn" id="revealBtn" aria-keyshortcuts="Space">わからない（スペース）</button>
       </div>
       <dialog id="pauseDialog">
@@ -372,6 +371,6 @@
 <script src="ranking-config.js"></script>
 <script src="device.js"></script><script defer src="/typing/recommend.js?v=2"></script>
 <link rel="stylesheet" href="/typing/mix.css"><script defer src="/typing/mix.js"></script><script src="/typing/item-stats.js"></script><script src="ranking.js?v=15"></script>
-<script src="review-timing.js?v=1"></script><script src="study.js?v=30"></script>
+<script src="review-timing.js?v=1"></script><script src="study.js?v=31"></script>
 </body>
 </html>

@@ -26,7 +26,7 @@ const visuals = {
   tenno: ['scroll', '歴代天皇', '初代から順番に覚えよう'],
   souri: ['gaslamp', '歴代総理大臣', '就任順と名前を確認'],
   eitango: ['top-eitango', '英単語', '日本語に合う英単語を選ぼう'],
-  grammar: ['book', '英文法', '日本語訳に合う例文を選ぼう'],
+  grammar: ['book', '英文法', '穴埋めと英文選択で文法を練習しよう'],
   rika: ['top-rika', '理科', '学年・分野別に用語を確認'],
   genso: ['top-genso', '元素記号', '元素の名前から記号を選ぼう'],
 };
@@ -163,7 +163,7 @@ export function buildQA({
 <title>${escape(title)}｜クイズでスタディ</title><meta name="description" content="${escape(desc)}"><link rel="canonical" href="${canonical}">
 <meta property="og:title" content="${escape(title)}"><meta property="og:description" content="${escape(desc)}"><meta property="og:url" content="${canonical}"><meta property="og:type" content="website"><meta property="og:locale" content="ja_JP"><meta property="og:site_name" content="クイズでスタディ"><meta property="og:image" content="${site}/practice/share.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.png"><link rel="stylesheet" href="${root}quiz.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap">
-<script type="application/ld+json">${JSON.stringify(ld).replaceAll('<', '\\u003c')}</script>${kind === 'play' ? '<script defer src="/typing/ranking-config.js"></script><script defer src="/typing/item-stats.js"></script>' : ''}<link rel="stylesheet" href="/typing/mix.css"><script defer src="/typing/mix.js"></script><script defer src="${root}quiz.js?v=2"></script></head>
+<script type="application/ld+json">${JSON.stringify(ld).replaceAll('<', '\\u003c')}</script>${kind === 'play' ? '<script defer src="/typing/ranking-config.js"></script><script defer src="/typing/item-stats.js"></script>' : ''}<link rel="stylesheet" href="/typing/mix.css"><script defer src="/typing/mix.js"></script><script defer src="${root}quiz.js?v=3"></script></head>
 <body class="${kind}">${menu}<main>${bread}${body}${lookup}</main><footer><a href="/practice/terms/">用語一覧</a><a href="${root}">一問一答トップ</a><a href="/typing/top/">タイプでスタディ</a><a href="/practice/">練習問題</a><a href="/">チャットでスタディ</a></footer></body></html>`
     );
   }

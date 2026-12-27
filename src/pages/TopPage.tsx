@@ -165,7 +165,11 @@ export function TopPage() {
   }, [debouncedQuery]);
 
   return (
-    <div className="min-h-screen bg-[#f5f8f8]">
+    <div className="isolate min-h-screen bg-[#f5f8f8]">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-x-0 bottom-0 top-20 -z-10 hidden bg-[url('/images/home-stationery.webp')] bg-[length:100%_auto] bg-center bg-no-repeat min-[960px]:block"
+      />
       <SEOHead
         path="/"
         title="中学生の無料練習問題・プリントとチャット解説"
@@ -207,23 +211,15 @@ export function TopPage() {
         </Link>
       </header>
 
-      <div className="mx-auto max-w-2xl px-4 pt-6 md:grid md:max-w-5xl md:grid-cols-[1.1fr_1fr] md:items-start md:gap-8 md:px-6 md:pt-8">
+      <div className="mx-auto max-w-2xl px-4 pt-6 md:px-6 md:pt-8">
         <div className="min-w-0">
-          <div className="flex items-center justify-between">
-            <h2 className="text-xl font-bold text-slate-800">
-              <span
-                className="mr-2 inline-block h-5 w-1.5 rounded-full bg-teal-600 align-middle"
-                aria-hidden="true"
-              />
-              チャットで学ぶ
-            </h2>
-            <a
-              className="text-sm font-bold text-teal-700"
-              href="/practice/chats/"
-            >
-              解説一覧 →
-            </a>
-          </div>
+          <h2 className="text-xl font-bold text-slate-800">
+            <span
+              className="mr-2 inline-block h-5 w-1.5 rounded-full bg-teal-600 align-middle"
+              aria-hidden="true"
+            />
+            チャットで学ぶ
+          </h2>
 
           {/* 検索バー */}
           <div className="pt-4">

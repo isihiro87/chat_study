@@ -6,10 +6,10 @@ import { chatFigures } from '../src/utils/chatFigures.ts';
 
 const extras = JSON.parse(fs.readFileSync('src/utils/workbookImages.json','utf8'));
 for (const id of Object.keys(extras)) assert.ok(chatLoaders[id], id);
-for (const prefix of ['geo', 'sci']) {
+for (const prefix of ['geo', 'sci', 'history']) {
   let units = 0, sections = 0, total = 0, mapped = 0;
   for (const [id, load] of Object.entries(chatLoaders)) {
-    if (!id.startsWith(prefix)) continue;
+    if (prefix === 'history' ? !extras[id] || /^(geo|sci)/.test(id) : !id.startsWith(prefix)) continue;
     const chat = await load();
     const { figures, attached } = chatFigures(chat);
     units++;
@@ -27,7 +27,7 @@ for (const prefix of ['geo', 'sci']) {
       counts[counts.length - 1]++;
       total++;
     }
-    counts.forEach((n,i) => assert.ok(n > 0, id + ' missing in section ' + (i+1)));
+    if (prefix !== 'history') counts.forEach((n,i) => assert.ok(n > 0, id + ' missing in section ' + (i+1)));
     sections += counts.length;
   }
   console.log({prefix, units, sections, total, mapped});

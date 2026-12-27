@@ -1,0 +1,1701 @@
+{
+  "be-verbs|I am a student.": [
+    "am",
+    "is",
+    "are",
+    "be"
+  ],
+  "be-verbs|She is kind.": [
+    "is",
+    "am",
+    "are",
+    "be"
+  ],
+  "be-verbs|I am Ken.": [
+    "am",
+    "is",
+    "are",
+    "be"
+  ],
+  "be-verbs|It is sunny.": [
+    "is",
+    "am",
+    "are",
+    "be"
+  ],
+  "be-verbs|Are you busy?": [
+    "Are",
+    "Is",
+    "Does",
+    "Do"
+  ],
+  "be-verbs|You are my friend.": [
+    "are",
+    "am",
+    "is",
+    "be"
+  ],
+  "be-verbs|This is a pencil.": [
+    "is",
+    "am",
+    "are",
+    "be"
+  ],
+  "be-verbs|I am not Takuya.": [
+    "am not",
+    "not am",
+    "is not",
+    "do not"
+  ],
+  "be-verbs|He is not a doctor.": [
+    "is",
+    "am",
+    "are",
+    "be"
+  ],
+  "general-verbs|I play tennis.": [
+    "play",
+    "plays",
+    "playing",
+    "am play"
+  ],
+  "general-verbs|I like English.": [
+    "like",
+    "likes",
+    "liking",
+    "am like"
+  ],
+  "general-verbs|I play soccer.": [
+    "play",
+    "plays",
+    "playing",
+    "am play"
+  ],
+  "general-verbs|We run.": [
+    "run",
+    "runs",
+    "running",
+    "are run"
+  ],
+  "general-verbs|I have two dogs.": [
+    "have",
+    "has",
+    "having",
+    "am have"
+  ],
+  "general-verbs|I do not watch TV.": [
+    "do not",
+    "does not",
+    "am not",
+    "not"
+  ],
+  "general-verbs|Do you like music?": [
+    "Do",
+    "Does",
+    "Is",
+    "Are"
+  ],
+  "general-verbs|We study English.": [
+    "study",
+    "studies",
+    "studying",
+    "are study"
+  ],
+  "can|I cannot ski.": [
+    "cannot",
+    "do not can",
+    "am not can",
+    "cannot to"
+  ],
+  "can|We can dance.": [
+    "can",
+    "cans",
+    "is can",
+    "can to"
+  ],
+  "can|I cannot drive.": [
+    "drive",
+    "drives",
+    "driving",
+    "to drive"
+  ],
+  "can|Birds can fly.": [
+    "fly",
+    "flies",
+    "flying",
+    "to fly"
+  ],
+  "can|Can you dance?": [
+    "dance",
+    "dances",
+    "dancing",
+    "to dance"
+  ],
+  "can|I can swim fast.": [
+    "swim",
+    "swims",
+    "swimming",
+    "to swim"
+  ],
+  "can|She can speak English.": [
+    "speak",
+    "speaks",
+    "speaking",
+    "to speak"
+  ],
+  "can|Can you cook curry?": [
+    "cook",
+    "cooks",
+    "cooking",
+    "to cook"
+  ],
+  "can|Can he run fast?": [
+    "run",
+    "runs",
+    "running",
+    "to run"
+  ],
+  "nouns|This is a book.": [
+    "a",
+    "an",
+    "two",
+    "何も入れない"
+  ],
+  "nouns|I have a dog.": [
+    "a",
+    "an",
+    "some",
+    "何も入れない"
+  ],
+  "nouns|Dogs run.": [
+    "Dogs",
+    "Dog",
+    "Doges",
+    "A dogs"
+  ],
+  "nouns|I like apples.": [
+    "apples",
+    "apple",
+    "a apples",
+    "an apples"
+  ],
+  "nouns|That is an apple.": [
+    "an",
+    "a",
+    "two",
+    "何も入れない"
+  ],
+  "nouns|This is an egg.": [
+    "an",
+    "a",
+    "three",
+    "何も入れない"
+  ],
+  "nouns|I have two pens.": [
+    "pens",
+    "pen",
+    "penes",
+    "a pen"
+  ],
+  "nouns|I have three books.": [
+    "books",
+    "book",
+    "bookes",
+    "a book"
+  ],
+  "question-words|What is this?": [
+    "What",
+    "Who",
+    "When",
+    "Where"
+  ],
+  "question-words|Who is he?": [
+    "Who",
+    "What",
+    "When",
+    "Where"
+  ],
+  "question-words|Who are you?": [
+    "are",
+    "am",
+    "is",
+    "be"
+  ],
+  "question-words|Where is Ken?": [
+    "Where",
+    "What",
+    "Who",
+    "When"
+  ],
+  "question-words|What is that?": [
+    "is",
+    "am",
+    "are",
+    "be"
+  ],
+  "question-words|Who is that boy?": [
+    "Who",
+    "What",
+    "When",
+    "Where"
+  ],
+  "question-words|Where is the station?": [
+    "Where",
+    "What",
+    "Who",
+    "When"
+  ],
+  "question-words|When is your birthday?": [
+    "When",
+    "Why",
+    "Who",
+    "Where"
+  ],
+  "question-words|How are you today?": [
+    "How",
+    "What",
+    "Who",
+    "When"
+  ],
+  "nouns-advanced|These are my pens.": [
+    "These",
+    "This",
+    "That",
+    "It"
+  ],
+  "nouns-advanced|I have some notebooks.": [
+    "some",
+    "a",
+    "an",
+    "much"
+  ],
+  "nouns-advanced|These are apples.": [
+    "apples",
+    "apple",
+    "an apples",
+    "appleses"
+  ],
+  "nouns-advanced|Those are mine.": [
+    "Those",
+    "That",
+    "This",
+    "It"
+  ],
+  "nouns-advanced|We have no pets.": [
+    "no",
+    "not",
+    "a",
+    "an"
+  ],
+  "nouns-advanced|Three men are on the bench.": [
+    "men",
+    "man",
+    "mans",
+    "mens"
+  ],
+  "nouns-advanced|I brush my teeth every day.": [
+    "teeth",
+    "tooth",
+    "tooths",
+    "teeths"
+  ],
+  "nouns-advanced|How many erasers do you have?": [
+    "erasers",
+    "eraser",
+    "an eraser",
+    "eraseres"
+  ],
+  "nouns-advanced|Do you have any questions?": [
+    "any",
+    "a",
+    "an",
+    "much"
+  ],
+  "question-patterns|What do you read?": [
+    "What",
+    "Who",
+    "When",
+    "Where"
+  ],
+  "question-patterns|I get up at six.": [
+    "at",
+    "on",
+    "in",
+    "to"
+  ],
+  "question-patterns|What time is it?": [
+    "What",
+    "Who",
+    "Where",
+    "When"
+  ],
+  "question-patterns|Where do you live?": [
+    "Where",
+    "What",
+    "Who",
+    "When"
+  ],
+  "question-patterns|How old are you?": [
+    "How",
+    "When",
+    "Who",
+    "Where"
+  ],
+  "question-patterns|How do you come to school?": [
+    "How",
+    "Where",
+    "When",
+    "What"
+  ],
+  "question-patterns|When do you play tennis?": [
+    "When",
+    "What",
+    "Who",
+    "Where"
+  ],
+  "question-patterns|Where do you play soccer?": [
+    "Where",
+    "What",
+    "Who",
+    "When"
+  ],
+  "question-patterns|Why do you like English?": [
+    "Why",
+    "What",
+    "Who",
+    "When"
+  ],
+  "imperatives|Open the door.": [
+    "Open",
+    "Opens",
+    "Opening",
+    "To open"
+  ],
+  "imperatives|Wash your hands.": [
+    "Wash",
+    "Washes",
+    "Washing",
+    "To wash"
+  ],
+  "imperatives|Be quiet.": [
+    "Be",
+    "Is",
+    "Are",
+    "Being"
+  ],
+  "imperatives|Sit down.": [
+    "Sit",
+    "Sits",
+    "Sitting",
+    "To sit"
+  ],
+  "imperatives|Come here.": [
+    "Come",
+    "Comes",
+    "Coming",
+    "To come"
+  ],
+  "imperatives|Close the window.": [
+    "Close",
+    "Closes",
+    "Closing",
+    "To close"
+  ],
+  "imperatives|Look at the blackboard.": [
+    "at",
+    "to",
+    "on",
+    "何も入れない"
+  ],
+  "imperatives|Please read this book.": [
+    "read",
+    "reads",
+    "reading",
+    "to read"
+  ],
+  "imperatives|Please listen to me.": [
+    "to",
+    "at",
+    "on",
+    "何も入れない"
+  ],
+  "third-person-singular|Haruto enjoys sports.": [
+    "enjoys",
+    "enjoy",
+    "enjoyes",
+    "enjoying"
+  ],
+  "third-person-singular|She plays tennis.": [
+    "plays",
+    "play",
+    "playes",
+    "playing"
+  ],
+  "third-person-singular|Ken studies math.": [
+    "studies",
+    "study",
+    "studys",
+    "studying"
+  ],
+  "third-person-singular|It rains.": [
+    "rains",
+    "rain",
+    "rained",
+    "is rain"
+  ],
+  "third-person-singular|She sings.": [
+    "sings",
+    "sing",
+    "singing",
+    "is sing"
+  ],
+  "third-person-singular|Fumiya lives in Hawaii.": [
+    "lives",
+    "live",
+    "living",
+    "is live"
+  ],
+  "third-person-singular|My sister has a pen.": [
+    "has",
+    "have",
+    "haves",
+    "is have"
+  ],
+  "third-person-singular|He does not like milk.": [
+    "does not",
+    "do not",
+    "is not",
+    "not"
+  ],
+  "third-person-singular|Does she sing well?": [
+    "Does",
+    "Do",
+    "Is",
+    "Are"
+  ],
+  "pronouns|Please help me.": [
+    "me",
+    "I",
+    "my",
+    "mine"
+  ],
+  "pronouns|I know him.": [
+    "him",
+    "he",
+    "his",
+    "they"
+  ],
+  "pronouns|Please call us.": [
+    "us",
+    "we",
+    "our",
+    "ours"
+  ],
+  "pronouns|It is yours.": [
+    "yours",
+    "you",
+    "your",
+    "yourself"
+  ],
+  "pronouns|I like them.": [
+    "them",
+    "they",
+    "their",
+    "theirs"
+  ],
+  "pronouns|We are good friends.": [
+    "We",
+    "Us",
+    "Our",
+    "Ours"
+  ],
+  "pronouns|These are our notebooks.": [
+    "our",
+    "we",
+    "us",
+    "ours"
+  ],
+  "pronouns|This bike is mine.": [
+    "mine",
+    "I",
+    "my",
+    "me"
+  ],
+  "pronouns|Whose pencil is this?": [
+    "Whose",
+    "Who",
+    "What’s",
+    "Who’s"
+  ],
+  "present-progressive|I am eating lunch.": [
+    "am",
+    "is",
+    "are",
+    "be"
+  ],
+  "present-progressive|He is not sleeping.": [
+    "sleeping",
+    "sleeps",
+    "sleep",
+    "to sleep"
+  ],
+  "present-progressive|I am running.": [
+    "running",
+    "runing",
+    "run",
+    "runs"
+  ],
+  "present-progressive|She is singing.": [
+    "singing",
+    "sings",
+    "sing",
+    "singging"
+  ],
+  "present-progressive|Is he studying?": [
+    "Is",
+    "Are",
+    "Does",
+    "Do"
+  ],
+  "present-progressive|We are playing soccer now.": [
+    "are",
+    "am",
+    "is",
+    "be"
+  ],
+  "present-progressive|He is reading a book now.": [
+    "reading",
+    "read",
+    "reads",
+    "to read"
+  ],
+  "present-progressive|Are you studying Japanese now?": [
+    "Are",
+    "Is",
+    "Does",
+    "Do"
+  ],
+  "present-progressive|What is your father doing now?": [
+    "is",
+    "am",
+    "are",
+    "be"
+  ],
+  "exclamatives|How fast he runs!": [
+    "How",
+    "What",
+    "What a",
+    "What an"
+  ],
+  "exclamatives|What a nice day!": [
+    "What a",
+    "What an",
+    "How",
+    "What"
+  ],
+  "exclamatives|How nice!": [
+    "How",
+    "What",
+    "What a",
+    "What an"
+  ],
+  "exclamatives|How pretty!": [
+    "How",
+    "What",
+    "What a",
+    "What an"
+  ],
+  "exclamatives|What a surprise!": [
+    "What a",
+    "What",
+    "How",
+    "What an"
+  ],
+  "exclamatives|What an interesting story!": [
+    "What an",
+    "How an",
+    "What a",
+    "How"
+  ],
+  "exclamatives|How cute this dog is!": [
+    "How",
+    "What",
+    "What a",
+    "What an"
+  ],
+  "exclamatives|What beautiful flowers these are!": [
+    "What",
+    "What a",
+    "How",
+    "What an"
+  ],
+  "exclamatives|How tall you are!": [
+    "How",
+    "What",
+    "What a",
+    "What an"
+  ],
+  "past-tense|I played tennis yesterday.": [
+    "played",
+    "play",
+    "plays",
+    "playing"
+  ],
+  "past-tense|Were you busy yesterday?": [
+    "Were",
+    "Was",
+    "Are",
+    "Did"
+  ],
+  "past-tense|I was tired.": [
+    "was",
+    "were",
+    "is",
+    "are"
+  ],
+  "past-tense|She ran fast.": [
+    "ran",
+    "run",
+    "runs",
+    "runned"
+  ],
+  "past-tense|It was raining.": [
+    "was",
+    "were",
+    "is",
+    "are"
+  ],
+  "past-tense|I was in Canada last winter.": [
+    "was",
+    "were",
+    "is",
+    "are"
+  ],
+  "past-tense|The students were in the classroom then.": [
+    "were",
+    "was",
+    "is",
+    "are"
+  ],
+  "past-tense|We stayed in Hokkaido for a week.": [
+    "stayed",
+    "stay",
+    "stays",
+    "staying"
+  ],
+  "past-tense|Did you go to Kyoto last week?": [
+    "go",
+    "went",
+    "goes",
+    "going"
+  ],
+  "future|The festival will begin at seven.": [
+    "begin",
+    "begins",
+    "beginning",
+    "to begin"
+  ],
+  "future|Will you be home tonight?": [
+    "be",
+    "is",
+    "are",
+    "being"
+  ],
+  "future|I will go.": [
+    "go",
+    "goes",
+    "going",
+    "to go"
+  ],
+  "future|It will snow.": [
+    "snow",
+    "snows",
+    "snowing",
+    "to snow"
+  ],
+  "future|We will win.": [
+    "win",
+    "wins",
+    "winning",
+    "to win"
+  ],
+  "future|I am going to visit Kyoto next week.": [
+    "am going to",
+    "am go to",
+    "going to",
+    "am going"
+  ],
+  "future|Ken is going to eat ramen for lunch.": [
+    "is going to",
+    "are going to",
+    "goes to",
+    "is go to"
+  ],
+  "future|Are you going to make dinner tonight?": [
+    "Are",
+    "Is",
+    "Does",
+    "Do"
+  ],
+  "future|I will help you with your homework.": [
+    "help",
+    "helps",
+    "helping",
+    "to help"
+  ],
+  "sentence-structures|Birds fly.": [
+    "fly",
+    "flies",
+    "flying",
+    "are fly"
+  ],
+  "sentence-structures|Tom runs fast.": [
+    "runs",
+    "run",
+    "running",
+    "is run"
+  ],
+  "sentence-structures|She looks happy.": [
+    "happy",
+    "happily",
+    "happiness",
+    "happier than"
+  ],
+  "sentence-structures|Dogs bark.": [
+    "bark",
+    "barks",
+    "barking",
+    "are bark"
+  ],
+  "sentence-structures|I love music.": [
+    "love",
+    "loves",
+    "loving",
+    "am love"
+  ],
+  "sentence-structures|We call him Taku.": [
+    "him",
+    "he",
+    "his",
+    "himself"
+  ],
+  "sentence-structures|He became a doctor.": [
+    "became",
+    "become",
+    "becoming",
+    "was become"
+  ],
+  "sentence-structures|I read a book yesterday.": [
+    "a",
+    "an",
+    "two",
+    "何も入れない"
+  ],
+  "sentence-structures|He sent me a letter.": [
+    "me",
+    "I",
+    "my",
+    "myself"
+  ],
+  "conjunctions|I stayed home because it was raining.": [
+    "because",
+    "if",
+    "before",
+    "that"
+  ],
+  "conjunctions|I think that English is interesting.": [
+    "that",
+    "who",
+    "where",
+    "which"
+  ],
+  "conjunctions|I think you are right.": [
+    "are",
+    "is",
+    "am",
+    "be"
+  ],
+  "conjunctions|Call me when you arrive.": [
+    "arrive",
+    "arrives",
+    "will arrive",
+    "arriving"
+  ],
+  "conjunctions|Come if you can.": [
+    "if",
+    "because",
+    "that",
+    "who"
+  ],
+  "conjunctions|I hope that you will visit our shop.": [
+    "that",
+    "because",
+    "where",
+    "who"
+  ],
+  "conjunctions|I know that this restaurant is famous.": [
+    "that",
+    "who",
+    "where",
+    "which"
+  ],
+  "conjunctions|She was happy because she got a present.": [
+    "because",
+    "if",
+    "before",
+    "that"
+  ],
+  "conjunctions|I was reading when my brother came home.": [
+    "when",
+    "that",
+    "until",
+    "who"
+  ],
+  "infinitives|I want to study English.": [
+    "to study",
+    "study",
+    "studies",
+    "to studying"
+  ],
+  "infinitives|We have homework to do.": [
+    "to do",
+    "do",
+    "to doing",
+    "to does"
+  ],
+  "infinitives|I want to go.": [
+    "to go",
+    "go",
+    "going",
+    "to going"
+  ],
+  "infinitives|He likes to cook.": [
+    "cook",
+    "cooks",
+    "cooking",
+    "cooked"
+  ],
+  "infinitives|I need to sleep.": [
+    "sleep",
+    "sleeps",
+    "sleeping",
+    "slept"
+  ],
+  "infinitives|I want to be a nurse.": [
+    "to be",
+    "be",
+    "to is",
+    "being"
+  ],
+  "infinitives|She likes to play the piano.": [
+    "play",
+    "plays",
+    "playing",
+    "played"
+  ],
+  "infinitives|I want something to eat.": [
+    "to eat",
+    "eat",
+    "to eating",
+    "to eats"
+  ],
+  "infinitives|I am glad to meet you.": [
+    "to meet",
+    "meet",
+    "to meeting",
+    "meets"
+  ],
+  "gerund|I enjoy cooking.": [
+    "cooking",
+    "cook",
+    "cooks",
+    "to cook"
+  ],
+  "gerund|He stopped talking.": [
+    "talking",
+    "talk",
+    "talks",
+    "talked"
+  ],
+  "gerund|I like singing.": [
+    "singing",
+    "sing",
+    "sings",
+    "sang"
+  ],
+  "gerund|Swimming is fun.": [
+    "Swimming",
+    "Swim",
+    "Swims",
+    "Swam"
+  ],
+  "gerund|They enjoy camping.": [
+    "camping",
+    "camp",
+    "camps",
+    "to camp"
+  ],
+  "gerund|Reading books is fun.": [
+    "Reading",
+    "Read",
+    "Reads",
+    "To reading"
+  ],
+  "gerund|She finished doing her homework.": [
+    "doing",
+    "do",
+    "does",
+    "to do"
+  ],
+  "gerund|I like drawing pictures.": [
+    "drawing",
+    "draws",
+    "drew",
+    "draw"
+  ],
+  "gerund|My hobby is taking photos.": [
+    "taking",
+    "take",
+    "takes",
+    "took"
+  ],
+  "there|There was a tree here.": [
+    "was",
+    "were",
+    "am",
+    "be"
+  ],
+  "there|There were many people there.": [
+    "were",
+    "was",
+    "am",
+    "be"
+  ],
+  "there|There are three cats.": [
+    "are",
+    "am",
+    "is",
+    "be"
+  ],
+  "there|There is a problem.": [
+    "There",
+    "Their",
+    "They",
+    "These"
+  ],
+  "there|There were no seats.": [
+    "were",
+    "was",
+    "am",
+    "be"
+  ],
+  "there|There is a cat on the bed.": [
+    "is",
+    "am",
+    "are",
+    "be"
+  ],
+  "there|There are two parks in my town.": [
+    "are",
+    "am",
+    "is",
+    "be"
+  ],
+  "there|Is there a bank near here?": [
+    "Is",
+    "Are",
+    "Does",
+    "Do"
+  ],
+  "there|There is no water in the bottle.": [
+    "There",
+    "Their",
+    "They",
+    "These"
+  ],
+  "modal-verbs|You may sit here.": [
+    "sit",
+    "sits",
+    "sitting",
+    "to sit"
+  ],
+  "modal-verbs|You must stop.": [
+    "stop",
+    "stops",
+    "stopping",
+    "to stop"
+  ],
+  "modal-verbs|I must go.": [
+    "go",
+    "goes",
+    "going",
+    "to go"
+  ],
+  "modal-verbs|It may snow.": [
+    "snow",
+    "snows",
+    "snowing",
+    "to snow"
+  ],
+  "modal-verbs|You should sleep.": [
+    "sleep",
+    "sleeps",
+    "sleeping",
+    "to sleep"
+  ],
+  "modal-verbs|You must clean your room.": [
+    "clean",
+    "cleans",
+    "cleaning",
+    "to clean"
+  ],
+  "modal-verbs|You must wash your hands.": [
+    "wash",
+    "washes",
+    "washing",
+    "to wash"
+  ],
+  "modal-verbs|It may rain this afternoon.": [
+    "rain",
+    "rains",
+    "raining",
+    "to rain"
+  ],
+  "modal-verbs|She has to leave now.": [
+    "has",
+    "have",
+    "having",
+    "haves"
+  ],
+  "comparison|Mike is taller than Ken.": [
+    "taller",
+    "tall",
+    "tallest",
+    "more taller"
+  ],
+  "comparison|Yuki sings better than her sister.": [
+    "better",
+    "good",
+    "best",
+    "more better"
+  ],
+  "comparison|Ken runs faster.": [
+    "faster",
+    "fast",
+    "fastest",
+    "more faster"
+  ],
+  "comparison|Which is bigger?": [
+    "bigger",
+    "biger",
+    "biggest",
+    "more bigger"
+  ],
+  "comparison|This bag is bigger than that one.": [
+    "bigger",
+    "biger",
+    "biggest",
+    "more bigger"
+  ],
+  "comparison|He is the strongest of the three.": [
+    "strongest",
+    "stronger",
+    "strong",
+    "most strongest"
+  ],
+  "comparison|Ken is not as tall as Tom.": [
+    "tall",
+    "taller",
+    "tallest",
+    "more tall"
+  ],
+  "comparison|Which do you like better, tea or coffee?": [
+    "better",
+    "best",
+    "good",
+    "more better"
+  ],
+  "passive-voice|This dish is called sushi.": [
+    "called",
+    "call",
+    "calls",
+    "calling"
+  ],
+  "passive-voice|Butter is made from milk.": [
+    "made",
+    "make",
+    "makes",
+    "making"
+  ],
+  "passive-voice|English is spoken here.": [
+    "spoken",
+    "speak",
+    "spoke",
+    "speaks"
+  ],
+  "passive-voice|It was painted yesterday.": [
+    "painted",
+    "paint",
+    "paints",
+    "painting"
+  ],
+  "passive-voice|Rice is grown here.": [
+    "grown",
+    "grow",
+    "grew",
+    "growing"
+  ],
+  "passive-voice|English is spoken in many countries.": [
+    "spoken",
+    "speak",
+    "spoke",
+    "speaking"
+  ],
+  "passive-voice|This song was written by her.": [
+    "written",
+    "write",
+    "wrote",
+    "writing"
+  ],
+  "passive-voice|These pictures were taken last week.": [
+    "taken",
+    "took",
+    "take",
+    "taking"
+  ],
+  "passive-voice|This desk is made of wood.": [
+    "made",
+    "make",
+    "makes",
+    "making"
+  ],
+  "present-perfect|Have you ever been to Kyoto?": [
+    "been",
+    "be",
+    "was",
+    "being"
+  ],
+  "present-perfect|I have lost my key.": [
+    "lost",
+    "lose",
+    "loses",
+    "losing"
+  ],
+  "present-perfect|He has just left.": [
+    "has",
+    "have",
+    "is",
+    "are"
+  ],
+  "present-perfect|Have you finished yet?": [
+    "Have",
+    "Has",
+    "Do",
+    "Are"
+  ],
+  "present-perfect|We have met before.": [
+    "met",
+    "meet",
+    "meets",
+    "meeting"
+  ],
+  "present-perfect|She has studied English for six years.": [
+    "has",
+    "have",
+    "is",
+    "are"
+  ],
+  "present-perfect|We have been friends for a long time.": [
+    "for",
+    "since",
+    "from",
+    "at"
+  ],
+  "present-perfect|Have you ever read this novel?": [
+    "Have",
+    "Has",
+    "Did",
+    "Are"
+  ],
+  "present-perfect|She has already finished the dishes.": [
+    "has",
+    "have",
+    "is",
+    "are"
+  ],
+  "make-show|The award made him proud.": [
+    "him",
+    "he",
+    "his",
+    "himself"
+  ],
+  "make-show|Music makes me happy.": [
+    "makes",
+    "make",
+    "making",
+    "is make"
+  ],
+  "make-show|She made us laugh.": [
+    "laugh",
+    "laughs",
+    "to laugh",
+    "laughed"
+  ],
+  "make-show|Rain makes me sad.": [
+    "me",
+    "my",
+    "mine",
+    "I"
+  ],
+  "make-show|He made us run.": [
+    "run",
+    "runs",
+    "to run",
+    "ran"
+  ],
+  "make-show|The warm soup made us sleepy.": [
+    "us",
+    "we",
+    "our",
+    "ours"
+  ],
+  "make-show|His words made me angry last night.": [
+    "me",
+    "I",
+    "my",
+    "mine"
+  ],
+  "make-show|The sad story made her cry.": [
+    "cry",
+    "cries",
+    "to cry",
+    "cried"
+  ],
+  "make-show|He showed me that the news was true.": [
+    "me",
+    "I",
+    "my",
+    "mine"
+  ],
+  "present-perfect-progressive|How long have you been swimming?": [
+    "have",
+    "has",
+    "are",
+    "do"
+  ],
+  "present-perfect-progressive|What have you been doing?": [
+    "been",
+    "be",
+    "being",
+    "was"
+  ],
+  "present-perfect-progressive|I have been looking for you.": [
+    "looking",
+    "look",
+    "looks",
+    "looked"
+  ],
+  "present-perfect-progressive|It has been snowing.": [
+    "has",
+    "have",
+    "is",
+    "are"
+  ],
+  "present-perfect-progressive|Has he been practicing?": [
+    "Has",
+    "Have",
+    "Is",
+    "Does"
+  ],
+  "present-perfect-progressive|I have been studying for two hours.": [
+    "been studying",
+    "be studying",
+    "been study",
+    "studying"
+  ],
+  "present-perfect-progressive|She has been running since this morning.": [
+    "since",
+    "for",
+    "from",
+    "at"
+  ],
+  "present-perfect-progressive|They have been waiting for thirty minutes.": [
+    "waiting",
+    "wait",
+    "waits",
+    "waited"
+  ],
+  "present-perfect-progressive|It has been raining since yesterday.": [
+    "has",
+    "have",
+    "is",
+    "are"
+  ],
+  "infinitives-advanced|Let me help you with the dishes.": [
+    "help",
+    "helps",
+    "to help",
+    "helping"
+  ],
+  "infinitives-advanced|My parents let me go to the concert.": [
+    "go",
+    "goes",
+    "to go",
+    "went"
+  ],
+  "infinitives-advanced|Help me clean up.": [
+    "clean",
+    "cleans",
+    "cleaning",
+    "cleaned"
+  ],
+  "infinitives-advanced|I want you to stay.": [
+    "to stay",
+    "stay",
+    "staying",
+    "to staying"
+  ],
+  "infinitives-advanced|He asked me to wait.": [
+    "to wait",
+    "wait",
+    "waiting",
+    "to waiting"
+  ],
+  "infinitives-advanced|It is difficult for him to wake up early.": [
+    "for him",
+    "for he",
+    "to he",
+    "him"
+  ],
+  "infinitives-advanced|Can you help me carry this heavy box?": [
+    "me",
+    "my",
+    "mine",
+    "I"
+  ],
+  "infinitives-advanced|She told me not to be late again.": [
+    "not to be",
+    "not be",
+    "to not",
+    "not to is"
+  ],
+  "infinitives-advanced|It is fun for me to learn new words.": [
+    "for me",
+    "for I",
+    "to I",
+    "me"
+  ],
+  "indirect-questions|I know what he wants.": [
+    "he wants",
+    "does he want",
+    "he want",
+    "wants he"
+  ],
+  "indirect-questions|Tell me who broke the window.": [
+    "who",
+    "what time",
+    "where",
+    "when"
+  ],
+  "indirect-questions|I know who won.": ["who","whose","whom","where"],
+  "indirect-questions|Guess where I went.": [
+    "I went",
+    "did I go",
+    "went I",
+    "I goes"
+  ],
+  "indirect-questions|I wonder why he left.": [
+    "he left",
+    "did he leave",
+    "he leave",
+    "left he"
+  ],
+  "indirect-questions|Do you know where she lives?": [
+    "she lives",
+    "does she live",
+    "she live",
+    "lives she"
+  ],
+  "indirect-questions|I wonder how old he is.": [
+    "he is",
+    "is he",
+    "he are",
+    "does he"
+  ],
+  "indirect-questions|Do you know when he will come?": [
+    "he will come",
+    "will he come",
+    "he will comes",
+    "does he come"
+  ],
+  "indirect-questions|Tell me what you have done today.": [
+    "you have done",
+    "have you done",
+    "you have did",
+    "do you have done"
+  ],
+  "past-participle-modifier|Cameras made in Japan are popular.": [
+    "made",
+    "make",
+    "makes",
+    "making"
+  ],
+  "past-participle-modifier|This is a photo taken in Kyoto.": [
+    "taken",
+    "take",
+    "took",
+    "taking"
+  ],
+  "past-participle-modifier|Read the letter sent yesterday.": [
+    "sent",
+    "send",
+    "sends",
+    "sending"
+  ],
+  "past-participle-modifier|Look at the cars made here.": [
+    "made",
+    "make",
+    "makes",
+    "making"
+  ],
+  "past-participle-modifier|Try the apples grown nearby.": [
+    "grown",
+    "grow",
+    "grew",
+    "growing"
+  ],
+  "past-participle-modifier|The picture painted by Picasso is famous.": [
+    "painted",
+    "paint",
+    "painting",
+    "paints"
+  ],
+  "past-participle-modifier|There is a place called Little India.": [
+    "called",
+    "call",
+    "calling",
+    "calls"
+  ],
+  "past-participle-modifier|The language spoken in Brazil is Portuguese.": [
+    "spoken",
+    "speak",
+    "spoke",
+    "speaking"
+  ],
+  "past-participle-modifier|This is a book written in English.": [
+    "written",
+    "write",
+    "wrote",
+    "writing"
+  ],
+  "present-participle-modifier|The girl playing the piano is Yuki.": [
+    "playing",
+    "play",
+    "plays",
+    "played"
+  ],
+  "present-participle-modifier|The boy wearing a cap is Ken.": [
+    "wearing",
+    "wear",
+    "wears",
+    "wore"
+  ],
+  "present-participle-modifier|Look at the baby sleeping there.": [
+    "sleeping",
+    "sleep",
+    "sleeps",
+    "slept"
+  ],
+  "present-participle-modifier|The boy running there is Tom.": [
+    "running",
+    "run",
+    "runs",
+    "ran"
+  ],
+  "present-participle-modifier|Look at the cat sleeping on the sofa.": [
+    "sleeping",
+    "sleep",
+    "sleeps",
+    "slept"
+  ],
+  "present-participle-modifier|The boys reading books are my sons.": [
+    "reading",
+    "read",
+    "reads",
+    "are reading"
+  ],
+  "present-participle-modifier|The dog running in the garden is mine.": [
+    "running",
+    "run",
+    "runs",
+    "ran"
+  ],
+  "present-participle-modifier|Do you know the woman smiling over there?": [
+    "smiling",
+    "smile",
+    "smiles",
+    "smiled"
+  ],
+  "contact-clause|The movie we watched was exciting.": [
+    "we watched",
+    "watched we",
+    "we watched it",
+    "we watches"
+  ],
+  "contact-clause|This is the cake she made.": [
+    "she made",
+    "made she",
+    "she made it",
+    "she make"
+  ],
+  "contact-clause|The pen I lost was blue.": [
+    "I lost",
+    "lost I",
+    "I lost it",
+    "I loses"
+  ],
+  "contact-clause|The bag I want is expensive.": [
+    "I want",
+    "want I",
+    "I want it",
+    "I wants"
+  ],
+  "contact-clause|The dog we saw ran away.": [
+    "we saw",
+    "saw we",
+    "we saw it",
+    "we seen"
+  ],
+  "contact-clause|The book I bought yesterday was interesting.": [
+    "I bought",
+    "bought I",
+    "I bought it",
+    "I buyed"
+  ],
+  "contact-clause|The letter she wrote was in English.": [
+    "she wrote",
+    "wrote she",
+    "she wrote it",
+    "her wrote"
+  ],
+  "contact-clause|I saw the website the teacher recommended.": [
+    "the teacher recommended",
+    "recommended the teacher",
+    "the teacher recommended it",
+    "the teacher recommend"
+  ],
+  "contact-clause|The picture he showed me was beautiful.": [
+    "he showed me",
+    "showed he me",
+    "he showed it me",
+    "he show me"
+  ],
+  "relative-pronouns|The boy who plays soccer is Ken.": [
+    "who",
+    "which",
+    "whose",
+    "where"
+  ],
+  "relative-pronouns|The girl who sings well is Yui.": [
+    "who",
+    "which",
+    "whose",
+    "where"
+  ],
+  "relative-pronouns|Choose a color that you like.": [
+    "that",
+    "what",
+    "where",
+    "whose"
+  ],
+  "relative-pronouns|I want a bird that talks.": [
+    "talks",
+    "talk",
+    "talked to",
+    "to talk"
+  ],
+  "relative-pronouns|Find someone who knows Ken.": [
+    "knows",
+    "know",
+    "knowing",
+    "to know"
+  ],
+  "relative-pronouns|The book which I read was interesting.": [
+    "which",
+    "what",
+    "whose",
+    "where"
+  ],
+  "relative-pronouns|I know a girl who can speak French.": [
+    "who",
+    "which",
+    "whose",
+    "where"
+  ],
+  "relative-pronouns|I have a dog which can swim well.": [
+    "which",
+    "what",
+    "whose",
+    "where"
+  ],
+  "relative-pronouns|This is a movie that makes people happy.": [
+    "that",
+    "what",
+    "where",
+    "whose"
+  ],
+  "subjunctive|I wish I were taller.": [
+    "were",
+    "am",
+    "are",
+    "be"
+  ],
+  "subjunctive|I wish we could help you.": [
+    "could",
+    "can",
+    "will",
+    "are"
+  ],
+  "subjunctive|I wish I could fly.": [
+    "could",
+    "can",
+    "will",
+    "am"
+  ],
+  "subjunctive|I wish it were sunny.": [
+    "were",
+    "is",
+    "be",
+    "are"
+  ],
+  "subjunctive|I wish you were here.": [
+    "were",
+    "are",
+    "is",
+    "be"
+  ],
+  "subjunctive|I wish I could go to school.": [
+    "could",
+    "can",
+    "will",
+    "am"
+  ],
+  "subjunctive|I wish I could play the piano.": [
+    "could",
+    "can",
+    "will",
+    "am"
+  ],
+  "subjunctive|I wish I were good at math.": [
+    "were",
+    "am",
+    "are",
+    "be"
+  ],
+  "subjunctive|I wish I knew her phone number.": [
+    "knew",
+    "know",
+    "knows",
+    "knowing"
+  ]
+}

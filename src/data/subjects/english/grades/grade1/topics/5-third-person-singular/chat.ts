@@ -239,7 +239,7 @@ export const thirdPersonSingularChat: HistoryChat = {
       side: 'left',
       characterId: 'teacher',
       expression: 'happy',
-      text: 'そのとおり！<ruby>迷<rt>まよ</rt></ruby>ったら「<strong>その人を he か she に<ruby>置<rt>お</rt></ruby>きかえられるか？</strong>」を<ruby>考<rt>かんが</rt></ruby>えてみてね。<br/><br/>Ken → <strong>he</strong> に<ruby>置<rt>お</rt></ruby>きかえられる → s つける！<br/>My sister → <strong>she</strong> に<ruby>置<rt>お</rt></ruby>きかえられる → s つける！',
+      text: 'Ken と My sister はそうだね。でも、1人でも I は一人称、you は二人称だよ。<ruby>迷<rt>まよ</rt></ruby>ったら「<strong>その人を he か she に<ruby>置<rt>お</rt></ruby>きかえられるか？</strong>」を<ruby>考<rt>かんが</rt></ruby>えてみてね。<br/><br/>Ken → <strong>he</strong> に<ruby>置<rt>お</rt></ruby>きかえられる → s つける！<br/>My sister → <strong>she</strong> に<ruby>置<rt>お</rt></ruby>きかえられる → s つける！',
     },
     {
       type: 'summary-point',

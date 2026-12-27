@@ -75,7 +75,7 @@ export const tenpyoCultureChat: HistoryChat = {
       side: 'left',
       characterId: 'shomu',
       expression: 'happy',
-      text: '<strong><span class="keyword"><ruby>行基<rp>(</rp><rt>ぎょうき</rt><rp>)</rp></ruby></span></strong>という<ruby>僧<rp>(</rp><rt>そう</rt><rp>)</rp></ruby>が<ruby>民衆<rp>(</rp><rt>みんしゅう</rt><rp>)</rp></ruby>をまとめて協力してくれたんだよ。多くの人の力で完成したんだ',
+      text: '大きな型を作り、溶かした銅を下から順に8回に分けて流し込んだんだ。<strong><span class="keyword"><ruby>行基<rp>(</rp><rt>ぎょうき</rt><rp>)</rp></ruby></span></strong>という<ruby>僧<rp>(</rp><rt>そう</rt><rp>)</rp></ruby>が<ruby>民衆<rp>(</rp><rt>みんしゅう</rt><rp>)</rp></ruby>に協力を呼びかけたんだよ',
     },
     {
       type: 'image',
@@ -96,7 +96,8 @@ export const tenpyoCultureChat: HistoryChat = {
         { letter: 'C', text: '法隆寺', correct: false },
         { letter: 'D', text: '唐招提寺', correct: false },
       ],
-      explanation: '<strong>正解はB「<ruby>国分寺<rp>(</rp><rt>こくぶんじ</rt><rp>)</rp></ruby>」</strong>です。<ruby>聖武天皇<rp>(</rp><rt>しょうむてんのう</rt><rp>)</rp></ruby>が仏教で国を守るため、各国に<ruby>国分寺<rp>(</rp><rt>こくぶんじ</rt><rp>)</rp></ruby>・<ruby>国分尼寺<rp>(</rp><rt>こくぶんにじ</rt><rp>)</rp></ruby>を建てさせました。',
+      explanation:
+        '<strong>正解はB「<ruby>国分寺<rp>(</rp><rt>こくぶんじ</rt><rp>)</rp></ruby>」</strong>です。<ruby>聖武天皇<rp>(</rp><rt>しょうむてんのう</rt><rp>)</rp></ruby>が仏教で国を守るため、各国に<ruby>国分寺<rp>(</rp><rt>こくぶんじ</rt><rp>)</rp></ruby>・<ruby>国分尼寺<rp>(</rp><rt>こくぶんにじ</rt><rp>)</rp></ruby>を建てさせました。',
     },
     {
       type: 'narrator',
@@ -149,7 +150,8 @@ export const tenpyoCultureChat: HistoryChat = {
         { letter: 'C', text: '法隆寺', correct: false },
         { letter: 'D', text: '国分寺', correct: false },
       ],
-      explanation: '<strong>正解はA「<ruby>正倉院<rp>(</rp><rt>しょうそういん</rt><rp>)</rp></ruby>」</strong>です。<ruby>校倉造<rp>(</rp><rt>あぜくらづくり</rt><rp>)</rp></ruby>の建物で、<ruby>聖武天皇<rp>(</rp><rt>しょうむてんのう</rt><rp>)</rp></ruby>の<ruby>愛用品<rp>(</rp><rt>あいようひん</rt><rp>)</rp></ruby>やシルクロード<ruby>由来<rp>(</rp><rt>ゆらい</rt><rp>)</rp></ruby>の<ruby>宝物<rp>(</rp><rt>ほうもつ</rt><rp>)</rp></ruby>が<ruby>納<rp>(</rp><rt>おさ</rt><rp>)</rp></ruby>められています。',
+      explanation:
+        '<strong>正解はA「<ruby>正倉院<rp>(</rp><rt>しょうそういん</rt><rp>)</rp></ruby>」</strong>です。<ruby>校倉造<rp>(</rp><rt>あぜくらづくり</rt><rp>)</rp></ruby>の建物で、<ruby>聖武天皇<rp>(</rp><rt>しょうむてんのう</rt><rp>)</rp></ruby>の<ruby>愛用品<rp>(</rp><rt>あいようひん</rt><rp>)</rp></ruby>やシルクロード<ruby>由来<rp>(</rp><rt>ゆらい</rt><rp>)</rp></ruby>の<ruby>宝物<rp>(</rp><rt>ほうもつ</rt><rp>)</rp></ruby>が<ruby>納<rp>(</rp><rt>おさ</rt><rp>)</rp></ruby>められています。',
     },
     {
       type: 'end',

@@ -192,7 +192,7 @@ export const chugokuShikokuIndustryChat: HistoryChat = {
       side: 'left',
       characterId: 'teacher',
       expression: 'thinking',
-      text: '若者が都市部に<ruby>流出<rp>(</rp><rt>りゅうしゅつ</rt><rp>)</rp></ruby>して人口が減り、<ruby>高齢化<rp>(</rp><rt>こうれいか</rt><rp>)</rp></ruby>が進んでいるんだ。<ruby>人口<rp>(</rp><rt>じんこう</rt><rp>)</rp></ruby>の半分以上が65歳以上になった集落を<strong><span class="keyword"><ruby>限界集落<rp>(</rp><rt>げんかいしゅうらく</rt><rp>)</rp></ruby></span></strong>というよ',
+      text: '進学や就職をきっかけに、若者が都市部に<ruby>流出<rp>(</rp><rt>りゅうしゅつ</rt><rp>)</rp></ruby>して人口が減り、<ruby>高齢化<rp>(</rp><rt>こうれいか</rt><rp>)</rp></ruby>が進んでいるんだ。<ruby>人口<rp>(</rp><rt>じんこう</rt><rp>)</rp></ruby>の半分以上が65歳以上になった集落を<strong><span class="keyword"><ruby>限界集落<rp>(</rp><rt>げんかいしゅうらく</rt><rp>)</rp></ruby></span></strong>というよ',
     },
     {
       type: 'message',

@@ -916,12 +916,13 @@ function renderGuide(){
       kana.innerHTML = head ? `<span class="u">${esc(head)}</span>` : '';
     }
   }
-  // ローマ字：公開前は「打ったところ」と、次の位置の下線だけを見せる（文字数は見せない）
+  // ローマ字：公開前は読みの文字数だけ点を並べる。拗音の小さい文字も1文字として数える。
   roman.innerHTML=c.units.map((u,i)=>{
     if(i<c.idx) return `<span class="u done">${esc(u.disp)}</span>`;
-    if(i>c.idx) return revealed ? `<span class="u">${esc(u.disp)}</span>` : '';
+    const mask = revealed ? '' : '・'.repeat(u.kana?.length || 1);
+    if(i>c.idx) return revealed ? `<span class="u">${esc(u.disp)}</span>` : `<span class="u masked">${mask}</span>`;
     const full = u.disp.startsWith(c.buf) ? u.disp : (u.romans.find(r=>r.startsWith(c.buf)) || u.disp);
-    return `<span class="u cur"><span class="typed">${esc(c.buf)}</span>${revealed ? esc(full.slice(c.buf.length)) : '<span class="caret"> </span>'}</span>`;
+    return `<span class="u cur"><span class="typed">${esc(c.buf)}</span>${revealed ? esc(full.slice(c.buf.length)) : mask}</span>`;
   }).join('');
   // かくしているときは、キーの案内で答えを教えない
   if(cfg.keyboard) highlightKey(revealed ? nextExpectedKey() : '');
@@ -1027,6 +1028,10 @@ function addReview(c,reason='答えを見て入力'){
 }
 
 function updateStats(){
+  // かくして打つときは、進捗の代わりにその問題の残り時間を表示する。
+  const timed = S.hide && S.flow!==GAME_KEY;
+  $('timebar').hidden=timed;
+  $('revealBar').hidden=!timed;
   if(S.flow===GAME_KEY){
     const left=G.endAt ? Math.max(0, G.endAt-performance.now()) : TRAVEL_SEC*1000;
     $('plPhase').textContent='のこり '+Math.ceil(left/1000)+'秒';

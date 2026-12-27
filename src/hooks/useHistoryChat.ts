@@ -36,6 +36,8 @@ interface UseHistoryChatReturn {
   next: () => void;
   selectAnswer: (optionIndex: number) => void;
   stepBack: () => void;
+  canGoBack: boolean;
+  previous: () => void;
   reset: () => void;
 }
 
@@ -210,6 +212,20 @@ export function useHistoryChat(
     }
   }, [content, shownIndex, whiteboardProgress]);
 
+  const first = getInitialShownIndex(content);
+  const onBoard = content[shownIndex - 1]?.type === 'whiteboard';
+  const boardBack = onBoard && getWhiteboardRevealedSteps(shownIndex - 1) > 1;
+  const canGoBack = boardBack || shownIndex > first;
+  const previous = useCallback(() => {
+    if (!canGoBack) return;
+    if (boardBack) return stepBack();
+    let index = shownIndex - 1;
+    while (index > first && visuals.attached.has(index - 1)) index--;
+    // Keep submitted answers so revisiting a quiz cannot change its score.
+    setShownIndex(index);
+    setTapCount(0);
+  }, [boardBack, canGoBack, first, shownIndex, stepBack, visuals]);
+
   // リセット
   const reset = useCallback(() => {
     setShownIndex(1);
@@ -236,6 +252,8 @@ export function useHistoryChat(
     next,
     selectAnswer,
     stepBack,
+    previous,
+    canGoBack,
     reset,
   };
 }

@@ -81,6 +81,18 @@ for (const path of paths) {
         rows.length,
         path
       );
+      const gaps = [1, 2, 3].map(
+        (level) =>
+          rows.filter(
+            ([article]) =>
+              article.includes('data-level="' + level + '"') &&
+              article.includes('（　　　）')
+          ).length
+      );
+      assert.ok(
+        gaps[0] > levels[0] / 2 && gaps[1] > levels[1] / 2 && gaps[2] === 0,
+        path
+      );
       if (!path.endsWith('/all/'))
         assert(
           levels.every((n) => n >= 6 && n <= 8),

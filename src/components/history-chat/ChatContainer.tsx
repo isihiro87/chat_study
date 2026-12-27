@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useHistoryChat } from '../../hooks/useHistoryChat';
 import type { ChatSavedState } from '../../hooks/useHistoryChat';
 import { useTooltip } from '../../hooks/useTooltip';
-import { Volume2, Square } from 'lucide-react';
+import { Volume2, Square, ChevronLeft } from 'lucide-react';
 import { chatCast } from '../../utils/chatCast';
 import { useChatReader } from '../../hooks/useChatReader';
 import { useSpeechSynthesis } from '../../hooks/useSpeechSynthesis';
@@ -88,6 +88,8 @@ export function ChatContainer({
     next,
     selectAnswer,
     stepBack,
+    previous,
+    canGoBack,
     reset,
   } = useHistoryChat(chat, resumeData ?? undefined);
 
@@ -140,7 +142,11 @@ export function ChatContainer({
               case 'quiz':
                 return {
                   ...item,
-                  question: injectSpeakerIcons(item.question),
+                  question: /[（(]\s*[_＿]*\s*[)）]|[_＿]{2,}|空欄|穴埋め/.test(
+                    item.question
+                  )
+                    ? item.question
+                    : injectSpeakerIcons(item.question),
                   explanation: injectSpeakerIcons(item.explanation),
                 };
               case 'end':
@@ -208,7 +214,13 @@ export function ChatContainer({
     const initIndex = chat.content.findIndex(
       (c) => c.type === 'message' || c.type === 'quiz'
     );
-    if (shownIndex <= (initIndex >= 0 ? initIndex : 1)) return;
+    if (
+      shownIndex <= (initIndex >= 0 ? initIndex : 1) &&
+      !Object.keys(quizAnswers).length
+    ) {
+      clearResumeState(topicId, 'chat');
+      return;
+    }
     saveResumeState<ChatSavedState>(topicId, 'chat', {
       shownIndex,
       quizAnswers,
@@ -342,7 +354,6 @@ export function ChatContainer({
                       <ChatQuiz
                         key={key}
                         quiz={content}
-                        english={english}
                         selectedAnswer={quizAnswers[index] ?? null}
                         isAnswered={quizAnswers[index] !== undefined}
                         onSelectAnswer={selectAnswer}
@@ -469,7 +480,21 @@ export function ChatContainer({
             </span>
           </motion.div>
         )}
-        <div className="flex shrink-0 flex-wrap items-center justify-center gap-x-3 border-t border-stone-200 bg-[#FAF9F6] px-1 pt-1 pb-[max(4px,env(safe-area-inset-bottom))] text-xs text-stone-600">
+        <div className="flex shrink-0 flex-wrap items-center justify-center gap-x-1 sm:gap-x-3 border-t border-stone-200 bg-[#FAF9F6] px-1 pt-1 pb-[max(4px,env(safe-area-inset-bottom))] text-xs text-stone-600">
+          <button
+            type="button"
+            aria-label="ひとつ前に戻る"
+            title="ひとつ前に戻る"
+            disabled={!canGoBack}
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-stone-500 hover:bg-stone-200 disabled:opacity-30"
+            onClick={() => {
+              stop();
+              reader.stop();
+              previous();
+            }}
+          >
+            <ChevronLeft size={18} aria-hidden="true" />
+          </button>
           {(isSpeechSupported || reader.recorded) && (
             <>
               <button

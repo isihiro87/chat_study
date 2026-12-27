@@ -226,6 +226,16 @@ export function chatFigures({ id, content }: HistoryChat) {
       figures.set(index, drawing(entry.name, entry.alt, entry.caption));
     }
   }
+  // New close-ups replace the older overview cards without changing audio indexes.
+  if (id === 'jomon-era') {
+    content.forEach((item, index) => {
+      if (item.type !== 'image') return;
+      if (item.src.endsWith('/jomon-life-scene.png') && figures.has(20))
+        attached.add(index);
+      if (item.src.endsWith('/jomon-pottery-types.png') && figures.has(18))
+        attached.add(index);
+    });
+  }
   return { figures, attached };
 }
 

@@ -61,7 +61,7 @@ export const jomonEraChat: HistoryChat = {
       side: 'left',
       characterId: 'archaeologist',
       expression: 'happy',
-      text: '石を打ち<ruby>欠<rp>(</rp><rt>か</rt><rp>)</rp></ruby>いて作る<strong><span class="keyword"><ruby>打製石器<rp>(</rp><rt>だせいせっき</rt><rp>)</rp></ruby></span></strong>だよ。材料には<strong><span class="keyword"><ruby>黒曜石<rp>(</rp><rt>こくようせき</rt><rp>)</rp></ruby></span></strong>という黒いガラス質の石や、<ruby>香川県<rp>(</rp><rt>かがわけん</rt><rp>)</rp></ruby>の<strong><span class="keyword">サヌカイト</span></strong>が使われたんだ',
+      text: '石に別の石を打ちつけて、少しずつ打ち欠いて、するどい刃を作ったんだ。こうして作った石器を<strong><span class="keyword"><ruby>打製石器<rp>(</rp><rt>だせいせっき</rt><rp>)</rp></ruby></span></strong>というよ。材料には<strong><span class="keyword"><ruby>黒曜石<rp>(</rp><rt>こくようせき</rt><rp>)</rp></ruby></span></strong>という黒いガラス質の石や、<ruby>香川県<rp>(</rp><rt>かがわけん</rt><rp>)</rp></ruby>の<strong><span class="keyword">サヌカイト</span></strong>が使われたんだ',
     },
     {
       type: 'message',

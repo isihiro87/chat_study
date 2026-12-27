@@ -120,14 +120,15 @@ h1.logo{font-size:inherit; font-weight:inherit;}
 .start-btn small{display:block; font-size:12px; font-weight:700;}
 .overlay h2#readyName{font-size:24px; letter-spacing:0; color:var(--ink); line-height:1.4;}
 
-.timewrap{margin-top:12px; height:14px; background:#dfe7f3; border-radius:10px; overflow:hidden;}
-#timebar{height:100%; width:100%; background:var(--accent); transition:width .1s linear;}
+.timewrap{height:6px;background:var(--panel);border-radius:99px;margin-top:8px;overflow:hidden}
+#timebar,#revealBar{height:100%;width:100%;background:var(--gold)}
+#timebar{transition:width .1s linear}
 .stage{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:26px 20px 22px; margin-top:14px; text-align:center; min-height:240px; display:flex; flex-direction:column; justify-content:center; gap:14px; box-shadow:0 8px 22px rgba(33,50,78,.07);}
 .stage.shake{animation:shake .18s;}
 @keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-7px);}75%{transform:translateX(7px);}}
 .ask{font-size:21px; font-weight:700; line-height:1.6; color:var(--ink); max-width:30em; margin:0 auto;}
 /* こたえ表示エリア：入力前から枠を出して場所を分かりやすく */
-.answerbox{width:min(100%, 30em); height:120px; margin:0 auto; padding:16px 20px; background:#fff; border:2px solid var(--line); border-radius:14px; box-shadow:0 4px 14px rgba(33,50,78,.06); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; overflow:hidden;}
+.answerbox{width:min(100%, 640px); height:120px; margin:0 auto; padding:14px 10px; background:var(--panel2); border-radius:14px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; overflow:hidden;}
 .kana-line{font-size:42px; font-weight:700; letter-spacing:2px; line-height:1.25; min-height:1.25em; display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:1px 3px;}
 .roman-line{font-family:'JetBrains Mono',monospace; font-size:21px; font-weight:700; letter-spacing:1px; color:#0e9a93; display:flex; flex-wrap:wrap; justify-content:center; gap:0 2px; min-height:26px;}
 .u{transition:color .1s, transform .1s;}
@@ -139,7 +140,8 @@ h1.logo{font-size:inherit; font-weight:inherit;}
 .roman-line .typed{color:#a7b2c4; font-weight:500;}   /* 打った文字は灰色＝未入力（ティール）と区別 */
 .roman-line .u.cur{color:var(--ink); border-bottom:3px solid var(--accent); border-radius:1px;}
 /* 次に打つ文字の位置を示す下線（用語が非表示でも出す） */
-.roman-line .caret{display:inline-block; width:1ch; height:1.1em;}
+.roman-line .masked{color:#99adcc;}
+#play #homeBtn{background:var(--panel);border-color:var(--line);color:var(--ink);padding:8px 14px;border-radius:12px;}
 .roman-line.bad .u.cur{color:var(--bad); border-bottom-color:var(--bad);}
 #countNum{animation:cdpop .42s ease;}
 @keyframes cdpop{0%{opacity:0; transform:scale(.5);}40%{opacity:1; transform:scale(1.15);}100%{opacity:1; transform:scale(1);}}
@@ -326,7 +328,9 @@ body:has(#play.active:not(.ready))::before{background:var(--bg);}
 .answerbox{height:auto;min-height:120px;overflow:visible}
 .kana-line,.roman-line,.kana-line .u{max-width:100%;overflow-wrap:anywhere}
 .study-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-#studyActions{min-height:42px}#revealBtn{background:var(--accent-soft);color:var(--accent-d);border-color:#b7d3f9}
+#studyActions{min-height:40px;align-items:flex-start}
+#revealBtn{padding:8px 14px;border-radius:12px;background:var(--panel);color:var(--ink);border:2px solid var(--line)}
+#hintLine:empty{display:none}
 .study-actions .btn{padding:8px 13px;font-size:14px}
 #dueBtn{width:100%;margin-top:14px}
 #pauseDialog{color:var(--ink);border:0;border-radius:20px;padding:24px;text-align:center;max-width:92vw}
@@ -513,9 +517,6 @@ body:has(#play.active:not(.ready)) #openRecordsBtn{display:none}
 #countRow .chip{min-width:0;white-space:nowrap}
 
 /* かくして打つときの、1問ごとののこり時間（study.js armRevealTimer） */
-.reveal-time{height:6px;width:min(320px,80%);margin:0 auto 8px;background:#e3ecf8;border-radius:99px;overflow:hidden}
-#revealBar{display:block;height:100%;width:100%;background:var(--accent);border-radius:99px}
-#studyActions:has(#revealBtn[hidden]) .reveal-time{visibility:hidden}
 /* 用語一覧の「覚えた」チェック */
 #guide .answer-tools{flex-wrap:wrap}
 .known-tools{display:flex;align-items:center;gap:14px;flex-basis:100%;font-size:13px;color:#52647d}

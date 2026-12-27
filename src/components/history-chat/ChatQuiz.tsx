@@ -1,4 +1,3 @@
-import { injectSpeakerIcons } from '../../utils/injectSpeakerIcons';
 // Security: dangerouslySetInnerHTML is used with static TypeScript data only (no user input or API data).
 import { useState, useRef, useEffect, useMemo } from 'react';
 import { motion } from 'framer-motion';
@@ -6,7 +5,6 @@ import type { QuizContent } from '../../data/history-chat/types';
 import { renderMathInHtml } from '../../utils/math-formula';
 
 interface ChatQuizProps {
-  english?: boolean;
   quiz: QuizContent;
   selectedAnswer: number | null;
   isAnswered: boolean;
@@ -33,7 +31,6 @@ function getRandomMessage(messages: string[]): string {
 }
 
 export function ChatQuiz({
-  english,
   quiz,
   selectedAnswer,
   isAnswered,
@@ -175,7 +172,6 @@ export function ChatQuiz({
                     <span className="ml-auto text-red-400">✗</span>
                   )}
                 </motion.button>
-                {english && <OptionAudio text={option.text} />}
               </div>
             );
           })}
@@ -220,17 +216,4 @@ export function ChatQuiz({
       </div>
     </motion.div>
   );
-}
-
-function OptionAudio({ text }: { text: string }) {
-  const html = injectSpeakerIcons(text);
-  if (html === text) return null;
-  const wrap = document.createElement('template');
-  wrap.innerHTML = html;
-  const buttons = Array.from(wrap.content.querySelectorAll('button'))
-    .map((b) => b.outerHTML)
-    .join('');
-  return buttons ? (
-    <div className="shrink-0" dangerouslySetInnerHTML={{ __html: buttons }} />
-  ) : null;
 }

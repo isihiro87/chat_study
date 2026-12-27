@@ -89,7 +89,7 @@ export const soundChat: HistoryChat = {
       side: 'left',
       characterId: 'teacher',
       expression: 'excited',
-      text: 'いい<ruby>質問<rp>(</rp><rt>しつもん</rt><rp>)</rp></ruby>だね！ 音は<strong>水</strong>や<strong><ruby>金属<rp>(</rp><rt>きんぞく</rt><rp>)</rp></ruby></strong>などの<ruby>固体<rp>(</rp><rt>こたい</rt><rp>)</rp></ruby>でも伝わるよ。<strong><ruby>糸電話<rp>(</rp><rt>いとでんわ</rt><rp>)</rp></ruby></strong>は糸の<ruby>振動<rp>(</rp><rt>しんどう</rt><rp>)</rp></ruby>で音を伝えているんだ。プールの中でも音が聞こえるのは、水が<ruby>振動<rp>(</rp><rt>しんどう</rt><rp>)</rp></ruby>を伝えるからだよ',
+      text: 'いい<ruby>質問<rp>(</rp><rt>しつもん</rt><rp>)</rp></ruby>だね！ 音は<strong>水</strong>などの<ruby>液体<rp>(</rp><rt>えきたい</rt><rp>)</rp></ruby>や、<strong><ruby>金属<rp>(</rp><rt>きんぞく</rt><rp>)</rp></ruby></strong>などの<ruby>固体<rp>(</rp><rt>こたい</rt><rp>)</rp></ruby>でも伝わるよ。<strong><ruby>糸電話<rp>(</rp><rt>いとでんわ</rt><rp>)</rp></ruby></strong>は糸の<ruby>振動<rp>(</rp><rt>しんどう</rt><rp>)</rp></ruby>で音を伝えているんだ。プールの中でも音が聞こえるのは、水が<ruby>振動<rp>(</rp><rt>しんどう</rt><rp>)</rp></ruby>を伝えるからだよ',
     },
     {
       type: 'message',
@@ -286,7 +286,8 @@ export const soundChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '山に向かって叫んでから4秒後にこだまが返ってきた。山までの距離は何mか。（音速340m/s）',
+      question:
+        '山に向かって叫んでから4秒後にこだまが返ってきた。山までの距離は何mか。（音速340m/s）',
       options: [
         { letter: 'A', text: '1360m', correct: false },
         { letter: 'B', text: '680m', correct: true },

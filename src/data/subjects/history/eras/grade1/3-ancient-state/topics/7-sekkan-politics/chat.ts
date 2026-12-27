@@ -96,7 +96,8 @@ export const sekkanPoliticsChat: HistoryChat = {
         { letter: 'C', text: '執権政治', correct: false },
         { letter: 'D', text: '建武の新政', correct: false },
       ],
-      explanation: '<strong>正解はA「<ruby>摂関政治<rp>(</rp><rt>せっかんせいじ</rt><rp>)</rp></ruby>」</strong>です。<ruby>藤原氏<rp>(</rp><rt>ふじわらし</rt><rp>)</rp></ruby>が天皇の<ruby>外戚<rp>(</rp><rt>がいせき</rt><rp>)</rp></ruby>として<ruby>摂政<rp>(</rp><rt>せっしょう</rt><rp>)</rp></ruby>・<ruby>関白<rp>(</rp><rt>かんぱく</rt><rp>)</rp></ruby>の地位につき、政治の<ruby>実権<rp>(</rp><rt>じっけん</rt><rp>)</rp></ruby>を<ruby>握<rp>(</rp><rt>にぎ</rt><rp>)</rp></ruby>りました。',
+      explanation:
+        '<strong>正解はA「<ruby>摂関政治<rp>(</rp><rt>せっかんせいじ</rt><rp>)</rp></ruby>」</strong>です。<ruby>藤原氏<rp>(</rp><rt>ふじわらし</rt><rp>)</rp></ruby>が天皇の<ruby>外戚<rp>(</rp><rt>がいせき</rt><rp>)</rp></ruby>として<ruby>摂政<rp>(</rp><rt>せっしょう</rt><rp>)</rp></ruby>・<ruby>関白<rp>(</rp><rt>かんぱく</rt><rp>)</rp></ruby>の地位につき、政治の<ruby>実権<rp>(</rp><rt>じっけん</rt><rp>)</rp></ruby>を<ruby>握<rp>(</rp><rt>にぎ</rt><rp>)</rp></ruby>りました。',
     },
     {
       type: 'narrator',
@@ -114,7 +115,7 @@ export const sekkanPoliticsChat: HistoryChat = {
       side: 'left',
       characterId: 'michinaga',
       expression: 'explaining',
-      text: '<strong>道長</strong>は4人の娘を天皇に嫁がせて、<strong>摂関政治</strong>の<ruby>全盛期<rp>(</rp><rt>ぜんせいき</rt><rp>)</rp></ruby>を築いたんだよ。<ruby>満月<rp>(</rp><rt>まんげつ</rt><rp>)</rp></ruby>に<ruby>例<rp>(</rp><rt>たと</rt><rp>)</rp></ruby>えるほどの<ruby>栄華<rp>(</rp><rt>えいが</rt><rp>)</rp></ruby>だったんだ',
+      text: '<strong>道長</strong>は娘を天皇に嫁がせたんだ。その娘の子が天皇になると、天皇の祖父として政治に強い影響を与えられたんだよ。こうして<strong>摂関政治</strong>は全盛期を迎えたんだ',
     },
     {
       type: 'message',
@@ -143,7 +144,8 @@ export const sekkanPoliticsChat: HistoryChat = {
         { letter: 'C', text: '中臣鎌足', correct: false },
         { letter: 'D', text: '藤原道長', correct: true },
       ],
-      explanation: '<strong>正解はD「<ruby>藤原道長<rp>(</rp><rt>ふじわらのみちなが</rt><rp>)</rp></ruby>」</strong>です。<ruby>道長<rp>(</rp><rt>みちなが</rt><rp>)</rp></ruby>は4人の<ruby>娘<rp>(</rp><rt>むすめ</rt><rp>)</rp></ruby>を天皇に<ruby>嫁<rp>(</rp><rt>とつ</rt><rp>)</rp></ruby>がせ、<ruby>摂関政治<rp>(</rp><rt>せっかんせいじ</rt><rp>)</rp></ruby>の<ruby>全盛期<rp>(</rp><rt>ぜんせいき</rt><rp>)</rp></ruby>を築きました。',
+      explanation:
+        '<strong>正解はD「<ruby>藤原道長<rp>(</rp><rt>ふじわらのみちなが</rt><rp>)</rp></ruby>」</strong>です。<ruby>道長<rp>(</rp><rt>みちなが</rt><rp>)</rp></ruby>は4人の<ruby>娘<rp>(</rp><rt>むすめ</rt><rp>)</rp></ruby>を天皇に<ruby>嫁<rp>(</rp><rt>とつ</rt><rp>)</rp></ruby>がせ、<ruby>摂関政治<rp>(</rp><rt>せっかんせいじ</rt><rp>)</rp></ruby>の<ruby>全盛期<rp>(</rp><rt>ぜんせいき</rt><rp>)</rp></ruby>を築きました。',
     },
     {
       type: 'end',
