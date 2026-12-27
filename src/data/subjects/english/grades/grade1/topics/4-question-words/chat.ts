@@ -214,11 +214,11 @@ export const questionWordsChat: HistoryChat = {
     },
     {
       type: 'comparison',
-      title: '答えから疑問詞を選ぼう',
+      title: 'Howの後ろに注目しよう',
       rows: [
-        ['人', 'Who is she? — My sister.'],
-        ['場所', 'Where is she? — In the park.'],
-        ['様子', 'How is she? — Fine, thanks.'],
+        ['調子', 'How are you? — I’m fine.'],
+        ['年齢', 'How old are you? — I’m thirteen.'],
+        ['数', 'How many pens do you have? — Two.'],
       ],
     },
     {

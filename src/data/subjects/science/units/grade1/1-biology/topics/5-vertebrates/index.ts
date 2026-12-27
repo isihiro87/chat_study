@@ -72,7 +72,8 @@ export const vertebrates: Topic = {
             },
             {
               type: 'conclusion',
-              conclusion: '脊椎動物は魚類・両生類・ハチュウ類・鳥類・哺乳類の5グループ！',
+              conclusion:
+                '脊椎動物は魚類・両生類・ハチュウ類・鳥類・哺乳類の5グループ！',
               keywords: [
                 { text: '脊椎動物', isImportant: true },
                 { text: '5つのグループ', isImportant: true },
@@ -104,7 +105,11 @@ export const vertebrates: Topic = {
                 type: 'comparison',
                 items: [
                   { label: '恒温動物', value: '鳥類・哺乳類', emoji: '🐦' },
-                  { label: '変温動物', value: '魚類・両生類・ハチュウ類', emoji: '🐸' },
+                  {
+                    label: '変温動物',
+                    value: '魚類・両生類・ハチュウ類',
+                    emoji: '🐸',
+                  },
                 ],
               },
             },
@@ -142,13 +147,18 @@ export const vertebrates: Topic = {
                 type: 'comparison',
                 items: [
                   { label: '殻なし・水中', value: '魚類・両生類', emoji: '🐟' },
-                  { label: '殻あり・陸上', value: 'ハチュウ類・鳥類', emoji: '🐢' },
+                  {
+                    label: '殻あり・陸上',
+                    value: 'ハチュウ類・鳥類',
+                    emoji: '🐢',
+                  },
                 ],
               },
             },
             {
               type: 'conclusion',
-              conclusion: '殻の有無は生活場所と関係。殻があれば陸上でも乾燥から守れる！',
+              conclusion:
+                '殻の有無は生活場所と関係。殻があれば陸上でも乾燥から守れる！',
               keywords: [
                 { text: '殻のない卵＝水中', isImportant: true },
                 { text: '殻のある卵＝陸上', isImportant: true },
@@ -161,26 +171,147 @@ export const vertebrates: Topic = {
     },
     videos: [],
     flashcards: [
-      { id: 'sci1-vt-fc1', front: '脊椎動物', back: '背骨をもつ動物を何というか。', explanation: '魚類、両生類、ハチュウ類、鳥類、ホニュウ類の5つに分けられる。', difficulty: 'basic' },
-      { id: 'sci1-vt-fc2', front: '無脊椎動物', back: '背骨をもたない動物を何というか。', explanation: '昆虫や貝などが含まれる。', difficulty: 'basic' },
-      { id: 'sci1-vt-fc3', front: '魚類', back: 'メダカやフナのように、水中で生活しえらで呼吸する動物を何類というか。', explanation: '体表はうろこでおおわれることが多い。', difficulty: 'basic' },
-      { id: 'sci1-vt-fc4', front: '両生類', back: 'カエルやイモリのように、幼生は水中、成体は水辺や陸上で生活する動物を何類というか。', explanation: '幼生はえら、成体は肺と皮ふで呼吸する。', difficulty: 'basic' },
-      { id: 'sci1-vt-fc5', front: 'ハチュウ類', back: 'カメやトカゲ、ヘビのように、肺で呼吸し、体表が乾いたうろこでおおわれる動物を何類というか。', explanation: '陸上生活に適応している。', difficulty: 'standard' },
-      { id: 'sci1-vt-fc6', front: '鳥類', back: 'ハトやニワトリのように、羽毛をもち、肺で呼吸する動物を何類というか。', explanation: '卵生で、からのある卵を産む。', difficulty: 'standard' },
-      { id: 'sci1-vt-fc7', front: 'ホニュウ類', back: 'イヌやクジラのように、子を母乳で育てる動物を何類というか。', explanation: 'ふつう胎生。', difficulty: 'standard' },
-      { id: 'sci1-vt-fc8', front: 'えら呼吸', back: '水中の酸素を取り入れる呼吸を何というか。', explanation: '魚類や両生類の幼生で見られる。', difficulty: 'standard' },
-      { id: 'sci1-vt-fc9', front: '肺呼吸', back: '空気中の酸素を取り入れる呼吸を何というか。', explanation: 'ハチュウ類、鳥類、ホニュウ類など。', difficulty: 'standard' },
-      { id: 'sci1-vt-fc10', front: '卵生', back: '卵を産んでなかまをふやすことを何というか。', explanation: '魚類、両生類、ハチュウ類、鳥類に多い。', difficulty: 'advanced' },
-      { id: 'sci1-vt-fc11', front: '胎生', back: '母親の体内で育った子を産むことを何というか。', explanation: 'ホニュウ類に多い。', difficulty: 'advanced' },
-      { id: 'sci1-vt-fc12', front: '皮ふ', back: '両生類の成体は、肺と何で呼吸するか。', explanation: '皮ふからも酸素を取り入れる。', difficulty: 'advanced' },
-      { id: 'sci1-vt-fc13', front: '5つ', back: '脊椎動物は何種類のなかまに分けられるか。', explanation: '魚類・両生類・ハチュウ類・鳥類・ホニュウ類。', difficulty: 'basic' },
-      { id: 'sci1-vt-fc14', front: 'えら', back: '魚類はどのような器官で呼吸するか。', explanation: '水中の酸素を取り入れる。', difficulty: 'basic' },
-      { id: 'sci1-vt-fc15', front: 'うろこ', back: 'ハチュウ類の体表をおおっているのは何か。', explanation: '乾いたうろこで体を守る。', difficulty: 'standard' },
-      { id: 'sci1-vt-fc16', front: '羽毛', back: '鳥類の体表をおおっているのは何か。', explanation: '体温の保持にも役立つ。', difficulty: 'standard' },
-      { id: 'sci1-vt-fc17', front: '毛', back: 'ホニュウ類の体表をおおっているのは何か。', explanation: '体温の保持に役立つ。', difficulty: 'standard' },
-      { id: 'sci1-vt-fc18', front: '母乳', back: 'ホニュウ類は子を何で育てるか。', explanation: 'ホニュウ類の大きな特徴。', difficulty: 'standard' },
-      { id: 'sci1-vt-fc19', front: '殻のある卵を陸上に産む', back: '鳥類の卵の特徴を答えよ。', explanation: '陸上で乾燥から守るため、殻がある。', difficulty: 'advanced' },
-      { id: 'sci1-vt-fc20', front: '殻のない卵を水中に産む', back: '魚類の卵の特徴を答えよ。', explanation: '水中で受精・成長する。', difficulty: 'advanced' },
+      {
+        id: 'sci1-vt-fc1',
+        front: '脊椎動物',
+        back: '背骨をもつ動物を何というか。',
+        explanation:
+          '魚類、両生類、ハチュウ類、鳥類、ホニュウ類の5つに分けられる。',
+        difficulty: 'basic',
+      },
+      {
+        id: 'sci1-vt-fc2',
+        front: '無脊椎動物',
+        back: '背骨をもたない動物を何というか。',
+        explanation: '昆虫や貝などが含まれる。',
+        difficulty: 'basic',
+      },
+      {
+        id: 'sci1-vt-fc3',
+        front: '魚類',
+        back: 'メダカやフナのように、水中で生活しえらで呼吸する動物を何類というか。',
+        explanation: '体表はうろこでおおわれることが多い。',
+        difficulty: 'basic',
+      },
+      {
+        id: 'sci1-vt-fc4',
+        front: '両生類',
+        back: 'カエルやイモリのように、幼生は水中、成体は水辺や陸上で生活する動物を何類というか。',
+        explanation: '幼生はえら、成体は肺と皮ふで呼吸する。',
+        difficulty: 'basic',
+      },
+      {
+        id: 'sci1-vt-fc5',
+        front: 'ハチュウ類',
+        back: 'カメやトカゲ、ヘビのように、肺で呼吸し、体表が乾いたうろこでおおわれる動物を何類というか。',
+        explanation: '陸上生活に適応している。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'sci1-vt-fc6',
+        front: '鳥類',
+        back: 'ハトやニワトリのように、羽毛をもち、肺で呼吸する動物を何類というか。',
+        explanation: '卵生で、からのある卵を産む。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'sci1-vt-fc7',
+        front: 'ホニュウ類',
+        back: 'イヌやクジラのように、子を母乳で育てる動物を何類というか。',
+        explanation: 'ふつう胎生。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'sci1-vt-fc8',
+        front: 'えら呼吸',
+        back: '水中の酸素を取り入れる呼吸を何というか。',
+        explanation: '魚類や両生類の幼生で見られる。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'sci1-vt-fc9',
+        front: '肺呼吸',
+        back: '空気中の酸素を取り入れる呼吸を何というか。',
+        explanation: 'ハチュウ類、鳥類、ホニュウ類など。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'sci1-vt-fc10',
+        front: '卵生',
+        back: '卵を産んでなかまをふやすことを何というか。',
+        explanation: '魚類、両生類、ハチュウ類、鳥類に多い。',
+        difficulty: 'advanced',
+      },
+      {
+        id: 'sci1-vt-fc11',
+        front: '胎生',
+        back: '母親の体内で育った子を産むことを何というか。',
+        explanation: 'ホニュウ類に多い。',
+        difficulty: 'advanced',
+      },
+      {
+        id: 'sci1-vt-fc12',
+        front: '皮ふ',
+        back: '両生類の成体は、肺と何で呼吸するか。',
+        explanation: '皮ふからも酸素を取り入れる。',
+        difficulty: 'advanced',
+      },
+      {
+        id: 'sci1-vt-fc13',
+        front: '5つ',
+        back: '脊椎動物は何種類のなかまに分けられるか。',
+        explanation: '魚類・両生類・ハチュウ類・鳥類・ホニュウ類。',
+        difficulty: 'basic',
+      },
+      {
+        id: 'sci1-vt-fc14',
+        front: 'えら',
+        back: '魚類はどのような器官で呼吸するか。',
+        explanation: '水中の酸素を取り入れる。',
+        difficulty: 'basic',
+      },
+      {
+        id: 'sci1-vt-fc15',
+        front: 'うろこ',
+        back: 'ハチュウ類の体表をおおっているのは何か。',
+        explanation: '乾いたうろこで体を守る。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'sci1-vt-fc16',
+        front: '羽毛',
+        back: '鳥類の体表をおおっているのは何か。',
+        explanation: '体温の保持にも役立つ。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'sci1-vt-fc17',
+        front: '毛',
+        back: 'ホニュウ類の体表をおおっているのは何か。',
+        explanation: '体温の保持に役立つ。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'sci1-vt-fc18',
+        front: '母乳',
+        back: 'ホニュウ類は子を何で育てるか。',
+        explanation: 'ホニュウ類の大きな特徴。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'sci1-vt-fc19',
+        front: '殻のある卵を陸上に産む',
+        back: '鳥類の卵の特徴を答えよ。',
+        explanation: '陸上で乾燥から守るため、殻がある。',
+        difficulty: 'advanced',
+      },
+      {
+        id: 'sci1-vt-fc20',
+        front: '殻のない卵を水中に産む',
+        back: '魚類の卵の特徴を答えよ。',
+        explanation: '水中で受精・成長する。',
+        difficulty: 'advanced',
+      },
     ],
     quiz: {
       questions: [
@@ -219,7 +350,12 @@ export const vertebrates: Topic = {
         {
           id: 'sci1-vt-q5',
           question: '鳥類の特徴として正しいものはどれか？',
-          options: ['羽毛がある', '体表が湿った皮ふ', 'えらで呼吸する', '背骨がない'],
+          options: [
+            '羽毛がある',
+            '体表が湿った皮ふ',
+            'えらで呼吸する',
+            '背骨がない',
+          ],
           correctIndex: 0,
           explanation: '鳥類は羽毛をもちます。',
           difficulty: 'standard',
@@ -227,7 +363,12 @@ export const vertebrates: Topic = {
         {
           id: 'sci1-vt-q6',
           question: 'ホニュウ類の特徴として正しいものはどれか？',
-          options: ['えらで呼吸する', '子を母乳で育てる', '胞子でふえる', 'からのある卵を必ず産む'],
+          options: [
+            'えらで呼吸する',
+            '子を母乳で育てる',
+            '胞子でふえる',
+            'からのある卵を必ず産む',
+          ],
           correctIndex: 1,
           explanation: 'ホニュウ類は子を母乳で育てます。',
           difficulty: 'standard',
@@ -243,14 +384,20 @@ export const vertebrates: Topic = {
         {
           id: 'sci1-vt-q8',
           question: 'ハチュウ類の体表の特徴として正しいものはどれか？',
-          options: ['湿った皮ふである', '毛でおおわれる', 'うろこでおおわれる', '羽毛がある'],
+          options: [
+            '湿った皮ふである',
+            '毛でおおわれる',
+            'うろこでおおわれる',
+            '羽毛がある',
+          ],
           correctIndex: 2,
           explanation: 'ハチュウ類の体表は乾いたうろこでおおわれます。',
           difficulty: 'standard',
         },
         {
           id: 'sci1-vt-q9',
-          question: '「肺で呼吸し、羽毛をもち、卵生である」にあてはまる動物はどれか？',
+          question:
+            '「肺で呼吸し、羽毛をもち、卵生である」にあてはまる動物はどれか？',
           options: ['両生類', '魚類', '鳥類', 'ホニュウ類'],
           correctIndex: 2,
           explanation: '羽毛をもつことが鳥類の大きな特徴です。',
@@ -258,7 +405,8 @@ export const vertebrates: Topic = {
         },
         {
           id: 'sci1-vt-q10',
-          question: '表で「体表が毛、母乳で育てる、胎生が多い」とあれば、どの分類か？',
+          question:
+            '表で「体表が毛、母乳で育てる、胎生が多い」とあれば、どの分類か？',
           options: ['ホニュウ類', 'ハチュウ類', '魚類', '鳥類'],
           correctIndex: 0,
           explanation: '毛と母乳はホニュウ類の特徴です。',
@@ -298,10 +446,16 @@ export const vertebrates: Topic = {
         },
         {
           id: 'sci1-vt-q15',
-          question: 'トカゲやヘビはどのなかまか？',
-          options: ['魚類', '鳥類', 'ハチュウ類', '両生類'],
-          correctIndex: 2,
-          explanation: 'トカゲやヘビはハチュウ類です。',
+          question: 'カエルと比べたとき、トカゲの体表の特徴は？',
+          options: [
+            '羽毛がある',
+            '湿った皮膚が露出している',
+            '毛が生えている',
+            '乾いたうろこでおおわれている',
+          ],
+          correctIndex: 3,
+          explanation:
+            'トカゲはハチュウ類です。乾いたうろこが、体から水分が失われるのを防ぎます。',
           difficulty: 'basic',
         },
         {
@@ -323,7 +477,12 @@ export const vertebrates: Topic = {
         {
           id: 'sci1-vt-q18',
           question: '次のうち、魚類の呼吸のしかたとして正しいものはどれか？',
-          options: ['気門で呼吸する', 'えらで呼吸する', '呼吸しない', '肺だけで呼吸する'],
+          options: [
+            '気門で呼吸する',
+            'えらで呼吸する',
+            '呼吸しない',
+            '肺だけで呼吸する',
+          ],
           correctIndex: 1,
           explanation: '魚類はえら呼吸をします。',
           difficulty: 'standard',
@@ -346,7 +505,8 @@ export const vertebrates: Topic = {
         },
         {
           id: 'sci1-vt-q21',
-          question: '次のうち、ハチュウ類の体表の特徴として正しいものはどれか？',
+          question:
+            '次のうち、ハチュウ類の体表の特徴として正しいものはどれか？',
           options: ['乾いたうろこ', '湿った皮ふ', '羽毛', '毛'],
           correctIndex: 0,
           explanation: 'ハチュウ類の体表は乾いたうろこです。',
@@ -363,14 +523,20 @@ export const vertebrates: Topic = {
         {
           id: 'sci1-vt-q23',
           question: '次のうち、ホニュウ類の大きな特徴はどれか？',
-          options: ['子を母乳で育てる', 'えらで呼吸する', '胞子でふえる', '羽毛をもつ'],
+          options: [
+            '子を母乳で育てる',
+            'えらで呼吸する',
+            '胞子でふえる',
+            '羽毛をもつ',
+          ],
           correctIndex: 0,
           explanation: 'ホニュウ類は子を母乳で育てます。',
           difficulty: 'standard',
         },
         {
           id: 'sci1-vt-q24',
-          question: '「水中で生活し、えらで呼吸し、卵生である」に最もあてはまるのはどれか？',
+          question:
+            '「水中で生活し、えらで呼吸し、卵生である」に最もあてはまるのはどれか？',
           options: ['鳥類', '両生類', 'ホニュウ類', '魚類'],
           correctIndex: 3,
           explanation: '魚類の基本的な特徴です。',
@@ -378,7 +544,8 @@ export const vertebrates: Topic = {
         },
         {
           id: 'sci1-vt-q25',
-          question: '「幼生は水中、成体は陸上や水辺で生活する」に最もあてはまるのはどれか？',
+          question:
+            '「幼生は水中、成体は陸上や水辺で生活する」に最もあてはまるのはどれか？',
           options: ['魚類', 'ハチュウ類', '鳥類', '両生類'],
           correctIndex: 3,
           explanation: '両生類は成長にともない生活場所や呼吸が変わります。',
@@ -386,7 +553,8 @@ export const vertebrates: Topic = {
         },
         {
           id: 'sci1-vt-q26',
-          question: '「肺で呼吸し、羽毛をもち、からのある卵を産む」にあてはまるのはどれか？',
+          question:
+            '「肺で呼吸し、羽毛をもち、からのある卵を産む」にあてはまるのはどれか？',
           options: ['ホニュウ類', '鳥類', '魚類', '両生類'],
           correctIndex: 1,
           explanation: '羽毛は鳥類の特徴です。',
@@ -394,7 +562,8 @@ export const vertebrates: Topic = {
         },
         {
           id: 'sci1-vt-q27',
-          question: '「肺で呼吸し、体表が毛でおおわれ、胎生が多い」にあてはまるのはどれか？',
+          question:
+            '「肺で呼吸し、体表が毛でおおわれ、胎生が多い」にあてはまるのはどれか？',
           options: ['魚類', 'ハチュウ類', '鳥類', 'ホニュウ類'],
           correctIndex: 3,
           explanation: '毛と母乳はホニュウ類の特徴です。',
@@ -419,7 +588,12 @@ export const vertebrates: Topic = {
         {
           id: 'sci1-vt-q30',
           question: '「背骨があるかどうか」は、動物を何に分ける基準か？',
-          options: ['脊椎動物と無脊椎動物', '合弁花類と離弁花類', '単子葉類と双子葉類', '被子植物と裸子植物'],
+          options: [
+            '脊椎動物と無脊椎動物',
+            '合弁花類と離弁花類',
+            '単子葉類と双子葉類',
+            '被子植物と裸子植物',
+          ],
           correctIndex: 0,
           explanation: '背骨の有無で脊椎動物と無脊椎動物に分けます。',
           difficulty: 'advanced',

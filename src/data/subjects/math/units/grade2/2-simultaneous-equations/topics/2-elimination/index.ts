@@ -17,7 +17,7 @@ export const elimination: Topic = {
           keyPoints: [
             '2つの式を足すか引くかして、1つの文字を消す（消去する）方法',
             '消去した後は、残った1つの文字だけの方程式を解く',
-            '求まった値をもとの式に代入して、もう1つの文字を求める'
+            '求まった値をもとの式に代入して、もう1つの文字を求める',
           ],
         },
         {
@@ -27,7 +27,7 @@ export const elimination: Topic = {
           keyPoints: [
             '例: $x + y = 7$ と $x - y = 3$ → 足すと $y$ が消えて $2x = 10$',
             '$+3y$ と $-3y$ のように絶対値が同じで符号が逆 → 足す',
-            '足した後、残った文字の方程式を解く'
+            '足した後、残った文字の方程式を解く',
           ],
         },
         {
@@ -37,7 +37,7 @@ export const elimination: Topic = {
           keyPoints: [
             '例: $3x + 2y = 16$ と $x + 2y = 10$ → ①−②で $y$ が消えて $2x = 6$',
             '引くとき、引かれる式の**すべての項の符号が変わる**ことに注意',
-            '左辺だけでなく右辺も必ず引く'
+            '左辺だけでなく右辺も必ず引く',
           ],
         },
         {
@@ -47,7 +47,7 @@ export const elimination: Topic = {
           keyPoints: [
             '例: $2x + 3y = 16$ と $x + y = 6$ → ②を$2$倍して $2x + 2y = 12$ にする',
             '①−② で $y = 4$ が求まる',
-            '何倍するかは「消したい文字の係数の比」で決める'
+            '何倍するかは「消したい文字の係数の比」で決める',
           ],
         },
         {
@@ -58,79 +58,154 @@ export const elimination: Topic = {
             '例: $2x + 3y = 12$ と $3x + 2y = 13$',
             '$x$ を消すなら: ①×$3$、②×$2$ → $6x + 9y = 36$、$6x + 4y = 26$',
             '引くと $5y = 10$、$y = 2$ が求まる',
-            '係数の最小公倍数を考えると計算がシンプルになる'
+            '係数の最小公倍数を考えると計算がシンプルになる',
           ],
-        }
+        },
       ],
     },
     videos: [],
     flashcards: [
       {
         id: 'math-g2-elim-fc2',
-        front: '2つの式を足す → 文字が消える', back: '符号が逆（+yと−y）のとき',
+        front: '2つの式を足す → 文字が消える',
+        back: '符号が逆（+yと−y）のとき',
         hint: '+y + (−y) = 0',
         explanation: '符号が逆の項は足すと $0$ になって消去できる。',
         difficulty: 'basic',
       },
       {
         id: 'math-g2-elim-fc3',
-        front: '一方の式からもう一方を引く → 文字が消える', back: '係数が同じ（+2yと+2y）のとき',
+        front: '一方の式からもう一方を引く → 文字が消える',
+        back: '係数が同じ（+2yと+2y）のとき',
         hint: '+2y − (+2y) = 0',
         explanation: '同じ係数の項は引くと $0$ になって消去できる。',
         difficulty: 'basic',
       },
       {
         id: 'math-g2-elim-fc7',
-        front: 'もとの式に代入して、もう1つの文字を求める', back: '加減法で1つの文字が求まったら？',
+        front: 'もとの式に代入して、もう1つの文字を求める',
+        back: '加減法で1つの文字が求まったら？',
         hint: '代入→もう1つの値',
-        explanation: '求まった値をどちらかの式に代入すれば、もう1つの値が分かる。',
+        explanation:
+          '求まった値をどちらかの式に代入すれば、もう1つの値が分かる。',
         difficulty: 'basic',
       },
       {
         id: 'math-g2-elim-fc9',
-        front: '片方だけ何倍しても係数がそろわないとき', back: '両方の式を定数倍するのはどんなとき？',
+        front: '片方だけ何倍しても係数がそろわないとき',
+        back: '両方の式を定数倍するのはどんなとき？',
         hint: '最小公倍数を使おう',
-        explanation: '例: $2x+3y$ と $3x+2y$ → $x$ の係数2と3の最小公倍数6にそろえる',
+        explanation:
+          '例: $2x+3y$ と $3x+2y$ → $x$ の係数2と3の最小公倍数6にそろえる',
         difficulty: 'basic',
       },
       {
         id: 'math-g2-elim-fc14',
-        front: '係数をそろえやすい方（少ない倍数で揃う方）を選ぶと楽', back: '「消去する文字」は $x$ と $y$ のどちらを選ぶ？',
+        front: '係数をそろえやすい方（少ない倍数で揃う方）を選ぶと楽',
+        back: '「消去する文字」は $x$ と $y$ のどちらを選ぶ？',
         hint: '計算が簡単になる方を選ぼう',
         explanation: '係数の最小公倍数が小さい方を消去すると計算が楽になる。',
         difficulty: 'standard',
       },
       {
         id: 'math-g2-elim-fc17',
-        front: '$3x + 2y - x - 2y = 2x$', back: '①−② をするとき $(3x + 2y) - (x + 2y)$ は？',
+        front: '$3x + 2y - x - 2y = 2x$',
+        back: '①−② をするとき $(3x + 2y) - (x + 2y)$ は？',
         hint: '引く式の各項の符号が変わる',
         explanation: '$-(x+2y) = -x - 2y$ なので $3x - x = 2x$、$+2y - 2y = 0$',
         difficulty: 'standard',
       },
       {
         id: 'math-g2-elim-fc18',
-        front: 'まず10倍や100倍して整数にしてから加減法を使う', back: '小数の係数があるときは？',
+        front: 'まず10倍や100倍して整数にしてから加減法を使う',
+        back: '小数の係数があるときは？',
         hint: '例: $0.2x + 0.3y = 1.3$ → 10倍して $2x + 3y = 13$',
-        explanation: '小数のまま計算するとミスしやすいので、先に整数に直すのがコツ。',
+        explanation:
+          '小数のまま計算するとミスしやすいので、先に整数に直すのがコツ。',
         difficulty: 'standard',
       },
-      { id: 'math-g2-elim-fc29', front: '消去したい文字の係数の絶対値が等しいこと', back: '加減法で文字を消去するために必要な条件は？', explanation: '等しくなければ片方の式を何倍かする。', difficulty: 'basic' },
-      { id: 'math-g2-elim-fc32', front: '$x = 5, y = 3$', back: '$\\begin{cases} x + y = 8 \\\\ x - y = 2 \\end{cases}$ を加減法で解くと？', explanation: '足すと $2x = 10$、$x = 5$。代入して $y = 3$。', difficulty: 'basic' },
-      { id: 'math-g2-elim-fc33', front: '$x = 3, y = 1$', back: '$\\begin{cases} 3x + y = 10 \\\\ x + y = 4 \\end{cases}$ を加減法で解くと？', explanation: '①-②で $2x = 6$。', difficulty: 'basic' },
-      { id: 'math-g2-elim-fc34', front: '$x = -1, y = 3$', back: '$\\begin{cases} 5x + 3y = 4 \\\\ x - 3y = -10 \\end{cases}$ を加減法で解くと？', explanation: '足すと $6x = -6$。', difficulty: 'standard' },
-      { id: 'math-g2-elim-fc35', front: '$x = 2, y = 3$', back: '$\\begin{cases} 2x + y = 7 \\\\ 2x - 3y = -5 \\end{cases}$ を加減法で解くと？', explanation: '①-②で $4y = 12$。', difficulty: 'standard' },
-      { id: 'math-g2-elim-fc36', front: '$x = 5, y = 2$', back: '$\\begin{cases} x + 2y = 9 \\\\ x - 2y = 1 \\end{cases}$ を加減法で解くと？', explanation: '足すと $2x = 10$。', difficulty: 'basic' },
-      { id: 'math-g2-elim-fc37', front: '$x = 3, y = 2$', back: '$\\begin{cases} 3x + 2y = 13 \\\\ x + 2y = 7 \\end{cases}$ を加減法で解くと？', explanation: '①-②で $2x = 6$。', difficulty: 'standard' },
-      { id: 'math-g2-elim-fc38', front: '$x = 4, y = 2$', back: '$\\begin{cases} 5x - 2y = 16 \\\\ 3x - 2y = 8 \\end{cases}$ を加減法で解くと？', explanation: '①-②で $2x = 8$。', difficulty: 'standard' },
-      { id: 'math-g2-elim-fc39', front: '$x = 2, y = 3$', back: '$\\begin{cases} 2x + 5y = 19 \\\\ 2x + y = 7 \\end{cases}$ を加減法で解くと？', explanation: '①-②で $4y = 12$。', difficulty: 'standard' },
-      { id: 'math-g2-elim-fc40', front: '$x = 4, y = 3$', back: '$\\begin{cases} 4x + 3y = 25 \\\\ 4x - y = 13 \\end{cases}$ を加減法で解くと？', explanation: '①-②で $4y = 12$。', difficulty: 'standard' },
+      {
+        id: 'math-g2-elim-fc29',
+        front: '消去したい文字の係数の絶対値が等しいこと',
+        back: '加減法で文字を消去するために必要な条件は？',
+        explanation: '等しくなければ片方の式を何倍かする。',
+        difficulty: 'basic',
+      },
+      {
+        id: 'math-g2-elim-fc32',
+        front: '$x = 5, y = 3$',
+        back: '$\\begin{cases} x + y = 8 \\\\ x - y = 2 \\end{cases}$ を加減法で解くと？',
+        explanation: '足すと $2x = 10$、$x = 5$。代入して $y = 3$。',
+        difficulty: 'basic',
+      },
+      {
+        id: 'math-g2-elim-fc33',
+        front: '$x = 3, y = 1$',
+        back: '$\\begin{cases} 3x + y = 10 \\\\ x + y = 4 \\end{cases}$ を加減法で解くと？',
+        explanation: '①-②で $2x = 6$。',
+        difficulty: 'basic',
+      },
+      {
+        id: 'math-g2-elim-fc34',
+        front: '$x = -1, y = 3$',
+        back: '$\\begin{cases} 5x + 3y = 4 \\\\ x - 3y = -10 \\end{cases}$ を加減法で解くと？',
+        explanation: '足すと $6x = -6$。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'math-g2-elim-fc35',
+        front: '$x = 2, y = 3$',
+        back: '$\\begin{cases} 2x + y = 7 \\\\ 2x - 3y = -5 \\end{cases}$ を加減法で解くと？',
+        explanation: '①-②で $4y = 12$。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'math-g2-elim-fc36',
+        front: '$x = 5, y = 2$',
+        back: '$\\begin{cases} x + 2y = 9 \\\\ x - 2y = 1 \\end{cases}$ を加減法で解くと？',
+        explanation: '足すと $2x = 10$。',
+        difficulty: 'basic',
+      },
+      {
+        id: 'math-g2-elim-fc37',
+        front: '$x = 3, y = 2$',
+        back: '$\\begin{cases} 3x + 2y = 13 \\\\ x + 2y = 7 \\end{cases}$ を加減法で解くと？',
+        explanation: '①-②で $2x = 6$。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'math-g2-elim-fc38',
+        front: '$x = 4, y = 2$',
+        back: '$\\begin{cases} 5x - 2y = 16 \\\\ 3x - 2y = 8 \\end{cases}$ を加減法で解くと？',
+        explanation: '①-②で $2x = 8$。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'math-g2-elim-fc39',
+        front: '$x = 2, y = 3$',
+        back: '$\\begin{cases} 2x + 5y = 19 \\\\ 2x + y = 7 \\end{cases}$ を加減法で解くと？',
+        explanation: '①-②で $4y = 12$。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'math-g2-elim-fc40',
+        front: '$x = 4, y = 3$',
+        back: '$\\begin{cases} 4x + 3y = 25 \\\\ 4x - y = 13 \\end{cases}$ を加減法で解くと？',
+        explanation: '①-②で $4y = 12$。',
+        difficulty: 'standard',
+      },
     ],
     quiz: {
       questions: [
         {
           id: 'math-g2-elim-q1',
           question: '$x + y = 7$, $x - y = 3$ を加減法で解くと？',
-          options: ['$x = 3, y = 4$', '$x = 2, y = 5$', '$x = 4, y = 3$', '$x = 5, y = 2$'],
+          options: [
+            '$x = 3, y = 4$',
+            '$x = 2, y = 5$',
+            '$x = 4, y = 3$',
+            '$x = 5, y = 2$',
+          ],
           correctIndex: 3,
           explanation:
             '$y$ の係数が $+1$ と $-1$ で逆符号。\n2式を足すと $2x = 10$、$x = 5$。\n①に代入して $y = 2$。',
@@ -138,12 +213,13 @@ export const elimination: Topic = {
         },
         {
           id: 'math-g2-elim-q2',
-          question: '$3x + 2y = 16$, $x + 2y = 10$ を加減法で解くとき、最初にどうする？',
+          question:
+            '$3x + 2y = 16$, $x + 2y = 10$ を加減法で解くとき、最初にどうする？',
           options: [
             '2つの式を足す',
             '①から②を引く',
             '②から①を引く',
-            '①を2倍する'
+            '①を2倍する',
           ],
           correctIndex: 1,
           explanation:
@@ -153,7 +229,12 @@ export const elimination: Topic = {
         {
           id: 'math-g2-elim-q3',
           question: '$2x + 3y = 16$, $x + y = 6$ を加減法で解くと？',
-          options: ['$x = 4, y = 2$', '$x = 1, y = 5$', '$x = 2, y = 4$', '$x = 3, y = 3$'],
+          options: [
+            '$x = 4, y = 2$',
+            '$x = 1, y = 5$',
+            '$x = 2, y = 4$',
+            '$x = 3, y = 3$',
+          ],
           correctIndex: 2,
           explanation:
             '②を2倍して $2x + 2y = 12$。\n①−② で $y = 4$。\n②に代入して $x = 2$。',
@@ -161,12 +242,13 @@ export const elimination: Topic = {
         },
         {
           id: 'math-g2-elim-q4',
-          question: '$5x + 3y = 4$, $x - 3y = -10$ を加減法で解くとき、どうするのが最も簡単？',
+          question:
+            '$5x + 3y = 4$, $x - 3y = -10$ を加減法で解くとき、どうするのが最も簡単？',
           options: [
             '2つの式を足す',
             '②を5倍して引く',
             '①を3倍して引く',
-            '②を3倍して足す'
+            '②を3倍して足す',
           ],
           correctIndex: 0,
           explanation:
@@ -176,7 +258,12 @@ export const elimination: Topic = {
         {
           id: 'math-g2-elim-q5',
           question: '$2x + 3y = 12$, $3x + 2y = 13$ を加減法で解くと？',
-          options: ['$x = 2, y = 3$', '$x = 4, y = 1$', '$x = 1, y = 5$', '$x = 3, y = 2$'],
+          options: [
+            '$x = 2, y = 3$',
+            '$x = 4, y = 1$',
+            '$x = 1, y = 5$',
+            '$x = 3, y = 2$',
+          ],
           correctIndex: 3,
           explanation:
             '①×3、②×2 で $x$ の係数を6にそろえる。\n$6x+9y=36$ から $6x+4y=26$ を引くと $5y=10$、$y=2$。\n②に代入して $x=3$。',
@@ -189,7 +276,7 @@ export const elimination: Topic = {
             '左辺だけ引く',
             '右辺だけ引く',
             '左辺も右辺もすべて引く',
-            '係数だけ引く'
+            '係数だけ引く',
           ],
           correctIndex: 2,
           explanation:
@@ -199,7 +286,12 @@ export const elimination: Topic = {
         {
           id: 'math-g2-elim-q7',
           question: '$4x + y = 14$, $x + 3y = 9$ を加減法で解くと？',
-          options: ['$x = 2, y = 6$', '$x = 3, y = 2$', '$x = 4, y = -2$', '$x = 1, y = 10$'],
+          options: [
+            '$x = 2, y = 6$',
+            '$x = 3, y = 2$',
+            '$x = 4, y = -2$',
+            '$x = 1, y = 10$',
+          ],
           correctIndex: 1,
           explanation:
             '①×3 で $12x+3y=42$。\n①−②で $11x=33$、$x=3$。\n②に代入して $3+3y=9$、$y=2$。',
@@ -208,7 +300,12 @@ export const elimination: Topic = {
         {
           id: 'math-g2-elim-q8',
           question: '$x + y = 10$, $3x - y = 6$ を加減法で解くと？',
-          options: ['$x = 4, y = 6$', '$x = 3, y = 7$', '$x = 2, y = 8$', '$x = 5, y = 5$'],
+          options: [
+            '$x = 4, y = 6$',
+            '$x = 3, y = 7$',
+            '$x = 2, y = 8$',
+            '$x = 5, y = 5$',
+          ],
           correctIndex: 0,
           explanation:
             '$y$ の係数が $+1$ と $-1$ で逆符号。足すと $4x = 16$、$x = 4$。①に代入して $y = 6$。',
@@ -216,13 +313,9 @@ export const elimination: Topic = {
         },
         {
           id: 'math-g2-elim-q9',
-          question: '$3x + 2y = 8$, $2x + 5y = 9$ で $y$ を消すには、①を何倍、②を何倍する？',
-          options: [
-            '①×5、②×2',
-            '①×2、②×3',
-            '①×3、②×2',
-            '①×5、②×3'
-          ],
+          question:
+            '$3x + 2y = 8$, $2x + 5y = 9$ で $y$ を消すには、①を何倍、②を何倍する？',
+          options: ['①×5、②×2', '①×2、②×3', '①×3、②×2', '①×5、②×3'],
           correctIndex: 0,
           explanation:
             '$y$ の係数は2と5。\n最小公倍数10にそろえるため、①×5（$10y$）、②×2（$10y$）にして引く。',
@@ -230,8 +323,14 @@ export const elimination: Topic = {
         },
         {
           id: 'math-g2-elim-q10',
-          question: '$\\begin{cases} 2x + y = 7 \\\\ 2x - 3y = -5 \\end{cases}$ を解くと？',
-          options: ['$x = 1, y = 5$', '$x = 2, y = 3$', '$x = 3, y = 1$', '$x = 4, y = -1$'],
+          question:
+            '$\\begin{cases} 2x + y = 7 \\\\ 2x - 3y = -5 \\end{cases}$ を解くと？',
+          options: [
+            '$x = 1, y = 5$',
+            '$x = 2, y = 3$',
+            '$x = 3, y = 1$',
+            '$x = 4, y = -1$',
+          ],
           correctIndex: 1,
           explanation:
             '$x$ の係数がどちらも $+2$。\n①−②で $(y) - (-3y) = 4y = 12$、$y = 3$。\n①に代入して $2x = 4$、$x = 2$。',
@@ -239,90 +338,164 @@ export const elimination: Topic = {
         },
         {
           id: 'math-g2-elim-q11',
-          question: '$\\begin{cases} 3x + 2y = 8 \\ 2x + 2y = 6 \\end{cases}$ を加減法で解くと？',
-          options: ['$x = 1, y = 2$', '$x = 3, y = 0$', '$x = 2, y = 1$', '$x = 0, y = 3$'],
+          question:
+            '$\\begin{cases} 3x + 2y = 8 \\\\ 2x + 2y = 6 \\end{cases}$ を加減法で解くと？',
+          options: [
+            '$x = 1, y = 2$',
+            '$x = 3, y = 0$',
+            '$x = 2, y = 1$',
+            '$x = 0, y = 3$',
+          ],
           correctIndex: 2,
-          explanation: '$y$ の係数が同じ。①−②: $x = 2$。$2(2) + 2y = 6$ → $y = 1$ だよ。',
+          explanation:
+            '$y$ の係数が同じ。①−②: $x = 2$。$2(2) + 2y = 6$ → $y = 1$ だよ。',
           difficulty: 'standard',
         },
         {
           id: 'math-g2-elim-q12',
-          question: '$\\begin{cases} 5x - 2y = 11 \\ 3x + 2y = 5 \\end{cases}$ を加減法で解くと？',
-          options: ['$x = 1, y = -3$', '$x = 2, y = -\\frac{1}{2}$', '$x = 3, y = 2$', '$x = 2, y = -\\frac{1}{2}$'],
+          question:
+            '$\\begin{cases} 5x - 2y = 11 \\\\ 3x + 2y = 5 \\end{cases}$ を加減法で解くと？',
+          options: [
+            '$x = 1, y = -3$',
+            '$x = 2, y = -\\frac{1}{2}$',
+            '$x = 3, y = 2$',
+            '$x = 2, y = \\frac{1}{2}$',
+          ],
           correctIndex: 1,
-          explanation: '$y$ の係数が逆符号。足すと $8x = 16$、$x = 2$。$5(2) - 2y = 11$ → $y = -\\frac{1}{2}$ だよ。',
+          explanation:
+            '$y$ の係数が逆符号。足すと $8x = 16$、$x = 2$。$5(2) - 2y = 11$ → $y = -\\frac{1}{2}$ だよ。',
           difficulty: 'standard',
         },
         {
           id: 'math-g2-elim-q13',
-          question: '$\\begin{cases} 4x + 3y = 18 \\ 2x + 3y = 12 \\end{cases}$ を加減法で解くと？',
-          options: ['$x = 2, y = 3$', '$x = 3, y = 2$', '$x = 6, y = 0$', '$x = 0, y = 6$'],
+          question:
+            '$\\begin{cases} 4x + 3y = 18 \\\\ 2x + 3y = 12 \\end{cases}$ を加減法で解くと？',
+          options: [
+            '$x = 2, y = 3$',
+            '$x = 3, y = 2$',
+            '$x = 6, y = 0$',
+            '$x = 0, y = 6$',
+          ],
           correctIndex: 1,
-          explanation: '①−②: $2x = 6$、$x = 3$。$2(3) + 3y = 12$ → $y = 2$ だよ。',
+          explanation:
+            '①−②: $2x = 6$、$x = 3$。$2(3) + 3y = 12$ → $y = 2$ だよ。',
           difficulty: 'standard',
         },
         {
           id: 'math-g2-elim-q14',
-          question: '$\\begin{cases} x + 3y = 7 \\ 2x - y = 0 \\end{cases}$ を加減法で解くと？',
-          options: ['$x = 1, y = 2$', '$x = 3, y = 6$', '$x = 2, y = 4$', '$x = -1, y = -2$'],
+          question:
+            '$\\begin{cases} x + 3y = 7 \\\\ 2x - y = 0 \\end{cases}$ を加減法で解くと？',
+          options: [
+            '$x = 1, y = 2$',
+            '$x = 3, y = 6$',
+            '$x = 2, y = 4$',
+            '$x = -1, y = -2$',
+          ],
           correctIndex: 0,
-          explanation: '②×3: $6x - 3y = 0$。①+② で $7x = 7$、$x = 1$。$1 + 3y = 7$ → $y = 2$ だよ。',
+          explanation:
+            '②×3: $6x - 3y = 0$。①+② で $7x = 7$、$x = 1$。$1 + 3y = 7$ → $y = 2$ だよ。',
           difficulty: 'standard',
         },
         {
           id: 'math-g2-elim-q15',
-          question: '$\\begin{cases} 3x + 4y = 21 \\\\ x + 4y = 13 \\end{cases}$ を加減法で解くと？',
-          options: ['$x = 4, y = \\frac{9}{4}$', '$x = 2, y = 3$', '$x = 5, y = 2$', '$x = 3, y = 3$'],
+          question:
+            '$\\begin{cases} 3x + 4y = 21 \\\\ x + 4y = 13 \\end{cases}$ を加減法で解くと？',
+          options: [
+            '$x = 4, y = \\frac{9}{4}$',
+            '$x = 2, y = 3$',
+            '$x = 5, y = 2$',
+            '$x = 3, y = 3$',
+          ],
           correctIndex: 0,
-          explanation: '①−②で $4y$ が消え $2x = 8$、$x = 4$。$4 + 4y = 13$ → $y = \\frac{9}{4}$ だよ。',
+          explanation:
+            '①−②で $4y$ が消え $2x = 8$、$x = 4$。$4 + 4y = 13$ → $y = \\frac{9}{4}$ だよ。',
           difficulty: 'standard',
         },
         {
           id: 'math-g2-elim-q16',
           question: '加減法で「①の式を $3$ 倍する」とは？',
-          options: ['左辺だけを3倍', '右辺だけを3倍', '両辺（左辺も右辺も）を3倍', '定数だけを3倍'],
+          options: [
+            '左辺だけを3倍',
+            '右辺だけを3倍',
+            '両辺（左辺も右辺も）を3倍',
+            '定数だけを3倍',
+          ],
           correctIndex: 2,
           explanation: '等式の性質を保つため、左辺も右辺も全て3倍するよ。',
           difficulty: 'standard',
         },
         {
           id: 'math-g2-elim-q17',
-          question: '$\\begin{cases} x + 2y = 5 \\ 3x + 4y = 11 \\end{cases}$ を加減法で解くと？',
-          options: ['$x = 3, y = 1$', '$x = -1, y = 3$', '$x = 2, y = 1$', '$x = 1, y = 2$'],
+          question:
+            '$\\begin{cases} x + 2y = 5 \\\\ 3x + 4y = 11 \\end{cases}$ を加減法で解くと？',
+          options: [
+            '$x = 3, y = 1$',
+            '$x = -1, y = 3$',
+            '$x = 2, y = 1$',
+            '$x = 1, y = 2$',
+          ],
           correctIndex: 3,
-          explanation: '①×2: $2x+4y=10$。②−① で $x = 1$。$1+2y=5$ → $y=2$ だよ。',
+          explanation:
+            '①×2: $2x+4y=10$。②−① で $x = 1$。$1+2y=5$ → $y=2$ だよ。',
           difficulty: 'standard',
         },
         {
           id: 'math-g2-elim-q18',
-          question: '$\\begin{cases} 5x + y = 13 \\ 2x + y = 7 \\end{cases}$ の解は？',
-          options: ['$x = 3, y = 1$', '$x = 1, y = 5$', '$x = 2, y = 3$', '$x = 4, y = -1$'],
+          question:
+            '$\\begin{cases} 5x + y = 13 \\\\ 2x + y = 7 \\end{cases}$ の解は？',
+          options: [
+            '$x = 3, y = 1$',
+            '$x = 1, y = 5$',
+            '$x = 2, y = 3$',
+            '$x = 4, y = -1$',
+          ],
           correctIndex: 2,
-          explanation: '①−②: $3x = 6$、$x = 2$。$2(2) + y = 7$ → $y = 3$ だよ。',
+          explanation:
+            '①−②: $3x = 6$、$x = 2$。$2(2) + y = 7$ → $y = 3$ だよ。',
           difficulty: 'standard',
         },
         {
           id: 'math-g2-elim-q19',
-          question: '$\\begin{cases} 4x - y = 5 \\ x + y = 5 \\end{cases}$ の解は？',
-          options: ['$x = 3, y = 2$', '$x = 2, y = 3$', '$x = 1, y = 4$', '$x = 4, y = 1$'],
+          question:
+            '$\\begin{cases} 4x - y = 5 \\\\ x + y = 5 \\end{cases}$ の解は？',
+          options: [
+            '$x = 3, y = 2$',
+            '$x = 2, y = 3$',
+            '$x = 1, y = 4$',
+            '$x = 4, y = 1$',
+          ],
           correctIndex: 1,
-          explanation: '足すと $5x = 10$、$x = 2$。$2 + y = 5$ → $y = 3$ だよ。',
+          explanation:
+            '足すと $5x = 10$、$x = 2$。$2 + y = 5$ → $y = 3$ だよ。',
           difficulty: 'standard',
         },
         {
           id: 'math-g2-elim-q20',
-          question: '$\\begin{cases} 3x + 5y = 21 \\ 3x + 2y = 12 \\end{cases}$ の解は？',
-          options: ['$x = 3, y = 2$', '$x = 4, y = 0$', '$x = 1, y = 4$', '$x = 2, y = 3$'],
+          question:
+            '$\\begin{cases} 3x + 5y = 21 \\\\ 3x + 2y = 12 \\end{cases}$ の解は？',
+          options: [
+            '$x = 3, y = 2$',
+            '$x = 4, y = 0$',
+            '$x = 1, y = 4$',
+            '$x = 2, y = 3$',
+          ],
           correctIndex: 3,
           explanation: '①−②: $3y = 9$、$y = 3$。$3x + 6 = 12$ → $x = 2$ だよ。',
           difficulty: 'standard',
         },
         {
           id: 'math-g2-elim-q21',
-          question: '$\\begin{cases} x - y = 3 \\ 2x + 3y = 16 \\end{cases}$ の解は？',
-          options: ['$x = 4, y = 1$', '$x = 7, y = 4$', '$x = 5, y = 2$', '$x = 3, y = 0$'],
+          question:
+            '$\\begin{cases} x - y = 3 \\\\ 2x + 3y = 16 \\end{cases}$ の解は？',
+          options: [
+            '$x = 4, y = 1$',
+            '$x = 7, y = 4$',
+            '$x = 5, y = 2$',
+            '$x = 3, y = 0$',
+          ],
           correctIndex: 2,
-          explanation: '①×3: $3x - 3y = 9$。②と足すと $5x = 25$、$x = 5$。$5 - y = 3$ → $y = 2$ だよ。',
+          explanation:
+            '①×3: $3x - 3y = 9$。②と足すと $5x = 25$、$x = 5$。$5 - y = 3$ → $y = 2$ だよ。',
           difficulty: 'standard',
         },
         {
@@ -330,57 +503,126 @@ export const elimination: Topic = {
           question: '加減法と代入法、係数がそろっているときに適しているのは？',
           options: ['代入法', '加減法', 'どちらでも同じ', 'どちらも使えない'],
           correctIndex: 1,
-          explanation: '係数がそろっていれば、そのまま足し引きで消去できる加減法が便利だよ。',
+          explanation:
+            '係数がそろっていれば、そのまま足し引きで消去できる加減法が便利だよ。',
           difficulty: 'standard',
         },
         {
           id: 'math-g2-elim-q23',
-          question: '$\\begin{cases} 2x + y = 9 \\ x - 2y = -3 \\end{cases}$ の解は？',
-          options: ['$x = 2, y = 5$', '$x = 1, y = 7$', '$x = 4, y = 1$', '$x = 3, y = 3$'],
+          question:
+            '$\\begin{cases} 2x + y = 9 \\\\ x - 2y = -3 \\end{cases}$ の解は？',
+          options: [
+            '$x = 2, y = 5$',
+            '$x = 1, y = 7$',
+            '$x = 4, y = 1$',
+            '$x = 3, y = 3$',
+          ],
           correctIndex: 3,
-          explanation: '①×2: $4x+2y=18$。①+②: $5x = 15$、$x = 3$。$6+y=9$ → $y=3$ だよ。',
+          explanation:
+            '①×2: $4x+2y=18$。①+②: $5x = 15$、$x = 3$。$6+y=9$ → $y=3$ だよ。',
           difficulty: 'advanced',
         },
         {
           id: 'math-g2-elim-q24',
-          question: '$\\begin{cases} x + y = 10 \\ 2x + y = 14 \\end{cases}$ の解は？',
-          options: ['$x = 3, y = 7$', '$x = 5, y = 5$', '$x = 4, y = 6$', '$x = 6, y = 4$'],
+          question:
+            '$\\begin{cases} x + y = 10 \\\\ 2x + y = 14 \\end{cases}$ の解は？',
+          options: [
+            '$x = 3, y = 7$',
+            '$x = 5, y = 5$',
+            '$x = 4, y = 6$',
+            '$x = 6, y = 4$',
+          ],
           correctIndex: 2,
           explanation: '②−①: $x = 4$。$4 + y = 10$ → $y = 6$ だよ。',
           difficulty: 'advanced',
         },
         {
           id: 'math-g2-elim-q25',
-          question: '$\\begin{cases} 3x - y = 7 \\ x + y = 5 \\end{cases}$ の解は？',
-          options: ['$x = 2, y = 3$', '$x = 3, y = 2$', '$x = 4, y = 1$', '$x = 1, y = 4$'],
+          question:
+            '$\\begin{cases} 3x - y = 7 \\\\ x + y = 5 \\end{cases}$ の解は？',
+          options: [
+            '$x = 2, y = 3$',
+            '$x = 3, y = 2$',
+            '$x = 4, y = 1$',
+            '$x = 1, y = 4$',
+          ],
           correctIndex: 1,
-          explanation: '足すと $4x = 12$、$x = 3$。$3 + y = 5$ → $y = 2$ だよ。',
+          explanation:
+            '足すと $4x = 12$、$x = 3$。$3 + y = 5$ → $y = 2$ だよ。',
           difficulty: 'advanced',
         },
         {
           id: 'math-g2-elim-q26',
-          question: '$\\begin{cases} 2x + 5y = 16 \\ 2x + y = 8 \\end{cases}$ の解は？',
-          options: ['$x = 3, y = 2$', '$x = 2, y = 4$', '$x = 1, y = 6$', '$x = 4, y = 0$'],
+          question:
+            '$\\begin{cases} 2x + 5y = 16 \\\\ 2x + y = 8 \\end{cases}$ の解は？',
+          options: [
+            '$x = 3, y = 2$',
+            '$x = 2, y = 4$',
+            '$x = 1, y = 6$',
+            '$x = 4, y = 0$',
+          ],
           correctIndex: 0,
           explanation: '①−②: $4y = 8$、$y = 2$。$2x + 2 = 8$ → $x = 3$ だよ。',
           difficulty: 'advanced',
         },
         {
           id: 'math-g2-elim-q27',
-          question: '$\\begin{cases} 5x + 2y = 19 \\ 3x - 2y = 5 \\end{cases}$ の解は？',
-          options: ['$x = 2, y = \\frac{9}{2}$', '$x = 3, y = 2$', '$x = 1, y = 7$', '$x = 4, y = -\\frac{1}{2}$'],
+          question:
+            '$\\begin{cases} 5x + 2y = 19 \\\\ 3x - 2y = 5 \\end{cases}$ の解は？',
+          options: [
+            '$x = 2, y = \\frac{9}{2}$',
+            '$x = 3, y = 2$',
+            '$x = 1, y = 7$',
+            '$x = 4, y = -\\frac{1}{2}$',
+          ],
           correctIndex: 1,
-          explanation: '$y$ が逆符号。足すと $8x = 24$、$x = 3$。$15 + 2y = 19$ → $y = 2$ だよ。',
+          explanation:
+            '$y$ が逆符号。足すと $8x = 24$、$x = 3$。$15 + 2y = 19$ → $y = 2$ だよ。',
           difficulty: 'advanced',
         },
         {
           id: 'math-g2-elim-q28',
-          question: '$\\begin{cases} x + 4y = 14 \\ x + 2y = 8 \\end{cases}$ の解は？',
-          options: ['$x = 2, y = 3$', '$x = 4, y = 2$', '$x = 6, y = 1$', '$x = 0, y = 4$'],
+          question:
+            '$\\begin{cases} x + 4y = 14 \\\\ x + 2y = 8 \\end{cases}$ の解は？',
+          options: [
+            '$x = 2, y = 3$',
+            '$x = 4, y = 2$',
+            '$x = 6, y = 1$',
+            '$x = 0, y = 4$',
+          ],
           correctIndex: 0,
           explanation: '①−②: $2y = 6$、$y = 3$。$x + 6 = 8$ → $x = 2$ だよ。',
           difficulty: 'advanced',
-        }
+        },
+        {
+          id: 'math-g2-elim-q29',
+          question:
+            '① 2x＋3y＝12、② 3x＋2y＝13。x の係数を最小の正の整数でそろえる操作は？',
+          options: [
+            '①を2倍、②を3倍',
+            '①を3倍、②を2倍',
+            '①を3倍、②を3倍',
+            '①を2倍、②を2倍',
+          ],
+          correctIndex: 1,
+          explanation:
+            '2と3の最小公倍数は6。①の両辺を3倍、②の両辺を2倍すれば、どちらも x の係数が6になります。',
+          difficulty: 'standard',
+        },
+        {
+          id: 'math-g2-elim-q30',
+          question: '① 3x＋2y＝7、② 2x−5y＝−8。y を消す操作は？',
+          options: [
+            '①を2倍して②の5倍を足す',
+            '①の5倍から②の2倍を引く',
+            '①を5倍して②の2倍を足す',
+            '①の2倍から②の5倍を引く',
+          ],
+          correctIndex: 2,
+          explanation:
+            '①の5倍で＋10y、②の2倍で−10y になるので、足すと y が消えます。',
+          difficulty: 'standard',
+        },
       ],
     },
     examples: {
@@ -398,8 +640,7 @@ export const elimination: Topic = {
             },
             {
               title: 'Step 2: 2つの式を足す',
-              content:
-                '$(x + y) + (x - y) = 7 + 3$\n$2x = 10$',
+              content: '$(x + y) + (x - y) = 7 + 3$\n$2x = 10$',
               highlight: '$2x = 10$',
             },
             {
@@ -411,7 +652,7 @@ export const elimination: Topic = {
               title: 'Step 4: $y$ を求める',
               content: '$x = 5$ を①に代入: $5 + y = 7 \\Rightarrow y = 2$',
               highlight: '$x = 5, y = 2$',
-            }
+            },
           ],
           answer: '$x = 5, y = 2$',
         },
@@ -439,9 +680,10 @@ export const elimination: Topic = {
             },
             {
               title: 'Step 4: $y$ を求める',
-              content: '$x = 3$ を②に代入: $3 + 2y = 7 \\Rightarrow 2y = 4 \\Rightarrow y = 2$',
+              content:
+                '$x = 3$ を②に代入: $3 + 2y = 7 \\Rightarrow 2y = 4 \\Rightarrow y = 2$',
               highlight: '$x = 3, y = 2$',
-            }
+            },
           ],
           answer: '$x = 3, y = 2$',
         },
@@ -464,15 +706,14 @@ export const elimination: Topic = {
             },
             {
               title: 'Step 3: ①−②を計算する',
-              content:
-                '$(2x + 3y) - (2x + 2y) = 16 - 12$\n$y = 4$',
+              content: '$(2x + 3y) - (2x + 2y) = 16 - 12$\n$y = 4$',
               highlight: '$y = 4$',
             },
             {
               title: 'Step 4: $x$ を求める',
               content: '$y = 4$ を②に代入: $x + 4 = 6 \\Rightarrow x = 2$',
               highlight: '$x = 2, y = 4$',
-            }
+            },
           ],
           answer: '$x = 2, y = 4$',
         },
@@ -501,9 +742,10 @@ export const elimination: Topic = {
             },
             {
               title: 'Step 4: $x$ を求める',
-              content: '$y = 2$ を②に代入: $3x + 4 = 13 \\Rightarrow 3x = 9 \\Rightarrow x = 3$',
+              content:
+                '$y = 2$ を②に代入: $3x + 4 = 13 \\Rightarrow 3x = 9 \\Rightarrow x = 3$',
               highlight: '$x = 3, y = 2$',
-            }
+            },
           ],
           answer: '$x = 3, y = 2$',
         },
@@ -520,8 +762,7 @@ export const elimination: Topic = {
             },
             {
               title: 'Step 2: ②を2倍する',
-              content:
-                "$\\textcircled{2}' : 6x - 2y = 10$",
+              content: "$\\textcircled{2}' : 6x - 2y = 10$",
               highlight: '$y$ の係数が $+2$ と $-2$ → 足す！',
             },
             {
@@ -532,9 +773,10 @@ export const elimination: Topic = {
             },
             {
               title: 'Step 4: $y$ を求める',
-              content: '$x = 3$ を①に代入: $3 + 2y = 11 \\Rightarrow 2y = 8 \\Rightarrow y = 4$',
+              content:
+                '$x = 3$ を①に代入: $3 + 2y = 11 \\Rightarrow 2y = 8 \\Rightarrow y = 4$',
               highlight: '$x = 3, y = 4$',
-            }
+            },
           ],
           answer: '$x = 3, y = 4$',
         },
@@ -551,8 +793,7 @@ export const elimination: Topic = {
             },
             {
               title: 'Step 2: ①−②を計算する',
-              content:
-                '$(3x + 2y) - (2x + 2y) = 19 - 16$\n$x = 3$',
+              content: '$(3x + 2y) - (2x + 2y) = 19 - 16$\n$x = 3$',
               highlight: '$x = 3$',
             },
             {
@@ -565,10 +806,10 @@ export const elimination: Topic = {
               content:
                 '①に代入: $3 \\times 3 + 2 \\times 5 = 9 + 10 = 19$ ○\n②に代入: $3 + 5 = 8$ ○\nどちらも成り立つので正しい！',
               highlight: '検算OK！',
-            }
+            },
           ],
           answer: '$x = 3, y = 5$',
-        }
+        },
       ],
     },
     chatId: 'math-g2-elimination',

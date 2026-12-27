@@ -70,7 +70,8 @@ export const climateZones: Topic = {
             },
             {
               type: 'conclusion',
-              conclusion: '世界の気候は五つの気候帯に分類され、緯度によって大きく変わる！',
+              conclusion:
+                '世界の気候は五つの気候帯に分類され、緯度によって大きく変わる！',
               keywords: [
                 { text: '五つの気候帯', isImportant: true },
                 { text: '熱帯' },
@@ -87,7 +88,8 @@ export const climateZones: Topic = {
           slides: [
             {
               type: 'question',
-              question: '熱帯・乾燥帯・温帯はそれぞれどんな気候区に分けられる？',
+              question:
+                '熱帯・乾燥帯・温帯はそれぞれどんな気候区に分けられる？',
               subtext: '気候区の分類',
               emoji: '🌦️',
             },
@@ -102,7 +104,8 @@ export const climateZones: Topic = {
             },
             {
               type: 'conclusion',
-              conclusion: '同じ気候帯でも降水量や季節の違いでさらに細かく分類される！',
+              conclusion:
+                '同じ気候帯でも降水量や季節の違いでさらに細かく分類される！',
               keywords: [
                 { text: '熱帯雨林気候', isImportant: true },
                 { text: 'サバナ気候' },
@@ -134,14 +137,19 @@ export const climateZones: Topic = {
               visual: {
                 type: 'comparison',
                 items: [
-                  { label: 'ツンドラ気候', value: '夏にコケ類が生える', emoji: '🌿' },
+                  {
+                    label: 'ツンドラ気候',
+                    value: '夏にコケ類が生える',
+                    emoji: '🌿',
+                  },
                   { label: '氷雪気候', value: '一年中氷と雪', emoji: '🏔️' },
                 ],
               },
             },
             {
               type: 'conclusion',
-              conclusion: '亜寒帯はタイガ、寒帯はツンドラ・氷雪、高山は標高で気温が下がる！',
+              conclusion:
+                '亜寒帯はタイガ、寒帯はツンドラ・氷雪、高山は標高で気温が下がる！',
               keywords: [
                 { text: '亜寒帯（冷帯）', isImportant: true },
                 { text: 'タイガ' },
@@ -155,51 +163,217 @@ export const climateZones: Topic = {
     },
     videos: [],
     flashcards: [
-      { id: 'geo1-cz-fc1', front: '熱帯・乾燥帯・温帯・亜寒帯（冷帯）・寒帯', back: '世界の気候を大きく分ける五つの気候帯をすべて答えよ。', explanation: '赤道から極地に向かって順に並ぶ。ケッペンが体系化した。', difficulty: 'basic' },
-      { id: 'geo1-cz-fc2', front: '熱帯雨林気候（一年中高温多雨）とサバナ気候（雨季・乾季がある）', back: '熱帯に含まれる二つの気候区を答えよ。', explanation: '赤道付近に分布する気候帯。', difficulty: 'basic' },
-      { id: 'geo1-cz-fc3', front: '砂漠気候（ほとんど雨なし）とステップ気候（わずかに降雨）', back: '乾燥帯に含まれる二つの気候区を答えよ。', explanation: '降水量の多さで砂漠とステップに分かれる。', difficulty: 'basic' },
-      { id: 'geo1-cz-fc4', front: '温暖湿潤気候・西岸海洋性気候・地中海性気候', back: '温帯に含まれる三つの気候区を答えよ。', explanation: '日本の大部分は温暖湿潤気候に属する。', difficulty: 'basic' },
-      { id: 'geo1-cz-fc5', front: 'ツンドラ気候（短い夏にコケ類）と氷雪気候（一年中氷雪）', back: '寒帯に含まれる二つの気候区を答えよ。', explanation: '極地付近に分布し、樹木が育たない。', difficulty: 'basic' },
-      { id: 'geo1-cz-fc6', front: '夏冬の気温差が大きく、タイガ（針葉樹林）が広がる', back: '亜寒帯（冷帯）の気候の特徴と広がる植生を答えよ。', explanation: 'シベリアやカナダに広がる。北海道もこの気候帯に近い。', difficulty: 'basic' },
-      { id: 'geo1-cz-fc7', front: '標高の高い山岳地域の気候。100m上がるごとに約0.6℃下がる', back: '高山気候の特徴と気温が下がる割合を答えよ。', explanation: '五つの気候帯とは別に分類される。アンデス山脈などで見られる。', difficulty: 'basic' },
-      { id: 'geo1-cz-fc8', front: 'ケッペン', back: '世界の気候区分を考案したドイツの気候学者は誰か。', explanation: '気温と降水量をもとに体系的に分類した。', difficulty: 'basic' },
-      { id: 'geo1-cz-fc9', front: '温暖湿潤気候は夏に多雨、地中海性気候は夏に乾燥して冬に多雨', back: '温暖湿潤気候と地中海性気候の夏の降水量の違いを答えよ。', explanation: '雨温図で判別するポイント。降水量のパターンに注目する。', difficulty: 'standard' },
-      { id: 'geo1-cz-fc10', front: '偏西風と暖流の影響で夏は涼しく冬は温暖なため', back: '西岸海洋性気候が一年を通じて気温差が小さい理由を答えよ。', explanation: 'イギリスやフランスなどヨーロッパ西部に多い。', difficulty: 'standard' },
-      { id: 'geo1-cz-fc11', front: '広い草原（サバナ）が広がり、まばらに樹木が点在する', back: 'サバナ気候の地域にはどのような植生が広がるか。', explanation: 'アフリカのサバナには多くの野生動物が生息する。', difficulty: 'basic' },
-      { id: 'geo1-cz-fc12', front: '南極とグリーンランドの内陸部', back: '氷雪気候が見られる代表的な場所を二つ答えよ。', explanation: '年間を通じて氷点下で、人が定住できない環境。', difficulty: 'basic' },
-      { id: 'geo1-cz-fc13', front: '地表は夏にわずかにコケ類が生え、地下には永久凍土が広がる', back: 'ツンドラ気候の地表と地下の特徴を答えよ。', explanation: '短い夏にだけ地表が溶けて植物が育つ。', difficulty: 'standard' },
-      { id: 'geo1-cz-fc14', front: '緯度が高くなるほど太陽の光が斜めに当たり、地表のエネルギーが減るため', back: '赤道から極地に向かって気温が低くなる理由を答えよ。', explanation: '気候帯が緯度に沿って帯状に分布する根本的な理由。', difficulty: 'standard' },
-      { id: 'geo1-cz-fc15', front: 'ステップは少量の雨で短い草が生え、砂漠はほぼ雨なしで植物が育たない。降水量の差で区分', back: 'ステップ気候と砂漠気候の違いを答えよ。', explanation: 'ステップでは遊牧が行われることが多い。', difficulty: 'standard' },
-      { id: 'geo1-cz-fc16', front: '熱帯雨林気候', back: '一年中気温が高く雨が多い熱帯の気候区を何というか。', explanation: '赤道直下に分布。ジャングル（密林）が広がる。', difficulty: 'basic' },
-      { id: 'geo1-cz-fc17', front: 'サバナ気候', back: '雨季と乾季がはっきり分かれている熱帯の気候区を何というか。', explanation: '草原が広がり、アフリカではライオンやゾウが生息する。', difficulty: 'basic' },
-      { id: 'geo1-cz-fc18', front: '砂漠気候', back: 'ほとんど雨が降らず植物がほとんど育たない気候区を何というか。', explanation: 'サハラ砂漠やアラビア半島が代表例。', difficulty: 'basic' },
-      { id: 'geo1-cz-fc19', front: 'ステップ気候', back: 'わずかに雨が降り短い草が生える乾燥帯の気候区を何というか。', explanation: 'モンゴルの草原などが代表的な地域。', difficulty: 'standard' },
-      { id: 'geo1-cz-fc20', front: '温暖湿潤気候', back: '日本の大部分が属する気候区を答えよ。', explanation: '四季がはっきりし、夏に降水量が多いのが特徴。', difficulty: 'basic' },
-      { id: 'geo1-cz-fc21', front: '西岸海洋性気候', back: 'ヨーロッパ西部に多く見られ、気温差が小さい気候区を何というか。', explanation: '偏西風と暖流の影響を受けている。', difficulty: 'standard' },
-      { id: 'geo1-cz-fc22', front: 'ツンドラ気候', back: '短い夏にわずかにこけ類が生える寒帯の気候区を何というか。', explanation: '地下には永久凍土が広がっている。', difficulty: 'standard' },
-      { id: 'geo1-cz-fc23', front: '氷雪気候', back: '一年中氷と雪に覆われている気候区を何というか。', explanation: '南極大陸やグリーンランド内陸部が該当する。', difficulty: 'standard' },
-      { id: 'geo1-cz-fc24', front: '気温と降水量', back: '気候帯を決める主な要素を2つ答えよ。', explanation: '雨温図（気温と降水量のグラフ）で気候区を判別できる。', difficulty: 'standard' },
-      { id: 'geo1-cz-fc25', front: '低くなる傾向がある（太陽の光が斜めに当たるため）', back: '緯度が高くなるほど気温はどうなる傾向があるか。', explanation: '気候帯が帯状に分布する基本的な理由。', difficulty: 'basic' },
-      { id: 'geo1-cz-fc26', front: '日本は梅雨や台風で夏に多雨、地中海性気候は夏に乾燥する', back: '日本と地中海性気候の夏の降水量の違いを述べよ。', explanation: '同じ温帯でも気候区によって降水パターンが全く異なる。', difficulty: 'advanced' },
-      { id: 'geo1-cz-fc27', front: '緯度ではなく標高に依存する気候であるため', back: '高山気候が五つの気候帯に含まれない理由は何か。', explanation: '赤道付近でも標高が高ければ涼しい気候になる。', difficulty: 'advanced' },
-      { id: 'geo1-cz-fc28', front: 'ジャングル（密林）', back: '熱帯雨林気候の地域に広がる密林を何というか。', explanation: '多種多様な動植物が生息する生物多様性の宝庫。', difficulty: 'advanced' },
+      {
+        id: 'geo1-cz-fc1',
+        front: '熱帯・乾燥帯・温帯・亜寒帯（冷帯）・寒帯',
+        back: '世界の気候を大きく分ける五つの気候帯をすべて答えよ。',
+        explanation: '赤道から極地に向かって順に並ぶ。ケッペンが体系化した。',
+        difficulty: 'basic',
+      },
+      {
+        id: 'geo1-cz-fc2',
+        front: '熱帯雨林気候（一年中高温多雨）とサバナ気候（雨季・乾季がある）',
+        back: '熱帯に含まれる二つの気候区を答えよ。',
+        explanation: '赤道付近に分布する気候帯。',
+        difficulty: 'basic',
+      },
+      {
+        id: 'geo1-cz-fc3',
+        front: '砂漠気候（ほとんど雨なし）とステップ気候（わずかに降雨）',
+        back: '乾燥帯に含まれる二つの気候区を答えよ。',
+        explanation: '降水量の多さで砂漠とステップに分かれる。',
+        difficulty: 'basic',
+      },
+      {
+        id: 'geo1-cz-fc4',
+        front: '温暖湿潤気候・西岸海洋性気候・地中海性気候',
+        back: '温帯に含まれる三つの気候区を答えよ。',
+        explanation: '日本の大部分は温暖湿潤気候に属する。',
+        difficulty: 'basic',
+      },
+      {
+        id: 'geo1-cz-fc5',
+        front: 'ツンドラ気候（短い夏にコケ類）と氷雪気候（一年中氷雪）',
+        back: '寒帯に含まれる二つの気候区を答えよ。',
+        explanation: '極地付近に分布し、樹木が育たない。',
+        difficulty: 'basic',
+      },
+      {
+        id: 'geo1-cz-fc6',
+        front: '夏冬の気温差が大きく、タイガ（針葉樹林）が広がる',
+        back: '亜寒帯（冷帯）の気候の特徴と広がる植生を答えよ。',
+        explanation: 'シベリアやカナダに広がる。北海道もこの気候帯に近い。',
+        difficulty: 'basic',
+      },
+      {
+        id: 'geo1-cz-fc7',
+        front: '標高の高い山岳地域の気候。100m上がるごとに約0.6℃下がる',
+        back: '高山気候の特徴と気温が下がる割合を答えよ。',
+        explanation:
+          '五つの気候帯とは別に分類される。アンデス山脈などで見られる。',
+        difficulty: 'basic',
+      },
+      {
+        id: 'geo1-cz-fc8',
+        front: 'ケッペン',
+        back: '世界の気候区分を考案したドイツの気候学者は誰か。',
+        explanation: '気温と降水量をもとに体系的に分類した。',
+        difficulty: 'basic',
+      },
+      {
+        id: 'geo1-cz-fc9',
+        front: '温暖湿潤気候は夏に多雨、地中海性気候は夏に乾燥して冬に多雨',
+        back: '温暖湿潤気候と地中海性気候の夏の降水量の違いを答えよ。',
+        explanation: '雨温図で判別するポイント。降水量のパターンに注目する。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'geo1-cz-fc10',
+        front: '偏西風と暖流の影響で夏は涼しく冬は温暖なため',
+        back: '西岸海洋性気候が一年を通じて気温差が小さい理由を答えよ。',
+        explanation: 'イギリスやフランスなどヨーロッパ西部に多い。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'geo1-cz-fc11',
+        front: '広い草原（サバナ）が広がり、まばらに樹木が点在する',
+        back: 'サバナ気候の地域にはどのような植生が広がるか。',
+        explanation: 'アフリカのサバナには多くの野生動物が生息する。',
+        difficulty: 'basic',
+      },
+      {
+        id: 'geo1-cz-fc12',
+        front: '南極とグリーンランドの内陸部',
+        back: '氷雪気候が見られる代表的な場所を二つ答えよ。',
+        explanation: '年間を通じて氷点下で、人が定住できない環境。',
+        difficulty: 'basic',
+      },
+      {
+        id: 'geo1-cz-fc13',
+        front: '地表は夏にわずかにコケ類が生え、地下には永久凍土が広がる',
+        back: 'ツンドラ気候の地表と地下の特徴を答えよ。',
+        explanation: '短い夏にだけ地表が溶けて植物が育つ。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'geo1-cz-fc14',
+        front:
+          '緯度が高くなるほど太陽の光が斜めに当たり、地表のエネルギーが減るため',
+        back: '赤道から極地に向かって気温が低くなる理由を答えよ。',
+        explanation: '気候帯が緯度に沿って帯状に分布する根本的な理由。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'geo1-cz-fc15',
+        front:
+          'ステップは少量の雨で短い草が生え、砂漠はほぼ雨なしで植物が育たない。降水量の差で区分',
+        back: 'ステップ気候と砂漠気候の違いを答えよ。',
+        explanation: 'ステップでは遊牧が行われることが多い。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'geo1-cz-fc16',
+        front: '熱帯雨林気候',
+        back: '一年中気温が高く雨が多い熱帯の気候区を何というか。',
+        explanation: '赤道直下に分布。ジャングル（密林）が広がる。',
+        difficulty: 'basic',
+      },
+      {
+        id: 'geo1-cz-fc17',
+        front: 'サバナ気候',
+        back: '雨季と乾季がはっきり分かれている熱帯の気候区を何というか。',
+        explanation: '草原が広がり、アフリカではライオンやゾウが生息する。',
+        difficulty: 'basic',
+      },
+      {
+        id: 'geo1-cz-fc18',
+        front: '砂漠気候',
+        back: 'ほとんど雨が降らず植物がほとんど育たない気候区を何というか。',
+        explanation: 'サハラ砂漠やアラビア半島が代表例。',
+        difficulty: 'basic',
+      },
+      {
+        id: 'geo1-cz-fc19',
+        front: 'ステップ気候',
+        back: 'わずかに雨が降り短い草が生える乾燥帯の気候区を何というか。',
+        explanation: 'モンゴルの草原などが代表的な地域。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'geo1-cz-fc20',
+        front: '温暖湿潤気候',
+        back: '日本の大部分が属する気候区を答えよ。',
+        explanation: '四季がはっきりし、夏に降水量が多いのが特徴。',
+        difficulty: 'basic',
+      },
+      {
+        id: 'geo1-cz-fc21',
+        front: '西岸海洋性気候',
+        back: 'ヨーロッパ西部に多く見られ、気温差が小さい気候区を何というか。',
+        explanation: '偏西風と暖流の影響を受けている。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'geo1-cz-fc22',
+        front: 'ツンドラ気候',
+        back: '短い夏にわずかにこけ類が生える寒帯の気候区を何というか。',
+        explanation: '地下には永久凍土が広がっている。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'geo1-cz-fc23',
+        front: '氷雪気候',
+        back: '一年中氷と雪に覆われている気候区を何というか。',
+        explanation: '南極大陸やグリーンランド内陸部が該当する。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'geo1-cz-fc24',
+        front: '気温と降水量',
+        back: '気候帯を決める主な要素を2つ答えよ。',
+        explanation: '雨温図（気温と降水量のグラフ）で気候区を判別できる。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'geo1-cz-fc25',
+        front: '低くなる傾向がある（太陽の光が斜めに当たるため）',
+        back: '緯度が高くなるほど気温はどうなる傾向があるか。',
+        explanation: '気候帯が帯状に分布する基本的な理由。',
+        difficulty: 'basic',
+      },
+      {
+        id: 'geo1-cz-fc26',
+        front: '日本は梅雨や台風で夏に多雨、地中海性気候は夏に乾燥する',
+        back: '日本と地中海性気候の夏の降水量の違いを述べよ。',
+        explanation: '同じ温帯でも気候区によって降水パターンが全く異なる。',
+        difficulty: 'advanced',
+      },
+      {
+        id: 'geo1-cz-fc27',
+        front: '緯度ではなく標高に依存する気候であるため',
+        back: '高山気候が五つの気候帯に含まれない理由は何か。',
+        explanation: '赤道付近でも標高が高ければ涼しい気候になる。',
+        difficulty: 'advanced',
+      },
+      {
+        id: 'geo1-cz-fc28',
+        front: 'ジャングル（密林）',
+        back: '熱帯雨林気候の地域に広がる密林を何というか。',
+        explanation: '多種多様な動植物が生息する生物多様性の宝庫。',
+        difficulty: 'advanced',
+      },
     ],
     quiz: {
       questions: [
         {
           id: 'geo1-cz-q1',
           question: '世界の気候帯の数として正しいものはどれ？',
-          options: [
-            '三つ',
-            '四つ',
-            '六つ',
-            '五つ',
-          ],
+          options: ['三つ', '四つ', '六つ', '五つ'],
           correctIndex: 3,
           explanation:
             '世界の気候は熱帯・乾燥帯・温帯・亜寒帯（冷帯）・寒帯の五つの気候帯に分けられます。',
-        difficulty: 'basic',
-      },
+          difficulty: 'basic',
+        },
         {
           id: 'geo1-cz-q2',
           question: '日本の大部分が属する気候区はどれ？',
@@ -212,8 +386,8 @@ export const climateZones: Topic = {
           correctIndex: 0,
           explanation:
             '日本の大部分は温帯の中の温暖湿潤気候に属しています。夏に降水量が多く、四季の変化がはっきりしています。',
-        difficulty: 'basic',
-      },
+          difficulty: 'basic',
+        },
         {
           id: 'geo1-cz-q3',
           question: '夏に乾燥し、冬に雨が多い気候区はどれ？',
@@ -226,39 +400,30 @@ export const climateZones: Topic = {
           correctIndex: 0,
           explanation:
             '地中海性気候は夏に乾燥し冬に雨が多いのが特徴です。地中海沿岸やカリフォルニアなどに分布しています。',
-        difficulty: 'basic',
-      },
+          difficulty: 'basic',
+        },
         {
           id: 'geo1-cz-q4',
           question: '亜寒帯（冷帯）に広がる針葉樹林のことを何というか？',
-          options: [
-            'タイガ',
-            'サバナ',
-            'ジャングル',
-            'ステップ',
-          ],
+          options: ['タイガ', 'サバナ', 'ジャングル', 'ステップ'],
           correctIndex: 0,
           explanation:
             'タイガは亜寒帯（冷帯）に広がる広大な針葉樹林のことです。ロシアやカナダなどの高緯度地域に分布しています。',
-        difficulty: 'basic',
-      },
+          difficulty: 'basic',
+        },
         {
           id: 'geo1-cz-q5',
           question: '標高が100m上がるごとに気温は約何℃下がるか？',
-          options: [
-            '約0.3℃',
-            '約1.5℃',
-            '約1.0℃',
-            '約0.6℃',
-          ],
+          options: ['約0.3℃', '約1.5℃', '約1.0℃', '約0.6℃'],
           correctIndex: 3,
           explanation:
             '標高が100m上がるごとに気温は約0.6℃下がります。そのため赤道付近の高山でも雪が見られることがあります。',
-        difficulty: 'basic',
-      },
+          difficulty: 'basic',
+        },
         {
           id: 'geo1-cz-q6',
-          question: '熱帯のうち、雨季と乾季がはっきり分かれている気候区はどれ？',
+          question:
+            '熱帯のうち、雨季と乾季がはっきり分かれている気候区はどれ？',
           options: [
             '熱帯雨林気候',
             'ステップ気候',
@@ -268,8 +433,8 @@ export const climateZones: Topic = {
           correctIndex: 2,
           explanation:
             'サバナ気候は雨季と乾季がはっきり分かれ、草原が広がるのが特徴です。熱帯雨林気候は一年中雨が多い気候です。',
-        difficulty: 'basic',
-      },
+          difficulty: 'basic',
+        },
         {
           id: 'geo1-cz-q7',
           question: '一年を通じて気温差が小さい温帯の気候区はどれ？',
@@ -282,109 +447,81 @@ export const climateZones: Topic = {
           correctIndex: 0,
           explanation:
             '西岸海洋性気候は偏西風と暖流の影響で一年を通じて気温差が小さいのが特徴です。ヨーロッパ西部に多く見られます。',
-        difficulty: 'basic',
-      },
+          difficulty: 'basic',
+        },
         {
           id: 'geo1-cz-q8',
           question: '世界の気候区分を考案した気候学者は誰？',
-          options: [
-            'ダーウィン',
-            'ニュートン',
-            'ケッペン',
-            'メルカトル',
-          ],
+          options: ['ダーウィン', 'ニュートン', 'ケッペン', 'メルカトル'],
           correctIndex: 2,
           explanation:
             'ケッペンはドイツの気候学者で、気温と降水量のデータをもとに世界の気候を体系的に分類しました。',
-        difficulty: 'basic',
-      },
+          difficulty: 'basic',
+        },
         {
           id: 'geo1-cz-q9',
           question: '寒帯のうち、一年中氷と雪に覆われている気候区はどれ？',
-          options: [
-            'ツンドラ気候',
-            'サバナ気候',
-            'ステップ気候',
-            '氷雪気候',
-          ],
+          options: ['ツンドラ気候', 'サバナ気候', 'ステップ気候', '氷雪気候'],
           correctIndex: 3,
           explanation:
             '氷雪気候は一年中氷と雪に覆われる気候区で、南極やグリーンランドの内陸部に見られます。ツンドラ気候は短い夏にコケ類が生えます。',
-        difficulty: 'basic',
-      },
+          difficulty: 'basic',
+        },
         {
           id: 'geo1-cz-q10',
-          question: '乾燥帯のうち、わずかに雨が降り短い草が生える気候区はどれ？',
-          options: [
-            'ステップ気候',
-            '砂漠気候',
-            'サバナ気候',
-            'ツンドラ気候',
-          ],
+          question:
+            '乾燥帯のうち、わずかに雨が降り短い草が生える気候区はどれ？',
+          options: ['ステップ気候', '砂漠気候', 'サバナ気候', 'ツンドラ気候'],
           correctIndex: 0,
           explanation:
             'ステップ気候はわずかに雨が降って短い草が生える乾燥帯の気候区です。砂漠気候はほとんど雨が降りません。',
-        difficulty: 'basic',
-      },
+          difficulty: 'basic',
+        },
         {
           id: 'geo1-cz-q11',
-          question: '世界の気候区分を考案した気候学者は誰？',
-          options: [
-            'ケッペン',
-            'ダーウィン',
-            'ウェーバー',
-            'リンネ',
-          ],
-          correctIndex: 0,
+          question:
+            'ケッペンが世界の気候を分けるときに着目した、自然の景観をつくるものは？',
+          options: ['地層', '海流', '植生', '経度'],
+          correctIndex: 2,
           explanation:
-            'ドイツの気候学者ケッペンが世界の気候区分を考案しました。',
-        difficulty: 'standard',
-      },
+            '植生とは、その地域に生えている植物のまとまりです。気温や降水量の違いと深く結びついています。',
+          difficulty: 'standard',
+        },
         {
           id: 'geo1-cz-q12',
           question: '雨季と乾季がはっきり分かれている熱帯の気候区はどれ？',
-          options: [
-            '熱帯雨林気候',
-            '砂漠気候',
-            'ステップ気候',
-            'サバナ気候',
-          ],
+          options: ['熱帯雨林気候', '砂漠気候', 'ステップ気候', 'サバナ気候'],
           correctIndex: 3,
           explanation:
             'サバナ気候は雨季と乾季がはっきり分かれ、草原（サバナ）が広がります。',
-        difficulty: 'standard',
-      },
+          difficulty: 'standard',
+        },
         {
           id: 'geo1-cz-q13',
           question: '砂漠気候とステップ気候の違いはどれ？',
-          options: [
-            '気温の差',
-            '標高の差',
-            '降水量の差',
-            '緯度の差',
-          ],
+          options: ['気温の差', '標高の差', '降水量の差', '緯度の差'],
           correctIndex: 2,
-          explanation:
-            'ステップ気候はわずかに降水量が多く、短い草が生えます。',
-        difficulty: 'standard',
-      },
+          explanation: 'ステップ気候はわずかに降水量が多く、短い草が生えます。',
+          difficulty: 'standard',
+        },
         {
           id: 'geo1-cz-q14',
-          question: '日本の大部分が属する気候区はどれ？',
+          question: '夏に乾燥し、冬に雨が多い温帯の気候区は？',
           options: [
-            '西岸海洋性気候',
             '地中海性気候',
-            'サバナ気候',
             '温暖湿潤気候',
+            '西岸海洋性気候',
+            '熱帯雨林気候',
           ],
-          correctIndex: 3,
+          correctIndex: 0,
           explanation:
-            '日本の大部分は温暖湿潤気候に属し、夏に降水量が多く四季がはっきりしています。',
-        difficulty: 'standard',
-      },
+            '地中海性気候は夏の乾燥が特徴です。日本の大部分が属する温暖湿潤気候は夏にも雨が降ります。',
+          difficulty: 'standard',
+        },
         {
           id: 'geo1-cz-q15',
-          question: 'ヨーロッパ西部に多い、一年を通じて気温差が小さい気候区はどれ？',
+          question:
+            'ヨーロッパ西部に多い、一年を通じて気温差が小さい気候区はどれ？',
           options: [
             '温暖湿潤気候',
             '西岸海洋性気候',
@@ -394,22 +531,17 @@ export const climateZones: Topic = {
           correctIndex: 1,
           explanation:
             '西岸海洋性気候は一年を通じて気温差が小さいのが特徴です。',
-        difficulty: 'standard',
-      },
+          difficulty: 'standard',
+        },
         {
           id: 'geo1-cz-q16',
           question: '冷帯に広がる広大な針葉樹林を何というか。',
-          options: [
-            'セルバ',
-            'タイガ',
-            'サバナ',
-            'マングローブ',
-          ],
+          options: ['セルバ', 'タイガ', 'サバナ', 'マングローブ'],
           correctIndex: 1,
           explanation:
             'タイガは冷帯のロシア（シベリア）やカナダに広がる広大な針葉樹林です。',
-        difficulty: 'standard',
-      },
+          difficulty: 'standard',
+        },
         {
           id: 'geo1-cz-q17',
           question: '寒帯に含まれる2つの気候区の正しい組み合わせはどれ？',
@@ -420,10 +552,9 @@ export const climateZones: Topic = {
             '熱帯雨林気候と氷雪気候',
           ],
           correctIndex: 0,
-          explanation:
-            '寒帯はツンドラ気候と氷雪気候の2つに分けられます。',
-        difficulty: 'standard',
-      },
+          explanation: '寒帯はツンドラ気候と氷雪気候の2つに分けられます。',
+          difficulty: 'standard',
+        },
         {
           id: 'geo1-cz-q18',
           question: '氷雪気候が見られる代表的な場所はどれ？',
@@ -434,24 +565,17 @@ export const climateZones: Topic = {
             'アラスカと北海道',
           ],
           correctIndex: 2,
-          explanation:
-            '氷雪気候は南極とグリーンランドの内陸部で見られます。',
-        difficulty: 'standard',
-      },
+          explanation: '氷雪気候は南極とグリーンランドの内陸部で見られます。',
+          difficulty: 'standard',
+        },
         {
           id: 'geo1-cz-q19',
           question: '気候帯を決める主な要素の正しい組み合わせはどれ？',
-          options: [
-            '面積と人口',
-            '緯度と経度',
-            '標高と風向き',
-            '気温と降水量',
-          ],
+          options: ['面積と人口', '緯度と経度', '標高と風向き', '気温と降水量'],
           correctIndex: 3,
-          explanation:
-            '気候帯は主に気温と降水量によって決められます。',
-        difficulty: 'standard',
-      },
+          explanation: '気候帯は主に気温と降水量によって決められます。',
+          difficulty: 'standard',
+        },
         {
           id: 'geo1-cz-q20',
           question: '高山気候が五つの気候帯に含まれない理由はどれ？',
@@ -464,8 +588,8 @@ export const climateZones: Topic = {
           correctIndex: 3,
           explanation:
             '高山気候は緯度ではなく標高に依存する気候であるため、五つの気候帯には含まれません。',
-        difficulty: 'standard',
-      },
+          difficulty: 'standard',
+        },
         {
           id: 'geo1-cz-q21',
           question: '地中海性気候が見られる代表的な地域はどれ？',
@@ -478,8 +602,8 @@ export const climateZones: Topic = {
           correctIndex: 1,
           explanation:
             '地中海性気候は地中海沿岸とカリフォルニアなどで見られます。',
-        difficulty: 'standard',
-      },
+          difficulty: 'standard',
+        },
         {
           id: 'geo1-cz-q22',
           question: '高山気候の例として挙げられる山脈はどれ？',
@@ -490,41 +614,29 @@ export const climateZones: Topic = {
             'ピレネー山脈とアトラス山脈',
           ],
           correctIndex: 1,
-          explanation:
-            'アンデス山脈とヒマラヤ山脈が高山気候の代表例です。',
-        difficulty: 'standard',
-      },
+          explanation: 'アンデス山脈とヒマラヤ山脈が高山気候の代表例です。',
+          difficulty: 'standard',
+        },
         {
           id: 'geo1-cz-q23',
           question: '熱帯雨林気候の地域に広がる密林を何というか。',
-          options: [
-            'タイガ',
-            'サバナ',
-            'ジャングル',
-            'ステップ',
-          ],
+          options: ['タイガ', 'サバナ', 'ジャングル', 'ステップ'],
           correctIndex: 2,
-          explanation:
-            '熱帯雨林気候の地域にはジャングル（密林）が広がります。',
-        difficulty: 'advanced',
-      },
+          explanation: '熱帯雨林気候の地域にはジャングル（密林）が広がります。',
+          difficulty: 'advanced',
+        },
         {
           id: 'geo1-cz-q24',
           question: '緯度が高くなるほど気温はどうなるか。',
-          options: [
-            '高くなる',
-            '低くなる',
-            '変わらない',
-            '季節による',
-          ],
+          options: ['高くなる', '低くなる', '変わらない', '季節による'],
           correctIndex: 1,
-          explanation:
-            '緯度が高くなるほど気温は低くなる傾向があります。',
-        difficulty: 'advanced',
-      },
+          explanation: '緯度が高くなるほど気温は低くなる傾向があります。',
+          difficulty: 'advanced',
+        },
         {
           id: 'geo1-cz-q25',
-          question: '日本と地中海性気候の夏の降水量の違いとして正しいものはどれ？',
+          question:
+            '日本と地中海性気候の夏の降水量の違いとして正しいものはどれ？',
           options: [
             'どちらも夏に多い',
             '日本は夏に多く地中海は夏に乾燥',
@@ -534,8 +646,8 @@ export const climateZones: Topic = {
           correctIndex: 1,
           explanation:
             '日本は梅雨や台風で夏に雨が多いですが、地中海性気候は夏に乾燥します。',
-        difficulty: 'advanced',
-      },
+          difficulty: 'advanced',
+        },
         {
           id: 'geo1-cz-q26',
           question: '冷帯が広がる代表的な地域はどれ？',
@@ -546,10 +658,9 @@ export const climateZones: Topic = {
             '地中海沿岸と西ヨーロッパ',
           ],
           correctIndex: 2,
-          explanation:
-            '冷帯はロシア（シベリア）とカナダに広く分布しています。',
-        difficulty: 'advanced',
-      },
+          explanation: '冷帯はロシア（シベリア）とカナダに広く分布しています。',
+          difficulty: 'advanced',
+        },
         {
           id: 'geo1-cz-q27',
           question: 'ツンドラ気候の特徴として正しいものはどれ？',
@@ -562,22 +673,16 @@ export const climateZones: Topic = {
           correctIndex: 1,
           explanation:
             'ツンドラ気候は短い夏にわずかにこけ類が生え、永久凍土が広がります。',
-        difficulty: 'advanced',
-      },
+          difficulty: 'advanced',
+        },
         {
           id: 'geo1-cz-q28',
           question: '一年中気温が高く雨が多い熱帯の気候区はどれ？',
-          options: [
-            'サバナ気候',
-            '砂漠気候',
-            '熱帯雨林気候',
-            'ステップ気候',
-          ],
+          options: ['サバナ気候', '砂漠気候', '熱帯雨林気候', 'ステップ気候'],
           correctIndex: 2,
-          explanation:
-            '熱帯雨林気候は一年中気温が高く雨が多い気候です。',
-        difficulty: 'advanced',
-      },
+          explanation: '熱帯雨林気候は一年中気温が高く雨が多い気候です。',
+          difficulty: 'advanced',
+        },
       ],
     },
     examples: {
@@ -606,8 +711,7 @@ export const climateZones: Topic = {
               highlight: 'コケ類＋永久凍土＝ツンドラ気候',
             },
           ],
-          answer:
-            '(1) 熱帯雨林気候\n(2) 地中海性気候\n(3) ツンドラ気候',
+          answer: '(1) 熱帯雨林気候\n(2) 地中海性気候\n(3) ツンドラ気候',
         },
         {
           id: 'geo1-cz-ex2',

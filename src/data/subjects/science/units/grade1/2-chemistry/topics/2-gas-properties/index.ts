@@ -120,7 +120,8 @@ export const gasProperties: Topic = {
             },
             {
               type: 'conclusion',
-              conclusion: '気体の性質（水への溶けやすさ・密度）で集め方が決まる！',
+              conclusion:
+                '気体の性質（水への溶けやすさ・密度）で集め方が決まる！',
               keywords: [
                 { text: '水上置換法', isImportant: true },
                 { text: '上方置換法', isImportant: true },
@@ -164,43 +165,233 @@ export const gasProperties: Topic = {
     },
     videos: [],
     flashcards: [
-      { id: 'sci1-gp-fc1', front: '酸素', back: 'ものを燃やすはたらきがある気体は何か？', explanation: '火のついた線香が激しく燃える。', difficulty: 'basic' },
-      { id: 'sci1-gp-fc2', front: '二酸化炭素', back: '石灰水を白くにごらせる気体は何か？', explanation: '空気より密度が大きい。', difficulty: 'basic' },
-      { id: 'sci1-gp-fc3', front: '水素', back: '物質の中で最も密度が小さい気体は何か？', explanation: '火を近づけると音を出して燃える。', difficulty: 'basic' },
-      { id: 'sci1-gp-fc4', front: '窒素', back: '空気中に最も多くふくまれる気体は何か？', explanation: '他の物質と反応しにくい安定した気体。', difficulty: 'basic' },
-      { id: 'sci1-gp-fc5', front: 'アンモニア', back: '刺激臭があり、水に非常にとけやすい気体は何か？', explanation: '水溶液はアルカリ性。', difficulty: 'basic' },
-      { id: 'sci1-gp-fc6', front: '石灰水', back: '二酸化炭素を通すと白くにごる液体は何か？', explanation: '二酸化炭素の確認に使う。', difficulty: 'standard' },
-      { id: 'sci1-gp-fc7', front: 'BTB溶液', back: '酸性・中性・アルカリ性を色で調べる薬品は何か？', explanation: '酸性は黄色、中性は緑色、アルカリ性は青色。', difficulty: 'standard' },
-      { id: 'sci1-gp-fc8', front: 'リトマス紙', back: '酸性・アルカリ性を色の変化で調べる紙は何か？', explanation: 'アンモニア水は赤色リトマス紙を青色にする。', difficulty: 'standard' },
-      { id: 'sci1-gp-fc9', front: '水上置換法', back: '水にとけにくい気体を集める方法は何か？', explanation: '空気が混じりにくく、体積もわかりやすい。', difficulty: 'standard' },
-      { id: 'sci1-gp-fc10', front: '上方置換法', back: '水にとけやすく、空気より密度が小さい気体を集める方法は何か？', explanation: 'アンモニアに使う。', difficulty: 'standard' },
-      { id: 'sci1-gp-fc11', front: '下方置換法', back: '水にとけやすく、空気より密度が大きい気体を集める方法は何か？', explanation: '塩化水素などで使う。', difficulty: 'standard' },
-      { id: 'sci1-gp-fc12', front: '二酸化マンガンにオキシドール', back: '酸素を発生させるには、何に何を加えるか？', explanation: '二酸化マンガンは気体そのものではなく、反応を助けるはたらきをする。', difficulty: 'standard' },
-      { id: 'sci1-gp-fc13', front: '石灰石にうすい塩酸', back: '二酸化炭素を発生させるには、何に何を加えるか？', explanation: '石灰水で確認する。', difficulty: 'standard' },
-      { id: 'sci1-gp-fc14', front: '装置内にあった空気が先に出てくるから', back: '気体を発生させたとき、はじめの気体を少し捨てる理由は？', explanation: '純粋な気体を集めるための工夫。', difficulty: 'advanced' },
-      { id: 'sci1-gp-fc15', front: 'アンモニアが水にとけてフラスコ内の気体が減り、水が吸い上げられる', back: 'アンモニアの噴水実験で水がフラスコに吸い上げられる仕組みは？', explanation: 'アンモニアが水に非常にとけやすい性質を利用。', difficulty: 'advanced' },
-      { id: 'sci1-gp-fc16', front: '酸素', back: 'ものを燃やすはたらきがある気体は何か？', explanation: '線香が激しく燃える。', difficulty: 'basic' },
-      { id: 'sci1-gp-fc17', front: '石灰水', back: '二酸化炭素を確認するために使う液体は何か？', explanation: '白くにごれば二酸化炭素があるとわかる。', difficulty: 'basic' },
-      { id: 'sci1-gp-fc18', front: '水素', back: '物質の中で最も密度が小さい気体は何か？', explanation: 'とても軽い気体。', difficulty: 'basic' },
-      { id: 'sci1-gp-fc19', front: 'アンモニア', back: '刺激臭があり、水に非常にとけやすい気体は何か？', explanation: 'においを直接かがないようにする。', difficulty: 'basic' },
-      { id: 'sci1-gp-fc20', front: 'オキシドール（うすい過酸化水素水）', back: '酸素を発生させるとき、二酸化マンガンに加える液体は何か？', explanation: '反応で酸素が発生する。', difficulty: 'standard' },
-      { id: 'sci1-gp-fc21', front: 'うすい塩酸', back: '二酸化炭素を発生させるとき、石灰石に加える液体は何か？', explanation: '反応で二酸化炭素が発生する。', difficulty: 'standard' },
-      { id: 'sci1-gp-fc22', front: '水上置換法', back: '水にとけにくい気体を水と置き換えて集める方法を何という？', explanation: '酸素や水素などで使う。', difficulty: 'standard' },
-      { id: 'sci1-gp-fc23', front: '上方置換法', back: '水にとけやすく、空気より密度が小さい気体を集める方法を何という？', explanation: 'アンモニアの集め方。', difficulty: 'standard' },
-      { id: 'sci1-gp-fc24', front: '黄色', back: 'BTB溶液は酸性で何色になるか？', explanation: '中性は緑色、アルカリ性は青色。', difficulty: 'standard' },
-      { id: 'sci1-gp-fc25', front: '青色', back: 'アンモニア水は赤色リトマス紙を何色に変えるか？', explanation: 'アルカリ性を示す。', difficulty: 'advanced' },
-      { id: 'sci1-gp-fc26', front: '手であおいでかぐ', back: '気体のにおいを調べるとき、直接かがずにどうするか？', explanation: '安全のため、少量を鼻に送る。', difficulty: 'advanced' },
-      { id: 'sci1-gp-fc27', front: '水と置き換わった分が見やすいから', back: '水上置換法で集めた気体の体積がわかりやすい理由は？', explanation: '集まった気体の量を読み取りやすい方法。', difficulty: 'advanced' },
-      { id: 'sci1-gp-fc28', front: '水素', back: '亜鉛にうすい塩酸を加えると発生する気体は何か？', explanation: '金属に酸を加えると水素が発生する代表的な反応。', difficulty: 'standard' },
-      { id: 'sci1-gp-fc29', front: '赤色になる（アルカリ性で赤色）', back: 'アンモニア水にフェノールフタレイン溶液を加えるとどうなる？', explanation: 'フェノールフタレイン溶液はアルカリ性のときに赤色を示す。', difficulty: 'standard' },
-      { id: 'sci1-gp-fc30', front: '水に少ししかとけないから（水上置換法でも集められる）', back: '二酸化炭素が水上置換法でも集められる理由は？', explanation: '二酸化炭素は水に少しは溶けるが、水上置換法でも収集できる。', difficulty: 'advanced' },
-      { id: 'sci1-gp-fc31', front: '黄色', back: '二酸化炭素を水にとかすと炭酸水になる。BTB溶液は何色になる？', explanation: '二酸化炭素水溶液は酸性なので、BTB溶液は黄色を示す。', difficulty: 'standard' },
+      {
+        id: 'sci1-gp-fc1',
+        front: '酸素',
+        back: 'ものを燃やすはたらきがある気体は何か？',
+        explanation: '火のついた線香が激しく燃える。',
+        difficulty: 'basic',
+      },
+      {
+        id: 'sci1-gp-fc2',
+        front: '二酸化炭素',
+        back: '石灰水を白くにごらせる気体は何か？',
+        explanation: '空気より密度が大きい。',
+        difficulty: 'basic',
+      },
+      {
+        id: 'sci1-gp-fc3',
+        front: '水素',
+        back: '物質の中で最も密度が小さい気体は何か？',
+        explanation: '火を近づけると音を出して燃える。',
+        difficulty: 'basic',
+      },
+      {
+        id: 'sci1-gp-fc4',
+        front: '窒素',
+        back: '空気中に最も多くふくまれる気体は何か？',
+        explanation: '他の物質と反応しにくい安定した気体。',
+        difficulty: 'basic',
+      },
+      {
+        id: 'sci1-gp-fc5',
+        front: 'アンモニア',
+        back: '刺激臭があり、水に非常にとけやすい気体は何か？',
+        explanation: '水溶液はアルカリ性。',
+        difficulty: 'basic',
+      },
+      {
+        id: 'sci1-gp-fc6',
+        front: '石灰水',
+        back: '二酸化炭素を通すと白くにごる液体は何か？',
+        explanation: '二酸化炭素の確認に使う。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'sci1-gp-fc7',
+        front: 'BTB溶液',
+        back: '酸性・中性・アルカリ性を色で調べる薬品は何か？',
+        explanation: '酸性は黄色、中性は緑色、アルカリ性は青色。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'sci1-gp-fc8',
+        front: 'リトマス紙',
+        back: '酸性・アルカリ性を色の変化で調べる紙は何か？',
+        explanation: 'アンモニア水は赤色リトマス紙を青色にする。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'sci1-gp-fc9',
+        front: '水上置換法',
+        back: '水にとけにくい気体を集める方法は何か？',
+        explanation: '空気が混じりにくく、体積もわかりやすい。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'sci1-gp-fc10',
+        front: '上方置換法',
+        back: '水にとけやすく、空気より密度が小さい気体を集める方法は何か？',
+        explanation: 'アンモニアに使う。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'sci1-gp-fc11',
+        front: '下方置換法',
+        back: '水にとけやすく、空気より密度が大きい気体を集める方法は何か？',
+        explanation: '塩化水素などで使う。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'sci1-gp-fc12',
+        front: '二酸化マンガンにオキシドール',
+        back: '酸素を発生させるには、何に何を加えるか？',
+        explanation:
+          '二酸化マンガンは気体そのものではなく、反応を助けるはたらきをする。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'sci1-gp-fc13',
+        front: '石灰石にうすい塩酸',
+        back: '二酸化炭素を発生させるには、何に何を加えるか？',
+        explanation: '石灰水で確認する。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'sci1-gp-fc14',
+        front: '装置内にあった空気が先に出てくるから',
+        back: '気体を発生させたとき、はじめの気体を少し捨てる理由は？',
+        explanation: '純粋な気体を集めるための工夫。',
+        difficulty: 'advanced',
+      },
+      {
+        id: 'sci1-gp-fc15',
+        front:
+          'アンモニアが水にとけてフラスコ内の気体が減り、水が吸い上げられる',
+        back: 'アンモニアの噴水実験で水がフラスコに吸い上げられる仕組みは？',
+        explanation: 'アンモニアが水に非常にとけやすい性質を利用。',
+        difficulty: 'advanced',
+      },
+      {
+        id: 'sci1-gp-fc16',
+        front: '酸素',
+        back: 'ものを燃やすはたらきがある気体は何か？',
+        explanation: '線香が激しく燃える。',
+        difficulty: 'basic',
+      },
+      {
+        id: 'sci1-gp-fc17',
+        front: '石灰水',
+        back: '二酸化炭素を確認するために使う液体は何か？',
+        explanation: '白くにごれば二酸化炭素があるとわかる。',
+        difficulty: 'basic',
+      },
+      {
+        id: 'sci1-gp-fc18',
+        front: '水素',
+        back: '物質の中で最も密度が小さい気体は何か？',
+        explanation: 'とても軽い気体。',
+        difficulty: 'basic',
+      },
+      {
+        id: 'sci1-gp-fc19',
+        front: 'アンモニア',
+        back: '刺激臭があり、水に非常にとけやすい気体は何か？',
+        explanation: 'においを直接かがないようにする。',
+        difficulty: 'basic',
+      },
+      {
+        id: 'sci1-gp-fc20',
+        front: 'オキシドール（うすい過酸化水素水）',
+        back: '酸素を発生させるとき、二酸化マンガンに加える液体は何か？',
+        explanation: '反応で酸素が発生する。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'sci1-gp-fc21',
+        front: 'うすい塩酸',
+        back: '二酸化炭素を発生させるとき、石灰石に加える液体は何か？',
+        explanation: '反応で二酸化炭素が発生する。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'sci1-gp-fc22',
+        front: '水上置換法',
+        back: '水にとけにくい気体を水と置き換えて集める方法を何という？',
+        explanation: '酸素や水素などで使う。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'sci1-gp-fc23',
+        front: '上方置換法',
+        back: '水にとけやすく、空気より密度が小さい気体を集める方法を何という？',
+        explanation: 'アンモニアの集め方。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'sci1-gp-fc24',
+        front: '黄色',
+        back: 'BTB溶液は酸性で何色になるか？',
+        explanation: '中性は緑色、アルカリ性は青色。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'sci1-gp-fc25',
+        front: '青色',
+        back: 'アンモニア水は赤色リトマス紙を何色に変えるか？',
+        explanation: 'アルカリ性を示す。',
+        difficulty: 'advanced',
+      },
+      {
+        id: 'sci1-gp-fc26',
+        front: '手であおいでかぐ',
+        back: '気体のにおいを調べるとき、直接かがずにどうするか？',
+        explanation: '安全のため、少量を鼻に送る。',
+        difficulty: 'advanced',
+      },
+      {
+        id: 'sci1-gp-fc27',
+        front: '水と置き換わった分が見やすいから',
+        back: '水上置換法で集めた気体の体積がわかりやすい理由は？',
+        explanation: '集まった気体の量を読み取りやすい方法。',
+        difficulty: 'advanced',
+      },
+      {
+        id: 'sci1-gp-fc28',
+        front: '水素',
+        back: '亜鉛にうすい塩酸を加えると発生する気体は何か？',
+        explanation: '金属に酸を加えると水素が発生する代表的な反応。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'sci1-gp-fc29',
+        front: '赤色になる（アルカリ性で赤色）',
+        back: 'アンモニア水にフェノールフタレイン溶液を加えるとどうなる？',
+        explanation: 'フェノールフタレイン溶液はアルカリ性のときに赤色を示す。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'sci1-gp-fc30',
+        front: '水に少ししかとけないから（水上置換法でも集められる）',
+        back: '二酸化炭素が水上置換法でも集められる理由は？',
+        explanation:
+          '二酸化炭素は水に少しは溶けるが、水上置換法でも収集できる。',
+        difficulty: 'advanced',
+      },
+      {
+        id: 'sci1-gp-fc31',
+        front: '黄色',
+        back: '二酸化炭素を水にとかすと炭酸水になる。BTB溶液は何色になる？',
+        explanation: '二酸化炭素水溶液は酸性なので、BTB溶液は黄色を示す。',
+        difficulty: 'standard',
+      },
     ],
     quiz: {
       questions: [
         {
           id: 'sci1-gp-q1',
-          question: '火のついた線香を入れると、線香が激しく燃える気体はどれですか。',
+          question:
+            '火のついた線香を入れると、線香が激しく燃える気体はどれですか。',
           options: ['酸素', '二酸化炭素', '窒素', 'アンモニア'],
           correctIndex: 0,
           explanation: '酸素にはものを燃やすはたらきがあります。',
@@ -248,7 +439,8 @@ export const gasProperties: Topic = {
         },
         {
           id: 'sci1-gp-q7',
-          question: '二酸化マンガンにオキシドールを加えると発生する気体はどれですか。',
+          question:
+            '二酸化マンガンにオキシドールを加えると発生する気体はどれですか。',
           options: ['水素', '窒素', '二酸化炭素', '酸素'],
           correctIndex: 3,
           explanation: 'この方法で酸素が発生します。',
@@ -272,8 +464,14 @@ export const gasProperties: Topic = {
         },
         {
           id: 'sci1-gp-q10',
-          question: '発生した気体を集めるとき、はじめの気体を少し捨てる理由はどれですか。',
-          options: ['気体が熱いから', '水が多すぎるから', '薬品が少ないから', '装置内の空気が混じっているから'],
+          question:
+            '発生した気体を集めるとき、はじめの気体を少し捨てる理由はどれですか。',
+          options: [
+            '気体が熱いから',
+            '水が多すぎるから',
+            '薬品が少ないから',
+            '装置内の空気が混じっているから',
+          ],
           correctIndex: 3,
           explanation: 'はじめは装置内にあった空気が出てきます。',
           difficulty: 'advanced',
@@ -293,7 +491,8 @@ export const gasProperties: Topic = {
         },
         {
           id: 'sci1-gp-q12',
-          question: 'アンモニアの噴水実験で水がフラスコ内に吸い上げられる主な理由はどれですか。',
+          question:
+            'アンモニアの噴水実験で水がフラスコ内に吸い上げられる主な理由はどれですか。',
           options: [
             'フラスコ内の水が凍るから',
             'アンモニアが水に非常によくとけるから',
@@ -356,18 +555,26 @@ export const gasProperties: Topic = {
         },
         {
           id: 'sci1-gp-q18',
-          question: '二酸化マンガンにオキシドールを加えると発生する気体はどれですか。',
-          options: ['酸素', '水素', '二酸化炭素', 'アンモニア'],
-          correctIndex: 0,
-          explanation: '酸素の発生方法です。',
+          question: '酸素を発生させる実験で、二酸化マンガンが果たす役割は？',
+          options: [
+            '酸素を吸収する',
+            '過酸化水素の分解を速める',
+            '二酸化炭素を取り除く',
+            '水の蒸発を防ぐ',
+          ],
+          correctIndex: 1,
+          explanation:
+            '二酸化マンガンは反応を速め、自身は反応の前後で変化しない触媒です。',
           difficulty: 'standard',
         },
         {
           id: 'sci1-gp-q19',
-          question: '石灰石にうすい塩酸を加えると発生する気体はどれですか。',
-          options: ['酸素', '二酸化炭素', '窒素', 'アンモニア'],
-          correctIndex: 1,
-          explanation: '二酸化炭素が発生します。',
+          question:
+            '石灰石にうすい塩酸を加えて発生した気体を石灰水に少量通すと？',
+          options: ['青くなる', '赤くなる', '白くにごる', '黄色くなる'],
+          correctIndex: 2,
+          explanation:
+            '発生する二酸化炭素が石灰水と反応し、水にとけにくい白い物質ができます。',
           difficulty: 'standard',
         },
         {
@@ -375,21 +582,34 @@ export const gasProperties: Topic = {
           question: '亜鉛にうすい塩酸を加えると発生する気体はどれですか。',
           options: ['二酸化炭素', '酸素', '窒素', '水素'],
           correctIndex: 3,
-          explanation: '金属にうすい塩酸を加えると水素が発生する場合があります。',
+          explanation:
+            '金属にうすい塩酸を加えると水素が発生する場合があります。',
           difficulty: 'standard',
         },
         {
           id: 'sci1-gp-q21',
-          question: '水にとけにくい気体を集めるのに適した方法はどれですか。',
-          options: ['水上置換法', '上方置換法', '下方置換法', 'ろ過'],
+          question:
+            'アンモニアの噴水実験で、水がフラスコの中に押し込まれるときの圧力は？',
+          options: [
+            '内部の圧力が外の大気圧より小さい',
+            '内部の圧力が外の大気圧より大きい',
+            '内部と外の圧力が等しい',
+            '外の大気圧がゼロになる',
+          ],
           correctIndex: 0,
-          explanation: '水にとけにくい気体は水上置換法で集めます。',
+          explanation:
+            'アンモニアが水にとけて内部の圧力が下がるため、外の大気圧が水を押し込みます。',
           difficulty: 'standard',
         },
         {
           id: 'sci1-gp-q22',
           question: 'アンモニアを水上置換法で集めにくい理由はどれですか。',
-          options: ['空気より重いから', '水に非常によくとけるから', '色があるから', '燃えるから'],
+          options: [
+            '空気より重いから',
+            '水に非常によくとけるから',
+            '色があるから',
+            '燃えるから',
+          ],
           correctIndex: 1,
           explanation: 'アンモニアは水に非常によくとけます。',
           difficulty: 'standard',
@@ -404,7 +624,8 @@ export const gasProperties: Topic = {
         },
         {
           id: 'sci1-gp-q24',
-          question: '二酸化炭素が空気より密度が大きいことを利用する集め方はどれですか。',
+          question:
+            '二酸化炭素が空気より密度が大きいことを利用する集め方はどれですか。',
           options: ['上方置換法', 'ろ過', '下方置換法', '再結晶'],
           correctIndex: 2,
           explanation: '空気より重い気体は下方置換法で集められます。',
@@ -428,7 +649,8 @@ export const gasProperties: Topic = {
         },
         {
           id: 'sci1-gp-q27',
-          question: 'アンモニア水にフェノールフタレイン溶液を加えるとどうなりますか。',
+          question:
+            'アンモニア水にフェノールフタレイン溶液を加えるとどうなりますか。',
           options: ['赤色になる', '白くにごる', '気体になる', '黒くこげる'],
           correctIndex: 0,
           explanation: 'フェノールフタレイン溶液はアルカリ性で赤色になります。',
@@ -444,7 +666,8 @@ export const gasProperties: Topic = {
         },
         {
           id: 'sci1-gp-q29',
-          question: '気体を発生させてすぐに出てくる気体を集めない理由はどれですか。',
+          question:
+            '気体を発生させてすぐに出てくる気体を集めない理由はどれですか。',
           options: [
             '最初は必ず水素だから',
             '最初は液体だから',
@@ -457,7 +680,8 @@ export const gasProperties: Topic = {
         },
         {
           id: 'sci1-gp-q30',
-          question: 'ある気体は無色無臭で、水にとけにくく、火のついた線香を入れると激しく燃えた。この気体はどれですか。',
+          question:
+            'ある気体は無色無臭で、水にとけにくく、火のついた線香を入れると激しく燃えた。この気体はどれですか。',
           options: ['二酸化炭素', '酸素', 'アンモニア', '窒素'],
           correctIndex: 1,
           explanation: '線香を激しく燃やすので酸素です。',
@@ -465,7 +689,8 @@ export const gasProperties: Topic = {
         },
         {
           id: 'sci1-gp-q31',
-          question: 'ある気体は無色無臭で、石灰水を白くにごらせた。この気体はどれですか。',
+          question:
+            'ある気体は無色無臭で、石灰水を白くにごらせた。この気体はどれですか。',
           options: ['水素', '酸素', '二酸化炭素', '窒素'],
           correctIndex: 2,
           explanation: '石灰水の変化から二酸化炭素と判断します。',
@@ -473,7 +698,8 @@ export const gasProperties: Topic = {
         },
         {
           id: 'sci1-gp-q32',
-          question: 'ある気体は水に非常によくとけ、空気より軽く、刺激臭があった。この気体はどれですか。',
+          question:
+            'ある気体は水に非常によくとけ、空気より軽く、刺激臭があった。この気体はどれですか。',
           options: ['アンモニア', '二酸化炭素', '酸素', '水素'],
           correctIndex: 0,
           explanation: 'これらはアンモニアの性質です。',
@@ -481,7 +707,8 @@ export const gasProperties: Topic = {
         },
         {
           id: 'sci1-gp-q33',
-          question: '酸素、二酸化炭素、水素の3つを区別する方法として最も適切な組み合わせはどれですか。',
+          question:
+            '酸素、二酸化炭素、水素の3つを区別する方法として最も適切な組み合わせはどれですか。',
           options: [
             'ろ紙・ガラス棒・温度計',
             '磁石・電池・豆電球',
@@ -489,12 +716,14 @@ export const gasProperties: Topic = {
             '線香・石灰水・火を近づける',
           ],
           correctIndex: 3,
-          explanation: '酸素は線香、二酸化炭素は石灰水、水素は燃える音で調べます。',
+          explanation:
+            '酸素は線香、二酸化炭素は石灰水、水素は燃える音で調べます。',
           difficulty: 'advanced',
         },
         {
           id: 'sci1-gp-q34',
-          question: '二酸化炭素を水上置換法でも集められる理由として最も近いものはどれですか。',
+          question:
+            '二酸化炭素を水上置換法でも集められる理由として最も近いものはどれですか。',
           options: [
             '水に少ししかとけないから',
             '水にまったくとけないから',
@@ -502,7 +731,8 @@ export const gasProperties: Topic = {
             '水より密度が小さいから',
           ],
           correctIndex: 0,
-          explanation: '二酸化炭素は水に少しとけますが、水上置換法でも集められます。',
+          explanation:
+            '二酸化炭素は水に少しとけますが、水上置換法でも集められます。',
           difficulty: 'advanced',
         },
         {
@@ -520,7 +750,8 @@ export const gasProperties: Topic = {
         },
         {
           id: 'sci1-gp-q36',
-          question: 'アンモニアの噴水実験で、フラスコ内の水が上がる理由はどれですか。',
+          question:
+            'アンモニアの噴水実験で、フラスコ内の水が上がる理由はどれですか。',
           options: [
             'アンモニアが水にとけずに増えるから',
             '水が酸素に変わるから',
@@ -528,7 +759,8 @@ export const gasProperties: Topic = {
             'フラスコが重くなるから',
           ],
           correctIndex: 2,
-          explanation: '気体が水にとけて中の圧力が下がり、水が吸い上げられます。',
+          explanation:
+            '気体が水にとけて中の圧力が下がり、水が吸い上げられます。',
           difficulty: 'advanced',
         },
       ],
@@ -581,13 +813,11 @@ export const gasProperties: Topic = {
             },
             {
               title: 'Step 3: 発生方法を答える',
-              content:
-                '二酸化炭素は石灰石にうすい塩酸を加えると発生する。',
+              content: '二酸化炭素は石灰石にうすい塩酸を加えると発生する。',
               highlight: '石灰石＋うすい塩酸',
             },
           ],
-          answer:
-            '気体Xは二酸化炭素。発生方法は石灰石にうすい塩酸を加える。',
+          answer: '気体Xは二酸化炭素。発生方法は石灰石にうすい塩酸を加える。',
         },
         {
           id: 'sci1-gp-ex3',

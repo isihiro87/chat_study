@@ -8,7 +8,12 @@ export { eraMetas, type TopicMeta } from './generated/topic-registry.generated';
 export const topicMetas: TopicMeta[] = [];
 export const contentLoaders: typeof source.contentLoaders = {};
 export const chatLoaders: typeof source.chatLoaders = {};
-type Unit = { name: string; start: number; questions: string[] };
+type Unit = {
+  intro?: string;
+  name: string;
+  start: number;
+  questions: string[];
+};
 const plan: Record<string, Unit[]> = units;
 
 // Preserve source indices for recordings, illustrations and experiments.
@@ -44,6 +49,7 @@ function selectChat(
     ...chat,
     id,
     title: unit.name,
+    intro: unit.intro,
     subtitle: chat.title,
     content,
     source: {

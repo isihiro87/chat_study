@@ -99,9 +99,9 @@ export const indirectQuestionsChat: HistoryChat = {
       question:
         '「I know what he (　　).（私は彼が何を好きか知っています。）」\nの (　　) に入るのは？',
       options: [
-        { letter: 'A', text: 'does like', correct: false },
+        { letter: 'A', text: 'does likes', correct: false },
         { letter: 'B', text: 'like', correct: false },
-        { letter: 'C', text: 'is like', correct: false },
+        { letter: 'C', text: 'liking', correct: false },
         { letter: 'D', text: 'likes', correct: true },
       ],
       explanation:

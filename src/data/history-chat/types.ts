@@ -1,5 +1,6 @@
 // 歴史チャットコンテンツ全体
 export interface HistoryChat {
+  intro?: string;
   source?: { chat: HistoryChat; start: number; narrators: number };
   id: string;
   icon: string; // テーマアイコン絵文字

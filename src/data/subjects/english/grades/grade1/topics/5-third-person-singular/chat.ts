@@ -286,7 +286,7 @@ export const thirdPersonSingularChat: HistoryChat = {
     },
     {
       type: 'summary-point',
-      text: '<ruby>頻度<rt>ひんど</rt></ruby>の<ruby>副詞<rt>ふくし</rt></ruby>（often / usually / sometimes）→ <ruby>動詞<rt>どうし</rt></ruby>の<strong><ruby>前<rt>まえ</rt></ruby></strong>、every day / on weekends → 文の<strong><ruby>最後<rt>さいご</rt></ruby></strong>',
+      text: '<ruby>頻度<rt>ひんど</rt></ruby>の<ruby>副詞<rt>ふくし</rt></ruby>（often / usually / sometimes）はふつう一般<ruby>動詞<rt>どうし</rt></ruby>の<strong><ruby>前<rt>まえ</rt></ruby></strong>、every day / on weekends はふつう文の<strong><ruby>最後<rt>さいご</rt></ruby></strong>。be動詞ならその後ろが基本だよ。例：He is often late.（彼はよく遅刻します。）',
     },
     {
       type: 'quiz',
@@ -294,7 +294,7 @@ export const thirdPersonSingularChat: HistoryChat = {
         '「Ken often (　　) soccer.（ケンはよくサッカーをします。）」\nの (　　) に入るのは？',
       options: [
         { letter: 'A', text: 'play', correct: false },
-        { letter: 'B', text: 'does play', correct: false },
+        { letter: 'B', text: 'playes', correct: false },
         { letter: 'C', text: 'playing', correct: false },
         { letter: 'D', text: 'plays', correct: true },
       ],
@@ -303,12 +303,12 @@ export const thirdPersonSingularChat: HistoryChat = {
     },
     {
       type: 'comparison',
-      title: '主語と動詞の形を確認しよう',
+      title: '頻度を表す語と動詞の位置',
       rows: [
-        ['自分', 'I have a bike.'],
-        ['友達', 'Ken has a bike.'],
-        ['疑問文', 'Does Ken have a bike?'],
-        ['否定文', 'Ken does not have a bike.'],
+        ['私はよく', 'I often play soccer.'],
+        ['ケンはよく', 'Ken often plays soccer.'],
+        ['ケンはときどき', 'Ken sometimes plays soccer.'],
+        ['ケンは毎日', 'Ken plays soccer every day.'],
       ],
     },
     {

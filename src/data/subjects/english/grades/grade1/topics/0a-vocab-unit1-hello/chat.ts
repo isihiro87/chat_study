@@ -106,7 +106,7 @@ export const unit1HelloVocabChat: HistoryChat = {
     },
     {
       type: 'summary-point',
-      text: 'Part 1 のキー<ruby>単語<rt>たんご</rt></ruby>: <strong>call me / from + <ruby>地名<rt>ちめい</rt></ruby> / Japanese + <ruby>名詞<rt>めいし</rt></ruby> / love・join・club</strong>',
+      text: 'キー<ruby>単語<rt>たんご</rt></ruby>: <strong>call me / from + <ruby>地名<rt>ちめい</rt></ruby> / Japanese + <ruby>名詞<rt>めいし</rt></ruby> / love・join・club</strong>',
     },
     {
       type: 'quiz',
@@ -190,7 +190,7 @@ export const unit1HelloVocabChat: HistoryChat = {
     },
     {
       type: 'summary-point',
-      text: 'Part 2 のキー<ruby>単語<rt>たんご</rt></ruby>: <strong>fan / too（…もまた）/ often（よく）/ watch（<ruby>見<rt>み</rt></ruby>る）/ with（〜と）/ friend</strong>',
+      text: 'キー<ruby>単語<rt>たんご</rt></ruby>: <strong>fan / too（…もまた）/ often（よく）/ watch（<ruby>見<rt>み</rt></ruby>る）/ with（〜と）/ friend</strong>',
     },
     {
       type: 'quiz',
@@ -276,7 +276,7 @@ export const unit1HelloVocabChat: HistoryChat = {
     },
     {
       type: 'summary-point',
-      text: 'Part 3 のキー<ruby>単語<rt>たんご</rt></ruby>: <strong>draw / comic / so / how / about / school / art / English / math / lunch / lesson / take / bike / swimming / anime</strong>',
+      text: 'キー<ruby>単語<rt>たんご</rt></ruby>: <strong>draw / comic / so / how / about / school / art / English / math / lunch / lesson / take / bike / swimming / anime</strong>',
     },
     {
       type: 'quiz',
@@ -297,11 +297,11 @@ export const unit1HelloVocabChat: HistoryChat = {
     // ============================================================
     {
       type: 'comparison',
-      title: '自分のことに置き換えてみよう',
+      title: '美術やマンガの話をしよう',
       rows: [
-        ['名前', 'I am Yui.'],
-        ['趣味', 'I like music.'],
-        ['興味', 'I am interested in sports.'],
+        ['絵を描く', 'I draw pictures.'],
+        ['美術を習う', 'I take art lessons.'],
+        ['部活を伝える', 'I am in the art club.'],
       ],
     },
     {

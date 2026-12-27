@@ -82,7 +82,8 @@ export const strata: Topic = {
             },
             {
               type: 'conclusion',
-              conclusion: '地層は流水のはたらきで粒の大きさごとに分かれて層状に堆積したもの！',
+              conclusion:
+                '地層は流水のはたらきで粒の大きさごとに分かれて層状に堆積したもの！',
               keywords: [
                 { text: '風化', isImportant: true },
                 { text: '侵食・運搬・堆積', isImportant: true },
@@ -151,7 +152,8 @@ export const strata: Topic = {
             },
             {
               type: 'conclusion',
-              conclusion: '大地は隆起・しゅう曲・断層などで長い年月をかけて変化する！',
+              conclusion:
+                '大地は隆起・しゅう曲・断層などで長い年月をかけて変化する！',
               keywords: [
                 { text: '隆起', isImportant: true },
                 { text: 'しゅう曲', isImportant: true },
@@ -165,34 +167,203 @@ export const strata: Topic = {
     },
     videos: [],
     flashcards: [
-      { id: 'sci1-strata-fc1', front: '地層', back: 'れき、砂、泥などが積み重なってできた層を何という？', explanation: '下の層ほど古いことが多い。', difficulty: 'basic' },
-      { id: 'sci1-strata-fc2', front: '堆積', back: '水のはたらきなどで運ばれた土砂が積もることを何という？', explanation: '粒の大きさで積もる場所が変わる。', difficulty: 'basic' },
-      { id: 'sci1-strata-fc3', front: 'れき', back: '粒の大きい石を何という？', explanation: '川の流れが強い場所で積もりやすい。', difficulty: 'basic' },
-      { id: 'sci1-strata-fc4', front: '砂', back: 'れきより小さく、泥より大きい粒を何という？', explanation: '砂岩のもとになる。', difficulty: 'basic' },
-      { id: 'sci1-strata-fc5', front: '泥', back: 'とても細かい粒を何という？', explanation: '静かな水中で積もりやすい。', difficulty: 'basic' },
-      { id: 'sci1-strata-fc6', front: '堆積岩', back: 'れき、砂、泥、生物のからなどが固まった岩石をまとめて何という？', explanation: 'れき岩、砂岩、泥岩などがある。', difficulty: 'standard' },
-      { id: 'sci1-strata-fc7', front: 'れき岩', back: 'れきが固まってできた岩石を何という？', explanation: '丸みのある粒を含むことが多い。', difficulty: 'standard' },
-      { id: 'sci1-strata-fc8', front: '石灰岩', back: 'サンゴなどの生物のからがもとになることがある岩石を何という？', explanation: 'うすい塩酸で二酸化炭素が発生する。', difficulty: 'standard' },
-      { id: 'sci1-strata-fc9', front: 'チャート', back: '放散虫などのからがもとになることがある硬い岩石を何という？', explanation: 'うすい塩酸では反応しにくい。', difficulty: 'standard' },
-      { id: 'sci1-strata-fc10', front: '化石', back: '過去の生物の体や生活のあとが地層中に残ったものを何という？', explanation: '環境や時代を知る手がかり。', difficulty: 'standard' },
-      { id: 'sci1-strata-fc11', front: '示相化石', back: '地層ができた当時の環境を知る手がかりになる化石を何という？', explanation: 'サンゴはあたたかく浅い海。', difficulty: 'advanced' },
-      { id: 'sci1-strata-fc12', front: '示準化石', back: '地層ができた年代を知る手がかりになる化石を何という？', explanation: '広い範囲に短い期間生きた生物がよい。', difficulty: 'advanced' },
-      { id: 'sci1-strata-fc13', front: '堆積', back: '水のはたらきなどで運ばれた土砂が積もることを何という？', explanation: '川や海でれき・砂・泥などが積もる。', difficulty: 'basic' },
-      { id: 'sci1-strata-fc14', front: '砂岩', back: '砂が固まってできた岩石を何という？', explanation: '砂岩は堆積岩の一種。', difficulty: 'basic' },
-      { id: 'sci1-strata-fc15', front: '泥岩', back: '泥が固まってできた岩石を何という？', explanation: '細かい粒が固まってできる。', difficulty: 'basic' },
-      { id: 'sci1-strata-fc16', front: '堆積岩', back: '生物のからや土砂などが固まってできた岩石をまとめて何という？', explanation: 'れき岩、砂岩、泥岩、石灰岩などがある。', difficulty: 'standard' },
-      { id: 'sci1-strata-fc17', front: '示相化石', back: '地層ができた当時の環境を知る手がかりになる化石を何という？', explanation: 'サンゴなどが例。', difficulty: 'standard' },
-      { id: 'sci1-strata-fc18', front: '示準化石', back: '地層ができた年代を知る手がかりになる化石を何という？', explanation: '広い範囲に短い期間生きた生物が適する。', difficulty: 'standard' },
-      { id: 'sci1-strata-fc19', front: 'しゅう曲', back: '地層が波のように曲がることを何という？', explanation: '横から大きな力を受けて曲がる。', difficulty: 'standard' },
-      { id: 'sci1-strata-fc20', front: '断層', back: '地層が切れてずれることを何という？', explanation: '大地に力が加わってずれたもの。', difficulty: 'standard' },
-      { id: 'sci1-strata-fc21', front: '火山灰の層', back: '柱状図で、離れた地点の地層を比べるとき目印になりやすい層は何の層？', explanation: '火山灰は広い範囲に同時に積もりやすい。', difficulty: 'advanced' },
-      { id: 'sci1-strata-fc22', front: '下の層', back: '地層が逆転していない場合、上の層と下の層ではどちらが古い？', explanation: 'ふつう、先に堆積した下の層ほど古い。', difficulty: 'advanced' },
-      { id: 'sci1-strata-fc23', front: '粒の大きい（重い）ものから先に沈む', back: '川の流れが弱くなったとき、れき・砂・泥のうち先に沈むのはどれ？理由は？', explanation: '粒の大きく重いものほど先に沈む。れき→砂→泥の順。', difficulty: 'standard' },
-      { id: 'sci1-strata-fc24', front: '運ばれる間に角がけずられたから', back: 'れき岩のれきに丸みがあることが多い理由は？', explanation: '流水で運ばれる間に角がぶつかって削れて丸くなる。', difficulty: 'standard' },
-      { id: 'sci1-strata-fc25', front: '下から大きい→細かい粒なら流れが弱まった、逆なら強まった', back: '地層の粒の大きさの変化から水の流れの変化を読み取るには？', explanation: 'れき→砂→泥は流れが弱まった、泥→砂→れきは強まったと考えられる。', difficulty: 'advanced' },
-      { id: 'sci1-strata-fc26', front: 'アンモナイト（中生代の示準化石）', back: '中生代を示す代表的な示準化石は？', explanation: 'アンモナイトや恐竜は中生代だけに生息した生物の化石。', difficulty: 'advanced' },
-      { id: 'sci1-strata-fc27', front: '地層が逆転している可能性がある', back: '下の層に新しい時代の化石、上の層に古い時代の化石が見つかった場合に考えられることは？', explanation: 'ふつうは下が古いので、地層が逆転したことが考えられる。', difficulty: 'advanced' },
-      { id: 'sci1-strata-fc28', front: '柱状図', back: '地層の重なり方や厚さを表した図を何という？', explanation: '柱状図は地層の順序や厚さを比べるのに使う。', difficulty: 'advanced' },
+      {
+        id: 'sci1-strata-fc1',
+        front: '地層',
+        back: 'れき、砂、泥などが積み重なってできた層を何という？',
+        explanation: '下の層ほど古いことが多い。',
+        difficulty: 'basic',
+      },
+      {
+        id: 'sci1-strata-fc2',
+        front: '堆積',
+        back: '水のはたらきなどで運ばれた土砂が積もることを何という？',
+        explanation: '粒の大きさで積もる場所が変わる。',
+        difficulty: 'basic',
+      },
+      {
+        id: 'sci1-strata-fc3',
+        front: 'れき',
+        back: '粒の大きい石を何という？',
+        explanation: '川の流れが強い場所で積もりやすい。',
+        difficulty: 'basic',
+      },
+      {
+        id: 'sci1-strata-fc4',
+        front: '砂',
+        back: 'れきより小さく、泥より大きい粒を何という？',
+        explanation: '砂岩のもとになる。',
+        difficulty: 'basic',
+      },
+      {
+        id: 'sci1-strata-fc5',
+        front: '泥',
+        back: 'とても細かい粒を何という？',
+        explanation: '静かな水中で積もりやすい。',
+        difficulty: 'basic',
+      },
+      {
+        id: 'sci1-strata-fc6',
+        front: '堆積岩',
+        back: 'れき、砂、泥、生物のからなどが固まった岩石をまとめて何という？',
+        explanation: 'れき岩、砂岩、泥岩などがある。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'sci1-strata-fc7',
+        front: 'れき岩',
+        back: 'れきが固まってできた岩石を何という？',
+        explanation: '丸みのある粒を含むことが多い。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'sci1-strata-fc8',
+        front: '石灰岩',
+        back: 'サンゴなどの生物のからがもとになることがある岩石を何という？',
+        explanation: 'うすい塩酸で二酸化炭素が発生する。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'sci1-strata-fc9',
+        front: 'チャート',
+        back: '放散虫などのからがもとになることがある硬い岩石を何という？',
+        explanation: 'うすい塩酸では反応しにくい。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'sci1-strata-fc10',
+        front: '化石',
+        back: '過去の生物の体や生活のあとが地層中に残ったものを何という？',
+        explanation: '環境や時代を知る手がかり。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'sci1-strata-fc11',
+        front: '示相化石',
+        back: '地層ができた当時の環境を知る手がかりになる化石を何という？',
+        explanation: 'サンゴはあたたかく浅い海。',
+        difficulty: 'advanced',
+      },
+      {
+        id: 'sci1-strata-fc12',
+        front: '示準化石',
+        back: '地層ができた年代を知る手がかりになる化石を何という？',
+        explanation: '広い範囲に短い期間生きた生物がよい。',
+        difficulty: 'advanced',
+      },
+      {
+        id: 'sci1-strata-fc13',
+        front: '堆積',
+        back: '水のはたらきなどで運ばれた土砂が積もることを何という？',
+        explanation: '川や海でれき・砂・泥などが積もる。',
+        difficulty: 'basic',
+      },
+      {
+        id: 'sci1-strata-fc14',
+        front: '砂岩',
+        back: '砂が固まってできた岩石を何という？',
+        explanation: '砂岩は堆積岩の一種。',
+        difficulty: 'basic',
+      },
+      {
+        id: 'sci1-strata-fc15',
+        front: '泥岩',
+        back: '泥が固まってできた岩石を何という？',
+        explanation: '細かい粒が固まってできる。',
+        difficulty: 'basic',
+      },
+      {
+        id: 'sci1-strata-fc16',
+        front: '堆積岩',
+        back: '生物のからや土砂などが固まってできた岩石をまとめて何という？',
+        explanation: 'れき岩、砂岩、泥岩、石灰岩などがある。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'sci1-strata-fc17',
+        front: '示相化石',
+        back: '地層ができた当時の環境を知る手がかりになる化石を何という？',
+        explanation: 'サンゴなどが例。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'sci1-strata-fc18',
+        front: '示準化石',
+        back: '地層ができた年代を知る手がかりになる化石を何という？',
+        explanation: '広い範囲に短い期間生きた生物が適する。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'sci1-strata-fc19',
+        front: 'しゅう曲',
+        back: '地層が波のように曲がることを何という？',
+        explanation: '横から大きな力を受けて曲がる。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'sci1-strata-fc20',
+        front: '断層',
+        back: '地層が切れてずれることを何という？',
+        explanation: '大地に力が加わってずれたもの。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'sci1-strata-fc21',
+        front: '火山灰の層',
+        back: '柱状図で、離れた地点の地層を比べるとき目印になりやすい層は何の層？',
+        explanation: '火山灰は広い範囲に同時に積もりやすい。',
+        difficulty: 'advanced',
+      },
+      {
+        id: 'sci1-strata-fc22',
+        front: '下の層',
+        back: '地層が逆転していない場合、上の層と下の層ではどちらが古い？',
+        explanation: 'ふつう、先に堆積した下の層ほど古い。',
+        difficulty: 'advanced',
+      },
+      {
+        id: 'sci1-strata-fc23',
+        front: '粒の大きい（重い）ものから先に沈む',
+        back: '川の流れが弱くなったとき、れき・砂・泥のうち先に沈むのはどれ？理由は？',
+        explanation: '粒の大きく重いものほど先に沈む。れき→砂→泥の順。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'sci1-strata-fc24',
+        front: '運ばれる間に角がけずられたから',
+        back: 'れき岩のれきに丸みがあることが多い理由は？',
+        explanation: '流水で運ばれる間に角がぶつかって削れて丸くなる。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'sci1-strata-fc25',
+        front: '下から大きい→細かい粒なら流れが弱まった、逆なら強まった',
+        back: '地層の粒の大きさの変化から水の流れの変化を読み取るには？',
+        explanation:
+          'れき→砂→泥は流れが弱まった、泥→砂→れきは強まったと考えられる。',
+        difficulty: 'advanced',
+      },
+      {
+        id: 'sci1-strata-fc26',
+        front: 'アンモナイト（中生代の示準化石）',
+        back: '中生代を示す代表的な示準化石は？',
+        explanation: 'アンモナイトや恐竜は中生代だけに生息した生物の化石。',
+        difficulty: 'advanced',
+      },
+      {
+        id: 'sci1-strata-fc27',
+        front: '地層が逆転している可能性がある',
+        back: '下の層に新しい時代の化石、上の層に古い時代の化石が見つかった場合に考えられることは？',
+        explanation: 'ふつうは下が古いので、地層が逆転したことが考えられる。',
+        difficulty: 'advanced',
+      },
+      {
+        id: 'sci1-strata-fc28',
+        front: '柱状図',
+        back: '地層の重なり方や厚さを表した図を何という？',
+        explanation: '柱状図は地層の順序や厚さを比べるのに使う。',
+        difficulty: 'advanced',
+      },
     ],
     quiz: {
       questions: [
@@ -230,7 +401,8 @@ export const strata: Topic = {
         },
         {
           id: 'sci1-strata-q5',
-          question: 'うすい塩酸をかけると二酸化炭素が発生しやすい岩石はどれですか。',
+          question:
+            'うすい塩酸をかけると二酸化炭素が発生しやすい岩石はどれですか。',
           options: ['チャート', '石灰岩', '安山岩', '花こう岩'],
           correctIndex: 1,
           explanation: '石灰岩はうすい塩酸と反応して二酸化炭素を出します。',
@@ -238,7 +410,8 @@ export const strata: Topic = {
         },
         {
           id: 'sci1-strata-q6',
-          question: '過去の生物の体や生活のあとが地層中に残ったものを何といいますか。',
+          question:
+            '過去の生物の体や生活のあとが地層中に残ったものを何といいますか。',
           options: ['化石', '断層', '震度', '石基'],
           correctIndex: 0,
           explanation: '化石は過去の環境や年代を知る手がかりになります。',
@@ -247,14 +420,20 @@ export const strata: Topic = {
         {
           id: 'sci1-strata-q7',
           question: 'サンゴの化石から最も考えやすい当時の環境はどれですか。',
-          options: ['寒く深い海', '乾燥した砂漠', '氷におおわれた山地', 'あたたかく浅い海'],
+          options: [
+            '寒く深い海',
+            '乾燥した砂漠',
+            '氷におおわれた山地',
+            'あたたかく浅い海',
+          ],
           correctIndex: 3,
           explanation: 'サンゴはあたたかく浅い海にすむ生物です。',
           difficulty: 'standard',
         },
         {
           id: 'sci1-strata-q8',
-          question: '地層ができた年代を知る手がかりになる化石を何といいますか。',
+          question:
+            '地層ができた年代を知る手がかりになる化石を何といいますか。',
           options: ['示相化石', '深成岩', '示準化石', '火山岩'],
           correctIndex: 2,
           explanation: '示準化石は年代を知る手がかりになります。',
@@ -262,7 +441,8 @@ export const strata: Topic = {
         },
         {
           id: 'sci1-strata-q9',
-          question: 'ある崖で、下から順にA層、B層、C層が重なっていた。ふつう最も古い層はどれですか。',
+          question:
+            'ある崖で、下から順にA層、B層、C層が重なっていた。ふつう最も古い層はどれですか。',
           options: ['A層', 'B層', 'C層', 'どれも同じ年代'],
           correctIndex: 0,
           explanation: '地層はふつう下の層ほど古いです。',
@@ -270,15 +450,23 @@ export const strata: Topic = {
         },
         {
           id: 'sci1-strata-q10',
-          question: 'A地点とB地点の柱状図を比べると、同じ火山灰の層が見られた。この火山灰層は何に役立ちますか。',
-          options: ['地震の大きさを決める', 'マグマの温度を測る', '岩石を必ず火成岩にする', '地層を比べる目印にする'],
+          question:
+            'A地点とB地点の柱状図を比べると、同じ火山灰の層が見られた。この火山灰層は何に役立ちますか。',
+          options: [
+            '地震の大きさを決める',
+            'マグマの温度を測る',
+            '岩石を必ず火成岩にする',
+            '地層を比べる目印にする',
+          ],
           correctIndex: 3,
-          explanation: '広く積もった火山灰層は、離れた地層を比べる目印になります。',
+          explanation:
+            '広く積もった火山灰層は、離れた地層を比べる目印になります。',
           difficulty: 'advanced',
         },
         {
           id: 'sci1-strata-q11',
-          question: 'れき、砂、泥などが層になって重なったものを何といいますか。',
+          question:
+            'れき、砂、泥などが層になって重なったものを何といいますか。',
           options: ['火成岩', '震源', '地層', '溶岩'],
           correctIndex: 2,
           explanation: '土砂が積み重なったものが地層です。',
@@ -294,10 +482,11 @@ export const strata: Topic = {
         },
         {
           id: 'sci1-strata-q13',
-          question: '粒の大きさが最も大きいものはどれですか。',
-          options: ['泥', '砂', '粘土', 'れき'],
-          correctIndex: 3,
-          explanation: 'れきは砂や泥より大きい粒です。',
+          question: 'れき・砂・泥を分ける基準は？',
+          options: ['粒の色', '粒の大きさ', '粒の硬さ', '粒の丸み'],
+          correctIndex: 1,
+          explanation:
+            '粒の大きい順に、れき、砂、泥と分けます。色や丸みで分類するわけではありません。',
           difficulty: 'basic',
         },
         {
@@ -334,15 +523,18 @@ export const strata: Topic = {
         },
         {
           id: 'sci1-strata-q18',
-          question: '過去の生物の体や生活のあとが地層中に残ったものを何といいますか。',
-          options: ['火山灰', '化石', '震央', '石基'],
+          question:
+            '地層が切れ、切れ目を境に両側の地層がずれている。このずれを何という？',
+          options: ['しゅう曲', '断層', '堆積', '風化'],
           correctIndex: 1,
-          explanation: '化石は過去の生物の手がかりです。',
+          explanation:
+            '地層が切れてずれているのが断層です。地層が波のように曲がっているのはしゅう曲です。',
           difficulty: 'basic',
         },
         {
           id: 'sci1-strata-q19',
-          question: 'れき、砂、泥、生物のからなどが固まってできた岩石をまとめて何といいますか。',
+          question:
+            'れき、砂、泥、生物のからなどが固まってできた岩石をまとめて何といいますか。',
           options: ['堆積岩', '火成岩', '深成岩', '火山岩'],
           correctIndex: 0,
           explanation: '堆積してできた岩石を堆積岩といいます。',
@@ -350,7 +542,8 @@ export const strata: Topic = {
         },
         {
           id: 'sci1-strata-q20',
-          question: '石灰岩にうすい塩酸をかけると発生しやすい気体はどれですか。',
+          question:
+            '石灰岩にうすい塩酸をかけると発生しやすい気体はどれですか。',
           options: ['酸素', '水素', '窒素', '二酸化炭素'],
           correctIndex: 3,
           explanation: '石灰岩は塩酸と反応して二酸化炭素を出します。',
@@ -358,23 +551,36 @@ export const strata: Topic = {
         },
         {
           id: 'sci1-strata-q21',
-          question: '石灰岩とチャートを区別する方法として適切なものはどれですか。',
-          options: ['うすい塩酸をかける', '磁石を近づける', '水に完全にとかす', '強く冷やす'],
+          question:
+            '石灰岩とチャートを区別する方法として適切なものはどれですか。',
+          options: [
+            'うすい塩酸をかける',
+            '磁石を近づける',
+            '水に完全にとかす',
+            '強く冷やす',
+          ],
           correctIndex: 0,
           explanation: '石灰岩はうすい塩酸で反応します。',
           difficulty: 'standard',
         },
         {
           id: 'sci1-strata-q22',
-          question: 'サンゴの化石からわかる当時の環境として最も適切なものはどれですか。',
-          options: ['寒い深海', 'あたたかく浅い海', '高い山の頂上', '乾燥した砂漠'],
+          question:
+            'サンゴの化石からわかる当時の環境として最も適切なものはどれですか。',
+          options: [
+            '寒い深海',
+            'あたたかく浅い海',
+            '高い山の頂上',
+            '乾燥した砂漠',
+          ],
           correctIndex: 1,
           explanation: 'サンゴはあたたかく浅い海にすみます。',
           difficulty: 'standard',
         },
         {
           id: 'sci1-strata-q23',
-          question: '地層ができた当時の環境を知る手がかりになる化石を何といいますか。',
+          question:
+            '地層ができた当時の環境を知る手がかりになる化石を何といいますか。',
           options: ['示準化石', '火山化石', '震度化石', '示相化石'],
           correctIndex: 3,
           explanation: '示相化石は環境を知る手がかりです。',
@@ -382,10 +588,16 @@ export const strata: Topic = {
         },
         {
           id: 'sci1-strata-q24',
-          question: '地層ができた年代を知る手がかりになる化石を何といいますか。',
-          options: ['示相化石', '堆積化石', '示準化石', '鉱物化石'],
+          question: '広い地域の地層の年代を比べるのに適した化石は？',
+          options: [
+            '生きていた期間が長く、分布が狭い生物',
+            '生きていた期間が短く、分布が狭い生物',
+            '生きていた期間が短く、分布が広い生物',
+            '生きていた期間が長く、分布が広い生物',
+          ],
           correctIndex: 2,
-          explanation: '示準化石は年代を知る手がかりです。',
+          explanation:
+            '短い期間なら年代を絞れます。広く分布していれば、離れた場所の地層も比べられます。',
           difficulty: 'standard',
         },
         {
@@ -398,7 +610,8 @@ export const strata: Topic = {
             '現在だけ生きている',
           ],
           correctIndex: 1,
-          explanation: '年代を決めるには、短期間で広範囲に生きた生物が適します。',
+          explanation:
+            '年代を決めるには、短期間で広範囲に生きた生物が適します。',
           difficulty: 'standard',
         },
         {
@@ -417,19 +630,15 @@ export const strata: Topic = {
         {
           id: 'sci1-strata-q27',
           question: '地層が逆転していない場合、ふつう最も古い層はどれですか。',
-          options: [
-            '一番上の層',
-            '真ん中の層',
-            '火山灰の層だけ',
-            '一番下の層',
-          ],
+          options: ['一番上の層', '真ん中の層', '火山灰の層だけ', '一番下の層'],
           correctIndex: 3,
           explanation: 'ふつう下の層ほど古いです。',
           difficulty: 'standard',
         },
         {
           id: 'sci1-strata-q28',
-          question: '離れた地点の地層を比べるとき、目印になりやすい層はどれですか。',
+          question:
+            '離れた地点の地層を比べるとき、目印になりやすい層はどれですか。',
           options: [
             'どの泥岩の層でも必ず同じ',
             '水の層',
@@ -458,7 +667,8 @@ export const strata: Topic = {
         },
         {
           id: 'sci1-strata-q31',
-          question: '川の流れが弱くなったとき、先に沈みやすいものはどれですか。',
+          question:
+            '川の流れが弱くなったとき、先に沈みやすいものはどれですか。',
           options: ['泥', '砂', 'れき', '水蒸気'],
           correctIndex: 2,
           explanation: '粒が大きく重いれきは先に沈みやすいです。',
@@ -487,31 +697,52 @@ export const strata: Topic = {
         },
         {
           id: 'sci1-strata-q34',
-          question: '下から順に、れき岩、砂岩、泥岩が重なる地層があった。この場所の水の流れはどう変化したと考えられますか。',
-          options: ['だんだん弱くなった', '常に同じだった', '地震だけで決まった', 'だんだん強くなった'],
+          question:
+            '下から順に、れき岩、砂岩、泥岩が重なる地層があった。この場所の水の流れはどう変化したと考えられますか。',
+          options: [
+            'だんだん弱くなった',
+            '常に同じだった',
+            '地震だけで決まった',
+            'だんだん強くなった',
+          ],
           correctIndex: 0,
-          explanation: '大きな粒から細かい粒へ変わるので、流れが弱くなったと考えられます。',
+          explanation:
+            '大きな粒から細かい粒へ変わるので、流れが弱くなったと考えられます。',
           difficulty: 'advanced',
         },
         {
           id: 'sci1-strata-q35',
-          question: '下から順に、泥岩、砂岩、れき岩が重なる地層があった。この場所の水の流れはどう変化したと考えられますか。',
-          options: ['だんだん強くなった', 'だんだん弱くなった', '完全に止まった', '火山だけが原因'],
+          question:
+            '下から順に、泥岩、砂岩、れき岩が重なる地層があった。この場所の水の流れはどう変化したと考えられますか。',
+          options: [
+            'だんだん強くなった',
+            'だんだん弱くなった',
+            '完全に止まった',
+            '火山だけが原因',
+          ],
           correctIndex: 0,
-          explanation: '細かい粒から大きな粒へ変わるので、流れが強くなったと考えられます。',
+          explanation:
+            '細かい粒から大きな粒へ変わるので、流れが強くなったと考えられます。',
           difficulty: 'advanced',
         },
         {
           id: 'sci1-strata-q36',
-          question: 'A地点とB地点の柱状図に、同じ厚さ・同じ特徴の火山灰層があった。この火山灰層について正しい説明はどれですか。',
-          options: ['必ず最も古い層である', '必ず石灰岩になる', '同じ時期に積もった目印になる', '地震の震度を表す'],
+          question:
+            'A地点とB地点の柱状図に、同じ厚さ・同じ特徴の火山灰層があった。この火山灰層について正しい説明はどれですか。',
+          options: [
+            '必ず最も古い層である',
+            '必ず石灰岩になる',
+            '同じ時期に積もった目印になる',
+            '地震の震度を表す',
+          ],
           correctIndex: 2,
           explanation: '火山灰層は地層を比べるよい目印になります。',
           difficulty: 'advanced',
         },
         {
           id: 'sci1-strata-q37',
-          question: 'ある地層からサンゴの化石が見つかった。この化石は何として使いやすいですか。',
+          question:
+            'ある地層からサンゴの化石が見つかった。この化石は何として使いやすいですか。',
           options: ['火成岩', '示相化石', '震源', '示準化石'],
           correctIndex: 1,
           explanation: 'サンゴは環境を知る手がかりになります。',
@@ -519,7 +750,8 @@ export const strata: Topic = {
         },
         {
           id: 'sci1-strata-q38',
-          question: 'アンモナイトのように、ある時代を知る手がかりになる化石は何として使いやすいですか。',
+          question:
+            'アンモナイトのように、ある時代を知る手がかりになる化石は何として使いやすいですか。',
           options: ['示相化石', '火山灰', '深成岩', '示準化石'],
           correctIndex: 3,
           explanation: '年代を知る手がかりになる化石は示準化石です。',
@@ -527,8 +759,14 @@ export const strata: Topic = {
         },
         {
           id: 'sci1-strata-q39',
-          question: 'ある崖で、下の層に新しい時代の化石、上の層に古い時代の化石が見つかった。考えられることはどれですか。',
-          options: ['地層が逆転している可能性がある', 'すべて火山岩である', '化石は年代と関係がない', '必ず現在の海でできた'],
+          question:
+            'ある崖で、下の層に新しい時代の化石、上の層に古い時代の化石が見つかった。考えられることはどれですか。',
+          options: [
+            '地層が逆転している可能性がある',
+            'すべて火山岩である',
+            '化石は年代と関係がない',
+            '必ず現在の海でできた',
+          ],
           correctIndex: 0,
           explanation: 'ふつう下ほど古いので、逆転を考えます。',
           difficulty: 'advanced',
@@ -536,7 +774,12 @@ export const strata: Topic = {
         {
           id: 'sci1-strata-q40',
           question: '柱状図を使う目的として最も適切なものはどれですか。',
-          options: ['P波の速さだけを求めるため', '火山ガスを集めるため', '地層の重なり方を比べるため', '岩石をとかすため'],
+          options: [
+            'P波の速さだけを求めるため',
+            '火山ガスを集めるため',
+            '地層の重なり方を比べるため',
+            '岩石をとかすため',
+          ],
           correctIndex: 2,
           explanation: '柱状図は地層の順序や厚さを比べる図です。',
           difficulty: 'advanced',
@@ -579,14 +822,12 @@ export const strata: Topic = {
           steps: [
             {
               title: 'Step 1: 凝灰岩のでき方を確認',
-              content:
-                '凝灰岩は火山灰が固まってできた堆積岩です。',
+              content: '凝灰岩は火山灰が固まってできた堆積岩です。',
               highlight: '凝灰岩 = 火山灰',
             },
             {
               title: 'Step 2: 火山灰の特徴を考える',
-              content:
-                '火山灰は噴火によって広い範囲に同時に降り積もります。',
+              content: '火山灰は噴火によって広い範囲に同時に降り積もります。',
               highlight: '広い範囲に同時に積もる',
             },
           ],
@@ -627,8 +868,7 @@ export const strata: Topic = {
             },
             {
               title: 'Step 2: サンゴから環境を推定',
-              content:
-                'サンゴは示相化石で、暖かくて浅い海の環境を示します。',
+              content: 'サンゴは示相化石で、暖かくて浅い海の環境を示します。',
               highlight: 'サンゴ → 暖かく浅い海',
             },
             {

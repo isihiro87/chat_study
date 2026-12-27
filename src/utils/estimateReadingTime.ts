@@ -78,5 +78,7 @@ export function lessonPlan(chat: HistoryChat) {
     else if (f) n += seconds(f);
     return n;
   });
-  return { minutes: minutes(duration.reduce((a, b) => a + b, 0)) };
+  return {
+    minutes: minutes(duration.reduce((a, b) => a + b, read(chat.intro ?? ''))),
+  };
 }

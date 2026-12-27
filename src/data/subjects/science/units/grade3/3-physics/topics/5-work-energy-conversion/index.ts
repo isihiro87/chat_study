@@ -74,7 +74,8 @@ export const workConversion: Topic = {
           slides: [
             {
               type: 'question',
-              question: 'LED電球と白熱電球、同じ明るさなのに電気代がちがうのはなぜ？',
+              question:
+                'LED電球と白熱電球、同じ明るさなのに電気代がちがうのはなぜ？',
               subtext: 'エネルギー変換効率',
               emoji: '💡',
             },
@@ -96,7 +97,8 @@ export const workConversion: Topic = {
             },
             {
               type: 'conclusion',
-              conclusion: 'エネルギーは形を変えても総量は保存される（エネルギー保存の法則）！',
+              conclusion:
+                'エネルギーは形を変えても総量は保存される（エネルギー保存の法則）！',
               keywords: [
                 { text: '変換効率', isImportant: true },
                 { text: 'エネルギー保存の法則', isImportant: true },
@@ -109,24 +111,144 @@ export const workConversion: Topic = {
     },
     videos: [],
     flashcards: [
-      { id: 'sci3-wc-fc1', front: '仕事（単位：J）', back: '力の大きさ[N] × 力の向きに動いた距離[m] で求められるものは？', explanation: '力と移動距離の積で、エネルギーの移動量を表す物理量。', difficulty: 'basic' },
-      { id: 'sci3-wc-fc2', front: '仕事の原理', back: '道具を使っても使わなくても仕事の総量は変わらないという原理を何という？', explanation: 'てこや滑車で力は小さくできるが、移動距離が長くなり仕事の量は変わらない。', difficulty: 'basic' },
-      { id: 'sci3-wc-fc3', front: '仕事率（単位：W）', back: '単位時間あたりの仕事の大きさを何という？', explanation: '仕事率＝仕事÷時間。同じ仕事でも速くこなすほど仕事率が大きい。', difficulty: 'basic' },
-      { id: 'sci3-wc-fc4', front: 'エネルギー保存の法則', back: 'エネルギーはさまざまな形に変換されても、その総量は一定であるという法則は？', explanation: '熱・光・電気など形は変わっても、エネルギーの総量は増えも減りもしない。', difficulty: 'basic' },
-      { id: 'sci3-wc-fc5', front: '(1)力が0 (2)動かない (3)力と移動が垂直', back: '理科で仕事が0になるのはどんなとき？（3つ）', explanation: '荷物を持ったまま水平に歩くと、持ち上げる力と移動方向が垂直なので仕事は0。', difficulty: 'standard' },
-      { id: 'sci3-wc-fc6', front: '力の向きだけ変わる（大きさも距離も同じ）', back: '定滑車を使うと力の大きさと距離はどうなる？', explanation: '定滑車は力の向きを変えるだけの道具で、力の大きさは変わらない。', difficulty: 'basic' },
-      { id: 'sci3-wc-fc7', front: '力は半分、距離は2倍（仕事の総量は同じ）', back: '動滑車を使うと力と距離はどうなる？', explanation: '仕事の原理により力が半分になる分、ひもを引く距離が2倍になる。', difficulty: 'standard' },
-      { id: 'sci3-wc-fc8', front: '力は小さくなるが、移動距離が長くなる（仕事は同じ）', back: '斜面を使って物体を持ち上げると、力と距離はどうなる？', explanation: '斜面が緩やかなほど力は小さくなるが、押す距離が長くなり仕事は同じ。', difficulty: 'standard' },
-      { id: 'sci3-wc-fc9', front: '力は小さくなるが力点の移動距離が大きくなる（力×距離は同じ）', back: 'てこを使って仕事をするとき、力×距離の関係はどうなる？', explanation: '支点からの距離が長い方で力を加えると小さい力で済むが、動かす距離は大きくなる。', difficulty: 'standard' },
-      { id: 'sci3-wc-fc10', front: '変換効率[%]＝有効なエネルギー÷投入エネルギー×100', back: '有効に利用できたエネルギーの割合を何という？計算式は？', explanation: '残りは熱や音などに変わってしまい、有効に利用できないエネルギーになる。', difficulty: 'standard' },
-      { id: 'sci3-wc-fc11', front: '伝導', back: '固体の中を熱が伝わる現象を何という？', explanation: 'フライパンの取っ手が熱くなるのが例。', difficulty: 'standard' },
-      { id: 'sci3-wc-fc12', front: '対流', back: '液体や気体が移動して熱が伝わる現象を何という？', explanation: 'お湯を沸かすときに見られる。', difficulty: 'standard' },
-      { id: 'sci3-wc-fc13', front: '放射（真空中でも伝わる）', back: '電磁波によって空間をへだてて熱が伝わる現象を何という？', explanation: '太陽の熱が宇宙空間を通って地球に届くのは放射。', difficulty: 'advanced' },
-      { id: 'sci3-wc-fc14', front: '化学エネルギー', back: '燃料や食べ物がもっているエネルギーを何という？', explanation: '化学反応によって取り出せるエネルギー。電池や生物の活動のエネルギー源。', difficulty: 'advanced' },
-      { id: 'sci3-wc-fc15', front: '6J（3N×2m）', back: '3Nの力で物体を2m持ち上げたときの仕事は？', explanation: '仕事＝力×距離の公式で計算する。', difficulty: 'standard' },
-      { id: 'sci3-wc-fc16', front: '5W（50J÷10s）', back: '10秒間に50Jの仕事をしたときの仕事率は？', explanation: '仕事率＝仕事÷時間で求める。1秒あたりの仕事が仕事率。', difficulty: 'advanced' },
-      { id: 'sci3-wc-fc17', front: '25%（20J÷80J×100）', back: '80Jの電気エネルギーから20Jの光エネルギーが得られた。変換効率は？', explanation: '残りの60Jは熱エネルギーなどに変わっており、有効活用できていない。', difficulty: 'advanced' },
-      { id: 'sci3-wc-fc18', front: '4m（距離が2倍になるため）', back: '動滑車を使って10Nの物体を2m持ち上げるとき、ひもを引く距離は？', explanation: '動滑車では力が半分の5Nになるが、距離が2倍の4m必要。仕事は5N×4m＝20Jで同じ。', difficulty: 'advanced' },
+      {
+        id: 'sci3-wc-fc1',
+        front: '仕事（単位：J）',
+        back: '力の大きさ[N] × 力の向きに動いた距離[m] で求められるものは？',
+        explanation: '力と移動距離の積で、エネルギーの移動量を表す物理量。',
+        difficulty: 'basic',
+      },
+      {
+        id: 'sci3-wc-fc2',
+        front: '仕事の原理',
+        back: '道具を使っても使わなくても仕事の総量は変わらないという原理を何という？',
+        explanation:
+          'てこや滑車で力は小さくできるが、移動距離が長くなり仕事の量は変わらない。',
+        difficulty: 'basic',
+      },
+      {
+        id: 'sci3-wc-fc3',
+        front: '仕事率（単位：W）',
+        back: '単位時間あたりの仕事の大きさを何という？',
+        explanation:
+          '仕事率＝仕事÷時間。同じ仕事でも速くこなすほど仕事率が大きい。',
+        difficulty: 'basic',
+      },
+      {
+        id: 'sci3-wc-fc4',
+        front: 'エネルギー保存の法則',
+        back: 'エネルギーはさまざまな形に変換されても、その総量は一定であるという法則は？',
+        explanation:
+          '熱・光・電気など形は変わっても、エネルギーの総量は増えも減りもしない。',
+        difficulty: 'basic',
+      },
+      {
+        id: 'sci3-wc-fc5',
+        front: '(1)力が0 (2)動かない (3)力と移動が垂直',
+        back: '理科で仕事が0になるのはどんなとき？（3つ）',
+        explanation:
+          '荷物を持ったまま水平に歩くと、持ち上げる力と移動方向が垂直なので仕事は0。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'sci3-wc-fc6',
+        front: '力の向きだけ変わる（大きさも距離も同じ）',
+        back: '定滑車を使うと力の大きさと距離はどうなる？',
+        explanation:
+          '定滑車は力の向きを変えるだけの道具で、力の大きさは変わらない。',
+        difficulty: 'basic',
+      },
+      {
+        id: 'sci3-wc-fc7',
+        front: '力は半分、距離は2倍（仕事の総量は同じ）',
+        back: '動滑車を使うと力と距離はどうなる？',
+        explanation:
+          '仕事の原理により力が半分になる分、ひもを引く距離が2倍になる。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'sci3-wc-fc8',
+        front: '力は小さくなるが、移動距離が長くなる（仕事は同じ）',
+        back: '斜面を使って物体を持ち上げると、力と距離はどうなる？',
+        explanation:
+          '斜面が緩やかなほど力は小さくなるが、押す距離が長くなり仕事は同じ。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'sci3-wc-fc9',
+        front: '力は小さくなるが力点の移動距離が大きくなる（力×距離は同じ）',
+        back: 'てこを使って仕事をするとき、力×距離の関係はどうなる？',
+        explanation:
+          '支点からの距離が長い方で力を加えると小さい力で済むが、動かす距離は大きくなる。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'sci3-wc-fc10',
+        front: '変換効率[%]＝有効なエネルギー÷投入エネルギー×100',
+        back: '有効に利用できたエネルギーの割合を何という？計算式は？',
+        explanation:
+          '残りは熱や音などに変わってしまい、有効に利用できないエネルギーになる。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'sci3-wc-fc11',
+        front: '伝導',
+        back: '固体の中を熱が伝わる現象を何という？',
+        explanation: 'フライパンの取っ手が熱くなるのが例。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'sci3-wc-fc12',
+        front: '対流',
+        back: '液体や気体が移動して熱が伝わる現象を何という？',
+        explanation: 'お湯を沸かすときに見られる。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'sci3-wc-fc13',
+        front: '放射（真空中でも伝わる）',
+        back: '電磁波によって空間をへだてて熱が伝わる現象を何という？',
+        explanation: '太陽の熱が宇宙空間を通って地球に届くのは放射。',
+        difficulty: 'advanced',
+      },
+      {
+        id: 'sci3-wc-fc14',
+        front: '化学エネルギー',
+        back: '燃料や食べ物がもっているエネルギーを何という？',
+        explanation:
+          '化学反応によって取り出せるエネルギー。電池や生物の活動のエネルギー源。',
+        difficulty: 'advanced',
+      },
+      {
+        id: 'sci3-wc-fc15',
+        front: '6J（3N×2m）',
+        back: '3Nの力で物体を2m持ち上げたときの仕事は？',
+        explanation: '仕事＝力×距離の公式で計算する。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'sci3-wc-fc16',
+        front: '5W（50J÷10s）',
+        back: '10秒間に50Jの仕事をしたときの仕事率は？',
+        explanation: '仕事率＝仕事÷時間で求める。1秒あたりの仕事が仕事率。',
+        difficulty: 'advanced',
+      },
+      {
+        id: 'sci3-wc-fc17',
+        front: '25%（20J÷80J×100）',
+        back: '80Jの電気エネルギーから20Jの光エネルギーが得られた。変換効率は？',
+        explanation:
+          '残りの60Jは熱エネルギーなどに変わっており、有効活用できていない。',
+        difficulty: 'advanced',
+      },
+      {
+        id: 'sci3-wc-fc18',
+        front: '4m（距離が2倍になるため）',
+        back: '動滑車を使って10Nの物体を2m持ち上げるとき、ひもを引く距離は？',
+        explanation:
+          '動滑車では力が半分の5Nになるが、距離が2倍の4m必要。仕事は5N×4m＝20Jで同じ。',
+        difficulty: 'advanced',
+      },
     ],
     quiz: {
       questions: [
@@ -135,10 +257,9 @@ export const workConversion: Topic = {
           question: '3Nの力で物体を2m持ち上げたときの仕事は？',
           options: ['6J', '5J', '1.5J', '9J'],
           correctIndex: 0,
-          explanation:
-            '仕事 = 力 × 距離 = 3N × 2m = 6J です。',
-        difficulty: 'basic',
-      },
+          explanation: '仕事 = 力 × 距離 = 3N × 2m = 6J です。',
+          difficulty: 'basic',
+        },
         {
           id: 'sci3-wc-q2',
           question: '仕事の原理について正しいのはどれ？',
@@ -151,17 +272,16 @@ export const workConversion: Topic = {
           correctIndex: 3,
           explanation:
             '仕事の原理では、滑車やてこなどの道具を使っても、仕事の総量（力×距離）は変わりません。',
-        difficulty: 'basic',
-      },
+          difficulty: 'basic',
+        },
         {
           id: 'sci3-wc-q3',
           question: '10秒間に50Jの仕事をしたときの仕事率は？',
           options: ['0.2W', '40W', '5W', '500W'],
           correctIndex: 2,
-          explanation:
-            '仕事率 = 仕事 ÷ 時間 = 50J ÷ 10s = 5W です。',
-        difficulty: 'basic',
-      },
+          explanation: '仕事率 = 仕事 ÷ 時間 = 50J ÷ 10s = 5W です。',
+          difficulty: 'basic',
+        },
         {
           id: 'sci3-wc-q4',
           question: '熱の伝わり方に含まれないものはどれ？',
@@ -169,8 +289,8 @@ export const workConversion: Topic = {
           correctIndex: 1,
           explanation:
             '熱の伝わり方は伝導（物質中を伝わる）・対流（液体や気体の流れ）・放射（電磁波による）の3つです。蒸発は状態変化です。',
-        difficulty: 'basic',
-      },
+          difficulty: 'basic',
+        },
         {
           id: 'sci3-wc-q5',
           question: '理科で「仕事が0」になる例はどれ？',
@@ -183,26 +303,28 @@ export const workConversion: Topic = {
           correctIndex: 1,
           explanation:
             '荷物を持ったまま水平に歩く場合、持ち上げる力（上向き）と移動方向（水平）が垂直なので、理科では仕事は0です。',
-        difficulty: 'standard',
-      },
+          difficulty: 'standard',
+        },
         {
           id: 'sci3-wc-q6',
-          question: '動滑車を使って10Nの物体を2m持ち上げるとき、ひもを引く距離は？',
+          question:
+            '動滑車を使って10Nの物体を2m持ち上げるとき、ひもを引く距離は？',
           options: ['1m', '2m', '10m', '4m'],
           correctIndex: 3,
           explanation:
             '動滑車を使うと力は半分（5N）になりますが、ひもを引く距離は2倍の4mになります。仕事は5N×4m=20Jで、直接持ち上げる場合（10N×2m=20J）と同じです。',
-        difficulty: 'standard',
-      },
+          difficulty: 'standard',
+        },
         {
           id: 'sci3-wc-q7',
-          question: '80Jの電気エネルギーを使い、20Jの光エネルギーが得られた。変換効率は？',
+          question:
+            '80Jの電気エネルギーを使い、20Jの光エネルギーが得られた。変換効率は？',
           options: ['25%', '4%', '60%', '80%'],
           correctIndex: 0,
           explanation:
             '変換効率 = 有効に利用できたエネルギー ÷ 投入したエネルギー × 100 = 20J ÷ 80J × 100 = 25% です。',
-        difficulty: 'standard',
-      },
+          difficulty: 'standard',
+        },
         {
           id: 'sci3-wc-q8',
           question: '太陽の熱が宇宙空間を通って地球に届く伝わり方は？',
@@ -210,17 +332,55 @@ export const workConversion: Topic = {
           correctIndex: 2,
           explanation:
             '放射は電磁波によって熱が伝わる方法で、真空中でも伝わります。太陽の熱が宇宙空間を通って届くのは放射です。',
-        difficulty: 'standard',
-      },
+          difficulty: 'standard',
+        },
         {
           id: 'sci3-wc-q9',
           question: '60Jの仕事を10秒間でしたときの仕事率は？',
           options: ['0.6W', '50W', '6W', '600W'],
           correctIndex: 2,
+          explanation: '仕事率 = 仕事 ÷ 時間 = 60J ÷ 10s = 6W です。',
+          difficulty: 'advanced',
+        },
+        {
+          id: 'sci3-wc-q10',
+          question: '電気を使って回る扇風機で、羽根の回転がもつエネルギーは？',
+          options: [
+            '光エネルギー',
+            '化学エネルギー',
+            '運動エネルギー',
+            '位置エネルギー',
+          ],
+          correctIndex: 2,
           explanation:
-            '仕事率 = 仕事 ÷ 時間 = 60J ÷ 10s = 6W です。',
-        difficulty: 'advanced',
-      },
+            'モーターが電気エネルギーを運動エネルギーに変えて、羽根を回します。',
+          difficulty: 'basic',
+        },
+        {
+          id: 'sci3-wc-q11',
+          question:
+            '自転車でブレーキをかけると部品が温かくなった。運動エネルギーの主な変化先は？',
+          options: [
+            '位置エネルギー',
+            '熱エネルギー',
+            '化学エネルギー',
+            '光エネルギー',
+          ],
+          correctIndex: 1,
+          explanation:
+            '摩擦によって運動エネルギーが熱エネルギーに変わります。自転車が止まってもエネルギーの総量は変わりません。',
+          difficulty: 'standard',
+        },
+        {
+          id: 'sci3-wc-q12',
+          question:
+            '100 J の電気エネルギーのうち、65 J が運動に、残りが熱に変わった。熱は何 J？',
+          options: ['35 J', '65 J', '100 J', '165 J'],
+          correctIndex: 0,
+          explanation:
+            '変換の前後でエネルギーの総量は変わらないので、100 − 65 ＝ 35 J です。',
+          difficulty: 'standard',
+        },
       ],
     },
     examples: {
@@ -244,8 +404,7 @@ export const workConversion: Topic = {
             },
             {
               title: 'Step 3: 計算する',
-              content:
-                '仕事 = 20 × 3 = 60J です。',
+              content: '仕事 = 20 × 3 = 60J です。',
               highlight: '60J',
             },
           ],
@@ -258,20 +417,17 @@ export const workConversion: Topic = {
           steps: [
             {
               title: 'Step 1: 物体にはたらく重力を求める',
-              content:
-                '1kg = 1000gなので、重力は 1000 ÷ 100 = 10N です。',
+              content: '1kg = 1000gなので、重力は 1000 ÷ 100 = 10N です。',
               highlight: '10N',
             },
             {
               title: 'Step 2: 動滑車で引く力を求める',
-              content:
-                '動滑車を使うと力は半分になるので、10N ÷ 2 = 5N です。',
+              content: '動滑車を使うと力は半分になるので、10N ÷ 2 = 5N です。',
               highlight: '5N',
             },
             {
               title: 'Step 3: ひもを引く距離を求める',
-              content:
-                '動滑車を使うと距離は2倍になるので、2m × 2 = 4m です。',
+              content: '動滑車を使うと距離は2倍になるので、2m × 2 = 4m です。',
               highlight: '4m',
             },
             {
@@ -290,14 +446,12 @@ export const workConversion: Topic = {
           steps: [
             {
               title: 'Step 1: 物体にはたらく重力を求める',
-              content:
-                '500gの物体にはたらく重力は 500 ÷ 100 = 5N です。',
+              content: '500gの物体にはたらく重力は 500 ÷ 100 = 5N です。',
               highlight: '5N',
             },
             {
               title: 'Step 2: 直接持ち上げた場合の仕事を求める',
-              content:
-                '仕事 = 重力 × 高さ = 5N × 1.5m = 7.5J です。',
+              content: '仕事 = 重力 × 高さ = 5N × 1.5m = 7.5J です。',
               highlight: '7.5J',
             },
             {
@@ -316,14 +470,12 @@ export const workConversion: Topic = {
           steps: [
             {
               title: 'Step 1: Aさんの仕事率を求める',
-              content:
-                '仕事率 = 仕事 ÷ 時間 = 60J ÷ 10s = 6W です。',
+              content: '仕事率 = 仕事 ÷ 時間 = 60J ÷ 10s = 6W です。',
               highlight: '6W',
             },
             {
               title: 'Step 2: Bさんの仕事率を求める',
-              content:
-                '仕事率 = 仕事 ÷ 時間 = 60J ÷ 20s = 3W です。',
+              content: '仕事率 = 仕事 ÷ 時間 = 60J ÷ 20s = 3W です。',
               highlight: '3W',
             },
             {
@@ -348,8 +500,7 @@ export const workConversion: Topic = {
             },
             {
               title: 'Step 2: 値をあてはめる',
-              content:
-                '変換効率 = 15J ÷ 100J × 100 = 15% です。',
+              content: '変換効率 = 15J ÷ 100J × 100 = 15% です。',
               highlight: '15%',
             },
             {

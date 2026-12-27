@@ -33928,5 +33928,2465 @@
     "voice": "Sulafat",
     "text": "よくきづいたね！ねんりょうでんちはみずのでんきぶんかいのぎゃくなんだ。でんきぶんかい：2H₂O → 2H₂ + O₂。ねんりょうでんち：2H₂ + O₂ → 2H₂O。やじるしがはんたいのかんけいだね",
     "source": "よく<ruby>気<rp>(</rp><rt>き</rt><rp>)</rp></ruby>づいたね！<ruby>燃料<rp>(</rp><rt>ねんりょう</rt><rp>)</rp></ruby><ruby>電池<rp>(</rp><rt>でんち</rt><rp>)</rp></ruby>は<strong><ruby>水<rp>(</rp><rt>みず</rt><rp>)</rp></ruby>の<ruby>電気分解<rp>(</rp><rt>でんきぶんかい</rt><rp>)</rp></ruby>の<ruby>逆<rp>(</rp><rt>ぎゃく</rt><rp>)</rp></ruby></strong>なんだ。<br/><ruby>電気分解<rp>(</rp><rt>でんきぶんかい</rt><rp>)</rp></ruby>：<strong>2H₂O → 2H₂ + O₂</strong><br/><ruby>燃料<rp>(</rp><rt>ねんりょう</rt><rp>)</rp></ruby><ruby>電池<rp>(</rp><rt>でんち</rt><rp>)</rp></ruby>：<strong>2H₂ + O₂ → 2H₂O</strong><br/><ruby>矢印<rp>(</rp><rt>やじるし</rt><rp>)</rp></ruby>が<ruby>反対<rp>(</rp><rt>はんたい</rt><rp>)</rp></ruby>の<ruby>関係<rp>(</rp><rt>かんけい</rt><rp>)</rp></ruby>だね"
+  },
+  {
+    "id": "sci3-cell-division",
+    "i": 1,
+    "voice": "Erinome",
+    "text": "生物の体はさいぼうからできています。生物が成長するとき、体の中ではどんなことが起きているのでしょうか？",
+    "source": "生物の体は<strong><span class=\"keyword\"><ruby>細胞<rp>(</rp><rt>さいぼう</rt><rp>)</rp></ruby></span></strong>からできています。生物が成長するとき、体の中ではどんなことが起きているのでしょうか？"
+  },
+  {
+    "id": "sci3-cell-division",
+    "i": 2,
+    "voice": "Sulafat",
+    "text": "生物が大きくなるには、まずたいさいぼうぶんれつで細胞の数を増やすんだ。そのあと、それぞれの細胞が大きくなることでせいちょうするよ",
+    "source": "生物が大きくなるには、まず<strong><span class=\"keyword\"><span data-tooltip=\"からだをつくる細胞が分裂する細胞分裂。染色体数は変わらない\"><ruby>体細胞分裂<rp>(</rp><rt>たいさいぼうぶんれつ</rt><rp>)</rp></ruby></span></span></strong>で細胞の数を増やすんだ。そのあと、それぞれの細胞が大きくなることで<ruby>成長<rp>(</rp><rt>せいちょう</rt><rp>)</rp></ruby>するよ"
+  },
+  {
+    "id": "sci3-cell-division",
+    "i": 3,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "せんしょくたいって何ですか？",
+    "source": "<ruby>染色体<rp>(</rp><rt>せんしょくたい</rt><rp>)</rp></ruby>って何ですか？"
+  },
+  {
+    "id": "sci3-cell-division",
+    "i": 4,
+    "voice": "Sulafat",
+    "text": "せんしょくたいは、かくの中にあるひものようなもので、いでんしをふくんでいるんだ。遺伝子は生物のけいしつ（形や性質）を決めるものだよ",
+    "source": "<strong><span class=\"keyword\"><span data-tooltip=\"細胞の核の中にあるひものようなもの。遺伝子をふくんでいる\"><ruby>染色体<rp>(</rp><rt>せんしょくたい</rt><rp>)</rp></ruby></span></span></strong>は、<ruby>核<rp>(</rp><rt>かく</rt><rp>)</rp></ruby>の中にあるひものようなもので、<strong><span class=\"keyword\"><span data-tooltip=\"生物の形質（形や性質）を決めるもの\"><ruby>遺伝子<rp>(</rp><rt>いでんし</rt><rp>)</rp></ruby></span></span></strong>をふくんでいるんだ。遺伝子は生物の<strong><ruby>形質<rp>(</rp><rt>けいしつ</rt><rp>)</rp></ruby></strong>（形や性質）を決めるものだよ"
+  },
+  {
+    "id": "sci3-cell-division",
+    "i": 5,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "分裂するとき、せんしょくたいはどうなるんですか？",
+    "source": "分裂するとき、<ruby>染色体<rp>(</rp><rt>せんしょくたい</rt><rp>)</rp></ruby>はどうなるんですか？"
+  },
+  {
+    "id": "sci3-cell-division",
+    "i": 6,
+    "voice": "Sulafat",
+    "text": "分裂の前にせんしょくたいがふくせいされるんだ。だから分裂後の2つの細胞は、もとの細胞と同じ数の染色体をもつよ。分裂のとき、ひも状の染色体が現れてきんとうに分かれるんだ",
+    "source": "分裂の前に<strong><ruby>染色体<rp>(</rp><rt>せんしょくたい</rt><rp>)</rp></ruby></strong>が<ruby>複製<rp>(</rp><rt>ふくせい</rt><rp>)</rp></ruby>されるんだ。だから分裂後の2つの細胞は、もとの細胞と<strong>同じ数の染色体</strong>をもつよ。分裂のとき、ひも状の染色体が現れて<ruby>均等<rp>(</rp><rt>きんとう</rt><rp>)</rp></ruby>に分かれるんだ"
+  },
+  {
+    "id": "sci3-cell-division",
+    "i": 8,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "体のどこで細胞分裂が起きるんですか？",
+    "source": "体のどこで細胞分裂が起きるんですか？"
+  },
+  {
+    "id": "sci3-cell-division",
+    "i": 9,
+    "voice": "Sulafat",
+    "text": "しょくぶつでは根と茎の先端に近い部分で細胞分裂が行われるよ。動物（ヒト）ではこつずい（骨の内部）で細胞分裂が行われて、けつえきの細胞がつくられるんだ",
+    "source": "<ruby>植物<rp>(</rp><rt>しょくぶつ</rt><rp>)</rp></ruby>では<strong>根と茎の先端に近い部分</strong>で細胞分裂が行われるよ。動物（ヒト）では<strong><ruby>骨髄<rp>(</rp><rt>こつずい</rt><rp>)</rp></ruby></strong>（骨の内部）で細胞分裂が行われて、<ruby>血液<rp>(</rp><rt>けつえき</rt><rp>)</rp></ruby>の細胞がつくられるんだ"
+  },
+  {
+    "id": "sci3-cell-division",
+    "i": 13,
+    "voice": "Erinome",
+    "text": "タマネギの根を使って、たいさいぼうぶんれつのようすをかんさつする方法を学びましょう。",
+    "source": "タマネギの根を使って、<ruby>体細胞分裂<rp>(</rp><rt>たいさいぼうぶんれつ</rt><rp>)</rp></ruby>のようすを<ruby>観察<rp>(</rp><rt>かんさつ</rt><rp>)</rp></ruby>する方法を学びましょう。"
+  },
+  {
+    "id": "sci3-cell-division",
+    "i": 14,
+    "voice": "Sulafat",
+    "text": "タマネギの根の先端に近い部分ではさいぼうぶんれつがさかんに行われているよ。ねもとに近い部分は細胞がすでに大きくなっていて、分裂はあまり見られないんだ",
+    "source": "タマネギの根の<strong>先端に近い部分</strong>では<ruby>細胞分裂<rp>(</rp><rt>さいぼうぶんれつ</rt><rp>)</rp></ruby>がさかんに行われているよ。<ruby>根<rp>(</rp><rt>ね</rt><rp>)</rp></ruby>もとに近い部分は細胞がすでに大きくなっていて、分裂はあまり見られないんだ"
+  },
+  {
+    "id": "sci3-cell-division",
+    "i": 15,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "観察するにはどうすればいいんですか？",
+    "source": "観察するにはどうすればいいんですか？"
+  },
+  {
+    "id": "sci3-cell-division",
+    "i": 16,
+    "voice": "Sulafat",
+    "text": "まずえんさんとせんしょくえきのこんごうえきにタマネギの根をしばらくひたすよ。塩酸処理をすると、1つ1つの細胞がはなれやすくなるんだ",
+    "source": "まず<strong><ruby>塩酸<rp>(</rp><rt>えんさん</rt><rp>)</rp></ruby></strong>と<ruby>染色液<rp>(</rp><rt>せんしょくえき</rt><rp>)</rp></ruby>の<ruby>混合液<rp>(</rp><rt>こんごうえき</rt><rp>)</rp></ruby>にタマネギの根をしばらくひたすよ。<strong>塩酸処理</strong>をすると、1つ1つの細胞が<strong>はなれやすく</strong>なるんだ"
+  },
+  {
+    "id": "sci3-cell-division",
+    "i": 17,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "そのあとはどうするんですか？",
+    "source": "そのあとはどうするんですか？"
+  },
+  {
+    "id": "sci3-cell-division",
+    "i": 18,
+    "voice": "Sulafat",
+    "text": "根を水で洗ってスライドガラスにのせ、先端の部分だけ切りとるよ。そこにさくさんカーミン（赤色）やさくさんダーリアバイオレット（紫色）をたらして染色するんだ。最後にカバーガラスをかけて、上からおしつぶすんだよ",
+    "source": "根を水で洗ってスライドガラスにのせ、<strong>先端の部分だけ切りとる</strong>よ。そこに<strong><span class=\"keyword\"><ruby>酢酸<rp>(</rp><rt>さくさん</rt><rp>)</rp></ruby>カーミン</span></strong>（<strong>赤色</strong>）や<strong><span class=\"keyword\"><ruby>酢酸<rp>(</rp><rt>さくさん</rt><rp>)</rp></ruby>ダーリアバイオレット</span></strong>（<strong>紫色</strong>）をたらして染色するんだ。最後にカバーガラスをかけて、<strong>上からおしつぶす</strong>んだよ"
+  },
+  {
+    "id": "sci3-cell-division",
+    "i": 19,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "おしつぶすんですか！？",
+    "source": "おしつぶすんですか！？"
+  },
+  {
+    "id": "sci3-cell-division",
+    "i": 20,
+    "voice": "Sulafat",
+    "text": "そう！おしつぶすことで根を広げて、細胞が重ならないようにするんだ。こうすると1つ1つの細胞のせんしょくたいのようすがよく観察できるよ",
+    "source": "そう！おしつぶすことで根を広げて、細胞が重ならないようにするんだ。こうすると1つ1つの細胞の<ruby>染色体<rp>(</rp><rt>せんしょくたい</rt><rp>)</rp></ruby>のようすがよく観察できるよ"
+  },
+  {
+    "id": "sci3-cell-division",
+    "i": 25,
+    "voice": "Erinome",
+    "text": "生物のふえ方には、じゅせいを行わないむせいせいしょくと、受精を行うゆうせいせいしょくの2種類があります。まずはむせいせいしょくから学びましょう。",
+    "source": "生物のふえ方には、<ruby>受精<rp>(</rp><rt>じゅせい</rt><rp>)</rp></ruby>を行わない<strong><span class=\"keyword\"><ruby>無性生殖<rp>(</rp><rt>むせいせいしょく</rt><rp>)</rp></ruby></span></strong>と、受精を行う<strong><span class=\"keyword\"><ruby>有性生殖<rp>(</rp><rt>ゆうせいせいしょく</rt><rp>)</rp></ruby></span></strong>の2種類があります。まずは<ruby>無性生殖<rp>(</rp><rt>むせいせいしょく</rt><rp>)</rp></ruby>から学びましょう。"
+  },
+  {
+    "id": "sci3-cell-division",
+    "i": 26,
+    "voice": "Sulafat",
+    "text": "せいしょくとは、生物が自分と同じしゅるいの新しいこたい（子）をつくることだよ。無性生殖はじゅせいを行わずに子をつくる方法なんだ",
+    "source": "<strong><span class=\"keyword\"><span data-tooltip=\"生物が自分と同じ種類の新しい個体をつくること\"><ruby>生殖<rp>(</rp><rt>せいしょく</rt><rp>)</rp></ruby></span></span></strong>とは、生物が自分と同じ<ruby>種類<rp>(</rp><rt>しゅるい</rt><rp>)</rp></ruby>の新しい<ruby>個体<rp>(</rp><rt>こたい</rt><rp>)</rp></ruby>（子）をつくることだよ。<strong>無性生殖</strong>は<ruby>受精<rp>(</rp><rt>じゅせい</rt><rp>)</rp></ruby>を行わずに子をつくる方法なんだ"
+  },
+  {
+    "id": "sci3-cell-division",
+    "i": 27,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "受精しなくてもふえられるんですか？",
+    "source": "受精しなくてもふえられるんですか？"
+  },
+  {
+    "id": "sci3-cell-division",
+    "i": 28,
+    "voice": "Sulafat",
+    "text": "そうなんだ！分裂でふえる生物がいるよ。ゾウリムシ、アメーバ、ミカヅキモなどのたんさいぼう生物は体が2つに分裂してふえるんだ。イソギンチャクも分裂でふえるよ",
+    "source": "そうなんだ！<strong>分裂</strong>でふえる生物がいるよ。<strong>ゾウリムシ</strong>、<strong>アメーバ</strong>、<strong>ミカヅキモ</strong>などの<ruby>単細胞<rp>(</rp><rt>たんさいぼう</rt><rp>)</rp></ruby>生物は体が2つに分裂してふえるんだ。<strong>イソギンチャク</strong>も分裂でふえるよ"
+  },
+  {
+    "id": "sci3-cell-division",
+    "i": 29,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "イソギンチャクも！植物はどうやってふえるんですか？",
+    "source": "イソギンチャクも！植物はどうやってふえるんですか？"
+  },
+  {
+    "id": "sci3-cell-division",
+    "i": 30,
+    "voice": "Sulafat",
+    "text": "植物にはえいようせいしょくがあるよ。からだの一部から新しい個体ができるんだ。・ジャガイモのいも。・サツマイモのいも。・オランダイチゴのそうしゅつし。・コダカラベンケイの葉のふち。・ヤマノイモのむかご。つぎ木も栄養生殖の一種だよ",
+    "source": "植物には<strong><span class=\"keyword\"><span data-tooltip=\"植物のからだの一部から新しい個体ができる無性生殖\"><ruby>栄養生殖<rp>(</rp><rt>えいようせいしょく</rt><rp>)</rp></ruby></span></span></strong>があるよ。からだの一部から新しい個体ができるんだ。<br/>・<strong>ジャガイモ</strong>のいも<br/>・<strong>サツマイモ</strong>のいも<br/>・<strong>オランダイチゴ</strong>の<ruby>走出枝<rp>(</rp><rt>そうしゅつし</rt><rp>)</rp></ruby><br/>・<strong>コダカラベンケイ</strong>の葉のふち<br/>・<strong>ヤマノイモ</strong>のむかご<br/><strong><ruby>接<rp>(</rp><rt>つ</rt><rp>)</rp></ruby>ぎ木</strong>も栄養生殖の一種だよ"
+  },
+  {
+    "id": "sci3-cell-division",
+    "i": 31,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "無性生殖でできた子はどんな特徴がありますか？",
+    "source": "無性生殖でできた子はどんな特徴がありますか？"
+  },
+  {
+    "id": "sci3-cell-division",
+    "i": 32,
+    "voice": "Sulafat",
+    "text": "無性生殖はたいさいぼうぶんれつで子ができるから、子は親と全く同じけいしつをもつんだ。これをクローンというよ",
+    "source": "無性生殖は<ruby>体細胞分裂<rp>(</rp><rt>たいさいぼうぶんれつ</rt><rp>)</rp></ruby>で子ができるから、子は親と<strong>全く同じ<ruby>形質<rp>(</rp><rt>けいしつ</rt><rp>)</rp></ruby></strong>をもつんだ。これを<strong><span class=\"keyword\">クローン</span></strong>というよ"
+  },
+  {
+    "id": "sci3-reproduction",
+    "i": 1,
+    "voice": "Erinome",
+    "text": "じゅせいによって新しいこたいをつくるゆうせいせいしょくについて学びましょう。",
+    "source": "<ruby>受精<rp>(</rp><rt>じゅせい</rt><rp>)</rp></ruby>によって新しい<ruby>個体<rp>(</rp><rt>こたい</rt><rp>)</rp></ruby>をつくる<strong><span class=\"keyword\"><ruby>有性生殖<rp>(</rp><rt>ゆうせいせいしょく</rt><rp>)</rp></ruby></span></strong>について学びましょう。"
+  },
+  {
+    "id": "sci3-reproduction",
+    "i": 2,
+    "voice": "Sulafat",
+    "text": "有性生殖では、せいしょくさいぼうという特別な細胞がつくられるよ。動物ではらんとせいし、ひししょくぶつではらんさいぼうとせいさいぼうだ",
+    "source": "<strong>有性生殖</strong>では、<strong><span class=\"keyword\"><span data-tooltip=\"生殖のための特別な細胞。動物の卵と精子、被子植物の卵細胞と精細胞\"><ruby>生殖細胞<rp>(</rp><rt>せいしょくさいぼう</rt><rp>)</rp></ruby></span></span></strong>という特別な細胞がつくられるよ。動物では<strong><ruby>卵<rp>(</rp><rt>らん</rt><rp>)</rp></ruby></strong>と<strong><ruby>精子<rp>(</rp><rt>せいし</rt><rp>)</rp></ruby></strong>、<ruby>被子植物<rp>(</rp><rt>ひししょくぶつ</rt><rp>)</rp></ruby>では<strong><ruby>卵細胞<rp>(</rp><rt>らんさいぼう</rt><rp>)</rp></ruby></strong>と<strong><ruby>精細胞<rp>(</rp><rt>せいさいぼう</rt><rp>)</rp></ruby></strong>だ"
+  },
+  {
+    "id": "sci3-reproduction",
+    "i": 3,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "受精ってどういうことですか？",
+    "source": "受精ってどういうことですか？"
+  },
+  {
+    "id": "sci3-reproduction",
+    "i": 4,
+    "voice": "Sulafat",
+    "text": "じゅせいとは、しゆうの生殖細胞がけつごうし、それぞれのかくが合体して1個の細胞になることだよ。この新しい細胞をじゅせいらんというんだ",
+    "source": "<strong><span class=\"keyword\"><ruby>受精<rp>(</rp><rt>じゅせい</rt><rp>)</rp></ruby></span></strong>とは、<ruby>雌雄<rp>(</rp><rt>しゆう</rt><rp>)</rp></ruby>の生殖細胞が<ruby>結合<rp>(</rp><rt>けつごう</rt><rp>)</rp></ruby>し、それぞれの<ruby>核<rp>(</rp><rt>かく</rt><rp>)</rp></ruby>が合体して1個の細胞になることだよ。この新しい細胞を<strong><span class=\"keyword\"><ruby>受精卵<rp>(</rp><rt>じゅせいらん</rt><rp>)</rp></ruby></span></strong>というんだ"
+  },
+  {
+    "id": "sci3-reproduction",
+    "i": 5,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "受精卵からどうやって体ができていくんですか？",
+    "source": "受精卵からどうやって体ができていくんですか？"
+  },
+  {
+    "id": "sci3-reproduction",
+    "i": 6,
+    "voice": "Sulafat",
+    "text": "じゅせいらんがたいさいぼうぶんれつをくり返してこたいとしてのからだのつくりが完成していく過程をはっせいというよ。受精卵が細胞分裂を始めてから、からだができあがる前までのものをはいというんだ",
+    "source": "<ruby>受精卵<rp>(</rp><rt>じゅせいらん</rt><rp>)</rp></ruby>が<ruby>体細胞分裂<rp>(</rp><rt>たいさいぼうぶんれつ</rt><rp>)</rp></ruby>をくり返して<ruby>個体<rp>(</rp><rt>こたい</rt><rp>)</rp></ruby>としてのからだのつくりが完成していく過程を<strong><span class=\"keyword\"><ruby>発生<rp>(</rp><rt>はっせい</rt><rp>)</rp></ruby></span></strong>というよ。受精卵が細胞分裂を始めてから、からだができあがる前までのものを<strong><span class=\"keyword\"><ruby>胚<rp>(</rp><rt>はい</rt><rp>)</rp></ruby></span></strong>というんだ"
+  },
+  {
+    "id": "sci3-reproduction",
+    "i": 8,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "植物の有性生殖はどうなっているんですか？",
+    "source": "植物の有性生殖はどうなっているんですか？"
+  },
+  {
+    "id": "sci3-reproduction",
+    "i": 9,
+    "voice": "Sulafat",
+    "text": "ひししょくぶつでは、かふんからかふんかんがのびて、せいさいぼうがはいしゅのらんさいぼうと受精するよ。受精卵がはいになり、やがてしゅしになるんだ",
+    "source": "<ruby>被子植物<rp>(</rp><rt>ひししょくぶつ</rt><rp>)</rp></ruby>では、<strong><ruby>花粉<rp>(</rp><rt>かふん</rt><rp>)</rp></ruby></strong>から<strong><ruby>花粉管<rp>(</rp><rt>かふんかん</rt><rp>)</rp></ruby></strong>がのびて、<ruby>精細胞<rp>(</rp><rt>せいさいぼう</rt><rp>)</rp></ruby>が<ruby>胚珠<rp>(</rp><rt>はいしゅ</rt><rp>)</rp></ruby>の<ruby>卵細胞<rp>(</rp><rt>らんさいぼう</rt><rp>)</rp></ruby>と受精するよ。受精卵が<ruby>胚<rp>(</rp><rt>はい</rt><rp>)</rp></ruby>になり、やがて<ruby>種子<rp>(</rp><rt>しゅし</rt><rp>)</rp></ruby>になるんだ"
+  },
+  {
+    "id": "sci3-reproduction",
+    "i": 14,
+    "voice": "Erinome",
+    "text": "せいしょくさいぼうがつくられるときには、せんしょくたいの数が半分になる特別なさいぼうぶんれつが行われます。",
+    "source": "<ruby>生殖細胞<rp>(</rp><rt>せいしょくさいぼう</rt><rp>)</rp></ruby>がつくられるときには、<ruby>染色体<rp>(</rp><rt>せんしょくたい</rt><rp>)</rp></ruby>の数が半分になる特別な<ruby>細胞分裂<rp>(</rp><rt>さいぼうぶんれつ</rt><rp>)</rp></ruby>が行われます。"
+  },
+  {
+    "id": "sci3-reproduction",
+    "i": 15,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "どうしてせんしょくたいを半分にする必要があるんですか？",
+    "source": "どうして<ruby>染色体<rp>(</rp><rt>せんしょくたい</rt><rp>)</rp></ruby>を半分にする必要があるんですか？"
+  },
+  {
+    "id": "sci3-reproduction",
+    "i": 16,
+    "voice": "Sulafat",
+    "text": "もしせいしょくさいぼうの染色体数がそのままだったら、受精のたびに染色体が倍になってしまうよね？だからげんすうぶんれつであらかじめ半分にしておくんだ",
+    "source": "もし<ruby>生殖細胞<rp>(</rp><rt>せいしょくさいぼう</rt><rp>)</rp></ruby>の染色体数がそのままだったら、受精のたびに染色体が<strong>倍</strong>になってしまうよね？だから<strong><span class=\"keyword\"><span data-tooltip=\"生殖細胞がつくられるとき、染色体数が半分になる特別な細胞分裂\"><ruby>減数分裂<rp>(</rp><rt>げんすうぶんれつ</rt><rp>)</rp></ruby></span></span></strong>であらかじめ半分にしておくんだ"
+  },
+  {
+    "id": "sci3-reproduction",
+    "i": 17,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "なるほど！受精で半分＋半分＝もとの数になるんですね！",
+    "source": "なるほど！受精で半分＋半分＝もとの数になるんですね！"
+  },
+  {
+    "id": "sci3-reproduction",
+    "i": 18,
+    "voice": "Sulafat",
+    "text": "そのとおり！有性生殖では、子には両方の親から半分ずつせんしょくたいを受けつぐんだ。だから子には多様な形質が現れるんだよ",
+    "source": "そのとおり！有性生殖では、子には<strong>両方の親から半分ずつ</strong><ruby>染色体<rp>(</rp><rt>せんしょくたい</rt><rp>)</rp></ruby>を受けつぐんだ。だから子には<strong>多様な形質</strong>が現れるんだよ"
+  },
+  {
+    "id": "sci3-reproduction",
+    "i": 20,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "無性生殖の場合はどうなりますか？",
+    "source": "無性生殖の場合はどうなりますか？"
+  },
+  {
+    "id": "sci3-reproduction",
+    "i": 21,
+    "voice": "Sulafat",
+    "text": "無性生殖はたいさいぼうぶんれつで子ができるから、子の染色体は親と全く同じになるよ。だからクローンなんだ",
+    "source": "無性生殖は<ruby>体細胞分裂<rp>(</rp><rt>たいさいぼうぶんれつ</rt><rp>)</rp></ruby>で子ができるから、子の染色体は親と<strong>全く同じ</strong>になるよ。だからクローンなんだ"
+  },
+  {
+    "id": "sci3-reproduction",
+    "i": 22,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "農業ではどちらを使い分けるんですか？",
+    "source": "農業ではどちらを使い分けるんですか？"
+  },
+  {
+    "id": "sci3-reproduction",
+    "i": 23,
+    "voice": "Sulafat",
+    "text": "いい質問だね！同じ品質のものを作りたいときは無性生殖を使うよ。いちごのランナーでふやすのがいい例だね。新しい品種をつくりたいときは有性生殖（受精）でふやすんだ",
+    "source": "いい質問だね！<strong>同じ品質</strong>のものを作りたいときは<strong>無性生殖</strong>を使うよ。いちごのランナーでふやすのがいい例だね。<strong>新しい品種</strong>をつくりたいときは<strong>有性生殖</strong>（受精）でふやすんだ"
+  },
+  {
+    "id": "sci3-heredity-rules",
+    "i": 1,
+    "voice": "Erinome",
+    "text": "親のけいしつが子や孫に伝わることをいでんといいます。生物の形や性質のことを形質といいます。この遺伝にはどんなきそくせいがあるのでしょうか？",
+    "source": "親の<ruby>形質<rp>(</rp><rt>けいしつ</rt><rp>)</rp></ruby>が子や孫に伝わることを<strong><span class=\"keyword\"><span data-tooltip=\"親の形質が子や孫に伝わること\"><ruby>遺伝<rp>(</rp><rt>いでん</rt><rp>)</rp></ruby></span></span></strong>といいます。生物の形や性質のことを<strong><span class=\"keyword\"><span data-tooltip=\"生物の形や性質のこと\">形質</span></span></strong>といいます。この遺伝にはどんな<ruby>規則性<rp>(</rp><rt>きそくせい</rt><rp>)</rp></ruby>があるのでしょうか？"
+  },
+  {
+    "id": "sci3-heredity-rules",
+    "i": 2,
+    "voice": "Sulafat",
+    "text": "まず大事な用語から覚えよう。形質を決めるものをいでんしというんだ。遺伝子は細胞のせんしょくたいの中にあるよ。",
+    "source": "まず大事な用語から覚えよう。形質を決めるものを<strong><span class=\"keyword\"><span data-tooltip=\"生物の形質を決めるもの。染色体の中に存在する\"><ruby>遺伝子<rp>(</rp><rt>いでんし</rt><rp>)</rp></ruby></span></span></strong>というんだ。遺伝子は細胞の<ruby>染色体<rp>(</rp><rt>せんしょくたい</rt><rp>)</rp></ruby>の中にあるよ。"
+  },
+  {
+    "id": "sci3-heredity-rules",
+    "i": 3,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "遺伝子が親から子に伝わるから、子供は親に似るんですね！",
+    "source": "遺伝子が親から子に伝わるから、子供は親に似るんですね！"
+  },
+  {
+    "id": "sci3-heredity-rules",
+    "i": 4,
+    "voice": "Sulafat",
+    "text": "その通り！そして、親・子・孫と何世代重ねても形質が全て親と同じものをじゅんけいというよ。例えば「丸い種子」ばかりできるエンドウは丸形の純系なんだ。",
+    "source": "その通り！そして、親・子・孫と何世代重ねても形質が全て親と同じものを<strong><span class=\"keyword\"><span data-tooltip=\"何世代重ねても形質が全て親と同じもの\"><ruby>純系<rp>(</rp><rt>じゅんけい</rt><rp>)</rp></ruby></span></span></strong>というよ。例えば「丸い種子」ばかりできるエンドウは丸形の純系なんだ。"
+  },
+  {
+    "id": "sci3-heredity-rules",
+    "i": 5,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "エンドウの種子には「丸形」と「しわ形」がありますよね。この2つの関係は何か特別なんですか？",
+    "source": "エンドウの種子には「丸形」と「しわ形」がありますよね。この2つの関係は何か特別なんですか？"
+  },
+  {
+    "id": "sci3-heredity-rules",
+    "i": 6,
+    "voice": "Sulafat",
+    "text": "いい質問！どちらか一方の形質しか現れない2つの形質の関係をたいりつけいしつというんだ。丸形としわ形の中間は現れない。必ずどちらかになるんだよ。",
+    "source": "いい質問！どちらか一方の形質しか現れない2つの形質の関係を<strong><span class=\"keyword\"><span data-tooltip=\"どちらか一方しか現れない2つの形質の関係\"><ruby>対立形質<rp>(</rp><rt>たいりつけいしつ</rt><rp>)</rp></ruby></span></span></strong>というんだ。丸形としわ形の中間は現れない。必ずどちらかになるんだよ。"
+  },
+  {
+    "id": "sci3-heredity-rules",
+    "i": 9,
+    "voice": "Sulafat",
+    "text": "さて、ここからがメンデルの大発見だ！オーストリアのしゅうどうしメンデルは、エンドウの種子を使ってこうはい（かけ合わせ）実験をしたんだ。丸い種子の純系（AA）としわの種子の純系（aa）を掛け合わせたら、子の代はどうなったと思う？",
+    "source": "さて、ここからがメンデルの大発見だ！オーストリアの<ruby>修道士<rp>(</rp><rt>しゅうどうし</rt><rp>)</rp></ruby><strong>メンデル</strong>は、エンドウの種子を使って<ruby>交配<rp>(</rp><rt>こうはい</rt><rp>)</rp></ruby>（かけ合わせ）実験をしたんだ。丸い種子の純系（AA）としわの種子の純系（aa）を掛け合わせたら、子の代はどうなったと思う？"
+  },
+  {
+    "id": "sci3-heredity-rules",
+    "i": 10,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "半分が丸で半分がしわ...とかですか？",
+    "source": "半分が丸で半分がしわ...とかですか？"
+  },
+  {
+    "id": "sci3-heredity-rules",
+    "i": 11,
+    "voice": "Sulafat",
+    "text": "実は、子の代は全部「丸」だったんだ！子の代で現れる方の形質をけんせいけいしつ（ゆうせいけいしつ）、現れない方をせんせいけいしつ（れっせいけいしつ）というよ。",
+    "source": "実は、子の代は<strong>全部「丸」</strong>だったんだ！子の代で現れる方の形質を<strong><span class=\"keyword\"><span data-tooltip=\"対になる遺伝子が異なるとき、子の代で現れる形質\"><ruby>顕性形質<rp>(</rp><rt>けんせいけいしつ</rt><rp>)</rp></ruby></span></span></strong>（<ruby>優性形質<rp>(</rp><rt>ゆうせいけいしつ</rt><rp>)</rp></ruby>）、現れない方を<strong><span class=\"keyword\"><span data-tooltip=\"対になる遺伝子が異なるとき、子の代で隠れる形質\"><ruby>潜性形質<rp>(</rp><rt>せんせいけいしつ</rt><rp>)</rp></ruby></span></span></strong>（<ruby>劣性形質<rp>(</rp><rt>れっせいけいしつ</rt><rp>)</rp></ruby>）というよ。"
+  },
+  {
+    "id": "sci3-heredity-rules",
+    "i": 12,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "全部丸！？ しわの形質は消えてしまったんですか？",
+    "source": "全部丸！？ しわの形質は消えてしまったんですか？"
+  },
+  {
+    "id": "sci3-heredity-rules",
+    "i": 13,
+    "voice": "Sulafat",
+    "text": "消えたように見えるけど、実は隠れているだけなんだ！子の代をじかじゅふん（花粉をその花のめしべにつけること）させると、孫の代で丸形もしわ形も両方現れるよ！",
+    "source": "消えたように見えるけど、実は隠れているだけなんだ！子の代を<strong><span class=\"keyword\"><span data-tooltip=\"花粉をその花のめしべにつけること\"><ruby>自家受粉<rp>(</rp><rt>じかじゅふん</rt><rp>)</rp></ruby></span></span></strong>（花粉をその花のめしべにつけること）させると、<strong>孫の代</strong>で丸形もしわ形も<strong>両方</strong>現れるよ！"
+  },
+  {
+    "id": "sci3-heredity-rules",
+    "i": 16,
+    "voice": "Sulafat",
+    "text": "遺伝子の表し方を覚えよう。顕性形質の遺伝子は大文字（A）、潜性形質の遺伝子は小文字（a）で書くよ。親AA × aaの子は全てAa。子Aa × Aaの孫はAA：Aa：aa＝1：2：1。形質の比は丸：しわ＝3：1になるんだ！",
+    "source": "遺伝子の表し方を覚えよう。顕性形質の遺伝子は<strong>大文字（A）</strong>、潜性形質の遺伝子は<strong>小文字（a）</strong>で書くよ。親AA × aaの子は全てAa。子Aa × Aaの孫はAA：Aa：aa＝<strong>1：2：1</strong>。形質の比は丸：しわ＝<strong>3：1</strong>になるんだ！"
+  },
+  {
+    "id": "sci3-heredity-rules",
+    "i": 17,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "なるほど！AAとAaは丸形で、aaだけがしわ形だから、3：1になるんですね！",
+    "source": "なるほど！AAとAaは丸形で、aaだけがしわ形だから、3：1になるんですね！"
+  },
+  {
+    "id": "sci3-heredity-rules",
+    "i": 18,
+    "voice": "Sulafat",
+    "text": "その通り！メンデルの実際の実験結果も見てみよう。種子の形は丸5474：しわ1850（約2.96：1）、さやの色は緑428：黄152（約2.82：1）、茎の長さは長い787：短い277（約2.84：1）。どれも約3：1に近いね！",
+    "source": "その通り！メンデルの実際の実験結果も見てみよう。種子の形は丸5474：しわ1850（約<strong>2.96：1</strong>）、さやの色は緑428：黄152（約<strong>2.82：1</strong>）、茎の長さは長い787：短い277（約<strong>2.84：1</strong>）。どれも約3：1に近いね！"
+  },
+  {
+    "id": "sci3-heredity-rules",
+    "i": 19,
+    "voice": "Sulafat",
+    "text": "このように、対になっている遺伝子がげんすうぶんれつによって分かれて、それぞれ別のせいしょくさいぼうに入ることをぶんりのほうそくというんだ。",
+    "source": "このように、対になっている遺伝子が<ruby>減数分裂<rp>(</rp><rt>げんすうぶんれつ</rt><rp>)</rp></ruby>によって分かれて、それぞれ別の<ruby>生殖細胞<rp>(</rp><rt>せいしょくさいぼう</rt><rp>)</rp></ruby>に入ることを<strong><span class=\"keyword\"><span data-tooltip=\"対になった遺伝子が減数分裂で分かれ、別々の生殖細胞に入ること\"><ruby>分離<rp>(</rp><rt>ぶんり</rt><rp>)</rp></ruby>の<ruby>法則<rp>(</rp><rt>ほうそく</rt><rp>)</rp></ruby></span></span></strong>というんだ。"
+  },
+  {
+    "id": "sci3-heredity-rules",
+    "i": 20,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "「そうどうせんしょくたい」って言葉も聞いたことがあります。それは何ですか？",
+    "source": "「<ruby>相同染色体<rp>(</rp><rt>そうどうせんしょくたい</rt><rp>)</rp></ruby>」って言葉も聞いたことがあります。それは何ですか？"
+  },
+  {
+    "id": "sci3-heredity-rules",
+    "i": 21,
+    "voice": "Sulafat",
+    "text": "そうどうせんしょくたいは、形や大きさが同じで2本（1対）の染色体のことだよ。減数分裂のとき、この相同染色体が分かれて、対になっている遺伝子もそれぞれ別の生殖細胞に入るんだ。",
+    "source": "<strong><span class=\"keyword\"><span data-tooltip=\"形や大きさが同じ、2本1対の染色体\"><ruby>相同染色体<rp>(</rp><rt>そうどうせんしょくたい</rt><rp>)</rp></ruby></span></span></strong>は、形や大きさが同じで2本（1対）の染色体のことだよ。減数分裂のとき、この相同染色体が分かれて、対になっている遺伝子もそれぞれ別の生殖細胞に入るんだ。"
+  },
+  {
+    "id": "sci3-dna-technology",
+    "i": 1,
+    "voice": "Erinome",
+    "text": "けいしつを決める情報をもついでんし。では、遺伝子の正体は何なのでしょうか？その本体と、現代の研究成果について見ていきましょう。",
+    "source": "<ruby>形質<rp>(</rp><rt>けいしつ</rt><rp>)</rp></ruby>を決める情報をもつ<ruby>遺伝子<rp>(</rp><rt>いでんし</rt><rp>)</rp></ruby>。では、遺伝子の正体は何なのでしょうか？その本体と、現代の研究成果について見ていきましょう。"
+  },
+  {
+    "id": "sci3-dna-technology",
+    "i": 2,
+    "voice": "Sulafat",
+    "text": "遺伝子の本体はDNA（かくさん）という物質だよ。DNAは細胞のかくの中にあるせんしょくたいにふくまれているんだ。",
+    "source": "遺伝子の本体は<strong><span class=\"keyword\"><span data-tooltip=\"デオキシリボ核酸。二重らせん構造で遺伝情報をもつ物質\">DNA</span></span></strong>（<ruby>デオキシリボ<ruby>核酸<rp>(</rp><rt>かくさん</rt><rp>)</rp></ruby><rp></rp><rt></rt><rp></rp></ruby>）という物質だよ。DNAは細胞の<ruby>核<rp>(</rp><rt>かく</rt><rp>)</rp></ruby>の中にある<strong><ruby>染色体<rp>(</rp><rt>せんしょくたい</rt><rp>)</rp></ruby></strong>に<ruby>含<rp>(</rp><rt>ふく</rt><rp>)</rp></ruby>まれているんだ。"
+  },
+  {
+    "id": "sci3-dna-technology",
+    "i": 3,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "DNAって、あのにじゅうらせんの形をした物質ですよね？",
+    "source": "DNAって、あの<ruby>二重<rp>(</rp><rt>にじゅう</rt><rp>)</rp></ruby>らせんの形をした物質ですよね？"
+  },
+  {
+    "id": "sci3-dna-technology",
+    "i": 4,
+    "voice": "Sulafat",
+    "text": "その通り！DNAは二重らせん構造をしているよ。大切なのは核 → 染色体 → DNAの関係をおさえることだね。DNAのはいれつに遺伝情報が書き込まれているんだ。",
+    "source": "その通り！DNAは<strong>二重らせん構造</strong>をしているよ。大切なのは<strong>核 → 染色体 → DNA</strong>の関係をおさえることだね。DNAの<ruby>配列<rp>(</rp><rt>はいれつ</rt><rp>)</rp></ruby>に遺伝情報が書き込まれているんだ。"
+  },
+  {
+    "id": "sci3-dna-technology",
+    "i": 6,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "遺伝子って一度決まったらずっと変わらないんですか？",
+    "source": "遺伝子って一度決まったらずっと変わらないんですか？"
+  },
+  {
+    "id": "sci3-dna-technology",
+    "i": 7,
+    "voice": "Sulafat",
+    "text": "実は、遺伝子は不変ではないんだ。ほうしゃせんやしがいせんなどの影響でDNAが変化することがあるよ。これをとつぜんへんいというんだ。",
+    "source": "実は、遺伝子は<strong>不変ではない</strong>んだ。<ruby>放射線<rp>(</rp><rt>ほうしゃせん</rt><rp>)</rp></ruby>や<ruby>紫外線<rp>(</rp><rt>しがいせん</rt><rp>)</rp></ruby>などの影響でDNAが変化することがあるよ。これを<ruby>突然変異<rp>(</rp><rt>とつぜんへんい</rt><rp>)</rp></ruby>というんだ。"
+  },
+  {
+    "id": "sci3-dna-technology",
+    "i": 11,
+    "voice": "Erinome",
+    "text": "現代では遺伝子に関する研究が大きく進み、さまざまな技術が生まれています。農業や医療でどのように活用されているのか見ていきましょう。",
+    "source": "現代では遺伝子に関する研究が大きく進み、さまざまな技術が生まれています。農業や医療でどのように活用されているのか見ていきましょう。"
+  },
+  {
+    "id": "sci3-dna-technology",
+    "i": 12,
+    "voice": "Sulafat",
+    "text": "現代では、異なる個体の遺伝子を他の個体にどうにゅうするいでんしくみかえ技術があるんだ。",
+    "source": "現代では、異なる個体の遺伝子を他の個体に<ruby>導入<rp>(</rp><rt>どうにゅう</rt><rp>)</rp></ruby>する<strong><span class=\"keyword\"><span data-tooltip=\"異なる個体の遺伝子を他の個体に導入する技術\"><ruby>遺伝子組換<rp>(</rp><rt>いでんしくみか</rt><rp>)</rp></ruby>え</span></span></strong>技術があるんだ。"
+  },
+  {
+    "id": "sci3-dna-technology",
+    "i": 13,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "どんなことに使われているんですか？",
+    "source": "どんなことに使われているんですか？"
+  },
+  {
+    "id": "sci3-dna-technology",
+    "i": 14,
+    "voice": "Sulafat",
+    "text": "農業では、がいちゅうに強い作物や、日持ちの良いトマト、なんと青色のバラやカーネーションまで作られているよ！自然界には青いバラは存在しなかったけど、遺伝子組換え技術で実現したんだ。",
+    "source": "農業では、<ruby>害虫<rp>(</rp><rt>がいちゅう</rt><rp>)</rp></ruby>に強い作物や、日持ちの良いトマト、なんと<strong>青色のバラやカーネーション</strong>まで作られているよ！自然界には青いバラは存在しなかったけど、遺伝子組換え技術で実現したんだ。"
+  },
+  {
+    "id": "sci3-dna-technology",
+    "i": 15,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "青いバラ！すごいですね！医療にも使われているんですか？",
+    "source": "青いバラ！すごいですね！医療にも使われているんですか？"
+  },
+  {
+    "id": "sci3-dna-technology",
+    "i": 16,
+    "voice": "Sulafat",
+    "text": "うん！例えばインスリンというとうにょうびょうの治療薬。ヒトのインスリン遺伝子をさいきんに組み込んで、大量生産できるようになったんだよ。",
+    "source": "うん！例えば<strong>インスリン</strong>という<ruby>糖尿病<rp>(</rp><rt>とうにょうびょう</rt><rp>)</rp></ruby>の治療薬。ヒトのインスリン遺伝子を<ruby>細菌<rp>(</rp><rt>さいきん</rt><rp>)</rp></ruby>に組み込んで、<strong>大量生産</strong>できるようになったんだよ。"
+  },
+  {
+    "id": "sci3-dna-technology",
+    "i": 18,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "「クローン」という言葉も聞いたことがあります。遺伝子と関係があるんですか？",
+    "source": "「クローン」という言葉も聞いたことがあります。遺伝子と関係があるんですか？"
+  },
+  {
+    "id": "sci3-dna-technology",
+    "i": 19,
+    "voice": "Sulafat",
+    "text": "クローンは、起源が同じで同一の遺伝子をもつ個体の集団のことだよ。遺伝子工学の一分野で、同じ遺伝情報をもつ個体を作り出す技術なんだ。",
+    "source": "<strong><span class=\"keyword\"><span data-tooltip=\"起源が同じで、同一の遺伝子をもつ個体の集団\">クローン</span></span></strong>は、起源が同じで<strong>同一の遺伝子</strong>をもつ個体の集団のことだよ。遺伝子工学の一分野で、同じ遺伝情報をもつ個体を作り出す技術なんだ。"
+  },
+  {
+    "id": "sci3-dna-technology",
+    "i": 20,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "便利な技術ですけど、何か問題はないんですか？",
+    "source": "便利な技術ですけど、何か問題はないんですか？"
+  },
+  {
+    "id": "sci3-dna-technology",
+    "i": 21,
+    "voice": "Sulafat",
+    "text": "いいぎもんだね。遺伝子組換え食品の安全性や、クローン技術のりんり面でのかだいなど、世界中でぎろんされているよ。科学技術と社会のあり方について考えることも大切なんだ。",
+    "source": "いい<ruby>疑問<rp>(</rp><rt>ぎもん</rt><rp>)</rp></ruby>だね。遺伝子組換え食品の安全性や、クローン技術の<ruby>倫理<rp>(</rp><rt>りんり</rt><rp>)</rp></ruby>面での<ruby>課題<rp>(</rp><rt>かだい</rt><rp>)</rp></ruby>など、世界中で<ruby>議論<rp>(</rp><rt>ぎろん</rt><rp>)</rp></ruby>されているよ。科学技術と社会のあり方について考えることも大切なんだ。"
+  },
+  {
+    "id": "sci3-vertebrate-evolution",
+    "i": 1,
+    "voice": "Erinome",
+    "text": "地球には多種多様な生物がいます。約40おく年前にたんじょうした生命は、どのようにしんかして現在の姿になったのでしょうか？",
+    "source": "地球には多種多様な生物がいます。約40<ruby>億<rp>(</rp><rt>おく</rt><rp>)</rp></ruby>年前に<ruby>誕生<rp>(</rp><rt>たんじょう</rt><rp>)</rp></ruby>した生命は、どのように<ruby>進化<rp>(</rp><rt>しんか</rt><rp>)</rp></ruby>して現在の姿になったのでしょうか？"
+  },
+  {
+    "id": "sci3-vertebrate-evolution",
+    "i": 2,
+    "voice": "Sulafat",
+    "text": "約40おく年前に地球上にせいめいがたんじょうして以来、さまざまな生物が現れてきたんだ。せきついどうぶつの中で一番古いかせきは、こせいだい初期の約5おく年前のぎょるいの化石なんだよ",
+    "source": "約40<ruby>億<rp>(</rp><rt>おく</rt><rp>)</rp></ruby>年前に地球上に<ruby>生命<rp>(</rp><rt>せいめい</rt><rp>)</rp></ruby>が<ruby>誕生<rp>(</rp><rt>たんじょう</rt><rp>)</rp></ruby>して以来、さまざまな生物が現れてきたんだ。<strong><span class=\"keyword\"><ruby>脊椎動物<rp>(</rp><rt>せきついどうぶつ</rt><rp>)</rp></ruby></span></strong>の中で一番古い<ruby>化石<rp>(</rp><rt>かせき</rt><rp>)</rp></ruby>は、<ruby>古生代<rp>(</rp><rt>こせいだい</rt><rp>)</rp></ruby>初期の約5<ruby>億<rp>(</rp><rt>おく</rt><rp>)</rp></ruby>年前の<strong><ruby>魚類<rp>(</rp><rt>ぎょるい</rt><rp>)</rp></ruby></strong>の化石なんだよ"
+  },
+  {
+    "id": "sci3-vertebrate-evolution",
+    "i": 3,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "5おく年前！？ものすごく昔ですね！",
+    "source": "5<ruby>億<rp>(</rp><rt>おく</rt><rp>)</rp></ruby>年前！？ものすごく昔ですね！"
+  },
+  {
+    "id": "sci3-vertebrate-evolution",
+    "i": 4,
+    "voice": "Sulafat",
+    "text": "そうだね！そこからりょうせいるい（約3.6おく年前）、はちゅうるい（約3おく年前）、ほにゅうるい（約2おく年前）、ちょうるい（約1.5おく年前）の順に現れたんだ。生物のからだのとくちょうが、長い年月をかけて変化することをしんかというよ",
+    "source": "そうだね！そこから<strong><ruby>両生類<rp>(</rp><rt>りょうせいるい</rt><rp>)</rp></ruby></strong>（約3.6<ruby>億<rp>(</rp><rt>おく</rt><rp>)</rp></ruby>年前）、<strong><ruby>ハチュウ類<rp>(</rp><rt>はちゅうるい</rt><rp>)</rp></ruby></strong>（約3<ruby>億<rp>(</rp><rt>おく</rt><rp>)</rp></ruby>年前）、<strong><ruby>哺乳類<rp>(</rp><rt>ほにゅうるい</rt><rp>)</rp></ruby></strong>（約2<ruby>億<rp>(</rp><rt>おく</rt><rp>)</rp></ruby>年前）、<strong><ruby>鳥類<rp>(</rp><rt>ちょうるい</rt><rp>)</rp></ruby></strong>（約1.5<ruby>億<rp>(</rp><rt>おく</rt><rp>)</rp></ruby>年前）の順に現れたんだ。生物のからだの<ruby>特徴<rp>(</rp><rt>とくちょう</rt><rp>)</rp></ruby>が、長い年月をかけて変化することを<strong><span class=\"keyword\" data-tooltip=\"生物のからだの特徴が、長い年月をかけて変化すること\"><ruby>進化<rp>(</rp><rt>しんか</rt><rp>)</rp></ruby></span></strong>というよ"
+  },
+  {
+    "id": "sci3-vertebrate-evolution",
+    "i": 5,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "5つのグループにはどんなちがいがあるんですか？",
+    "source": "5つのグループにはどんな<ruby>違<rp>(</rp><rt>ちが</rt><rp>)</rp></ruby>いがあるんですか？"
+  },
+  {
+    "id": "sci3-vertebrate-evolution",
+    "i": 6,
+    "voice": "Sulafat",
+    "text": "いいしつもんだね！大きなポイントはこきゅうほう・たいおん・たいひょう・うまれ方の4つだよ。・魚類：えらこきゅう、へんおん動物、うろこ、水中にさんらん。・両生類：子はえら→せいたいははいとひふ、へんおん、しめった皮膚、水中に産卵。・ハチュウ類：肺呼吸、変温、かたいうろこ、陸上にからのあるたまご。・鳥類：肺呼吸、こうおん動物、うもう、陸上に殻のある卵。・哺乳類：肺呼吸、恒温、たいもう、たいせい",
+    "source": "いい<ruby>質問<rp>(</rp><rt>しつもん</rt><rp>)</rp></ruby>だね！大きなポイントは<ruby>呼吸法<rp>(</rp><rt>こきゅうほう</rt><rp>)</rp></ruby>・<ruby>体温<rp>(</rp><rt>たいおん</rt><rp>)</rp></ruby>・<ruby>体表<rp>(</rp><rt>たいひょう</rt><rp>)</rp></ruby>・<ruby>生<rp>(</rp><rt>う</rt><rp>)</rp></ruby>まれ方の4つだよ。<br/><br/>・<strong>魚類</strong>：えら<ruby>呼吸<rp>(</rp><rt>こきゅう</rt><rp>)</rp></ruby>、<span class=\"keyword\" data-tooltip=\"周囲の温度で体温が変わる動物\"><ruby>変温<rp>(</rp><rt>へんおん</rt><rp>)</rp></ruby>動物</span>、うろこ、水中に<ruby>産卵<rp>(</rp><rt>さんらん</rt><rp>)</rp></ruby><br/>・<strong>両生類</strong>：子はえら→<ruby>成体<rp>(</rp><rt>せいたい</rt><rp>)</rp></ruby>は<ruby>肺<rp>(</rp><rt>はい</rt><rp>)</rp></ruby>と<ruby>皮膚<rp>(</rp><rt>ひふ</rt><rp>)</rp></ruby>、<ruby>変温<rp>(</rp><rt>へんおん</rt><rp>)</rp></ruby>、<ruby>湿<rp>(</rp><rt>しめ</rt><rp>)</rp></ruby>った皮膚、水中に産卵<br/>・<strong>ハチュウ類</strong>：肺呼吸、変温、かたいうろこ、陸上に<ruby>殻<rp>(</rp><rt>から</rt><rp>)</rp></ruby>のある<ruby>卵<rp>(</rp><rt>たまご</rt><rp>)</rp></ruby><br/>・<strong>鳥類</strong>：肺呼吸、<span class=\"keyword\" data-tooltip=\"体温を一定に保てる動物\"><ruby>恒温<rp>(</rp><rt>こうおん</rt><rp>)</rp></ruby>動物</span>、<ruby>羽毛<rp>(</rp><rt>うもう</rt><rp>)</rp></ruby>、陸上に殻のある卵<br/>・<strong>哺乳類</strong>：肺呼吸、恒温、<ruby>体毛<rp>(</rp><rt>たいもう</rt><rp>)</rp></ruby>、<span class=\"keyword\" data-tooltip=\"母体内で子を育てて産む生まれ方\"><ruby>胎生<rp>(</rp><rt>たいせい</rt><rp>)</rp></ruby></span>"
+  },
+  {
+    "id": "sci3-vertebrate-evolution",
+    "i": 7,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "魚類とりょうせいるいってきょうつうてんが多そうですね",
+    "source": "魚類と<ruby>両生類<rp>(</rp><rt>りょうせいるい</rt><rp>)</rp></ruby>って<ruby>共通点<rp>(</rp><rt>きょうつうてん</rt><rp>)</rp></ruby>が多そうですね"
+  },
+  {
+    "id": "sci3-vertebrate-evolution",
+    "i": 8,
+    "voice": "Sulafat",
+    "text": "よく気づいたね！どちらもへんおん動物で水中にさんらんするからきょうつうてんが多いんだ。共通するとくちょうからグループ分けするのがぶんるいの基本だよ",
+    "source": "よく気づいたね！どちらも<ruby>変温<rp>(</rp><rt>へんおん</rt><rp>)</rp></ruby>動物で水中に<ruby>産卵<rp>(</rp><rt>さんらん</rt><rp>)</rp></ruby>するから<ruby>共通点<rp>(</rp><rt>きょうつうてん</rt><rp>)</rp></ruby>が多いんだ。共通する<ruby>特徴<rp>(</rp><rt>とくちょう</rt><rp>)</rp></ruby>からグループ分けするのが<ruby>分類<rp>(</rp><rt>ぶんるい</rt><rp>)</rp></ruby>の基本だよ"
+  },
+  {
+    "id": "sci3-vertebrate-evolution",
+    "i": 13,
+    "voice": "Erinome",
+    "text": "せきついどうぶつは水中からりくじょうへと生活の場を広げてきました。そのつながりを示すかせきが見つかっています。",
+    "source": "<ruby>脊椎動物<rp>(</rp><rt>せきついどうぶつ</rt><rp>)</rp></ruby>は水中から<ruby>陸上<rp>(</rp><rt>りくじょう</rt><rp>)</rp></ruby>へと生活の場を広げてきました。そのつながりを示す<ruby>化石<rp>(</rp><rt>かせき</rt><rp>)</rp></ruby>が見つかっています。"
+  },
+  {
+    "id": "sci3-vertebrate-evolution",
+    "i": 14,
+    "voice": "Sulafat",
+    "text": "約4おく年前〜約3おく6000万年前のちそうから、ぎょるいとりょうせいるいの両方のとくちょうをもつかせきが見つかっているんだ。ユーステノプテロンははいとえらの両方をもった魚類だよ",
+    "source": "約4<ruby>億<rp>(</rp><rt>おく</rt><rp>)</rp></ruby>年前〜約3<ruby>億<rp>(</rp><rt>おく</rt><rp>)</rp></ruby>6000万年前の<ruby>地層<rp>(</rp><rt>ちそう</rt><rp>)</rp></ruby>から、<ruby>魚類<rp>(</rp><rt>ぎょるい</rt><rp>)</rp></ruby>と<ruby>両生類<rp>(</rp><rt>りょうせいるい</rt><rp>)</rp></ruby>の両方の<ruby>特徴<rp>(</rp><rt>とくちょう</rt><rp>)</rp></ruby>をもつ<ruby>化石<rp>(</rp><rt>かせき</rt><rp>)</rp></ruby>が見つかっているんだ。<strong><span class=\"keyword\" data-tooltip=\"肺とえらの両方をもった魚類。魚類から両生類への進化の過程を示す\">ユーステノプテロン</span></strong>は<ruby>肺<rp>(</rp><rt>はい</rt><rp>)</rp></ruby>とえらの両方をもった魚類だよ"
+  },
+  {
+    "id": "sci3-vertebrate-evolution",
+    "i": 15,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "魚なのにはいがあるんですか！？",
+    "source": "魚なのに<ruby>肺<rp>(</rp><rt>はい</rt><rp>)</rp></ruby>があるんですか！？"
+  },
+  {
+    "id": "sci3-vertebrate-evolution",
+    "i": 16,
+    "voice": "Sulafat",
+    "text": "そうなんだ！そしてイクチオステガはさいしょにりくじょうで暮らしたりょうせいるいで、4本のあしをもっていたんだ。魚のひれが足に変わっていくとちゅうの姿が化石としてのこっているんだよ",
+    "source": "そうなんだ！そして<strong><span class=\"keyword\" data-tooltip=\"最初に陸上で暮らした両生類。4本の足をもつ化石生物\">イクチオステガ</span></strong>は<ruby>最初<rp>(</rp><rt>さいしょ</rt><rp>)</rp></ruby>に<ruby>陸上<rp>(</rp><rt>りくじょう</rt><rp>)</rp></ruby>で暮らした<ruby>両生類<rp>(</rp><rt>りょうせいるい</rt><rp>)</rp></ruby>で、4本の<ruby>足<rp>(</rp><rt>あし</rt><rp>)</rp></ruby>をもっていたんだ。魚のひれが足に変わっていく<ruby>途中<rp>(</rp><rt>とちゅう</rt><rp>)</rp></ruby>の姿が化石として<ruby>残<rp>(</rp><rt>のこ</rt><rp>)</rp></ruby>っているんだよ"
+  },
+  {
+    "id": "sci3-vertebrate-evolution",
+    "i": 17,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "りょうせいるいの次はどうやって進化したんですか？",
+    "source": "<ruby>両生類<rp>(</rp><rt>りょうせいるい</rt><rp>)</rp></ruby>の次はどうやって進化したんですか？"
+  },
+  {
+    "id": "sci3-vertebrate-evolution",
+    "i": 18,
+    "voice": "Sulafat",
+    "text": "りょうせいるいはひふがしめっていないとダメで、水中にさんらんする必要があったよね。はちゅうるいはたいひょうがかたいうろこでかんそうにつよくなり、からのあるたまごをりくじょうに産めるようになった。これで水辺からはなれて生活できるようになったんだ",
+    "source": "<ruby>両生類<rp>(</rp><rt>りょうせいるい</rt><rp>)</rp></ruby>は<ruby>皮膚<rp>(</rp><rt>ひふ</rt><rp>)</rp></ruby>が<ruby>湿<rp>(</rp><rt>しめ</rt><rp>)</rp></ruby>っていないとダメで、水中に<ruby>産卵<rp>(</rp><rt>さんらん</rt><rp>)</rp></ruby>する必要があったよね。<ruby>ハチュウ類<rp>(</rp><rt>はちゅうるい</rt><rp>)</rp></ruby>は<ruby>体表<rp>(</rp><rt>たいひょう</rt><rp>)</rp></ruby>がかたいうろこで<ruby>乾燥<rp>(</rp><rt>かんそう</rt><rp>)</rp></ruby>に<ruby>強<rp>(</rp><rt>つよ</rt><rp>)</rp></ruby>くなり、<ruby>殻<rp>(</rp><rt>から</rt><rp>)</rp></ruby>のある<ruby>卵<rp>(</rp><rt>たまご</rt><rp>)</rp></ruby>を<ruby>陸上<rp>(</rp><rt>りくじょう</rt><rp>)</rp></ruby>に産めるようになった。これで水辺から<ruby>離<rp>(</rp><rt>はな</rt><rp>)</rp></ruby>れて生活できるようになったんだ"
+  },
+  {
+    "id": "sci3-vertebrate-evolution",
+    "i": 19,
+    "voice": "Sulafat",
+    "text": "さらにハチュウ類からほにゅうるいが進化すると、こうおん動物としてたいおんを一定に保てるようになり、たいせいでいっしょうをりくじょうで過ごすようになったんだよ",
+    "source": "さらにハチュウ類から<strong><ruby>哺乳類<rp>(</rp><rt>ほにゅうるい</rt><rp>)</rp></ruby></strong>が進化すると、<ruby>恒温<rp>(</rp><rt>こうおん</rt><rp>)</rp></ruby>動物として<ruby>体温<rp>(</rp><rt>たいおん</rt><rp>)</rp></ruby>を一定に保てるようになり、<ruby>胎生<rp>(</rp><rt>たいせい</rt><rp>)</rp></ruby>で<ruby>一生<rp>(</rp><rt>いっしょう</rt><rp>)</rp></ruby>を<ruby>陸上<rp>(</rp><rt>りくじょう</rt><rp>)</rp></ruby>で過ごすようになったんだよ"
+  },
+  {
+    "id": "sci3-evolution-evidence",
+    "i": 1,
+    "voice": "Erinome",
+    "text": "ちょうるいはどこから進化したのでしょうか？約1.5おく年前のかせきがそのこたえを教えてくれます。",
+    "source": "<ruby>鳥類<rp>(</rp><rt>ちょうるい</rt><rp>)</rp></ruby>はどこから進化したのでしょうか？約1.5<ruby>億<rp>(</rp><rt>おく</rt><rp>)</rp></ruby>年前の<ruby>化石<rp>(</rp><rt>かせき</rt><rp>)</rp></ruby>がその<ruby>答<rp>(</rp><rt>こた</rt><rp>)</rp></ruby>えを教えてくれます。"
+  },
+  {
+    "id": "sci3-evolution-evidence",
+    "i": 2,
+    "voice": "Sulafat",
+    "text": "約1.5おく年前のちゅうせいだいのちそうからしそちょうのかせきが見つかっているんだ。これがとてもおもしろい生物でね…",
+    "source": "約1.5<ruby>億<rp>(</rp><rt>おく</rt><rp>)</rp></ruby>年前の<ruby>中生代<rp>(</rp><rt>ちゅうせいだい</rt><rp>)</rp></ruby>の<ruby>地層<rp>(</rp><rt>ちそう</rt><rp>)</rp></ruby>から<strong><span class=\"keyword\"><ruby>始祖鳥<rp>(</rp><rt>しそちょう</rt><rp>)</rp></ruby></span></strong>の<ruby>化石<rp>(</rp><rt>かせき</rt><rp>)</rp></ruby>が見つかっているんだ。これがとても<ruby>面白<rp>(</rp><rt>おもしろ</rt><rp>)</rp></ruby>い生物でね…"
+  },
+  {
+    "id": "sci3-evolution-evidence",
+    "i": 3,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "どうおもしろいんですか？",
+    "source": "どう<ruby>面白<rp>(</rp><rt>おもしろ</rt><rp>)</rp></ruby>いんですか？"
+  },
+  {
+    "id": "sci3-evolution-evidence",
+    "i": 4,
+    "voice": "Sulafat",
+    "text": "しそちょうにはちょうるいのとくちょうとはちゅうるいの特徴の両方があるんだ！🐦 鳥類の特徴：前あしがつばさになっている、うもうがある。🦎 ハチュウ類の特徴：つばさにつめがある、くちばしにはがある、びこつがある",
+    "source": "<ruby>始祖鳥<rp>(</rp><rt>しそちょう</rt><rp>)</rp></ruby>には<strong><ruby>鳥類<rp>(</rp><rt>ちょうるい</rt><rp>)</rp></ruby>の<ruby>特徴<rp>(</rp><rt>とくちょう</rt><rp>)</rp></ruby></strong>と<strong><ruby>ハチュウ類<rp>(</rp><rt>はちゅうるい</rt><rp>)</rp></ruby>の特徴</strong>の<strong>両方</strong>があるんだ！<br/><br/>🐦 <strong>鳥類の特徴</strong>：前あしがつばさになっている、<ruby>羽毛<rp>(</rp><rt>うもう</rt><rp>)</rp></ruby>がある<br/>🦎 <strong>ハチュウ類の特徴</strong>：つばさに<ruby>爪<rp>(</rp><rt>つめ</rt><rp>)</rp></ruby>がある、くちばしに<ruby>歯<rp>(</rp><rt>は</rt><rp>)</rp></ruby>がある、<ruby>尾骨<rp>(</rp><rt>びこつ</rt><rp>)</rp></ruby>がある"
+  },
+  {
+    "id": "sci3-evolution-evidence",
+    "i": 6,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "とりなのにはがあってつめもあるなんて！まるでトカゲみたいですね！",
+    "source": "<ruby>鳥<rp>(</rp><rt>とり</rt><rp>)</rp></ruby>なのに<ruby>歯<rp>(</rp><rt>は</rt><rp>)</rp></ruby>があって<ruby>爪<rp>(</rp><rt>つめ</rt><rp>)</rp></ruby>もあるなんて！まるでトカゲみたいですね！"
+  },
+  {
+    "id": "sci3-evolution-evidence",
+    "i": 7,
+    "voice": "Sulafat",
+    "text": "そう、だからしそちょうははちゅうるいからちょうるいへしんかするとちゅうにいたちゅうかんてきな生物だと考えられているんだよ。2つのグループのとくちょうをもつかせき生物は、しんかのつながりをしょうめいする重要なしょうこなんだ",
+    "source": "そう、だから<ruby>始祖鳥<rp>(</rp><rt>しそちょう</rt><rp>)</rp></ruby>は<ruby>ハチュウ類<rp>(</rp><rt>はちゅうるい</rt><rp>)</rp></ruby>から<ruby>鳥類<rp>(</rp><rt>ちょうるい</rt><rp>)</rp></ruby>へ<ruby>進化<rp>(</rp><rt>しんか</rt><rp>)</rp></ruby>する<ruby>途中<rp>(</rp><rt>とちゅう</rt><rp>)</rp></ruby>にいた<ruby>中間的<rp>(</rp><rt>ちゅうかんてき</rt><rp>)</rp></ruby>な生物だと考えられているんだよ。2つのグループの<ruby>特徴<rp>(</rp><rt>とくちょう</rt><rp>)</rp></ruby>をもつ<ruby>化石<rp>(</rp><rt>かせき</rt><rp>)</rp></ruby>生物は、<ruby>進化<rp>(</rp><rt>しんか</rt><rp>)</rp></ruby>のつながりを<ruby>証明<rp>(</rp><rt>しょうめい</rt><rp>)</rp></ruby>する重要な<ruby>証拠<rp>(</rp><rt>しょうこ</rt><rp>)</rp></ruby>なんだ"
+  },
+  {
+    "id": "sci3-evolution-evidence",
+    "i": 11,
+    "voice": "Erinome",
+    "text": "しんかのしょうこはかせきだけではありません。今生きている生物の体にも、しんかのしょうこが残っています。",
+    "source": "<ruby>進化<rp>(</rp><rt>しんか</rt><rp>)</rp></ruby>の<ruby>証拠<rp>(</rp><rt>しょうこ</rt><rp>)</rp></ruby>は<ruby>化石<rp>(</rp><rt>かせき</rt><rp>)</rp></ruby>だけではありません。今生きている生物の体にも、<ruby>進化<rp>(</rp><rt>しんか</rt><rp>)</rp></ruby>の<ruby>証拠<rp>(</rp><rt>しょうこ</rt><rp>)</rp></ruby>が残っています。"
+  },
+  {
+    "id": "sci3-evolution-evidence",
+    "i": 12,
+    "voice": "Sulafat",
+    "text": "実は今もちゅうかんてきなとくちょうをもつ生物がいるんだ。ハイギョはぎょるいだけどはいをもっているし、カモノハシはほにゅうるいなのにたまごを産むんだよ",
+    "source": "実は今も<ruby>中間的<rp>(</rp><rt>ちゅうかんてき</rt><rp>)</rp></ruby>な<ruby>特徴<rp>(</rp><rt>とくちょう</rt><rp>)</rp></ruby>をもつ生物がいるんだ。<strong><span class=\"keyword\" data-tooltip=\"魚類に分類されるが、えらだけでなく肺でも呼吸する生物\">ハイギョ</span></strong>は<ruby>魚類<rp>(</rp><rt>ぎょるい</rt><rp>)</rp></ruby>だけど<ruby>肺<rp>(</rp><rt>はい</rt><rp>)</rp></ruby>をもっているし、<strong><span class=\"keyword\" data-tooltip=\"哺乳類に分類されるが卵を産む動物\">カモノハシ</span></strong>は<ruby>哺乳類<rp>(</rp><rt>ほにゅうるい</rt><rp>)</rp></ruby>なのに<ruby>卵<rp>(</rp><rt>たまご</rt><rp>)</rp></ruby>を産むんだよ"
+  },
+  {
+    "id": "sci3-evolution-evidence",
+    "i": 13,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "ほにゅうるいなのにたまごを産むなんて！普通はたいせいですよね？",
+    "source": "<ruby>哺乳類<rp>(</rp><rt>ほにゅうるい</rt><rp>)</rp></ruby>なのに<ruby>卵<rp>(</rp><rt>たまご</rt><rp>)</rp></ruby>を産むなんて！普通は<ruby>胎生<rp>(</rp><rt>たいせい</rt><rp>)</rp></ruby>ですよね？"
+  },
+  {
+    "id": "sci3-evolution-evidence",
+    "i": 14,
+    "voice": "Sulafat",
+    "text": "そうだね。カモノハシはほにゅうるいとはちゅうるいのちゅうかんてきなとくちょうをもっている。こういうせいぶつは、進化がまっすぐ一直線ではなく複雑なことを教えてくれるんだ",
+    "source": "そうだね。カモノハシは<ruby>哺乳類<rp>(</rp><rt>ほにゅうるい</rt><rp>)</rp></ruby>と<ruby>ハチュウ類<rp>(</rp><rt>はちゅうるい</rt><rp>)</rp></ruby>の<ruby>中間的<rp>(</rp><rt>ちゅうかんてき</rt><rp>)</rp></ruby>な<ruby>特徴<rp>(</rp><rt>とくちょう</rt><rp>)</rp></ruby>をもっている。こういう<ruby>生物<rp>(</rp><rt>せいぶつ</rt><rp>)</rp></ruby>は、進化がまっすぐ一直線ではなく複雑なことを教えてくれるんだ"
+  },
+  {
+    "id": "sci3-evolution-evidence",
+    "i": 16,
+    "voice": "Sulafat",
+    "text": "さて、もう一つ大事な進化のしょうこがあるよ。クジラのひれ、ヒトのうで、コウモリのつばさを比べてみよう。形も使い方も全然ちがうよね？",
+    "source": "さて、もう一つ大事な進化の<ruby>証拠<rp>(</rp><rt>しょうこ</rt><rp>)</rp></ruby>があるよ。<strong>クジラのひれ</strong>、<strong>ヒトのうで</strong>、<strong>コウモリの<ruby>翼<rp>(</rp><rt>つばさ</rt><rp>)</rp></ruby></strong>を比べてみよう。形も使い方も全然ちがうよね？"
+  },
+  {
+    "id": "sci3-evolution-evidence",
+    "i": 17,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "クジラは泳ぐ、ヒトはつかむ、コウモリは飛ぶ…全然ちがいますね",
+    "source": "クジラは泳ぐ、ヒトはつかむ、コウモリは飛ぶ…全然ちがいますね"
+  },
+  {
+    "id": "sci3-evolution-evidence",
+    "i": 18,
+    "voice": "Sulafat",
+    "text": "ところが！こっかくを比べると、骨の並び方の基本的なつくりは同じパターンなんだ。こういうきかんをそうどうきかんというよ。共通のそせんから進化したしょうこなんだ！",
+    "source": "ところが！<ruby>骨格<rp>(</rp><rt>こっかく</rt><rp>)</rp></ruby>を比べると、骨の並び方の基本的なつくりは<strong>同じパターン</strong>なんだ。こういう<ruby>器官<rp>(</rp><rt>きかん</rt><rp>)</rp></ruby>を<strong><span class=\"keyword\" data-tooltip=\"現在の形やはたらきは異なるが、もとは同じものであったと考えられる器官。骨格の基本的なつくりが共通\"><ruby>相同器官<rp>(</rp><rt>そうどうきかん</rt><rp>)</rp></ruby></span></strong>というよ。共通の<ruby>祖先<rp>(</rp><rt>そせん</rt><rp>)</rp></ruby>から進化した<ruby>証拠<rp>(</rp><rt>しょうこ</rt><rp>)</rp></ruby>なんだ！"
+  },
+  {
+    "id": "sci3-evolution-evidence",
+    "i": 20,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "形はちがうけど「もと」は同じということですね！",
+    "source": "形はちがうけど「もと」は同じということですね！"
+  },
+  {
+    "id": "sci3-evolution-evidence",
+    "i": 21,
+    "voice": "Sulafat",
+    "text": "その通り。では最後に、なぜ同じそせんからこんなにたような生物が生まれたのか。それはいでんしに変化が生じ、変化したけいしつがその生物のかんきょうにてきおうして受け継がれた結果なんだよ",
+    "source": "その通り。では最後に、なぜ同じ<ruby>祖先<rp>(</rp><rt>そせん</rt><rp>)</rp></ruby>からこんなに<ruby>多様<rp>(</rp><rt>たよう</rt><rp>)</rp></ruby>な生物が生まれたのか。それは<strong><ruby>遺伝子<rp>(</rp><rt>いでんし</rt><rp>)</rp></ruby>に変化が生じ</strong>、変化した<ruby>形質<rp>(</rp><rt>けいしつ</rt><rp>)</rp></ruby>がその生物の<ruby>環境<rp>(</rp><rt>かんきょう</rt><rp>)</rp></ruby>に<ruby>適応<rp>(</rp><rt>てきおう</rt><rp>)</rp></ruby>して受け継がれた結果なんだよ"
+  },
+  {
+    "id": "sci3-evolution-evidence",
+    "i": 22,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "いでんしの変化がかんきょうに合って受けつがれる…だから形が変わっていくんですね！",
+    "source": "<ruby>遺伝子<rp>(</rp><rt>いでんし</rt><rp>)</rp></ruby>の変化が<ruby>環境<rp>(</rp><rt>かんきょう</rt><rp>)</rp></ruby>に合って受け<ruby>継<rp>(</rp><rt>つ</rt><rp>)</rp></ruby>がれる…だから形が変わっていくんですね！"
+  },
+  {
+    "id": "sci3-object-motion",
+    "i": 1,
+    "voice": "Erinome",
+    "text": "物体の運動を正確に調べるには、きろくタイマーを使います。東日本では1秒間に50回、西日本では60回だてんします。",
+    "source": "物体の運動を正確に調べるには、<strong><span class=\"keyword\"><span data-tooltip=\"一定の時間間隔で紙テープに打点し、物体の運動を記録する装置\"><ruby>記録<rp>(</rp><rt>きろく</rt><rp>)</rp></ruby>タイマー</span></span></strong>を使います。東日本では1秒間に<strong>50回</strong>、西日本では<strong>60回</strong><ruby>打点<rp>(</rp><rt>だてん</rt><rp>)</rp></ruby>します。"
+  },
+  {
+    "id": "sci3-object-motion",
+    "i": 2,
+    "voice": "Sulafat",
+    "text": "記録タイマーは電源のしゅうはすうを利用しているんだ。東日本は50Hz、西日本は60Hzだから打点の回数がちがうんだよ",
+    "source": "記録タイマーは電源の<ruby>周波数<rp>(</rp><rt>しゅうはすう</rt><rp>)</rp></ruby>を利用しているんだ。東日本は50Hz、西日本は60Hzだから打点の回数がちがうんだよ"
+  },
+  {
+    "id": "sci3-object-motion",
+    "i": 3,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "テープのだてんの間隔から何がわかるんですか？",
+    "source": "テープの<ruby>打点<rp>(</rp><rt>だてん</rt><rp>)</rp></ruby>の間隔から何がわかるんですか？"
+  },
+  {
+    "id": "sci3-object-motion",
+    "i": 4,
+    "voice": "Sulafat",
+    "text": "打点の間隔が広いほど速い、せまいほど遅いということがわかるよ。一定の時間ごとに点を打つから、移動距離の変化が見えるんだ",
+    "source": "打点の間隔が広いほど速い、せまいほど遅いということがわかるよ。一定の時間ごとに点を打つから、移動距離の変化が見えるんだ"
+  },
+  {
+    "id": "sci3-object-motion",
+    "i": 5,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "テストでよく出る「5打点分」ってどういう意味ですか？",
+    "source": "テストでよく出る「5打点分」ってどういう意味ですか？"
+  },
+  {
+    "id": "sci3-object-motion",
+    "i": 6,
+    "voice": "Sulafat",
+    "text": "50Hzの記録タイマーなら1打点の間隔は0.02秒。5打点分は 0.02秒 × 5 = 0.1秒になる。テープを5打点ごとに切って並べると、0.1秒ごとの速さの変化がわかるんだ",
+    "source": "50Hzの記録タイマーなら1打点の間隔は0.02秒。5打点分は 0.02秒 × 5 = <strong>0.1秒</strong>になる。テープを5打点ごとに切って並べると、0.1秒ごとの速さの変化がわかるんだ"
+  },
+  {
+    "id": "sci3-object-motion",
+    "i": 8,
+    "voice": "Erinome",
+    "text": "はやさには2しゅるいあります。ある区間全体の平均の速さと、ごくみじかい時間でのしゅんかんの速さです。",
+    "source": "<ruby>速<rp>(</rp><rt>はや</rt><rp>)</rp></ruby>さには2<ruby>種類<rp>(</rp><rt>しゅるい</rt><rp>)</rp></ruby>あります。ある区間全体の<strong><span class=\"keyword\">平均の速さ</span></strong>と、ごく<ruby>短<rp>(</rp><rt>みじか</rt><rp>)</rp></ruby>い時間での<strong><span class=\"keyword\"><ruby>瞬間<rp>(</rp><rt>しゅんかん</rt><rp>)</rp></ruby>の速さ</span></strong>です。"
+  },
+  {
+    "id": "sci3-object-motion",
+    "i": 9,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "速さの単位って m/s と km/h がありますよね。どう変換するんですか？",
+    "source": "速さの単位って m/s と km/h がありますよね。どう変換するんですか？"
+  },
+  {
+    "id": "sci3-object-motion",
+    "i": 10,
+    "voice": "Sulafat",
+    "text": "km/h から m/s にするには ÷ 3.6 するよ。たとえば 36km/h = 36 ÷ 3.6 = 10m/s だ。逆に m/s → km/h は × 3.6 だよ",
+    "source": "km/h から m/s にするには <strong>÷ 3.6</strong> するよ。たとえば 36km/h = 36 ÷ 3.6 = <strong>10m/s</strong> だ。逆に m/s → km/h は × 3.6 だよ"
+  },
+  {
+    "id": "sci3-object-motion",
+    "i": 14,
+    "voice": "Erinome",
+    "text": "速さも向きもずっと変わらない運動をとうそくちょくせんうんどうといいます。記録テープのだてん間隔はすべて等しくなります。",
+    "source": "速さも向きもずっと変わらない運動を<strong><span class=\"keyword\"><ruby>等速直線運動<rp>(</rp><rt>とうそくちょくせんうんどう</rt><rp>)</rp></ruby></span></strong>といいます。記録テープの<ruby>打点<rp>(</rp><rt>だてん</rt><rp>)</rp></ruby>間隔はすべて等しくなります。"
+  },
+  {
+    "id": "sci3-object-motion",
+    "i": 15,
+    "voice": "Sulafat",
+    "text": "等速直線運動では、同じ時間に同じ距離を移動するよ。だからテープを5打点ごとに切って並べると、全部同じ長さになるんだ",
+    "source": "等速直線運動では、同じ時間に同じ距離を移動するよ。だからテープを5打点ごとに切って並べると、全部<strong>同じ長さ</strong>になるんだ"
+  },
+  {
+    "id": "sci3-object-motion",
+    "i": 16,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "グラフにするとどうなりますか？",
+    "source": "グラフにするとどうなりますか？"
+  },
+  {
+    "id": "sci3-object-motion",
+    "i": 17,
+    "voice": "Sulafat",
+    "text": "いどうきょりと時間のグラフは原点を通る直線になるよ。移動距離が時間にひれいするからね",
+    "source": "<ruby>移動距離<rp>(</rp><rt>いどうきょり</rt><rp>)</rp></ruby>と時間のグラフは<strong>原点を通る直線</strong>になるよ。移動距離が時間に<ruby>比例<rp>(</rp><rt>ひれい</rt><rp>)</rp></ruby>するからね"
+  },
+  {
+    "id": "sci3-object-motion",
+    "i": 18,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "速さと時間のグラフだとどうなるんですか？",
+    "source": "速さと時間のグラフだとどうなるんですか？"
+  },
+  {
+    "id": "sci3-object-motion",
+    "i": 19,
+    "voice": "Sulafat",
+    "text": "速さがずっと一定だから、速さ-時間グラフは水平な直線になる！そしてこのグラフの面積がいどうきょりを表すんだよ",
+    "source": "速さがずっと一定だから、速さ-時間グラフは<strong>水平な直線</strong>になる！そしてこのグラフの<strong>面積</strong>が<ruby>移動距離<rp>(</rp><rt>いどうきょり</rt><rp>)</rp></ruby>を表すんだよ"
+  },
+  {
+    "id": "sci3-object-motion",
+    "i": 20,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "グラフの面積が移動距離になるんですか！",
+    "source": "グラフの面積が移動距離になるんですか！"
+  },
+  {
+    "id": "sci3-object-motion",
+    "i": 21,
+    "voice": "Sulafat",
+    "text": "ところで、等速直線運動をしている物体にはたらく力はどうなっているか知ってる？ 実は力のごうりょくが0なんだ。力がつり合っているか、力がはたらいていない状態なんだよ",
+    "source": "ところで、等速直線運動をしている物体にはたらく力はどうなっているか知ってる？ 実は力の<strong><ruby>合力<rp>(</rp><rt>ごうりょく</rt><rp>)</rp></ruby>が0</strong>なんだ。力がつり合っているか、力がはたらいていない状態なんだよ"
+  },
+  {
+    "id": "sci3-object-motion",
+    "i": 26,
+    "voice": "Erinome",
+    "text": "しゃめんを下る物体はだんだん速くなり、斜面を上る物体はだんだんおそくなります。速さの変化と力の関係を見てみましょう。",
+    "source": "<ruby>斜面<rp>(</rp><rt>しゃめん</rt><rp>)</rp></ruby>を下る物体は<strong>だんだん速く</strong>なり、斜面を上る物体は<strong>だんだんおそく</strong>なります。速さの変化と力の関係を見てみましょう。"
+  },
+  {
+    "id": "sci3-object-motion",
+    "i": 27,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "斜面を下るとだんだん速くなるのはなぜですか？",
+    "source": "斜面を下るとだんだん速くなるのはなぜですか？"
+  },
+  {
+    "id": "sci3-object-motion",
+    "i": 28,
+    "voice": "Sulafat",
+    "text": "じゅうりょくのしゃめん方向の成分が物体を引っぱり続けるからだよ。運動の向きに力がはたらくと、物体はどんどん速くなるんだ",
+    "source": "<strong><ruby>重力<rp>(</rp><rt>じゅうりょく</rt><rp>)</rp></ruby></strong>の<ruby>斜面<rp>(</rp><rt>しゃめん</rt><rp>)</rp></ruby>方向の成分が物体を引っぱり続けるからだよ。運動の向きに力がはたらくと、物体はどんどん速くなるんだ"
+  },
+  {
+    "id": "sci3-object-motion",
+    "i": 29,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "斜面の角度を変えるとどうなりますか？",
+    "source": "斜面の角度を変えるとどうなりますか？"
+  },
+  {
+    "id": "sci3-object-motion",
+    "i": 30,
+    "voice": "Sulafat",
+    "text": "斜面の角度が大きいほど、重力の斜面方向の成分が大きくなるから、速さの増え方も大きくなるよ。そして角度を90°にすると...？",
+    "source": "斜面の角度が<strong>大きいほど</strong>、重力の斜面方向の成分が大きくなるから、<strong>速さの増え方も大きく</strong>なるよ。そして角度を90°にすると...？"
+  },
+  {
+    "id": "sci3-object-motion",
+    "i": 31,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "90°だと真下に落ちるから...じゆうらっかですね！",
+    "source": "90°だと真下に落ちるから...<strong><ruby>自由落下<rp>(</rp><rt>じゆうらっか</rt><rp>)</rp></ruby></strong>ですね！"
+  },
+  {
+    "id": "sci3-object-motion",
+    "i": 32,
+    "voice": "Sulafat",
+    "text": "その通り！自由落下では重力だけがはたらいて、速さが一定のわりあいで増えていく。速さ-時間グラフは右上がりの直線になるんだ",
+    "source": "その通り！自由落下では重力だけがはたらいて、速さが一定の<ruby>割合<rp>(</rp><rt>わりあい</rt><rp>)</rp></ruby>で増えていく。速さ-時間グラフは<strong>右上がりの直線</strong>になるんだ"
+  },
+  {
+    "id": "sci3-object-motion",
+    "i": 35,
+    "voice": "Erinome",
+    "text": "逆に、運動と反対向きに力がはたらくと物体はだんだんおそくなります。まさつりょくは運動と逆向きにはたらき、物体をげんそくさせます。",
+    "source": "逆に、運動と反対向きに力がはたらくと物体は<strong>だんだんおそく</strong>なります。<strong><span class=\"keyword\"><ruby>摩擦力<rp>(</rp><rt>まさつりょく</rt><rp>)</rp></ruby></span></strong>は運動と逆向きにはたらき、物体を<ruby>減速<rp>(</rp><rt>げんそく</rt><rp>)</rp></ruby>させます。"
+  },
+  {
+    "id": "sci3-object-motion",
+    "i": 36,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "もしまさつりょくがまったくなかったらどうなりますか？",
+    "source": "もし<ruby>摩擦力<rp>(</rp><rt>まさつりょく</rt><rp>)</rp></ruby>がまったくなかったらどうなりますか？"
+  },
+  {
+    "id": "sci3-object-motion",
+    "i": 37,
+    "voice": "Sulafat",
+    "text": "水平面上で摩擦がなければ、物体はとうそくちょくせんうんどうを続けるよ。力がはたらかなければ速さも向きも変わらないんだ",
+    "source": "水平面上で摩擦がなければ、物体は<strong><ruby>等速直線運動<rp>(</rp><rt>とうそくちょくせんうんどう</rt><rp>)</rp></ruby></strong>を続けるよ。力がはたらかなければ速さも向きも変わらないんだ"
+  },
+  {
+    "id": "sci3-object-motion",
+    "i": 38,
+    "voice": "Sulafat",
+    "text": "ちなみに、運動のようすをストロボスコープ（一定の時間間隔で発光するそうち）で写真に撮ると、等速直線運動ならぞうの間隔がすべて等しく、加速する運動なら間隔がだんだん広くなるよ",
+    "source": "ちなみに、運動のようすを<strong><span class=\"keyword\">ストロボスコープ</span></strong>（一定の時間間隔で発光する<ruby>装置<rp>(</rp><rt>そうち</rt><rp>)</rp></ruby>）で写真に撮ると、等速直線運動なら<ruby>像<rp>(</rp><rt>ぞう</rt><rp>)</rp></ruby>の間隔がすべて等しく、加速する運動なら間隔がだんだん広くなるよ"
+  },
+  {
+    "id": "sci3-force-action",
+    "i": 1,
+    "voice": "Erinome",
+    "text": "2つの力を1つにまとめることを力のごうせいといい、そのまとめた力をごうりょくといいます。",
+    "source": "2つの力を1つにまとめることを<strong><span class=\"keyword\"><span data-tooltip=\"2つの力を1つの力に置き換えること\">力の<ruby>合成<rp>(</rp><rt>ごうせい</rt><rp>)</rp></ruby></span></span></strong>といい、そのまとめた力を<strong><span class=\"keyword\"><ruby>合力<rp>(</rp><rt>ごうりょく</rt><rp>)</rp></ruby></span></strong>といいます。"
+  },
+  {
+    "id": "sci3-force-action",
+    "i": 2,
+    "voice": "Sulafat",
+    "text": "同じ向きの2力なら合力はわ、逆向きならさになるね。角度がある場合はへいこうしへんけいのほうそくを使うんだ",
+    "source": "同じ向きの2力なら合力は<ruby>和<rp>(</rp><rt>わ</rt><rp>)</rp></ruby>、逆向きなら<ruby>差<rp>(</rp><rt>さ</rt><rp>)</rp></ruby>になるね。角度がある場合は<strong><ruby>平行四辺形<rp>(</rp><rt>へいこうしへんけい</rt><rp>)</rp></ruby>の<ruby>法則<rp>(</rp><rt>ほうそく</rt><rp>)</rp></ruby></strong>を使うんだ"
+  },
+  {
+    "id": "sci3-force-action",
+    "i": 3,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "一直線上の場合は簡単そう！右に3N、右に5Nなら合力は右に8Nですよね？",
+    "source": "一直線上の場合は簡単そう！右に3N、右に5Nなら合力は右に8Nですよね？"
+  },
+  {
+    "id": "sci3-force-action",
+    "i": 4,
+    "voice": "Sulafat",
+    "text": "その通り！じゃあ右に3N、左に5Nだったら？",
+    "source": "その通り！じゃあ右に3N、左に5Nだったら？"
+  },
+  {
+    "id": "sci3-force-action",
+    "i": 5,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "えーと…逆向きだから差で、5−3＝2N。大きい方の向きだから左に2Nですか？",
+    "source": "えーと…逆向きだから差で、5−3＝2N。大きい方の向きだから左に2Nですか？"
+  },
+  {
+    "id": "sci3-force-action",
+    "i": 6,
+    "voice": "Sulafat",
+    "text": "完ぺき！角度がある場合はへいこうしへんけいの法則を使うよ。2つの力を2辺とする平行四辺形を作って、そのたいかくせんが合力になるんだ",
+    "source": "完ぺき！角度がある場合は<strong><ruby>平行四辺形<rp>(</rp><rt>へいこうしへんけい</rt><rp>)</rp></ruby>の法則</strong>を使うよ。2つの力を2辺とする平行四辺形を作って、その<ruby>対角線<rp>(</rp><rt>たいかくせん</rt><rp>)</rp></ruby>が合力になるんだ"
+  },
+  {
+    "id": "sci3-force-action",
+    "i": 8,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "逆に1つの力を2つに分けることもできるんですか？",
+    "source": "逆に1つの力を2つに分けることもできるんですか？"
+  },
+  {
+    "id": "sci3-force-action",
+    "i": 9,
+    "voice": "Sulafat",
+    "text": "それが力のぶんかいだよ。分けた力をぶんりょくという。しゃめん上の物体にはたらく重力を「斜面にへいこうな方向」と「斜面にすいちょくな方向」に分解するのが大事！",
+    "source": "それが<strong>力の<ruby>分解<rp>(</rp><rt>ぶんかい</rt><rp>)</rp></ruby></strong>だよ。分けた力を<strong><span class=\"keyword\"><ruby>分力<rp>(</rp><rt>ぶんりょく</rt><rp>)</rp></ruby></span></strong>という。<ruby>斜面<rp>(</rp><rt>しゃめん</rt><rp>)</rp></ruby>上の物体にはたらく重力を「斜面に<ruby>平行<rp>(</rp><rt>へいこう</rt><rp>)</rp></ruby>な方向」と「斜面に<ruby>垂直<rp>(</rp><rt>すいちょく</rt><rp>)</rp></ruby>な方向」に分解するのが大事！"
+  },
+  {
+    "id": "sci3-force-action",
+    "i": 11,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "斜面が急だと物が速く滑り落ちるのは、斜面に平行な分力が大きくなるからなんですね！",
+    "source": "斜面が急だと物が速く滑り落ちるのは、斜面に平行な分力が大きくなるからなんですね！"
+  },
+  {
+    "id": "sci3-force-action",
+    "i": 16,
+    "voice": "Sulafat",
+    "text": "次にかんせいのほうそくを学ぼう。物体に力がはたらかない（合力が0）とき、物体はどうなると思う？",
+    "source": "次に<strong><span class=\"keyword\"><ruby>慣性<rp>(</rp><rt>かんせい</rt><rp>)</rp></ruby>の<ruby>法則<rp>(</rp><rt>ほうそく</rt><rp>)</rp></ruby></span></strong>を学ぼう。物体に力がはたらかない（合力が0）とき、物体はどうなると思う？"
+  },
+  {
+    "id": "sci3-force-action",
+    "i": 17,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "うーん、止まったまま？でも動いているときは？",
+    "source": "うーん、止まったまま？でも動いているときは？"
+  },
+  {
+    "id": "sci3-force-action",
+    "i": 18,
+    "voice": "Sulafat",
+    "text": "静止している物体は静止し続け、運動している物体はとうそくちょくせんうんどうを続けるんだ！これを慣性の法則（運動の第1法則）というよ",
+    "source": "静止している物体は静止し続け、運動している物体は<ruby>等速直線運動<rp>(</rp><rt>とうそくちょくせんうんどう</rt><rp>)</rp></ruby>を続けるんだ！これを<strong>慣性の法則</strong>（運動の第1法則）というよ"
+  },
+  {
+    "id": "sci3-force-action",
+    "i": 19,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "身近な例ってありますか？",
+    "source": "身近な例ってありますか？"
+  },
+  {
+    "id": "sci3-force-action",
+    "i": 20,
+    "voice": "Sulafat",
+    "text": "電車が急ブレーキをかけたとき体が前に倒れるよね？これは慣性で体が前に進み続けようとするからだよ。急に発車すると後ろに倒れるのも同じ原理！",
+    "source": "電車が急ブレーキをかけたとき体が<strong>前</strong>に倒れるよね？これは<strong><span class=\"keyword\">慣性</span></strong>で体が前に進み続けようとするからだよ。急に発車すると<strong>後ろ</strong>に倒れるのも同じ原理！"
+  },
+  {
+    "id": "sci3-force-action",
+    "i": 21,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "だるま落としも慣性なんですか？たたいた段だけ飛び出して上のだるまは落ちないですよね！",
+    "source": "だるま落としも慣性なんですか？たたいた段だけ飛び出して上のだるまは落ちないですよね！"
+  },
+  {
+    "id": "sci3-force-action",
+    "i": 22,
+    "voice": "Sulafat",
+    "text": "そうだよ！上のだるまは慣性でせいしし続けようとするから、その場にとどまるんだ。テーブルクロス引きも同じ原理だね",
+    "source": "そうだよ！上のだるまは慣性で<ruby>静止<rp>(</rp><rt>せいし</rt><rp>)</rp></ruby>し続けようとするから、その場にとどまるんだ。テーブルクロス引きも同じ原理だね"
+  },
+  {
+    "id": "sci3-force-action",
+    "i": 23,
+    "voice": "Erinome",
+    "text": "物体がもとのうんどうじょうたいを続けようとする性質をかんせいといいます。",
+    "source": "物体がもとの<ruby>運動状態<rp>(</rp><rt>うんどうじょうたい</rt><rp>)</rp></ruby>を続けようとする性質を<strong><span class=\"keyword\"><ruby>慣性<rp>(</rp><rt>かんせい</rt><rp>)</rp></ruby></span></strong>といいます。"
+  },
+  {
+    "id": "sci3-force-action",
+    "i": 28,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "さよう・はんさようの法則ってなんですか？",
+    "source": "<ruby>作用<rp>(</rp><rt>さよう</rt><rp>)</rp></ruby>・<ruby>反作用<rp>(</rp><rt>はんさよう</rt><rp>)</rp></ruby>の法則ってなんですか？"
+  },
+  {
+    "id": "sci3-force-action",
+    "i": 29,
+    "voice": "Sulafat",
+    "text": "かべを押すと手が押し返されるよね？AがBに力を加えると、BからAに同じ大きさ・逆向きの力がはたらく。これが作用・反作用の法則（運動の第3法則）だよ",
+    "source": "<ruby>壁<rp>(</rp><rt>かべ</rt><rp>)</rp></ruby>を押すと手が押し返されるよね？AがBに力を加えると、BからAに<strong>同じ大きさ・逆向き</strong>の力がはたらく。これが<strong><span class=\"keyword\">作用・反作用の法則</span></strong>（運動の第3法則）だよ"
+  },
+  {
+    "id": "sci3-force-action",
+    "i": 30,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "つり合いとどうちがうんですか？",
+    "source": "つり合いとどうちがうんですか？"
+  },
+  {
+    "id": "sci3-force-action",
+    "i": 31,
+    "voice": "Sulafat",
+    "text": "いい質問だね！つり合いは同じ物体にはたらく2力だけど、作用・反作用は別々の物体にはたらく2力なんだ。これはテストでよく出るポイントだよ！",
+    "source": "いい質問だね！<strong>つり合い</strong>は<strong>同じ物体</strong>にはたらく2力だけど、<strong>作用・反作用</strong>は<strong>別々の物体</strong>にはたらく2力なんだ。これはテストでよく出るポイントだよ！"
+  },
+  {
+    "id": "sci3-force-action",
+    "i": 33,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "なるほど！ロケットが飛ぶのも作用・反作用ですか？ガスを下にふんしゃすると、ロケットが上に押し返されるんですね！",
+    "source": "なるほど！ロケットが飛ぶのも作用・反作用ですか？ガスを下に<ruby>噴射<rp>(</rp><rt>ふんしゃ</rt><rp>)</rp></ruby>すると、ロケットが上に押し返されるんですね！"
+  },
+  {
+    "id": "sci3-energy-work",
+    "i": 1,
+    "voice": "Erinome",
+    "text": "エネルギーとは、他の物体にしごとをするのうりょくのことです。エネルギーにはさまざまな種類があり、でんきエネルギー、かがくエネルギー、光エネルギー、ねつエネルギー、音エネルギー、だんせいエネルギーなどがあります。",
+    "source": "<span class=\"keyword\">エネルギー</span>とは、他の物体に<ruby>仕事<rp>(</rp><rt>しごと</rt><rp>)</rp></ruby>をする<ruby>能力<rp>(</rp><rt>のうりょく</rt><rp>)</rp></ruby>のことです。エネルギーにはさまざまな種類があり、<strong><span class=\"keyword\"><ruby>電気<rp>(</rp><rt>でんき</rt><rp>)</rp></ruby>エネルギー</span></strong>、<strong><span class=\"keyword\"><ruby>化学<rp>(</rp><rt>かがく</rt><rp>)</rp></ruby>エネルギー</span></strong>、<strong><span class=\"keyword\">光エネルギー</span></strong>、<strong><span class=\"keyword\"><ruby>熱<rp>(</rp><rt>ねつ</rt><rp>)</rp></ruby>エネルギー</span></strong>、<strong><span class=\"keyword\">音エネルギー</span></strong>、<strong><span class=\"keyword\"><ruby>弾性<rp>(</rp><rt>だんせい</rt><rp>)</rp></ruby>エネルギー</span></strong>などがあります。"
+  },
+  {
+    "id": "sci3-energy-work",
+    "i": 2,
+    "voice": "Sulafat",
+    "text": "まず「エネルギー」って何だと思う？理科では「他の物体に仕事をする能力」のことをエネルギーというんだよ",
+    "source": "まず「エネルギー」って何だと思う？理科では<strong>「他の物体に仕事をする能力」</strong>のことをエネルギーというんだよ"
+  },
+  {
+    "id": "sci3-energy-work",
+    "i": 3,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "仕事をする能力...？電気とか熱とかもエネルギーなんですか？",
+    "source": "仕事をする能力...？電気とか熱とかもエネルギーなんですか？"
+  },
+  {
+    "id": "sci3-energy-work",
+    "i": 4,
+    "voice": "Sulafat",
+    "text": "そう！電気・化学・光・熱・音・だんせい...いろいろな種類があるよ。たとえばねんりょうや食べ物がもつエネルギーはかがくエネルギー、バネがちぢんだときのエネルギーは弾性エネルギーだね",
+    "source": "そう！<strong>電気・化学・光・熱・音・<ruby>弾性<rp>(</rp><rt>だんせい</rt><rp>)</rp></ruby></strong>...いろいろな種類があるよ。たとえば<ruby>燃料<rp>(</rp><rt>ねんりょう</rt><rp>)</rp></ruby>や食べ物がもつエネルギーは<strong><ruby>化学<rp>(</rp><rt>かがく</rt><rp>)</rp></ruby>エネルギー</strong>、バネが<ruby>縮<rp>(</rp><rt>ちぢ</rt><rp>)</rp></ruby>んだときのエネルギーは<strong>弾性エネルギー</strong>だね"
+  },
+  {
+    "id": "sci3-energy-work",
+    "i": 5,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "そんなにたくさんあるんですね！じゃあ動いている物体もエネルギーをもっているんですか？",
+    "source": "そんなにたくさんあるんですね！じゃあ動いている物体もエネルギーをもっているんですか？"
+  },
+  {
+    "id": "sci3-energy-work",
+    "i": 6,
+    "voice": "Sulafat",
+    "text": "いい質問！うんどうしている物体がもつエネルギーを運動エネルギーというんだ。速さが大きいほど、そして質量が大きいほど、運動エネルギーは大きくなるよ",
+    "source": "いい質問！<ruby>運動<rp>(</rp><rt>うんどう</rt><rp>)</rp></ruby>している物体がもつエネルギーを<strong>運動エネルギー</strong>というんだ。<strong>速さが大きいほど</strong>、そして<strong>質量が大きいほど</strong>、運動エネルギーは大きくなるよ"
+  },
+  {
+    "id": "sci3-energy-work",
+    "i": 7,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "なるほど！トラックと自転車が同じ速さなら、重いトラックの方が運動エネルギーが大きいんですね",
+    "source": "なるほど！トラックと自転車が同じ速さなら、重いトラックの方が運動エネルギーが大きいんですね"
+  },
+  {
+    "id": "sci3-energy-work",
+    "i": 8,
+    "voice": "Sulafat",
+    "text": "その通り！もう一つ大事なのがいちエネルギー。高い場所にある物体がもつエネルギーだよ。高さが高いほど、質量が大きいほど大きくなるんだ",
+    "source": "その通り！もう一つ大事なのが<strong><ruby>位置<rp>(</rp><rt>いち</rt><rp>)</rp></ruby>エネルギー</strong>。高い場所にある物体がもつエネルギーだよ。<strong>高さが高いほど</strong>、<strong>質量が大きいほど</strong>大きくなるんだ"
+  },
+  {
+    "id": "sci3-energy-work",
+    "i": 9,
+    "voice": "Erinome",
+    "text": "うんどうエネルギーといちエネルギーの和をりきがくてきエネルギーといいます。まさつやくうきていこうがなければ、力学的エネルギーは一定にほぞんされます（力学的エネルギーの保存）。",
+    "source": "<ruby>運動<rp>(</rp><rt>うんどう</rt><rp>)</rp></ruby>エネルギーと<ruby>位置<rp>(</rp><rt>いち</rt><rp>)</rp></ruby>エネルギーの和を<strong><span class=\"keyword\"><span data-tooltip=\"運動エネルギーと位置エネルギーの合計。摩擦がなければ一定に保存される\"><ruby>力学的<rp>(</rp><rt>りきがくてき</rt><rp>)</rp></ruby>エネルギー</span></span></strong>といいます。<ruby>摩擦<rp>(</rp><rt>まさつ</rt><rp>)</rp></ruby>や<ruby>空気抵抗<rp>(</rp><rt>くうきていこう</rt><rp>)</rp></ruby>がなければ、力学的エネルギーは<strong>一定に<ruby>保存<rp>(</rp><rt>ほぞん</rt><rp>)</rp></ruby></strong>されます（<span class=\"keyword\">力学的エネルギーの保存</span>）。"
+  },
+  {
+    "id": "sci3-energy-work",
+    "i": 10,
+    "voice": "Sulafat",
+    "text": "ふり子を思い浮かべてごらん。一番高い所では止まっていて、一番低い所で一番速くなるよね？",
+    "source": "<ruby>振<rp>(</rp><rt>ふ</rt><rp>)</rp></ruby>り子を思い浮かべてごらん。一番高い所では止まっていて、一番低い所で一番速くなるよね？"
+  },
+  {
+    "id": "sci3-energy-work",
+    "i": 11,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "はい！高い所ではいちエネルギーが大きくて、低い所ではうんどうエネルギーが大きいんですね！",
+    "source": "はい！高い所では<ruby>位置<rp>(</rp><rt>いち</rt><rp>)</rp></ruby>エネルギーが大きくて、低い所では<ruby>運動<rp>(</rp><rt>うんどう</rt><rp>)</rp></ruby>エネルギーが大きいんですね！"
+  },
+  {
+    "id": "sci3-energy-work",
+    "i": 12,
+    "voice": "Sulafat",
+    "text": "その通り！ジェットコースターも同じ原理だよ。でも実際にはまさつがあるから、力学的エネルギーは少しずつ減少するんだ。その分は熱や音のエネルギーに変わっているんだよ",
+    "source": "その通り！ジェットコースターも同じ原理だよ。でも実際には<ruby>摩擦<rp>(</rp><rt>まさつ</rt><rp>)</rp></ruby>があるから、力学的エネルギーは少しずつ<strong>減少</strong>するんだ。その分は<strong>熱</strong>や<strong>音</strong>のエネルギーに変わっているんだよ"
+  },
+  {
+    "id": "sci3-water-pressure",
+    "i": 1,
+    "voice": "Erinome",
+    "text": "水中ではすいあつがあらゆる方向からはたらきます。水圧の単位はパスカル（Pa）です。",
+    "source": "水中では<strong><span class=\"keyword\"><ruby>水圧<rp>(</rp><rt>すいあつ</rt><rp>)</rp></ruby></span></strong>があらゆる方向からはたらきます。水圧の単位は<strong><span class=\"keyword\">パスカル（Pa）</span></strong>です。"
+  },
+  {
+    "id": "sci3-water-pressure",
+    "i": 2,
+    "voice": "Sulafat",
+    "text": "ゴムまくを張った容器を水中に沈める実験をしてみよう。深く沈めるほど、ゴム膜のへこみはどうなると思う？",
+    "source": "ゴム<ruby>膜<rp>(</rp><rt>まく</rt><rp>)</rp></ruby>を張った容器を水中に沈める実験をしてみよう。深く沈めるほど、ゴム膜のへこみはどうなると思う？"
+  },
+  {
+    "id": "sci3-water-pressure",
+    "i": 3,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "深いほど水圧が大きいから…へこみも大きくなりますか？",
+    "source": "深いほど水圧が大きいから…へこみも大きくなりますか？"
+  },
+  {
+    "id": "sci3-water-pressure",
+    "i": 4,
+    "voice": "Sulafat",
+    "text": "正解！じゃあ同じ深さで、ゴム膜を上向き・横向き・下向きに変えたらどうなる？",
+    "source": "正解！じゃあ同じ深さで、ゴム膜を上向き・横向き・下向きに変えたらどうなる？"
+  },
+  {
+    "id": "sci3-water-pressure",
+    "i": 5,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "え、下向きが一番大きい…わけじゃなくて、全部同じですか？水圧はあらゆる方向からはたらくから！",
+    "source": "え、下向きが一番大きい…わけじゃなくて、全部同じですか？水圧はあらゆる方向からはたらくから！"
+  },
+  {
+    "id": "sci3-water-pressure",
+    "i": 6,
+    "voice": "Sulafat",
+    "text": "すばらしい！水圧は深いほど大きく、あらゆる方向から等しくはたらくんだ。深くなるほど上にある水のじゅうりょくが大きくなるからだよ",
+    "source": "すばらしい！水圧は<strong>深いほど大きく</strong>、<strong>あらゆる方向から</strong>等しくはたらくんだ。深くなるほど上にある水の<ruby>重力<rp>(</rp><rt>じゅうりょく</rt><rp>)</rp></ruby>が大きくなるからだよ"
+  },
+  {
+    "id": "sci3-water-pressure",
+    "i": 7,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "水圧とふりょくはどう関係しているんですか？",
+    "source": "水圧と<ruby>浮力<rp>(</rp><rt>ふりょく</rt><rp>)</rp></ruby>はどう関係しているんですか？"
+  },
+  {
+    "id": "sci3-water-pressure",
+    "i": 8,
+    "voice": "Sulafat",
+    "text": "水中の直方体を考えよう。水平な下面と上面は面積が同じで、深い下面の方が水圧が大きい。下面を押し上げる力と上面を押し下げる力の差がふりょくなんだ！",
+    "source": "水中の直方体を考えよう。水平な下面と上面は面積が同じで、深い下面の方が水圧が大きい。下面を押し上げる力と上面を押し下げる力の<strong>差</strong>が<strong><span class=\"keyword\"><ruby>浮力<rp>(</rp><rt>ふりょく</rt><rp>)</rp></ruby></span></strong>なんだ！"
+  },
+  {
+    "id": "sci3-water-pressure",
+    "i": 10,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "左右の水圧はどうなるんですか？",
+    "source": "左右の水圧はどうなるんですか？"
+  },
+  {
+    "id": "sci3-water-pressure",
+    "i": 11,
+    "voice": "Sulafat",
+    "text": "左右の面では、同じ深さで水が押す力がつり合うよ。上下の力の差は、水圧の差（Pa）に面積（m²）をかけた値（N）だよ",
+    "source": "左右の面では、同じ深さで水が押す力がつり合うよ。上下の力の差は、水圧の差（Pa）に面積（m²）をかけた値（N）だよ"
+  },
+  {
+    "id": "sci3-water-pressure",
+    "i": 12,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "浮力の大きさはどうやって計算するんですか？",
+    "source": "浮力の大きさはどうやって計算するんですか？"
+  },
+  {
+    "id": "sci3-water-pressure",
+    "i": 13,
+    "voice": "Sulafat",
+    "text": "ばねばかりを使う実験では、浮力 = 空気中の値 − 水中の値 で求められるよ。例えば空気中で3Nの物体が、水中で2.2Nを示したら、浮力は0.8Nだ",
+    "source": "ばねばかりを使う実験では、<strong>浮力 = 空気中の値 − 水中の値</strong> で求められるよ。例えば空気中で3Nの物体が、水中で2.2Nを示したら、浮力は0.8Nだ"
+  },
+  {
+    "id": "sci3-water-pressure",
+    "i": 14,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "浮力は深く沈めるほど大きくなるんですか？",
+    "source": "浮力は深く沈めるほど大きくなるんですか？"
+  },
+  {
+    "id": "sci3-water-pressure",
+    "i": 15,
+    "voice": "Sulafat",
+    "text": "いい質問！完全に水中に沈んでいれば、深さは関係ないんだ。浮力の大きさは水中にある物体の体積で決まるよ。しつりょうにも関係しない！",
+    "source": "いい質問！完全に水中に沈んでいれば、<strong>深さは関係ない</strong>んだ。浮力の大きさは<strong>水中にある物体の体積</strong>で決まるよ。<ruby>質量<rp>(</rp><rt>しつりょう</rt><rp>)</rp></ruby>にも関係しない！"
+  },
+  {
+    "id": "sci3-water-pressure",
+    "i": 16,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "じゃあ同じ体積なら、鉄でも木でも浮力は同じなんですね！",
+    "source": "じゃあ同じ体積なら、鉄でも木でも浮力は同じなんですね！"
+  },
+  {
+    "id": "sci3-water-pressure",
+    "i": 17,
+    "voice": "Sulafat",
+    "text": "その通り！そして水面にういている物体は、浮力 = 重力 でつり合っているんだ。浮力が重力より大きければ浮き上がるし、小さければしずむよ",
+    "source": "その通り！そして水面に<ruby>浮<rp>(</rp><rt>う</rt><rp>)</rp></ruby>いている物体は、<strong>浮力 = 重力</strong> でつり合っているんだ。浮力が重力より大きければ浮き上がるし、小さければ<ruby>沈<rp>(</rp><rt>しず</rt><rp>)</rp></ruby>むよ"
+  },
+  {
+    "id": "sci3-work-conversion",
+    "i": 1,
+    "voice": "Erinome",
+    "text": "理科でいうしごととは、力を加えて物体をその力の向きに動かすことです。仕事の大きさは仕事[J] = 力の大きさ[N] × 力の向きに動いたきょり[m]で求めます。単位はJ（ジュール）です。",
+    "source": "理科でいう<span class=\"keyword\"><ruby>仕事<rp>(</rp><rt>しごと</rt><rp>)</rp></ruby></span>とは、<strong>力を加えて物体をその力の向きに動かすこと</strong>です。仕事の大きさは<strong><span class=\"keyword\">仕事[J] = 力の大きさ[N] × 力の向きに動いた<ruby>距離<rp>(</rp><rt>きょり</rt><rp>)</rp></ruby>[m]</span></strong>で求めます。単位は<strong>J（ジュール）</strong>です。"
+  },
+  {
+    "id": "sci3-work-conversion",
+    "i": 2,
+    "voice": "Sulafat",
+    "text": "理科でいう「仕事」は日常の意味とちがうよ。力を加えて物体をその力の向きに動かすことが仕事なんだ。公式は 仕事[J] = 力[N] × 距離[m] だよ",
+    "source": "理科でいう「仕事」は日常の意味とちがうよ。<strong>力を加えて物体をその力の向きに動かすこと</strong>が仕事なんだ。公式は <strong>仕事[J] = 力[N] × 距離[m]</strong> だよ"
+  },
+  {
+    "id": "sci3-work-conversion",
+    "i": 3,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "力を加えても動かなかったら仕事は0ですか？",
+    "source": "力を加えても動かなかったら仕事は0ですか？"
+  },
+  {
+    "id": "sci3-work-conversion",
+    "i": 4,
+    "voice": "Sulafat",
+    "text": "いい質問！仕事が0になる場合は3つあるよ。(1)力を加えていないとき、(2)力を加えても動かないとき、(3)力の向きといどうの向きがすいちょくのときだ",
+    "source": "いい質問！仕事が<strong>0になる場合</strong>は3つあるよ。(1)<strong>力を加えていない</strong>とき、(2)<strong>力を加えても動かない</strong>とき、(3)<strong>力の向きと<ruby>移動<rp>(</rp><rt>いどう</rt><rp>)</rp></ruby>の向きが<ruby>垂直<rp>(</rp><rt>すいちょく</rt><rp>)</rp></ruby></strong>のときだ"
+  },
+  {
+    "id": "sci3-work-conversion",
+    "i": 5,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "え！重い荷物を持ったまますいへいに歩いても仕事は0なんですか！？大変なのに...",
+    "source": "え！重い荷物を持ったまま<ruby>水平<rp>(</rp><rt>すいへい</rt><rp>)</rp></ruby>に歩いても仕事は0なんですか！？大変なのに..."
+  },
+  {
+    "id": "sci3-work-conversion",
+    "i": 6,
+    "voice": "Sulafat",
+    "text": "そうなんだ。持ち上げる力はうわむきで、移動は水平方向だからすいちょく。だから理科では仕事は0なんだよ。ちなみに、じゅうりょくにさからう仕事やまさつりょくに逆らう仕事もあるよ",
+    "source": "そうなんだ。持ち上げる力は<ruby>上向<rp>(</rp><rt>うわむ</rt><rp>)</rp></ruby>きで、移動は水平方向だから<ruby>垂直<rp>(</rp><rt>すいちょく</rt><rp>)</rp></ruby>。だから理科では仕事は0なんだよ。ちなみに、<strong><ruby>重力<rp>(</rp><rt>じゅうりょく</rt><rp>)</rp></ruby>に<ruby>逆<rp>(</rp><rt>さか</rt><rp>)</rp></ruby>らう仕事</strong>や<strong><ruby>摩擦力<rp>(</rp><rt>まさつりょく</rt><rp>)</rp></ruby>に逆らう仕事</strong>もあるよ"
+  },
+  {
+    "id": "sci3-work-conversion",
+    "i": 7,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "物体を持ち上げるのは重力に逆らう仕事、物体をすべらせるのは摩擦力に逆らう仕事ですね！",
+    "source": "物体を持ち上げるのは重力に逆らう仕事、物体を<ruby>滑<rp>(</rp><rt>すべ</rt><rp>)</rp></ruby>らせるのは摩擦力に逆らう仕事ですね！"
+  },
+  {
+    "id": "sci3-work-conversion",
+    "i": 8,
+    "voice": "Sulafat",
+    "text": "では道具を使った仕事を見ていこう。まずていかっしゃ。これは力の向きを変えるだけで、力の大きさも引く距離も変わらないよ",
+    "source": "では道具を使った仕事を見ていこう。まず<strong><ruby>定滑車<rp>(</rp><rt>ていかっしゃ</rt><rp>)</rp></ruby></strong>。これは<strong>力の向きを変えるだけ</strong>で、力の大きさも引く距離も変わらないよ"
+  },
+  {
+    "id": "sci3-work-conversion",
+    "i": 9,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "下に引いて物を上に持ち上げられるのは便利ですね！でも力はらくにならないんですか...",
+    "source": "下に引いて物を上に持ち上げられるのは便利ですね！でも力は<ruby>楽<rp>(</rp><rt>らく</rt><rp>)</rp></ruby>にならないんですか..."
+  },
+  {
+    "id": "sci3-work-conversion",
+    "i": 10,
+    "voice": "Sulafat",
+    "text": "力をらくにしたいならどうかっしゃを使うんだ！力は半分になるけど、ひもを引く距離は2倍になる。だから仕事は同じなんだよ",
+    "source": "力を<ruby>楽<rp>(</rp><rt>らく</rt><rp>)</rp></ruby>にしたいなら<strong><ruby>動滑車<rp>(</rp><rt>どうかっしゃ</rt><rp>)</rp></ruby></strong>を使うんだ！<strong>力は半分</strong>になるけど、<strong>ひもを引く距離は2倍</strong>になる。だから仕事は同じなんだよ"
+  },
+  {
+    "id": "sci3-work-conversion",
+    "i": 12,
+    "voice": "Sulafat",
+    "text": "しゃめんも同じ原理だよ。まっすぐ持ち上げるより小さい力で済むけど、移動距離が長くなる。てこも同じで、力×距離はいつも同じなんだ",
+    "source": "<strong><ruby>斜面<rp>(</rp><rt>しゃめん</rt><rp>)</rp></ruby></strong>も同じ原理だよ。まっすぐ持ち上げるより<strong>小さい力</strong>で済むけど、<strong>移動距離が長く</strong>なる。<strong>てこ</strong>も同じで、力×距離はいつも同じなんだ"
+  },
+  {
+    "id": "sci3-work-conversion",
+    "i": 13,
+    "voice": "Erinome",
+    "text": "かっしゃ・しゃめん・てこなどの道具を使うと力は小さくてすみますが、その分きょりが長くなります。結局、仕事のそうりょうは変わりません。これを仕事のげんりといいます。",
+    "source": "<ruby>滑車<rp>(</rp><rt>かっしゃ</rt><rp>)</rp></ruby>・<ruby>斜面<rp>(</rp><rt>しゃめん</rt><rp>)</rp></ruby>・てこなどの道具を使うと力は小さくてすみますが、その分<ruby>距離<rp>(</rp><rt>きょり</rt><rp>)</rp></ruby>が長くなります。結局、仕事の<ruby>総量<rp>(</rp><rt>そうりょう</rt><rp>)</rp></ruby>は変わりません。これを<strong><span class=\"keyword\"><span data-tooltip=\"道具を使っても使わなくても、仕事の総量は変わらないという原理\">仕事の<ruby>原理<rp>(</rp><rt>げんり</rt><rp>)</rp></ruby></span></span></strong>といいます。"
+  },
+  {
+    "id": "sci3-work-conversion",
+    "i": 14,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "力が半分になっても距離が2倍なら同じ仕事なんですね！道具を使っても仕事は減らないんだ...",
+    "source": "力が半分になっても距離が2倍なら同じ仕事なんですね！道具を使っても仕事は減らないんだ..."
+  },
+  {
+    "id": "sci3-work-conversion",
+    "i": 15,
+    "voice": "Sulafat",
+    "text": "でも速さは違うよね。1秒あたりの仕事の大きさをしごとりつ[W]というんだ。仕事率 = 仕事[J] ÷ 時間[s] で求めるよ。単位はW（ワット）だね",
+    "source": "でも<strong>速さ</strong>は違うよね。1秒あたりの仕事の大きさを<strong><ruby>仕事率<rp>(</rp><rt>しごとりつ</rt><rp>)</rp></ruby>[W]</strong>というんだ。<strong>仕事率 = 仕事[J] ÷ 時間[s]</strong> で求めるよ。単位はW（ワット）だね"
+  },
+  {
+    "id": "sci3-work-conversion",
+    "i": 16,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "ワットって電力と同じ単位ですね！60Jの仕事を10秒でしたら、仕事率は6Wってことですか？",
+    "source": "ワットって電力と同じ単位ですね！60Jの仕事を10秒でしたら、仕事率は6Wってことですか？"
+  },
+  {
+    "id": "sci3-work-conversion",
+    "i": 17,
+    "voice": "Sulafat",
+    "text": "完璧！60J ÷ 10s = 6W だね。同じ仕事でも速くできれば仕事率は大きくなるよ",
+    "source": "完璧！60J ÷ 10s = 6W だね。同じ仕事でも速くできれば仕事率は大きくなるよ"
+  },
+  {
+    "id": "sci3-work-conversion",
+    "i": 21,
+    "voice": "Erinome",
+    "text": "エネルギーはさまざまな形にへんかんできます。たとえばかりょくはつでんでは、かがくエネルギー → ねつエネルギー → うんどうエネルギー → でんきエネルギーとただんかいの変換が行われています。",
+    "source": "エネルギーはさまざまな形に<ruby>変換<rp>(</rp><rt>へんかん</rt><rp>)</rp></ruby>できます。たとえば<ruby>火力発電<rp>(</rp><rt>かりょくはつでん</rt><rp>)</rp></ruby>では、<ruby>化学<rp>(</rp><rt>かがく</rt><rp>)</rp></ruby>エネルギー → <ruby>熱<rp>(</rp><rt>ねつ</rt><rp>)</rp></ruby>エネルギー → <ruby>運動<rp>(</rp><rt>うんどう</rt><rp>)</rp></ruby>エネルギー → <ruby>電気<rp>(</rp><rt>でんき</rt><rp>)</rp></ruby>エネルギーと<ruby>多段階<rp>(</rp><rt>ただんかい</rt><rp>)</rp></ruby>の変換が行われています。"
+  },
+  {
+    "id": "sci3-work-conversion",
+    "i": 22,
+    "voice": "Sulafat",
+    "text": "エネルギーのへんかんについて学ぼう。電気エネルギーはねつ・光・運動エネルギーなどに変換できるけど、すべてが有効に使われるわけじゃないんだ",
+    "source": "エネルギーの<ruby>変換<rp>(</rp><rt>へんかん</rt><rp>)</rp></ruby>について学ぼう。電気エネルギーは<ruby>熱<rp>(</rp><rt>ねつ</rt><rp>)</rp></ruby>・光・運動エネルギーなどに変換できるけど、すべてが有効に使われるわけじゃないんだ"
+  },
+  {
+    "id": "sci3-work-conversion",
+    "i": 23,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "はくねつでんきゅうがあつくなるのは、電気エネルギーが熱に変わっているからですか？",
+    "source": "<ruby>白熱電球<rp>(</rp><rt>はくねつでんきゅう</rt><rp>)</rp></ruby>が<ruby>熱<rp>(</rp><rt>あつ</rt><rp>)</rp></ruby>くなるのは、電気エネルギーが熱に変わっているからですか？"
+  },
+  {
+    "id": "sci3-work-conversion",
+    "i": 24,
+    "voice": "Sulafat",
+    "text": "その通り！有効に利用できるエネルギーのわりあいをへんかんこうりつというよ。変換効率[%] = 有効に利用できたエネルギー ÷ とうにゅうしたエネルギー × 100 で計算するんだ",
+    "source": "その通り！有効に利用できるエネルギーの<ruby>割合<rp>(</rp><rt>わりあい</rt><rp>)</rp></ruby>を<strong><ruby>変換効率<rp>(</rp><rt>へんかんこうりつ</rt><rp>)</rp></ruby></strong>というよ。<strong>変換効率[%] = 有効に利用できたエネルギー ÷ <ruby>投入<rp>(</rp><rt>とうにゅう</rt><rp>)</rp></ruby>したエネルギー × 100</strong> で計算するんだ"
+  },
+  {
+    "id": "sci3-work-conversion",
+    "i": 25,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "80Jの電気エネルギーを使って20Jの光エネルギーが得られたら、変換効率は25%ですか？",
+    "source": "80Jの電気エネルギーを使って20Jの光エネルギーが得られたら、変換効率は25%ですか？"
+  },
+  {
+    "id": "sci3-work-conversion",
+    "i": 26,
+    "voice": "Sulafat",
+    "text": "正解！20 ÷ 80 × 100 = 25% だね。残りの75%は熱エネルギーなどに変わっている。でもエネルギーのそうりょうは80Jのまま変わらないんだ",
+    "source": "正解！20 ÷ 80 × 100 = 25% だね。残りの75%は熱エネルギーなどに変わっている。でもエネルギーの<ruby>総量<rp>(</rp><rt>そうりょう</rt><rp>)</rp></ruby>は80Jのまま変わらないんだ"
+  },
+  {
+    "id": "sci3-work-conversion",
+    "i": 27,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "エネルギーはきえないんですか！",
+    "source": "エネルギーは<ruby>消<rp>(</rp><rt>き</rt><rp>)</rp></ruby>えないんですか！"
+  },
+  {
+    "id": "sci3-work-conversion",
+    "i": 28,
+    "voice": "Sulafat",
+    "text": "そう！これがエネルギーほぞんの法則だよ。エネルギーはさまざまな形に変換されても、そのそうりょうはつねに一定なんだ。消えたように見えても、別の形のエネルギーに変わっているだけだよ",
+    "source": "そう！これが<strong>エネルギー<ruby>保存<rp>(</rp><rt>ほぞん</rt><rp>)</rp></ruby>の法則</strong>だよ。エネルギーはさまざまな形に変換されても、その<strong><ruby>総量<rp>(</rp><rt>そうりょう</rt><rp>)</rp></ruby>はつねに一定</strong>なんだ。消えたように見えても、別の形のエネルギーに変わっているだけだよ"
+  },
+  {
+    "id": "sci3-work-conversion",
+    "i": 30,
+    "voice": "Sulafat",
+    "text": "最後にねつの伝わり方を学ぼう。3つあるよ。まずでんどう。これはこたいの中を熱が伝わることだ。フライパンのとっ手があつくなるのが例だよ",
+    "source": "最後に<ruby>熱<rp>(</rp><rt>ねつ</rt><rp>)</rp></ruby>の伝わり方を学ぼう。3つあるよ。まず<strong><ruby>伝導<rp>(</rp><rt>でんどう</rt><rp>)</rp></ruby></strong>。これは<ruby>固体<rp>(</rp><rt>こたい</rt><rp>)</rp></ruby>の中を熱が伝わることだ。フライパンの<ruby>取<rp>(</rp><rt>と</rt><rp>)</rp></ruby>っ手が<ruby>熱<rp>(</rp><rt>あつ</rt><rp>)</rp></ruby>くなるのが例だよ"
+  },
+  {
+    "id": "sci3-work-conversion",
+    "i": 31,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "金属は熱が伝わりやすいですよね。残りの2つは何ですか？",
+    "source": "金属は熱が伝わりやすいですよね。残りの2つは何ですか？"
+  },
+  {
+    "id": "sci3-work-conversion",
+    "i": 32,
+    "voice": "Sulafat",
+    "text": "2つ目はたいりゅう。えきたいやきたいが移動して熱を運ぶ方法だよ。おゆをわかすとき、温められた水が上に行って冷たい水が下に来るのが対流だね",
+    "source": "2つ目は<strong><ruby>対流<rp>(</rp><rt>たいりゅう</rt><rp>)</rp></ruby></strong>。<ruby>液体<rp>(</rp><rt>えきたい</rt><rp>)</rp></ruby>や<ruby>気体<rp>(</rp><rt>きたい</rt><rp>)</rp></ruby>が移動して熱を運ぶ方法だよ。お<ruby>湯<rp>(</rp><rt>ゆ</rt><rp>)</rp></ruby>を<ruby>沸<rp>(</rp><rt>わ</rt><rp>)</rp></ruby>かすとき、温められた水が上に行って冷たい水が下に来るのが対流だね"
+  },
+  {
+    "id": "sci3-work-conversion",
+    "i": 33,
+    "voice": "Sulafat",
+    "text": "3つ目はほうしゃ。でんじはによって空間をへだてて熱が伝わる方法だよ。しんくうでも伝わるから、たいようの熱がうちゅうを通ってちきゅうに届くんだ",
+    "source": "3つ目は<strong><ruby>放射<rp>(</rp><rt>ほうしゃ</rt><rp>)</rp></ruby></strong>。<ruby>電磁波<rp>(</rp><rt>でんじは</rt><rp>)</rp></ruby>によって空間をへだてて熱が伝わる方法だよ。<ruby>真空<rp>(</rp><rt>しんくう</rt><rp>)</rp></ruby>でも伝わるから、<ruby>太陽<rp>(</rp><rt>たいよう</rt><rp>)</rp></ruby>の熱が<ruby>宇宙<rp>(</rp><rt>うちゅう</rt><rp>)</rp></ruby>を通って<ruby>地球<rp>(</rp><rt>ちきゅう</rt><rp>)</rp></ruby>に届くんだ"
+  },
+  {
+    "id": "sci3-work-conversion",
+    "i": 34,
+    "voice": "Erinome",
+    "text": "ねつの伝わり方には3つあります。こたい中を伝わるでんどう、えきたいやきたいが移動して熱を運ぶたいりゅう、でんじはによって空間をへだてて伝わるほうしゃです。放射はしんくう中でも伝わります。",
+    "source": "<ruby>熱<rp>(</rp><rt>ねつ</rt><rp>)</rp></ruby>の伝わり方には3つあります。<ruby>固体<rp>(</rp><rt>こたい</rt><rp>)</rp></ruby>中を伝わる<strong><span class=\"keyword\"><ruby>伝導<rp>(</rp><rt>でんどう</rt><rp>)</rp></ruby></span></strong>、<ruby>液体<rp>(</rp><rt>えきたい</rt><rp>)</rp></ruby>や<ruby>気体<rp>(</rp><rt>きたい</rt><rp>)</rp></ruby>が移動して熱を運ぶ<strong><span class=\"keyword\"><ruby>対流<rp>(</rp><rt>たいりゅう</rt><rp>)</rp></ruby></span></strong>、<ruby>電磁波<rp>(</rp><rt>でんじは</rt><rp>)</rp></ruby>によって空間をへだてて伝わる<strong><span class=\"keyword\"><ruby>放射<rp>(</rp><rt>ほうしゃ</rt><rp>)</rp></ruby></span></strong>です。放射は<ruby>真空<rp>(</rp><rt>しんくう</rt><rp>)</rp></ruby>中でも伝わります。"
+  },
+  {
+    "id": "sci3-work-conversion",
+    "i": 35,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "たいようの熱がうちゅうを通って届くのは放射ですね！空気がなくても伝わるのがすごい！",
+    "source": "<ruby>太陽<rp>(</rp><rt>たいよう</rt><rp>)</rp></ruby>の熱が<ruby>宇宙<rp>(</rp><rt>うちゅう</rt><rp>)</rp></ruby>を通って届くのは放射ですね！空気がなくても伝わるのがすごい！"
+  },
+  {
+    "id": "sci3-celestial-basic",
+    "i": 1,
+    "voice": "Erinome",
+    "text": "太陽は自ら光を出す天体で、このような天体をこうせいといいます。",
+    "source": "太陽は自ら光を出す天体で、このような天体を<strong><span class=\"keyword\"><span data-tooltip=\"自ら光を出す天体のこと。太陽や夜空に見える星の多くが恒星\"><ruby>恒星<rp>(</rp><rt>こうせい</rt><rp>)</rp></ruby></span></span></strong>といいます。"
+  },
+  {
+    "id": "sci3-celestial-basic",
+    "i": 2,
+    "voice": "Sulafat",
+    "text": "太陽の表面にはこくてんという暗い部分があるんだ。まわりより温度が低いから黒く見えるんだよ",
+    "source": "太陽の表面には<strong><ruby>黒点<rp>(</rp><rt>こくてん</rt><rp>)</rp></ruby></strong>という暗い部分があるんだ。まわりより温度が低いから黒く見えるんだよ"
+  },
+  {
+    "id": "sci3-celestial-basic",
+    "i": 3,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "太陽にも暗い部分があるんですか？他にも何か見えるんですか？",
+    "source": "太陽にも暗い部分があるんですか？他にも何か見えるんですか？"
+  },
+  {
+    "id": "sci3-celestial-basic",
+    "i": 4,
+    "voice": "Sulafat",
+    "text": "太陽のまわりにはコロナというこうおんのガスや、プロミネンスというほのおのような構造も見えるよ。そして黒点が日ごとに移動することから、太陽がじてんしていることがわかるんだ！",
+    "source": "太陽のまわりには<strong>コロナ</strong>という<ruby>高温<rp>(</rp><rt>こうおん</rt><rp>)</rp></ruby>のガスや、<strong>プロミネンス</strong>という<ruby>炎<rp>(</rp><rt>ほのお</rt><rp>)</rp></ruby>のような構造も見えるよ。そして黒点が日ごとに移動することから、太陽が<ruby>自転<rp>(</rp><rt>じてん</rt><rp>)</rp></ruby>していることがわかるんだ！"
+  },
+  {
+    "id": "sci3-celestial-basic",
+    "i": 10,
+    "voice": "Erinome",
+    "text": "地球は西から東へ1日に1回転しています。これをじてんといいます。",
+    "source": "地球は<strong>西から東</strong>へ1日に1回転しています。これを<strong><span class=\"keyword\"><span data-tooltip=\"地球が地軸を中心に1日に1回転する運動\"><ruby>自転<rp>(</rp><rt>じてん</rt><rp>)</rp></ruby></span></span></strong>といいます。"
+  },
+  {
+    "id": "sci3-celestial-basic",
+    "i": 11,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "地球が西から東に回っているのに、太陽は東からのぼって西にしずみますよね？ぎゃくじゃないですか？",
+    "source": "地球が西から東に回っているのに、太陽は東からのぼって西にしずみますよね？<ruby>逆<rp>(</rp><rt>ぎゃく</rt><rp>)</rp></ruby>じゃないですか？"
+  },
+  {
+    "id": "sci3-celestial-basic",
+    "i": 12,
+    "voice": "Sulafat",
+    "text": "いいところに気づいたね！地球が西から東に回るから、そうたいてきに天体は東→南中→西と動いて見えるんだ。この1日の見かけの動きをにっしゅううんどうというよ",
+    "source": "いいところに気づいたね！地球が西から東に回るから、<ruby>相対的<rp>(</rp><rt>そうたいてき</rt><rp>)</rp></ruby>に天体は<strong>東→南中→西</strong>と動いて見えるんだ。この1日の見かけの動きを<strong><ruby>日周運動<rp>(</rp><rt>にっしゅううんどう</rt><rp>)</rp></ruby></strong>というよ"
+  },
+  {
+    "id": "sci3-celestial-basic",
+    "i": 13,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "そうか！電車に乗っているとき、まわりのけしきが逆に動いて見えるのと同じですね！",
+    "source": "そうか！電車に乗っているとき、まわりの<ruby>景色<rp>(</rp><rt>けしき</rt><rp>)</rp></ruby>が逆に動いて見えるのと同じですね！"
+  },
+  {
+    "id": "sci3-celestial-basic",
+    "i": 14,
+    "voice": "Sulafat",
+    "text": "その通り！太陽が最も高くなるしゅんかんを南中といって、そのときの時刻が正午だよ。けいどが違う場所では南中時刻がずれるから、時差が生まれるんだ",
+    "source": "その通り！太陽が最も高くなる<ruby>瞬間<rp>(</rp><rt>しゅんかん</rt><rp>)</rp></ruby>を<strong>南中</strong>といって、そのときの時刻が<strong>正午</strong>だよ。<ruby>経度<rp>(</rp><rt>けいど</rt><rp>)</rp></ruby>が違う場所では南中時刻がずれるから、<strong>時差</strong>が生まれるんだ"
+  },
+  {
+    "id": "sci3-celestial-basic",
+    "i": 20,
+    "voice": "Erinome",
+    "text": "地球は太陽のまわりを1年で1周しています。これをこうてんといいます。",
+    "source": "地球は太陽のまわりを1年で1周しています。これを<strong><span class=\"keyword\"><span data-tooltip=\"地球が太陽のまわりを1年で1周する運動\"><ruby>公転<rp>(</rp><rt>こうてん</rt><rp>)</rp></ruby></span></span></strong>といいます。"
+  },
+  {
+    "id": "sci3-celestial-basic",
+    "i": 21,
+    "voice": "Sulafat",
+    "text": "公転により、同じ時刻に見える星座は1か月で約30度ずつ西へ移動して見えるよ。これをねんしゅううんどうというんだ",
+    "source": "公転により、同じ時刻に見える星座は1か月で約<strong>30度</strong>ずつ西へ移動して見えるよ。これを<strong><ruby>年周運動<rp>(</rp><rt>ねんしゅううんどう</rt><rp>)</rp></ruby></strong>というんだ"
+  },
+  {
+    "id": "sci3-celestial-basic",
+    "i": 22,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "季節で見える星座が変わるのもそのためですか？ でもなんできせつがあるんですか？",
+    "source": "季節で見える星座が変わるのもそのためですか？ でもなんで<ruby>季節<rp>(</rp><rt>きせつ</rt><rp>)</rp></ruby>があるんですか？"
+  },
+  {
+    "id": "sci3-celestial-basic",
+    "i": 23,
+    "voice": "Sulafat",
+    "text": "いい質問だね！地球のちじくは公転面に対して23.4度かたむいているんだ。この傾きのまま公転するから、季節によって太陽の南中高度や昼の長さが変わるんだよ",
+    "source": "いい質問だね！地球の<ruby>地軸<rp>(</rp><rt>ちじく</rt><rp>)</rp></ruby>は公転面に対して<strong>23.4度</strong><ruby>傾<rp>(</rp><rt>かたむ</rt><rp>)</rp></ruby>いているんだ。この傾きのまま公転するから、季節によって太陽の<strong>南中高度</strong>や<strong>昼の長さ</strong>が変わるんだよ"
+  },
+  {
+    "id": "sci3-celestial-basic",
+    "i": 25,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "かたむきが原因だったんですか！ 夏至と冬至で何が違うんですか？",
+    "source": "<ruby>傾<rp>(</rp><rt>かたむ</rt><rp>)</rp></ruby>きが原因だったんですか！ 夏至と冬至で何が違うんですか？"
+  },
+  {
+    "id": "sci3-celestial-basic",
+    "i": 26,
+    "voice": "Sulafat",
+    "text": "げしは南中高度が最も高く、昼が最も長い。とうじはその逆で南中高度が最も低く、昼が最も短いよ。だから夏は暑く、冬は寒いんだ！",
+    "source": "<strong><ruby>夏至<rp>(</rp><rt>げし</rt><rp>)</rp></ruby></strong>は南中高度が最も高く、昼が最も長い。<strong><ruby>冬至<rp>(</rp><rt>とうじ</rt><rp>)</rp></ruby></strong>はその逆で南中高度が最も低く、昼が最も短いよ。だから夏は暑く、冬は寒いんだ！"
+  },
+  {
+    "id": "sci3-celestial-observation",
+    "i": 1,
+    "voice": "Erinome",
+    "text": "天体の位置や動きを表すために、てんきゅうという考え方を使います。",
+    "source": "天体の位置や動きを表すために、<strong><span class=\"keyword\"><span data-tooltip=\"観測者を中心とした仮想の球面。天体の位置をこの球面上に表す\"><ruby>天球<rp>(</rp><rt>てんきゅう</rt><rp>)</rp></ruby></span></span></strong>という考え方を使います。"
+  },
+  {
+    "id": "sci3-celestial-observation",
+    "i": 2,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "天球って何ですか？宇宙に本当に球があるんですか？",
+    "source": "天球って何ですか？宇宙に本当に球があるんですか？"
+  },
+  {
+    "id": "sci3-celestial-observation",
+    "i": 3,
+    "voice": "Sulafat",
+    "text": "天球はじっさいにはないよ。かんそくしゃを中心としたかそうの球面で、天体の位置をわかりやすく表すために使う考え方なんだ。真上の点を天頂、天頂と南北の点を結ぶ線を天のしごせんというよ",
+    "source": "天球は<ruby>実際<rp>(</rp><rt>じっさい</rt><rp>)</rp></ruby>にはないよ。<ruby>観測者<rp>(</rp><rt>かんそくしゃ</rt><rp>)</rp></ruby>を中心とした<ruby>仮想<rp>(</rp><rt>かそう</rt><rp>)</rp></ruby>の球面で、天体の位置をわかりやすく表すために使う考え方なんだ。真上の点を<strong><span class=\"keyword\">天頂</span></strong>、天頂と南北の点を結ぶ線を<strong><span class=\"keyword\">天の<ruby>子午線<rp>(</rp><rt>しごせん</rt><rp>)</rp></ruby></span></strong>というよ"
+  },
+  {
+    "id": "sci3-celestial-observation",
+    "i": 4,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "なるほど！じゃあなんちゅうっていうのは？",
+    "source": "なるほど！じゃあ<ruby>南中<rp>(</rp><rt>なんちゅう</rt><rp>)</rp></ruby>っていうのは？"
+  },
+  {
+    "id": "sci3-celestial-observation",
+    "i": 5,
+    "voice": "Sulafat",
+    "text": "天体が天の子午線を通過することを南中というよ。太陽が南中したときの地平線からの角度が南中高度。南中する時刻がその地点での正午なんだ",
+    "source": "天体が天の子午線を通過することを<strong><span class=\"keyword\">南中</span></strong>というよ。太陽が南中したときの地平線からの角度が<strong><span class=\"keyword\">南中高度</span></strong>。南中する時刻がその地点での<strong>正午</strong>なんだ"
+  },
+  {
+    "id": "sci3-celestial-observation",
+    "i": 6,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "太陽の動きを記録する方法ってあるんですか？",
+    "source": "太陽の動きを記録する方法ってあるんですか？"
+  },
+  {
+    "id": "sci3-celestial-observation",
+    "i": 7,
+    "voice": "Sulafat",
+    "text": "とうめいはんきゅうを使う方法があるよ！透明半球の上からサインペンで、ぺんさきのかげが記録用紙の点にぴったり重なるようにして●印をつけるんだ。1時間ごとに記録するよ",
+    "source": "<strong><ruby>透明半球<rp>(</rp><rt>とうめいはんきゅう</rt><rp>)</rp></ruby></strong>を使う方法があるよ！透明半球の上からサインペンで、<ruby>ペン先<rp>(</rp><rt>ぺんさき</rt><rp>)</rp></ruby>の<ruby>影<rp>(</rp><rt>かげ</rt><rp>)</rp></ruby>が記録用紙の点にぴったり重なるようにして●印をつけるんだ。1時間ごとに記録するよ"
+  },
+  {
+    "id": "sci3-celestial-observation",
+    "i": 8,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "●印をつないでみたら、間隔が全部同じでした！",
+    "source": "●印をつないでみたら、間隔が全部同じでした！"
+  },
+  {
+    "id": "sci3-celestial-observation",
+    "i": 9,
+    "voice": "Sulafat",
+    "text": "そう！●印の間隔が等しいということは、太陽が天球上をとうそくで動いていることを意味するんだ。これは地球が一定の速さで自転しているからだよ",
+    "source": "そう！●印の間隔が<strong>等しい</strong>ということは、太陽が天球上を<strong><ruby>等速<rp>(</rp><rt>とうそく</rt><rp>)</rp></ruby></strong>で動いていることを意味するんだ。これは地球が一定の速さで自転しているからだよ"
+  },
+  {
+    "id": "sci3-celestial-observation",
+    "i": 13,
+    "voice": "Erinome",
+    "text": "日周運動で星がどう動いて見えるかは、ほういによって見え方がちがいます。",
+    "source": "日周運動で星がどう動いて見えるかは、<ruby>方位<rp>(</rp><rt>ほうい</rt><rp>)</rp></ruby>によって見え方がちがいます。"
+  },
+  {
+    "id": "sci3-celestial-observation",
+    "i": 14,
+    "voice": "Sulafat",
+    "text": "星の動き方は空の方位で全然ちがうよ。東の空では右ななめ上に、南の空では右（西）に、西の空では右ななめ下に動くんだ",
+    "source": "星の動き方は空の方位で全然ちがうよ。<strong>東の空</strong>では右ななめ上に、<strong>南の空</strong>では右（西）に、<strong>西の空</strong>では右ななめ下に動くんだ"
+  },
+  {
+    "id": "sci3-celestial-observation",
+    "i": 15,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "全部「右」なんですね！北の空はどうなんですか？",
+    "source": "全部「右」なんですね！北の空はどうなんですか？"
+  },
+  {
+    "id": "sci3-celestial-observation",
+    "i": 16,
+    "voice": "Sulafat",
+    "text": "いいところに気づいたね！北の空は特別で、ほっきょくせいを中心にはんとけいまわりに回って見えるんだ",
+    "source": "いいところに気づいたね！<strong>北の空</strong>は特別で、<strong><span class=\"keyword\"><ruby>北極星<rp>(</rp><rt>ほっきょくせい</rt><rp>)</rp></ruby></span></strong>を中心に<strong><ruby>反時計回<rp>(</rp><rt>はんとけいまわ</rt><rp>)</rp></ruby>り</strong>に回って見えるんだ"
+  },
+  {
+    "id": "sci3-celestial-observation",
+    "i": 17,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "なんで北極星だけ動かないんですか？",
+    "source": "なんで北極星だけ動かないんですか？"
+  },
+  {
+    "id": "sci3-celestial-observation",
+    "i": 18,
+    "voice": "Sulafat",
+    "text": "北極星は地球のちじくのえんちょうせんじょうにあるからだよ。かいてんの軸のまうえにあるものは、いくら回しても動かないよね。コマのせんたんと同じ原理だよ",
+    "source": "北極星は地球の<strong><ruby>地軸<rp>(</rp><rt>ちじく</rt><rp>)</rp></ruby>の<ruby>延長線上<rp>(</rp><rt>えんちょうせんじょう</rt><rp>)</rp></ruby></strong>にあるからだよ。<ruby>回転<rp>(</rp><rt>かいてん</rt><rp>)</rp></ruby>の軸の<ruby>真上<rp>(</rp><rt>まうえ</rt><rp>)</rp></ruby>にあるものは、いくら回しても動かないよね。コマの<ruby>先端<rp>(</rp><rt>せんたん</rt><rp>)</rp></ruby>と同じ原理だよ"
+  },
+  {
+    "id": "sci3-celestial-observation",
+    "i": 19,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "なるほど！天体は1時間にどれくらい動くんですか？",
+    "source": "なるほど！天体は1時間にどれくらい動くんですか？"
+  },
+  {
+    "id": "sci3-celestial-observation",
+    "i": 20,
+    "voice": "Sulafat",
+    "text": "地球は24時間で360度回るから、360÷24＝1時間に約15度だよ。だから4時間のろこう写真では60度分のこが写るんだ",
+    "source": "地球は24時間で360度回るから、<strong>360÷24＝<span class=\"keyword\">1時間に約15度</span></strong>だよ。だから4時間の<ruby>露光<rp>(</rp><rt>ろこう</rt><rp>)</rp></ruby>写真では60度分の<ruby>弧<rp>(</rp><rt>こ</rt><rp>)</rp></ruby>が写るんだ"
+  },
+  {
+    "id": "sci3-celestial-observation",
+    "i": 25,
+    "voice": "Erinome",
+    "text": "季節によって太陽のなんちゅうこうどや出入りの位置が変わります。その計算方法を学びましょう。",
+    "source": "季節によって太陽の<ruby>南中高度<rp>(</rp><rt>なんちゅうこうど</rt><rp>)</rp></ruby>や出入りの位置が変わります。その計算方法を学びましょう。"
+  },
+  {
+    "id": "sci3-celestial-observation",
+    "i": 26,
+    "voice": "Sulafat",
+    "text": "南中高度の計算式を覚えよう！春分・秋分：90度−いど、夏至：90度−緯度＋23.4度、冬至：90度−緯度−23.4度だよ",
+    "source": "南中高度の計算式を覚えよう！<strong>春分・秋分：90度−<ruby>緯度<rp>(</rp><rt>いど</rt><rp>)</rp></ruby></strong>、<strong>夏至：90度−緯度＋23.4度</strong>、<strong>冬至：90度−緯度−23.4度</strong>だよ"
+  },
+  {
+    "id": "sci3-celestial-observation",
+    "i": 27,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "23.4度って、地軸のかたむきですよね？具体的に計算してみたいです！",
+    "source": "23.4度って、地軸の<ruby>傾<rp>(</rp><rt>かたむ</rt><rp>)</rp></ruby>きですよね？具体的に計算してみたいです！"
+  },
+  {
+    "id": "sci3-celestial-observation",
+    "i": 28,
+    "voice": "Sulafat",
+    "text": "北緯35度の地点で計算しよう！春分・秋分：90−35＝55度。夏至：90−35＋23.4＝78.4度。冬至：90−35−23.4＝31.6度",
+    "source": "北緯35度の地点で計算しよう！<strong>春分・秋分</strong>：90−35＝<span class=\"keyword\">55度</span>。<strong>夏至</strong>：90−35＋23.4＝<span class=\"keyword\">78.4度</span>。<strong>冬至</strong>：90−35−23.4＝<span class=\"keyword\">31.6度</span>"
+  },
+  {
+    "id": "sci3-celestial-observation",
+    "i": 29,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "夏至と冬至でやく47度も差があるんですね！太陽のとおり道も変わりますか？",
+    "source": "夏至と冬至で<ruby>約<rp>(</rp><rt>やく</rt><rp>)</rp></ruby>47度も差があるんですね！太陽の<ruby>通<rp>(</rp><rt>とお</rt><rp>)</rp></ruby>り道も変わりますか？"
+  },
+  {
+    "id": "sci3-celestial-observation",
+    "i": 30,
+    "voice": "Sulafat",
+    "text": "変わるよ！春分・秋分の日は真東からのぼり真西にしずむ。夏至は北寄りからのぼり北寄りにしずむ。冬至は南寄りからのぼり南寄りにしずむんだ",
+    "source": "変わるよ！<strong>春分・秋分</strong>の日は<span class=\"keyword\">真東からのぼり真西</span>にしずむ。<strong>夏至</strong>は<span class=\"keyword\">北寄り</span>からのぼり北寄りにしずむ。<strong>冬至</strong>は<span class=\"keyword\">南寄り</span>からのぼり南寄りにしずむんだ"
+  },
+  {
+    "id": "sci3-celestial-observation",
+    "i": 31,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "だから夏は昼が長くて冬は短いんですね！",
+    "source": "だから夏は昼が長くて冬は短いんですね！"
+  },
+  {
+    "id": "sci3-celestial-observation",
+    "i": 32,
+    "voice": "Sulafat",
+    "text": "その通り！夏至は太陽が北寄りに大きく回るからひるが長く、南中高度も高いから地面がたくさんエネルギーを受ける。だから暑くなるんだよ。ちなみに北極では夏に太陽がしずまない白夜、冬にのぼらないきょくやが起こるよ",
+    "source": "その通り！夏至は太陽が北寄りに大きく回るから<ruby>昼<rp>(</rp><rt>ひる</rt><rp>)</rp></ruby>が長く、南中高度も高いから地面がたくさんエネルギーを受ける。だから暑くなるんだよ。ちなみに北極では夏に太陽がしずまない<strong><span class=\"keyword\">白夜</span></strong>、冬にのぼらない<strong><span class=\"keyword\"><ruby>極夜<rp>(</rp><rt>きょくや</rt><rp>)</rp></ruby></span></strong>が起こるよ"
+  },
+  {
+    "id": "sci3-moon-venus-basic",
+    "i": 1,
+    "voice": "Erinome",
+    "text": "月は地球のまわりを回るえいせいです。自ら光を出さず、太陽の光をはんしゃして光っています。",
+    "source": "月は地球のまわりを回る<strong><span class=\"keyword\"><span data-tooltip=\"惑星のまわりを回る天体のこと。月は地球の衛星\"><ruby>衛星<rp>(</rp><rt>えいせい</rt><rp>)</rp></ruby></span></span></strong>です。自ら光を出さず、太陽の光を<ruby>反射<rp>(</rp><rt>はんしゃ</rt><rp>)</rp></ruby>して光っています。"
+  },
+  {
+    "id": "sci3-moon-venus-basic",
+    "i": 2,
+    "voice": "Sulafat",
+    "text": "月の形が変わるのは、月自体が変形しているわけじゃないよ。太陽・地球・月のいちかんけいが変わることで、光が当たっている面の見え方が変わるんだ",
+    "source": "月の形が変わるのは、月自体が変形しているわけじゃないよ。太陽・地球・月の<ruby>位置関係<rp>(</rp><rt>いちかんけい</rt><rp>)</rp></ruby>が変わることで、光が当たっている面の見え方が変わるんだ"
+  },
+  {
+    "id": "sci3-moon-venus-basic",
+    "i": 3,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "なるほど！ じゃあ新月のときは月がなくなるわけじゃないんですね？",
+    "source": "なるほど！ じゃあ新月のときは月がなくなるわけじゃないんですね？"
+  },
+  {
+    "id": "sci3-moon-venus-basic",
+    "i": 4,
+    "voice": "Sulafat",
+    "text": "その通り！新月は月が太陽と同じ方向にあって、光っている面が地球側を向いていないから見えないだけだよ。約29.5日で新月→みかづき→じょうげんの月→まんげつ→かげんの月→新月とくり返すんだ",
+    "source": "その通り！<strong>新月</strong>は月が太陽と同じ方向にあって、光っている面が地球側を向いていないから見えないだけだよ。約<strong>29.5日</strong>で新月→<ruby>三日月<rp>(</rp><rt>みかづき</rt><rp>)</rp></ruby>→<ruby>上弦<rp>(</rp><rt>じょうげん</rt><rp>)</rp></ruby>の月→<ruby>満月<rp>(</rp><rt>まんげつ</rt><rp>)</rp></ruby>→<ruby>下弦<rp>(</rp><rt>かげん</rt><rp>)</rp></ruby>の月→新月と<ruby>繰<rp>(</rp><rt>く</rt><rp>)</rp></ruby>り返すんだ"
+  },
+  {
+    "id": "sci3-moon-venus-basic",
+    "i": 9,
+    "voice": "Erinome",
+    "text": "金星は地球より内側をこうてんするないわくせいです。",
+    "source": "<strong><span class=\"keyword\"><span data-tooltip=\"地球より太陽に近い側を公転する惑星（水星・金星）\">金星</span></span></strong>は地球より内側を<ruby>公転<rp>(</rp><rt>こうてん</rt><rp>)</rp></ruby>する<strong><ruby>内惑星<rp>(</rp><rt>ないわくせい</rt><rp>)</rp></ruby></strong>です。"
+  },
+  {
+    "id": "sci3-moon-venus-basic",
+    "i": 10,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "金星ってすごく明るく見えますよね。夜中にも見えるんですか？",
+    "source": "金星ってすごく明るく見えますよね。夜中にも見えるんですか？"
+  },
+  {
+    "id": "sci3-moon-venus-basic",
+    "i": 11,
+    "voice": "Sulafat",
+    "text": "実は金星は真夜中には絶対に見えないんだ。地球より内側を回っているから、太陽から大きくはなれることがないんだよ",
+    "source": "実は金星は<strong>真夜中には絶対に見えない</strong>んだ。地球より内側を回っているから、太陽から大きく<ruby>離<rp>(</rp><rt>はな</rt><rp>)</rp></ruby>れることがないんだよ"
+  },
+  {
+    "id": "sci3-moon-venus-basic",
+    "i": 12,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "えっ、そうなんですか！ じゃあいつ見えるんですか？",
+    "source": "えっ、そうなんですか！ じゃあいつ見えるんですか？"
+  },
+  {
+    "id": "sci3-moon-venus-basic",
+    "i": 13,
+    "voice": "Sulafat",
+    "text": "明け方の東の空に見えるときは「あけのみょうじょう」、夕方の西の空に見えるときは「よいの明星」とよばれるよ。さらに金星は、地球とのきょりが変わるから大きさと形も変化して見えるんだ",
+    "source": "明け方の東の空に見えるときは<strong>「<ruby>明<rp>(</rp><rt>あ</rt><rp>)</rp></ruby>けの<ruby>明星<rp>(</rp><rt>みょうじょう</rt><rp>)</rp></ruby>」</strong>、夕方の西の空に見えるときは<strong>「よいの明星」</strong>とよばれるよ。さらに金星は、地球との<ruby>距離<rp>(</rp><rt>きょり</rt><rp>)</rp></ruby>が変わるから<strong>大きさと形</strong>も変化して見えるんだ"
+  },
+  {
+    "id": "sci3-moon-venus-basic",
+    "i": 18,
+    "voice": "Erinome",
+    "text": "太陽・月・地球が一直線に並ぶと、日食や月食という特別なげんしょうが起こります。",
+    "source": "太陽・月・地球が一直線に並ぶと、<strong><span class=\"keyword\">日食</span></strong>や<strong><span class=\"keyword\">月食</span></strong>という特別な<ruby>現象<rp>(</rp><rt>げんしょう</rt><rp>)</rp></ruby>が起こります。"
+  },
+  {
+    "id": "sci3-moon-venus-basic",
+    "i": 19,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "日食は太陽がかくれるんですよね？",
+    "source": "日食は太陽が<ruby>隠<rp>(</rp><rt>かく</rt><rp>)</rp></ruby>れるんですよね？"
+  },
+  {
+    "id": "sci3-moon-venus-basic",
+    "i": 20,
+    "voice": "Sulafat",
+    "text": "そう！にっしょくは太陽−月−地球の順に並んだとき、月が太陽をかくすげんしょうだよ。新月のときに起こるんだ",
+    "source": "そう！<strong><ruby>日食<rp>(</rp><rt>にっしょく</rt><rp>)</rp></ruby></strong>は<strong>太陽−月−地球</strong>の順に並んだとき、月が太陽をかくす<ruby>現象<rp>(</rp><rt>げんしょう</rt><rp>)</rp></ruby>だよ。<strong>新月</strong>のときに起こるんだ"
+  },
+  {
+    "id": "sci3-moon-venus-basic",
+    "i": 21,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "じゃあげっしょくは？",
+    "source": "じゃあ<ruby>月食<rp>(</rp><rt>げっしょく</rt><rp>)</rp></ruby>は？"
+  },
+  {
+    "id": "sci3-moon-venus-basic",
+    "i": 22,
+    "voice": "Sulafat",
+    "text": "月食は太陽−地球−月の順に並んだとき、地球のかげに月が入る現象だよ。満月のときに起こるんだ。日食＝新月、月食＝満月とセットで覚えよう！",
+    "source": "<strong>月食</strong>は<strong>太陽−地球−月</strong>の順に並んだとき、地球の<ruby>影<rp>(</rp><rt>かげ</rt><rp>)</rp></ruby>に月が入る現象だよ。<strong>満月</strong>のときに起こるんだ。日食＝新月、月食＝満月とセットで覚えよう！"
+  },
+  {
+    "id": "sci3-moon-venus-detail",
+    "i": 1,
+    "voice": "Erinome",
+    "text": "月は太陽や星と同じく日周運動（東→西）をしますが、毎日同じ時刻に観測すると位置が少しずつ東へずれていきます。これは月が地球のまわりをこうてんしているためです。",
+    "source": "月は太陽や星と同じく<strong><span class=\"keyword\">日周運動</span></strong>（東→西）をしますが、毎日同じ時刻に観測すると位置が少しずつ東へずれていきます。これは月が地球のまわりを<strong><ruby>公転<rp>(</rp><rt>こうてん</rt><rp>)</rp></ruby></strong>しているためです。"
+  },
+  {
+    "id": "sci3-moon-venus-detail",
+    "i": 2,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "月の公転ってどっち向きなんですか？",
+    "source": "月の公転ってどっち向きなんですか？"
+  },
+  {
+    "id": "sci3-moon-venus-detail",
+    "i": 3,
+    "voice": "Sulafat",
+    "text": "北極側から見るとはんとけいまわり、つまり西から東に公転しているよ。だから毎日同じ時刻に月を見ると、ぜんじつより東側にずれているんだ",
+    "source": "北極側から見ると<strong><ruby>反時計回<rp>(</rp><rt>はんとけいまわ</rt><rp>)</rp></ruby>り</strong>、つまり<strong>西から東</strong>に公転しているよ。だから毎日同じ時刻に月を見ると、<ruby>前日<rp>(</rp><rt>ぜんじつ</rt><rp>)</rp></ruby>より東側にずれているんだ"
+  },
+  {
+    "id": "sci3-moon-venus-detail",
+    "i": 4,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "東にずれるということは、南中する時刻も変わるんですか？",
+    "source": "東にずれるということは、南中する時刻も変わるんですか？"
+  },
+  {
+    "id": "sci3-moon-venus-detail",
+    "i": 5,
+    "voice": "Sulafat",
+    "text": "いいところに気づいたね！ 月のなんちゅう時刻は毎日約50分ずつおそくなるんだ。月が公転で東にずれた分だけ、地球が余分にじてんしないと月が南中しないからだよ",
+    "source": "いいところに気づいたね！ 月の<strong><ruby>南中<rp>(</rp><rt>なんちゅう</rt><rp>)</rp></ruby>時刻</strong>は毎日<strong>約50分ずつ<ruby>遅<rp>(</rp><rt>おそ</rt><rp>)</rp></ruby>く</strong>なるんだ。月が公転で東にずれた分だけ、地球が余分に<ruby>自転<rp>(</rp><rt>じてん</rt><rp>)</rp></ruby>しないと月が南中しないからだよ"
+  },
+  {
+    "id": "sci3-moon-venus-detail",
+    "i": 6,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "じゃあ月の自転はどうなっているんですか？",
+    "source": "じゃあ月の自転はどうなっているんですか？"
+  },
+  {
+    "id": "sci3-moon-venus-detail",
+    "i": 7,
+    "voice": "Sulafat",
+    "text": "月の自転周期と公転周期はどちらも約27.3日で同じなんだ。だから月はいつも同じ面を地球に向けているんだよ。月の裏側は地球からは見えないんだ",
+    "source": "月の<strong>自転周期</strong>と<strong>公転周期</strong>はどちらも<strong>約27.3日</strong>で同じなんだ。だから月はいつも<strong>同じ面を地球に向けている</strong>んだよ。月の裏側は地球からは見えないんだ"
+  },
+  {
+    "id": "sci3-moon-venus-detail",
+    "i": 11,
+    "voice": "Erinome",
+    "text": "金星は地球とのきょりが変わるため、見かけの大きさと形（満ち欠け）がどちらも変化します。",
+    "source": "金星は地球との<ruby>距離<rp>(</rp><rt>きょり</rt><rp>)</rp></ruby>が変わるため、<strong><span class=\"keyword\">見かけの大きさ</span></strong>と<strong><span class=\"keyword\">形（満ち欠け）</span></strong>がどちらも変化します。"
+  },
+  {
+    "id": "sci3-moon-venus-detail",
+    "i": 12,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "金星が近いと大きく見えるのは分かりますが、形も変わるんですか？",
+    "source": "金星が近いと大きく見えるのは分かりますが、形も変わるんですか？"
+  },
+  {
+    "id": "sci3-moon-venus-detail",
+    "i": 13,
+    "voice": "Sulafat",
+    "text": "そうなんだ。金星が地球に近いときは大きく見えるけど、太陽の光が当たっている面のほとんどが地球から見てうらがわになるから、大きく欠けて細いみかづきのような形になるよ",
+    "source": "そうなんだ。金星が地球に<strong>近い</strong>ときは<strong>大きく見える</strong>けど、太陽の光が当たっている面のほとんどが地球から見て<ruby>裏側<rp>(</rp><rt>うらがわ</rt><rp>)</rp></ruby>になるから、<strong>大きく欠けて</strong>細い<ruby>三日月<rp>(</rp><rt>みかづき</rt><rp>)</rp></ruby>のような形になるよ"
+  },
+  {
+    "id": "sci3-moon-venus-detail",
+    "i": 14,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "逆に遠いときはどうなるんですか？",
+    "source": "逆に遠いときはどうなるんですか？"
+  },
+  {
+    "id": "sci3-moon-venus-detail",
+    "i": 15,
+    "voice": "Sulafat",
+    "text": "金星が地球から遠いときは小さく見えるけど、太陽の光が当たっている面が地球側を向くから丸く見えるんだよ。近い＝大きくて欠ける、遠い＝小さくて丸い、と覚えよう！",
+    "source": "金星が地球から<strong>遠い</strong>ときは<strong>小さく見える</strong>けど、太陽の光が当たっている面が地球側を向くから<strong>丸く</strong>見えるんだよ。近い＝大きくて欠ける、遠い＝小さくて丸い、と覚えよう！"
+  },
+  {
+    "id": "sci3-moon-venus-detail",
+    "i": 16,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "よいの明星と明けの明星はもう少しくわしく教えてもらえますか？",
+    "source": "よいの明星と明けの明星はもう少しくわしく教えてもらえますか？"
+  },
+  {
+    "id": "sci3-moon-venus-detail",
+    "i": 17,
+    "voice": "Sulafat",
+    "text": "よいの明星は金星が太陽の東側（左側）にあるとき。日没後も金星がまだしずんでいないから西の空に見えるんだ。明けの明星は金星が太陽の西側（右側）にあるとき。太陽より先に金星がのぼるから、よあけ前の東の空に見えるんだよ",
+    "source": "<strong>よいの明星</strong>は金星が太陽の<strong>東側</strong>（左側）にあるとき。日没後も金星がまだ<ruby>沈<rp>(</rp><rt>しず</rt><rp>)</rp></ruby>んでいないから西の空に見えるんだ。<strong>明けの明星</strong>は金星が太陽の<strong>西側</strong>（右側）にあるとき。太陽より先に金星が<ruby>昇<rp>(</rp><rt>のぼ</rt><rp>)</rp></ruby>るから、<ruby>夜明<rp>(</rp><rt>よあ</rt><rp>)</rp></ruby>け前の東の空に見えるんだよ"
+  },
+  {
+    "id": "sci3-moon-venus-detail",
+    "i": 18,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "火星みたいな外惑星はどうなんですか？",
+    "source": "火星みたいな外惑星はどうなんですか？"
+  },
+  {
+    "id": "sci3-moon-venus-detail",
+    "i": 19,
+    "voice": "Sulafat",
+    "text": "がいわくせいは地球より外側を回っているから、太陽のはんたいがわにも位置できるんだ。だから真夜中にも見えるし、太陽光がほぼ正面から当たる面が見えるから満ち欠けはほとんどしない（ほぼ丸く見える）よ",
+    "source": "<strong><span class=\"keyword\"><span data-tooltip=\"地球より外側を公転する惑星。火星・木星・土星・天王星・海王星\"><ruby>外惑星<rp>(</rp><rt>がいわくせい</rt><rp>)</rp></ruby></span></span></strong>は地球より外側を回っているから、太陽の<ruby>反対側<rp>(</rp><rt>はんたいがわ</rt><rp>)</rp></ruby>にも位置できるんだ。だから<strong>真夜中にも見える</strong>し、太陽光がほぼ正面から当たる面が見えるから<strong>満ち欠けはほとんどしない</strong>（ほぼ丸く見える）よ"
+  },
+  {
+    "id": "sci3-moon-venus-detail",
+    "i": 24,
+    "voice": "Erinome",
+    "text": "太陽のちょっけいは月の約400倍ですが、地球からのきょりも約400倍あるため、見かけの大きさがほぼ同じに見えます。このぐうぜんが日食の美しさを生み出しています。",
+    "source": "<strong><span class=\"keyword\">太陽</span></strong>の<ruby>直径<rp>(</rp><rt>ちょっけい</rt><rp>)</rp></ruby>は月の約<strong>400倍</strong>ですが、地球からの<ruby>距離<rp>(</rp><rt>きょり</rt><rp>)</rp></ruby>も約<strong>400倍</strong>あるため、見かけの大きさが<strong>ほぼ同じ</strong>に見えます。この<ruby>偶然<rp>(</rp><rt>ぐうぜん</rt><rp>)</rp></ruby>が日食の美しさを生み出しています。"
+  },
+  {
+    "id": "sci3-moon-venus-detail",
+    "i": 25,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "太陽と月の見かけの大きさが同じって、すごいぐうぜんですね！",
+    "source": "太陽と月の見かけの大きさが同じって、すごい<ruby>偶然<rp>(</rp><rt>ぐうぜん</rt><rp>)</rp></ruby>ですね！"
+  },
+  {
+    "id": "sci3-moon-venus-detail",
+    "i": 26,
+    "voice": "Sulafat",
+    "text": "日食と月食、名前がにているけど、しくみはまったくちがうんだ。整理してみよう",
+    "source": "日食と月食、名前が<ruby>似<rp>(</rp><rt>に</rt><rp>)</rp></ruby>ているけど、しくみはまったく<ruby>違<rp>(</rp><rt>ちが</rt><rp>)</rp></ruby>うんだ。整理してみよう"
+  },
+  {
+    "id": "sci3-moon-venus-detail",
+    "i": 27,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "かいき日食ときんかん日食のちがいは何ですか？",
+    "source": "<ruby>皆既<rp>(</rp><rt>かいき</rt><rp>)</rp></ruby>日食と<ruby>金環<rp>(</rp><rt>きんかん</rt><rp>)</rp></ruby>日食のちがいは何ですか？"
+  },
+  {
+    "id": "sci3-moon-venus-detail",
+    "i": 28,
+    "voice": "Sulafat",
+    "text": "かいきにっしょくは月が太陽を完全にかくすもの。でも月の公転きどうはだえんだから、月が地球から遠いときは見かけが太陽より少し小さくなる。そうすると太陽のふちがリング状に見えるきんかんにっしょくになるんだよ",
+    "source": "<strong><ruby>皆既日食<rp>(</rp><rt>かいきにっしょく</rt><rp>)</rp></ruby></strong>は月が太陽を完全にかくすもの。でも月の公転<ruby>軌道<rp>(</rp><rt>きどう</rt><rp>)</rp></ruby>は<ruby>楕円<rp>(</rp><rt>だえん</rt><rp>)</rp></ruby>だから、月が地球から遠いときは見かけが太陽より少し小さくなる。そうすると太陽のふちがリング状に見える<strong><ruby>金環日食<rp>(</rp><rt>きんかんにっしょく</rt><rp>)</rp></ruby></strong>になるんだよ"
+  },
+  {
+    "id": "sci3-moon-venus-detail",
+    "i": 30,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "日食と月食って、見える場所に違いはあるんですか？",
+    "source": "日食と月食って、見える場所に違いはあるんですか？"
+  },
+  {
+    "id": "sci3-moon-venus-detail",
+    "i": 31,
+    "voice": "Sulafat",
+    "text": "大きな違いがあるよ！ 日食は月の影が地球上のごくかぎられた場所にしかおちないから、見える場所が限定されるんだ。一方月食は地球の影に月が入るから、月が見える場所ならどこでも観測できるよ",
+    "source": "大きな違いがあるよ！ <strong>日食</strong>は月の影が地球上のごく<ruby>限<rp>(</rp><rt>かぎ</rt><rp>)</rp></ruby>られた場所にしか<ruby>落<rp>(</rp><rt>お</rt><rp>)</rp></ruby>ちないから、<strong>見える場所が限定される</strong>んだ。一方<strong>月食</strong>は地球の影に月が入るから、<strong>月が見える場所ならどこでも観測できる</strong>よ"
+  },
+  {
+    "id": "sci3-solar-system-planets",
+    "i": 1,
+    "voice": "Erinome",
+    "text": "たいようけいには8つのわくせいがあり、大きくちきゅうがたわくせいともくせいがたわくせいに分けられます。",
+    "source": "<strong><ruby>太陽系<rp>(</rp><rt>たいようけい</rt><rp>)</rp></ruby></strong>には8つの<ruby>惑星<rp>(</rp><rt>わくせい</rt><rp>)</rp></ruby>があり、大きく<strong><span class=\"keyword\"><span data-tooltip=\"水星・金星・地球・火星の4惑星。岩石でできた小型で密度が高い惑星\"><ruby>地球型惑星<rp>(</rp><rt>ちきゅうがたわくせい</rt><rp>)</rp></ruby></span></span></strong>と<strong><span class=\"keyword\"><span data-tooltip=\"木星・土星・天王星・海王星の4惑星。気体でできた大型で密度が低い惑星\"><ruby>木星型惑星<rp>(</rp><rt>もくせいがたわくせい</rt><rp>)</rp></ruby></span></span></strong>に分けられます。"
+  },
+  {
+    "id": "sci3-solar-system-planets",
+    "i": 2,
+    "voice": "Sulafat",
+    "text": "太陽に近い順にすいせい・きんせい・地球・かせいが地球型惑星だよ。がんせきでできていて、小型でみつどが高いのが特徴だね",
+    "source": "太陽に近い順に<ruby>水星<rp>(</rp><rt>すいせい</rt><rp>)</rp></ruby>・<ruby>金星<rp>(</rp><rt>きんせい</rt><rp>)</rp></ruby>・地球・<ruby>火星<rp>(</rp><rt>かせい</rt><rp>)</rp></ruby>が<strong>地球型惑星</strong>だよ。<ruby>岩石<rp>(</rp><rt>がんせき</rt><rp>)</rp></ruby>でできていて、小型で<ruby>密度<rp>(</rp><rt>みつど</rt><rp>)</rp></ruby>が高いのが特徴だね"
+  },
+  {
+    "id": "sci3-solar-system-planets",
+    "i": 4,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "「すいきんちか」ですね！ じゃあ残りの4つは？",
+    "source": "「<ruby>水金地火<rp>(</rp><rt>すいきんちか</rt><rp>)</rp></ruby>」ですね！ じゃあ残りの4つは？"
+  },
+  {
+    "id": "sci3-solar-system-planets",
+    "i": 5,
+    "voice": "Sulafat",
+    "text": "もくせい・どせい・てんのうせい・かいおうせいが木星型惑星だよ。こっちはきたいでできていて、大型で密度が低いんだ。地球型とは正反対の特徴だね",
+    "source": "<ruby>木星<rp>(</rp><rt>もくせい</rt><rp>)</rp></ruby>・<ruby>土星<rp>(</rp><rt>どせい</rt><rp>)</rp></ruby>・<ruby>天王星<rp>(</rp><rt>てんのうせい</rt><rp>)</rp></ruby>・<ruby>海王星<rp>(</rp><rt>かいおうせい</rt><rp>)</rp></ruby>が<strong>木星型惑星</strong>だよ。こっちは<ruby>気体<rp>(</rp><rt>きたい</rt><rp>)</rp></ruby>でできていて、大型で密度が低いんだ。地球型とは正反対の特徴だね"
+  },
+  {
+    "id": "sci3-solar-system-planets",
+    "i": 6,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "気体でできてるって、地面がないんですか！？",
+    "source": "気体でできてるって、地面がないんですか！？"
+  },
+  {
+    "id": "sci3-solar-system-planets",
+    "i": 7,
+    "voice": "Sulafat",
+    "text": "その通り！ 木星や土星にはかたい地面がないんだ。他にもかせいと木星の間にはしょうわくせいがたくさんあって、こおりやちりでできたすい星も太陽系の仲間だよ",
+    "source": "その通り！ 木星や土星には<ruby>固<rp>(</rp><rt>かた</rt><rp>)</rp></ruby>い地面がないんだ。他にも<ruby>火星<rp>(</rp><rt>かせい</rt><rp>)</rp></ruby>と木星の間には<strong><ruby>小惑星<rp>(</rp><rt>しょうわくせい</rt><rp>)</rp></ruby></strong>がたくさんあって、<ruby>氷<rp>(</rp><rt>こおり</rt><rp>)</rp></ruby>や<ruby>塵<rp>(</rp><rt>ちり</rt><rp>)</rp></ruby>でできた<strong>すい星</strong>も太陽系の仲間だよ"
+  },
+  {
+    "id": "sci3-solar-system-planets",
+    "i": 12,
+    "voice": "Erinome",
+    "text": "太陽系の8つのわくせいには、それぞれどくじの特徴があります。まずは地球型惑星の4つから見ていきましょう。",
+    "source": "太陽系の8つの<ruby>惑星<rp>(</rp><rt>わくせい</rt><rp>)</rp></ruby>には、それぞれ<ruby>独自<rp>(</rp><rt>どくじ</rt><rp>)</rp></ruby>の特徴があります。まずは<strong><span class=\"keyword\"><span data-tooltip=\"水星・金星・地球・火星。岩石でできた小型・高密度の惑星\">地球型惑星</span></span></strong>の4つから見ていきましょう。"
+  },
+  {
+    "id": "sci3-solar-system-planets",
+    "i": 13,
+    "voice": "Sulafat",
+    "text": "まずすいせいは太陽に最も近い惑星で、表面にはクレーターがたくさんあるよ。大気がほとんどないから、月のような姿をしているんだ",
+    "source": "まず<strong><ruby>水星<rp>(</rp><rt>すいせい</rt><rp>)</rp></ruby></strong>は太陽に最も近い惑星で、表面には<strong>クレーター</strong>がたくさんあるよ。大気がほとんどないから、月のような姿をしているんだ"
+  },
+  {
+    "id": "sci3-solar-system-planets",
+    "i": 14,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "月に似てるんですね！ じゃあきんせいはどうですか？",
+    "source": "月に似てるんですね！ じゃあ<ruby>金星<rp>(</rp><rt>きんせい</rt><rp>)</rp></ruby>はどうですか？"
+  },
+  {
+    "id": "sci3-solar-system-planets",
+    "i": 15,
+    "voice": "Sulafat",
+    "text": "金星はにさんかたんその厚い大気に覆われていて、温室効果で表面温度がなんと約460℃にもなるんだ！ 太陽系で最も表面温度が高い惑星だよ",
+    "source": "<strong>金星</strong>は<ruby>二酸化炭素<rp>(</rp><rt>にさんかたんそ</rt><rp>)</rp></ruby>の<strong>厚い大気</strong>に覆われていて、<strong><span class=\"keyword\"><span data-tooltip=\"二酸化炭素の厚い大気による温室効果で約460℃\">温室効果</span></span></strong>で表面温度がなんと<strong>約460℃</strong>にもなるんだ！ 太陽系で最も表面温度が高い惑星だよ"
+  },
+  {
+    "id": "sci3-solar-system-planets",
+    "i": 16,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "460℃！？ 水星より太陽から遠いのに、金星の方が暑いんですか！",
+    "source": "460℃！？ 水星より太陽から遠いのに、金星の方が暑いんですか！"
+  },
+  {
+    "id": "sci3-solar-system-planets",
+    "i": 17,
+    "voice": "Sulafat",
+    "text": "いいところに気づいたね。水星は大気がほとんどないから熱がにげてしまう。でも金星は二酸化炭素の厚い大気が熱をとじ込めるから、ものすごく高温になるんだ",
+    "source": "いいところに気づいたね。水星は大気がほとんどないから熱が<ruby>逃<rp>(</rp><rt>に</rt><rp>)</rp></ruby>げてしまう。でも金星は二酸化炭素の厚い大気が熱を<ruby>閉<rp>(</rp><rt>と</rt><rp>)</rp></ruby>じ込めるから、ものすごく高温になるんだ"
+  },
+  {
+    "id": "sci3-solar-system-planets",
+    "i": 18,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "かせいはどんな惑星ですか？",
+    "source": "<ruby>火星<rp>(</rp><rt>かせい</rt><rp>)</rp></ruby>はどんな惑星ですか？"
+  },
+  {
+    "id": "sci3-solar-system-planets",
+    "i": 19,
+    "voice": "Sulafat",
+    "text": "火星は表面が赤く見える惑星だよ。さんかてつ（赤さび）が多いからなんだ。大気は非常に薄いのも特徴だね",
+    "source": "火星は表面が<strong>赤く</strong>見える惑星だよ。<ruby>酸化鉄<rp>(</rp><rt>さんかてつ</rt><rp>)</rp></ruby>（赤さび）が多いからなんだ。大気は<strong>非常に薄い</strong>のも特徴だね"
+  },
+  {
+    "id": "sci3-solar-system-planets",
+    "i": 20,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "木星型惑星にはどんな特徴がありますか？",
+    "source": "木星型惑星にはどんな特徴がありますか？"
+  },
+  {
+    "id": "sci3-solar-system-planets",
+    "i": 21,
+    "voice": "Sulafat",
+    "text": "もくせいは太陽系最大の惑星！ 表面にはだいせきはんという巨大なうずがあるんだ。どせいは大きなわ（リング）で有名だね。しかも密度が0.69g/cm³で水（1.00g/cm³）より小さいから、理論上は水に浮くんだ！",
+    "source": "<strong><ruby>木星<rp>(</rp><rt>もくせい</rt><rp>)</rp></ruby></strong>は太陽系<strong>最大</strong>の惑星！ 表面には<strong><span class=\"keyword\"><span data-tooltip=\"木星の表面にある巨大な渦模様\"><ruby>大赤斑<rp>(</rp><rt>だいせきはん</rt><rp>)</rp></ruby></span></span></strong>という巨大な<ruby>渦<rp>(</rp><rt>うず</rt><rp>)</rp></ruby>があるんだ。<strong><ruby>土星<rp>(</rp><rt>どせい</rt><rp>)</rp></ruby></strong>は大きな<strong><ruby>環<rp>(</rp><rt>わ</rt><rp>)</rp></ruby></strong>（リング）で有名だね。しかも密度が<strong>0.69g/cm³</strong>で水（1.00g/cm³）より小さいから、理論上は水に浮くんだ！"
+  },
+  {
+    "id": "sci3-solar-system-planets",
+    "i": 22,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "水に浮く惑星があるなんて！ 天王星と海王星は？",
+    "source": "水に浮く惑星があるなんて！ 天王星と海王星は？"
+  },
+  {
+    "id": "sci3-solar-system-planets",
+    "i": 23,
+    "voice": "Sulafat",
+    "text": "てんのうせいはじてんじくが横倒しになっていて、転がるように回っている変わった惑星だよ。かいおうせいは美しい青い色をしていて、太陽系で最も遠い惑星だね",
+    "source": "<strong><ruby>天王星<rp>(</rp><rt>てんのうせい</rt><rp>)</rp></ruby></strong>は<ruby>自転軸<rp>(</rp><rt>じてんじく</rt><rp>)</rp></ruby>が<strong>横倒し</strong>になっていて、転がるように回っている変わった惑星だよ。<strong><ruby>海王星<rp>(</rp><rt>かいおうせい</rt><rp>)</rp></ruby></strong>は美しい<strong>青い色</strong>をしていて、太陽系で最も遠い惑星だね"
+  },
+  {
+    "id": "sci3-solar-system-planets",
+    "i": 27,
+    "voice": "Erinome",
+    "text": "太陽系にはわくせい以外にもさまざまな天体があります。えいせい、しょうわくせい、すい星などです。",
+    "source": "太陽系には<ruby>惑星<rp>(</rp><rt>わくせい</rt><rp>)</rp></ruby>以外にもさまざまな天体があります。<strong><span class=\"keyword\"><span data-tooltip=\"惑星のまわりを公転する天体。月やガニメデなど\"><ruby>衛星<rp>(</rp><rt>えいせい</rt><rp>)</rp></ruby></span></span></strong>、<strong><span class=\"keyword\"><span data-tooltip=\"火星と木星の間に帯状に分布する小さな天体\"><ruby>小惑星<rp>(</rp><rt>しょうわくせい</rt><rp>)</rp></ruby></span></span></strong>、<strong><span class=\"keyword\"><span data-tooltip=\"氷と塵でできた天体。太陽に近づくと尾を引く\">すい星</span></span></strong>などです。"
+  },
+  {
+    "id": "sci3-solar-system-planets",
+    "i": 28,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "えいせいってどんな天体ですか？",
+    "source": "<ruby>衛星<rp>(</rp><rt>えいせい</rt><rp>)</rp></ruby>ってどんな天体ですか？"
+  },
+  {
+    "id": "sci3-solar-system-planets",
+    "i": 29,
+    "voice": "Sulafat",
+    "text": "衛星は惑星のまわりをこうてんする天体のことだよ。地球の衛星は月だね。もくせいにはガニメデ・カリスト・イオ・エウロパという有名な4つの衛星があるんだ",
+    "source": "衛星は<strong>惑星のまわりを<ruby>公転<rp>(</rp><rt>こうてん</rt><rp>)</rp></ruby>する天体</strong>のことだよ。地球の衛星は<strong>月</strong>だね。<ruby>木星<rp>(</rp><rt>もくせい</rt><rp>)</rp></ruby>には<strong>ガニメデ</strong>・<strong>カリスト</strong>・<strong>イオ</strong>・<strong>エウロパ</strong>という有名な4つの衛星があるんだ"
+  },
+  {
+    "id": "sci3-solar-system-planets",
+    "i": 30,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "木星には衛星が4つもあるんですね！ しょうわくせいはどこにあるんですか？",
+    "source": "木星には衛星が4つもあるんですね！ <ruby>小惑星<rp>(</rp><rt>しょうわくせい</rt><rp>)</rp></ruby>はどこにあるんですか？"
+  },
+  {
+    "id": "sci3-solar-system-planets",
+    "i": 31,
+    "voice": "Sulafat",
+    "text": "小惑星は主にかせいともくせいの間におびじょうに分布しているんだ。これをしょうわくせいたいというよ。形がふきそくで小さな天体がたくさん集まっているんだ",
+    "source": "小惑星は主に<strong><ruby>火星<rp>(</rp><rt>かせい</rt><rp>)</rp></ruby>と<ruby>木星<rp>(</rp><rt>もくせい</rt><rp>)</rp></ruby>の間</strong>に<ruby>帯状<rp>(</rp><rt>おびじょう</rt><rp>)</rp></ruby>に分布しているんだ。これを<strong><span class=\"keyword\"><span data-tooltip=\"火星と木星の間にある小惑星の集まり\"><ruby>小惑星帯<rp>(</rp><rt>しょうわくせいたい</rt><rp>)</rp></ruby></span></span></strong>というよ。形が<ruby>不規則<rp>(</rp><rt>ふきそく</rt><rp>)</rp></ruby>で小さな天体がたくさん集まっているんだ"
+  },
+  {
+    "id": "sci3-solar-system-planets",
+    "i": 32,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "すい星はどんな天体ですか？ 尾を引くイメージがありますが...",
+    "source": "すい星はどんな天体ですか？ 尾を引くイメージがありますが..."
+  },
+  {
+    "id": "sci3-solar-system-planets",
+    "i": 33,
+    "voice": "Sulafat",
+    "text": "すい星（すいせい）は氷とちりでできた天体で、だえん軌道で太陽のまわりを回っている。太陽に近づくと熱で氷がじょうはつして、ガスや塵が放出されて尾ができるんだよ",
+    "source": "すい星（<ruby>彗星<rp>(</rp><rt>すいせい</rt><rp>)</rp></ruby>）は<strong>氷と<ruby>塵<rp>(</rp><rt>ちり</rt><rp>)</rp></ruby></strong>でできた天体で、<ruby>楕円<rp>(</rp><rt>だえん</rt><rp>)</rp></ruby>軌道で太陽のまわりを回っている。太陽に近づくと熱で<strong>氷が<ruby>蒸発<rp>(</rp><rt>じょうはつ</rt><rp>)</rp></ruby></strong>して、ガスや塵が放出されて<strong>尾</strong>ができるんだよ"
+  },
+  {
+    "id": "sci3-solar-system-planets",
+    "i": 34,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "めいおうせいはもう惑星じゃないんですよね？",
+    "source": "<ruby>冥王星<rp>(</rp><rt>めいおうせい</rt><rp>)</rp></ruby>はもう惑星じゃないんですよね？"
+  },
+  {
+    "id": "sci3-solar-system-planets",
+    "i": 35,
+    "voice": "Sulafat",
+    "text": "そうだね。冥王星やエリスなどはかいおうせいより外側にある天体で、たいようけいがいえんてんたいに分類されているよ",
+    "source": "そうだね。冥王星やエリスなどは<ruby>海王星<rp>(</rp><rt>かいおうせい</rt><rp>)</rp></ruby>より外側にある天体で、<strong><span class=\"keyword\"><span data-tooltip=\"海王星より外側にある冥王星やエリスなどの天体\"><ruby>太陽系外縁天体<rp>(</rp><rt>たいようけいがいえんてんたい</rt><rp>)</rp></ruby></span></span></strong>に分類されているよ"
+  },
+  {
+    "id": "sci3-universe",
+    "i": 1,
+    "voice": "Erinome",
+    "text": "こうせいが数千億個集まった大集団をぎんがといいます。",
+    "source": "<ruby>恒星<rp>(</rp><rt>こうせい</rt><rp>)</rp></ruby>が数千億個集まった大集団を<strong><span class=\"keyword\"><span data-tooltip=\"恒星が数千億個集まった大集団。太陽系は銀河系（天の川銀河）に属する\"><ruby>銀河<rp>(</rp><rt>ぎんが</rt><rp>)</rp></ruby></span></span></strong>といいます。"
+  },
+  {
+    "id": "sci3-universe",
+    "i": 2,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "太陽系の外にはいったい何があるんですか？",
+    "source": "太陽系の外にはいったい何があるんですか？"
+  },
+  {
+    "id": "sci3-universe",
+    "i": 3,
+    "voice": "Sulafat",
+    "text": "太陽系はぎんがけい（天の川銀河）という巨大な星の集団に属しているんだ。うずまきえんばん状の形をしていて、恒星が数千億個も集まっているよ",
+    "source": "太陽系は<strong><ruby>銀河系<rp>(</rp><rt>ぎんがけい</rt><rp>)</rp></ruby></strong>（<strong>天の川銀河</strong>）という巨大な星の集団に属しているんだ。<ruby>渦巻<rp>(</rp><rt>うずま</rt><rp>)</rp></ruby>き<ruby>円盤<rp>(</rp><rt>えんばん</rt><rp>)</rp></ruby>状の形をしていて、恒星が数千億個も集まっているよ"
+  },
+  {
+    "id": "sci3-universe",
+    "i": 4,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "数千億個！？ 宇宙ってすごいスケールですね...",
+    "source": "数千億個！？ 宇宙ってすごいスケールですね..."
+  },
+  {
+    "id": "sci3-universe",
+    "i": 8,
+    "voice": "Sulafat",
+    "text": "しかも宇宙にはこのような銀河が無数にあるんだ。距離もとほうもなく大きいから、特別な単位を使うよ",
+    "source": "しかも宇宙にはこのような銀河が<strong>無数</strong>にあるんだ。距離も<ruby>途方<rp>(</rp><rt>とほう</rt><rp>)</rp></ruby>もなく大きいから、特別な単位を使うよ"
+  },
+  {
+    "id": "sci3-universe",
+    "i": 9,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "どんな単位ですか？",
+    "source": "どんな単位ですか？"
+  },
+  {
+    "id": "sci3-universe",
+    "i": 10,
+    "voice": "Sulafat",
+    "text": "光が1年間に進む距離を1こうねん、太陽と地球の平均距離を1てんもんたんいというよ。光の速さでも何年もかかる距離って、想像をこえるよね！",
+    "source": "光が1年間に進む距離を<strong>1<ruby>光年<rp>(</rp><rt>こうねん</rt><rp>)</rp></ruby></strong>、太陽と地球の平均距離を<strong>1<ruby>天文単位<rp>(</rp><rt>てんもんたんい</rt><rp>)</rp></ruby></strong>というよ。光の速さでも何年もかかる距離って、想像を<ruby>超<rp>(</rp><rt>こ</rt><rp>)</rp></ruby>えるよね！"
+  },
+  {
+    "id": "sci3-universe",
+    "i": 14,
+    "voice": "Erinome",
+    "text": "ぎんがけい（天の川銀河）の具体的な大きさを数字で見てみましょう。",
+    "source": "<strong><span class=\"keyword\"><span data-tooltip=\"太陽系が属する銀河。渦巻き円盤状で直径約10万光年\"><ruby>銀河系<rp>(</rp><rt>ぎんがけい</rt><rp>)</rp></ruby></span></span></strong>（天の川銀河）の具体的な大きさを数字で見てみましょう。"
+  },
+  {
+    "id": "sci3-universe",
+    "i": 15,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "銀河系ってどのくらいの大きさなんですか？",
+    "source": "銀河系ってどのくらいの大きさなんですか？"
+  },
+  {
+    "id": "sci3-universe",
+    "i": 16,
+    "voice": "Sulafat",
+    "text": "銀河系のちょっけいは約10万こうねん、あつさは約1.5万光年だよ。円盤のような形だから、直径に比べてかなり薄いんだ。恒星の数は約2000億個もあるんだよ",
+    "source": "銀河系の<ruby>直径<rp>(</rp><rt>ちょっけい</rt><rp>)</rp></ruby>は<strong>約10万<ruby>光年<rp>(</rp><rt>こうねん</rt><rp>)</rp></ruby></strong>、<ruby>厚<rp>(</rp><rt>あつ</rt><rp>)</rp></ruby>さは<strong>約1.5万光年</strong>だよ。円盤のような形だから、直径に比べてかなり薄いんだ。恒星の数は<strong>約2000億個</strong>もあるんだよ"
+  },
+  {
+    "id": "sci3-universe",
+    "i": 17,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "2000億個！ 太陽系はその中のどこにあるんですか？",
+    "source": "2000億個！ 太陽系はその中のどこにあるんですか？"
+  },
+  {
+    "id": "sci3-universe",
+    "i": 18,
+    "voice": "Sulafat",
+    "text": "太陽系は銀河系の中心から約3万光年の位置にあるんだ。銀河系のはんけいが約5万光年だから、ちょうど中心と端の中間あたりだね",
+    "source": "太陽系は銀河系の<strong>中心から約3万光年</strong>の位置にあるんだ。銀河系の<ruby>半径<rp>(</rp><rt>はんけい</rt><rp>)</rp></ruby>が約5万光年だから、ちょうど中心と端の中間あたりだね"
+  },
+  {
+    "id": "sci3-universe",
+    "i": 19,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "光年とか天文単位って、具体的にどれくらいの距離なんですか？",
+    "source": "光年とか天文単位って、具体的にどれくらいの距離なんですか？"
+  },
+  {
+    "id": "sci3-universe",
+    "i": 20,
+    "voice": "Sulafat",
+    "text": "1てんもんたんいは太陽と地球の間の平均距離で約1.5億kmだよ。1光年は光が1年で進む距離で約9.5兆km。つまり1光年は約6.3万天文単位にもなるんだ！",
+    "source": "<strong>1<ruby>天文単位<rp>(</rp><rt>てんもんたんい</rt><rp>)</rp></ruby></strong>は太陽と地球の間の平均距離で<strong>約1.5億km</strong>だよ。<strong>1光年</strong>は光が1年で進む距離で<strong>約9.5兆km</strong>。つまり1光年は<strong>約6.3万天文単位</strong>にもなるんだ！"
+  },
+  {
+    "id": "sci3-universe",
+    "i": 21,
+    "voice": "Achird",
+    "style": "A Japanese middle-school boy asking his teacher a question in standard Japanese. Naturally high-pitched, light youthful speaking voice, clear and relaxed, gentle and curious. Sound like a 13-year-old student. No background noise.",
+    "text": "9.5兆km！ 宇宙のスケールってとんでもないですね...",
+    "source": "9.5兆km！ 宇宙のスケールってとんでもないですね..."
+  },
+  {
+    "id": "sci3-universe",
+    "i": 22,
+    "voice": "Sulafat",
+    "text": "たとえば太陽から木星までの距離は5.20天文単位、つまり約7.8億kmだよ。でもこれですら銀河系の大きさと比べたらびびたるものなんだ",
+    "source": "たとえば太陽から木星までの距離は5.20天文単位、つまり約7.8億kmだよ。でもこれですら銀河系の大きさと比べたら<ruby>微々<rp>(</rp><rt>びび</rt><rp>)</rp></ruby>たるものなんだ"
   }
 ]

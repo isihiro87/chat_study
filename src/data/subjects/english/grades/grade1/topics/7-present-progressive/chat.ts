@@ -297,11 +297,11 @@ export const presentProgressiveChat: HistoryChat = {
     },
     {
       type: 'comparison',
-      title: 'いつの動作かな？',
+      title: '今していることをたずねよう',
       rows: [
-        ['毎朝', 'I walk to school every morning.'],
-        ['今', 'I am walking to school now.'],
-        ['今の動作を聞く', 'Are you walking to school now?'],
+        ['何を', 'What are you reading?'],
+        ['どこで', 'Where are you reading?'],
+        ['だれと', 'Who are you reading with?'],
       ],
     },
     {

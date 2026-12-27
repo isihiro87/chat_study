@@ -102,7 +102,8 @@ export const solutionProperties: Topic = {
             },
             {
               type: 'conclusion',
-              conclusion: '質量パーセント濃度＝溶質÷溶液×100。溶液＝溶質＋溶媒！',
+              conclusion:
+                '質量パーセント濃度＝溶質÷溶液×100。溶液＝溶質＋溶媒！',
               keywords: [
                 { text: '質量パーセント濃度', isImportant: true },
                 { text: '溶液＝溶質＋溶媒', isImportant: true },
@@ -132,7 +133,8 @@ export const solutionProperties: Topic = {
             },
             {
               type: 'conclusion',
-              conclusion: '再結晶＝冷却で結晶を取り出す方法。溶解度曲線で予測できる！',
+              conclusion:
+                '再結晶＝冷却で結晶を取り出す方法。溶解度曲線で予測できる！',
               keywords: [
                 { text: '溶解度', isImportant: true },
                 { text: '再結晶', isImportant: true },
@@ -145,29 +147,167 @@ export const solutionProperties: Topic = {
     },
     videos: [],
     flashcards: [
-      { id: 'sci1-slp-fc1', front: '溶質', back: '水などにとけている物質を何という？', explanation: '食塩水では食塩が溶質。', difficulty: 'basic' },
-      { id: 'sci1-slp-fc2', front: '溶媒', back: '溶質をとかしている液体を何という？', explanation: '食塩水では水が溶媒。', difficulty: 'basic' },
-      { id: 'sci1-slp-fc3', front: '溶液', back: '溶質が溶媒にとけた液体を何という？', explanation: '透明でも色がある場合がある。', difficulty: 'basic' },
-      { id: 'sci1-slp-fc4', front: '水溶液', back: '水が溶媒である溶液を何という？', explanation: '食塩水、砂糖水などが代表例。', difficulty: 'basic' },
-      { id: 'sci1-slp-fc5', front: 'ろ過', back: '液体にとけていない固体を、ろ紙で分ける操作を何という？', explanation: 'とけた物質はろ紙を通り抜ける。', difficulty: 'basic' },
-      { id: 'sci1-slp-fc6', front: '溶解度', back: '一定量の水にとける物質の最大量を何という？', explanation: '温度によって変わる。', difficulty: 'standard' },
-      { id: 'sci1-slp-fc7', front: '飽和水溶液', back: 'それ以上物質がとけきれない水溶液を何という？', explanation: 'とける限界に達した水溶液。', difficulty: 'standard' },
-      { id: 'sci1-slp-fc8', front: '再結晶', back: '温度による溶解度の差を利用して結晶を取り出すことを何という？', explanation: '硝酸カリウムなどでよく扱う。', difficulty: 'standard' },
-      { id: 'sci1-slp-fc9', front: '（質量パーセント）濃度', back: '水溶液全体の質量に対する溶質の質量の割合を何という？', explanation: '質量パーセント濃度で表す。', difficulty: 'standard' },
-      { id: 'sci1-slp-fc10', front: '溶質', back: '砂糖水で、砂糖のようにとけている物質を何という？', explanation: 'とけているものが溶質。', difficulty: 'basic' },
-      { id: 'sci1-slp-fc11', front: '溶媒', back: '砂糖水で、水のように溶質をとかしている液体を何という？', explanation: 'とかす側の液体が溶媒。', difficulty: 'basic' },
-      { id: 'sci1-slp-fc12', front: '溶液', back: '溶質が溶媒にとけた液体を何という？', explanation: '食塩水や砂糖水が例。', difficulty: 'basic' },
-      { id: 'sci1-slp-fc13', front: '透明', back: '水溶液は透明か、不透明か？', explanation: '色がついていても、すき通っていれば水溶液。', difficulty: 'basic' },
-      { id: 'sci1-slp-fc14', front: 'ろ液', back: 'ろ過で、ろ紙を通って出てきた液体を何という？', explanation: 'ろ紙を通った液体。', difficulty: 'standard' },
-      { id: 'sci1-slp-fc15', front: 'とけ残る', back: '溶解度をこえた量の物質を入れると、余った物質はどうなる？', explanation: 'とける量には限界がある。', difficulty: 'standard' },
-      { id: 'sci1-slp-fc16', front: '溶質の質量÷水溶液の質量×100', back: '質量パーセント濃度を求める式を答えよ。', explanation: '水溶液の質量＝溶質＋溶媒。', difficulty: 'standard' },
-      { id: 'sci1-slp-fc17', front: '20％', back: '水80gに食塩20gをとかした食塩水の質量パーセント濃度は何％か？', explanation: '20÷100×100＝20％。', difficulty: 'standard' },
-      { id: 'sci1-slp-fc18', front: '再結晶', back: '温度による溶解度の差を利用して結晶を取り出す方法を何という？', explanation: '冷やすと結晶が出ることがある。', difficulty: 'advanced' },
-      { id: 'sci1-slp-fc19', front: 'ろうと・ろ紙・ガラス棒', back: 'ろ過に使う代表的な3つの器具を答えよ。', explanation: 'ろうとにろ紙をのせ、ガラス棒で液体を伝わらせて注ぐ。', difficulty: 'standard' },
-      { id: 'sci1-slp-fc20', front: '液体をこぼさず静かに伝わらせるため', back: 'ろ過でガラス棒を使う理由は？', explanation: 'ガラス棒に液体を伝わらせると、ろ紙の外にこぼれにくい。', difficulty: 'standard' },
-      { id: 'sci1-slp-fc21', front: '通り抜ける（粒が小さいため）', back: '水溶液をろ過すると、溶質はろ紙を通り抜ける？残る？', explanation: 'とけた物質の粒は非常に小さく、ろ紙の穴を通り抜ける。', difficulty: 'advanced' },
-      { id: 'sci1-slp-fc22', front: '溶液の質量＝溶質の質量＋溶媒の質量', back: '溶液の質量はどう求める？', explanation: '水100g＋食塩25gなら溶液は125gとなる。', difficulty: 'standard' },
-      { id: 'sci1-slp-fc23', front: '砂など水にとけない固体（ろ紙の上に残る）', back: 'ろ過で分けられるのはどんなもの？', explanation: 'とけていない固体だけがろ紙上に残る。', difficulty: 'advanced' },
+      {
+        id: 'sci1-slp-fc1',
+        front: '溶質',
+        back: '水などにとけている物質を何という？',
+        explanation: '食塩水では食塩が溶質。',
+        difficulty: 'basic',
+      },
+      {
+        id: 'sci1-slp-fc2',
+        front: '溶媒',
+        back: '溶質をとかしている液体を何という？',
+        explanation: '食塩水では水が溶媒。',
+        difficulty: 'basic',
+      },
+      {
+        id: 'sci1-slp-fc3',
+        front: '溶液',
+        back: '溶質が溶媒にとけた液体を何という？',
+        explanation: '透明でも色がある場合がある。',
+        difficulty: 'basic',
+      },
+      {
+        id: 'sci1-slp-fc4',
+        front: '水溶液',
+        back: '水が溶媒である溶液を何という？',
+        explanation: '食塩水、砂糖水などが代表例。',
+        difficulty: 'basic',
+      },
+      {
+        id: 'sci1-slp-fc5',
+        front: 'ろ過',
+        back: '液体にとけていない固体を、ろ紙で分ける操作を何という？',
+        explanation: 'とけた物質はろ紙を通り抜ける。',
+        difficulty: 'basic',
+      },
+      {
+        id: 'sci1-slp-fc6',
+        front: '溶解度',
+        back: '一定量の水にとける物質の最大量を何という？',
+        explanation: '温度によって変わる。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'sci1-slp-fc7',
+        front: '飽和水溶液',
+        back: 'それ以上物質がとけきれない水溶液を何という？',
+        explanation: 'とける限界に達した水溶液。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'sci1-slp-fc8',
+        front: '再結晶',
+        back: '温度による溶解度の差を利用して結晶を取り出すことを何という？',
+        explanation: '硝酸カリウムなどでよく扱う。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'sci1-slp-fc9',
+        front: '（質量パーセント）濃度',
+        back: '水溶液全体の質量に対する溶質の質量の割合を何という？',
+        explanation: '質量パーセント濃度で表す。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'sci1-slp-fc10',
+        front: '溶質',
+        back: '砂糖水で、砂糖のようにとけている物質を何という？',
+        explanation: 'とけているものが溶質。',
+        difficulty: 'basic',
+      },
+      {
+        id: 'sci1-slp-fc11',
+        front: '溶媒',
+        back: '砂糖水で、水のように溶質をとかしている液体を何という？',
+        explanation: 'とかす側の液体が溶媒。',
+        difficulty: 'basic',
+      },
+      {
+        id: 'sci1-slp-fc12',
+        front: '溶液',
+        back: '溶質が溶媒にとけた液体を何という？',
+        explanation: '食塩水や砂糖水が例。',
+        difficulty: 'basic',
+      },
+      {
+        id: 'sci1-slp-fc13',
+        front: '透明',
+        back: '水溶液は透明か、不透明か？',
+        explanation: '色がついていても、すき通っていれば水溶液。',
+        difficulty: 'basic',
+      },
+      {
+        id: 'sci1-slp-fc14',
+        front: 'ろ液',
+        back: 'ろ過で、ろ紙を通って出てきた液体を何という？',
+        explanation: 'ろ紙を通った液体。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'sci1-slp-fc15',
+        front: 'とけ残る',
+        back: '溶解度をこえた量の物質を入れると、余った物質はどうなる？',
+        explanation: 'とける量には限界がある。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'sci1-slp-fc16',
+        front: '溶質の質量÷水溶液の質量×100',
+        back: '質量パーセント濃度を求める式を答えよ。',
+        explanation: '水溶液の質量＝溶質＋溶媒。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'sci1-slp-fc17',
+        front: '20％',
+        back: '水80gに食塩20gをとかした食塩水の質量パーセント濃度は何％か？',
+        explanation: '20÷100×100＝20％。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'sci1-slp-fc18',
+        front: '再結晶',
+        back: '温度による溶解度の差を利用して結晶を取り出す方法を何という？',
+        explanation: '冷やすと結晶が出ることがある。',
+        difficulty: 'advanced',
+      },
+      {
+        id: 'sci1-slp-fc19',
+        front: 'ろうと・ろ紙・ガラス棒',
+        back: 'ろ過に使う代表的な3つの器具を答えよ。',
+        explanation: 'ろうとにろ紙をのせ、ガラス棒で液体を伝わらせて注ぐ。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'sci1-slp-fc20',
+        front: '液体をこぼさず静かに伝わらせるため',
+        back: 'ろ過でガラス棒を使う理由は？',
+        explanation: 'ガラス棒に液体を伝わらせると、ろ紙の外にこぼれにくい。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'sci1-slp-fc21',
+        front: '通り抜ける（粒が小さいため）',
+        back: '水溶液をろ過すると、溶質はろ紙を通り抜ける？残る？',
+        explanation: 'とけた物質の粒は非常に小さく、ろ紙の穴を通り抜ける。',
+        difficulty: 'advanced',
+      },
+      {
+        id: 'sci1-slp-fc22',
+        front: '溶液の質量＝溶質の質量＋溶媒の質量',
+        back: '溶液の質量はどう求める？',
+        explanation: '水100g＋食塩25gなら溶液は125gとなる。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'sci1-slp-fc23',
+        front: '砂など水にとけない固体（ろ紙の上に残る）',
+        back: 'ろ過で分けられるのはどんなもの？',
+        explanation: 'とけていない固体だけがろ紙上に残る。',
+        difficulty: 'advanced',
+      },
     ],
     quiz: {
       questions: [
@@ -206,7 +346,12 @@ export const solutionProperties: Topic = {
         {
           id: 'sci1-slp-q5',
           question: 'ろ過でガラス棒を使う主な理由はどれですか。',
-          options: ['液体を沸騰させるため', '液体を静かに伝わらせるため', '固体をとかすため', '温度を下げるため'],
+          options: [
+            '液体を沸騰させるため',
+            '液体を静かに伝わらせるため',
+            '固体をとかすため',
+            '温度を下げるため',
+          ],
           correctIndex: 1,
           explanation: '液体をガラス棒に伝わらせ、こぼれにくくします。',
           difficulty: 'standard',
@@ -221,7 +366,8 @@ export const solutionProperties: Topic = {
         },
         {
           id: 'sci1-slp-q7',
-          question: '水溶液全体の質量に対する溶質の質量の割合を表すものはどれですか。',
+          question:
+            '水溶液全体の質量に対する溶質の質量の割合を表すものはどれですか。',
           options: ['密度', '体積', '気圧', '質量パーセント濃度'],
           correctIndex: 3,
           explanation: '濃度は溶質の割合を表します。',
@@ -261,10 +407,11 @@ export const solutionProperties: Topic = {
         },
         {
           id: 'sci1-slp-q12',
-          question: '水を溶媒とする溶液を何といいますか。',
-          options: ['飽和', '水溶液', '再結晶', '蒸留'],
-          correctIndex: 1,
-          explanation: '水に物質がとけた溶液です。',
+          question: '食塩10 gを水90 gにすべてとかした。食塩水の質量は？',
+          options: ['10 g', '80 g', '90 g', '100 g'],
+          correctIndex: 3,
+          explanation:
+            '溶液の質量は溶質と溶媒の質量の合計です。10＋90＝100 g です。',
           difficulty: 'basic',
         },
         {
@@ -291,7 +438,12 @@ export const solutionProperties: Topic = {
         {
           id: 'sci1-slp-q15',
           question: 'ろ過でガラス棒を使う理由はどれですか。',
-          options: ['液体をこぼさず伝わらせるため', '液体を冷やすため', '固体を燃やすため', '電気を通すため'],
+          options: [
+            '液体をこぼさず伝わらせるため',
+            '液体を冷やすため',
+            '固体を燃やすため',
+            '電気を通すため',
+          ],
           correctIndex: 0,
           explanation: 'ガラス棒を伝わせると液体を静かに注げます。',
           difficulty: 'standard',
@@ -299,17 +451,24 @@ export const solutionProperties: Topic = {
         {
           id: 'sci1-slp-q16',
           question: '水溶液について正しいものはどれですか。',
-          options: ['必ず無色である', '必ずにごっている', '透明である', '必ず固体をふくむ'],
+          options: [
+            '必ず無色である',
+            '必ずにごっている',
+            '透明である',
+            '必ず固体をふくむ',
+          ],
           correctIndex: 2,
           explanation: '水溶液は色がついていても透明です。',
           difficulty: 'standard',
         },
         {
           id: 'sci1-slp-q17',
-          question: '一定量の水にとける物質の最大量を何といいますか。',
-          options: ['密度', '質量', '溶解度', '体積'],
-          correctIndex: 2,
-          explanation: '溶解度は最大でどれだけとけるかを表します。',
+          question:
+            'ある温度で水100 gに最大36 gとける物質がある。同じ温度で水50 gにとける最大の質量は？',
+          options: ['9 g', '18 g', '36 g', '72 g'],
+          correctIndex: 1,
+          explanation:
+            '水の質量が半分なので、とける量も半分です。36÷2＝18 g です。',
           difficulty: 'standard',
         },
         {
@@ -330,7 +489,8 @@ export const solutionProperties: Topic = {
         },
         {
           id: 'sci1-slp-q20',
-          question: '水80gに砂糖20gをとかした水溶液の質量パーセント濃度はどれですか。',
+          question:
+            '水80gに砂糖20gをとかした水溶液の質量パーセント濃度はどれですか。',
           options: ['25％', '80％', '100％', '20％'],
           correctIndex: 3,
           explanation: '20÷100×100＝20％です。',
@@ -338,7 +498,8 @@ export const solutionProperties: Topic = {
         },
         {
           id: 'sci1-slp-q21',
-          question: '溶液の質量が200g、溶質の質量が50gのとき、質量パーセント濃度はどれですか。',
+          question:
+            '溶液の質量が200g、溶質の質量が50gのとき、質量パーセント濃度はどれですか。',
           options: ['25％', '10％', '20％', '50％'],
           correctIndex: 0,
           explanation: '50÷200×100＝25％です。',
@@ -346,7 +507,8 @@ export const solutionProperties: Topic = {
         },
         {
           id: 'sci1-slp-q22',
-          question: '温度を下げると溶解度が大きく下がる物質では、冷やすと何が出やすいですか。',
+          question:
+            '温度を下げると溶解度が大きく下がる物質では、冷やすと何が出やすいですか。',
           options: ['気体', '結晶', '火花', '磁力'],
           correctIndex: 1,
           explanation: 'とけきれなくなった物質が結晶として出ます。',
@@ -354,7 +516,8 @@ export const solutionProperties: Topic = {
         },
         {
           id: 'sci1-slp-q23',
-          question: '温度による溶解度の差を利用して結晶を取り出す方法はどれですか。',
+          question:
+            '温度による溶解度の差を利用して結晶を取り出す方法はどれですか。',
           options: ['ろ過', '蒸留', '展性', '再結晶'],
           correctIndex: 3,
           explanation: '再結晶は溶解度の差を利用します。',
@@ -363,7 +526,12 @@ export const solutionProperties: Topic = {
         {
           id: 'sci1-slp-q24',
           question: 'ろ過で分けられるものとして最も適切なものはどれですか。',
-          options: ['水にとけた食塩', '水にとけた砂糖', '水に混じった砂', '水とエタノール'],
+          options: [
+            '水にとけた食塩',
+            '水にとけた砂糖',
+            '水に混じった砂',
+            '水とエタノール',
+          ],
           correctIndex: 2,
           explanation: '水にとけていない砂はろ紙で分けられます。',
           difficulty: 'advanced',
@@ -383,8 +551,14 @@ export const solutionProperties: Topic = {
         },
         {
           id: 'sci1-slp-q26',
-          question: '硝酸カリウムのように温度で溶解度が大きく変わる物質を水に多くとかし、冷やしたときに起こりやすいことはどれですか。',
-          options: ['金属になる', '石灰水になる', '酸素が発生する', '結晶が出る'],
+          question:
+            '硝酸カリウムのように温度で溶解度が大きく変わる物質を水に多くとかし、冷やしたときに起こりやすいことはどれですか。',
+          options: [
+            '金属になる',
+            '石灰水になる',
+            '酸素が発生する',
+            '結晶が出る',
+          ],
           correctIndex: 3,
           explanation: '冷やすととけきれなくなり、結晶が出やすいです。',
           difficulty: 'advanced',
@@ -444,8 +618,7 @@ export const solutionProperties: Topic = {
               highlight: '16.7%',
             },
           ],
-          answer:
-            '16.7%。溶液の質量＝30＋150＝180g。濃度＝30÷180×100≒16.7%',
+          answer: '16.7%。溶液の質量＝30＋150＝180g。濃度＝30÷180×100≒16.7%',
         },
         {
           id: 'sci1-slp-ex3',
@@ -460,8 +633,7 @@ export const solutionProperties: Topic = {
             },
             {
               title: 'Step 2: 数値を代入',
-              content:
-                '溶質の質量 ＝ 250 × 8 ÷ 100 ＝ 20g',
+              content: '溶質の質量 ＝ 250 × 8 ÷ 100 ＝ 20g',
               highlight: '250 × 8 ÷ 100 ＝ 20',
             },
             {
@@ -471,8 +643,7 @@ export const solutionProperties: Topic = {
               highlight: '20g',
             },
           ],
-          answer:
-            '20g。溶質＝250×8÷100＝20g',
+          answer: '20g。溶質＝250×8÷100＝20g',
         },
         {
           id: 'sci1-slp-ex4',
@@ -487,8 +658,7 @@ export const solutionProperties: Topic = {
             },
             {
               title: 'Step 2: 水を加えた後の溶液の質量を求める',
-              content:
-                '新しい溶液の質量 ＝ 200g ＋ 100g ＝ 300g',
+              content: '新しい溶液の質量 ＝ 200g ＋ 100g ＝ 300g',
               highlight: '200 ＋ 100 ＝ 300',
             },
             {

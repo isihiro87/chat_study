@@ -72,7 +72,8 @@ export const stateChange: Topic = {
             },
             {
               type: 'conclusion',
-              conclusion: '状態変化＝温度で固体・液体・気体の間を行き来する変化！',
+              conclusion:
+                '状態変化＝温度で固体・液体・気体の間を行き来する変化！',
               keywords: [
                 { text: '状態変化', isImportant: true },
                 { text: '融解・凝固', isImportant: true },
@@ -126,7 +127,8 @@ export const stateChange: Topic = {
           slides: [
             {
               type: 'question',
-              question: '赤ワインを加熱するとエタノールだけ取り出せるのはなぜ？',
+              question:
+                '赤ワインを加熱するとエタノールだけ取り出せるのはなぜ？',
               subtext: '蒸留のしくみ',
               emoji: '🍷',
             },
@@ -154,21 +156,112 @@ export const stateChange: Topic = {
     },
     videos: [],
     flashcards: [
-      { id: 'sci1-sc-fc1', front: '状態変化', back: '固体・液体・気体の状態が変わることを何という？', explanation: '物質そのものは変わらない。', difficulty: 'standard' },
-      { id: 'sci1-sc-fc2', front: '融点', back: '固体が液体に変わる温度を何という？', explanation: '純物質では決まった温度になる。', difficulty: 'standard' },
-      { id: 'sci1-sc-fc3', front: '沸点', back: '液体が沸騰して気体に変わる温度を何という？', explanation: '水は約100℃で沸騰する。', difficulty: 'standard' },
-      { id: 'sci1-sc-fc4', front: '変わらない（体積は変わることがある）', back: '状態が変わっても、物質の質量は変わる？', explanation: '状態変化では粒子の数が変わらないため。', difficulty: 'advanced' },
-      { id: 'sci1-sc-fc5', front: '蒸留', back: '液体を沸騰させ、出てきた気体を冷やして再び液体として集める操作を何という？', explanation: '沸点の違いを利用する。', difficulty: 'advanced' },
-      { id: 'sci1-sc-fc6', front: '氷になると体積が増え、密度が小さくなる', back: '水の状態変化に見られる特殊な性質は何か？', explanation: '氷が水に浮く理由となる。', difficulty: 'advanced' },
-      { id: 'sci1-sc-fc7', front: '沸点', back: '液体が沸騰して気体に変わる温度を何という？', explanation: '水の沸点は約100℃。', difficulty: 'standard' },
-      { id: 'sci1-sc-fc8', front: '変わらない', back: '水が氷になると、質量は変わるか？', explanation: '状態変化では質量は変わらない。', difficulty: 'advanced' },
-      { id: 'sci1-sc-fc9', front: '蒸留', back: '液体どうしの混合物を沸点の違いで分ける操作を何という？', explanation: 'エタノールと水の分離などで使う。', difficulty: 'advanced' },
-      { id: 'sci1-sc-fc10', front: '融解', back: '固体が液体に変わる状態変化を何という？', explanation: '氷が水になる変化。融点で起こる。', difficulty: 'standard' },
-      { id: 'sci1-sc-fc11', front: '凝固', back: '液体が固体に変わる状態変化を何という？', explanation: '水が氷になる変化。', difficulty: 'standard' },
-      { id: 'sci1-sc-fc12', front: '蒸発', back: '液体が気体に変わる状態変化を何という？', explanation: '水が水蒸気になる変化。沸点で激しく起こると沸騰。', difficulty: 'standard' },
-      { id: 'sci1-sc-fc13', front: '凝縮', back: '気体が液体に変わる状態変化を何という？', explanation: '水蒸気が冷えて水になる変化。', difficulty: 'standard' },
-      { id: 'sci1-sc-fc14', front: '沸点が低い物質', back: '蒸留で先に多く出てくるのは沸点の低い物質か高い物質か？', explanation: '沸点が低い方が早く気体になり、先に出てくる。', difficulty: 'advanced' },
-      { id: 'sci1-sc-fc15', front: '加えた熱が状態変化に使われるから', back: '純粋な物質を加熱したとき、状態変化中に温度が一定になる理由は？', explanation: '熱は粒子の配置を変えるために使われ、温度上昇には使われない。', difficulty: 'advanced' },
+      {
+        id: 'sci1-sc-fc1',
+        front: '状態変化',
+        back: '固体・液体・気体の状態が変わることを何という？',
+        explanation: '物質そのものは変わらない。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'sci1-sc-fc2',
+        front: '融点',
+        back: '固体が液体に変わる温度を何という？',
+        explanation: '純物質では決まった温度になる。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'sci1-sc-fc3',
+        front: '沸点',
+        back: '液体が沸騰して気体に変わる温度を何という？',
+        explanation: '水は約100℃で沸騰する。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'sci1-sc-fc4',
+        front: '変わらない（体積は変わることがある）',
+        back: '状態が変わっても、物質の質量は変わる？',
+        explanation: '状態変化では粒子の数が変わらないため。',
+        difficulty: 'advanced',
+      },
+      {
+        id: 'sci1-sc-fc5',
+        front: '蒸留',
+        back: '液体を沸騰させ、出てきた気体を冷やして再び液体として集める操作を何という？',
+        explanation: '沸点の違いを利用する。',
+        difficulty: 'advanced',
+      },
+      {
+        id: 'sci1-sc-fc6',
+        front: '氷になると体積が増え、密度が小さくなる',
+        back: '水の状態変化に見られる特殊な性質は何か？',
+        explanation: '氷が水に浮く理由となる。',
+        difficulty: 'advanced',
+      },
+      {
+        id: 'sci1-sc-fc7',
+        front: '沸点',
+        back: '液体が沸騰して気体に変わる温度を何という？',
+        explanation: '水の沸点は約100℃。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'sci1-sc-fc8',
+        front: '変わらない',
+        back: '水が氷になると、質量は変わるか？',
+        explanation: '状態変化では質量は変わらない。',
+        difficulty: 'advanced',
+      },
+      {
+        id: 'sci1-sc-fc9',
+        front: '蒸留',
+        back: '液体どうしの混合物を沸点の違いで分ける操作を何という？',
+        explanation: 'エタノールと水の分離などで使う。',
+        difficulty: 'advanced',
+      },
+      {
+        id: 'sci1-sc-fc10',
+        front: '融解',
+        back: '固体が液体に変わる状態変化を何という？',
+        explanation: '氷が水になる変化。融点で起こる。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'sci1-sc-fc11',
+        front: '凝固',
+        back: '液体が固体に変わる状態変化を何という？',
+        explanation: '水が氷になる変化。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'sci1-sc-fc12',
+        front: '蒸発',
+        back: '液体が気体に変わる状態変化を何という？',
+        explanation: '水が水蒸気になる変化。沸点で激しく起こると沸騰。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'sci1-sc-fc13',
+        front: '凝縮',
+        back: '気体が液体に変わる状態変化を何という？',
+        explanation: '水蒸気が冷えて水になる変化。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'sci1-sc-fc14',
+        front: '沸点が低い物質',
+        back: '蒸留で先に多く出てくるのは沸点の低い物質か高い物質か？',
+        explanation: '沸点が低い方が早く気体になり、先に出てくる。',
+        difficulty: 'advanced',
+      },
+      {
+        id: 'sci1-sc-fc15',
+        front: '加えた熱が状態変化に使われるから',
+        back: '純粋な物質を加熱したとき、状態変化中に温度が一定になる理由は？',
+        explanation:
+          '熱は粒子の配置を変えるために使われ、温度上昇には使われない。',
+        difficulty: 'advanced',
+      },
     ],
     quiz: {
       questions: [
@@ -182,7 +275,8 @@ export const stateChange: Topic = {
         },
         {
           id: 'sci1-sc-q2',
-          question: '液体を沸騰させ、出た気体を冷やして液体として集める操作はどれですか。',
+          question:
+            '液体を沸騰させ、出た気体を冷やして液体として集める操作はどれですか。',
           options: ['ろ過', '再結晶', '蒸留', '展性'],
           correctIndex: 2,
           explanation: '蒸留は沸点の違いを利用します。',
@@ -191,7 +285,12 @@ export const stateChange: Topic = {
         {
           id: 'sci1-sc-q3',
           question: '状態変化について正しいものはどれですか。',
-          options: ['質量は必ず増える', '質量は変わらない', '物質そのものが別の物質に変わる', '密度は必ず変わらない'],
+          options: [
+            '質量は必ず増える',
+            '質量は変わらない',
+            '物質そのものが別の物質に変わる',
+            '密度は必ず変わらない',
+          ],
           correctIndex: 1,
           explanation: '状態が変わっても物質の量は変わりません。',
           difficulty: 'advanced',
@@ -199,7 +298,12 @@ export const stateChange: Topic = {
         {
           id: 'sci1-sc-q4',
           question: '氷が水に浮く理由として最も適切なものはどれですか。',
-          options: ['氷の質量が0になるから', '氷は水にとけないから', '氷の温度が高いから', '氷の密度が水より小さいから'],
+          options: [
+            '氷の質量が0になるから',
+            '氷は水にとけないから',
+            '氷の温度が高いから',
+            '氷の密度が水より小さいから',
+          ],
           correctIndex: 3,
           explanation: '氷は水より密度が小さいため浮きます。',
           difficulty: 'advanced',
@@ -238,10 +342,16 @@ export const stateChange: Topic = {
         },
         {
           id: 'sci1-sc-q9',
-          question: '固体が液体に変わる温度を何といいますか。',
-          options: ['融点', '沸点', '密度', '濃度'],
-          correctIndex: 0,
-          explanation: '固体がとける温度が融点です。',
+          question: '液体が沸騰するとき、液体の内部にできる泡の主な正体は？',
+          options: [
+            '液体にとけていた酸素',
+            '外から入った空気',
+            '液体自身が気体になったもの',
+            '液体が分解してできた水素',
+          ],
+          correctIndex: 2,
+          explanation:
+            '沸騰は液体の表面だけでなく内部でも起こる気化です。水なら泡の中身は水蒸気です。',
           difficulty: 'standard',
         },
         {
@@ -255,7 +365,12 @@ export const stateChange: Topic = {
         {
           id: 'sci1-sc-q11',
           question: '状態変化について正しいものはどれですか。',
-          options: ['必ず別の物質になる', '質量は必ず増える', '物質そのものは変わらない', '質量は必ず減る'],
+          options: [
+            '必ず別の物質になる',
+            '質量は必ず増える',
+            '物質そのものは変わらない',
+            '質量は必ず減る',
+          ],
           correctIndex: 2,
           explanation: '状態が変わっても物質そのものは同じです。',
           difficulty: 'advanced',
@@ -263,22 +378,35 @@ export const stateChange: Topic = {
         {
           id: 'sci1-sc-q12',
           question: '水が氷になるときについて正しいものはどれですか。',
-          options: ['質量が増える', '質量は変わらない', '質量が減る', '水ではなくなる'],
+          options: [
+            '質量が増える',
+            '質量は変わらない',
+            '質量が減る',
+            '水ではなくなる',
+          ],
           correctIndex: 1,
           explanation: '状態変化では質量は変わりません。',
           difficulty: 'advanced',
         },
         {
           id: 'sci1-sc-q13',
-          question: '氷が水に浮く理由はどれですか。',
-          options: ['氷の質量がないから', '氷は水にとけないから', '水の密度が0だから', '氷の密度が水より小さいから'],
-          correctIndex: 3,
-          explanation: '氷は水より密度が小さいため浮きます。',
-          difficulty: 'advanced',
+          question:
+            'ビーカーの中で液体のロウを冷やすと、固まった表面の中央がへこんだ。何が起きた？',
+          options: [
+            'ロウの体積が増えた',
+            'ロウの体積が減った',
+            'ロウの質量が増えた',
+            'ロウの質量が減った',
+          ],
+          correctIndex: 1,
+          explanation:
+            'ロウは固まると粒子の間隔が狭くなり、体積が減ります。こぼれたり蒸発したりしなければ質量は変わりません。',
+          difficulty: 'standard',
         },
         {
           id: 'sci1-sc-q14',
-          question: '水とエタノールの混合物を加熱し、出てきた気体を冷やして液体として集める操作はどれですか。',
+          question:
+            '水とエタノールの混合物を加熱し、出てきた気体を冷やして液体として集める操作はどれですか。',
           options: ['ろ過', '蒸留', '再結晶', '水上置換法'],
           correctIndex: 1,
           explanation: '沸点の違いを利用する操作が蒸留です。',
@@ -287,18 +415,59 @@ export const stateChange: Topic = {
         {
           id: 'sci1-sc-q15',
           question: '蒸留で最初に多く出てくる液体は、どのような物質ですか。',
-          options: ['沸点が低い物質', '沸点が高い物質', '密度が大きい物質', '水にとけない物質'],
+          options: [
+            '沸点が低い物質',
+            '沸点が高い物質',
+            '密度が大きい物質',
+            '水にとけない物質',
+          ],
           correctIndex: 0,
           explanation: '沸点が低い物質ほど先に気体になりやすいです。',
           difficulty: 'advanced',
         },
         {
           id: 'sci1-sc-q16',
-          question: '純粋な物質の状態変化で、加熱中に温度が一定になることがあるのはなぜですか。',
-          options: ['温度計がこわれるから', '質量が0になるから', '状態変化に熱が使われるから', '物質が消えるから'],
+          question:
+            '純粋な物質の状態変化で、加熱中に温度が一定になることがあるのはなぜですか。',
+          options: [
+            '温度計がこわれるから',
+            '質量が0になるから',
+            '状態変化に熱が使われるから',
+            '物質が消えるから',
+          ],
           correctIndex: 2,
-          explanation: '状態変化している間、加えた熱は状態を変えるために使われます。',
+          explanation:
+            '状態変化している間、加えた熱は状態を変えるために使われます。',
           difficulty: 'advanced',
+        },
+        {
+          id: 'sci1-sc-q17',
+          question:
+            '液体のロウが固まって体積が減った。ロウがこぼれていないとき、密度はどうなる？',
+          options: ['小さくなる', '変わらない', '大きくなる', '0になる'],
+          correctIndex: 2,
+          explanation:
+            '密度は質量÷体積です。質量が同じで体積が小さくなると、密度は大きくなります。',
+          difficulty: 'standard',
+        },
+        {
+          id: 'sci1-sc-q18',
+          question: 'ドライアイスが液体にならずに直接気体になる変化は？',
+          options: ['蒸発', '融解', '凝固', '昇華'],
+          correctIndex: 3,
+          explanation:
+            '固体から直接気体になる変化は昇華です。蒸発は液体から気体になる変化です。',
+          difficulty: 'basic',
+        },
+        {
+          id: 'sci1-sc-q19',
+          question:
+            '純粋な物質を加熱すると、固体と液体が混じる間は温度が一定だった。この温度は？',
+          options: ['融点', '沸点', '室温', '発火点'],
+          correctIndex: 0,
+          explanation:
+            '固体が液体に変わる温度を融点といいます。沸点は液体が沸騰する温度です。',
+          difficulty: 'basic',
         },
       ],
     },

@@ -64,7 +64,8 @@ export const makeShow: Topic = {
         front: 'made',
         back: 'The game (　　) us excited.\n（その試合は私たちをワクワクさせました。）',
         hint: '過去の話だよ。make の過去形は…？',
-        explanation: 'make の過去形は made。made us excited で「私たちをワクワクさせた」。',
+        explanation:
+          'make の過去形は made。made us excited で「私たちをワクワクさせた」。',
         difficulty: 'basic',
       },
       {
@@ -80,7 +81,8 @@ export const makeShow: Topic = {
         front: 'told',
         back: 'She (　　) me that she was tired.\n（彼女は私に疲れていると言いました。）',
         hint: '「言った」は tell の過去形だよ。',
-        explanation: 'tell の過去形は told。told me that ... で「私に〜と言った」だよ。',
+        explanation:
+          'tell の過去形は told。told me that ... で「私に〜と言った」だよ。',
         difficulty: 'standard',
       },
       {
@@ -96,7 +98,8 @@ export const makeShow: Topic = {
         front: 'made me nervous',
         back: 'The test (　　).\n（そのテストは私を緊張させました。）',
         hint: 'make +「〜を」+「〜に」。「緊張した」は nervous。過去の話だよ。',
-        explanation: 'make の過去形 made + me + nervous で「私を緊張させた」だよ。',
+        explanation:
+          'make の過去形 made + me + nervous で「私を緊張させた」だよ。',
         difficulty: 'advanced',
       },
       {
@@ -120,7 +123,8 @@ export const makeShow: Topic = {
         front: 'us',
         back: 'The rain made (　　) sad.\n（雨は私たちを悲しくさせました。）',
         hint: '「私たちを」は目的格で何というかな？ we ではないよ。',
-        explanation: '「私たちを」は目的格の us を使うよ。we は主格だから使えないよ。',
+        explanation:
+          '「私たちを」は目的格の us を使うよ。we は主格だから使えないよ。',
         difficulty: 'basic',
       },
       {
@@ -136,7 +140,8 @@ export const makeShow: Topic = {
         front: 'clean',
         back: 'Do you know how to make water (　　)?\n（水をきれいにする方法を知っていますか？）',
         hint: 'make + O + C。「きれいな」は形容詞で…？',
-        explanation: 'make water clean で「水をきれいにする」。cleaning や cleaned ではなく形容詞の clean だよ。',
+        explanation:
+          'make water clean で「水をきれいにする」。cleaning や cleaned ではなく形容詞の clean だよ。',
         difficulty: 'standard',
       },
       {
@@ -160,7 +165,8 @@ export const makeShow: Topic = {
         front: 'showed',
         back: 'He (　　) me that it was true.\n（彼は私にそれが本当だと示しました。）',
         hint: 'show の過去形は…？',
-        explanation: 'show の過去形は showed。showed me that … で「私に〜と示した」だよ。',
+        explanation:
+          'show の過去形は showed。showed me that … で「私に〜と示した」だよ。',
         difficulty: 'standard',
       },
       {
@@ -168,7 +174,8 @@ export const makeShow: Topic = {
         front: 'that there are two ways',
         back: 'This map shows us (　　) to get to the park.\n（この地図は2通りの行き方があると示しています。）',
         hint: 'that のうしろに「2通りの方法がある」という文を続けよう。',
-        explanation: 'that there are two ways で「2通りの方法がある」ということ。that + 文の形だよ。',
+        explanation:
+          'that there are two ways で「2通りの方法がある」ということ。that + 文の形だよ。',
         difficulty: 'advanced',
       },
       {
@@ -176,7 +183,8 @@ export const makeShow: Topic = {
         front: 'told us that English was important',
         back: 'The teacher (　　).\n（先生は私たちに英語は大切だと言いました。）',
         hint: 'tell + 人 + that + 文 の過去形だよ。',
-        explanation: 'told us that English was important。tell の過去形 told + 人 + that + 文 の形だよ。',
+        explanation:
+          'told us that English was important。tell の過去形 told + 人 + that + 文 の形だよ。',
         difficulty: 'advanced',
       },
       {
@@ -192,7 +200,8 @@ export const makeShow: Topic = {
         front: 'that she liked cooking',
         back: 'She told me (　　).\n（彼女は私に料理が好きだと言いました。）',
         hint: 'that のうしろに「彼女は料理が好きだった」という文を続けよう。',
-        explanation: 'that she liked cooking で「料理が好きだということ」。that + 主語 + 動詞 の形だよ。',
+        explanation:
+          'that she liked cooking で「料理が好きだということ」。that + 主語 + 動詞 の形だよ。',
         difficulty: 'standard',
       },
       {
@@ -200,7 +209,8 @@ export const makeShow: Topic = {
         front: 'Her smile told me that everything was fine.',
         back: '彼女の笑顔は私にすべてうまくいっていると伝えてくれました。\nこれを英語にすると？(　　)',
         hint: 'tell + 人 + that + 文 を使おう。「笑顔」は smile。',
-        explanation: 'Her smile told me that everything was fine. 物が主語でも tell + 人 + that は使えるよ。',
+        explanation:
+          'Her smile told me that everything was fine. 物が主語でも tell + 人 + that は使えるよ。',
         difficulty: 'advanced',
       },
       {
@@ -208,7 +218,8 @@ export const makeShow: Topic = {
         front: 'made her strong',
         back: 'Her favorite songs (　　).\n（彼女のお気に入りの曲は彼女を強くさせました。）',
         hint: 'make + 目的語 + 形容詞。「強い」は strong。過去の話だよ。',
-        explanation: 'made her strong で「彼女を強くさせた」。make の過去形 + 目的語 + 形容詞 だよ。',
+        explanation:
+          'made her strong で「彼女を強くさせた」。make の過去形 + 目的語 + 形容詞 だよ。',
         difficulty: 'advanced',
       },
       {
@@ -216,7 +227,8 @@ export const makeShow: Topic = {
         front: 'make（name や call ではない）',
         back: '「〜を…にする」の意味で使える動詞はどれ？\nmake / name / call\n→ (　　)',
         hint: '「〜を（状態）にする」は make + O + C だよ。',
-        explanation: 'make + O + C で「〜を…にする / させる」。name や call はこの形では使えないよ。',
+        explanation:
+          'make + O + C で「〜を…にする / させる」。name や call はこの形では使えないよ。',
         difficulty: 'standard',
       },
       {
@@ -224,7 +236,8 @@ export const makeShow: Topic = {
         front: '形容詞が入る（happy, sad, tired, excited など）',
         back: 'make + O + C の C（補語）の位置には\nどんな品詞が入る？',
         hint: 'happily（副詞）ではなく happy（形容詞）だよ',
-        explanation: 'make + O + C の C には形容詞が入るよ。副詞（happily など）は使えないよ。',
+        explanation:
+          'make + O + C の C には形容詞が入るよ。副詞（happily など）は使えないよ。',
         difficulty: 'basic',
       },
       {
@@ -240,7 +253,8 @@ export const makeShow: Topic = {
         front: 'The news made him surprised.',
         back: '「その知らせは彼をびっくりさせました。」\nを英語にすると？',
         hint: 'make + O + C の過去形。「彼を」= him',
-        explanation: 'him は目的格。made him surprised で「彼をびっくりさせた」だよ。',
+        explanation:
+          'him は目的格。made him surprised で「彼をびっくりさせた」だよ。',
         difficulty: 'standard',
       },
       {
@@ -248,7 +262,8 @@ export const makeShow: Topic = {
         front: 'I told them that I had a headache.',
         back: '「私は彼らに頭が痛いと言いました。」\nを英語にすると？',
         hint: 'tell + 人 + that + 文 の過去形。「彼らに」= them',
-        explanation: 'told them that I had a headache。tell + 人 + that + 文 の形だよ。',
+        explanation:
+          'told them that I had a headache。tell + 人 + that + 文 の形だよ。',
         difficulty: 'standard',
       },
       {
@@ -264,7 +279,8 @@ export const makeShow: Topic = {
         front: 'cry',
         back: 'The movie made me (　　).\n（その映画は私を泣かせました。）\n※ make + O + 原形動詞',
         hint: 'make + O + 原形動詞 で「〜に…させる」だよ',
-        explanation: 'make + O + 原形動詞（cry）で「〜を泣かせる」。crying や to cry ではないよ。',
+        explanation:
+          'make + O + 原形動詞（cry）で「〜を泣かせる」。crying や to cry ではないよ。',
         difficulty: 'advanced',
       },
       {
@@ -272,7 +288,8 @@ export const makeShow: Topic = {
         front: 'The experiment showed the students that water boils at 100°C.',
         back: '「その実験は生徒たちに水が100℃で沸騰すると\n示しました。」を英語にすると？',
         hint: 'show + 人 + that + 文 の過去形だよ',
-        explanation: 'showed the students that water boils at 100°C。一般的な事実は現在形だよ。',
+        explanation:
+          'showed the students that water boils at 100°C。一般的な事実は現在形だよ。',
         difficulty: 'advanced',
       },
     ],
@@ -280,15 +297,18 @@ export const makeShow: Topic = {
       questions: [
         {
           id: 'eng-ms-q1',
-          question: '「The news made me (　　).（そのニュースは私をうれしくさせました。）」\nの (　　) に入るのは？',
+          question:
+            '「The news made me (　　).（そのニュースは私をうれしくさせました。）」\nの (　　) に入るのは？',
           options: ['happy', 'happily', 'happiness', 'to happy'],
           correctIndex: 0,
-          explanation: 'make +「〜を」+「〜に」の形。「〜に」のところには happy がそのまま入るよ。',
+          explanation:
+            'make +「〜を」+「〜に」の形。「〜に」のところには happy がそのまま入るよ。',
           difficulty: 'basic',
         },
         {
           id: 'eng-ms-q2',
-          question: '「The rain (　　) us sad.（雨は私たちを悲しくさせました。）」\nの (　　) に入るのは？',
+          question:
+            '「The rain (　　) us sad.（雨は私たちを悲しくさせました。）」\nの (　　) に入るのは？',
           options: ['make', 'makes', 'making', 'made'],
           correctIndex: 3,
           explanation: '過去の話だから make の過去形 made を使うよ。',
@@ -296,7 +316,8 @@ export const makeShow: Topic = {
         },
         {
           id: 'eng-ms-q3',
-          question: '「She told me (　　) she liked English.（彼女は私に英語が好きだと言いました。）」\nの (　　) に入るのは？',
+          question:
+            '「She told me (　　) she liked English.（彼女は私に英語が好きだと言いました。）」\nの (　　) に入るのは？',
           options: ['what', 'that', 'which', 'who'],
           correctIndex: 1,
           explanation: 'tell + 人 + that + 文 で「人に〜と伝える」だよ。',
@@ -312,7 +333,8 @@ export const makeShow: Topic = {
             'He showed that it was easy me.',
           ],
           correctIndex: 2,
-          explanation: 'show + 人 + that + 文 で「人に〜ということを示す」だよ。',
+          explanation:
+            'show + 人 + that + 文 で「人に〜ということを示す」だよ。',
           difficulty: 'standard',
         },
         {
@@ -325,65 +347,77 @@ export const makeShow: Topic = {
             'The music made me happy.',
           ],
           correctIndex: 3,
-          explanation: 'make +「〜を」+「〜に」のならび。make me happy が正しい形だよ。',
+          explanation:
+            'make +「〜を」+「〜に」のならび。make me happy が正しい形だよ。',
           difficulty: 'standard',
         },
         {
           id: 'eng-ms-q6',
           type: 'reorder',
-          question: '次の単語を正しい順番にならべて、\n「そのニュースは私をうれしくさせました。」という英文を作ろう。',
+          question:
+            '次の単語を正しい順番にならべて、\n「そのニュースは私をうれしくさせました。」という英文を作ろう。',
           words: ['happy', 'me', 'made', 'the', 'news'],
           correctOrder: [3, 4, 2, 1, 0],
           punctuation: '.',
           options: [],
           correctIndex: -1,
-          explanation: '「The news made me happy.」が正解。The news（そのニュース）+ made（〜させた）+ me（私を）+ happy（うれしく）の順番だよ。',
+          explanation:
+            '「The news made me happy.」が正解。The news（そのニュース）+ made（〜させた）+ me（私を）+ happy（うれしく）の順番だよ。',
           difficulty: 'standard',
         },
         {
           id: 'eng-ms-q7',
           type: 'reorder',
-          question: '次の単語を正しい順番にならべて、\n「彼女はそれが本当だと私に見せてくれた。」という英文を完成させよう。\nShe showed me (　　)(　　)(　　)(　　).',
+          question:
+            '次の単語を正しい順番にならべて、\n「彼女はそれが本当だと私に見せてくれた。」という英文を完成させよう。\nShe showed me (　　)(　　)(　　)(　　).',
           words: ['was', 'it', 'true', 'that'],
           correctOrder: [3, 1, 0, 2],
           punctuation: '.',
           options: [],
           correctIndex: -1,
-          explanation: '「She showed me that it was true.」が正解。that（〜ということ）+ it（それが）+ was（〜だった）+ true（本当）の順番だよ。',
+          explanation:
+            '「She showed me that it was true.」が正解。that（〜ということ）+ it（それが）+ was（〜だった）+ true（本当）の順番だよ。',
           difficulty: 'standard',
         },
         {
           id: 'eng-ms-q8',
           type: 'reorder',
-          question: '次の単語を正しい順番にならべて、\n「彼のことばは彼女を悲しくさせました。」という英文を作ろう。',
+          question:
+            '次の単語を正しい順番にならべて、\n「彼のことばは彼女を悲しくさせました。」という英文を作ろう。',
           words: ['sad', 'her', 'made', 'his', 'words'],
           correctOrder: [3, 4, 2, 1, 0],
           punctuation: '.',
           options: [],
           correctIndex: -1,
-          explanation: '「His words made her sad.」が正解。His words（彼のことば）+ made（〜させた）+ her（彼女を）+ sad（悲しく）の順番だよ。',
+          explanation:
+            '「His words made her sad.」が正解。His words（彼のことば）+ made（〜させた）+ her（彼女を）+ sad（悲しく）の順番だよ。',
           difficulty: 'advanced',
         },
         // --- 追加の選択問題 ---
         {
           id: 'eng-ms-q9',
-          question: '「Anime songs (　　) me excited.（アニメの曲は私をワクワクさせます。）」\nの (　　) に入るのは？',
+          question:
+            '「Anime songs (　　) me excited.（アニメの曲は私をワクワクさせます。）」\nの (　　) に入るのは？',
           options: ['make', 'makes', 'made', 'making'],
           correctIndex: 0,
-          explanation: '主語が Anime songs（複数）で現在形だから make がそのまま入るよ。',
+          explanation:
+            '主語が Anime songs（複数）で現在形だから make がそのまま入るよ。',
           difficulty: 'basic',
         },
         {
           id: 'eng-ms-q10',
-          question: '「The long lesson made (　　) tired.（その長い授業は私たちを疲れさせました。）」\nの (　　) に入るのは？',
+          question:
+            '「The long lesson made (　　) tired.（その長い授業は私たちを疲れさせました。）」\nの (　　) に入るのは？',
           options: ['we', 'us', 'our', 'ours'],
           correctIndex: 1,
-          explanation: 'make のうしろの「〜を」は目的格だから us だよ。we は主格だね。',
+          explanation:
+            'make のうしろの「〜を」は目的格だから us だよ。we は主格だね。',
           difficulty: 'basic',
         },
         {
           id: 'eng-ms-q11',
-          question: '「Your performance made (　　) excited.（あなたの演技は彼らをワクワクさせました。）」\nの (　　) に入るのは？',
+          question:
+            '「Your performance made (　　) excited.（あなたの演技は彼らをワクワクさせました。）」\nの (　　) に入るのは？',
           options: ['they', 'their', 'them', 'theirs'],
           correctIndex: 2,
           explanation: '「彼らを」は目的格の them。they は主格だよ。',
@@ -391,23 +425,28 @@ export const makeShow: Topic = {
         },
         {
           id: 'eng-ms-q12',
-          question: '「Do you know how to make water (　　)?（水をきれいにする方法を知っていますか？）」\nの (　　) に入るのは？',
+          question:
+            '「Do you know how to make water (　　)?（水をきれいにする方法を知っていますか？）」\nの (　　) に入るのは？',
           options: ['clean', 'cleaning', 'cleaned', 'to clean'],
           correctIndex: 0,
-          explanation: 'make + O + C の C には形容詞がそのまま入るよ。clean が正解。',
+          explanation:
+            'make + O + C の C には形容詞がそのまま入るよ。clean が正解。',
           difficulty: 'standard',
         },
         {
           id: 'eng-ms-q13',
-          question: '「Using a graph can (　　) your slides more interesting.」\nの (　　) に入るのは？',
+          question:
+            '「Using a graph can (　　) your slides more interesting.」\nの (　　) に入るのは？',
           options: ['name', 'call', 'make', 'give'],
           correctIndex: 2,
-          explanation: 'make + O + C で「〜をもっと面白くする」。can のうしろは動詞の原形だよ。',
+          explanation:
+            'make + O + C で「〜をもっと面白くする」。can のうしろは動詞の原形だよ。',
           difficulty: 'standard',
         },
         {
           id: 'eng-ms-q14',
-          question: '「(　　) songs make me happy.（彼女の曲は私をうれしくさせます。）」\nの (　　) に入るのは？',
+          question:
+            '「(　　) songs make me happy.（彼女の曲は私をうれしくさせます。）」\nの (　　) に入るのは？',
           options: ['Her', 'She', 'Hers', 'Herself'],
           correctIndex: 0,
           explanation: 'songs を修飾するには所有格の Her を使うよ。',
@@ -415,18 +454,22 @@ export const makeShow: Topic = {
         },
         {
           id: 'eng-ms-q15',
-          question: '「This movie (　　) us that good music is necessary.」\nの (　　) に入るのは？',
+          question:
+            '「This movie (　　) us that good music is necessary.」\nの (　　) に入るのは？',
           options: ['show', 'shows', 'showed', 'showing'],
           correctIndex: 1,
-          explanation: '主語が This movie（三人称単数）で現在形だから shows だよ。',
+          explanation:
+            '主語が This movie（三人称単数）で現在形だから shows だよ。',
           difficulty: 'standard',
         },
         {
           id: 'eng-ms-q16',
-          question: '「The data (　　) us that the plan worked.」\nの (　　) に入るのは？',
+          question:
+            '「The data (　　) us that the plan worked.」\nの (　　) に入るのは？',
           options: ['show', 'shows', 'showed', 'shown'],
           correctIndex: 2,
-          explanation: 'worked が過去形なので、主節も過去形の showed にするよ。',
+          explanation:
+            'worked が過去形なので、主節も過去形の showed にするよ。',
           difficulty: 'standard',
         },
         {
@@ -444,36 +487,43 @@ export const makeShow: Topic = {
         },
         {
           id: 'eng-ms-q18',
-          question: '「彼は私にそれは簡単だと示しました。」を英語にすると？',
+          question:
+            '「先生は私たちに、その問題が簡単だと示しました。」に合うのは？',
           options: [
-            'He showed that me it was easy.',
-            'He showed me that it was easy.',
-            'He showed me it easy that.',
-            'He showed that it was easy me.',
+            'The teacher showed we that the problem was easy.',
+            'The teacher showed us that the problem was easy.',
+            'The teacher showed us that was the problem easy.',
+            'The teacher showed our that the problem was easy.',
           ],
           correctIndex: 1,
-          explanation: 'show + 人 + that + 文 の語順だよ。人（me）が that より先にくるよ。',
+          explanation:
+            'showed の後の「私たちに」は us。that の後ろは the problem was easy の語順です。',
           difficulty: 'standard',
         },
         {
           id: 'eng-ms-q19',
-          question: '「Jogging (　　) me tired.（ジョギングは私を疲れさせます。）」\nの (　　) に入るのは？',
+          question:
+            '「Jogging (　　) me tired.（ジョギングは私を疲れさせます。）」\nの (　　) に入るのは？',
           options: ['make', 'made', 'making', 'makes'],
           correctIndex: 3,
-          explanation: '主語が Jogging（三人称単数扱い）で現在形だから makes だよ。',
+          explanation:
+            '主語が Jogging（三人称単数扱い）で現在形だから makes だよ。',
           difficulty: 'standard',
         },
         {
           id: 'eng-ms-q20',
-          question: '「She told me (　　) she was a doctor.（彼女は私に医者だと言いました。）」\nの (　　) に入るのは？',
+          question:
+            '「She told me (　　) she was a doctor.（彼女は私に医者だと言いました。）」\nの (　　) に入るのは？',
           options: ['what', 'which', 'that', 'who'],
           correctIndex: 2,
-          explanation: 'tell + 人 + that + 文 で「人に〜と伝える」。that がつなぎのことばだよ。',
+          explanation:
+            'tell + 人 + that + 文 で「人に〜と伝える」。that がつなぎのことばだよ。',
           difficulty: 'basic',
         },
         {
           id: 'eng-ms-q21',
-          question: '次のうち、show + 人 + that + 文 の that を省略できるものは？',
+          question:
+            '次のうち、show + 人 + that + 文 の that を省略できるものは？',
           options: [
             'どの文でも省略できない',
             'show の文では省略できるが tell では省略できない',
@@ -481,92 +531,107 @@ export const makeShow: Topic = {
             'show でも tell でも that は省略できる',
           ],
           correctIndex: 3,
-          explanation: 'show + 人 + that + 文 でも tell + 人 + that + 文 でも that は省略OKだよ。',
+          explanation:
+            'show + 人 + that + 文 でも tell + 人 + that + 文 でも that は省略OKだよ。',
           difficulty: 'advanced',
         },
         // --- 追加の並べ替え問題 ---
         {
           id: 'eng-ms-q22',
           type: 'reorder',
-          question: '次の単語を正しい順番にならべて、\n「その映画は彼女を悲しくさせました。」という英文を作ろう。',
+          question:
+            '次の単語を正しい順番にならべて、\n「その映画は彼女を悲しくさせました。」という英文を作ろう。',
           words: ['her', 'the', 'sad', 'movie', 'made'],
           correctOrder: [1, 3, 4, 0, 2],
           punctuation: '.',
           options: [],
           correctIndex: -1,
-          explanation: '「The movie made her sad.」が正解。The movie + made + her + sad の順番だよ。',
+          explanation:
+            '「The movie made her sad.」が正解。The movie + made + her + sad の順番だよ。',
           difficulty: 'basic',
         },
         {
           id: 'eng-ms-q23',
           type: 'reorder',
-          question: '次の単語を正しい順番にならべて、\n「この曲は私たちを元気にさせます。」という英文を作ろう。',
+          question:
+            '次の単語を正しい順番にならべて、\n「この曲は私たちを元気にさせます。」という英文を作ろう。',
           words: ['us', 'makes', 'this', 'happy', 'song'],
           correctOrder: [2, 4, 1, 0, 3],
           punctuation: '.',
           options: [],
           correctIndex: -1,
-          explanation: '「This song makes us happy.」が正解。This song + makes + us + happy の順番だよ。',
+          explanation:
+            '「This song makes us happy.」が正解。This song + makes + us + happy の順番だよ。',
           difficulty: 'standard',
         },
         {
           id: 'eng-ms-q24',
           type: 'reorder',
-          question: '次の単語を正しい順番にならべて、\n「彼女は私に忙しいと言いました。」という英文を作ろう。',
+          question:
+            '次の単語を正しい順番にならべて、\n「彼女は私に忙しいと言いました。」という英文を作ろう。',
           words: ['told', 'was', 'she', 'me', 'that', 'busy', 'she'],
           correctOrder: [2, 0, 3, 4, 6, 1, 5],
           punctuation: '.',
           options: [],
           correctIndex: -1,
-          explanation: '「She told me that she was busy.」が正解。She + told + me + that + she + was + busy の順番だよ。',
+          explanation:
+            '「She told me that she was busy.」が正解。She + told + me + that + she + was + busy の順番だよ。',
           difficulty: 'standard',
         },
         {
           id: 'eng-ms-q25',
           type: 'reorder',
-          question: '次の単語を正しい順番にならべて、\n「アニメの曲は私をワクワクさせます。」という英文を作ろう。',
+          question:
+            '次の単語を正しい順番にならべて、\n「アニメの曲は私をワクワクさせます。」という英文を作ろう。',
           words: ['excited', 'make', 'songs', 'me', 'anime'],
           correctOrder: [4, 2, 1, 3, 0],
           punctuation: '.',
           options: [],
           correctIndex: -1,
-          explanation: '「Anime songs make me excited.」が正解。Anime songs + make + me + excited の順番だよ。',
+          explanation:
+            '「Anime songs make me excited.」が正解。Anime songs + make + me + excited の順番だよ。',
           difficulty: 'basic',
         },
         {
           id: 'eng-ms-q26',
           type: 'reorder',
-          question: '次の単語を正しい順番にならべて、\n「先生は私たちに英語は大切だと言いました。」という英文を完成させよう。\nThe teacher (　　)(　　)(　　)(　　)(　　)(　　).',
+          question:
+            '次の単語を正しい順番にならべて、\n「先生は私たちに英語は大切だと言いました。」という英文を完成させよう。\nThe teacher (　　)(　　)(　　)(　　)(　　)(　　).',
           words: ['was', 'that', 'us', 'told', 'English', 'important'],
           correctOrder: [3, 2, 1, 4, 0, 5],
           punctuation: '.',
           options: [],
           correctIndex: -1,
-          explanation: '「The teacher told us that English was important.」が正解。told + us + that + English + was + important の順番だよ。',
+          explanation:
+            '「The teacher told us that English was important.」が正解。told + us + that + English + was + important の順番だよ。',
           difficulty: 'advanced',
         },
         {
           id: 'eng-ms-q27',
           type: 'reorder',
-          question: '次の単語を正しい順番にならべて、\n「ジョギングは私を疲れさせます。」という英文を作ろう。',
+          question:
+            '次の単語を正しい順番にならべて、\n「ジョギングは私を疲れさせます。」という英文を作ろう。',
           words: ['me', 'makes', 'jogging', 'tired'],
           correctOrder: [2, 1, 0, 3],
           punctuation: '.',
           options: [],
           correctIndex: -1,
-          explanation: '「Jogging makes me tired.」が正解。Jogging + makes + me + tired の順番だよ。',
+          explanation:
+            '「Jogging makes me tired.」が正解。Jogging + makes + me + tired の順番だよ。',
           difficulty: 'standard',
         },
         {
           id: 'eng-ms-q28',
           type: 'reorder',
-          question: '次の単語を正しい順番にならべて、\n「この本は私に夢は大切だと示しています。」という英文を完成させよう。\nThis book (　　)(　　)(　　)(　　)(　　)(　　).',
+          question:
+            '次の単語を正しい順番にならべて、\n「この本は私に夢は大切だと示しています。」という英文を完成させよう。\nThis book (　　)(　　)(　　)(　　)(　　)(　　).',
           words: ['important', 'that', 'me', 'are', 'shows', 'dreams'],
           correctOrder: [4, 2, 1, 5, 3, 0],
           punctuation: '.',
           options: [],
           correctIndex: -1,
-          explanation: '「This book shows me that dreams are important.」が正解。shows + me + that + dreams + are + important の順番だよ。',
+          explanation:
+            '「This book shows me that dreams are important.」が正解。shows + me + that + dreams + are + important の順番だよ。',
           difficulty: 'advanced',
         },
         {
@@ -579,12 +644,14 @@ export const makeShow: Topic = {
             'me を I にすべき',
           ],
           correctIndex: 2,
-          explanation: 'make + O + C の C には形容詞が入るよ。副詞の happily ではなく happy が正しいよ。',
+          explanation:
+            'make + O + C の C には形容詞が入るよ。副詞の happily ではなく happy が正しいよ。',
           difficulty: 'standard',
         },
         {
           id: 'eng-ms-q30',
-          question: '次の文のまちがいはどれ？\n「She told that me she was a teacher.」',
+          question:
+            '次の文のまちがいはどれ？\n「She told that me she was a teacher.」',
           options: [
             'told を said にすべき',
             'that me を me that にすべき',
@@ -592,12 +659,14 @@ export const makeShow: Topic = {
             'teacher を a teacher にすべき',
           ],
           correctIndex: 1,
-          explanation: 'tell + 人 + that + 文 の語順。人（me）が that より先にくるよ。me that が正しいよ。',
+          explanation:
+            'tell + 人 + that + 文 の語順。人（me）が that より先にくるよ。me that が正しいよ。',
           difficulty: 'standard',
         },
         {
           id: 'eng-ms-q31',
-          question: '次の文のまちがいはどれ？\n「The news made they surprised.」',
+          question:
+            '次の文のまちがいはどれ？\n「The news made they surprised.」',
           options: [
             'The を A にすべき',
             'made を makes にすべき',
@@ -605,20 +674,24 @@ export const makeShow: Topic = {
             'surprised を surprising にすべき',
           ],
           correctIndex: 2,
-          explanation: '目的語には目的格を使うよ。they（主格）ではなく them（目的格）が正しいよ。',
+          explanation:
+            '目的語には目的格を使うよ。they（主格）ではなく them（目的格）が正しいよ。',
           difficulty: 'advanced',
         },
         {
           id: 'eng-ms-q32',
-          question: '「The movie made me (　　).（その映画は私を泣かせました。）」\nの (　　) に入るのは？',
+          question:
+            '「The movie made me (　　).（その映画は私を泣かせました。）」\nの (　　) に入るのは？',
           options: ['crying', 'to cry', 'cry', 'cried'],
           correctIndex: 2,
-          explanation: 'make + O + 原形動詞 で「〜に…させる」。cry がそのまま入るよ。',
+          explanation:
+            'make + O + 原形動詞 で「〜に…させる」。cry がそのまま入るよ。',
           difficulty: 'advanced',
         },
         {
           id: 'eng-ms-q33',
-          question: '「その実験は生徒たちに水は100℃で沸騰すると示しました。」を英語にすると？',
+          question:
+            '「その実験は生徒たちに水は100℃で沸騰すると示しました。」を英語にすると？',
           options: [
             'The experiment showed that the students water boils at 100°C.',
             'The experiment showed the students that water boils at 100°C.',
@@ -626,7 +699,8 @@ export const makeShow: Topic = {
             'The experiment the students showed that water boils at 100°C.',
           ],
           correctIndex: 1,
-          explanation: 'show + 人 + that + 文 の語順だよ。一般的な事実は現在形（boils）を使うよ。',
+          explanation:
+            'show + 人 + that + 文 の語順だよ。一般的な事実は現在形（boils）を使うよ。',
           difficulty: 'advanced',
         },
       ],
@@ -635,11 +709,13 @@ export const makeShow: Topic = {
       examples: [
         {
           id: 'eng-ms-ex1',
-          question: '次の日本語を英語にしよう。\n「その映画は私を悲しくさせました。」',
+          question:
+            '次の日本語を英語にしよう。\n「その映画は私を悲しくさせました。」',
           steps: [
             {
               title: 'Step 1: make の形を選ぼう',
-              content: '「させました」→ 過去の話だから make の過去形 made を使うよ。',
+              content:
+                '「させました」→ 過去の話だから make の過去形 made を使うよ。',
               highlight: 'made',
             },
             {
@@ -653,37 +729,45 @@ export const makeShow: Topic = {
               highlight: 'sad',
             },
           ],
-          answer: 'The movie made me sad.\n（その映画は私を悲しくさせました。）',
+          answer:
+            'The movie made me sad.\n（その映画は私を悲しくさせました。）',
         },
         {
           id: 'eng-ms-ex2',
-          question: '次の日本語を英語にしよう。\n「彼女は私に自分は忙しいと言いました。」',
+          question:
+            '次の日本語を英語にしよう。\n「彼女は私に自分は忙しいと言いました。」',
           steps: [
             {
               title: 'Step 1: tell の形を選ぼう',
-              content: '「言いました」→ 過去の話だから tell の過去形 told を使うよ。',
+              content:
+                '「言いました」→ 過去の話だから tell の過去形 told を使うよ。',
               highlight: 'told',
             },
             {
               title: 'Step 2:「誰に」と「that」を入れよう',
-              content: '「私に」は me。そのうしろに that を置くよ。told me that …',
+              content:
+                '「私に」は me。そのうしろに that を置くよ。told me that …',
               highlight: 'told me that',
             },
             {
               title: 'Step 3: that のうしろに文を続けよう',
-              content: '「自分は忙しい」→ she was busy。that she was busy で完成！',
+              content:
+                '「自分は忙しい」→ she was busy。that she was busy で完成！',
               highlight: 'she was busy',
             },
           ],
-          answer: 'She told me that she was busy.\n（彼女は私に自分は忙しいと言いました。）',
+          answer:
+            'She told me that she was busy.\n（彼女は私に自分は忙しいと言いました。）',
         },
         {
           id: 'eng-ms-ex3',
-          question: '次の日本語を英語にしよう。\n「この曲は私たちを元気にさせます。」',
+          question:
+            '次の日本語を英語にしよう。\n「この曲は私たちを元気にさせます。」',
           steps: [
             {
               title: 'Step 1: make の形を選ぼう',
-              content: '「させます」→ 現在の話。主語は This song（1つ）だから makes を使うよ。',
+              content:
+                '「させます」→ 現在の話。主語は This song（1つ）だから makes を使うよ。',
               highlight: 'makes',
             },
             {
@@ -693,41 +777,50 @@ export const makeShow: Topic = {
             },
             {
               title: 'Step 3:「〜に」にあたることばを入れよう',
-              content: '「元気な」は happy や cheerful。ここでは happy を使おう。',
+              content:
+                '「元気な」は happy や cheerful。ここでは happy を使おう。',
               highlight: 'happy',
             },
           ],
-          answer: 'This song makes us happy.\n（この曲は私たちを元気にさせます。）',
+          answer:
+            'This song makes us happy.\n（この曲は私たちを元気にさせます。）',
         },
         {
           id: 'eng-ms-ex4',
-          question: '次の日本語を英語にしよう。\n「彼は私にそれが本当だと示しました。」',
+          question:
+            '次の日本語を英語にしよう。\n「彼は私にそれが本当だと示しました。」',
           steps: [
             {
               title: 'Step 1: show の形を選ぼう',
-              content: '「示しました」→ 過去の話だから show の過去形 showed を使うよ。',
+              content:
+                '「示しました」→ 過去の話だから show の過去形 showed を使うよ。',
               highlight: 'showed',
             },
             {
               title: 'Step 2:「誰に」と「that」を入れよう',
-              content: '「私に」は me。そのうしろに that を置くよ。showed me that …',
+              content:
+                '「私に」は me。そのうしろに that を置くよ。showed me that …',
               highlight: 'showed me that',
             },
             {
               title: 'Step 3: that のうしろに文を続けよう',
-              content: '「それが本当だ」→ it was true。showed me that it was true で完成！',
+              content:
+                '「それが本当だ」→ it was true。showed me that it was true で完成！',
               highlight: 'it was true',
             },
           ],
-          answer: 'He showed me that it was true.\n（彼は私にそれが本当だと示しました。）',
+          answer:
+            'He showed me that it was true.\n（彼は私にそれが本当だと示しました。）',
         },
         {
           id: 'eng-ms-ex5',
-          question: '次の日本語を英語にしよう。\n「その長い授業は私たちを疲れさせました。」',
+          question:
+            '次の日本語を英語にしよう。\n「その長い授業は私たちを疲れさせました。」',
           steps: [
             {
               title: 'Step 1: make の形を選ぼう',
-              content: '「させました」→ 過去の話だから make の過去形 made を使うよ。',
+              content:
+                '「させました」→ 過去の話だから make の過去形 made を使うよ。',
               highlight: 'made',
             },
             {
@@ -741,29 +834,35 @@ export const makeShow: Topic = {
               highlight: 'tired',
             },
           ],
-          answer: 'The long lesson made us tired.\n（その長い授業は私たちを疲れさせました。）',
+          answer:
+            'The long lesson made us tired.\n（その長い授業は私たちを疲れさせました。）',
         },
         {
           id: 'eng-ms-ex6',
-          question: '次の日本語を英語にしよう。\n「この映画は私たちによい音楽は必要だと示しています。」',
+          question:
+            '次の日本語を英語にしよう。\n「この映画は私たちによい音楽は必要だと示しています。」',
           steps: [
             {
               title: 'Step 1: show の形を選ぼう',
-              content: '「示しています」→ 現在の話で主語は This movie（三人称単数）だから shows を使うよ。',
+              content:
+                '「示しています」→ 現在の話で主語は This movie（三人称単数）だから shows を使うよ。',
               highlight: 'shows',
             },
             {
               title: 'Step 2:「誰に」と「that」を入れよう',
-              content: '「私たちに」は us。うしろに that を置いて shows us that …',
+              content:
+                '「私たちに」は us。うしろに that を置いて shows us that …',
               highlight: 'shows us that',
             },
             {
               title: 'Step 3: that のうしろに文を続けよう',
-              content: '「よい音楽は必要だ」→ good music is necessary。これで完成！',
+              content:
+                '「よい音楽は必要だ」→ good music is necessary。これで完成！',
               highlight: 'good music is necessary',
             },
           ],
-          answer: 'This movie shows us that good music is necessary.\n（この映画は私たちによい音楽は必要だと示しています。）',
+          answer:
+            'This movie shows us that good music is necessary.\n（この映画は私たちによい音楽は必要だと示しています。）',
         },
       ],
     },

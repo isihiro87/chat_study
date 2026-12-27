@@ -16,7 +16,7 @@ eng-question-words-unit-2	2	疑問詞 howの使い方
 eng-question-patterns	5	疑問詞の応用パターン
 eng-third-person-singular	4	三単現のsとes
 eng-third-person-singular-unit-2	4	三単現の否定文と疑問文
-eng-third-person-singular-unit-3	2	三単現と頻度を表す副詞
+eng-third-person-singular-unit-3	3	三単現と頻度を表す副詞
 eng-pronouns	4	代名詞と所有格
 eng-pronouns-unit-2	3	代名詞の目的格と所有代名詞
 eng-pronouns-unit-3	2	Whichで選択をたずねる
@@ -40,7 +40,7 @@ eng-comparison-unit-2	5	最上級とas…as
 eng-comparison-unit-3	2	比較表現の使い分け
 eng-passive-voice	3	受け身の基本
 eng-passive-voice-unit-2	5	受け身の否定文と疑問文
-eng-passive-voice-unit-3	3	be calledとbyの省略
+eng-passive-voice-unit-3	3	be calledと受け身の前置詞
 eng-present-perfect	4	現在完了の継続・経験
 eng-present-perfect-unit-2	3	現在完了の完了・結果
 eng-subjunctive	4	仮定法 If I were
@@ -76,7 +76,7 @@ geo1-climate-life	4	寒帯・亜寒帯の暮らし
 geo1-climate-life-unit-2	4	熱帯・高山地域の暮らし
 geo1-climate-zones	3	世界の五つの気候帯
 geo1-climate-zones-unit-2	5	温帯・亜寒帯・寒帯の気候区
-geo1-culture-religion	4	気候と住居の工夫
+geo1-culture-religion	4	気候に合わせた衣食住の工夫
 geo1-culture-religion-unit-2	2	生活のグローバル化
 geo1-culture-religion-unit-3	4	世界の宗教と暮らし
 geo1-asia-basics	4	アジア州の自然と文化
@@ -99,8 +99,8 @@ geo1-asia-south-west	2	南アジア・西アジア・中央アジア
 geo1-asia-south-west-unit-2	4	南アジアの宗教と西アジアの資源
 geo1-europe-nature	4	ヨーロッパ州の自然と文化
 geo1-europe-nature-unit-2	4	ヨーロッパ州の気候と農業
-geo1-europe-eu	4	ヨーロッパ統合とEU
-geo1-europe-eu-unit-2	2	ヨーロッパの農村観光と環境
+geo1-europe-eu	4	ヨーロッパ統合と環境対策
+geo1-europe-eu-unit-2	2	ヨーロッパの農村観光
 geo1-europe-issues	4	ヨーロッパ州(3) 課題・ロシア
 geo1-africa-nature	3	アフリカ州の自然と歴史
 geo1-africa-nature-unit-2	4	ナイル川とキリマンジャロ
@@ -170,7 +170,7 @@ kamakura-society	4	鎌倉時代の社会
 kamakura-culture	4	鎌倉文化と新しい仏教
 medieval-europe-islam	3	中世ヨーロッパとイスラーム
 higashiyama-culture	3	東山文化と銀閣
-higashiyama-culture-unit-2	3	茶の湯・生け花・連歌
+higashiyama-culture-unit-2	3	茶の湯・連歌と民衆の文化
 mongol-empire	4	モンゴル帝国
 mongol-invasion	5	元寇と鎌倉幕府の滅亡
 muromachi-bakufu	4	室町幕府の成立
@@ -363,9 +363,9 @@ sci1-invertebrates-unit-2	4	軟体動物のつくり
 sci1-substance-properties	4	物体と物質
 sci1-substance-properties-unit-2	4	実験器具の使い方
 sci1-gas-properties	4	身のまわりの気体
-sci1-gas-properties-unit-2	4	アンモニアの噴水実験
+sci1-gas-properties-unit-2	4	アンモニアの噴水実験と気体の確認
 sci1-solution-properties	4	物質が水にとけるしくみ
-sci1-solution-properties-unit-2	4	質量パーセント濃度
+sci1-solution-properties-unit-2	4	質量パーセント濃度と再結晶
 sci1-state-change	5	物質の状態変化
 sci1-state-change-unit-2	3	ロウの状態変化と粒子モデル
 sci1-light	4	光の直進と反射

@@ -135,9 +135,21 @@ export const cultureReligion: Topic = {
               visual: {
                 type: 'comparison',
                 items: [
-                  { label: 'キリスト教', value: '約24億人・世界最多', emoji: '⛪' },
-                  { label: 'イスラーム', value: '約19億人・ハラール', emoji: '🕌' },
-                  { label: '仏教', value: '約5億人・東南アジア等', emoji: '🛕' },
+                  {
+                    label: 'キリスト教',
+                    value: '約24億人・世界最多',
+                    emoji: '⛪',
+                  },
+                  {
+                    label: 'イスラーム',
+                    value: '約19億人・ハラール',
+                    emoji: '🕌',
+                  },
+                  {
+                    label: '仏教',
+                    value: '約5億人・東南アジア等',
+                    emoji: '🛕',
+                  },
                 ],
               },
             },
@@ -157,34 +169,211 @@ export const cultureReligion: Topic = {
     },
     videos: [],
     flashcards: [
-      { id: 'geo1-cr-fc1', front: '風通しをよくし、湿気や害虫を防ぐための住居', back: '熱帯地域で見られる高床式住居は、何のために工夫された住居か？', explanation: '東南アジアなど高温多湿の地域に多い。', difficulty: 'basic' },
-      { id: 'geo1-cr-fc2', front: '泥を固めて日光で乾燥させたれんが。厚い壁で昼の暑さや夜の寒さを防ぐ', back: '乾燥帯の住居に使われる「日干しれんが（アドベ）」の特徴は？', explanation: '乾燥地域では雨が少ないため泥の建材でも溶けにくい。', difficulty: 'basic' },
-      { id: 'geo1-cr-fc3', front: 'キリスト教・イスラーム（イスラム教）・仏教', back: '「世界三大宗教」とよばれる三つの宗教を答えよ。', explanation: '世界中に広く信仰されている宗教。ヒンドゥー教は含まれない。', difficulty: 'basic' },
-      { id: 'geo1-cr-fc4', front: 'イスラームの教えで「許されたもの」を意味する食品基準。豚肉やアルコールは禁止', back: 'イスラームにおける「ハラール」とは何か？', explanation: '食品だけでなく生活全般に関わる基準。', difficulty: 'basic' },
-      { id: 'geo1-cr-fc5', front: '一日五回（メッカの方角に向かって礼拝する）', back: 'イスラームの信者は一日に何回礼拝を行うか？', explanation: '夜明け前・正午・午後・日没・夜の五回。', difficulty: 'basic' },
-      { id: 'geo1-cr-fc6', front: '神聖な動物とされ、牛肉を食べることが禁じられている', back: 'ヒンドゥー教で牛はどのように扱われているか？', explanation: 'インドでは街中を牛が自由に歩いている光景が見られる。', difficulty: 'basic' },
-      { id: 'geo1-cr-fc7', front: 'ファストフード店の世界展開、ジーンズ・Tシャツの普及、インターネットの浸透など', back: '生活のグローバル化の具体例を二つ以上挙げよ。', explanation: '世界中の生活が均一化していく傾向がある。', difficulty: 'basic' },
-      { id: 'geo1-cr-fc8', front: 'ガンジス川は聖なる川で、水で体を清めることで罪が洗い流されると信じられている', back: 'ヒンドゥー教の信者がガンジス川で沐浴をする理由を答えよ。', explanation: 'バラナシ（ベナレス）が沐浴の聖地として有名。', difficulty: 'standard' },
-      { id: 'geo1-cr-fc9', front: 'キリスト教約24億人、イスラム教約19億人、ヒンドゥー教約12億人、仏教約5億人', back: 'キリスト教・イスラム教・ヒンドゥー教・仏教の信者数（概数）を答えよ。', explanation: '世界人口の約3分の2がいずれかの宗教を信仰している。', difficulty: 'standard' },
-      { id: 'geo1-cr-fc10', front: '断食月で、日の出から日没まで食事や飲み物を断つ', back: 'イスラム教のラマダーン（断食月）について説明せよ。', explanation: 'イスラム暦の9月に行われる。日没後は食事ができる。', difficulty: 'basic' },
-      { id: 'geo1-cr-fc11', front: '聖地はメッカ（サウジアラビア）、礼拝施設はモスク', back: 'イスラム教の聖地と礼拝施設の名称を答えよ。', explanation: '一生に一度はメッカへの巡礼が義務とされている。', difficulty: 'basic' },
-      { id: 'geo1-cr-fc12', front: 'クリスマス（イエスの誕生を祝う）とイースター（復活祭）', back: 'キリスト教の代表的な行事を二つ答えよ。', explanation: '日本でもクリスマスは広く知られている。', difficulty: 'basic' },
-      { id: 'geo1-cr-fc13', front: 'お盆（先祖供養）や寺院での修行など', back: '仏教に由来する日本の行事や施設を答えよ。', explanation: '東南アジアでは托鉢の僧侶に食事を施す習慣もある。', difficulty: 'standard' },
-      { id: 'geo1-cr-fc14', front: 'コーラン（アラビア語で書かれた神の教え）', back: 'イスラム教の聖典の名称を答えよ。', explanation: '「クルアーン」ともよばれる。預言者ムハンマドに伝えられた。', difficulty: 'standard' },
-      { id: 'geo1-cr-fc15', front: 'キリスト教はヨーロッパ・南北アメリカ・オセアニア。イスラム教は西アジア・北アフリカ・東南アジア', back: 'キリスト教とイスラム教がそれぞれ多く信仰されている地域を答えよ。', explanation: '宗教の分布は歴史的な布教の過程と深く関わっている。', difficulty: 'standard' },
-      { id: 'geo1-cr-fc16', front: '各地域の独自の文化が失われる恐れがあるため', back: 'グローバル化が進む中で伝統文化の保存が重要とされる理由を答えよ。', explanation: '便利さと引き換えに多様性が失われる問題がある。', difficulty: 'standard' },
-      { id: 'geo1-cr-fc17', front: '約24億人', back: 'キリスト教の信者数はおよそ何億人か。', explanation: '世界最大の信者数をもつ宗教。', difficulty: 'standard' },
-      { id: 'geo1-cr-fc18', front: '約19億人', back: 'イスラム教の信者数はおよそ何億人か。', explanation: '世界で2番目に信者が多く、増加率も高い。', difficulty: 'standard' },
-      { id: 'geo1-cr-fc19', front: '約12億人', back: 'ヒンドゥー教の信者数はおよそ何億人か。', explanation: '信者のほとんどがインドに集中している。', difficulty: 'standard' },
-      { id: 'geo1-cr-fc20', front: '約5億人', back: '仏教の信者数はおよそ何億人か。', explanation: '東アジアや東南アジアに多く信仰されている。', difficulty: 'standard' },
-      { id: 'geo1-cr-fc21', front: 'ラマダン（ラマダーン）', back: 'イスラム教における断食が行われる月を何というか。', explanation: 'イスラム暦の9月にあたり、毎年時期がずれる。', difficulty: 'basic' },
-      { id: 'geo1-cr-fc22', front: 'メッカ（サウジアラビア）', back: 'イスラム教の聖地はどこか。', explanation: '預言者ムハンマドの生誕地。', difficulty: 'basic' },
-      { id: 'geo1-cr-fc23', front: 'モスク', back: 'イスラム教の礼拝施設を何というか。', explanation: 'ドーム型の屋根とミナレット（塔）が特徴的。', difficulty: 'standard' },
-      { id: 'geo1-cr-fc24', front: '教会', back: 'キリスト教の礼拝施設を何というか。', explanation: '十字架がシンボル。日曜日に礼拝が行われる。', difficulty: 'standard' },
-      { id: 'geo1-cr-fc25', front: '寺院', back: '仏教の礼拝施設を何というか。', explanation: '日本では「お寺」として親しまれている。', difficulty: 'standard' },
-      { id: 'geo1-cr-fc26', front: '主にインドで信仰され、世界各地には広がっていないから', back: 'ヒンドゥー教が世界三大宗教に含まれない理由は何か。', explanation: '信者数は約12億人と多いが、特定の地域に集中している。', difficulty: 'advanced' },
-      { id: 'geo1-cr-fc27', front: 'モンスーン（季節風）の影響で雨が多く、稲作に適した気候であるため', back: 'アジアで米が主食として発達した理由を簡潔に述べよ。', explanation: '気候と食文化は密接に関わっている。', difficulty: 'advanced' },
-      { id: 'geo1-cr-fc28', front: 'キリスト教→イスラム教→ヒンドゥー教→仏教', back: '世界の四大宗教を信者数の多い順に並べよ。', explanation: '約24億→約19億→約12億→約5億の順。', difficulty: 'advanced' },
+      {
+        id: 'geo1-cr-fc1',
+        front: '風通しをよくし、湿気や害虫を防ぐための住居',
+        back: '熱帯地域で見られる高床式住居は、何のために工夫された住居か？',
+        explanation: '東南アジアなど高温多湿の地域に多い。',
+        difficulty: 'basic',
+      },
+      {
+        id: 'geo1-cr-fc2',
+        front:
+          '泥を固めて日光で乾燥させたれんが。厚い壁で昼の暑さや夜の寒さを防ぐ',
+        back: '乾燥帯の住居に使われる「日干しれんが（アドベ）」の特徴は？',
+        explanation: '乾燥地域では雨が少ないため泥の建材でも溶けにくい。',
+        difficulty: 'basic',
+      },
+      {
+        id: 'geo1-cr-fc3',
+        front: 'キリスト教・イスラーム（イスラム教）・仏教',
+        back: '「世界三大宗教」とよばれる三つの宗教を答えよ。',
+        explanation:
+          '世界中に広く信仰されている宗教。ヒンドゥー教は含まれない。',
+        difficulty: 'basic',
+      },
+      {
+        id: 'geo1-cr-fc4',
+        front:
+          'イスラームの教えで「許されたもの」を意味する食品基準。豚肉やアルコールは禁止',
+        back: 'イスラームにおける「ハラール」とは何か？',
+        explanation: '食品だけでなく生活全般に関わる基準。',
+        difficulty: 'basic',
+      },
+      {
+        id: 'geo1-cr-fc5',
+        front: '一日五回（メッカの方角に向かって礼拝する）',
+        back: 'イスラームの信者は一日に何回礼拝を行うか？',
+        explanation: '夜明け前・正午・午後・日没・夜の五回。',
+        difficulty: 'basic',
+      },
+      {
+        id: 'geo1-cr-fc6',
+        front: '神聖な動物とされ、牛肉を食べることが禁じられている',
+        back: 'ヒンドゥー教で牛はどのように扱われているか？',
+        explanation: 'インドでは街中を牛が自由に歩いている光景が見られる。',
+        difficulty: 'basic',
+      },
+      {
+        id: 'geo1-cr-fc7',
+        front:
+          'ファストフード店の世界展開、ジーンズ・Tシャツの普及、インターネットの浸透など',
+        back: '生活のグローバル化の具体例を二つ以上挙げよ。',
+        explanation: '世界中の生活が均一化していく傾向がある。',
+        difficulty: 'basic',
+      },
+      {
+        id: 'geo1-cr-fc8',
+        front:
+          'ガンジス川は聖なる川で、水で体を清めることで罪が洗い流されると信じられている',
+        back: 'ヒンドゥー教の信者がガンジス川で沐浴をする理由を答えよ。',
+        explanation: 'バラナシ（ベナレス）が沐浴の聖地として有名。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'geo1-cr-fc9',
+        front:
+          'キリスト教約24億人、イスラム教約19億人、ヒンドゥー教約12億人、仏教約5億人',
+        back: 'キリスト教・イスラム教・ヒンドゥー教・仏教の信者数（概数）を答えよ。',
+        explanation: '世界人口の約3分の2がいずれかの宗教を信仰している。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'geo1-cr-fc10',
+        front: '断食月で、日の出から日没まで食事や飲み物を断つ',
+        back: 'イスラム教のラマダーン（断食月）について説明せよ。',
+        explanation: 'イスラム暦の9月に行われる。日没後は食事ができる。',
+        difficulty: 'basic',
+      },
+      {
+        id: 'geo1-cr-fc11',
+        front: '聖地はメッカ（サウジアラビア）、礼拝施設はモスク',
+        back: 'イスラム教の聖地と礼拝施設の名称を答えよ。',
+        explanation: '一生に一度はメッカへの巡礼が義務とされている。',
+        difficulty: 'basic',
+      },
+      {
+        id: 'geo1-cr-fc12',
+        front: 'クリスマス（イエスの誕生を祝う）とイースター（復活祭）',
+        back: 'キリスト教の代表的な行事を二つ答えよ。',
+        explanation: '日本でもクリスマスは広く知られている。',
+        difficulty: 'basic',
+      },
+      {
+        id: 'geo1-cr-fc13',
+        front: 'お盆（先祖供養）や寺院での修行など',
+        back: '仏教に由来する日本の行事や施設を答えよ。',
+        explanation: '東南アジアでは托鉢の僧侶に食事を施す習慣もある。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'geo1-cr-fc14',
+        front: 'コーラン（アラビア語で書かれた神の教え）',
+        back: 'イスラム教の聖典の名称を答えよ。',
+        explanation:
+          '「クルアーン」ともよばれる。預言者ムハンマドに伝えられた。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'geo1-cr-fc15',
+        front:
+          'キリスト教はヨーロッパ・南北アメリカ・オセアニア。イスラム教は西アジア・北アフリカ・東南アジア',
+        back: 'キリスト教とイスラム教がそれぞれ多く信仰されている地域を答えよ。',
+        explanation: '宗教の分布は歴史的な布教の過程と深く関わっている。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'geo1-cr-fc16',
+        front: '各地域の独自の文化が失われる恐れがあるため',
+        back: 'グローバル化が進む中で伝統文化の保存が重要とされる理由を答えよ。',
+        explanation: '便利さと引き換えに多様性が失われる問題がある。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'geo1-cr-fc17',
+        front: '約24億人',
+        back: 'キリスト教の信者数はおよそ何億人か。',
+        explanation: '世界最大の信者数をもつ宗教。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'geo1-cr-fc18',
+        front: '約19億人',
+        back: 'イスラム教の信者数はおよそ何億人か。',
+        explanation: '世界で2番目に信者が多く、増加率も高い。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'geo1-cr-fc19',
+        front: '約12億人',
+        back: 'ヒンドゥー教の信者数はおよそ何億人か。',
+        explanation: '信者のほとんどがインドに集中している。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'geo1-cr-fc20',
+        front: '約5億人',
+        back: '仏教の信者数はおよそ何億人か。',
+        explanation: '東アジアや東南アジアに多く信仰されている。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'geo1-cr-fc21',
+        front: 'ラマダン（ラマダーン）',
+        back: 'イスラム教における断食が行われる月を何というか。',
+        explanation: 'イスラム暦の9月にあたり、毎年時期がずれる。',
+        difficulty: 'basic',
+      },
+      {
+        id: 'geo1-cr-fc22',
+        front: 'メッカ（サウジアラビア）',
+        back: 'イスラム教の聖地はどこか。',
+        explanation: '預言者ムハンマドの生誕地。',
+        difficulty: 'basic',
+      },
+      {
+        id: 'geo1-cr-fc23',
+        front: 'モスク',
+        back: 'イスラム教の礼拝施設を何というか。',
+        explanation: 'ドーム型の屋根とミナレット（塔）が特徴的。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'geo1-cr-fc24',
+        front: '教会',
+        back: 'キリスト教の礼拝施設を何というか。',
+        explanation: '十字架がシンボル。日曜日に礼拝が行われる。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'geo1-cr-fc25',
+        front: '寺院',
+        back: '仏教の礼拝施設を何というか。',
+        explanation: '日本では「お寺」として親しまれている。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'geo1-cr-fc26',
+        front: '主にインドで信仰され、世界各地には広がっていないから',
+        back: 'ヒンドゥー教が世界三大宗教に含まれない理由は何か。',
+        explanation: '信者数は約12億人と多いが、特定の地域に集中している。',
+        difficulty: 'advanced',
+      },
+      {
+        id: 'geo1-cr-fc27',
+        front:
+          'モンスーン（季節風）の影響で雨が多く、稲作に適した気候であるため',
+        back: 'アジアで米が主食として発達した理由を簡潔に述べよ。',
+        explanation: '気候と食文化は密接に関わっている。',
+        difficulty: 'advanced',
+      },
+      {
+        id: 'geo1-cr-fc28',
+        front: 'キリスト教→イスラム教→ヒンドゥー教→仏教',
+        back: '世界の四大宗教を信者数の多い順に並べよ。',
+        explanation: '約24億→約19億→約12億→約5億の順。',
+        difficulty: 'advanced',
+      },
     ],
     quiz: {
       questions: [
@@ -200,22 +389,17 @@ export const cultureReligion: Topic = {
           correctIndex: 3,
           explanation:
             '熱帯地域の高床式住居は、床を高くすることで風通しをよくし、湿気や害虫を防ぐ工夫です。暑く湿度の高い気候に適した住居です。',
-        difficulty: 'basic',
-      },
+          difficulty: 'basic',
+        },
         {
           id: 'geo1-cr-q2',
           question: '「世界三大宗教」に含まれないのはどれ？',
-          options: [
-            'キリスト教',
-            'イスラーム',
-            'ヒンドゥー教',
-            '仏教',
-          ],
+          options: ['キリスト教', 'イスラーム', 'ヒンドゥー教', '仏教'],
           correctIndex: 2,
           explanation:
             'ヒンドゥー教は信者数が多いですが、主にインドで信仰されており世界各地には広がっていないため、世界三大宗教には含まれません。世界三大宗教はキリスト教・イスラーム・仏教です。',
-        difficulty: 'basic',
-      },
+          difficulty: 'basic',
+        },
         {
           id: 'geo1-cr-q3',
           question:
@@ -224,8 +408,8 @@ export const cultureReligion: Topic = {
           correctIndex: 0,
           explanation:
             'ハラールとは「許されたもの」を意味し、イスラームの教えに従った食品を指します。ラマダーンは断食月、サラートは礼拝、モスクは礼拝所のことです。',
-        difficulty: 'basic',
-      },
+          difficulty: 'basic',
+        },
         {
           id: 'geo1-cr-q4',
           question: 'ヒンドゥー教で神聖な動物とされているのはどれ？',
@@ -233,8 +417,8 @@ export const cultureReligion: Topic = {
           correctIndex: 2,
           explanation:
             'ヒンドゥー教では牛が神聖な動物とされており、牛肉を食べることは禁じられています。インドでは牛を大切にする文化が根づいています。',
-        difficulty: 'basic',
-      },
+          difficulty: 'basic',
+        },
         {
           id: 'geo1-cr-q5',
           question:
@@ -248,72 +432,47 @@ export const cultureReligion: Topic = {
           correctIndex: 2,
           explanation:
             'グローバル化が進む中で、伝統的な文化や生活様式が失われることへの懸念から、各地で伝統文化の保存や継承の取り組みが行われています。',
-        difficulty: 'basic',
-      },
+          difficulty: 'basic',
+        },
         {
           id: 'geo1-cr-q6',
-          question:
-            'ヒンドゥー教の信者が沐浴を行う聖なる川の名前はどれ？',
-          options: [
-            'ナイル川',
-            'インダス川',
-            'ガンジス川',
-            'メコン川',
-          ],
+          question: 'ヒンドゥー教の信者が沐浴を行う聖なる川の名前はどれ？',
+          options: ['ナイル川', 'インダス川', 'ガンジス川', 'メコン川'],
           correctIndex: 2,
           explanation:
             'ガンジス川はヒンドゥー教で聖なる川とされ、信者はこの川で沐浴して体を清め、罪が洗い流されると信じています。',
-        difficulty: 'basic',
-      },
+          difficulty: 'basic',
+        },
         {
           id: 'geo1-cr-q7',
-          question:
-            'イスラム教の聖典はどれ？',
-          options: [
-            'コーラン',
-            '聖書',
-            '般若心経',
-            'ヴェーダ',
-          ],
+          question: 'イスラム教の聖典はどれ？',
+          options: ['コーラン', '聖書', '般若心経', 'ヴェーダ'],
           correctIndex: 0,
           explanation:
             'コーランはイスラム教の聖典で、神（アッラー）の教えが記されています。聖書はキリスト教の聖典です。',
-        difficulty: 'basic',
-      },
+          difficulty: 'basic',
+        },
         {
           id: 'geo1-cr-q8',
-          question:
-            'イスラム教の礼拝施設を何というか？',
-          options: [
-            '教会',
-            '寺院',
-            '神社',
-            'モスク',
-          ],
+          question: 'イスラム教の礼拝施設を何というか？',
+          options: ['教会', '寺院', '神社', 'モスク'],
           correctIndex: 3,
           explanation:
             'モスクはイスラム教の礼拝施設です。教会はキリスト教、寺院は仏教の礼拝施設です。',
-        difficulty: 'basic',
-      },
+          difficulty: 'basic',
+        },
         {
           id: 'geo1-cr-q9',
-          question:
-            '世界で信者数が最も多い宗教はどれ？',
-          options: [
-            'イスラム教',
-            'ヒンドゥー教',
-            '仏教',
-            'キリスト教',
-          ],
+          question: '世界で信者数が最も多い宗教はどれ？',
+          options: ['イスラム教', 'ヒンドゥー教', '仏教', 'キリスト教'],
           correctIndex: 3,
           explanation:
             'キリスト教が約24億人で世界最多です。次いでイスラム教が約19億人、ヒンドゥー教が約12億人、仏教が約5億人です。',
-        difficulty: 'basic',
-      },
+          difficulty: 'basic',
+        },
         {
           id: 'geo1-cr-q10',
-          question:
-            '乾燥帯の住居に使われる日干しれんがの利点はどれ？',
+          question: '乾燥帯の住居に使われる日干しれんがの利点はどれ？',
           options: [
             '厚い壁で暑さや寒さを防げる',
             '風通しがよくなる',
@@ -323,78 +482,61 @@ export const cultureReligion: Topic = {
           correctIndex: 0,
           explanation:
             '日干しれんがで作った厚い壁は、昼の猛暑と夜の冷え込みの両方を防ぐことができます。乾燥帯の大きな寒暖差に適した建材です。',
-        difficulty: 'basic',
-      },
+          difficulty: 'basic',
+        },
         {
           id: 'geo1-cr-q11',
           question: 'キリスト教の信者数はおよそ何億人か。',
-          options: [
-            '約5億人',
-            '約12億人',
-            '約19億人',
-            '約24億人',
-          ],
+          options: ['約5億人', '約12億人', '約19億人', '約24億人'],
           correctIndex: 3,
-          explanation:
-            'キリスト教の信者数は約24億人で、世界最大の宗教です。',
-        difficulty: 'standard',
-      },
+          explanation: 'キリスト教の信者数は約24億人で、世界最大の宗教です。',
+          difficulty: 'standard',
+        },
         {
           id: 'geo1-cr-q12',
           question: 'イスラム教で食べることが禁じられている肉はどれ？',
+          options: ['牛肉', '鶏肉', '豚肉', '羊肉'],
+          correctIndex: 2,
+          explanation: 'イスラム教では豚肉を食べることが禁じられています。',
+          difficulty: 'standard',
+        },
+        {
+          id: 'geo1-cr-q13',
+          question: '生活のグローバル化の具体例は？',
           options: [
-            '牛肉',
-            '鶏肉',
-            '豚肉',
-            '羊肉',
+            '寒い地域で厚い壁の家を造る',
+            '各地で同じブランドの服を着る',
+            '山の斜面に棚田をつくる',
+            '雨の多い土地で床を高くする',
+          ],
+          correctIndex: 1,
+          explanation:
+            '国境を越えて同じ商品や生活様式が広まることが例です。ほかの三つは自然環境に応じた工夫です。',
+          difficulty: 'basic',
+        },
+        {
+          id: 'geo1-cr-q14',
+          question:
+            '海外の音楽や映像をすぐに楽しめるようになったことと最も関係が深いのは？',
+          options: [
+            '農業の機械化',
+            '道路の舗装',
+            '通信網の発達',
+            '発電所の大型化',
           ],
           correctIndex: 2,
           explanation:
-            'イスラム教では豚肉を食べることが禁じられています。',
-        difficulty: 'standard',
-      },
-        {
-          id: 'geo1-cr-q13',
-          question: 'ヒンドゥー教で神聖な動物とされ食べることが禁じられているのは？',
-          options: [
-            '豚',
-            '鶏',
-            '羊',
-            '牛',
-          ],
-          correctIndex: 3,
-          explanation:
-            'ヒンドゥー教では牛が神聖な動物とされています。',
-        difficulty: 'standard',
-      },
-        {
-          id: 'geo1-cr-q14',
-          question: 'イスラム教の聖典は何か。',
-          options: [
-            'コーラン',
-            '聖書',
-            '般若心経',
-            'ヴェーダ',
-          ],
-          correctIndex: 0,
-          explanation:
-            'イスラム教の聖典はコーランです。',
-        difficulty: 'standard',
-      },
+            'インターネットなどの通信網を通じ、遠く離れた国の文化にも触れやすくなりました。',
+          difficulty: 'basic',
+        },
         {
           id: 'geo1-cr-q15',
           question: 'イスラム教で断食が行われる月を何というか。',
-          options: [
-            'ラマダン',
-            'ハラール',
-            'メッカ',
-            'モスク',
-          ],
+          options: ['ラマダン', 'ハラール', 'メッカ', 'モスク'],
           correctIndex: 0,
-          explanation:
-            'ラマダンの間は日の出から日没まで食事を断ちます。',
-        difficulty: 'standard',
-      },
+          explanation: 'ラマダンの間は日の出から日没まで食事を断ちます。',
+          difficulty: 'standard',
+        },
         {
           id: 'geo1-cr-q16',
           question: '仏教が主に信仰されている地域はどれ？',
@@ -405,24 +547,18 @@ export const cultureReligion: Topic = {
             '南北アメリカ',
           ],
           correctIndex: 2,
-          explanation:
-            '仏教は東南アジアと東アジアで主に信仰されています。',
-        difficulty: 'standard',
-      },
+          explanation: '仏教は東南アジアと東アジアで主に信仰されています。',
+          difficulty: 'standard',
+        },
         {
           id: 'geo1-cr-q17',
           question: 'イスラム教の「許されたもの」を意味する食品基準はどれ？',
-          options: [
-            'カシュルート',
-            'ベジタリアン',
-            'コーシャー',
-            'ハラール',
-          ],
+          options: ['カシュルート', 'ベジタリアン', 'コーシャー', 'ハラール'],
           correctIndex: 3,
           explanation:
             'ハラールはイスラム教の教えで「許されたもの」を意味する食品基準です。',
-        difficulty: 'standard',
-      },
+          difficulty: 'standard',
+        },
         {
           id: 'geo1-cr-q18',
           question: 'キリスト教の代表的な行事として正しい組み合わせはどれ？',
@@ -435,36 +571,32 @@ export const cultureReligion: Topic = {
           correctIndex: 0,
           explanation:
             'クリスマス（イエスの誕生を祝う）とイースター（復活祭）がキリスト教の代表的な行事です。',
-        difficulty: 'standard',
-      },
+          difficulty: 'standard',
+        },
         {
           id: 'geo1-cr-q19',
-          question: 'ヒンドゥー教の信者が沐浴を行う聖なる川はどれ？',
+          question: '地域の伝統工芸を次の世代へ引き継ぐ取り組みは？',
           options: [
-            'インダス川',
-            'ナイル川',
-            'ガンジス川',
-            'メコン川',
-          ],
-          correctIndex: 2,
-          explanation:
-            'ガンジス川はヒンドゥー教の聖なる川で、沐浴により罪が洗い流されると信じられています。',
-        difficulty: 'standard',
-      },
-        {
-          id: 'geo1-cr-q20',
-          question: 'イスラム教が多く信仰されている地域として正しくないのはどれ？',
-          options: [
-            '西アジア',
-            '北アフリカ',
-            '東南アジア',
-            '南アメリカ',
+            '材料をすべて輸入品に替える',
+            '完成品だけを倉庫に保管する',
+            '店の看板を外国語にする',
+            '職人が子どもに作り方を教える',
           ],
           correctIndex: 3,
           explanation:
+            '技術を実際に教えることで、製品とともに作り方も伝わります。',
+          difficulty: 'standard',
+        },
+        {
+          id: 'geo1-cr-q20',
+          question:
+            'イスラム教が多く信仰されている地域として正しくないのはどれ？',
+          options: ['西アジア', '北アフリカ', '東南アジア', '南アメリカ'],
+          correctIndex: 3,
+          explanation:
             'イスラム教は西アジア・北アフリカ・東南アジアに多く、南アメリカではカトリックが主流です。',
-        difficulty: 'standard',
-      },
+          difficulty: 'standard',
+        },
         {
           id: 'geo1-cr-q21',
           question: '世界三大宗教の正しい組み合わせはどれ？',
@@ -475,27 +607,27 @@ export const cultureReligion: Topic = {
             'キリスト教・仏教・ユダヤ教',
           ],
           correctIndex: 1,
-          explanation:
-            '世界三大宗教はキリスト教・イスラム教・仏教です。',
-        difficulty: 'standard',
-      },
+          explanation: '世界三大宗教はキリスト教・イスラム教・仏教です。',
+          difficulty: 'standard',
+        },
         {
           id: 'geo1-cr-q22',
-          question: 'ヒンドゥー教が世界三大宗教に含まれない理由はどれ？',
+          question: '世界三大宗教という分類で重視される点は？',
           options: [
-            '信者数が少ないから',
-            '主にインドで信仰され世界に広がっていないから',
-            '歴史が浅いから',
-            '聖典がないから',
+            '多くの民族や地域に広がっていること',
+            '信者数の上位三つであること',
+            '同じ大陸で成立したこと',
+            '同じ聖典を使っていること',
           ],
-          correctIndex: 1,
+          correctIndex: 0,
           explanation:
-            '信者数は多いですが主にインドで信仰されており、世界各地には広がっていません。',
-        difficulty: 'standard',
-      },
+            'キリスト教・イスラム教・仏教は、民族や地域をこえて広く信仰されています。単純な人数の順位とは異なります。',
+          difficulty: 'standard',
+        },
         {
           id: 'geo1-cr-q23',
-          question: 'キリスト教が多く信仰されている地域の正しい組み合わせはどれ？',
+          question:
+            'キリスト教が多く信仰されている地域の正しい組み合わせはどれ？',
           options: [
             '東アジアと西アジア',
             'ヨーロッパ・南北アメリカ・オセアニア',
@@ -505,8 +637,8 @@ export const cultureReligion: Topic = {
           correctIndex: 1,
           explanation:
             'キリスト教はヨーロッパ・南北アメリカ・オセアニアで広く信仰されています。',
-        difficulty: 'advanced',
-      },
+          difficulty: 'advanced',
+        },
         {
           id: 'geo1-cr-q24',
           question: 'アジアで米が主食として発達した理由はどれ？',
@@ -519,39 +651,29 @@ export const cultureReligion: Topic = {
           correctIndex: 1,
           explanation:
             'モンスーン（季節風）の影響で雨が多く、稲作に適した気候であるためです。',
-        difficulty: 'advanced',
-      },
+          difficulty: 'advanced',
+        },
         {
           id: 'geo1-cr-q25',
           question: '熱帯地域で見られる床の高い住居を何というか。',
-          options: [
-            '高層住宅',
-            '高床式住居',
-            'テント',
-            '石造り住居',
-          ],
+          options: ['高層住宅', '高床式住居', 'テント', '石造り住居'],
           correctIndex: 1,
           explanation:
             '高床式住居は熱帯地域で湿気や虫を避けるために見られます。',
-        difficulty: 'advanced',
-      },
+          difficulty: 'advanced',
+        },
         {
           id: 'geo1-cr-q26',
           question: 'イスラム教では一日に何回礼拝を行うか。',
-          options: [
-            '1回',
-            '3回',
-            '5回',
-            '7回',
-          ],
+          options: ['1回', '3回', '5回', '7回'],
           correctIndex: 2,
-          explanation:
-            'イスラム教では一日5回礼拝を行います。',
-        difficulty: 'advanced',
-      },
+          explanation: 'イスラム教では一日5回礼拝を行います。',
+          difficulty: 'advanced',
+        },
         {
           id: 'geo1-cr-q27',
-          question: '世界の四大宗教を信者数の多い順に並べたとき正しいのはどれ？',
+          question:
+            '世界の四大宗教を信者数の多い順に並べたとき正しいのはどれ？',
           options: [
             'イスラム教→キリスト教→仏教→ヒンドゥー教',
             'キリスト教→イスラム教→ヒンドゥー教→仏教',
@@ -561,11 +683,12 @@ export const cultureReligion: Topic = {
           correctIndex: 1,
           explanation:
             'キリスト教（約24億人）→イスラム教（約19億人）→ヒンドゥー教（約12億人）→仏教（約5億人）の順です。',
-        difficulty: 'advanced',
-      },
+          difficulty: 'advanced',
+        },
         {
           id: 'geo1-cr-q28',
-          question: '異なる宗教や文化をもつ人々と共に生きるうえで大切なことはどれ？',
+          question:
+            '異なる宗教や文化をもつ人々と共に生きるうえで大切なことはどれ？',
           options: [
             '自分の宗教を広めること',
             '互いの宗教や文化を理解し尊重すること',
@@ -573,10 +696,38 @@ export const cultureReligion: Topic = {
             '一つの宗教に統一すること',
           ],
           correctIndex: 1,
+          explanation: '互いの宗教や文化を理解し尊重することが大切です。',
+          difficulty: 'advanced',
+        },
+        {
+          id: 'geo1-cr-q29',
+          question:
+            '海外発の飲食店が各地に広がり、地域の食材を使うメニューも生まれた。この例からわかることは？',
+          options: [
+            '各地の農業が同じになった',
+            '外国の料理は地元で作れない',
+            '世界に広がる店にも地域ごとの工夫がある',
+            '地域の食材は海外から輸入される',
+          ],
+          correctIndex: 2,
           explanation:
-            '互いの宗教や文化を理解し尊重することが大切です。',
-        difficulty: 'advanced',
-      },
+            '同じ会社の店でも、地域の食材や好みに合わせてメニューを変えることがあります。',
+          difficulty: 'standard',
+        },
+        {
+          id: 'geo1-cr-q30',
+          question: '乾燥した地域で、ゆったりした長い衣服が役立つ理由は？',
+          options: [
+            '日差しや砂から肌を守るため',
+            '雪の反射から目を守るため',
+            '衣服に雨水をためるため',
+            '体をしめつけて風を防ぐため',
+          ],
+          correctIndex: 0,
+          explanation:
+            '肌をおおうと強い日差しや砂を防げます。ゆったりした形は風も通します。',
+          difficulty: 'basic',
+        },
       ],
     },
     examples: {
@@ -623,7 +774,8 @@ export const cultureReligion: Topic = {
               title: 'Step 2: 信者数を確認する',
               content:
                 'キリスト教が約24億人、イスラム教が約19億人、ヒンドゥー教が約12億人、仏教が約5億人です。',
-              highlight: 'キリスト教24億→イスラム教19億→ヒンドゥー教12億→仏教5億',
+              highlight:
+                'キリスト教24億→イスラム教19億→ヒンドゥー教12億→仏教5億',
             },
           ],
           answer:

@@ -373,6 +373,7 @@ function buildChatPage(chat: HistoryChat): PageData {
       <p>${esc(chat.subtitle)}</p>
       <p><a href="/subjects/${subject.id}/">中学${esc(subject.name)}</a>・<a href="${topicPath}">${esc(topic.name)}の確認クイズ</a></p>
       <article>
+        ${chat.intro ? '<p>' + esc(chat.intro) + '</p>' : ''}
         ${contentText}
       </article>
     `,

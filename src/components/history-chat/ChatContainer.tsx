@@ -326,6 +326,7 @@ export function ChatContainer({
           }}
         >
           <div className="px-0 py-5">
+            {chat.intro && <NarratorBlock text={chat.intro} />}
             <AnimatePresence>
               {visibleContent.map((_, index) => {
                 if (visuals.attached.has(index)) return null;

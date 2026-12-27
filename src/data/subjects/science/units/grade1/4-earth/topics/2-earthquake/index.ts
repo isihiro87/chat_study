@@ -17,7 +17,8 @@ export const earthquake: Topic = {
           image: {
             src: '/images/science/grade1/earth/seismic-waves.svg',
             alt: 'P波とS波の伝わり方',
-            caption: 'P波（速い・小さなゆれ）が先に届き、S波（遅い・大きなゆれ）があとから届く',
+            caption:
+              'P波（速い・小さなゆれ）が先に届き、S波（遅い・大きなゆれ）があとから届く',
           },
           keyPoints: [
             '震源：地震が発生した地下の場所 / 震央：震源の真上の地表',
@@ -82,7 +83,8 @@ export const earthquake: Topic = {
             },
             {
               type: 'conclusion',
-              conclusion: 'P波が先に届いて初期微動、S波があとから届いて主要動！',
+              conclusion:
+                'P波が先に届いて初期微動、S波があとから届いて主要動！',
               keywords: [
                 { text: 'P波', isImportant: true },
                 { text: 'S波', isImportant: true },
@@ -145,7 +147,8 @@ export const earthquake: Topic = {
             },
             {
               type: 'conclusion',
-              conclusion: '緊急地震速報はP波とS波の速さの差を利用した防災のしくみ！',
+              conclusion:
+                '緊急地震速報はP波とS波の速さの差を利用した防災のしくみ！',
               keywords: [
                 { text: '緊急地震速報', isImportant: true },
                 { text: '液状化' },
@@ -158,31 +161,181 @@ export const earthquake: Topic = {
     },
     videos: [],
     flashcards: [
-      { id: 'sci1-earthquake-fc1', front: '震源', back: '地震が発生した地下の場所を何という？', explanation: '地下の点として考える。', difficulty: 'basic' },
-      { id: 'sci1-earthquake-fc2', front: '震央', back: '震源の真上の地表の地点を何という？', explanation: '地表上の場所。', difficulty: 'basic' },
-      { id: 'sci1-earthquake-fc3', front: '震度', back: 'ある場所でのゆれの大きさを何という？', explanation: '場所によって変わる。', difficulty: 'basic' },
-      { id: 'sci1-earthquake-fc4', front: 'マグニチュード', back: '地震そのものの規模を表す数値を何という？', explanation: '1つの地震で基本的に1つ。', difficulty: 'basic' },
-      { id: 'sci1-earthquake-fc5', front: 'P波', back: 'はじめに到着する速い波を何という？', explanation: '小さなゆれを起こす。', difficulty: 'standard' },
-      { id: 'sci1-earthquake-fc6', front: 'S波', back: 'P波のあとに到着する遅い波を何という？', explanation: '大きなゆれを起こす。', difficulty: 'standard' },
-      { id: 'sci1-earthquake-fc7', front: '初期微動', back: 'P波によるはじめの小さなゆれを何という？', explanation: '地震計の記録で先に現れる。', difficulty: 'standard' },
-      { id: 'sci1-earthquake-fc8', front: '主要動', back: 'S波によるあとから来る大きなゆれを何という？', explanation: '被害に関係しやすい。', difficulty: 'standard' },
-      { id: 'sci1-earthquake-fc9', front: '初期微動継続時間', back: 'P波到着からS波到着までの時間を何という？', explanation: '震源から遠いほど長い。', difficulty: 'standard' },
-      { id: 'sci1-earthquake-fc10', front: '距離÷時間', back: '地震波の速さはどう求める？', explanation: '単位はkm/sを使うことが多い。', difficulty: 'standard' },
-      { id: 'sci1-earthquake-fc11', front: '震源距離', back: '観測地点から震源までの距離を何という？', explanation: '初期微動継続時間と関係がある。', difficulty: 'advanced' },
-      { id: 'sci1-earthquake-fc12', front: '小さなゆれ・大きなゆれ・到着時刻', back: '地震計の記録から読み取る主な内容は？', explanation: 'グラフの横軸は時刻であることが多い。', difficulty: 'advanced' },
-      { id: 'sci1-earthquake-fc13', front: '震度', back: 'ある場所でのゆれの大きさを表すものを何という？', explanation: '震度は観測地点ごとに変わる。', difficulty: 'basic' },
-      { id: 'sci1-earthquake-fc14', front: 'マグニチュード', back: '地震の規模を表す数値を何という？', explanation: '1つの地震に対して基本的に1つの値。', difficulty: 'basic' },
-      { id: 'sci1-earthquake-fc15', front: 'P波', back: 'はじめに到着する速い地震波を何という？', explanation: 'P波は小さなゆれを起こす。', difficulty: 'basic' },
-      { id: 'sci1-earthquake-fc16', front: 'S波', back: 'P波のあとに到着する遅い地震波を何という？', explanation: 'S波は大きなゆれを起こす。', difficulty: 'basic' },
-      { id: 'sci1-earthquake-fc17', front: '初期微動', back: 'P波によるはじめの小さなゆれを何という？', explanation: '主要動の前に起こる。', difficulty: 'standard' },
-      { id: 'sci1-earthquake-fc18', front: '主要動', back: 'S波による大きなゆれを何という？', explanation: '地震の被害に関係しやすいゆれ。', difficulty: 'standard' },
-      { id: 'sci1-earthquake-fc19', front: '8km/s', back: '震源から120km離れた地点にP波が15秒で届いた。P波の速さは何km/sか？', explanation: '120÷15＝8km/s。', difficulty: 'standard' },
-      { id: 'sci1-earthquake-fc20', front: '8秒', back: 'S波が10時05分18秒、P波が10時05分10秒に届いた。初期微動継続時間は何秒か？', explanation: '18秒−10秒＝8秒。', difficulty: 'standard' },
-      { id: 'sci1-earthquake-fc21', front: '大きくなる', back: '同じ地震で震源から遠い地点ほど、P波とS波の到着時刻の差はどうなるか？', explanation: 'S波の方が遅いため、差が広がる。', difficulty: 'advanced' },
-      { id: 'sci1-earthquake-fc22', front: 'P波', back: '地震計の記録で、はじめの小さなゆれが始まった時刻はどの波の到着時刻か？', explanation: 'P波が到着すると初期微動が始まる。', difficulty: 'advanced' },
-      { id: 'sci1-earthquake-fc23', front: 'P波がS波より先に届くこと', back: '緊急地震速報で利用されている地震波の性質は？', explanation: '先に届くP波を検知し、大きなゆれ（S波）の前に警告を出す。', difficulty: 'advanced' },
-      { id: 'sci1-earthquake-fc24', front: '時間＝距離÷速さ', back: '震源からの距離と速さから、地震波が届くまでの時間を求める式は？', explanation: '速さ・距離・時間の関係は速さの計算と同じ。', difficulty: 'standard' },
-      { id: 'sci1-earthquake-fc25', front: '震度は場所ごとのゆれの大きさだから', back: '「震度が大きい地震は、必ずマグニチュードも大きい」とは限らない理由は？', explanation: '震度は震源距離や地盤で変わり、マグニチュードとは別の値。', difficulty: 'advanced' },
+      {
+        id: 'sci1-earthquake-fc1',
+        front: '震源',
+        back: '地震が発生した地下の場所を何という？',
+        explanation: '地下の点として考える。',
+        difficulty: 'basic',
+      },
+      {
+        id: 'sci1-earthquake-fc2',
+        front: '震央',
+        back: '震源の真上の地表の地点を何という？',
+        explanation: '地表上の場所。',
+        difficulty: 'basic',
+      },
+      {
+        id: 'sci1-earthquake-fc3',
+        front: '震度',
+        back: 'ある場所でのゆれの大きさを何という？',
+        explanation: '場所によって変わる。',
+        difficulty: 'basic',
+      },
+      {
+        id: 'sci1-earthquake-fc4',
+        front: 'マグニチュード',
+        back: '地震そのものの規模を表す数値を何という？',
+        explanation: '1つの地震で基本的に1つ。',
+        difficulty: 'basic',
+      },
+      {
+        id: 'sci1-earthquake-fc5',
+        front: 'P波',
+        back: 'はじめに到着する速い波を何という？',
+        explanation: '小さなゆれを起こす。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'sci1-earthquake-fc6',
+        front: 'S波',
+        back: 'P波のあとに到着する遅い波を何という？',
+        explanation: '大きなゆれを起こす。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'sci1-earthquake-fc7',
+        front: '初期微動',
+        back: 'P波によるはじめの小さなゆれを何という？',
+        explanation: '地震計の記録で先に現れる。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'sci1-earthquake-fc8',
+        front: '主要動',
+        back: 'S波によるあとから来る大きなゆれを何という？',
+        explanation: '被害に関係しやすい。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'sci1-earthquake-fc9',
+        front: '初期微動継続時間',
+        back: 'P波到着からS波到着までの時間を何という？',
+        explanation: '震源から遠いほど長い。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'sci1-earthquake-fc10',
+        front: '距離÷時間',
+        back: '地震波の速さはどう求める？',
+        explanation: '単位はkm/sを使うことが多い。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'sci1-earthquake-fc11',
+        front: '震源距離',
+        back: '観測地点から震源までの距離を何という？',
+        explanation: '初期微動継続時間と関係がある。',
+        difficulty: 'advanced',
+      },
+      {
+        id: 'sci1-earthquake-fc12',
+        front: '小さなゆれ・大きなゆれ・到着時刻',
+        back: '地震計の記録から読み取る主な内容は？',
+        explanation: 'グラフの横軸は時刻であることが多い。',
+        difficulty: 'advanced',
+      },
+      {
+        id: 'sci1-earthquake-fc13',
+        front: '震度',
+        back: 'ある場所でのゆれの大きさを表すものを何という？',
+        explanation: '震度は観測地点ごとに変わる。',
+        difficulty: 'basic',
+      },
+      {
+        id: 'sci1-earthquake-fc14',
+        front: 'マグニチュード',
+        back: '地震の規模を表す数値を何という？',
+        explanation: '1つの地震に対して基本的に1つの値。',
+        difficulty: 'basic',
+      },
+      {
+        id: 'sci1-earthquake-fc15',
+        front: 'P波',
+        back: 'はじめに到着する速い地震波を何という？',
+        explanation: 'P波は小さなゆれを起こす。',
+        difficulty: 'basic',
+      },
+      {
+        id: 'sci1-earthquake-fc16',
+        front: 'S波',
+        back: 'P波のあとに到着する遅い地震波を何という？',
+        explanation: 'S波は大きなゆれを起こす。',
+        difficulty: 'basic',
+      },
+      {
+        id: 'sci1-earthquake-fc17',
+        front: '初期微動',
+        back: 'P波によるはじめの小さなゆれを何という？',
+        explanation: '主要動の前に起こる。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'sci1-earthquake-fc18',
+        front: '主要動',
+        back: 'S波による大きなゆれを何という？',
+        explanation: '地震の被害に関係しやすいゆれ。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'sci1-earthquake-fc19',
+        front: '8km/s',
+        back: '震源から120km離れた地点にP波が15秒で届いた。P波の速さは何km/sか？',
+        explanation: '120÷15＝8km/s。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'sci1-earthquake-fc20',
+        front: '8秒',
+        back: 'S波が10時05分18秒、P波が10時05分10秒に届いた。初期微動継続時間は何秒か？',
+        explanation: '18秒−10秒＝8秒。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'sci1-earthquake-fc21',
+        front: '大きくなる',
+        back: '同じ地震で震源から遠い地点ほど、P波とS波の到着時刻の差はどうなるか？',
+        explanation: 'S波の方が遅いため、差が広がる。',
+        difficulty: 'advanced',
+      },
+      {
+        id: 'sci1-earthquake-fc22',
+        front: 'P波',
+        back: '地震計の記録で、はじめの小さなゆれが始まった時刻はどの波の到着時刻か？',
+        explanation: 'P波が到着すると初期微動が始まる。',
+        difficulty: 'advanced',
+      },
+      {
+        id: 'sci1-earthquake-fc23',
+        front: 'P波がS波より先に届くこと',
+        back: '緊急地震速報で利用されている地震波の性質は？',
+        explanation: '先に届くP波を検知し、大きなゆれ（S波）の前に警告を出す。',
+        difficulty: 'advanced',
+      },
+      {
+        id: 'sci1-earthquake-fc24',
+        front: '時間＝距離÷速さ',
+        back: '震源からの距離と速さから、地震波が届くまでの時間を求める式は？',
+        explanation: '速さ・距離・時間の関係は速さの計算と同じ。',
+        difficulty: 'standard',
+      },
+      {
+        id: 'sci1-earthquake-fc25',
+        front: '震度は場所ごとのゆれの大きさだから',
+        back: '「震度が大きい地震は、必ずマグニチュードも大きい」とは限らない理由は？',
+        explanation: '震度は震源距離や地盤で変わり、マグニチュードとは別の値。',
+        difficulty: 'advanced',
+      },
     ],
     quiz: {
       questions: [
@@ -213,7 +366,12 @@ export const earthquake: Topic = {
         {
           id: 'sci1-earthquake-q4',
           question: 'P波について正しい説明はどれですか。',
-          options: ['S波より遅く伝わる', '大きなゆれだけを起こす', '地表を動かさない', 'S波より先に到着する'],
+          options: [
+            'S波より遅く伝わる',
+            '大きなゆれだけを起こす',
+            '地表を動かさない',
+            'S波より先に到着する',
+          ],
           correctIndex: 3,
           explanation: 'P波は速く、S波より先に到着します。',
           difficulty: 'standard',
@@ -249,7 +407,8 @@ export const earthquake: Topic = {
         },
         {
           id: 'sci1-earthquake-q8',
-          question: '震源から80km離れた地点にP波が10秒で届いた。P波の速さは何km/sですか。',
+          question:
+            '震源から80km離れた地点にP波が10秒で届いた。P波の速さは何km/sですか。',
           options: ['4km/s', '10km/s', '8km/s', '80km/s'],
           correctIndex: 2,
           explanation: '速さ＝距離÷時間＝80÷10＝8km/sです。',
@@ -257,7 +416,8 @@ export const earthquake: Topic = {
         },
         {
           id: 'sci1-earthquake-q9',
-          question: 'ある地点でP波が10時00分20秒、S波が10時00分32秒に到着した。初期微動継続時間は何秒ですか。',
+          question:
+            'ある地点でP波が10時00分20秒、S波が10時00分32秒に到着した。初期微動継続時間は何秒ですか。',
           options: ['12秒', '8秒', '10秒', '32秒'],
           correctIndex: 0,
           explanation: '32秒−20秒＝12秒です。',
@@ -265,7 +425,8 @@ export const earthquake: Topic = {
         },
         {
           id: 'sci1-earthquake-q10',
-          question: '同じ地震で、A地点の初期微動継続時間は5秒、B地点は15秒だった。震源に近いのはどちらですか。',
+          question:
+            '同じ地震で、A地点の初期微動継続時間は5秒、B地点は15秒だった。震源に近いのはどちらですか。',
           options: ['B地点', 'どちらも同じ', '判断できない', 'A地点'],
           correctIndex: 3,
           explanation: '初期微動継続時間が短いほど震源に近いです。',
@@ -273,18 +434,26 @@ export const earthquake: Topic = {
         },
         {
           id: 'sci1-earthquake-q11',
-          question: '地震が発生した地下の場所を何といいますか。',
-          options: ['震央', '震度', '震源', '主要動'],
-          correctIndex: 2,
-          explanation: '地震が発生した地下の場所が震源です。',
+          question: '震央から震源までの距離が表すものは？',
+          options: [
+            '震源の深さ',
+            '震度',
+            '地震の規模',
+            '震源から観測地点までの距離',
+          ],
+          correctIndex: 0,
+          explanation:
+            '震央は震源の真上にある地表の地点です。この2点の間の距離が震源の深さです。',
           difficulty: 'basic',
         },
         {
           id: 'sci1-earthquake-q12',
-          question: '震源の真上の地表の地点を何といいますか。',
-          options: ['震源', '震央', 'P波', 'S波'],
-          correctIndex: 1,
-          explanation: '震央は震源の真上の地表です。',
+          question:
+            '同じ地震で、観測地点によって値が変わる揺れの強さの指標は？',
+          options: ['マグニチュード', '震源の深さ', '震央の緯度', '震度'],
+          correctIndex: 3,
+          explanation:
+            '震度は各地点での揺れの強さです。マグニチュードは地震そのものの規模です。',
           difficulty: 'basic',
         },
         {
@@ -351,14 +520,20 @@ export const earthquake: Topic = {
         {
           id: 'sci1-earthquake-q20',
           question: '震源から遠い地点ほど、初期微動継続時間はどうなりますか。',
-          options: ['短くなる', '必ず0秒になる', '震度と同じになる', '長くなる'],
+          options: [
+            '短くなる',
+            '必ず0秒になる',
+            '震度と同じになる',
+            '長くなる',
+          ],
           correctIndex: 3,
           explanation: 'P波とS波の到着時刻の差が大きくなります。',
           difficulty: 'standard',
         },
         {
           id: 'sci1-earthquake-q21',
-          question: 'P波が10時00分05秒、S波が10時00分17秒に到着した。初期微動継続時間は何秒ですか。',
+          question:
+            'P波が10時00分05秒、S波が10時00分17秒に到着した。初期微動継続時間は何秒ですか。',
           options: ['12秒', '5秒', '10秒', '17秒'],
           correctIndex: 0,
           explanation: '17−5＝12秒です。',
@@ -366,7 +541,8 @@ export const earthquake: Topic = {
         },
         {
           id: 'sci1-earthquake-q22',
-          question: 'P波が12秒、S波が20秒後に到着した。初期微動継続時間は何秒ですか。',
+          question:
+            'P波が12秒、S波が20秒後に到着した。初期微動継続時間は何秒ですか。',
           options: ['12秒', '8秒', '20秒', '32秒'],
           correctIndex: 1,
           explanation: '20−12＝8秒です。',
@@ -374,7 +550,8 @@ export const earthquake: Topic = {
         },
         {
           id: 'sci1-earthquake-q23',
-          question: '震源から90km離れた地点にP波が15秒で届いた。P波の速さは何km/sですか。',
+          question:
+            '震源から90km離れた地点にP波が15秒で届いた。P波の速さは何km/sですか。',
           options: ['4km/s', '5km/s', '8km/s', '6km/s'],
           correctIndex: 3,
           explanation: '90÷15＝6km/sです。',
@@ -382,7 +559,8 @@ export const earthquake: Topic = {
         },
         {
           id: 'sci1-earthquake-q24',
-          question: '震源から120km離れた地点にS波が30秒で届いた。S波の速さは何km/sですか。',
+          question:
+            '震源から120km離れた地点にS波が30秒で届いた。S波の速さは何km/sですか。',
           options: ['3km/s', '6km/s', '4km/s', '12km/s'],
           correctIndex: 2,
           explanation: '120÷30＝4km/sです。',
@@ -390,7 +568,8 @@ export const earthquake: Topic = {
         },
         {
           id: 'sci1-earthquake-q25',
-          question: 'P波の速さが6km/sのとき、震源から60km離れた地点にP波が届くのは何秒後ですか。',
+          question:
+            'P波の速さが6km/sのとき、震源から60km離れた地点にP波が届くのは何秒後ですか。',
           options: ['6秒', '10秒', '12秒', '60秒'],
           correctIndex: 1,
           explanation: '時間＝距離÷速さ＝60÷6＝10秒です。',
@@ -398,7 +577,8 @@ export const earthquake: Topic = {
         },
         {
           id: 'sci1-earthquake-q26',
-          question: 'S波の速さが4km/sのとき、震源から80km離れた地点にS波が届くのは何秒後ですか。',
+          question:
+            'S波の速さが4km/sのとき、震源から80km離れた地点にS波が届くのは何秒後ですか。',
           options: ['10秒', '16秒', '40秒', '20秒'],
           correctIndex: 3,
           explanation: '80÷4＝20秒です。',
@@ -406,7 +586,8 @@ export const earthquake: Topic = {
         },
         {
           id: 'sci1-earthquake-q27',
-          question: 'P波が6km/s、S波が3km/sで、震源から60kmの地点に届く。初期微動継続時間は何秒ですか。',
+          question:
+            'P波が6km/s、S波が3km/sで、震源から60kmの地点に届く。初期微動継続時間は何秒ですか。',
           options: ['10秒', '5秒', '15秒', '20秒'],
           correctIndex: 0,
           explanation: 'P波10秒、S波20秒なので差は10秒です。',
@@ -414,7 +595,8 @@ export const earthquake: Topic = {
         },
         {
           id: 'sci1-earthquake-q28',
-          question: '同じ地震で、A地点の初期微動継続時間が4秒、B地点が12秒だった。震源に近いのはどちらですか。',
+          question:
+            '同じ地震で、A地点の初期微動継続時間が4秒、B地点が12秒だった。震源に近いのはどちらですか。',
           options: ['B地点', '同じ距離', 'A地点', '判断できない'],
           correctIndex: 2,
           explanation: '初期微動継続時間が短いほど震源に近いです。',
@@ -422,7 +604,8 @@ export const earthquake: Topic = {
         },
         {
           id: 'sci1-earthquake-q29',
-          question: '地震計の記録で、急に大きなゆれが始まった時刻は何の到着時刻ですか。',
+          question:
+            '地震計の記録で、急に大きなゆれが始まった時刻は何の到着時刻ですか。',
           options: ['P波', '震央', '震度', 'S波'],
           correctIndex: 3,
           explanation: 'S波の到着で主要動が始まります。',
@@ -430,7 +613,8 @@ export const earthquake: Topic = {
         },
         {
           id: 'sci1-earthquake-q30',
-          question: '地震計の記録を見るとき、横軸に表されることが多いものはどれですか。',
+          question:
+            '地震計の記録を見るとき、横軸に表されることが多いものはどれですか。',
           options: ['岩石の色', '時間', '火山灰の量', '化石の種類'],
           correctIndex: 1,
           explanation: '地震計の記録では時間とゆれの大きさを読み取ります。',
@@ -464,7 +648,8 @@ export const earthquake: Topic = {
         },
         {
           id: 'sci1-earthquake-q33',
-          question: '同じ地震で、震源からの距離が2倍になると、地震波が届くまでの時間はどうなりますか。ただし速さは一定とします。',
+          question:
+            '同じ地震で、震源からの距離が2倍になると、地震波が届くまでの時間はどうなりますか。ただし速さは一定とします。',
           options: ['変わらない', '半分になる', '4倍になる', '2倍になる'],
           correctIndex: 3,
           explanation: '時間＝距離÷速さなので、距離が2倍なら時間も2倍です。',
@@ -472,7 +657,8 @@ export const earthquake: Topic = {
         },
         {
           id: 'sci1-earthquake-q34',
-          question: 'P波が8km/s、S波が4km/sで伝わる。震源から80kmの地点での初期微動継続時間は何秒ですか。',
+          question:
+            'P波が8km/s、S波が4km/sで伝わる。震源から80kmの地点での初期微動継続時間は何秒ですか。',
           options: ['10秒', '5秒', '15秒', '20秒'],
           correctIndex: 0,
           explanation: 'P波10秒、S波20秒なので差は10秒です。',
@@ -480,7 +666,8 @@ export const earthquake: Topic = {
         },
         {
           id: 'sci1-earthquake-q35',
-          question: 'ある地点で初期微動継続時間が6秒だった。同じ地震で、より遠い地点として最も考えやすいものはどれですか。',
+          question:
+            'ある地点で初期微動継続時間が6秒だった。同じ地震で、より遠い地点として最も考えやすいものはどれですか。',
           options: ['2秒の地点', '12秒の地点', '4秒の地点', '6秒の地点'],
           correctIndex: 1,
           explanation: '遠いほど初期微動継続時間が長くなります。',
@@ -488,7 +675,8 @@ export const earthquake: Topic = {
         },
         {
           id: 'sci1-earthquake-q36',
-          question: 'P波到着が9時15分18秒、S波到着が9時15分31秒だった。初期微動継続時間は何秒ですか。',
+          question:
+            'P波到着が9時15分18秒、S波到着が9時15分31秒だった。初期微動継続時間は何秒ですか。',
           options: ['11秒', '12秒', '13秒', '14秒'],
           correctIndex: 2,
           explanation: '31−18＝13秒です。',
@@ -496,7 +684,8 @@ export const earthquake: Topic = {
         },
         {
           id: 'sci1-earthquake-q37',
-          question: 'P波の速さが6km/s、S波の速さが4km/s。震源から120kmの地点で、P波とS波の到着時刻の差は何秒ですか。',
+          question:
+            'P波の速さが6km/s、S波の速さが4km/s。震源から120kmの地点で、P波とS波の到着時刻の差は何秒ですか。',
           options: ['5秒', '10秒', '20秒', '30秒'],
           correctIndex: 1,
           explanation: 'P波20秒、S波30秒、差は10秒です。',
@@ -504,7 +693,8 @@ export const earthquake: Topic = {
         },
         {
           id: 'sci1-earthquake-q38',
-          question: '震源からの距離と初期微動継続時間の関係を表すグラフとして適切なのはどれですか。',
+          question:
+            '震源からの距離と初期微動継続時間の関係を表すグラフとして適切なのはどれですか。',
           options: [
             '距離が大きいほど時間が短い直線',
             'どの距離でも時間が0秒',
@@ -517,7 +707,8 @@ export const earthquake: Topic = {
         },
         {
           id: 'sci1-earthquake-q39',
-          question: '「震度が大きい地震は、必ずマグニチュードも大きい」とは限らない理由はどれですか。',
+          question:
+            '「震度が大きい地震は、必ずマグニチュードも大きい」とは限らない理由はどれですか。',
           options: [
             '震度は場所ごとのゆれだから',
             '震度は岩石の色だから',
@@ -530,7 +721,8 @@ export const earthquake: Topic = {
         },
         {
           id: 'sci1-earthquake-q40',
-          question: '緊急地震速報に利用される考え方として最も関係が深いものはどれですか。',
+          question:
+            '緊急地震速報に利用される考え方として最も関係が深いものはどれですか。',
           options: [
             'S波がP波より速いこと',
             '震度が全国で同じこと',
@@ -593,8 +785,7 @@ export const earthquake: Topic = {
               highlight: 'S波 = 秒速6km',
             },
           ],
-          answer:
-            'P波の速さ：秒速10km\nS波の速さ：秒速6km',
+          answer: 'P波の速さ：秒速10km\nS波の速さ：秒速6km',
         },
         {
           id: 'sci1-earthquake-ex3',
@@ -618,8 +809,7 @@ export const earthquake: Topic = {
               highlight: '震源からの距離 = 80km',
             },
           ],
-          answer:
-            '震源からの距離：80km\n（d/4 - d/8 = d/8 = 10秒 → d = 80km）',
+          answer: '震源からの距離：80km\n（d/4 - d/8 = d/8 = 10秒 → d = 80km）',
         },
         {
           id: 'sci1-earthquake-ex4',
@@ -655,8 +845,7 @@ export const earthquake: Topic = {
           steps: [
             {
               title: 'Step 1: P波とS波の速度差',
-              content:
-                'P波はS波より速く伝わるため、先に地震計に届きます。',
+              content: 'P波はS波より速く伝わるため、先に地震計に届きます。',
               highlight: 'P波（速い）が先に届く',
             },
             {
