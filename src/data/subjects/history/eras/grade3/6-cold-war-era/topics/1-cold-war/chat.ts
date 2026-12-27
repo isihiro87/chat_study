@@ -83,12 +83,12 @@ export const coldWarChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: 'アメリカを中心とする西側諸国が結成した軍事同盟は？',
+      question: '1949年、アメリカを中心に西側諸国が結成した軍事同盟は？',
       options: [
         { letter: 'A', text: 'ワルシャワ条約機構', correct: false },
         { letter: 'B', text: '三国同盟', correct: false },
         { letter: 'C', text: '国際連合', correct: false },
-        { letter: 'D', text: 'NATO（北大西洋条約機構）', correct: true },
+        { letter: 'D', text: '北大西洋条約機構', correct: true },
       ],
       explanation:
         '<strong>正解はD「NATO（<ruby>北大西洋条約機構<rp>(</rp><rt>きたたいせいようじょうやくきこう</rt><rp>)</rp></ruby>）」</strong>です。アメリカを中心とする西側諸国の<ruby>軍事同盟<rp>(</rp><rt>ぐんじどうめい</rt><rp>)</rp></ruby>で、ソ連の<strong>ワルシャワ条約機構</strong>と対立しました。',

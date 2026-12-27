@@ -56,23 +56,31 @@ export const simulEqAppsChat: HistoryChat = {
       title: '<ruby>文章題<rt>ぶんしょうだい</rt></ruby>の4ステップ',
       steps: [
         {
-          formula: '① <ruby>何<rt>なに</rt></ruby>を $x$, $y$ にするか<ruby>決<rt>き</rt></ruby>める',
-          annotation: '<ruby>求<rt>もと</rt></ruby>めたいもの、<ruby>分<rt>わ</rt></ruby>からないものを<ruby>文字<rt>もじ</rt></ruby>でおく',
+          formula:
+            '① <ruby>何<rt>なに</rt></ruby>を $x$, $y$ にするか<ruby>決<rt>き</rt></ruby>める',
+          annotation:
+            '<ruby>求<rt>もと</rt></ruby>めたいもの、<ruby>分<rt>わ</rt></ruby>からないものを<ruby>文字<rt>もじ</rt></ruby>でおく',
         },
         {
-          formula: '② <ruby>問題文<rt>もんだいぶん</rt></ruby>から 2 つの<ruby>等<rt>ひと</rt></ruby>しい<ruby>関係<rt>かんけい</rt></ruby>を<ruby>見<rt>み</rt></ruby>つける',
+          formula:
+            '② <ruby>問題文<rt>もんだいぶん</rt></ruby>から 2 つの<ruby>等<rt>ひと</rt></ruby>しい<ruby>関係<rt>かんけい</rt></ruby>を<ruby>見<rt>み</rt></ruby>つける',
           animateInsert: true,
-          annotation: '「<ruby>合計<rt>ごうけい</rt></ruby>」「<ruby>同<rt>おな</rt></ruby>じ」などのキーワードに<ruby>注目<rt>ちゅうもく</rt></ruby>',
+          annotation:
+            '「<ruby>合計<rt>ごうけい</rt></ruby>」「<ruby>同<rt>おな</rt></ruby>じ」などのキーワードに<ruby>注目<rt>ちゅうもく</rt></ruby>',
         },
         {
-          formula: '③ <ruby>連立方程式<rt>れんりつほうていしき</rt></ruby>を<ruby>解<rt>と</rt></ruby>く',
+          formula:
+            '③ <ruby>連立方程式<rt>れんりつほうていしき</rt></ruby>を<ruby>解<rt>と</rt></ruby>く',
           animateInsert: true,
-          annotation: '<ruby>加減法<rt>かげんほう</rt></ruby>か<ruby>代入法<rt>だいにゅうほう</rt></ruby>で',
+          annotation:
+            '<ruby>加減法<rt>かげんほう</rt></ruby>か<ruby>代入法<rt>だいにゅうほう</rt></ruby>で',
         },
         {
-          formula: '④ <ruby>答<rt>こた</rt></ruby>えが<ruby>問題<rt>もんだい</rt></ruby>に<ruby>合<rt>あ</rt></ruby>うか<ruby>確認<rt>かくにん</rt></ruby>する',
+          formula:
+            '④ <ruby>答<rt>こた</rt></ruby>えが<ruby>問題<rt>もんだい</rt></ruby>に<ruby>合<rt>あ</rt></ruby>うか<ruby>確認<rt>かくにん</rt></ruby>する',
           isResult: true,
-          annotation: '<ruby>必<rt>かなら</rt></ruby>ず<ruby>検算<rt>けんざん</rt></ruby>！',
+          annotation:
+            '<ruby>必<rt>かなら</rt></ruby>ず<ruby>検算<rt>けんざん</rt></ruby>！',
         },
       ],
     },
@@ -96,11 +104,24 @@ export const simulEqAppsChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '<ruby>文章題<rt>ぶんしょうだい</rt></ruby>で<ruby>最初<rt>さいしょ</rt></ruby>にやるべきことは？',
+      question:
+        '連立方程式の文章題で、問題を読んだあと、二つの式を立てる前に決めることは？',
       options: [
-        { letter: 'A', text: '<ruby>何<rt>なに</rt></ruby>を $x$, $y$ にするか<ruby>決<rt>き</rt></ruby>める', correct: true },
-        { letter: 'B', text: '<ruby>答<rt>こた</rt></ruby>えを<ruby>確認<rt>かくにん</rt></ruby>する', correct: false },
-        { letter: 'C', text: '<ruby>式<rt>しき</rt></ruby>を<ruby>解<rt>と</rt></ruby>く', correct: false },
+        {
+          letter: 'A',
+          text: '<ruby>何<rt>なに</rt></ruby>を $x$, $y$ にするか<ruby>決<rt>き</rt></ruby>める',
+          correct: true,
+        },
+        {
+          letter: 'B',
+          text: '<ruby>答<rt>こた</rt></ruby>えを<ruby>確認<rt>かくにん</rt></ruby>する',
+          correct: false,
+        },
+        {
+          letter: 'C',
+          text: '<ruby>式<rt>しき</rt></ruby>を<ruby>解<rt>と</rt></ruby>く',
+          correct: false,
+        },
         { letter: 'D', text: 'グラフをかく', correct: false },
       ],
       explanation:
@@ -135,7 +156,8 @@ export const simulEqAppsChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '<ruby>代金<rt>だいきん</rt></ruby>の<ruby>問題<rt>もんだい</rt></ruby>を<ruby>解<rt>と</rt></ruby>こう',
+      title:
+        '<ruby>代金<rt>だいきん</rt></ruby>の<ruby>問題<rt>もんだい</rt></ruby>を<ruby>解<rt>と</rt></ruby>こう',
       steps: [
         {
           formula:
@@ -144,9 +166,11 @@ export const simulEqAppsChat: HistoryChat = {
             '<ruby>個数<rt>こすう</rt></ruby>の<ruby>合計<rt>ごうけい</rt></ruby>と<ruby>金額<rt>きんがく</rt></ruby>の<ruby>合計<rt>ごうけい</rt></ruby>',
         },
         {
-          formula: "$\\textcircled{2} \\div 60 \\Rightarrow \\textcircled{2}'\\ x + 2y = 11$",
+          formula:
+            "$\\textcircled{2} \\div 60 \\Rightarrow \\textcircled{2}'\\ x + 2y = 11$",
           animateInsert: true,
-          annotation: '<ruby>係数<rt>けいすう</rt></ruby>が<ruby>大<rt>おお</rt></ruby>きいときは<ruby>割<rt>わ</rt></ruby>って<ruby>簡単<rt>かんたん</rt></ruby>にする',
+          annotation:
+            '<ruby>係数<rt>けいすう</rt></ruby>が<ruby>大<rt>おお</rt></ruby>きいときは<ruby>割<rt>わ</rt></ruby>って<ruby>簡単<rt>かんたん</rt></ruby>にする',
         },
         {
           formula:
@@ -177,12 +201,14 @@ export const simulEqAppsChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '<ruby>美術館<rt>びじゅつかん</rt></ruby>の<ruby>問題<rt>もんだい</rt></ruby>',
+      title:
+        '<ruby>美術館<rt>びじゅつかん</rt></ruby>の<ruby>問題<rt>もんだい</rt></ruby>',
       steps: [
         {
           formula:
             '$\\begin{cases} x + y = 15 \\quad \\cdots \\textcircled{1} \\\\ 500x + 200y = 5400 \\quad \\cdots \\textcircled{2} \\end{cases}$',
-          annotation: '<ruby>大人<rt>おとな</rt></ruby> $x$ <ruby>人<rt>にん</rt></ruby>、<ruby>子<rt>こ</rt></ruby>ども $y$ <ruby>人<rt>にん</rt></ruby>',
+          annotation:
+            '<ruby>大人<rt>おとな</rt></ruby> $x$ <ruby>人<rt>にん</rt></ruby>、<ruby>子<rt>こ</rt></ruby>ども $y$ <ruby>人<rt>にん</rt></ruby>',
         },
         {
           formula: '$\\textcircled{1} \\times 200: \\quad 200x + 200y = 3000$',
@@ -190,14 +216,16 @@ export const simulEqAppsChat: HistoryChat = {
           annotation: '①を200<ruby>倍<rt>ばい</rt></ruby>',
         },
         {
-          formula: '$\\textcircled{2} - \\textcircled{1}\\prime: \\quad 300x = 2400 \\Rightarrow x = 8$',
+          formula:
+            '$\\textcircled{2} - \\textcircled{1}\\prime: \\quad 300x = 2400 \\Rightarrow x = 8$',
           animateInsert: true,
           annotation: '$y$ を<ruby>消去<rt>しょうきょ</rt></ruby>',
         },
         {
           formula: '$y = 15 - 8 = 7$',
           isResult: true,
-          annotation: '<ruby>大人<rt>おとな</rt></ruby> 8<ruby>人<rt>にん</rt></ruby>、<ruby>子<rt>こ</rt></ruby>ども 7<ruby>人<rt>にん</rt></ruby>',
+          annotation:
+            '<ruby>大人<rt>おとな</rt></ruby> 8<ruby>人<rt>にん</rt></ruby>、<ruby>子<rt>こ</rt></ruby>ども 7<ruby>人<rt>にん</rt></ruby>',
         },
       ],
     },
@@ -214,12 +242,29 @@ export const simulEqAppsChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: 'りんご $x$ <ruby>個<rt>こ</rt></ruby>（100<ruby>円<rt>えん</rt></ruby>）とみかん $y$ <ruby>個<rt>こ</rt></ruby>（50<ruby>円<rt>えん</rt></ruby>）を<ruby>合<rt>あ</rt></ruby>わせて10<ruby>個<rt>こ</rt></ruby><ruby>買<rt>か</rt></ruby>い、<ruby>合計<rt>ごうけい</rt></ruby>700<ruby>円<rt>えん</rt></ruby>。<ruby>正<rt>ただ</rt></ruby>しい<ruby>連立方程式<rt>れんりつほうていしき</rt></ruby>は？',
+      question:
+        '1個100円のりんごを $x$ 個、1個50円のみかんを $y$ 個買った。合わせて10個で700円。正しい連立方程式は？',
       options: [
-        { letter: 'A', text: '$\\begin{cases} x + y = 700 \\\\ 100x + 50y = 10 \\end{cases}$', correct: false },
-        { letter: 'B', text: '$\\begin{cases} x + y = 10 \\\\ 100x + 50y = 700 \\end{cases}$', correct: true },
-        { letter: 'C', text: '$\\begin{cases} x + y = 10 \\\\ x + y = 700 \\end{cases}$', correct: false },
-        { letter: 'D', text: '$\\begin{cases} 100x + 50y = 10 \\\\ 50x + 100y = 700 \\end{cases}$', correct: false },
+        {
+          letter: 'A',
+          text: '$\\begin{cases} x + y = 700 \\\\ 100x + 50y = 10 \\end{cases}$',
+          correct: false,
+        },
+        {
+          letter: 'B',
+          text: '$\\begin{cases} x + y = 10 \\\\ 100x + 50y = 700 \\end{cases}$',
+          correct: true,
+        },
+        {
+          letter: 'C',
+          text: '$\\begin{cases} x + y = 10 \\\\ x + y = 700 \\end{cases}$',
+          correct: false,
+        },
+        {
+          letter: 'D',
+          text: '$\\begin{cases} 100x + 50y = 10 \\\\ 50x + 100y = 700 \\end{cases}$',
+          correct: false,
+        },
       ],
       explanation:
         '<ruby>個数<rt>こすう</rt></ruby>の<ruby>合計<rt>ごうけい</rt></ruby>: $x + y = 10$。<ruby>金額<rt>きんがく</rt></ruby>の<ruby>合計<rt>ごうけい</rt></ruby>: $\\textcolor{#D97706}{100x + 50y = 700}$。',
@@ -253,27 +298,34 @@ export const simulEqAppsChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '<ruby>割合<rt>わりあい</rt></ruby>の<ruby>問題<rt>もんだい</rt></ruby>',
+      title:
+        '<ruby>割合<rt>わりあい</rt></ruby>の<ruby>問題<rt>もんだい</rt></ruby>',
       steps: [
         {
           formula:
             '$\\begin{cases} x + y = 300 \\quad \\cdots \\textcircled{1} \\\\ 0.4x + 0.3y = 105 \\quad \\cdots \\textcircled{2} \\end{cases}$',
-          annotation: '<ruby>合計人数<rt>ごうけいにんずう</rt></ruby>と<ruby>割合<rt>わりあい</rt></ruby>の<ruby>条件<rt>じょうけん</rt></ruby>',
+          annotation:
+            '<ruby>合計人数<rt>ごうけいにんずう</rt></ruby>と<ruby>割合<rt>わりあい</rt></ruby>の<ruby>条件<rt>じょうけん</rt></ruby>',
         },
         {
-          formula: '$\\textcircled{2} \\times 10: \\quad 4x + 3y = 1050 \\quad \\cdots \\textcircled{2}\\prime$',
+          formula:
+            '$\\textcircled{2} \\times 10: \\quad 4x + 3y = 1050 \\quad \\cdots \\textcircled{2}\\prime$',
           animateInsert: true,
-          annotation: '<ruby>小数<rt>しょうすう</rt></ruby>をなくすために10<ruby>倍<rt>ばい</rt></ruby>',
+          annotation:
+            '<ruby>小数<rt>しょうすう</rt></ruby>をなくすために10<ruby>倍<rt>ばい</rt></ruby>',
         },
         {
-          formula: '$\\textcircled{1} \\times 3: \\quad 3x + 3y = 900 \\quad \\cdots \\textcircled{3}$',
+          formula:
+            '$\\textcircled{1} \\times 3: \\quad 3x + 3y = 900 \\quad \\cdots \\textcircled{3}$',
           animateInsert: true,
           annotation: '$y$ の<ruby>係数<rt>けいすう</rt></ruby>をそろえる',
         },
         {
-          formula: '$\\textcircled{2}\\prime - \\textcircled{3}: \\quad x = 150, \\quad y = 150$',
+          formula:
+            '$\\textcircled{2}\\prime - \\textcircled{3}: \\quad x = 150, \\quad y = 150$',
           isResult: true,
-          annotation: '1<ruby>年生<rt>ねんせい</rt></ruby> 150<ruby>人<rt>にん</rt></ruby>、2<ruby>年生<rt>ねんせい</rt></ruby> 150<ruby>人<rt>にん</rt></ruby>',
+          annotation:
+            '1<ruby>年生<rt>ねんせい</rt></ruby> 150<ruby>人<rt>にん</rt></ruby>、2<ruby>年生<rt>ねんせい</rt></ruby> 150<ruby>人<rt>にん</rt></ruby>',
         },
       ],
     },
@@ -300,27 +352,34 @@ export const simulEqAppsChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '<ruby>割合<rt>わりあい</rt></ruby>の<ruby>増減<rt>ぞうげん</rt></ruby>の<ruby>問題<rt>もんだい</rt></ruby>',
+      title:
+        '<ruby>割合<rt>わりあい</rt></ruby>の<ruby>増減<rt>ぞうげん</rt></ruby>の<ruby>問題<rt>もんだい</rt></ruby>',
       steps: [
         {
           formula:
             '$\\begin{cases} x + y = 80 \\quad \\cdots \\textcircled{1} \\\\ 0.1x - 0.05y = 2 \\quad \\cdots \\textcircled{2} \\end{cases}$',
-          annotation: '10%<ruby>増<rt>ぞう</rt></ruby> → $+0.1x$、5%<ruby>減<rt>げん</rt></ruby> → $-0.05y$',
+          annotation:
+            '10%<ruby>増<rt>ぞう</rt></ruby> → $+0.1x$、5%<ruby>減<rt>げん</rt></ruby> → $-0.05y$',
         },
         {
-          formula: '$\\textcircled{2} \\times 100: \\quad 10x - 5y = 200 \\quad \\cdots \\textcircled{2}\\prime$',
+          formula:
+            '$\\textcircled{2} \\times 100: \\quad 10x - 5y = 200 \\quad \\cdots \\textcircled{2}\\prime$',
           animateInsert: true,
-          annotation: '100<ruby>倍<rt>ばい</rt></ruby>して<ruby>整数<rt>せいすう</rt></ruby>にする',
+          annotation:
+            '100<ruby>倍<rt>ばい</rt></ruby>して<ruby>整数<rt>せいすう</rt></ruby>にする',
         },
         {
-          formula: '$\\textcircled{1} \\times 5: \\quad 5x + 5y = 400 \\quad \\cdots \\textcircled{3}$',
+          formula:
+            '$\\textcircled{1} \\times 5: \\quad 5x + 5y = 400 \\quad \\cdots \\textcircled{3}$',
           animateInsert: true,
           annotation: '$y$ の<ruby>係数<rt>けいすう</rt></ruby>をそろえる',
         },
         {
-          formula: '$\\textcircled{2}\\prime + \\textcircled{3}: \\quad 15x = 600 \\Rightarrow x = 40,\\ y = 40$',
+          formula:
+            '$\\textcircled{2}\\prime + \\textcircled{3}: \\quad 15x = 600 \\Rightarrow x = 40,\\ y = 40$',
           isResult: true,
-          annotation: '<ruby>去年<rt>きょねん</rt></ruby>はどちらも 40<ruby>人<rt>にん</rt></ruby>',
+          annotation:
+            '<ruby>去年<rt>きょねん</rt></ruby>はどちらも 40<ruby>人<rt>にん</rt></ruby>',
         },
       ],
     },
@@ -346,12 +405,29 @@ export const simulEqAppsChat: HistoryChat = {
     // ─── チャット内クイズ1 ───
     {
       type: 'quiz',
-      question: '<ruby>定価<rt>ていか</rt></ruby> $x$ <ruby>円<rt>えん</rt></ruby>のシャツを 20%<ruby>引<rt>び</rt></ruby>きで<ruby>買<rt>か</rt></ruby>った<ruby>金額<rt>きんがく</rt></ruby>は？',
+      question:
+        '<ruby>定価<rt>ていか</rt></ruby> $x$ <ruby>円<rt>えん</rt></ruby>のシャツを 20%<ruby>引<rt>び</rt></ruby>きで<ruby>買<rt>か</rt></ruby>った<ruby>金額<rt>きんがく</rt></ruby>は？',
       options: [
-        { letter: 'A', text: '$0.8x$ <ruby>円<rt>えん</rt></ruby>', correct: true },
-        { letter: 'B', text: '$0.2x$ <ruby>円<rt>えん</rt></ruby>', correct: false },
-        { letter: 'C', text: '$1.2x$ <ruby>円<rt>えん</rt></ruby>', correct: false },
-        { letter: 'D', text: '$20x$ <ruby>円<rt>えん</rt></ruby>', correct: false },
+        {
+          letter: 'A',
+          text: '$0.8x$ <ruby>円<rt>えん</rt></ruby>',
+          correct: true,
+        },
+        {
+          letter: 'B',
+          text: '$0.2x$ <ruby>円<rt>えん</rt></ruby>',
+          correct: false,
+        },
+        {
+          letter: 'C',
+          text: '$1.2x$ <ruby>円<rt>えん</rt></ruby>',
+          correct: false,
+        },
+        {
+          letter: 'D',
+          text: '$20x$ <ruby>円<rt>えん</rt></ruby>',
+          correct: false,
+        },
       ],
       explanation:
         '20%<ruby>引<rt>び</rt></ruby>き $= (100 - 20) = 80$% $= 0.8$<ruby>倍<rt>ばい</rt></ruby>。$0.8x$ <ruby>円<rt>えん</rt></ruby>が<ruby>正解<rt>せいかい</rt></ruby>！',

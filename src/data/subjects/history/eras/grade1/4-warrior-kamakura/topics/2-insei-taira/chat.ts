@@ -103,7 +103,8 @@ export const inseiTairaChat: HistoryChat = {
         { letter: 'C', text: '親政', correct: false },
         { letter: 'D', text: '院政', correct: true },
       ],
-      explanation: '<strong>正解はD「<ruby>院政<rp>(</rp><rt>いんせい</rt><rp>)</rp></ruby>」</strong>です。<ruby>退位<rp>(</rp><rt>たいい</rt><rp>)</rp></ruby>した天皇（<ruby>上皇<rp>(</rp><rt>じょうこう</rt><rp>)</rp></ruby>）が<ruby>院<rp>(</rp><rt>いん</rt><rp>)</rp></ruby>で政治を行うことを<strong>院政</strong>といいます。',
+      explanation:
+        '<strong>正解はD「<ruby>院政<rp>(</rp><rt>いんせい</rt><rp>)</rp></ruby>」</strong>です。<ruby>退位<rp>(</rp><rt>たいい</rt><rp>)</rp></ruby>した天皇（<ruby>上皇<rp>(</rp><rt>じょうこう</rt><rp>)</rp></ruby>）が<ruby>院<rp>(</rp><rt>いん</rt><rp>)</rp></ruby>で政治を行うことを<strong>院政</strong>といいます。',
     },
     {
       type: 'narrator',
@@ -177,14 +178,15 @@ export const inseiTairaChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '平清盛が就任した、武士として初の最高職は？',
+      question: '平清盛が武士として初めて就いた、朝廷の太政官の最高位は？',
       options: [
         { letter: 'A', text: '征夷大将軍', correct: false },
         { letter: 'B', text: '関白', correct: false },
         { letter: 'C', text: '太政大臣', correct: true },
         { letter: 'D', text: '執権', correct: false },
       ],
-      explanation: '<strong>正解はC「<ruby>太政大臣<rp>(</rp><rt>だいじょうだいじん</rt><rp>)</rp></ruby>」</strong>です。<ruby>平清盛<rp>(</rp><rt>たいらのきよもり</rt><rp>)</rp></ruby>は武士として初めて<strong>太政大臣</strong>に<ruby>就任<rp>(</rp><rt>しゅうにん</rt><rp>)</rp></ruby>し、平氏一族で朝廷の<ruby>要職<rp>(</rp><rt>ようしょく</rt><rp>)</rp></ruby>を<ruby>独占<rp>(</rp><rt>どくせん</rt><rp>)</rp></ruby>しました。',
+      explanation:
+        '<strong>正解はC「<ruby>太政大臣<rp>(</rp><rt>だいじょうだいじん</rt><rp>)</rp></ruby>」</strong>です。<ruby>平清盛<rp>(</rp><rt>たいらのきよもり</rt><rp>)</rp></ruby>は武士として初めて<strong>太政大臣</strong>に<ruby>就任<rp>(</rp><rt>しゅうにん</rt><rp>)</rp></ruby>し、平氏一族で朝廷の<ruby>要職<rp>(</rp><rt>ようしょく</rt><rp>)</rp></ruby>を<ruby>独占<rp>(</rp><rt>どくせん</rt><rp>)</rp></ruby>しました。',
     },
     {
       type: 'end',

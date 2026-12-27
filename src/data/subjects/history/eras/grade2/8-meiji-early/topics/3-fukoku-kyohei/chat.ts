@@ -81,7 +81,8 @@ export const fukokuKyoheiChat: HistoryChat = {
       type: 'image',
       src: '/images/history/grade2/8-meiji-early/tomioka-silk-mill.jpeg',
       alt: '富岡製糸場',
-      caption: '1872年操業開始の官営模範工場。フランスの技術を導入し、生糸の輸出で外貨を獲得',
+      caption:
+        '1872年操業開始の官営模範工場。フランスの技術を導入し、生糸の輸出で外貨を獲得',
     },
     {
       type: 'summary-point',
@@ -89,7 +90,8 @@ export const fukokuKyoheiChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: 'フランスの技術を導入して建設された官営模範工場は？',
+      question:
+        '明治政府がフランスの技術を導入し、群馬県に建てた生糸生産の模範工場は？',
       options: [
         { letter: 'A', text: '富岡製糸場', correct: true },
         { letter: 'B', text: '八幡製鉄所', correct: false },

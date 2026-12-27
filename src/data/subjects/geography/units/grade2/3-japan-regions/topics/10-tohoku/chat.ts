@@ -329,7 +329,7 @@ export const tohokuChat: HistoryChat = {
     {
       type: 'quiz',
       question:
-        '岩手県の伝統的工芸品で、海外でデザイン性が評価されている鋳鉄製品は？',
+        '岩手県の盛岡市や奥州市で作られ、急須や鍋で知られる伝統的工芸品は？',
       options: [
         { letter: 'A', text: '天童将棋駒', correct: false },
         { letter: 'B', text: '大館曲げわっぱ', correct: false },

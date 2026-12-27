@@ -162,7 +162,7 @@ export const edoBakufuChat: HistoryChat = {
         { letter: 'D', text: '武家諸法度', correct: false },
       ],
       explanation:
-        '<strong>正解はB「<ruby>参勤交代<rp>(</rp><rt>さんきんこうたい</rt><rp>)</rp></ruby>」</strong>です。3代<ruby>将軍<rp>(</rp><rt>しょうぐん</rt><rp>)</rp></ruby><ruby>家光<rp>(</rp><rt>いえみつ</rt><rp>)</rp></ruby>の時に制度化され、大名の経済力を弱めて反乱を防ぐ目的がありました。',
+        '参勤交代は3代将軍徳川家光のときに制度化されました。大勢の家来を連れた往復や、江戸での暮らしには大きな費用がかかりました。',
     },
     {
       type: 'end',

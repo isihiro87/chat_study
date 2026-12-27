@@ -89,14 +89,15 @@ export const chineseCivilizationChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '殷で占いの結果を記すのに使われた文字は？',
+      question: '殷で、亀の甲や獣の骨に占いの結果を刻んだ文字は？',
       options: [
         { letter: 'A', text: 'くさび形文字', correct: false },
         { letter: 'B', text: '甲骨文字', correct: true },
-        { letter: 'C', text: '象形文字', correct: false },
-        { letter: 'D', text: 'ひらがな', correct: false },
+        { letter: 'C', text: 'インダス文字', correct: false },
+        { letter: 'D', text: 'ハングル', correct: false },
       ],
-      explanation: '<strong>正解はB「<ruby>甲骨文字<rp>(</rp><rt>こうこつもじ</rt><rp>)</rp></ruby>」</strong>です。<ruby>亀<rp>(</rp><rt>かめ</rt><rp>)</rp></ruby>の<ruby>甲羅<rp>(</rp><rt>こうら</rt><rp>)</rp></ruby>や牛の骨に<ruby>刻<rp>(</rp><rt>きざ</rt><rp>)</rp></ruby>まれた中国最古の文字です。',
+      explanation:
+        '亀の甲や獣の骨に刻まれたので甲骨文字と呼びます。現在の漢字につながる文字です。',
     },
     {
       type: 'narrator',
@@ -170,7 +171,8 @@ export const chineseCivilizationChat: HistoryChat = {
         { letter: 'C', text: '劉邦', correct: false },
         { letter: 'D', text: '孔子', correct: false },
       ],
-      explanation: '<strong>正解はA「<ruby>始皇帝<rp>(</rp><rt>しこうてい</rt><rp>)</rp></ruby>」</strong>です。<ruby>秦<rp>(</rp><rt>しん</rt><rp>)</rp></ruby>の王で、<ruby>紀元前<rp>(</rp><rt>きげんぜん</rt><rp>)</rp></ruby>221年に初めて中国を<ruby>統一<rp>(</rp><rt>とういつ</rt><rp>)</rp></ruby>しました。',
+      explanation:
+        '<strong>正解はA「<ruby>始皇帝<rp>(</rp><rt>しこうてい</rt><rp>)</rp></ruby>」</strong>です。<ruby>秦<rp>(</rp><rt>しん</rt><rp>)</rp></ruby>の王で、<ruby>紀元前<rp>(</rp><rt>きげんぜん</rt><rp>)</rp></ruby>221年に初めて中国を<ruby>統一<rp>(</rp><rt>とういつ</rt><rp>)</rp></ruby>しました。',
     },
     {
       type: 'end',

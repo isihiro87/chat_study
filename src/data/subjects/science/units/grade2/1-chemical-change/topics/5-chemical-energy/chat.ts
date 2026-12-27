@@ -81,7 +81,8 @@ export const chemicalEnergyChat: HistoryChat = {
       type: 'image',
       src: '/images/science/grade2/chemical-change/exo-endo-experiment.png',
       alt: '発熱反応と吸熱反応の実験',
-      caption: '鉄粉＋活性炭で発熱（左）、水酸化バリウム＋塩化アンモニウムで吸熱（右）',
+      caption:
+        '鉄粉＋活性炭で発熱（左）、水酸化バリウム＋塩化アンモニウムで吸熱（右）',
     },
     {
       type: 'image',
@@ -95,15 +96,16 @@ export const chemicalEnergyChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '水酸化バリウムと塩化アンモニウムの反応はどちら？',
+      question:
+        '水酸化バリウムと塩化アンモニウムを混ぜると温度が下がった。周囲との熱のやり取りで分類すると？',
       options: [
         { letter: 'A', text: '発熱反応', correct: false },
-        { letter: 'B', text: '分解反応', correct: false },
-        { letter: 'C', text: '中和反応', correct: false },
+        { letter: 'B', text: '熱の出入りがない反応', correct: false },
+        { letter: 'C', text: '温度変化からは判断できない', correct: false },
         { letter: 'D', text: '吸熱反応', correct: true },
       ],
       explanation:
-        '<strong>正解はD「<ruby>吸熱反応<rp>(</rp><rt>きゅうねつはんのう</rt><rp>)</rp></ruby>」</strong>です。<ruby>水酸化<rp>(</rp><rt>すいさんか</rt><rp>)</rp></ruby>バリウムと<ruby>塩化<rp>(</rp><rt>えんか</rt><rp>)</rp></ruby>アンモニウムを<ruby>混<rp>(</rp><rt>ま</rt><rp>)</rp></ruby>ぜると<ruby>周囲<rp>(</rp><rt>しゅうい</rt><rp>)</rp></ruby>から熱をうばい、<ruby>温度<rp>(</rp><rt>おんど</rt><rp>)</rp></ruby>が下がります。',
+        '周囲から熱を吸収するので吸熱反応です。発熱反応は逆に周囲に熱を放出します。',
     },
     {
       type: 'message',
@@ -123,8 +125,16 @@ export const chemicalEnergyChat: HistoryChat = {
       type: 'quiz',
       question: '次のうち、発熱反応はどれ？',
       options: [
-        { letter: 'A', text: '水酸化バリウムと塩化アンモニウムの反応', correct: false },
-        { letter: 'B', text: '炭酸水素ナトリウムとクエン酸の反応', correct: false },
+        {
+          letter: 'A',
+          text: '水酸化バリウムと塩化アンモニウムの反応',
+          correct: false,
+        },
+        {
+          letter: 'B',
+          text: '炭酸水素ナトリウムとクエン酸の反応',
+          correct: false,
+        },
         { letter: 'C', text: '鉄粉の酸化', correct: true },
         { letter: 'D', text: '光合成', correct: false },
       ],
@@ -173,7 +183,8 @@ export const chemicalEnergyChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '物質がもっているエネルギーを何という？',
+      question:
+        '燃料や食物に蓄えられ、化学変化によってほかの形に変わるエネルギーは？',
       options: [
         { letter: 'A', text: '熱エネルギー', correct: false },
         { letter: 'B', text: '化学エネルギー', correct: true },

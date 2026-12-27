@@ -83,7 +83,8 @@ export const japanIndustrialRevolutionChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '1901年に操業を開始した、重工業発展の基礎となった製鉄所は？',
+      question:
+        '1901年に福岡県で操業を始め、日本の重工業の発展を支えた官営工場は？',
       options: [
         { letter: 'A', text: '八幡製鉄所', correct: true },
         { letter: 'B', text: '富岡製糸場', correct: false },
@@ -97,7 +98,8 @@ export const japanIndustrialRevolutionChat: HistoryChat = {
       type: 'image',
       src: '/images/history/grade2/9-meiji-late/industrialization-flow.jpeg',
       alt: '日本の産業革命の流れ',
-      caption: '軽工業（製糸業・紡績業）→ 日清戦争の賠償金で重工業（八幡製鉄所）へ',
+      caption:
+        '軽工業（製糸業・紡績業）→ 日清戦争の賠償金で重工業（八幡製鉄所）へ',
     },
     {
       type: 'narrator',

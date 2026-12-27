@@ -155,7 +155,7 @@ export const socialMovementsChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '新婦人協会を設立した女性解放運動の指導者は？',
+      question: '市川房枝らと新婦人協会を設立した人物は？',
       options: [
         { letter: 'A', text: '樋口一葉', correct: false },
         { letter: 'B', text: '与謝野晶子', correct: false },
@@ -163,7 +163,7 @@ export const socialMovementsChat: HistoryChat = {
         { letter: 'D', text: '津田梅子', correct: false },
       ],
       explanation:
-        '<strong>正解はC「<ruby>平塚らいてう<rp>(</rp><rt>ひらつからいちょう</rt><rp>)</rp></ruby>」</strong>です。「<ruby>元始<rp>(</rp><rt>げんし</rt><rp>)</rp></ruby>、<ruby>女性<rp>(</rp><rt>じょせい</rt><rp>)</rp></ruby>は<ruby>太陽<rp>(</rp><rt>たいよう</rt><rp>)</rp></ruby>であった」と<ruby>宣言<rp>(</rp><rt>せんげん</rt><rp>)</rp></ruby>し、女性の<ruby>政治参加<rp>(</rp><rt>せいじさんか</rt><rp>)</rp></ruby>を求める運動を<ruby>展開<rp>(</rp><rt>てんかい</rt><rp>)</rp></ruby>しました。',
+        '平塚らいてうは1911年に雑誌『青鞜』を創刊しました。その後、市川房枝らと新婦人協会を設立し、女性の政治参加を求めました。',
     },
     {
       type: 'comparison',

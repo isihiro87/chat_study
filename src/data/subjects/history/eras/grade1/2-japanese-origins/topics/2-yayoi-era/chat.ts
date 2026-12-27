@@ -117,15 +117,16 @@ export const yayoiEraChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '収穫した稲を保管するために建てられた倉庫は？',
+      question:
+        '弥生時代、湿気やネズミから収穫した米を守るために建てたものは？',
       options: [
         { letter: 'A', text: 'たて穴住居', correct: false },
         { letter: 'B', text: '高床倉庫', correct: true },
-        { letter: 'C', text: '正倉院', correct: false },
-        { letter: 'D', text: '校倉造', correct: false },
+        { letter: 'C', text: '物見やぐら', correct: false },
+        { letter: 'D', text: '環濠', correct: false },
       ],
       explanation:
-        '<strong>正解はB「<ruby>高床倉庫<rp>(</rp><rt>たかゆかそうこ</rt><rp>)</rp></ruby>」</strong>です。<ruby>床<rp>(</rp><rt>ゆか</rt><rp>)</rp></ruby>を高くして<ruby>湿気<rp>(</rp><rt>しっけ</rt><rp>)</rp></ruby>やねずみから<ruby>稲<rp>(</rp><rt>いね</rt><rp>)</rp></ruby>を守りました。',
+        '高床倉庫は床を地面から離して湿気を防ぎ、柱にねずみ返しをつけて米を守りました。',
     },
     {
       type: 'date',

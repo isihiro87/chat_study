@@ -226,7 +226,7 @@ export const vertebratesChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '胎生で子を産む動物のグループはどれ？',
+      question: '多くの種類が胎生で、生まれた子を母乳で育てるグループは？',
       options: [
         { letter: 'A', text: '鳥類', correct: false },
         { letter: 'B', text: 'ハチュウ類', correct: false },
@@ -234,7 +234,7 @@ export const vertebratesChat: HistoryChat = {
         { letter: 'D', text: '哺乳類', correct: true },
       ],
       explanation:
-        '<strong>正解はD</strong>です。<ruby>胎生<rp>(</rp><rt>たいせい</rt><rp>)</rp></ruby>は<ruby>哺乳類<rp>(</rp><rt>ほにゅうるい</rt><rp>)</rp></ruby>だけの<ruby>特徴<rp>(</rp><rt>とくちょう</rt><rp>)</rp></ruby>で、親の体内で<ruby>育<rp>(</rp><rt>そだ</rt><rp>)</rp></ruby>ってから<ruby>生<rp>(</rp><rt>う</rt><rp>)</rp></ruby>まれます。',
+        '哺乳類は母乳で子を育てます。多くは胎生ですが、カモノハシのように卵を産む種類もいます。',
     },
     {
       type: 'date',

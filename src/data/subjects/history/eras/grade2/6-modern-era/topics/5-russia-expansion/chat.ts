@@ -75,7 +75,8 @@ export const russiaExpansionChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: 'ロシアが不凍港を求めて南へ進出しようとした政策は？',
+      question:
+        'ロシアが冬でも凍らない港を求め、黒海やバルカン半島方面などに進出した政策は？',
       options: [
         { letter: 'A', text: '南下政策', correct: true },
         { letter: 'B', text: '鉄血政策', correct: false },
@@ -123,7 +124,8 @@ export const russiaExpansionChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: 'クリミア戦争後、ロシアで出された改革は？',
+      question:
+        '1861年、ロシアのアレクサンドル2世が農民の身分を変えるために出した法令は？',
       options: [
         { letter: 'A', text: '徴兵制', correct: false },
         { letter: 'B', text: '普通選挙', correct: false },

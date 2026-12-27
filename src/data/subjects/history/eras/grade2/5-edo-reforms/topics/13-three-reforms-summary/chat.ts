@@ -86,7 +86,7 @@ export const threeReformsSummaryChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '享保の改革を行った8代将軍は？',
+      question: '目安箱を設け、庶民の意見を政治に取り入れようとした将軍は？',
       options: [
         { letter: 'A', text: '徳川吉宗', correct: true },
         { letter: 'B', text: '徳川綱吉', correct: false },
@@ -94,7 +94,7 @@ export const threeReformsSummaryChat: HistoryChat = {
         { letter: 'D', text: '徳川家斉', correct: false },
       ],
       explanation:
-        '<strong>正解はA「<ruby>徳川吉宗<rp>(</rp><rt>とくがわよしむね</rt><rp>)</rp></ruby>」</strong>です。「<ruby>米将軍<rp>(</rp><rt>こめしょうぐん</rt><rp>)</rp></ruby>」とも呼ばれ、<strong>三大改革</strong>で唯一成功した改革を行いました。',
+        '8代将軍徳川吉宗は享保の改革で目安箱を設けました。寄せられた意見をきっかけに小石川養生所が設けられました。',
     },
     {
       type: 'message',
@@ -175,7 +175,7 @@ export const threeReformsSummaryChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '天保の改革を行った老中は？',
+      question: '物価を下げるために株仲間を解散させた老中は？',
       options: [
         { letter: 'A', text: '松平定信', correct: false },
         { letter: 'B', text: '田沼意次', correct: false },
@@ -183,7 +183,7 @@ export const threeReformsSummaryChat: HistoryChat = {
         { letter: 'D', text: '阿部正弘', correct: false },
       ],
       explanation:
-        '<strong>正解はC「<ruby>水野忠邦<rp>(</rp><rt>みずのただくに</rt><rp>)</rp></ruby>」</strong>です。幕府最後の改革でしたが、<strong>株仲間解散</strong>や<strong>上知令</strong>が失敗し、幕府の権威は低下しました。',
+        '天保の改革を進めた水野忠邦です。商人の独占をなくせば物価が下がると考えましたが、流通が混乱しました。',
     },
     {
       type: 'message',

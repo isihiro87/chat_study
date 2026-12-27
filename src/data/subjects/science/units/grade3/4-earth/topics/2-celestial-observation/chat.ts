@@ -104,15 +104,20 @@ export const celestialObservationChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '透明半球に記録した太陽の●印の間隔が等しいことから何がわかるか。',
+      question:
+        '透明半球に同じ時間ごとに記録した太陽の位置がほぼ等間隔だった。ここからわかることは？',
       options: [
         { letter: 'A', text: '太陽の大きさが一定であること', correct: false },
         { letter: 'B', text: '太陽が加速していること', correct: false },
         { letter: 'C', text: '太陽までの距離が一定であること', correct: false },
-        { letter: 'D', text: '太陽が等速で動いていること', correct: true },
+        {
+          letter: 'D',
+          text: '太陽が天球上をほぼ一定の速さで動いて見えること',
+          correct: true,
+        },
       ],
       explanation:
-        '<strong>正解はD「太陽が等速で動いていること」</strong>です。1時間ごとに記録した●印の間隔が等しいということは、太陽が天球上を一定の速さで動いていることを示しています。',
+        '同じ時間に天球上でほぼ同じ角度だけ進んで見えます。地球がほぼ一定の速さで自転しているためです。',
     },
     {
       type: 'date',

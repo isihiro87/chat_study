@@ -127,7 +127,8 @@ export const plantTransportChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '水草を入れたBTB溶液に光を当てると何色になる？',
+      question:
+        '息を吹き込んで緑色にしたBTB溶液に水草を入れ、十分な光を当てた。光合成で二酸化炭素が減り、弱いアルカリ性になると何色になる？',
       options: [
         { letter: 'A', text: '黄色', correct: false },
         { letter: 'B', text: '青色', correct: true },
@@ -135,7 +136,7 @@ export const plantTransportChat: HistoryChat = {
         { letter: 'D', text: '緑色', correct: false },
       ],
       explanation:
-        '<strong>正解はB「<ruby>青色<rp>(</rp><rt>あおいろ</rt><rp>)</rp></ruby>」</strong>です。水草が<ruby>光合成<rp>(</rp><rt>こうごうせい</rt><rp>)</rp></ruby>でCO₂を<ruby>吸収<rp>(</rp><rt>きゅうしゅう</rt><rp>)</rp></ruby>するため、BTB<ruby>溶液<rp>(</rp><rt>ようえき</rt><rp>)</rp></ruby>は<ruby>青色<rp>(</rp><rt>あおいろ</rt><rp>)</rp></ruby>になります。',
+        '水草が光合成で二酸化炭素を吸収すると、水に溶けていた二酸化炭素が減ります。BTB溶液は中性で緑色、アルカリ性で青色です。',
     },
     {
       type: 'date',
@@ -161,7 +162,7 @@ export const plantTransportChat: HistoryChat = {
     },
     {
       type: 'summary-point',
-      text: 'ワセリンで気孔をふさぐ<span class="keyword">対照実験</span>。葉の裏にぬると水の減少量が最も少ない→<span class="keyword">蒸散は葉の裏で盛ん</span>',
+      text: 'ワセリンで気孔をふさぐ<span class="keyword">対照実験</span>。表だけにぬるより裏だけにぬった方が水の減少量が少ない→<span class="keyword">蒸散は葉の裏で盛ん</span>',
     },
     {
       type: 'quiz',

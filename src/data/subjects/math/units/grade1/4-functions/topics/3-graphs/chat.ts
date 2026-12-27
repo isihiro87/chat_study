@@ -3,8 +3,10 @@ import type { HistoryChat } from '../../../../../../../../data/history-chat/type
 export const funcGraphsChat: HistoryChat = {
   id: 'math-g1-graphs',
   icon: '🔍',
-  title: '<ruby>比例<rt>ひれい</rt></ruby>・<ruby>反比例<rt>はんぴれい</rt></ruby>の<ruby>利用<rt>りよう</rt></ruby>',
-  subtitle: '〜<ruby>中<rt>ちゅう</rt></ruby>1<ruby>数学<rt>すうがく</rt></ruby>〜 グラフで<ruby>問題<rt>もんだい</rt></ruby>を<ruby>解<rt>と</rt></ruby>こう',
+  title:
+    '<ruby>比例<rt>ひれい</rt></ruby>・<ruby>反比例<rt>はんぴれい</rt></ruby>の<ruby>利用<rt>りよう</rt></ruby>',
+  subtitle:
+    '〜<ruby>中<rt>ちゅう</rt></ruby>1<ruby>数学<rt>すうがく</rt></ruby>〜 グラフで<ruby>問題<rt>もんだい</rt></ruby>を<ruby>解<rt>と</rt></ruby>こう',
   characters: [
     {
       id: 'teacher',
@@ -52,20 +54,25 @@ export const funcGraphsChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: 'グラフから<ruby>比例<rt>ひれい</rt></ruby>の<ruby>式<rt>しき</rt></ruby>を<ruby>求<rt>もと</rt></ruby>める',
+      title:
+        'グラフから<ruby>比例<rt>ひれい</rt></ruby>の<ruby>式<rt>しき</rt></ruby>を<ruby>求<rt>もと</rt></ruby>める',
       steps: [
         {
-          formula: 'グラフが<ruby>点<rt>てん</rt></ruby> $(3, 9)$ を<ruby>通<rt>とお</rt></ruby>る',
-          annotation: '<ruby>点<rt>てん</rt></ruby>の<ruby>座標<rt>ざひょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>み<ruby>取<rt>と</rt></ruby>る',
+          formula:
+            'グラフが<ruby>点<rt>てん</rt></ruby> $(3, 9)$ を<ruby>通<rt>とお</rt></ruby>る',
+          annotation:
+            '<ruby>点<rt>てん</rt></ruby>の<ruby>座標<rt>ざひょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>み<ruby>取<rt>と</rt></ruby>る',
         },
         {
           formula: '$a = \\frac{y}{x} = \\frac{9}{3} = 3$',
-          annotation: '<ruby>比例定数<rt>ひれいていすう</rt></ruby>を<ruby>計算<rt>けいさん</rt></ruby>',
+          annotation:
+            '<ruby>比例定数<rt>ひれいていすう</rt></ruby>を<ruby>計算<rt>けいさん</rt></ruby>',
           animateInsert: true,
         },
         {
           formula: '$\\textcolor{#D97706}{y = 3x}$',
-          annotation: '<ruby>式<rt>しき</rt></ruby>の<ruby>完成<rt>かんせい</rt></ruby>！',
+          annotation:
+            '<ruby>式<rt>しき</rt></ruby>の<ruby>完成<rt>かんせい</rt></ruby>！',
           isResult: true,
         },
       ],
@@ -90,7 +97,8 @@ export const funcGraphsChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '<ruby>反比例<rt>はんぴれい</rt></ruby>のグラフが<ruby>点<rt>てん</rt></ruby> $(2, 8)$ を<ruby>通<rt>とお</rt></ruby>るとき、<ruby>式<rt>しき</rt></ruby>は？',
+      question:
+        '<ruby>反比例<rt>はんぴれい</rt></ruby>のグラフが<ruby>点<rt>てん</rt></ruby> $(2, 8)$ を<ruby>通<rt>とお</rt></ruby>るとき、<ruby>式<rt>しき</rt></ruby>は？',
       options: [
         { letter: 'A', text: '$y = 4x$', correct: false },
         { letter: 'B', text: '$y = \\dfrac{16}{x}$', correct: true },
@@ -124,18 +132,22 @@ export const funcGraphsChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '<ruby>速<rt>はや</rt></ruby>さの<ruby>問題<rt>もんだい</rt></ruby>を<ruby>比例<rt>ひれい</rt></ruby>で<ruby>解<rt>と</rt></ruby>く',
+      title:
+        '<ruby>速<rt>はや</rt></ruby>さの<ruby>問題<rt>もんだい</rt></ruby>を<ruby>比例<rt>ひれい</rt></ruby>で<ruby>解<rt>と</rt></ruby>く',
       steps: [
         {
-          formula: '$y = 60x$（<ruby>比例<rt>ひれい</rt></ruby>の<ruby>式<rt>しき</rt></ruby>）',
-          annotation: '<ruby>速<rt>はや</rt></ruby>さ $60$ が<ruby>比例定数<rt>ひれいていすう</rt></ruby>',
+          formula:
+            '$y = 60x$（<ruby>比例<rt>ひれい</rt></ruby>の<ruby>式<rt>しき</rt></ruby>）',
+          annotation:
+            '<ruby>速<rt>はや</rt></ruby>さ $60$ が<ruby>比例定数<rt>ひれいていすう</rt></ruby>',
         },
         {
           formula: '$x = 10$ を<ruby>代入<rt>だいにゅう</rt></ruby>',
         },
         {
           formula: '$y = 60 \\times 10 = \\textcolor{#D97706}{600}$',
-          annotation: '$10$ <ruby>分後<rt>ふんご</rt></ruby>に $600\\text{m}$ <ruby>進<rt>すす</rt></ruby>む',
+          annotation:
+            '$10$ <ruby>分後<rt>ふんご</rt></ruby>に $600\\text{m}$ <ruby>進<rt>すす</rt></ruby>む',
           isResult: true,
           animateInsert: true,
         },
@@ -150,7 +162,8 @@ export const funcGraphsChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '$450\\text{m}$ <ruby>進<rt>すす</rt></ruby>むのに<ruby>何分<rt>なんぷん</rt></ruby>？',
+      title:
+        '$450\\text{m}$ <ruby>進<rt>すす</rt></ruby>むのに<ruby>何分<rt>なんぷん</rt></ruby>？',
       steps: [
         {
           formula: '$450 = 60x$',
@@ -158,7 +171,8 @@ export const funcGraphsChat: HistoryChat = {
         },
         {
           formula: '$x = \\frac{450}{60} = \\textcolor{#D97706}{7.5}$',
-          annotation: '$7.5$ <ruby>分<rt>ふん</rt></ruby>（$7$ <ruby>分<rt>ふん</rt></ruby> $30$ <ruby>秒<rt>びょう</rt></ruby>）',
+          annotation:
+            '$7.5$ <ruby>分<rt>ふん</rt></ruby>（$7$ <ruby>分<rt>ふん</rt></ruby> $30$ <ruby>秒<rt>びょう</rt></ruby>）',
           isResult: true,
           animateInsert: true,
         },
@@ -173,7 +187,7 @@ export const funcGraphsChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '<ruby>毎分<rt>まいふん</rt></ruby> $80\\text{m}$ で<ruby>走<rt>はし</rt></ruby>るとき、$5$ <ruby>分後<rt>ふんご</rt></ruby>に<ruby>進<rt>すす</rt></ruby>む<ruby>距離<rt>きょり</rt></ruby>は？',
+      question: '毎分 $80$ m で歩くとき、$5$ 分間で進む距離は？',
       options: [
         { letter: 'A', text: '$400\\text{m}$', correct: true },
         { letter: 'B', text: '$16\\text{m}$', correct: false },
@@ -214,24 +228,29 @@ export const funcGraphsChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '<ruby>歯車<rt>はぐるま</rt></ruby>の<ruby>問題<rt>もんだい</rt></ruby>',
+      title:
+        '<ruby>歯車<rt>はぐるま</rt></ruby>の<ruby>問題<rt>もんだい</rt></ruby>',
       steps: [
         {
-          formula: 'A: <ruby>歯数<rt>はすう</rt></ruby> $24$, <ruby>回転数<rt>かいてんすう</rt></ruby> $10$',
+          formula:
+            'A: <ruby>歯数<rt>はすう</rt></ruby> $24$, <ruby>回転数<rt>かいてんすう</rt></ruby> $10$',
           annotation: 'Aの<ruby>情報<rt>じょうほう</rt></ruby>',
         },
         {
           formula: '$24 \\times 10 = x \\times y$',
-          annotation: '<ruby>歯数<rt>はすう</rt></ruby> $\\times$ <ruby>回転数<rt>かいてんすう</rt></ruby>が<ruby>等<rt>ひと</rt></ruby>しい',
+          annotation:
+            '<ruby>歯数<rt>はすう</rt></ruby> $\\times$ <ruby>回転数<rt>かいてんすう</rt></ruby>が<ruby>等<rt>ひと</rt></ruby>しい',
           animateInsert: true,
         },
         {
           formula: '$xy = 240$',
-          annotation: '<ruby>積<rt>せき</rt></ruby>が<ruby>一定<rt>いってい</rt></ruby>（<ruby>反比例<rt>はんぴれい</rt></ruby>！）',
+          annotation:
+            '<ruby>積<rt>せき</rt></ruby>が<ruby>一定<rt>いってい</rt></ruby>（<ruby>反比例<rt>はんぴれい</rt></ruby>！）',
         },
         {
           formula: '$\\textcolor{#D97706}{y = \\frac{240}{x}}$',
-          annotation: 'Bの<ruby>回転数<rt>かいてんすう</rt></ruby>の<ruby>式<rt>しき</rt></ruby>',
+          annotation:
+            'Bの<ruby>回転数<rt>かいてんすう</rt></ruby>の<ruby>式<rt>しき</rt></ruby>',
           isResult: true,
         },
       ],
@@ -256,12 +275,29 @@ export const funcGraphsChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: 'ある<ruby>仕事<rt>しごと</rt></ruby>を $4$ <ruby>人<rt>にん</rt></ruby>ですると $6$ <ruby>日<rt>にち</rt></ruby>かかる。$3$ <ruby>人<rt>にん</rt></ruby>だと<ruby>何日<rt>なんにち</rt></ruby>？',
+      question:
+        '同じ速さで働く $4$ 人で $6$ 日かかる仕事を、同じペースの $3$ 人ですると何日かかる？',
       options: [
-        { letter: 'A', text: '$7$ <ruby>日<rt>にち</rt></ruby>', correct: false },
-        { letter: 'B', text: '$8$ <ruby>日<rt>にち</rt></ruby>', correct: true },
-        { letter: 'C', text: '$9$ <ruby>日<rt>にち</rt></ruby>', correct: false },
-        { letter: 'D', text: '$12$ <ruby>日<rt>にち</rt></ruby>', correct: false },
+        {
+          letter: 'A',
+          text: '$7$ <ruby>日<rt>にち</rt></ruby>',
+          correct: false,
+        },
+        {
+          letter: 'B',
+          text: '$8$ <ruby>日<rt>にち</rt></ruby>',
+          correct: true,
+        },
+        {
+          letter: 'C',
+          text: '$9$ <ruby>日<rt>にち</rt></ruby>',
+          correct: false,
+        },
+        {
+          letter: 'D',
+          text: '$12$ <ruby>日<rt>にち</rt></ruby>',
+          correct: false,
+        },
       ],
       explanation:
         '<ruby>人数<rt>にんずう</rt></ruby> $\\times$ <ruby>日数<rt>にっすう</rt></ruby> $= 4 \\times 6 = 24$（<ruby>一定<rt>いってい</rt></ruby>）。$3$ <ruby>人<rt>にん</rt></ruby>なら $y = \\frac{24}{3} = \\textcolor{#D97706}{8}$ <ruby>日<rt>にち</rt></ruby>だよ。',
@@ -283,20 +319,27 @@ export const funcGraphsChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '<ruby>比例<rt>ひれい</rt></ruby> vs <ruby>反比例<rt>はんぴれい</rt></ruby>の<ruby>判別法<rt>はんべつほう</rt></ruby>',
+      title:
+        '<ruby>比例<rt>ひれい</rt></ruby> vs <ruby>反比例<rt>はんぴれい</rt></ruby>の<ruby>判別法<rt>はんべつほう</rt></ruby>',
       steps: [
         {
-          formula: '$\\frac{y}{x}$ が<ruby>一定<rt>いってい</rt></ruby> → <ruby>比例<rt>ひれい</rt></ruby>（$y = ax$）',
-          annotation: '<ruby>商<rt>しょう</rt></ruby>が<ruby>一定<rt>いってい</rt></ruby>！',
+          formula:
+            '$\\frac{y}{x}$ が<ruby>一定<rt>いってい</rt></ruby> → <ruby>比例<rt>ひれい</rt></ruby>（$y = ax$）',
+          annotation:
+            '<ruby>商<rt>しょう</rt></ruby>が<ruby>一定<rt>いってい</rt></ruby>！',
         },
         {
-          formula: '$xy$ が<ruby>一定<rt>いってい</rt></ruby> → <ruby>反比例<rt>はんぴれい</rt></ruby>（$y = \\frac{a}{x}$）',
-          annotation: '<ruby>積<rt>せき</rt></ruby>が<ruby>一定<rt>いってい</rt></ruby>！',
+          formula:
+            '$xy$ が<ruby>一定<rt>いってい</rt></ruby> → <ruby>反比例<rt>はんぴれい</rt></ruby>（$y = \\frac{a}{x}$）',
+          annotation:
+            '<ruby>積<rt>せき</rt></ruby>が<ruby>一定<rt>いってい</rt></ruby>！',
           animateInsert: true,
         },
         {
-          formula: 'どちらも<ruby>一定<rt>いってい</rt></ruby>でない → どちらでもない',
-          annotation: '<ruby>別<rt>べつ</rt></ruby>の<ruby>関数<rt>かんすう</rt></ruby>かもしれない',
+          formula:
+            'どちらも<ruby>一定<rt>いってい</rt></ruby>でない → どちらでもない',
+          annotation:
+            '<ruby>別<rt>べつ</rt></ruby>の<ruby>関数<rt>かんすう</rt></ruby>かもしれない',
         },
       ],
     },
@@ -309,14 +352,18 @@ export const funcGraphsChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '<ruby>判別<rt>はんべつ</rt></ruby>の<ruby>練習<rt>れんしゅう</rt></ruby>',
+      title:
+        '<ruby>判別<rt>はんべつ</rt></ruby>の<ruby>練習<rt>れんしゅう</rt></ruby>',
       steps: [
         {
-          formula: '$\\frac{y}{x}$: $\\frac{3}{1} = 3$, $\\frac{6}{2} = 3$, $\\frac{9}{3} = 3$, $\\frac{12}{4} = 3$',
-          annotation: '<ruby>全部<rt>ぜんぶ</rt></ruby> $3$ で<ruby>一定<rt>いってい</rt></ruby>！',
+          formula:
+            '$\\frac{y}{x}$: $\\frac{3}{1} = 3$, $\\frac{6}{2} = 3$, $\\frac{9}{3} = 3$, $\\frac{12}{4} = 3$',
+          annotation:
+            '<ruby>全部<rt>ぜんぶ</rt></ruby> $3$ で<ruby>一定<rt>いってい</rt></ruby>！',
         },
         {
-          formula: '→ $\\textcolor{#D97706}{\\text{<ruby>比例<rt>ひれい</rt></ruby>！} \\quad y = 3x}$',
+          formula:
+            '→ $\\textcolor{#D97706}{\\text{<ruby>比例<rt>ひれい</rt></ruby>！} \\quad y = 3x}$',
           isResult: true,
           animateInsert: true,
         },
@@ -335,12 +382,25 @@ export const funcGraphsChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '$x$: 2, 3, 6 で $y$: 15, 10, 5。これは<ruby>比例<rt>ひれい</rt></ruby>？<ruby>反比例<rt>はんぴれい</rt></ruby>？',
+      question:
+        '$x$: 2, 3, 6 で $y$: 15, 10, 5。これは<ruby>比例<rt>ひれい</rt></ruby>？<ruby>反比例<rt>はんぴれい</rt></ruby>？',
       options: [
-        { letter: 'A', text: '<ruby>比例<rt>ひれい</rt></ruby>', correct: false },
-        { letter: 'B', text: '<ruby>判断<rt>はんだん</rt></ruby>できない', correct: false },
+        {
+          letter: 'A',
+          text: '<ruby>比例<rt>ひれい</rt></ruby>',
+          correct: false,
+        },
+        {
+          letter: 'B',
+          text: '<ruby>判断<rt>はんだん</rt></ruby>できない',
+          correct: false,
+        },
         { letter: 'C', text: 'どちらでもない', correct: false },
-        { letter: 'D', text: '<ruby>反比例<rt>はんぴれい</rt></ruby>', correct: true },
+        {
+          letter: 'D',
+          text: '<ruby>反比例<rt>はんぴれい</rt></ruby>',
+          correct: true,
+        },
       ],
       explanation:
         '$xy$ を<ruby>計算<rt>けいさん</rt></ruby>: $2 \\times 15 = 30$, $3 \\times 10 = 30$, $6 \\times 5 = 30$。\n<ruby>積<rt>せき</rt></ruby>が $\\textcolor{#D97706}{30}$ で<ruby>一定<rt>いってい</rt></ruby>なので<ruby>反比例<rt>はんぴれい</rt></ruby>だよ。',

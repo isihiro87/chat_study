@@ -155,10 +155,10 @@ export const economicGrowthChat: HistoryChat = {
         { letter: 'A', text: 'キューバ危機', correct: false },
         { letter: 'B', text: '朝鮮戦争', correct: false },
         { letter: 'C', text: 'ベトナム戦争', correct: false },
-        { letter: 'D', text: '中東戦争', correct: true },
+        { letter: 'D', text: '第四次中東戦争', correct: true },
       ],
       explanation:
-        '<strong>正解はD「<ruby>中東戦争<rp>(</rp><rt>ちゅうとうせんそう</rt><rp>)</rp></ruby>」</strong>です。中東戦争をきっかけに<ruby>産油国<rp>(</rp><rt>さんゆこく</rt><rp>)</rp></ruby>が<ruby>石油価格<rp>(</rp><rt>せきゆかかく</rt><rp>)</rp></ruby>を引き上げ、世界<ruby>経済<rp>(</rp><rt>けいざい</rt><rp>)</rp></ruby>に大きな<ruby>打撃<rp>(</rp><rt>だげき</rt><rp>)</rp></ruby>を<ruby>与<rp>(</rp><rt>あた</rt><rp>)</rp></ruby>えました。',
+        '1973年の第四次中東戦争をきっかけに原油価格が急上昇し、石油を輸入に頼っていた日本の経済も大きな影響を受けました。',
     },
     {
       type: 'end',

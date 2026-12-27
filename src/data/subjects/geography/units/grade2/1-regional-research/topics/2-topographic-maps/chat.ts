@@ -103,7 +103,8 @@ export const topographicMapsChat: HistoryChat = {
         { letter: 'C', text: '1,500m', correct: true },
         { letter: 'D', text: '150m', correct: false },
       ],
-      explanation: '<strong>正解はC</strong>です。3cm × 50,000 = 150,000cm = 1,500m（1.5km）です。',
+      explanation:
+        '<strong>正解はC</strong>です。3cm × 50,000 = 150,000cm = 1,500m（1.5km）です。',
     },
     {
       type: 'date',
@@ -175,7 +176,8 @@ export const topographicMapsChat: HistoryChat = {
         { letter: 'C', text: '平坦な土地', correct: false },
         { letter: 'D', text: '窪地', correct: false },
       ],
-      explanation: '<strong>正解はB</strong>です。<ruby>等高線<rp>(</rp><rt>とうこうせん</rt><rp>)</rp></ruby>の間隔がせまいほど<ruby>傾斜<rp>(</rp><rt>けいしゃ</rt><rp>)</rp></ruby>がきつく、広いほどゆるやかです。',
+      explanation:
+        '<strong>正解はB</strong>です。<ruby>等高線<rp>(</rp><rt>とうこうせん</rt><rp>)</rp></ruby>の間隔がせまいほど<ruby>傾斜<rp>(</rp><rt>けいしゃ</rt><rp>)</rp></ruby>がきつく、広いほどゆるやかです。',
     },
     {
       type: 'date',
@@ -222,7 +224,8 @@ export const topographicMapsChat: HistoryChat = {
         { letter: 'C', text: '100m', correct: false },
         { letter: 'D', text: '2,000m', correct: false },
       ],
-      explanation: '<strong>正解はA「1,000m」</strong>です。4cm × 25,000 = 100,000cm = 1,000m（1km）です。',
+      explanation:
+        '<strong>正解はA「1,000m」</strong>です。4cm × 25,000 = 100,000cm = 1,000m（1km）です。',
     },
     {
       type: 'summary-point',
@@ -230,14 +233,16 @@ export const topographicMapsChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '国土地理院が提供する、過去の地形図や空中写真も見られるサービスは？',
+      question:
+        '国の機関が公開し、年代の違う空中写真や地形図を重ねて見られるウェブ地図は？',
       options: [
         { letter: 'A', text: 'Google マップ', correct: false },
-        { letter: 'B', text: '主題図', correct: false },
-        { letter: 'C', text: 'ハザードマップ', correct: false },
+        { letter: 'B', text: 'Yahoo!マップ', correct: false },
+        { letter: 'C', text: 'OpenStreetMap', correct: false },
         { letter: 'D', text: '地理院地図', correct: true },
       ],
-      explanation: '<strong>正解はD</strong>です。<ruby>国土<rp>(</rp><rt>こくど</rt><rp>)</rp></ruby><ruby>地理院<rp>(</rp><rt>ちりいん</rt><rp>)</rp></ruby>の「地理院地図」で新旧の地形図を比較し、<ruby>土地利用<rp>(</rp><rt>とちりよう</rt><rp>)</rp></ruby>の変化を読み取れます。',
+      explanation:
+        '国土地理院の「地理院地図」では、昔と今の空中写真を比べて、住宅地や田畑の広がりがどう変わったか調べられます。',
     },
     {
       type: 'end',

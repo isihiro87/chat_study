@@ -160,15 +160,16 @@ export const waterPressureChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '浮力の大きさに関係するのはどれ？',
+      question:
+        '同じ水の中に、形が変わらない物体を完全に沈めた。浮力の大きさを決めるのはどれ？',
       options: [
         { letter: 'A', text: '物体の質量', correct: false },
         { letter: 'B', text: '物体を沈める深さ', correct: false },
         { letter: 'C', text: '水中にある物体の体積', correct: true },
-        { letter: 'D', text: '水の温度', correct: false },
+        { letter: 'D', text: '物体の表面積', correct: false },
       ],
       explanation:
-        '<strong>正解はC「水中にある物体の体積」</strong>です。浮力は水中にある物体の体積が大きいほど大きくなります。物体の質量や沈める深さには関係しません。',
+        '浮力は押しのけた水の重さと等しくなります。全部沈んだ後は、さらに深くしても押しのける水の体積は変わりません。',
     },
     {
       type: 'end',

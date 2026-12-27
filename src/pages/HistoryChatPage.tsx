@@ -1,3 +1,4 @@
+import { desktopTyping, typingLink } from '../utils/typingLink';
 import { useState, useEffect, useCallback } from 'react';
 import { useParams } from 'react-router-dom';
 import { chatSeo } from '../utils/chatSeo';
@@ -115,7 +116,23 @@ export function HistoryChatPage() {
           { name: chat.title, path: `/chat/${chatId}` },
         ]}
       />
-      <ChatContainer key={chat.id} chat={chat} subjectId={subject.id} />
+      <ChatContainer
+        key={chat.id}
+        chat={chat}
+        subjectId={subject.id}
+        typingHref={desktopTyping() ? typingLink(topic) : undefined}
+        onNavigateToQuiz={() =>
+          window.location.assign(
+            '/subjects/' +
+              subject.id +
+              '/eras/' +
+              era.id +
+              '/topics/' +
+              topic.id +
+              '/?mode=quiz'
+          )
+        }
+      />
     </>
   );
 }

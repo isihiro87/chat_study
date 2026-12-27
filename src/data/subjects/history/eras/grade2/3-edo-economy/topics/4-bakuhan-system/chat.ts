@@ -151,7 +151,7 @@ export const bakuhanSystemChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '大名が1年おきに江戸と領地を往復する制度は？',
+      question: '大名行列が宿場町の発達を促すきっかけとなった、幕府の制度は？',
       options: [
         { letter: 'A', text: '武家諸法度', correct: false },
         { letter: 'B', text: '鎖国', correct: false },
@@ -159,7 +159,7 @@ export const bakuhanSystemChat: HistoryChat = {
         { letter: 'D', text: '参勤交代', correct: true },
       ],
       explanation:
-        '<strong>正解はD「<ruby>参勤交代<rp>(</rp><rt>さんきんこうたい</rt><rp>)</rp></ruby>」</strong>です。3代<ruby>将軍<rp>(</rp><rt>しょうぐん</rt><rp>)</rp></ruby><ruby>家光<rp>(</rp><rt>いえみつ</rt><rp>)</rp></ruby>の時に制度化され、<ruby>大名<rp>(</rp><rt>だいみょう</rt><rp>)</rp></ruby>の<ruby>妻子<rp>(</rp><rt>さいし</rt><rp>)</rp></ruby>は江戸に住むことが<ruby>義務<rp>(</rp><rt>ぎむ</rt><rp>)</rp></ruby>づけられました。',
+        '参勤交代で大名や家来が定期的に街道を通るため、宿泊や荷物の運搬を担う宿場町が発達しました。',
     },
     {
       type: 'end',

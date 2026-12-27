@@ -117,7 +117,8 @@ export const japanInWw1Chat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '1915年に日本が中国に突きつけた要求は？',
+      question:
+        '1915年、日本が中国に山東省のドイツの権益を引き継ぐことなどを求めたのは？',
       options: [
         { letter: 'A', text: '下関条約', correct: false },
         { letter: 'B', text: 'ポーツマス条約', correct: false },
@@ -158,7 +159,8 @@ export const japanInWw1Chat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '第一次世界大戦中に日本で起きた好景気を何という？',
+      question:
+        '1915年ごろから、ヨーロッパに代わって日本からの輸出が増えた好景気は？',
       options: [
         { letter: 'A', text: 'バブル景気', correct: false },
         { letter: 'B', text: '大戦景気', correct: true },

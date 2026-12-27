@@ -168,15 +168,15 @@ export const cultureReligionChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '稲作が盛んなアジアの主食はどれ？',
+      question: 'タイやベトナムの大河の下流に広がる水田で育てる主食の穀物は？',
       options: [
-        { letter: 'A', text: 'パン', correct: false },
-        { letter: 'B', text: 'ナン', correct: false },
+        { letter: 'A', text: '小麦', correct: false },
+        { letter: 'B', text: '大麦', correct: false },
         { letter: 'C', text: '米', correct: true },
-        { letter: 'D', text: 'じゃがいも', correct: false },
+        { letter: 'D', text: 'とうもろこし', correct: false },
       ],
       explanation:
-        '<strong>正解はC</strong>です。<ruby>稲作<rp>(</rp><rt>いなさく</rt><rp>)</rp></ruby>が<ruby>盛<rp>(</rp><rt>さか</rt><rp>)</rp></ruby>んなアジアでは米が主食として食べられています。',
+        '雨が多く、水を引きやすい平野では稲作が盛んです。稲からとれる米が主食になっています。',
     },
     {
       type: 'date',

@@ -165,7 +165,7 @@ export const wartimeLifeChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '戦時中の国民への我慢を求めたスローガンは？',
+      question: '戦時中、国民に物資の節約や我慢を求めたスローガンは？',
       options: [
         { letter: 'A', text: '八紘一宇', correct: false },
         { letter: 'B', text: '富国強兵', correct: false },

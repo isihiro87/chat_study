@@ -254,15 +254,15 @@ export const comparisonChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '「busy の比較級」として正しいのは？',
+      question: 'busy の語尾を変えて比較級にすると？',
       options: [
         { letter: 'A', text: 'busyer', correct: false },
         { letter: 'B', text: 'busier', correct: true },
-        { letter: 'C', text: 'more busy', correct: false },
+        { letter: 'C', text: 'busiest', correct: false },
         { letter: 'D', text: 'busser', correct: false },
       ],
       explanation:
-        'y で<ruby>終<rt>お</rt></ruby>わることばは y を i にかえて er をつけるよ。busy → bus<strong>ier</strong>',
+        'busy のように「子音字＋y」で終わるときは y を i に変えて er をつけるよ。busy → busier。',
     },
     {
       type: 'date',

@@ -314,10 +314,10 @@ export const locationMapsChat: HistoryChat = {
         { letter: 'A', text: 'モルワイデ図法', correct: true },
         { letter: 'B', text: '正距方位図法', correct: false },
         { letter: 'C', text: 'メルカトル図法', correct: false },
-        { letter: 'D', text: '地球儀', correct: false },
+        { letter: 'D', text: '正射図法', correct: false },
       ],
       explanation:
-        '<strong>正解はA</strong>です。モルワイデ<ruby>図法<rp>(</rp><rt>ずほう</rt><rp>)</rp></ruby>は面積が正しく表される図法で、<ruby>分布<rp>(</rp><rt>ぶんぷ</rt><rp>)</rp></ruby>図などに向いています。',
+        'モルワイデ図法では、地図上で面積が2倍なら実際の面積も2倍です。国の広さを比べるのに向いています。',
     },
     {
       type: 'date',

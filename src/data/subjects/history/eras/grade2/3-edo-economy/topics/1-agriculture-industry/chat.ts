@@ -137,15 +137,16 @@ export const agricultureIndustryChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: 'いわしを干した肥料を何という？',
+      question:
+        '江戸時代、海でとれた小魚を乾燥させて作り、農家が買って使った肥料は？',
       options: [
         { letter: 'A', text: '油かす', correct: false },
-        { letter: 'B', text: '金肥', correct: false },
+        { letter: 'B', text: '草木灰', correct: false },
         { letter: 'C', text: '干鰯（ほしか）', correct: true },
         { letter: 'D', text: '堆肥', correct: false },
       ],
       explanation:
-        '<strong>正解はC「<ruby>干鰯<rp>(</rp><rt>ほしか</rt><rp>)</rp></ruby>」</strong>です。いわしを干した<ruby>肥料<rp>(</rp><rt>ひりょう</rt><rp>)</rp></ruby>で、<ruby>金肥<rp>(</rp><rt>きんぴ</rt><rp>)</rp></ruby>の代表的なものでした。',
+        '干鰯（ほしか）は、いわしなどから作りました。金肥とはお金で買う肥料の総称で、油かすも金肥の一つです。',
     },
     {
       type: 'end',

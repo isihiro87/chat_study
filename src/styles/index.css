@@ -92,6 +92,9 @@ ruby {
 }
 
 ruby rt {
+  line-height: 1;
+  position: relative;
+  top: 0.14em;
   font-size: 0.55em;
   color: #6b7280;
   font-weight: 400;

@@ -84,7 +84,8 @@ export const heredityRulesChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: 'エンドウの種子の「丸形」と「しわ形」のように、一方しか現れない2つの形質の関係を何という？',
+      question:
+        'エンドウの種子の「丸形」と「しわ形」のように、一方しか現れない2つの形質の関係を何という？',
       options: [
         { letter: 'A', text: '顕性形質', correct: false },
         { letter: 'B', text: '対立形質', correct: true },
@@ -189,7 +190,8 @@ export const heredityRulesChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '孫の代（F2）で顕性形質と潜性形質が現れる比は？',
+      question:
+        '対立する形質をもつ純系どうしを交配し、子を自家受粉させた。顕性と潜性がはっきり現れる場合、孫での顕性形質と潜性形質の数の比はおよそいくつ？',
       options: [
         { letter: 'A', text: '3：1', correct: true },
         { letter: 'B', text: '2：1', correct: false },

@@ -220,7 +220,7 @@ export const linearFuncApplicationsChat: HistoryChat = {
     {
       type: 'quiz',
       question:
-        'Aさんは $y = 80x$、Bさんは $y = -60x + 2100$ で<ruby>表<rt>あらわ</rt></ruby>される。2<ruby>人<rt>にん</rt></ruby>が<ruby>出会<rt>であ</rt></ruby>うのは<ruby>何<rt>なん</rt></ruby><ruby>分後<rt>ふんご</rt></ruby>？',
+        '一本道を向かい合って進む2人の出発 $x$ 分後の位置を、同じ地点からの距離 $y$ m で表す。Aさんは $y=80x$、Bさんは $y=2100-60x$。出会うのは何分後？',
       options: [
         {
           letter: 'A',
@@ -253,7 +253,7 @@ export const linearFuncApplicationsChat: HistoryChat = {
     {
       type: 'quiz',
       question:
-        'Aさんは $y = 60x$、Bさんは $y = -80x + 2800$ で<ruby>表<rt>あらわ</rt></ruby>される。2<ruby>人<rt>にん</rt></ruby>が<ruby>出会<rt>であ</rt></ruby>う<ruby>場所<rt>ばしょ</rt></ruby>は A から<ruby>何<rt>なん</rt></ruby> m？',
+        '一本道を向かい合って進む2人の出発 $x$ 分後の位置を、Aさんの出発地点からの距離 $y$ m で表す。Aさんは $y=60x$、Bさんは $y=2800-80x$。出会うのはAさんの出発地点から何m？',
       options: [
         { letter: 'A', text: '$1200$ m', correct: true },
         { letter: 'B', text: '$1400$ m', correct: false },

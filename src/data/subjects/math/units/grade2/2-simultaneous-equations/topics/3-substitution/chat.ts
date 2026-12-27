@@ -392,7 +392,7 @@ export const substitutionChat: HistoryChat = {
     {
       type: 'quiz',
       question:
-        '$x + 2y = 7$、$3x - y = 7$ を<ruby>代入法<rt>だいにゅうほう</rt></ruby>で<ruby>解<rt>と</rt></ruby>くとき、①をどう<ruby>変形<rt>へんけい</rt></ruby>する？',
+        '① $x+2y=7$、② $3x-y=7$。②に代入するために①を $x=$ の形にすると？',
       options: [
         { letter: 'A', text: '$y = 7 - x$', correct: false },
         { letter: 'B', text: '$x = 7 + 2y$', correct: false },

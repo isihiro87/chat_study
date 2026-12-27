@@ -143,7 +143,7 @@ export const africaSocietyChat: HistoryChat = {
       type: 'quiz',
       question: 'アフリカの国々が協力して平和や経済発展に取り組む組織は？',
       options: [
-        { letter: 'A', text: 'AU（アフリカ連合）', correct: true },
+        { letter: 'A', text: 'AU', correct: true },
         { letter: 'B', text: 'ASEAN', correct: false },
         { letter: 'C', text: 'EU', correct: false },
         { letter: 'D', text: 'OPEC', correct: false },

@@ -325,7 +325,8 @@ export const relativePronounsChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '「動物園に行くバスはもう出発しました。」の主語はどこまで？',
+      question:
+        'The bus that goes to the zoo has already left. の主語はどこまで？',
       options: [
         { letter: 'A', text: 'The bus', correct: false },
         { letter: 'B', text: 'The bus that goes', correct: false },

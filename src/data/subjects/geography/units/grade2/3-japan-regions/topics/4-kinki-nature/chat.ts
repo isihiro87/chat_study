@@ -212,15 +212,16 @@ export const kinkiNatureChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '京都で歴史的な町並みを守るために制定されたものは何か？',
+      question:
+        '京都の歴史的な町並みを守るため、自治体が建物の外観などに設ける地域のルールは？',
       options: [
-        { letter: 'A', text: '建築基準法', correct: false },
-        { letter: 'B', text: '文化財保護法', correct: false },
+        { letter: 'A', text: '騒音防止条例', correct: false },
+        { letter: 'B', text: '空き家対策条例', correct: false },
         { letter: 'C', text: '景観条例', correct: true },
-        { letter: 'D', text: '都市計画法', correct: false },
+        { letter: 'D', text: '環境美化条例', correct: false },
       ],
       explanation:
-        '<strong>正解はC</strong>です。<ruby>景観条例<rp>(</rp><rt>けいかんじょうれい</rt><rp>)</rp></ruby>で建物の高さ制限や<ruby>看板<rp>(</rp><rt>かんばん</rt><rp>)</rp></ruby>の色・大きさを<ruby>規制<rp>(</rp><rt>きせい</rt><rp>)</rp></ruby>しています。',
+        '景観条例は、周囲の町並みに合うように建物の色やデザインなどの基準を定めます。',
     },
     {
       type: 'date',

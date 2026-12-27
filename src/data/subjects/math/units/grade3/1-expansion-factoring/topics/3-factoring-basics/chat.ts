@@ -190,7 +190,7 @@ export const factoringBasicsChat: HistoryChat = {
     {
       type: 'quiz',
       question:
-        '$6x^2 - 12x$ を<ruby>因数分解<rt>いんすうぶんかい</rt></ruby>すると？',
+        '$6x^2-12x$ を共通因数でくくり、これ以上因数分解できない形にすると？',
       options: [
         { letter: 'A', text: '$6x(x-2)$', correct: true },
         { letter: 'B', text: '$6(x^2-2x)$', correct: false },
@@ -207,7 +207,7 @@ export const factoringBasicsChat: HistoryChat = {
     {
       type: 'quiz',
       question:
-        '$8a^2b + 12ab^2$ を<ruby>因数分解<rt>いんすうぶんかい</rt></ruby>すると？',
+        '$8a^2b+12ab^2$ を共通因数でくくり、これ以上因数分解できない形にすると？',
       options: [
         { letter: 'A', text: '$4ab(2a + 3b)$', correct: true },
         { letter: 'B', text: '$4a(2ab + 3b^2)$', correct: false },

@@ -52,17 +52,21 @@ export const findLinearEquationChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: 'パターン①：<ruby>傾<rt>かたむ</rt></ruby>き a と<ruby>切片<rt>せっぺん</rt></ruby> b が<ruby>分<rt>わ</rt></ruby>かるとき',
+      title:
+        'パターン①：<ruby>傾<rt>かたむ</rt></ruby>き a と<ruby>切片<rt>せっぺん</rt></ruby> b が<ruby>分<rt>わ</rt></ruby>かるとき',
       steps: [
         {
-          formula: '<ruby>傾<rt>かたむ</rt></ruby>き 3、<ruby>切片<rt>せっぺん</rt></ruby> $-2$ のとき',
-          annotation: 'そのまま $y = ax + b$ に<ruby>当<rt>あ</rt></ruby>てはめる！',
+          formula:
+            '<ruby>傾<rt>かたむ</rt></ruby>き 3、<ruby>切片<rt>せっぺん</rt></ruby> $-2$ のとき',
+          annotation:
+            'そのまま $y = ax + b$ に<ruby>当<rt>あ</rt></ruby>てはめる！',
         },
         {
           formula: '$y = 3x + (-2) = \\textcolor{#D97706}{3x - 2}$',
           isResult: true,
           animateInsert: true,
-          annotation: '<ruby>代入<rt>だいにゅう</rt></ruby>するだけ！ かんたん！',
+          annotation:
+            '<ruby>代入<rt>だいにゅう</rt></ruby>するだけ！ かんたん！',
         },
       ],
     },
@@ -79,7 +83,8 @@ export const findLinearEquationChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '<ruby>傾<rt>かたむ</rt></ruby>き $-2$、<ruby>切片<rt>せっぺん</rt></ruby> $5$ の<ruby>一次関数<rt>いちじかんすう</rt></ruby>の<ruby>式<rt>しき</rt></ruby>は？',
+      question:
+        '<ruby>傾<rt>かたむ</rt></ruby>き $-2$、<ruby>切片<rt>せっぺん</rt></ruby> $5$ の<ruby>一次関数<rt>いちじかんすう</rt></ruby>の<ruby>式<rt>しき</rt></ruby>は？',
       options: [
         { letter: 'A', text: '$y = -2x + 5$', correct: true },
         { letter: 'B', text: '$y = 5x - 2$', correct: false },
@@ -102,16 +107,19 @@ export const findLinearEquationChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: 'パターン②：<ruby>傾<rt>かたむ</rt></ruby>き＋1<ruby>点<rt>てん</rt></ruby>',
+      title:
+        'パターン②：<ruby>傾<rt>かたむ</rt></ruby>き＋1<ruby>点<rt>てん</rt></ruby>',
       steps: [
         {
           formula: '$y = 2x + b$',
-          annotation: '<ruby>傾<rt>かたむ</rt></ruby>き $a = 2$ を<ruby>代入<rt>だいにゅう</rt></ruby>。あとは $b$ を<ruby>求<rt>もと</rt></ruby>める！',
+          annotation:
+            '<ruby>傾<rt>かたむ</rt></ruby>き $a = 2$ を<ruby>代入<rt>だいにゅう</rt></ruby>。あとは $b$ を<ruby>求<rt>もと</rt></ruby>める！',
         },
         {
           formula: '$5 = 2 \\times 1 + b$',
           animateInsert: true,
-          annotation: '<ruby>通<rt>とお</rt></ruby>る<ruby>点<rt>てん</rt></ruby>$(1, 5)$ の $x = 1, y = 5$ を<ruby>代入<rt>だいにゅう</rt></ruby>！',
+          annotation:
+            '<ruby>通<rt>とお</rt></ruby>る<ruby>点<rt>てん</rt></ruby>$(1, 5)$ の $x = 1, y = 5$ を<ruby>代入<rt>だいにゅう</rt></ruby>！',
         },
         {
           formula: '$b = 5 - 2 = \\textcolor{#D97706}{3}$',
@@ -138,7 +146,8 @@ export const findLinearEquationChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '<ruby>傾<rt>かたむ</rt></ruby>き $3$ で<ruby>点<rt>てん</rt></ruby>$(1, 7)$ を<ruby>通<rt>とお</rt></ruby>る<ruby>一次関数<rt>いちじかんすう</rt></ruby>の<ruby>切片<rt>せっぺん</rt></ruby> $b$ は？',
+      question:
+        '<ruby>傾<rt>かたむ</rt></ruby>き $3$ で<ruby>点<rt>てん</rt></ruby>$(1, 7)$ を<ruby>通<rt>とお</rt></ruby>る<ruby>一次関数<rt>いちじかんすう</rt></ruby>の<ruby>切片<rt>せっぺん</rt></ruby> $b$ は？',
       options: [
         { letter: 'A', text: '$b = 3$', correct: false },
         { letter: 'B', text: '$b = 7$', correct: false },
@@ -175,23 +184,28 @@ export const findLinearEquationChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: 'パターン③：2<ruby>点<rt>てん</rt></ruby>から<ruby>求<rt>もと</rt></ruby>める',
+      title:
+        'パターン③：2<ruby>点<rt>てん</rt></ruby>から<ruby>求<rt>もと</rt></ruby>める',
       steps: [
         {
-          formula: '$a = (7 - 3) \\div (3 - 1) = 4 \\div 2 = \\textcolor{#D97706}{2}$',
+          formula:
+            '$a = (7 - 3) \\div (3 - 1) = 4 \\div 2 = \\textcolor{#D97706}{2}$',
           animateInsert: true,
-          annotation: '<ruby>傾<rt>かたむ</rt></ruby>き $= y$ の<ruby>増加量<rt>ぞうかりょう</rt></ruby> $\\div$ $x$ の<ruby>増加量<rt>ぞうかりょう</rt></ruby>',
+          annotation:
+            '<ruby>傾<rt>かたむ</rt></ruby>き $= y$ の<ruby>増加量<rt>ぞうかりょう</rt></ruby> $\\div$ $x$ の<ruby>増加量<rt>ぞうかりょう</rt></ruby>',
         },
         {
           formula: '$3 = 2 \\times 1 + b \\rightarrow b = 1$',
           animateInsert: true,
-          annotation: '<ruby>点<rt>てん</rt></ruby>$(1, 3)$ を<ruby>代入<rt>だいにゅう</rt></ruby>して $b$ を<ruby>求<rt>もと</rt></ruby>める',
+          annotation:
+            '<ruby>点<rt>てん</rt></ruby>$(1, 3)$ を<ruby>代入<rt>だいにゅう</rt></ruby>して $b$ を<ruby>求<rt>もと</rt></ruby>める',
         },
         {
           formula: '$y = 2x + 1$',
           isResult: true,
           animateInsert: true,
-          annotation: '<ruby>完成<rt>かんせい</rt></ruby>！ もう1<ruby>点<rt>てん</rt></ruby>でも<ruby>確認<rt>かくにん</rt></ruby>: $2 \\times 3 + 1 = 7$ ✓',
+          annotation:
+            '<ruby>完成<rt>かんせい</rt></ruby>！ もう1<ruby>点<rt>てん</rt></ruby>でも<ruby>確認<rt>かくにん</rt></ruby>: $2 \\times 3 + 1 = 7$ ✓',
         },
       ],
     },
@@ -208,7 +222,8 @@ export const findLinearEquationChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '<ruby>傾<rt>かたむ</rt></ruby>き $4$ で<ruby>点<rt>てん</rt></ruby>$(2, 11)$ を<ruby>通<rt>とお</rt></ruby>る<ruby>一次関数<rt>いちじかんすう</rt></ruby>の<ruby>式<rt>しき</rt></ruby>は？',
+      question:
+        '<ruby>傾<rt>かたむ</rt></ruby>き $4$ で<ruby>点<rt>てん</rt></ruby>$(2, 11)$ を<ruby>通<rt>とお</rt></ruby>る<ruby>一次関数<rt>いちじかんすう</rt></ruby>の<ruby>式<rt>しき</rt></ruby>は？',
       options: [
         { letter: 'A', text: '$y = 4x + 3$', correct: true },
         { letter: 'B', text: '$y = 4x + 11$', correct: false },
@@ -216,7 +231,7 @@ export const findLinearEquationChat: HistoryChat = {
         { letter: 'D', text: '$y = 4x - 3$', correct: false },
       ],
       explanation:
-        '$y = 4x + b$ に $(2, 11)$ を<ruby>代入<rt>だいにゅう</rt></ruby>: $11 = 4 \\times 2 + b \\rightarrow 11 = 8 + b \\rightarrow b = \\textcolor{#D97706}{3}$。\\nよって $y = 4x + 3$',
+        '傾きが $4$ なので $y=4x+b$。$(2,11)$ を代入すると $11=8+b$ だから、$b=3$。答えは $y=4x+3$ だよ。',
     },
     {
       type: 'end',

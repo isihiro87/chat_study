@@ -91,15 +91,16 @@ export const evolutionEvidenceChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '始祖鳥がもつハチュウ類の特徴として正しくないものはどれ？',
+      question:
+        '始祖鳥の特徴のうち、鳥類の特徴として教科書で取り上げられるものは？',
       options: [
         { letter: 'A', text: 'つばさに爪がある', correct: false },
-        { letter: 'B', text: 'くちばしに歯がある', correct: false },
-        { letter: 'C', text: '尾骨がある', correct: false },
+        { letter: 'B', text: 'あごに歯がある', correct: false },
+        { letter: 'C', text: '骨が連なる長い尾がある', correct: false },
         { letter: 'D', text: '羽毛がある', correct: true },
       ],
       explanation:
-        '<strong>正解はD「<ruby>羽毛<rp>(</rp><rt>うもう</rt><rp>)</rp></ruby>がある」</strong>です。<ruby>羽毛<rp>(</rp><rt>うもう</rt><rp>)</rp></ruby>は<ruby>鳥類<rp>(</rp><rt>ちょうるい</rt><rp>)</rp></ruby>の<ruby>特徴<rp>(</rp><rt>とくちょう</rt><rp>)</rp></ruby>です。<ruby>爪<rp>(</rp><rt>つめ</rt><rp>)</rp></ruby>・<ruby>歯<rp>(</rp><rt>は</rt><rp>)</rp></ruby>・<ruby>尾骨<rp>(</rp><rt>びこつ</rt><rp>)</rp></ruby>が<ruby>ハチュウ類<rp>(</rp><rt>はちゅうるい</rt><rp>)</rp></ruby>の特徴です。',
+        '始祖鳥の化石には羽毛の跡があります。歯や、骨が連なる長い尾、翼の先の爪もあり、は虫類とのつながりを考える手がかりになります。',
     },
 
     // ── 学習3: さまざまな進化の証拠 ──

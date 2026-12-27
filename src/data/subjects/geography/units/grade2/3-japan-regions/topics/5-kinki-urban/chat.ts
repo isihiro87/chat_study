@@ -202,7 +202,7 @@ export const kinkiUrbanChat: HistoryChat = {
     {
       type: 'quiz',
       question:
-        '京都府伊根町にある、1階が船の格納庫・2階が住居の伝統的な建物を何というか？',
+        '京都府伊根町で、海に面した1階を漁に使い、2階を住まいとする伝統的な建物は？',
       options: [
         { letter: 'A', text: '蔵屋敷', correct: false },
         { letter: 'B', text: '町家', correct: false },

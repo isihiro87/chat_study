@@ -52,14 +52,16 @@ export const quadFuncRangeChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: 'y = x² の<ruby>値<rt>あたい</rt></ruby>の<ruby>変化<rt>へんか</rt></ruby>',
+      title:
+        'y = x² の<ruby>値<rt>あたい</rt></ruby>の<ruby>変化<rt>へんか</rt></ruby>',
       steps: [
         {
           formula: '$x$: $-3$ → $-2$ → $-1$ → $0$ → $1$ → $2$ → $3$',
         },
         {
           formula: '$y$:  $9$ →  $4$ →  $1$ → $0$ → $1$ → $4$ → $9$',
-          annotation: '$x < 0$ では $y$ は<ruby>減少<rt>げんしょう</rt></ruby>、$x > 0$ では $y$ は<ruby>増加<rt>ぞうか</rt></ruby>！',
+          annotation:
+            '$x < 0$ では $y$ は<ruby>減少<rt>げんしょう</rt></ruby>、$x > 0$ では $y$ は<ruby>増加<rt>ぞうか</rt></ruby>！',
         },
       ],
     },
@@ -120,26 +122,33 @@ export const quadFuncRangeChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '<ruby>変域<rt>へんいき</rt></ruby>の<ruby>正<rt>ただ</rt></ruby>しい<ruby>求<rt>もと</rt></ruby>め<ruby>方<rt>かた</rt></ruby>',
+      title:
+        '<ruby>変域<rt>へんいき</rt></ruby>の<ruby>正<rt>ただ</rt></ruby>しい<ruby>求<rt>もと</rt></ruby>め<ruby>方<rt>かた</rt></ruby>',
       steps: [
         {
-          formula: '$-2 \\leq x \\leq 3$ → $x = 0$ を<ruby>含<rt>ふく</rt></ruby>む！',
-          annotation: 'まず $x = 0$ が<ruby>変域<rt>へんいき</rt></ruby>に<ruby>入<rt>はい</rt></ruby>っているか<ruby>確認<rt>かくにん</rt></ruby>',
+          formula:
+            '$-2 \\leq x \\leq 3$ → $x = 0$ を<ruby>含<rt>ふく</rt></ruby>む！',
+          annotation:
+            'まず $x = 0$ が<ruby>変域<rt>へんいき</rt></ruby>に<ruby>入<rt>はい</rt></ruby>っているか<ruby>確認<rt>かくにん</rt></ruby>',
         },
         {
-          formula: '$x = 0$ のとき $y = 0$（<ruby>最小値<rt>さいしょうち</rt></ruby>）',
+          formula:
+            '$x = 0$ のとき $y = 0$（<ruby>最小値<rt>さいしょうち</rt></ruby>）',
           animateInsert: true,
-          annotation: '$a > 0$ だから $x = 0$ で $y$ は<ruby>最小<rt>さいしょう</rt></ruby>',
+          annotation:
+            '$a > 0$ だから $x = 0$ で $y$ は<ruby>最小<rt>さいしょう</rt></ruby>',
         },
         {
           formula: '$x = -2$ → $y = 4$、$x = 3$ → $y = 9$',
-          annotation: '<ruby>端<rt>はし</rt></ruby>の<ruby>値<rt>あたい</rt></ruby>を<ruby>比<rt>くら</rt></ruby>べる → $|3| > |-2|$ だから $y = 9$ が<ruby>最大<rt>さいだい</rt></ruby>',
+          annotation:
+            '<ruby>端<rt>はし</rt></ruby>の<ruby>値<rt>あたい</rt></ruby>を<ruby>比<rt>くら</rt></ruby>べる → $|3| > |-2|$ だから $y = 9$ が<ruby>最大<rt>さいだい</rt></ruby>',
         },
         {
           formula: '$0 \\leq y \\leq 9$',
           animateInsert: true,
           isResult: true,
-          annotation: '<ruby>正解<rt>せいかい</rt></ruby>！ $4 \\leq y \\leq 9$ ではない！',
+          annotation:
+            '<ruby>正解<rt>せいかい</rt></ruby>！ $4 \\leq y \\leq 9$ ではない！',
         },
       ],
     },
@@ -166,7 +175,8 @@ export const quadFuncRangeChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '$y = -x^2$ で $-1 \\leq x \\leq 2$ のとき、$y$ の<ruby>変域<rt>へんいき</rt></ruby>は？',
+      question:
+        '$y = -x^2$ で $-1 \\leq x \\leq 2$ のとき、$y$ の<ruby>変域<rt>へんいき</rt></ruby>は？',
       options: [
         { letter: 'A', text: '$-4 \\leq y \\leq -1$', correct: false },
         { letter: 'B', text: '$-4 \\leq y \\leq 0$', correct: true },
@@ -174,7 +184,7 @@ export const quadFuncRangeChat: HistoryChat = {
         { letter: 'D', text: '$-4 \\leq y \\leq 1$', correct: false },
       ],
       explanation:
-        '$x = 0$ を<ruby>含<rt>ふく</rt></ruby>むので $a < 0$ → $y$ の<ruby>最大値<rt>さいだいち</rt></ruby>は $0$。\n$x = 2$ で $y = -4$、$x = -1$ で $y = -1$。$|2| > |-1|$ だから<ruby>最小値<rt>さいしょうち</rt></ruby>は $-4$。\n<ruby>答<rt>こた</rt></ruby>え：$-4 \\leq y \\leq 0$',
+        '$x=0$ が範囲に含まれるので、最大値は頂点の $0$。両端では $x=-1$ のとき $y=-1$、$x=2$ のとき $y=-4$。よって $-4\\leq y\\leq0$ だよ。',
     },
     {
       type: 'summary-point',
@@ -182,7 +192,8 @@ export const quadFuncRangeChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '$y = 2x^2$ で $1 \\leq x \\leq 3$ のとき $y$ の<ruby>変域<rt>へんいき</rt></ruby>は？',
+      question:
+        '$y = 2x^2$ で $1 \\leq x \\leq 3$ のとき $y$ の<ruby>変域<rt>へんいき</rt></ruby>は？',
       options: [
         { letter: 'A', text: '$0 \\leq y \\leq 18$', correct: false },
         { letter: 'B', text: '$2 \\leq y \\leq 18$', correct: true },
@@ -223,20 +234,25 @@ export const quadFuncRangeChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '<ruby>変域<rt>へんいき</rt></ruby>から $a$ を<ruby>求<rt>もと</rt></ruby>める',
+      title:
+        '<ruby>変域<rt>へんいき</rt></ruby>から $a$ を<ruby>求<rt>もと</rt></ruby>める',
       steps: [
         {
-          formula: '$x = 0$ を<ruby>含<rt>ふく</rt></ruby>む → $a > 0$ なので<ruby>最小値<rt>さいしょうち</rt></ruby>は $0$',
+          formula:
+            '$x = 0$ を<ruby>含<rt>ふく</rt></ruby>む → $a > 0$ なので<ruby>最小値<rt>さいしょうち</rt></ruby>は $0$',
           annotation: 'まず $x = 0$ の<ruby>確認<rt>かくにん</rt></ruby>',
         },
         {
-          formula: '$|3| > |-2|$ → $x = 3$ で<ruby>最大値<rt>さいだいち</rt></ruby>',
-          annotation: '<ruby>端<rt>はし</rt></ruby>の<ruby>値<rt>あたい</rt></ruby>の<ruby>絶対値<rt>ぜったいち</rt></ruby>を<ruby>比<rt>くら</rt></ruby>べる',
+          formula:
+            '$|3| > |-2|$ → $x = 3$ で<ruby>最大値<rt>さいだいち</rt></ruby>',
+          annotation:
+            '<ruby>端<rt>はし</rt></ruby>の<ruby>値<rt>あたい</rt></ruby>の<ruby>絶対値<rt>ぜったいち</rt></ruby>を<ruby>比<rt>くら</rt></ruby>べる',
         },
         {
           formula: '$y = a \\times 3^2 = 9a = 18$',
           animateInsert: true,
-          annotation: '<ruby>最大値<rt>さいだいち</rt></ruby>の<ruby>条件<rt>じょうけん</rt></ruby>で<ruby>方程式<rt>ほうていしき</rt></ruby>を<ruby>立<rt>た</rt></ruby>てる',
+          annotation:
+            '<ruby>最大値<rt>さいだいち</rt></ruby>の<ruby>条件<rt>じょうけん</rt></ruby>で<ruby>方程式<rt>ほうていしき</rt></ruby>を<ruby>立<rt>た</rt></ruby>てる',
         },
         {
           formula: '$a = 2$',
@@ -269,18 +285,23 @@ export const quadFuncRangeChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '$x = 0$ を<ruby>含<rt>ふく</rt></ruby>まない<ruby>逆問題<rt>ぎゃくもんだい</rt></ruby>',
+      title:
+        '$x = 0$ を<ruby>含<rt>ふく</rt></ruby>まない<ruby>逆問題<rt>ぎゃくもんだい</rt></ruby>',
       steps: [
         {
-          formula: '$x = 0$ を<ruby>含<rt>ふく</rt></ruby>まない → <ruby>端<rt>はし</rt></ruby>の<ruby>値<rt>あたい</rt></ruby>で<ruby>判断<rt>はんだん</rt></ruby>',
+          formula:
+            '$x = 0$ を<ruby>含<rt>ふく</rt></ruby>まない → <ruby>端<rt>はし</rt></ruby>の<ruby>値<rt>あたい</rt></ruby>で<ruby>判断<rt>はんだん</rt></ruby>',
         },
         {
-          formula: '$x = 4$ で<ruby>最小値<rt>さいしょうち</rt></ruby>: $16a = -32$ → $a = -2$',
+          formula:
+            '$x = 4$ で<ruby>最小値<rt>さいしょうち</rt></ruby>: $16a = -32$ → $a = -2$',
           animateInsert: true,
         },
         {
-          formula: '<ruby>検算<rt>けんざん</rt></ruby>: $x = 1$ で $y = a = -2$（<ruby>最大値<rt>さいだいち</rt></ruby>と<ruby>一致<rt>いっち</rt></ruby>）',
-          annotation: '<ruby>両方<rt>りょうほう</rt></ruby>の<ruby>端<rt>はし</rt></ruby>で<ruby>確認<rt>かくにん</rt></ruby>すると<ruby>安心<rt>あんしん</rt></ruby>！',
+          formula:
+            '<ruby>検算<rt>けんざん</rt></ruby>: $x = 1$ で $y = a = -2$（<ruby>最大値<rt>さいだいち</rt></ruby>と<ruby>一致<rt>いっち</rt></ruby>）',
+          annotation:
+            '<ruby>両方<rt>りょうほう</rt></ruby>の<ruby>端<rt>はし</rt></ruby>で<ruby>確認<rt>かくにん</rt></ruby>すると<ruby>安心<rt>あんしん</rt></ruby>！',
         },
         {
           formula: '$a = -2$',
@@ -302,7 +323,8 @@ export const quadFuncRangeChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '$y = ax^2$ で $-3 \\leq x \\leq 2$、$y$ の<ruby>最大値<rt>さいだいち</rt></ruby>が $27$ ($a > 0$)。$a$ の<ruby>値<rt>あたい</rt></ruby>は？',
+      question:
+        '$y = ax^2$ で $-3 \\leq x \\leq 2$、$y$ の<ruby>最大値<rt>さいだいち</rt></ruby>が $27$ ($a > 0$)。$a$ の<ruby>値<rt>あたい</rt></ruby>は？',
       options: [
         { letter: 'A', text: '$a = 9$', correct: false },
         { letter: 'B', text: '$a = 3$', correct: true },

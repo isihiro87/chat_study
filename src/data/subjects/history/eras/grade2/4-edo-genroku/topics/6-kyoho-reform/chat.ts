@@ -99,7 +99,7 @@ export const kyohoReformChat: HistoryChat = {
     {
       type: 'quiz',
       question:
-        '大名に米を献上させる代わりに参勤交代の江戸滞在を短くした制度は？',
+        '享保の改革で、大名が石高に応じた負担をする代わりに江戸での滞在を短くした制度は？',
       options: [
         { letter: 'A', text: '目安箱', correct: false },
         { letter: 'B', text: '倹約令', correct: false },
@@ -223,7 +223,7 @@ export const kyohoReformChat: HistoryChat = {
     {
       type: 'quiz',
       question:
-        '問屋が農民に道具やお金を貸して家で製品を作らせる仕組みを何という？',
+        '商人が農家に原料や道具を渡し、完成品を引き取る生産の仕組みは？',
       options: [
         { letter: 'A', text: '問屋制家内工業', correct: true },
         { letter: 'B', text: '株仲間', correct: false },

@@ -111,12 +111,13 @@ export const nobunagaHideyoshiChat: HistoryChat = {
       type: 'quiz',
       question: '織田信長が城下の商工業を活性化するために行った政策は何？',
       options: [
-        { letter: 'A', text: '楽市楽座', correct: true },
+        { letter: 'A', text: '楽市・楽座', correct: true },
         { letter: 'B', text: '参勤交代', correct: false },
         { letter: 'C', text: '太閤検地', correct: false },
         { letter: 'D', text: '刀狩', correct: false },
       ],
-      explanation: '<strong>正解はA「<ruby>楽市楽座<rp>(</rp><rt>らくいちらくざ</rt><rp>)</rp></ruby>」</strong>です。<ruby>織田信長<rp>(</rp><rt>おだのぶなが</rt><rp>)</rp></ruby>は<ruby>座<rp>(</rp><rt>ざ</rt><rp>)</rp></ruby>の<ruby>特権<rp>(</rp><rt>とっけん</rt><rp>)</rp></ruby>を<ruby>廃止<rp>(</rp><rt>はいし</rt><rp>)</rp></ruby>し、<ruby>誰<rp>(</rp><rt>だれ</rt><rp>)</rp></ruby>でも自由に商売ができる<strong>楽市楽座</strong>の政策を実施しました。',
+      explanation:
+        '織田信長は楽市・楽座で、座が独占していた商売の特権などをなくし、城下町に商人を呼び込みました。',
     },
     {
       type: 'narrator',
@@ -163,7 +164,8 @@ export const nobunagaHideyoshiChat: HistoryChat = {
         { letter: 'C', text: '1585年', correct: false },
         { letter: 'D', text: '1590年', correct: true },
       ],
-      explanation: '<strong>正解はD「1590年」</strong>です。<ruby>豊臣秀吉<rp>(</rp><rt>とよとみひでよし</rt><rp>)</rp></ruby>は1590年に<ruby>北条氏<rp>(</rp><rt>ほうじょうし</rt><rp>)</rp></ruby>を<ruby>滅<rp>(</rp><rt>ほろ</rt><rp>)</rp></ruby>ぼし、<strong>全国統一</strong>を達成しました。',
+      explanation:
+        '<strong>正解はD「1590年」</strong>です。<ruby>豊臣秀吉<rp>(</rp><rt>とよとみひでよし</rt><rp>)</rp></ruby>は1590年に<ruby>北条氏<rp>(</rp><rt>ほうじょうし</rt><rp>)</rp></ruby>を<ruby>滅<rp>(</rp><rt>ほろ</rt><rp>)</rp></ruby>ぼし、<strong>全国統一</strong>を達成しました。',
     },
     {
       type: 'end',

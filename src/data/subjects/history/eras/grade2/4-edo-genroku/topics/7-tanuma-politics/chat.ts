@@ -126,7 +126,7 @@ export const tanumaPoliticsChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '田沼意次が長崎貿易で輸出を増やした海産物を何という？',
+      question: '江戸時代、清へ輸出した干しあわび・いりこ・ふかひれの総称は？',
       options: [
         { letter: 'A', text: '干鰯', correct: false },
         { letter: 'B', text: '塩', correct: false },

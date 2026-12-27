@@ -1,3 +1,4 @@
+import { experiments } from '../../utils/experimentNotes';
 import { flushSync } from 'react-dom';
 import { injectSpeakerIcons } from '../../utils/injectSpeakerIcons';
 import { useRef, useEffect, useMemo, useState } from 'react';
@@ -14,7 +15,7 @@ import {
   loadResumeState,
   clearResumeState,
 } from '../../utils/resumeState';
-import { estimateReadingTime } from '../../utils/estimateReadingTime';
+import { lessonPlan } from '../../utils/estimateReadingTime';
 import { ChatHeader } from './ChatHeader';
 import { DateSeparator } from './DateSeparator';
 import { narratorArt } from '../../utils/narratorArt';
@@ -35,7 +36,7 @@ import type {
 interface ChatContainerProps {
   chat: HistoryChat;
   embedded?: boolean; // TabBar内に埋め込む場合はtrue
-  onNavigateToFlashcard?: () => void;
+  typingHref?: string;
   onNavigateToQuiz?: () => void;
   onComplete?: () => void;
   onProgressChange?: (current: number, total: number) => void;
@@ -47,7 +48,7 @@ interface ChatContainerProps {
 export function ChatContainer({
   chat,
   embedded = false,
-  onNavigateToFlashcard,
+  typingHref,
   onNavigateToQuiz,
   onComplete,
   onProgressChange,
@@ -105,9 +106,34 @@ export function ChatContainer({
   const artwork = useMemo(() => {
     let sequence = 0;
     return chat.content.map((item) =>
-      item.type === 'narrator' ? narratorArt(chat.id, sequence++) : undefined
+      item.type === 'narrator' && /^(eng-|math-)/.test(chat.id)
+        ? narratorArt(chat.id, sequence++)
+        : undefined
     );
   }, [chat]);
+  const { parts, minutes: estimatedMinutes } = useMemo(
+    () => lessonPlan(chat),
+    [chat]
+  );
+  const partIndex = Math.max(
+    0,
+    parts.findIndex((p) => shownIndex <= p.stop)
+  );
+  const part = parts[partIndex];
+  const upcoming = parts[partIndex + 1];
+  const atBreak =
+    !!upcoming &&
+    shownIndex === part.stop &&
+    !isWaitingForQuiz &&
+    !isWaitingForWhiteboard;
+  const material = experiments[chat.id + '/' + (shownIndex - 1)];
+  const readingDelay = material
+    ? Math.round(
+        (material.method + material.result + material.reason).length * 145
+      ) + 4500
+    : visuals.figures.has(shownIndex - 1)
+      ? 5500
+      : 0;
   const reader = useChatReader(
     cast,
     chat.id,
@@ -115,7 +141,9 @@ export function ChatContainer({
     shownIndex,
     getWhiteboardRevealedSteps(shownIndex - 1),
     isWaitingForQuiz,
-    next
+    next,
+    atBreak,
+    readingDelay
   );
   const {
     speak,
@@ -187,12 +215,6 @@ export function ChatContainer({
   // 進捗率を計算
   const progress = Math.round((shownIndex / totalContent) * 100);
 
-  // 推定読了時間を算出（メモ化）
-  const estimatedMinutes = useMemo(
-    () => estimateReadingTime(chat.content),
-    [chat.content]
-  );
-
   // 進捗変化を親に通知
   useEffect(() => {
     onProgressChange?.(shownIndex, totalContent);
@@ -240,7 +262,7 @@ export function ChatContainer({
 
   // タップハンドラ
   const handleTap = () => {
-    if (!isWaitingForQuiz && !isComplete) {
+    if (!isWaitingForQuiz && !isComplete && !atBreak) {
       next();
     }
   };
@@ -261,7 +283,7 @@ export function ChatContainer({
   // クイズ待ち状態: 選択肢をタップ、ホワイトボード展開中: タップして次のステップ、初回またはクイズ回答後: タップして次へ
   const promptMessage = isWaitingForQuiz
     ? '❓ 選択肢をタップ！'
-    : isComplete || reader.auto
+    : isComplete || reader.auto || atBreak
       ? ''
       : isWaitingForWhiteboard
         ? '▼ タップして次のステップ'
@@ -292,6 +314,15 @@ export function ChatContainer({
           />
         )}
 
+        {parts.length > 1 && (
+          <div className="flex shrink-0 items-center justify-between gap-2 border-b border-teal-100 bg-teal-50 px-4 py-2 text-xs font-bold text-teal-900">
+            <span className="shrink-0">
+              第{partIndex + 1}回 / 全{parts.length}回
+            </span>
+            <span className="truncate">{part.title}</span>
+            <span className="shrink-0">約{part.minutes}分</span>
+          </div>
+        )}
         {/* チャットエリア */}
         <div
           ref={scrollRef}
@@ -313,14 +344,20 @@ export function ChatContainer({
           <div className="px-0 py-5">
             <AnimatePresence>
               {visibleContent.map((_, index) => {
-                if (visuals.attached.has(index)) return null;
+                if (index < part.start || visuals.attached.has(index))
+                  return null;
                 const figure = visuals.figures.get(index);
                 const content = display[index];
                 const key = `content-${index}`;
 
                 switch (content.type) {
                   case 'date':
-                    return <DateSeparator key={key} text={content.text} />;
+                    return (
+                      <div key={key}>
+                        <DateSeparator text={content.text} />
+                        {figure && <ChatImageBlock {...figure} map />}
+                      </div>
+                    );
 
                   case 'narrator':
                     return (
@@ -344,7 +381,12 @@ export function ChatContainer({
                           text={content.text}
                           expression={messageContent.expression}
                         />
-                        {figure && <ChatImageBlock {...figure} />}
+                        {figure && (
+                          <ChatImageBlock
+                            {...figure}
+                            experiment={experiments[chat.id + '/' + index]}
+                          />
+                        )}
                       </div>
                     );
                   }
@@ -443,7 +485,7 @@ export function ChatContainer({
                             reader.stop();
                             reset();
                           }}
-                          onNavigateToFlashcard={onNavigateToFlashcard}
+                          typingHref={typingHref}
                           onNavigateToQuiz={onNavigateToQuiz}
                           chatTitle={chat.title}
                           chatSubtitle={chat.subtitle}
@@ -463,6 +505,20 @@ export function ChatContainer({
           </div>
         </div>
 
+        {atBreak && upcoming && (
+          <div className="shrink-0 bg-white px-3 py-2 text-center">
+            <p className="mb-1 text-xs font-bold text-teal-800">
+              第{partIndex + 1}回 おつかれさま！
+            </p>
+            <button
+              type="button"
+              onClick={next}
+              className="w-full rounded-xl bg-teal-700 px-2 py-2 text-sm font-bold text-white"
+            >
+              第{partIndex + 2}回へ {upcoming.title}（約{upcoming.minutes}分）
+            </button>
+          </div>
+        )}
         {/* タップ促進プロンプト */}
         {promptMessage && (
           <motion.div

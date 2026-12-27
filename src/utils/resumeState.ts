@@ -2,18 +2,25 @@ import type { TabType } from '../data/types';
 
 const RESUME_PREFIX = 'resume:';
 
-export function saveResumeState<T>(topicId: string, tabType: TabType, state: T): void {
+export function saveResumeState<T>(
+  topicId: string,
+  tabType: TabType,
+  state: T
+): void {
   try {
     sessionStorage.setItem(
       `${RESUME_PREFIX}${topicId}:${tabType}`,
-      JSON.stringify(state),
+      JSON.stringify(state)
     );
   } catch {
     // sessionStorage full or unavailable — silently ignore
   }
 }
 
-export function loadResumeState<T>(topicId: string, tabType: TabType): T | null {
+export function loadResumeState<T>(
+  topicId: string,
+  tabType: TabType
+): T | null {
   try {
     const raw = sessionStorage.getItem(`${RESUME_PREFIX}${topicId}:${tabType}`);
     if (!raw) return null;
@@ -35,7 +42,7 @@ export function clearAllResumeState(topicId: string): void {
 }
 
 export function hasResumeState(topicId: string): boolean {
-  const tabs: TabType[] = ['quiz', 'flashcard', 'chat'];
+  const tabs: TabType[] = ['quiz', 'chat'];
   return tabs.some((tab) => {
     const raw = sessionStorage.getItem(`${RESUME_PREFIX}${topicId}:${tab}`);
     return raw !== null;

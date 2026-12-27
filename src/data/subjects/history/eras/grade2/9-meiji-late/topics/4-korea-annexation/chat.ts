@@ -76,7 +76,7 @@ export const koreaAnnexationChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '1910年に日本が韓国を植民地にしたことを何という？',
+      question: '1910年、日本が朝鮮半島を植民地とした出来事は？',
       options: [
         { letter: 'A', text: '韓国併合', correct: true },
         { letter: 'B', text: '琉球処分', correct: false },
@@ -130,15 +130,16 @@ export const koreaAnnexationChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '1911年に清を倒した中国の革命は？',
+      question:
+        '1911年に中国で始まり、翌年に清の皇帝が退位するきっかけとなった革命は？',
       options: [
-        { letter: 'A', text: 'フランス革命', correct: false },
-        { letter: 'B', text: 'ロシア革命', correct: false },
-        { letter: 'C', text: '名誉革命', correct: false },
+        { letter: 'A', text: '文化大革命', correct: false },
+        { letter: 'B', text: '太平天国の乱', correct: false },
+        { letter: 'C', text: '義和団事件', correct: false },
         { letter: 'D', text: '辛亥革命', correct: true },
       ],
       explanation:
-        '<strong>正解はD「<ruby>辛亥革命<rp>(</rp><rt>しんがいかくめい</rt><rp>)</rp></ruby>」</strong>です。アジア<ruby>初<rp>(</rp><rt>はつ</rt><rp>)</rp></ruby>の<ruby>共和国<rp>(</rp><rt>きょうわこく</rt><rp>)</rp></ruby>である<ruby>中華民国<rp>(</rp><rt>ちゅうかみんこく</rt><rp>)</rp></ruby>が建国されました。',
+        '辛亥革命は1911年に始まりました。翌1912年に中華民国が成立し、清の皇帝が退位しました。',
     },
     {
       type: 'end',

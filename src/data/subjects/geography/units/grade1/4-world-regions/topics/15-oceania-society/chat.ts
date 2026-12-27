@@ -120,15 +120,15 @@ export const oceaniaSocietyChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: 'オーストラリアの白豪主義が廃止されたのはいつ頃？',
+      question: 'オーストラリアが白豪主義を最終的に廃止したのは何年代？',
       options: [
-        { letter: 'A', text: '1970年代以降', correct: true },
+        { letter: 'A', text: '1970年代', correct: true },
         { letter: 'B', text: '1940年代', correct: false },
         { letter: 'C', text: '1990年代', correct: false },
         { letter: 'D', text: '2000年代', correct: false },
       ],
       explanation:
-        '<strong>正解はA</strong>です。<ruby>白豪主義<rp>(</rp><rt>はくごうしゅぎ</rt><rp>)</rp></ruby>は1970年代以降に<ruby>廃止<rp>(</rp><rt>はいし</rt><rp>)</rp></ruby>され、<ruby>多文化社会<rp>(</rp><rt>たぶんかしゃかい</rt><rp>)</rp></ruby>へと転換しました。',
+        '移民に対する人種による制限は段階的に緩められ、1970年代に撤廃されました。',
     },
     {
       type: 'date',

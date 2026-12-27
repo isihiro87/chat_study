@@ -173,15 +173,16 @@ export const pacificWarChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: 'サイパン島陥落で可能になったことは？',
+      question:
+        'サイパン島の陥落後、そこを基地とするB-29が日本の都市に対して繰り返した攻撃は？',
       options: [
-        { letter: 'A', text: '日本への地上侵攻', correct: false },
+        { letter: 'A', text: '日本本土への上陸作戦', correct: false },
         { letter: 'B', text: '日本本土への空襲', correct: true },
-        { letter: 'C', text: '日本への海上封鎖', correct: false },
-        { letter: 'D', text: '日本への原爆投下', correct: false },
+        { letter: 'C', text: '日本沿岸の艦砲射撃', correct: false },
+        { letter: 'D', text: '日本近海の潜水艦攻撃', correct: false },
       ],
       explanation:
-        '<strong>正解はB「日本<ruby>本土<rp>(</rp><rt>ほんど</rt><rp>)</rp></ruby>への<ruby>空襲<rp>(</rp><rt>くうしゅう</rt><rp>)</rp></ruby>」</strong>です。B-29<ruby>爆撃機<rp>(</rp><rt>ばくげきき</rt><rp>)</rp></ruby>の<ruby>航続距離<rp>(</rp><rt>こうぞくきょり</rt><rp>)</rp></ruby>内に日本本土が入りました。',
+        'マリアナ諸島に基地を築いたアメリカ軍は、長距離を飛べるB-29で日本本土への空襲を本格化させました。',
     },
     {
       type: 'comparison',

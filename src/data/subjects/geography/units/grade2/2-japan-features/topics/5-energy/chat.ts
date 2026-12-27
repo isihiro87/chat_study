@@ -93,15 +93,15 @@ export const energyChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '日本のエネルギー自給率は先進国の中でどのような水準か？',
+      question: '日本のエネルギー自給率を他の先進国と比べると？',
       options: [
-        { letter: 'A', text: '特に高い', correct: false },
-        { letter: 'B', text: '特に低い', correct: true },
-        { letter: 'C', text: '平均的', correct: false },
-        { letter: 'D', text: '自給率100%', correct: false },
+        { letter: 'A', text: '平均を大きく上回る', correct: false },
+        { letter: 'B', text: '平均を大きく下回る', correct: true },
+        { letter: 'C', text: '平均とほぼ同じ', correct: false },
+        { letter: 'D', text: '平均を少し上回る', correct: false },
       ],
       explanation:
-        '<strong>正解はB</strong>です。日本は<ruby>鉱産資源<rp>(</rp><rt>こうさんしげん</rt><rp>)</rp></ruby>に<ruby>乏<rp>(</rp><rt>とぼ</rt><rp>)</rp></ruby>しく、エネルギーの多くを<ruby>輸入<rp>(</rp><rt>ゆにゅう</rt><rp>)</rp></ruby>に<ruby>依存<rp>(</rp><rt>いぞん</rt><rp>)</rp></ruby>しています。',
+        '日本は石油や天然ガスなどの多くを輸入しているため、自給率は先進国の中でも低い水準です。',
     },
     {
       type: 'summary-point',

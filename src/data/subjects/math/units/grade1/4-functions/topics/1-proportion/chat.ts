@@ -4,7 +4,8 @@ export const proportionChat: HistoryChat = {
   id: 'math-g1-proportion',
   icon: '📈',
   title: '<ruby>比例<rt>ひれい</rt></ruby>',
-  subtitle: '〜<ruby>中<rt>ちゅう</rt></ruby>1<ruby>数学<rt>すうがく</rt></ruby>〜 $y = ax$ の<ruby>世界<rt>せかい</rt></ruby>',
+  subtitle:
+    '〜<ruby>中<rt>ちゅう</rt></ruby>1<ruby>数学<rt>すうがく</rt></ruby>〜 $y = ax$ の<ruby>世界<rt>せかい</rt></ruby>',
   characters: [
     {
       id: 'teacher',
@@ -66,20 +67,24 @@ export const proportionChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '<ruby>関数<rt>かんすう</rt></ruby>の<ruby>例<rt>れい</rt></ruby>（りんごの<ruby>代金<rt>だいきん</rt></ruby>）',
+      title:
+        '<ruby>関数<rt>かんすう</rt></ruby>の<ruby>例<rt>れい</rt></ruby>（りんごの<ruby>代金<rt>だいきん</rt></ruby>）',
       steps: [
         {
           formula: '$x = 1$ → $y = 100$',
-          annotation: '1<ruby>個<rt>こ</rt></ruby>で100<ruby>円<rt>えん</rt></ruby>',
+          annotation:
+            '1<ruby>個<rt>こ</rt></ruby>で100<ruby>円<rt>えん</rt></ruby>',
         },
         {
           formula: '$x = 2$ → $y = 200$',
-          annotation: '2<ruby>個<rt>こ</rt></ruby>で200<ruby>円<rt>えん</rt></ruby>',
+          annotation:
+            '2<ruby>個<rt>こ</rt></ruby>で200<ruby>円<rt>えん</rt></ruby>',
         },
         {
           formula: '$x = 3$ → $y = 300$',
           animateInsert: true,
-          annotation: '$x$ を<ruby>決<rt>き</rt></ruby>めると $y$ がただ1つ<ruby>決<rt>き</rt></ruby>まる！',
+          annotation:
+            '$x$ を<ruby>決<rt>き</rt></ruby>めると $y$ がただ1つ<ruby>決<rt>き</rt></ruby>まる！',
         },
       ],
     },
@@ -96,7 +101,8 @@ export const proportionChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '1<ruby>個<rt>こ</rt></ruby> $80$ <ruby>円<rt>えん</rt></ruby>のみかんを $x$ <ruby>個<rt>こ</rt></ruby><ruby>買<rt>か</rt></ruby>ったときの<ruby>代金<rt>だいきん</rt></ruby> $y$ <ruby>円<rt>えん</rt></ruby>。$x = 4$ のとき $y$ は？',
+      question:
+        '1<ruby>個<rt>こ</rt></ruby> $80$ <ruby>円<rt>えん</rt></ruby>のみかんを $x$ <ruby>個<rt>こ</rt></ruby><ruby>買<rt>か</rt></ruby>ったときの<ruby>代金<rt>だいきん</rt></ruby> $y$ <ruby>円<rt>えん</rt></ruby>。$x = 4$ のとき $y$ は？',
       options: [
         { letter: 'A', text: '$20$', correct: false },
         { letter: 'B', text: '$84$', correct: false },
@@ -127,11 +133,13 @@ export const proportionChat: HistoryChat = {
       steps: [
         {
           formula: '$y = ax$',
-          annotation: '$a$ は<ruby>比例定数<rt>ひれいていすう</rt></ruby>（$a \\neq 0$）',
+          annotation:
+            '$a$ は<ruby>比例定数<rt>ひれいていすう</rt></ruby>（$a \\neq 0$）',
         },
         {
           formula: '$a = \\frac{y}{x}$',
-          annotation: '$y$ を $x$ で<ruby>割<rt>わ</rt></ruby>ると<ruby>常<rt>つね</rt></ruby>に<ruby>一定<rt>いってい</rt></ruby>！',
+          annotation:
+            '$y$ を $x$ で<ruby>割<rt>わ</rt></ruby>ると<ruby>常<rt>つね</rt></ruby>に<ruby>一定<rt>いってい</rt></ruby>！',
           animateInsert: true,
         },
       ],
@@ -159,19 +167,22 @@ export const proportionChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '$x$ が $n$ <ruby>倍<rt>ばい</rt></ruby> → $y$ も $n$ <ruby>倍<rt>ばい</rt></ruby>',
+      title:
+        '$x$ が $n$ <ruby>倍<rt>ばい</rt></ruby> → $y$ も $n$ <ruby>倍<rt>ばい</rt></ruby>',
       steps: [
         {
           formula: '$y = 3x$ で $x = 2$ → $y = 6$',
         },
         {
           formula: '$x$ が2<ruby>倍<rt>ばい</rt></ruby>: $x = 4$ → $y = 12$',
-          annotation: '$y$ も2<ruby>倍<rt>ばい</rt></ruby>！（$6 \\times 2 = 12$）',
+          annotation:
+            '$y$ も2<ruby>倍<rt>ばい</rt></ruby>！（$6 \\times 2 = 12$）',
           animateInsert: true,
         },
         {
           formula: '$x$ が3<ruby>倍<rt>ばい</rt></ruby>: $x = 6$ → $y = 18$',
-          annotation: '$y$ も3<ruby>倍<rt>ばい</rt></ruby>！（$6 \\times 3 = 18$）',
+          annotation:
+            '$y$ も3<ruby>倍<rt>ばい</rt></ruby>！（$6 \\times 3 = 18$）',
           isResult: true,
         },
       ],
@@ -216,19 +227,24 @@ export const proportionChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '<ruby>座標<rt>ざひょう</rt></ruby>の<ruby>基本<rt>きほん</rt></ruby>',
+      title:
+        '<ruby>座標<rt>ざひょう</rt></ruby>の<ruby>基本<rt>きほん</rt></ruby>',
       steps: [
         {
           formula: '<ruby>原点<rt>げんてん</rt></ruby> $O$: $(0, 0)$',
-          annotation: '$x$ <ruby>軸<rt>じく</rt></ruby>と $y$ <ruby>軸<rt>じく</rt></ruby>の<ruby>交点<rt>こうてん</rt></ruby>',
+          annotation:
+            '$x$ <ruby>軸<rt>じく</rt></ruby>と $y$ <ruby>軸<rt>じく</rt></ruby>の<ruby>交点<rt>こうてん</rt></ruby>',
         },
         {
-          formula: '<ruby>座標<rt>ざひょう</rt></ruby>: $\\textcolor{#D97706}{(x, y)}$',
-          annotation: '<ruby>横<rt>よこ</rt></ruby>が $x$、<ruby>縦<rt>たて</rt></ruby>が $y$',
+          formula:
+            '<ruby>座標<rt>ざひょう</rt></ruby>: $\\textcolor{#D97706}{(x, y)}$',
+          annotation:
+            '<ruby>横<rt>よこ</rt></ruby>が $x$、<ruby>縦<rt>たて</rt></ruby>が $y$',
           animateInsert: true,
         },
         {
-          formula: '<ruby>例<rt>れい</rt></ruby>: <ruby>点<rt>てん</rt></ruby>A $(3, 2)$ → <ruby>右<rt>みぎ</rt></ruby>に3、<ruby>上<rt>うえ</rt></ruby>に2',
+          formula:
+            '<ruby>例<rt>れい</rt></ruby>: <ruby>点<rt>てん</rt></ruby>A $(3, 2)$ → <ruby>右<rt>みぎ</rt></ruby>に3、<ruby>上<rt>うえ</rt></ruby>に2',
           annotation: '$x = 3$, $y = 2$ の<ruby>位置<rt>いち</rt></ruby>',
         },
       ],
@@ -253,11 +269,14 @@ export const proportionChat: HistoryChat = {
       steps: [
         {
           formula: '$(-2, -4), (-1, -2), (0, 0), (1, 2), (2, 4)$',
-          annotation: '<ruby>各<rt>かく</rt></ruby>$x$ に<ruby>対<rt>たい</rt></ruby>する $y$ の<ruby>値<rt>あたい</rt></ruby>',
+          annotation:
+            '<ruby>各<rt>かく</rt></ruby>$x$ に<ruby>対<rt>たい</rt></ruby>する $y$ の<ruby>値<rt>あたい</rt></ruby>',
         },
         {
-          formula: '→ <ruby>原点<rt>げんてん</rt></ruby>を<ruby>通<rt>とお</rt></ruby>る<strong><ruby>右上<rt>みぎうえ</rt></ruby>がりの<ruby>直線<rt>ちょくせん</rt></ruby></strong>！',
-          annotation: '$a = 2 > 0$ だから<ruby>右上<rt>みぎうえ</rt></ruby>がり',
+          formula:
+            '→ <ruby>原点<rt>げんてん</rt></ruby>を<ruby>通<rt>とお</rt></ruby>る<strong><ruby>右上<rt>みぎうえ</rt></ruby>がりの<ruby>直線<rt>ちょくせん</rt></ruby></strong>！',
+          annotation:
+            '$a = 2 > 0$ だから<ruby>右上<rt>みぎうえ</rt></ruby>がり',
           isResult: true,
           animateInsert: true,
         },
@@ -272,7 +291,8 @@ export const proportionChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '<ruby>比例定数<rt>ひれいていすう</rt></ruby> $a$ とグラフの<ruby>向<rt>む</rt></ruby>き',
+      title:
+        '<ruby>比例定数<rt>ひれいていすう</rt></ruby> $a$ とグラフの<ruby>向<rt>む</rt></ruby>き',
       steps: [
         {
           formula: '$a > 0$: <ruby>右上<rt>みぎうえ</rt></ruby>がり ↗',
@@ -283,8 +303,10 @@ export const proportionChat: HistoryChat = {
           annotation: '<ruby>例<rt>れい</rt></ruby>: $y = -3x$, $y = -x$',
         },
         {
-          formula: '$|a|$ が<ruby>大<rt>おお</rt></ruby>きい → グラフの<ruby>傾<rt>かたむ</rt></ruby>きが<ruby>急<rt>きゅう</rt></ruby>',
-          annotation: '$|a|$ が<ruby>小<rt>ちい</rt></ruby>さい → <ruby>傾<rt>かたむ</rt></ruby>きがゆるやか',
+          formula:
+            '$|a|$ が<ruby>大<rt>おお</rt></ruby>きい → グラフの<ruby>傾<rt>かたむ</rt></ruby>きが<ruby>急<rt>きゅう</rt></ruby>',
+          annotation:
+            '$|a|$ が<ruby>小<rt>ちい</rt></ruby>さい → <ruby>傾<rt>かたむ</rt></ruby>きがゆるやか',
           animateInsert: true,
         },
       ],
@@ -304,13 +326,29 @@ export const proportionChat: HistoryChat = {
       type: 'quiz',
       question: '$y = -3x$ のグラフはどんな<ruby>形<rt>かたち</rt></ruby>？',
       options: [
-        { letter: 'A', text: '<ruby>原点<rt>げんてん</rt></ruby>を<ruby>通<rt>とお</rt></ruby>る<ruby>右上<rt>みぎうえ</rt></ruby>がりの<ruby>直線<rt>ちょくせん</rt></ruby>', correct: false },
-        { letter: 'B', text: '<ruby>原点<rt>げんてん</rt></ruby>を<ruby>通<rt>とお</rt></ruby>らない<ruby>直線<rt>ちょくせん</rt></ruby>', correct: false },
-        { letter: 'C', text: '<ruby>原点<rt>げんてん</rt></ruby>を<ruby>通<rt>とお</rt></ruby>る<ruby>右下<rt>みぎした</rt></ruby>がりの<ruby>直線<rt>ちょくせん</rt></ruby>', correct: true },
-        { letter: 'D', text: '<ruby>曲線<rt>きょくせん</rt></ruby>', correct: false },
+        {
+          letter: 'A',
+          text: '<ruby>原点<rt>げんてん</rt></ruby>を<ruby>通<rt>とお</rt></ruby>る<ruby>右上<rt>みぎうえ</rt></ruby>がりの<ruby>直線<rt>ちょくせん</rt></ruby>',
+          correct: false,
+        },
+        {
+          letter: 'B',
+          text: '<ruby>原点<rt>げんてん</rt></ruby>を<ruby>通<rt>とお</rt></ruby>らない<ruby>直線<rt>ちょくせん</rt></ruby>',
+          correct: false,
+        },
+        {
+          letter: 'C',
+          text: '<ruby>原点<rt>げんてん</rt></ruby>を<ruby>通<rt>とお</rt></ruby>る<ruby>右下<rt>みぎした</rt></ruby>がりの<ruby>直線<rt>ちょくせん</rt></ruby>',
+          correct: true,
+        },
+        {
+          letter: 'D',
+          text: '<ruby>曲線<rt>きょくせん</rt></ruby>',
+          correct: false,
+        },
       ],
       explanation:
-        '$a = -3 < 0$ なので<ruby>原点<rt>げんてん</rt></ruby>を<ruby>通<rt>とお</rt></ruby>る<ruby>右下<rt>みぎした</rt></ruby>がりの<ruby>直線<rt>ちょくせん</rt></ruby>だよ。',
+        '$x=0$ のとき $y=0$ なので原点を通るよ。$x$ が $1$ 増えると $y$ は $3$ 減るから、右下がりの直線だね。',
     },
     {
       type: 'end',

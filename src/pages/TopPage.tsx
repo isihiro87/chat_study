@@ -1,3 +1,4 @@
+import { desktopTyping } from '../utils/typingLink';
 import { chatCast } from '../utils/chatCast';
 import { OFFICIAL_LINE_URL } from '../utils/officialLine';
 import { plainLabel } from '../utils/ruby';
@@ -173,7 +174,7 @@ export function TopPage() {
       <SEOHead
         path="/"
         title="中学生の無料練習問題・プリントとチャット解説"
-        description="中学1〜3年の数学・英語・理科・社会を単元別に学べる無料教材。解説付き練習問題と印刷用プリント、暗記カード、一問一答、4択クイズ、タイピングで定期テスト対策ができます。"
+        description="中学1〜3年の数学・英語・理科・社会を単元別に学べる無料教材。解説付き練習問題と印刷用プリント、一問一答、4択クイズ、タイピングで定期テスト対策ができます。"
         breadcrumbs={[{ name: 'ホーム', path: '/' }]}
       />
       <header className="relative bg-white border-b border-slate-100 px-4 py-4">
@@ -643,14 +644,7 @@ export function TopPage() {
               </a>
             ))}
           </div>
-          <div className="mt-3 grid grid-cols-2 gap-2 text-center font-bold">
-            <a
-              className="rounded-xl border border-sky-200 bg-sky-50 px-2 py-3 text-sky-900 hover:bg-sky-100"
-              href="/flashcards/"
-            >
-              暗記カード
-              <span className="block text-xs font-normal">めくって覚える</span>
-            </a>
+          <div className="mt-3 grid text-center font-bold">
             <a
               className="rounded-xl border border-orange-200 bg-orange-50 px-2 py-3 text-orange-900 hover:bg-orange-100"
               href="/game/"
@@ -665,13 +659,15 @@ export function TopPage() {
           >
             一問一答クイズ <ChevronRight aria-hidden="true" />
           </a>
-          <a
-            href="/typing/top/"
-            className="mt-3 flex items-center gap-3 rounded-xl bg-amber-100 p-3 font-bold text-amber-950"
-          >
-            <Keyboard aria-hidden="true" /> タイピングで覚える{' '}
-            <span className="ml-auto text-xs">パソコン向け</span>
-          </a>
+          {desktopTyping() && (
+            <a
+              href="/typing/top/"
+              className="mt-3 flex items-center gap-3 rounded-xl bg-amber-100 p-3 font-bold text-amber-950"
+            >
+              <Keyboard aria-hidden="true" /> タイピングで覚える{' '}
+              <span className="ml-auto text-xs">パソコン向け</span>
+            </a>
+          )}
           <a
             className="mt-3 flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-3 font-bold text-slate-700 hover:bg-teal-50"
             href="/practice/terms/"

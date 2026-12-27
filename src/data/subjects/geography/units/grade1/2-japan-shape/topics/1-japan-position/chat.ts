@@ -99,13 +99,13 @@ export const japanPositionChat: HistoryChat = {
       type: 'quiz',
       question: '日本の標準時子午線が通る都市はどれ？',
       options: [
-        { letter: 'A', text: '東京都', correct: false },
+        { letter: 'A', text: '神戸市', correct: false },
         { letter: 'B', text: '京都市', correct: false },
         { letter: 'C', text: '大阪市', correct: false },
-        { letter: 'D', text: '兵庫県明石市', correct: true },
+        { letter: 'D', text: '明石市', correct: true },
       ],
       explanation:
-        '<strong>正解はD</strong>です。日本の<ruby>標準時子午線<rp>(</rp><rt>ひょうじゅんじしごせん</rt><rp>)</rp></ruby>は東経135度で、<ruby>兵庫県明石市<rp>(</rp><rt>ひょうごけんあかしし</rt><rp>)</rp></ruby>を通っています。',
+        '東経135度の経線が日本の標準時子午線です。兵庫県の明石市を通ります。',
     },
     {
       type: 'date',

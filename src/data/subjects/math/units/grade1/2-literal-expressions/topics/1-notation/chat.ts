@@ -133,7 +133,7 @@ export const literalNotationChat: HistoryChat = {
     {
       type: 'quiz',
       question:
-        '$(-1) \\times a \\times b$ を<ruby>文字式<rt>もじしき</rt></ruby>で<ruby>表<rt>あらわ</rt></ruby>すと？',
+        '$(-1)\\times a\\times b$ を、係数の $1$ と乗法記号を省く決まりに従って書くと？',
       options: [
         { letter: 'A', text: '$-1ab$', correct: false },
         { letter: 'B', text: '$-ab$', correct: true },

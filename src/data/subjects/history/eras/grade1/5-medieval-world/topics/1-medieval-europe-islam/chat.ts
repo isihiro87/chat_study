@@ -88,14 +88,16 @@ export const medievalEuropeIslamChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '中世ヨーロッパで聖地エルサレム奪還のために派遣された軍を何という？',
+      question:
+        '中世ヨーロッパで、教皇の呼びかけを受けて聖地エルサレムの奪還をめざした軍は？',
       options: [
         { letter: 'A', text: '騎士団', correct: false },
         { letter: 'B', text: '傭兵団', correct: false },
         { letter: 'C', text: '十字軍', correct: true },
-        { letter: 'D', text: '遠征軍', correct: false },
+        { letter: 'D', text: '常備軍', correct: false },
       ],
-      explanation: '<strong>正解はC「<ruby>十字軍<rp>(</rp><rt>じゅうじぐん</rt><rp>)</rp></ruby>」</strong>です。11世紀末から<ruby>ローマ教皇<rp>(</rp><rt>ローマきょうこう</rt><rp>)</rp></ruby>の呼びかけで聖地エルサレム<ruby>奪還<rp>(</rp><rt>だっかん</rt><rp>)</rp></ruby>を目指して<ruby>派遣<rp>(</rp><rt>はけん</rt><rp>)</rp></ruby>されました。約200年にわたり数回の<ruby>遠征<rp>(</rp><rt>えんせい</rt><rp>)</rp></ruby>が行われました。',
+      explanation:
+        '<strong>正解はC「<ruby>十字軍<rp>(</rp><rt>じゅうじぐん</rt><rp>)</rp></ruby>」</strong>です。11世紀末から<ruby>ローマ教皇<rp>(</rp><rt>ローマきょうこう</rt><rp>)</rp></ruby>の呼びかけで聖地エルサレム<ruby>奪還<rp>(</rp><rt>だっかん</rt><rp>)</rp></ruby>を目指して<ruby>派遣<rp>(</rp><rt>はけん</rt><rp>)</rp></ruby>されました。約200年にわたり数回の<ruby>遠征<rp>(</rp><rt>えんせい</rt><rp>)</rp></ruby>が行われました。',
     },
     {
       type: 'narrator',
@@ -149,7 +151,8 @@ export const medievalEuropeIslamChat: HistoryChat = {
         { letter: 'C', text: 'ステンドグラス', correct: false },
         { letter: 'D', text: 'フレスコ', correct: false },
       ],
-      explanation: '<strong>正解はB「アラベスク」</strong>です。アラベスクはイスラーム世界で発展した<ruby>幾何学的<rp>(</rp><rt>きかがくてき</rt><rp>)</rp></ruby>な模様の<ruby>芸術<rp>(</rp><rt>げいじゅつ</rt><rp>)</rp></ruby>で、モスクの<ruby>装飾<rp>(</rp><rt>そうしょく</rt><rp>)</rp></ruby>などに用いられました。',
+      explanation:
+        '<strong>正解はB「アラベスク」</strong>です。アラベスクはイスラーム世界で発展した<ruby>幾何学的<rp>(</rp><rt>きかがくてき</rt><rp>)</rp></ruby>な模様の<ruby>芸術<rp>(</rp><rt>げいじゅつ</rt><rp>)</rp></ruby>で、モスクの<ruby>装飾<rp>(</rp><rt>そうしょく</rt><rp>)</rp></ruby>などに用いられました。',
     },
     {
       type: 'end',

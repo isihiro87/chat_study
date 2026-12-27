@@ -159,7 +159,7 @@ export const chemicalCombinationChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '化学反応式として正しいものはどれ？',
+      question: '水素分子と酸素分子から水ができる反応を正しく表す式は？',
       options: [
         { letter: 'A', text: 'H₂ + O₂ → H₂O', correct: false },
         { letter: 'B', text: '2H + O → H₂O', correct: false },
@@ -167,7 +167,7 @@ export const chemicalCombinationChat: HistoryChat = {
         { letter: 'D', text: '2H₂ + O₂ → 2H₂O', correct: true },
       ],
       explanation:
-        '<strong>正解はD「2H<sub>2</sub> + O<sub>2</sub> → 2H<sub>2</sub>O」</strong>です。<ruby>左辺<rp>(</rp><rt>さへん</rt><rp>)</rp></ruby>：H=4, O=2、<ruby>右辺<rp>(</rp><rt>うへん</rt><rp>)</rp></ruby>：H=4, O=2 で<ruby>原子<rp>(</rp><rt>げんし</rt><rp>)</rp></ruby>の数が<ruby>一致<rp>(</rp><rt>いっち</rt><rp>)</rp></ruby>しています。',
+        '水素と酸素はそれぞれ H₂、O₂ という分子です。2H₂＋O₂ → 2H₂O なら、両辺で水素原子が4個、酸素原子が2個ずつになります。',
     },
     {
       type: 'end',

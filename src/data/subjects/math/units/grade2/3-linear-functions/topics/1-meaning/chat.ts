@@ -66,12 +66,14 @@ export const linearFuncMeaningChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '<ruby>水<rt>みず</rt></ruby>そうの<ruby>問題<rt>もんだい</rt></ruby>',
+      title:
+        '<ruby>水<rt>みず</rt></ruby>そうの<ruby>問題<rt>もんだい</rt></ruby>',
       steps: [
         {
           formula: '$y = 2x + 3$',
           animateInsert: true,
-          annotation: '<ruby>毎分<rt>まいふん</rt></ruby>2L × x<ruby>分<rt>ふん</rt></ruby> + <ruby>最初<rt>さいしょ</rt></ruby>の3L',
+          annotation:
+            '<ruby>毎分<rt>まいふん</rt></ruby>2L × x<ruby>分<rt>ふん</rt></ruby> + <ruby>最初<rt>さいしょ</rt></ruby>の3L',
         },
       ],
     },
@@ -102,7 +104,8 @@ export const linearFuncMeaningChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '<ruby>次<rt>つぎ</rt></ruby>のうち<ruby>一次関数<rt>いちじかんすう</rt></ruby>はどれ？',
+      question:
+        '<ruby>次<rt>つぎ</rt></ruby>のうち<ruby>一次関数<rt>いちじかんすう</rt></ruby>はどれ？',
       options: [
         { letter: 'A', text: '$y = x^2 + 1$', correct: false },
         { letter: 'B', text: '$y = \\frac{3}{x}$', correct: false },
@@ -110,7 +113,7 @@ export const linearFuncMeaningChat: HistoryChat = {
         { letter: 'D', text: '$y = -2x + 5$', correct: true },
       ],
       explanation:
-        '$y = ax + b$ の<ruby>形<rt>かたち</rt></ruby>は $\\textcolor{#D97706}{y = -2x + 5}$ だけ！\nA は<ruby>二次関数<rt>にじかんすう</rt></ruby>、B は<ruby>反比例<rt>はんぴれい</rt></ruby>、C は<ruby>定数関数<rt>ていすうかんすう</rt></ruby>。',
+        '一次関数は $y=ax+b$（$a\\ne0$）の形だよ。$y=-2x+5$ は $a=-2$、$b=5$。$y=3$ は $x$ が変わっても値が変わらないね。',
     },
     {
       type: 'date',
@@ -129,7 +132,8 @@ export const linearFuncMeaningChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '<ruby>変化<rt>へんか</rt></ruby>の<ruby>割合<rt>わりあい</rt></ruby>を<ruby>調<rt>しら</rt></ruby>べよう',
+      title:
+        '<ruby>変化<rt>へんか</rt></ruby>の<ruby>割合<rt>わりあい</rt></ruby>を<ruby>調<rt>しら</rt></ruby>べよう',
       steps: [
         {
           formula: '$x$: $0 \\rightarrow 1 \\rightarrow 2 \\rightarrow 3$',
@@ -138,10 +142,12 @@ export const linearFuncMeaningChat: HistoryChat = {
         {
           formula: '$y$: $3 \\rightarrow 5 \\rightarrow 7 \\rightarrow 9$',
           animateInsert: true,
-          annotation: '$y$ も $\\textcolor{#D97706}{2 ずつ}$<ruby>増<rt>ふ</rt></ruby>えてる！',
+          annotation:
+            '$y$ も $\\textcolor{#D97706}{2 ずつ}$<ruby>増<rt>ふ</rt></ruby>えてる！',
         },
         {
-          formula: '<ruby>変化<rt>へんか</rt></ruby>の<ruby>割合<rt>わりあい</rt></ruby> $= y$ の<ruby>増加量<rt>ぞうかりょう</rt></ruby> $\\div$ $x$ の<ruby>増加量<rt>ぞうかりょう</rt></ruby> $= 2 \\div 1 = \\textcolor{#D97706}{2}$',
+          formula:
+            '<ruby>変化<rt>へんか</rt></ruby>の<ruby>割合<rt>わりあい</rt></ruby> $= y$ の<ruby>増加量<rt>ぞうかりょう</rt></ruby> $\\div$ $x$ の<ruby>増加量<rt>ぞうかりょう</rt></ruby> $= 2 \\div 1 = \\textcolor{#D97706}{2}$',
           isResult: true,
           animateInsert: true,
           annotation: 'いつでも $a = 2$ と<ruby>同<rt>おな</rt></ruby>じ！',
@@ -168,7 +174,8 @@ export const linearFuncMeaningChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '$y = -3x + 7$ の<ruby>変化<rt>へんか</rt></ruby>の<ruby>割合<rt>わりあい</rt></ruby>は？',
+      question:
+        '$y = -3x + 7$ の<ruby>変化<rt>へんか</rt></ruby>の<ruby>割合<rt>わりあい</rt></ruby>は？',
       options: [
         { letter: 'A', text: '$7$', correct: false },
         { letter: 'B', text: '$-3$', correct: true },

@@ -315,12 +315,12 @@ export const climateLifeChat: HistoryChat = {
       question: '亜寒帯のシベリアに広がる広大な針葉樹林を何というか？',
       options: [
         { letter: 'A', text: 'サバナ', correct: false },
-        { letter: 'B', text: 'オアシス', correct: false },
+        { letter: 'B', text: 'ステップ', correct: false },
         { letter: 'C', text: 'タイガ', correct: true },
-        { letter: 'D', text: 'サンゴ礁', correct: false },
+        { letter: 'D', text: 'ツンドラ', correct: false },
       ],
       explanation:
-        '<strong>正解はC「タイガ」</strong>です。<ruby>亜寒帯<rp>(</rp><rt>あかんたい</rt><rp>)</rp></ruby>のシベリアに広がる広大な<ruby>針葉樹林<rp>(</rp><rt>しんようじゅりん</rt><rp>)</rp></ruby>のことで、地面の下には<ruby>永久凍土<rp>(</rp><rt>えいきゅうとうど</rt><rp>)</rp></ruby>が存在します。',
+        'タイガは寒さに強い針葉樹が広がる森林です。さらに北には、高い木が育ちにくいツンドラが広がります。',
     },
     {
       type: 'end',

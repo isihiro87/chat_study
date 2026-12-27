@@ -69,7 +69,8 @@ export const britishRevolutionChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '「権力は一つに集中すると暴走する」として三権分立を唱えた思想家は？',
+      question:
+        '「権力は一つに集中すると暴走する」として三権分立を唱えた思想家は？',
       options: [
         { letter: 'A', text: 'ロック', correct: false },
         { letter: 'B', text: 'ルソー', correct: false },
@@ -120,15 +121,16 @@ export const britishRevolutionChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '血を流さずに国王を追放した革命を何という？',
+      question:
+        '1688年、イギリス議会が国王ジェームズ2世に代わる新しい君主を迎えた革命は？',
       options: [
         { letter: 'A', text: 'ピューリタン革命', correct: false },
         { letter: 'B', text: '名誉革命', correct: true },
         { letter: 'C', text: '産業革命', correct: false },
-        { letter: 'D', text: '市民革命', correct: false },
+        { letter: 'D', text: 'フランス革命', correct: false },
       ],
       explanation:
-        '<strong>正解はB「<ruby>名誉革命<rp>(</rp><rt>めいよかくめい</rt><rp>)</rp></ruby>」</strong>です。1688年、<ruby>武力衝突<rp>(</rp><rt>ぶりょくしょうとつ</rt><rp>)</rp></ruby>なしに国王を<ruby>追放<rp>(</rp><rt>ついほう</rt><rp>)</rp></ruby>した「無血革命」です。',
+        '名誉革命の後、新しい国王たちは議会の権利を認めました。1689年には権利の章典が定められ、議会中心の政治が進みました。',
     },
     {
       type: 'end',

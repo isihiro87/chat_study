@@ -66,20 +66,27 @@ export const quadEqAppsChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '<ruby>文章題<rt>ぶんしょうだい</rt></ruby>の<ruby>解<rt>と</rt></ruby>き<ruby>方<rt>かた</rt></ruby>3ステップ',
+      title:
+        '<ruby>文章題<rt>ぶんしょうだい</rt></ruby>の<ruby>解<rt>と</rt></ruby>き<ruby>方<rt>かた</rt></ruby>3ステップ',
       steps: [
         {
-          formula: '① <ruby>求<rt>もと</rt></ruby>めるものを $x$ と<ruby>置<rt>お</rt></ruby>く',
-          annotation: '<ruby>何<rt>なに</rt></ruby>を<ruby>求<rt>もと</rt></ruby>めるか<ruby>確認<rt>かくにん</rt></ruby>して<ruby>文字<rt>もじ</rt></ruby>で<ruby>表<rt>あらわ</rt></ruby>す',
+          formula:
+            '① <ruby>求<rt>もと</rt></ruby>めるものを $x$ と<ruby>置<rt>お</rt></ruby>く',
+          annotation:
+            '<ruby>何<rt>なに</rt></ruby>を<ruby>求<rt>もと</rt></ruby>めるか<ruby>確認<rt>かくにん</rt></ruby>して<ruby>文字<rt>もじ</rt></ruby>で<ruby>表<rt>あらわ</rt></ruby>す',
         },
         {
-          formula: '② <ruby>条件<rt>じょうけん</rt></ruby>から<ruby>方程式<rt>ほうていしき</rt></ruby>を<ruby>立<rt>た</rt></ruby>てる',
-          annotation: '<ruby>問題文<rt>もんだいぶん</rt></ruby>の<ruby>関係<rt>かんけい</rt></ruby>を<ruby>式<rt>しき</rt></ruby>にする',
+          formula:
+            '② <ruby>条件<rt>じょうけん</rt></ruby>から<ruby>方程式<rt>ほうていしき</rt></ruby>を<ruby>立<rt>た</rt></ruby>てる',
+          annotation:
+            '<ruby>問題文<rt>もんだいぶん</rt></ruby>の<ruby>関係<rt>かんけい</rt></ruby>を<ruby>式<rt>しき</rt></ruby>にする',
         },
         {
-          formula: '③ <ruby>解<rt>と</rt></ruby>いて<ruby>吟味<rt>ぎんみ</rt></ruby>する',
+          formula:
+            '③ <ruby>解<rt>と</rt></ruby>いて<ruby>吟味<rt>ぎんみ</rt></ruby>する',
           isResult: true,
-          annotation: '<ruby>解<rt>かい</rt></ruby>が<ruby>問題<rt>もんだい</rt></ruby>の<ruby>条件<rt>じょうけん</rt></ruby>に<ruby>合<rt>あ</rt></ruby>うか<ruby>確認<rt>かくにん</rt></ruby>！',
+          annotation:
+            '<ruby>解<rt>かい</rt></ruby>が<ruby>問題<rt>もんだい</rt></ruby>の<ruby>条件<rt>じょうけん</rt></ruby>に<ruby>合<rt>あ</rt></ruby>うか<ruby>確認<rt>かくにん</rt></ruby>！',
         },
       ],
     },
@@ -89,12 +96,17 @@ export const quadEqAppsChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '<ruby>文章題<rt>ぶんしょうだい</rt></ruby>で $x^2 - 4x - 12 = 0$ を<ruby>解<rt>と</rt></ruby>いたら $x = 6, -2$ になった。「<ruby>正<rt>せい</rt></ruby>の<ruby>整数<rt>せいすう</rt></ruby>」が<ruby>条件<rt>じょうけん</rt></ruby>のとき<ruby>答<rt>こた</rt></ruby>えは？',
+      question:
+        '<ruby>文章題<rt>ぶんしょうだい</rt></ruby>で $x^2 - 4x - 12 = 0$ を<ruby>解<rt>と</rt></ruby>いたら $x = 6, -2$ になった。「<ruby>正<rt>せい</rt></ruby>の<ruby>整数<rt>せいすう</rt></ruby>」が<ruby>条件<rt>じょうけん</rt></ruby>のとき<ruby>答<rt>こた</rt></ruby>えは？',
       options: [
         { letter: 'A', text: '$x = 6$ と $x = -2$', correct: false },
         { letter: 'B', text: '$x = 6$', correct: true },
         { letter: 'C', text: '$x = -2$', correct: false },
-        { letter: 'D', text: '<ruby>解<rt>かい</rt></ruby>なし', correct: false },
+        {
+          letter: 'D',
+          text: '<ruby>解<rt>かい</rt></ruby>なし',
+          correct: false,
+        },
       ],
       explanation:
         '<ruby>正<rt>せい</rt></ruby>の<ruby>整数<rt>せいすう</rt></ruby>なので $x = -2$ は<ruby>不適<rt>ふてき</rt></ruby>。$\\textcolor{#D97706}{x = 6}$ が<ruby>答<rt>こた</rt></ruby>え。<ruby>吟味<rt>ぎんみ</rt></ruby>が<ruby>大事<rt>だいじ</rt></ruby>！',
@@ -126,16 +138,19 @@ export const quadEqAppsChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '<ruby>連続<rt>れんぞく</rt></ruby>する<ruby>整数<rt>せいすう</rt></ruby>の<ruby>問題<rt>もんだい</rt></ruby>',
+      title:
+        '<ruby>連続<rt>れんぞく</rt></ruby>する<ruby>整数<rt>せいすう</rt></ruby>の<ruby>問題<rt>もんだい</rt></ruby>',
       steps: [
         {
           formula: '$n(n + 1) = 72$',
-          annotation: '<ruby>積<rt>せき</rt></ruby>が72という<ruby>条件<rt>じょうけん</rt></ruby>から',
+          annotation:
+            '<ruby>積<rt>せき</rt></ruby>が72という<ruby>条件<rt>じょうけん</rt></ruby>から',
         },
         {
           formula: '$n^2 + n - 72 = 0$',
           animateInsert: true,
-          annotation: '<ruby>展開<rt>てんかい</rt></ruby>して<ruby>右辺<rt>うへん</rt></ruby>を0に',
+          annotation:
+            '<ruby>展開<rt>てんかい</rt></ruby>して<ruby>右辺<rt>うへん</rt></ruby>を0に',
         },
         {
           formula: '$(n + 9)(n - 8) = 0$',
@@ -144,13 +159,16 @@ export const quadEqAppsChat: HistoryChat = {
         },
         {
           formula: '$n = -9$ または $n = 8$',
-          annotation: '<ruby>解<rt>かい</rt></ruby>が2つ<ruby>出<rt>で</rt></ruby>た！',
+          annotation:
+            '<ruby>解<rt>かい</rt></ruby>が2つ<ruby>出<rt>で</rt></ruby>た！',
         },
         {
-          formula: '$n = 8$（<ruby>正<rt>せい</rt></ruby>の<ruby>整数<rt>せいすう</rt></ruby>なので $n = -9$ は<ruby>不適<rt>ふてき</rt></ruby>）',
+          formula:
+            '$n = 8$（<ruby>正<rt>せい</rt></ruby>の<ruby>整数<rt>せいすう</rt></ruby>なので $n = -9$ は<ruby>不適<rt>ふてき</rt></ruby>）',
           animateInsert: true,
           isResult: true,
-          annotation: '<ruby>吟味<rt>ぎんみ</rt></ruby>：<ruby>正<rt>せい</rt></ruby>の<ruby>整数<rt>せいすう</rt></ruby>だから $n = 8$ → <ruby>答<rt>こた</rt></ruby>え 8 と 9',
+          annotation:
+            '<ruby>吟味<rt>ぎんみ</rt></ruby>：<ruby>正<rt>せい</rt></ruby>の<ruby>整数<rt>せいすう</rt></ruby>だから $n = 8$ → <ruby>答<rt>こた</rt></ruby>え 8 と 9',
         },
       ],
     },
@@ -181,21 +199,26 @@ export const quadEqAppsChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '<ruby>長方形<rt>ちょうほうけい</rt></ruby>の<ruby>面積<rt>めんせき</rt></ruby>の<ruby>問題<rt>もんだい</rt></ruby>',
+      title:
+        '<ruby>長方形<rt>ちょうほうけい</rt></ruby>の<ruby>面積<rt>めんせき</rt></ruby>の<ruby>問題<rt>もんだい</rt></ruby>',
       steps: [
         {
-          formula: '<ruby>横<rt>よこ</rt></ruby> $= x$ cm、<ruby>縦<rt>たて</rt></ruby> $= (x - 3)$ cm',
-          annotation: '<ruby>横<rt>よこ</rt></ruby>を $x$ と<ruby>置<rt>お</rt></ruby>く。<ruby>縦<rt>たて</rt></ruby>は3cm<ruby>短<rt>みじか</rt></ruby>い',
+          formula:
+            '<ruby>横<rt>よこ</rt></ruby> $= x$ cm、<ruby>縦<rt>たて</rt></ruby> $= (x - 3)$ cm',
+          annotation:
+            '<ruby>横<rt>よこ</rt></ruby>を $x$ と<ruby>置<rt>お</rt></ruby>く。<ruby>縦<rt>たて</rt></ruby>は3cm<ruby>短<rt>みじか</rt></ruby>い',
         },
         {
           formula: '$x(x - 3) = 54$',
           animateInsert: true,
-          annotation: '<ruby>面積<rt>めんせき</rt></ruby> = <ruby>縦<rt>たて</rt></ruby> $\\times$ <ruby>横<rt>よこ</rt></ruby> $= 54$',
+          annotation:
+            '<ruby>面積<rt>めんせき</rt></ruby> = <ruby>縦<rt>たて</rt></ruby> $\\times$ <ruby>横<rt>よこ</rt></ruby> $= 54$',
         },
         {
           formula: '$x^2 - 3x - 54 = 0$',
           animateInsert: true,
-          annotation: '<ruby>展開<rt>てんかい</rt></ruby>して<ruby>整理<rt>せいり</rt></ruby>',
+          annotation:
+            '<ruby>展開<rt>てんかい</rt></ruby>して<ruby>整理<rt>せいり</rt></ruby>',
         },
         {
           formula: '$(x - 9)(x + 6) = 0$',
@@ -203,9 +226,11 @@ export const quadEqAppsChat: HistoryChat = {
           annotation: 'かけて$-54$、たして$-3$ → $-9$ と $+6$',
         },
         {
-          formula: '$x = 9$（<ruby>長<rt>なが</rt></ruby>さなので $x = -6$ は<ruby>不適<rt>ふてき</rt></ruby>）',
+          formula:
+            '$x = 9$（<ruby>長<rt>なが</rt></ruby>さなので $x = -6$ は<ruby>不適<rt>ふてき</rt></ruby>）',
           isResult: true,
-          annotation: '<ruby>横<rt>よこ</rt></ruby> $= 9$cm、<ruby>縦<rt>たて</rt></ruby> $= 6$cm',
+          annotation:
+            '<ruby>横<rt>よこ</rt></ruby> $= 9$cm、<ruby>縦<rt>たて</rt></ruby> $= 6$cm',
         },
       ],
     },
@@ -218,7 +243,8 @@ export const quadEqAppsChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '「ある<ruby>正<rt>せい</rt></ruby>の<ruby>整数<rt>せいすう</rt></ruby>の2<ruby>乗<rt>じょう</rt></ruby>から、その<ruby>数<rt>すう</rt></ruby>の3<ruby>倍<rt>ばい</rt></ruby>を<ruby>引<rt>ひ</rt></ruby>くと10になる」このとき、その<ruby>整数<rt>せいすう</rt></ruby>は？',
+      question:
+        '「ある<ruby>正<rt>せい</rt></ruby>の<ruby>整数<rt>せいすう</rt></ruby>の2<ruby>乗<rt>じょう</rt></ruby>から、その<ruby>数<rt>すう</rt></ruby>の3<ruby>倍<rt>ばい</rt></ruby>を<ruby>引<rt>ひ</rt></ruby>くと10になる」このとき、その<ruby>整数<rt>せいすう</rt></ruby>は？',
       options: [
         { letter: 'A', text: '$3$', correct: false },
         { letter: 'B', text: '$5$', correct: true },
@@ -234,7 +260,8 @@ export const quadEqAppsChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '「<ruby>正方形<rt>せいほうけい</rt></ruby>の1<ruby>辺<rt>ぺん</rt></ruby>を $x$ cmとする。<ruby>面積<rt>めんせき</rt></ruby>が100cm²のとき $x$ は？」',
+      question:
+        '「<ruby>正方形<rt>せいほうけい</rt></ruby>の1<ruby>辺<rt>ぺん</rt></ruby>を $x$ cmとする。<ruby>面積<rt>めんせき</rt></ruby>が100cm²のとき $x$ は？」',
       options: [
         { letter: 'A', text: '$x = \\pm 10$', correct: false },
         { letter: 'B', text: '$x = 50$', correct: false },
@@ -271,25 +298,31 @@ export const quadEqAppsChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '<ruby>厚紙<rt>あつがみ</rt></ruby>から<ruby>箱<rt>はこ</rt></ruby>を<ruby>作<rt>つく</rt></ruby>る<ruby>問題<rt>もんだい</rt></ruby>',
+      title:
+        '<ruby>厚紙<rt>あつがみ</rt></ruby>から<ruby>箱<rt>はこ</rt></ruby>を<ruby>作<rt>つく</rt></ruby>る<ruby>問題<rt>もんだい</rt></ruby>',
       steps: [
         {
-          formula: '<ruby>底面<rt>ていめん</rt></ruby>の1<ruby>辺<rt>ぺん</rt></ruby> $= (12 - 2x)$ cm',
-          annotation: '<ruby>両端<rt>りょうたん</rt></ruby>から $x$ ずつ<ruby>切<rt>き</rt></ruby>る',
+          formula:
+            '<ruby>底面<rt>ていめん</rt></ruby>の1<ruby>辺<rt>ぺん</rt></ruby> $= (12 - 2x)$ cm',
+          annotation:
+            '<ruby>両端<rt>りょうたん</rt></ruby>から $x$ ずつ<ruby>切<rt>き</rt></ruby>る',
         },
         {
           formula: '<ruby>高<rt>たか</rt></ruby>さ $= x$ cm',
-          annotation: '<ruby>切<rt>き</rt></ruby>り<ruby>取<rt>と</rt></ruby>った<ruby>部分<rt>ぶぶん</rt></ruby>を<ruby>折<rt>お</rt></ruby>り<ruby>上<rt>あ</rt></ruby>げる',
+          annotation:
+            '<ruby>切<rt>き</rt></ruby>り<ruby>取<rt>と</rt></ruby>った<ruby>部分<rt>ぶぶん</rt></ruby>を<ruby>折<rt>お</rt></ruby>り<ruby>上<rt>あ</rt></ruby>げる',
         },
         {
           formula: '<ruby>容積<rt>ようせき</rt></ruby> $= x(12 - 2x)^2$',
           animateInsert: true,
-          annotation: '<ruby>高<rt>たか</rt></ruby>さ $\\times$ <ruby>底面積<rt>ていめんせき</rt></ruby>',
+          annotation:
+            '<ruby>高<rt>たか</rt></ruby>さ $\\times$ <ruby>底面積<rt>ていめんせき</rt></ruby>',
         },
         {
           formula: '$x(12 - 2x)^2 = 128$ のとき',
           animateInsert: true,
-          annotation: '<ruby>容積<rt>ようせき</rt></ruby>が128cm³になる $x$ は？',
+          annotation:
+            '<ruby>容積<rt>ようせき</rt></ruby>が128cm³になる $x$ は？',
         },
         {
           formula: '$x = 2$（$2 \\times 8^2 = 128$）',
@@ -318,7 +351,8 @@ export const quadEqAppsChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '1<ruby>辺<rt>ぺん</rt></ruby>10cmの<ruby>正方形<rt>せいほうけい</rt></ruby>の<ruby>四隅<rt>よすみ</rt></ruby>から $x$ cmの<ruby>正方形<rt>せいほうけい</rt></ruby>を<ruby>切<rt>き</rt></ruby>り<ruby>取<rt>と</rt></ruby>って<ruby>箱<rt>はこ</rt></ruby>を<ruby>作<rt>つく</rt></ruby>る。$x$ の<ruby>範囲<rt>はんい</rt></ruby>は？',
+      question:
+        '1<ruby>辺<rt>ぺん</rt></ruby>10cmの<ruby>正方形<rt>せいほうけい</rt></ruby>の<ruby>四隅<rt>よすみ</rt></ruby>から $x$ cmの<ruby>正方形<rt>せいほうけい</rt></ruby>を<ruby>切<rt>き</rt></ruby>り<ruby>取<rt>と</rt></ruby>って<ruby>箱<rt>はこ</rt></ruby>を<ruby>作<rt>つく</rt></ruby>る。$x$ の<ruby>範囲<rt>はんい</rt></ruby>は？',
       options: [
         { letter: 'A', text: '$0 < x < 10$', correct: false },
         { letter: 'B', text: '$0 < x < 5$', correct: true },
@@ -355,16 +389,19 @@ export const quadEqAppsChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '<ruby>動<rt>うご</rt></ruby>く<ruby>点<rt>てん</rt></ruby>の<ruby>問題<rt>もんだい</rt></ruby>',
+      title:
+        '<ruby>動<rt>うご</rt></ruby>く<ruby>点<rt>てん</rt></ruby>の<ruby>問題<rt>もんだい</rt></ruby>',
       steps: [
         {
           formula: 'BP $= (8 - x)$ cm、BQ $= x$ cm',
-          annotation: '$x$ <ruby>秒後<rt>びょうご</rt></ruby>の<ruby>各<rt>かく</rt></ruby><ruby>点<rt>てん</rt></ruby>の<ruby>位置<rt>いち</rt></ruby>',
+          annotation:
+            '$x$ <ruby>秒後<rt>びょうご</rt></ruby>の<ruby>各<rt>かく</rt></ruby><ruby>点<rt>てん</rt></ruby>の<ruby>位置<rt>いち</rt></ruby>',
         },
         {
           formula: '△BPQ $= \\dfrac{1}{2}(8-x) \\cdot x = \\dfrac{x(8-x)}{2}$',
           animateInsert: true,
-          annotation: '<ruby>底辺<rt>ていへん</rt></ruby> $\\times$ <ruby>高<rt>たか</rt></ruby>さ $\\div 2$',
+          annotation:
+            '<ruby>底辺<rt>ていへん</rt></ruby> $\\times$ <ruby>高<rt>たか</rt></ruby>さ $\\div 2$',
         },
         {
           formula: '$\\dfrac{x(8-x)}{2} = 6$ を<ruby>解<rt>と</rt></ruby>く',
@@ -379,7 +416,8 @@ export const quadEqAppsChat: HistoryChat = {
         {
           formula: '$(x - 2)(x - 6) = 0$ → $x = 2, 6$',
           isResult: true,
-          annotation: '<ruby>両方<rt>りょうほう</rt></ruby>とも $0 < x < 8$ を<ruby>満<rt>み</rt></ruby>たす！',
+          annotation:
+            '<ruby>両方<rt>りょうほう</rt></ruby>とも $0 < x < 8$ を<ruby>満<rt>み</rt></ruby>たす！',
         },
       ],
     },
@@ -399,7 +437,8 @@ export const quadEqAppsChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '<ruby>幅<rt>はば</rt></ruby>20cmの<ruby>鉄板<rt>てっぱん</rt></ruby>の<ruby>両端<rt>りょうたん</rt></ruby>を $x$ cm<ruby>折<rt>お</rt></ruby>り<ruby>曲<rt>ま</rt></ruby>げて<ruby>断面積<rt>だんめんせき</rt></ruby>が48cm²の「とい」を<ruby>作<rt>つく</rt></ruby>る。$x$ の<ruby>値<rt>あたい</rt></ruby>は？',
+      question:
+        '幅20cmの鉄板の両端をそれぞれ $x$ cmずつ直角に立ち上げる。できた「とい」の内側の断面積が48cm²になる $x$ の値をすべて選んだものは？（板の厚さは無視する）',
       options: [
         { letter: 'A', text: '$4$ cmまたは$6$ cm', correct: true },
         { letter: 'B', text: '$3$ cmまたは$7$ cm', correct: false },
@@ -415,7 +454,8 @@ export const quadEqAppsChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '$x^2 - 10x + 21 = 0$ で $0 < x < 8$ の<ruby>範囲<rt>はんい</rt></ruby>で<ruby>解<rt>かい</rt></ruby>はいくつある？',
+      question:
+        '$x^2 - 10x + 21 = 0$ で $0 < x < 8$ の<ruby>範囲<rt>はんい</rt></ruby>で<ruby>解<rt>かい</rt></ruby>はいくつある？',
       options: [
         { letter: 'A', text: '0つ', correct: false },
         { letter: 'B', text: '1つ（$x = 3$）', correct: false },

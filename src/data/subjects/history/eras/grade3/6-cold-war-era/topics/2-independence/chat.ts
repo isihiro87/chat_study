@@ -140,7 +140,8 @@ export const japanIndependenceChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '日米安保条約の改定に反対する大規模な国民運動は？',
+      question:
+        '1960年、アメリカとの安全保障条約の改定に反対して起きた大規模な運動は？',
       options: [
         { letter: 'A', text: '自由民権運動', correct: false },
         { letter: 'B', text: '大正デモクラシー', correct: false },

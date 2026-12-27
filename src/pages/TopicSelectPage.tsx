@@ -1,6 +1,6 @@
-import { plainLabel } from '../utils/ruby';
-import { Link, useParams } from 'react-router-dom';
-import { ChevronRight, Check, Clock } from 'lucide-react';
+import { UnitBackground, UnitProgress, UnitList } from '../components/UnitList';
+import { useParams } from 'react-router-dom';
+
 import { Header } from '../components/common/Header';
 import { NotFoundPage } from './NotFoundPage';
 import { SEOHead } from '../components/common/SEOHead';
@@ -16,23 +16,20 @@ export function TopicSelectPage() {
   const era = eraId ? getEra(eraId) : undefined;
   const subject = subjectId ? getSubject(subjectId) : undefined;
   const topics = eraId ? getTopicsByEra(eraId) : [];
-  const { getCompletionStatus, getTopicProgress, getEraProgress } =
-    useStudyProgress();
+  const progress = useStudyProgress();
+  const { getEraProgress } = progress;
 
   if (!era || !subjectId || era.subjectId !== subjectId)
     return <NotFoundPage />;
 
   const eraProgress = eraId ? getEraProgress(eraId) : null;
-  const allCompleted =
-    eraProgress &&
-    eraProgress.completed === eraProgress.total &&
-    eraProgress.total > 0;
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="isolate min-h-screen bg-[#f5f8f8]">
+      <UnitBackground />
       <SEOHead
         title={`${era.name}の単元一覧 - ${subject?.name ?? '学習'}`}
-        description={`${era.name}（${era.period}）の単元一覧。学習したいテーマを選んで、解説・暗記カード・クイズで復習できます。`}
+        description={`${era.name}（${era.period}）の単元一覧。学習したいテーマを選んで、解説とクイズで復習できます。`}
         path={`/subjects/${subjectId}/eras/${eraId}`}
         breadcrumbs={[
           { name: 'ホーム', path: '/' },
@@ -40,86 +37,22 @@ export function TopicSelectPage() {
           { name: era.name, path: `/subjects/${subjectId}/eras/${eraId}` },
         ]}
       />
-      <Header title={era.name} subtitle={era.subtitle} showBack />
-
-      <main className="mx-auto max-w-md px-4 py-4">
-        {/* 時代の概要 */}
-        <div className="mb-4 rounded-xl bg-secondary/10 p-4">
-          <div className="flex items-center gap-2">
-            <span className="text-2xl">{era.icon}</span>
-            <div>
-              <p className="text-sm font-medium text-secondary">{era.period}</p>
-              <p className="text-xs text-gray-600">{era.subtitle}</p>
-            </div>
-          </div>
-        </div>
-
-        {/* 全完了お祝いバナー */}
-        {allCompleted && (
-          <div className="mb-4 flex items-center gap-2 rounded-xl bg-emerald-50 border border-emerald-200 p-3">
-            <span className="text-xl">🎉</span>
-            <p className="text-sm font-bold text-emerald-700">
-              このセクションのトピックをすべて学習したよ！
-            </p>
-          </div>
-        )}
-
-        <h2 className="mb-3 text-sm font-semibold text-gray-600">
-          学びたいトピックをえらぼう
+      <Header title={era.name} showBack />
+      <main className="mx-auto max-w-2xl px-4 py-5 md:px-6">
+        <UnitProgress
+          subject={subjectId}
+          title={
+            '中' + era.grade + ' ' + (subject?.name ?? '') + ' ' + era.period
+          }
+          detail={era.subtitle}
+          total={topics.length}
+          completed={eraProgress?.completed ?? 0}
+        />
+        <h2 className="mb-4 border-l-4 border-teal-600 pl-2 text-lg font-bold text-slate-800">
+          学びたい単元をえらぼう
         </h2>
-
-        <div className="space-y-3">
-          {topics.map((topic) => {
-            const status = getCompletionStatus(topic.id);
-            const tp = getTopicProgress(topic.id);
-            const hasQuizScore =
-              tp.quizBestScore !== null && tp.quizTotalQuestions !== null;
-
-            return (
-              <Link
-                key={topic.id}
-                to={`/subjects/${subjectId}/eras/${eraId}/topics/${topic.id}/`}
-                className="flex items-center gap-3 rounded-xl bg-white p-4 shadow-sm transition-transform active:scale-98"
-              >
-                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-2xl">
-                  {topic.icon}
-                </div>
-                <div className="flex-1">
-                  <h3 className="font-semibold text-gray-800">
-                    {plainLabel(topic.name)}
-                  </h3>
-                  <div className="flex items-center gap-2">
-                    <p className="text-sm text-gray-500">
-                      {plainLabel(topic.subtitle)}
-                    </p>
-                  </div>
-                  {hasQuizScore && (
-                    <p className="mt-0.5 text-xs text-amber-500 font-medium">
-                      Q: {tp.quizBestScore}/{tp.quizTotalQuestions}
-                    </p>
-                  )}
-                </div>
-                {status === 'completed' ? (
-                  <div className="flex h-7 w-7 items-center justify-center rounded-full bg-emerald-500">
-                    <Check className="h-4 w-4 text-white" />
-                  </div>
-                ) : status === 'in-progress' ? (
-                  <div className="flex h-7 w-7 items-center justify-center rounded-full bg-amber-500">
-                    <Clock className="h-4 w-4 text-white" />
-                  </div>
-                ) : (
-                  <ChevronRight className="h-5 w-5 text-gray-400" />
-                )}
-              </Link>
-            );
-          })}
-        </div>
-
-        {topics.length === 0 && (
-          <div className="py-12 text-center">
-            <p className="text-gray-500">トピックがありません</p>
-          </div>
-        )}
+        <UnitList subject={subjectId} topics={topics} progress={progress} />
+        {!topics.length && <p>この単元は準備中です。</p>}
       </main>
     </div>
   );

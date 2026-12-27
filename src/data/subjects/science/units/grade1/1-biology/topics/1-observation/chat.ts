@@ -101,7 +101,7 @@ export const observationChat: HistoryChat = {
         { letter: 'D', text: '太い線でしっかりぬりつぶす', correct: false },
       ],
       explanation:
-        '<strong>正解はA</strong>です。理科のスケッチは<ruby>細<rp>(</rp><rt>ほそ</rt><rp>)</rp></ruby>い1本の線で<ruby>輪郭<rp>(</rp><rt>りんかく</rt><rp>)</rp></ruby>を<ruby>描<rp>(</rp><rt>か</rt><rp>)</rp></ruby>き、<ruby>影<rp>(</rp><rt>かげ</rt><rp>)</rp></ruby>やぬりつぶしはしません。',
+        '観察した形や各部分の位置がわかるように、よく削った鉛筆で細い線を引きます。影をつけたり、同じ線を何度も重ねたりしません。',
     },
     {
       type: 'date',
@@ -161,11 +161,20 @@ export const observationChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: 'ルーペで観察するとき、正しい方法はどれ？',
+      question:
+        '手で動かせる葉をルーペで観察するとき、正しいピントの合わせ方は？',
       options: [
-        { letter: 'A', text: 'ルーペを観察物に近づける', correct: false },
-        { letter: 'B', text: 'ルーペを遠くに持つ', correct: false },
-        { letter: 'C', text: 'ルーペと観察物の両方を動かす', correct: false },
+        {
+          letter: 'A',
+          text: 'ルーペを葉につけて目だけを動かす',
+          correct: false,
+        },
+        { letter: 'B', text: 'ルーペを目から離して固定する', correct: false },
+        {
+          letter: 'C',
+          text: 'ルーペと葉を同じ方向に同じだけ動かす',
+          correct: false,
+        },
         {
           letter: 'D',
           text: 'ルーペを目に近づけ、観察物を動かす',

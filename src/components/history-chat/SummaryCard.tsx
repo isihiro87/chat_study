@@ -1,6 +1,12 @@
 // Security: dangerouslySetInnerHTML is used with static TypeScript data only (no user input or API data).
 import { motion } from 'framer-motion';
-import { RotateCcw, Trophy, Layers, HelpCircle, MessageCircle } from 'lucide-react';
+import {
+  RotateCcw,
+  Trophy,
+  Keyboard,
+  HelpCircle,
+  MessageCircle,
+} from 'lucide-react';
 import { buildChatGPTUrl } from '../../utils/chatgptPrompt';
 import { renderMathInHtml } from '../../utils/math-formula';
 
@@ -9,7 +15,7 @@ interface SummaryCardProps {
   score: number;
   totalQuizzes: number;
   onReplay: () => void;
-  onNavigateToFlashcard?: () => void;
+  typingHref?: string;
   onNavigateToQuiz?: () => void;
   chatTitle: string;
   chatSubtitle: string;
@@ -56,8 +62,19 @@ function getRankInfo(percentage: number): RankInfo {
   };
 }
 
-export function SummaryCard({ points, score, totalQuizzes, onReplay, onNavigateToFlashcard, onNavigateToQuiz, chatTitle, chatSubtitle, subjectId }: SummaryCardProps) {
-  const percentage = totalQuizzes > 0 ? Math.round((score / totalQuizzes) * 100) : 0;
+export function SummaryCard({
+  points,
+  score,
+  totalQuizzes,
+  onReplay,
+  typingHref,
+  onNavigateToQuiz,
+  chatTitle,
+  chatSubtitle,
+  subjectId,
+}: SummaryCardProps) {
+  const percentage =
+    totalQuizzes > 0 ? Math.round((score / totalQuizzes) * 100) : 0;
   const rank = totalQuizzes > 0 ? getRankInfo(percentage) : null;
 
   const handleOpenChatGPT = () => {
@@ -77,7 +94,9 @@ export function SummaryCard({ points, score, totalQuizzes, onReplay, onNavigateT
       transition={{ duration: 0.45 }}
       className="mx-3 my-4"
     >
-      <div className={`rounded-xl ${rank?.bgColor || 'bg-amber-50'} p-5 shadow-sm`}>
+      <div
+        className={`rounded-xl ${rank?.bgColor || 'bg-amber-50'} p-5 shadow-sm`}
+      >
         {/* ヘッダー */}
         <div className="mb-4 flex items-center gap-3">
           <div className="flex h-12 w-12 items-center justify-center rounded-full bg-amber-100">
@@ -107,17 +126,17 @@ export function SummaryCard({ points, score, totalQuizzes, onReplay, onNavigateT
               <span className="text-3xl">{rank.emoji}</span>
               <p
                 className="mt-1 text-base font-bold"
-                style={{ color: rank.color, fontFamily: "'Zen Maru Gothic', sans-serif" }}
+                style={{
+                  color: rank.color,
+                  fontFamily: "'Zen Maru Gothic', sans-serif",
+                }}
               >
                 {rank.title}
               </p>
             </motion.div>
 
             <p className="mb-1 text-sm text-gray-500">クイズ正解率</p>
-            <p
-              className="text-3xl font-bold"
-              style={{ color: rank.color }}
-            >
+            <p className="text-3xl font-bold" style={{ color: rank.color }}>
               {percentage}%
             </p>
             <p className="mt-1 text-sm text-gray-600">
@@ -149,7 +168,7 @@ export function SummaryCard({ points, score, totalQuizzes, onReplay, onNavigateT
         </div>
 
         {/* 次のステップへのガイド */}
-        {(onNavigateToFlashcard || onNavigateToQuiz) && (
+        {(typingHref || onNavigateToQuiz) && (
           <div className="mb-4 rounded-lg bg-amber-50 p-4">
             <p
               className="mb-3 text-sm font-bold text-amber-800"
@@ -158,18 +177,20 @@ export function SummaryCard({ points, score, totalQuizzes, onReplay, onNavigateT
               💡 暗記を定着させよう！
             </p>
             <p className="mb-3 text-sm text-amber-700">
-              カードで復習したり、クイズで理解度をチェックしてみよう！
+              クイズで理解度をチェックしてみよう！
             </p>
             <div className="flex gap-2">
-              {onNavigateToFlashcard && (
-                <button
-                  onClick={onNavigateToFlashcard}
+              {typingHref && (
+                <a
+                  href={typingHref}
+                  target="_blank"
+                  rel="noopener"
                   className="flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-amber-500 px-4 py-2.5 text-sm font-medium text-white shadow-sm transition-transform active:scale-95"
                   style={{ fontFamily: "'Zen Maru Gothic', sans-serif" }}
                 >
-                  <Layers className="h-4 w-4 flex-shrink-0" />
-                  カードで復習
-                </button>
+                  <Keyboard className="h-4 w-4 flex-shrink-0" />
+                  タイピング
+                </a>
               )}
               {onNavigateToQuiz && (
                 <button

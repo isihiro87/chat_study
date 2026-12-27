@@ -70,11 +70,13 @@ export const slopeInterceptChat: HistoryChat = {
       steps: [
         {
           formula: '$a > 0$ → <ruby>右上<rt>みぎうえ</rt></ruby>がり ↗',
-          annotation: '$x$ が<ruby>増<rt>ふ</rt></ruby>えると $y$ も<ruby>増<rt>ふ</rt></ruby>える',
+          annotation:
+            '$x$ が<ruby>増<rt>ふ</rt></ruby>えると $y$ も<ruby>増<rt>ふ</rt></ruby>える',
         },
         {
           formula: '$a < 0$ → <ruby>右下<rt>みぎした</rt></ruby>がり ↘',
-          annotation: '$x$ が<ruby>増<rt>ふ</rt></ruby>えると $y$ は<ruby>減<rt>へ</rt></ruby>る',
+          annotation:
+            '$x$ が<ruby>増<rt>ふ</rt></ruby>えると $y$ は<ruby>減<rt>へ</rt></ruby>る',
         },
       ],
     },
@@ -82,7 +84,8 @@ export const slopeInterceptChat: HistoryChat = {
       type: 'image',
       src: '/images/math/grade2/linear-function-graph.svg',
       alt: '一次関数のグラフ（傾きと切片）',
-      caption: '<ruby>傾<rt>かたむ</rt></ruby>きと<ruby>切片<rt>せっぺん</rt></ruby>でグラフの<ruby>形<rt>かたち</rt></ruby>が<ruby>決<rt>き</rt></ruby>まる',
+      caption:
+        '<ruby>傾<rt>かたむ</rt></ruby>きと<ruby>切片<rt>せっぺん</rt></ruby>でグラフの<ruby>形<rt>かたち</rt></ruby>が<ruby>決<rt>き</rt></ruby>まる',
     },
     {
       type: 'summary-point',
@@ -90,15 +93,32 @@ export const slopeInterceptChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '$y = -3x + 2$ のグラフはどんな<ruby>直線<rt>ちょくせん</rt></ruby>？',
+      question:
+        '$y=-3x+2$ の直線の向きと傾きの急さは？ 急さは $y=-x$ と比べよう。',
       options: [
-        { letter: 'A', text: '<ruby>右上<rt>みぎうえ</rt></ruby>がりで<ruby>ゆるやか</rt></ruby>', correct: false },
-        { letter: 'B', text: '<ruby>右上<rt>みぎうえ</rt></ruby>がりで<ruby>急<rt>きゅう</rt></ruby>', correct: false },
-        { letter: 'C', text: '<ruby>右下<rt>みぎした</rt></ruby>がりで<ruby>急<rt>きゅう</rt></ruby>', correct: true },
-        { letter: 'D', text: '<ruby>右下<rt>みぎした</rt></ruby>がりで<ruby>ゆるやか</rt></ruby>', correct: false },
+        {
+          letter: 'A',
+          text: '<ruby>右上<rt>みぎうえ</rt></ruby>がりで<ruby>ゆるやか</rt></ruby>',
+          correct: false,
+        },
+        {
+          letter: 'B',
+          text: '<ruby>右上<rt>みぎうえ</rt></ruby>がりで<ruby>急<rt>きゅう</rt></ruby>',
+          correct: false,
+        },
+        {
+          letter: 'C',
+          text: '<ruby>右下<rt>みぎした</rt></ruby>がりで<ruby>急<rt>きゅう</rt></ruby>',
+          correct: true,
+        },
+        {
+          letter: 'D',
+          text: '<ruby>右下<rt>みぎした</rt></ruby>がりで<ruby>ゆるやか</rt></ruby>',
+          correct: false,
+        },
       ],
       explanation:
-        '<ruby>傾<rt>かたむ</rt></ruby>き $a = -3$ は<ruby>負<rt>ふ</rt></ruby>なので $\\textcolor{#D97706}{<ruby>右下<rt>みぎした</rt></ruby>がり}$。\n<ruby>絶対値<rt>ぜったいち</rt></ruby>が $3$ と<ruby>大<rt>おお</rt></ruby>きいので<ruby>急<rt>きゅう</rt></ruby>な<ruby>直線<rt>ちょくせん</rt></ruby>だよ。',
+        '$x$ が $1$ 増えると $y$ は $3$ 減るよ。$y=-x$ は $1$ しか減らないので、それより急な右下がりだね。',
     },
     {
       type: 'date',
@@ -130,18 +150,24 @@ export const slopeInterceptChat: HistoryChat = {
       title: 'y = 2x + 3 のグラフをかく',
       steps: [
         {
-          formula: '$\\textcircled{1}$ <ruby>切片<rt>せっぺん</rt></ruby> $b = 3$ → <ruby>点<rt>てん</rt></ruby>$(0, 3)$ をとる',
-          annotation: '$y$ <ruby>軸<rt>じく</rt></ruby>の 3 のところに<ruby>印<rt>しるし</rt></ruby>！',
+          formula:
+            '$\\textcircled{1}$ <ruby>切片<rt>せっぺん</rt></ruby> $b = 3$ → <ruby>点<rt>てん</rt></ruby>$(0, 3)$ をとる',
+          annotation:
+            '$y$ <ruby>軸<rt>じく</rt></ruby>の 3 のところに<ruby>印<rt>しるし</rt></ruby>！',
         },
         {
-          formula: '$\\textcircled{2}$ <ruby>傾<rt>かたむ</rt></ruby>き $a = 2$ → <ruby>右<rt>みぎ</rt></ruby>に1、<ruby>上<rt>うえ</rt></ruby>に2 → <ruby>点<rt>てん</rt></ruby>$(1, 5)$',
+          formula:
+            '$\\textcircled{2}$ <ruby>傾<rt>かたむ</rt></ruby>き $a = 2$ → <ruby>右<rt>みぎ</rt></ruby>に1、<ruby>上<rt>うえ</rt></ruby>に2 → <ruby>点<rt>てん</rt></ruby>$(1, 5)$',
           animateInsert: true,
-          annotation: '$(0, 3)$ から<ruby>右<rt>みぎ</rt></ruby>に1、<ruby>上<rt>うえ</rt></ruby>に2<ruby>進<rt>すす</rt></ruby>む！',
+          annotation:
+            '$(0, 3)$ から<ruby>右<rt>みぎ</rt></ruby>に1、<ruby>上<rt>うえ</rt></ruby>に2<ruby>進<rt>すす</rt></ruby>む！',
         },
         {
-          formula: '$\\textcircled{3}$ 2<ruby>点<rt>てん</rt></ruby>を<ruby>結<rt>むす</rt></ruby>んで<ruby>直線<rt>ちょくせん</rt></ruby>を<ruby>引<rt>ひ</rt></ruby>く → <ruby>完成<rt>かんせい</rt></ruby>！',
+          formula:
+            '$\\textcircled{3}$ 2<ruby>点<rt>てん</rt></ruby>を<ruby>結<rt>むす</rt></ruby>んで<ruby>直線<rt>ちょくせん</rt></ruby>を<ruby>引<rt>ひ</rt></ruby>く → <ruby>完成<rt>かんせい</rt></ruby>！',
           isResult: true,
-          annotation: '<ruby>両方向<rt>りょうほうこう</rt></ruby>に<ruby>延<rt>の</rt></ruby>ばして<ruby>直線<rt>ちょくせん</rt></ruby>にしよう',
+          annotation:
+            '<ruby>両方向<rt>りょうほうこう</rt></ruby>に<ruby>延<rt>の</rt></ruby>ばして<ruby>直線<rt>ちょくせん</rt></ruby>にしよう',
         },
       ],
     },
@@ -165,7 +191,8 @@ export const slopeInterceptChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '$y = -x + 4$ のグラフで、$y$ <ruby>軸<rt>じく</rt></ruby>との<ruby>交点<rt>こうてん</rt></ruby>は？',
+      question:
+        '$y = -x + 4$ のグラフで、$y$ <ruby>軸<rt>じく</rt></ruby>との<ruby>交点<rt>こうてん</rt></ruby>は？',
       options: [
         { letter: 'A', text: '$(0, -1)$', correct: false },
         { letter: 'B', text: '$(0, 4)$', correct: true },

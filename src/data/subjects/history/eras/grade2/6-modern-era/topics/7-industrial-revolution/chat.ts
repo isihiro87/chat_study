@@ -122,11 +122,12 @@ export const industrialRevolutionChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '産業革命後、労働者が権利を守るために作った団体は？',
+      question:
+        '産業革命後、工場で働く人々が賃金や勤務時間について経営者と交渉するために作った団体は？',
       options: [
-        { letter: 'A', text: '議会', correct: false },
-        { letter: 'B', text: '政党', correct: false },
-        { letter: 'C', text: '軍隊', correct: false },
+        { letter: 'A', text: '同業者組合', correct: false },
+        { letter: 'B', text: '消費組合', correct: false },
+        { letter: 'C', text: '株式会社', correct: false },
         { letter: 'D', text: '労働組合', correct: true },
       ],
       explanation:

@@ -119,7 +119,8 @@ export const meijiRestorationChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '1871年、藩を廃止して県を設置した改革は？',
+      question:
+        '1871年、知藩事を辞めさせ、中央政府から府知事や県令を派遣した改革は？',
       options: [
         { letter: 'A', text: '徴兵令', correct: false },
         { letter: 'B', text: '版籍奉還', correct: false },

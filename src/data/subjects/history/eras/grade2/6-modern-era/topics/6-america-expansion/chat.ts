@@ -89,7 +89,8 @@ export const americaExpansionChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '北部と南部の対立で、南部の大農場で栽培された主要作物は？',
+      question:
+        '南北戦争前のアメリカ南部で、イギリスの綿織物工業向けに大農場で栽培された作物は？',
       options: [
         { letter: 'A', text: '綿花', correct: true },
         { letter: 'B', text: '茶', correct: false },

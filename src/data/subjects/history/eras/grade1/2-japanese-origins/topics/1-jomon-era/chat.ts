@@ -142,7 +142,8 @@ export const jomonEraChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '表面に縄目のような文様がある土器は？',
+      question:
+        '日本で、狩りや採集を中心に暮らした人々が、弥生土器よりも前に煮炊きに使った土器は？',
       options: [
         { letter: 'A', text: '弥生土器', correct: false },
         { letter: 'B', text: '須恵器', correct: false },

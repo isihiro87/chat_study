@@ -1,3 +1,4 @@
+import regionMaps from './regionMaps.json';
 import workbookImages from './workbookImages.json';
 import { plainLabel } from './ruby';
 import type { HistoryChat, ImageContent } from '../data/history-chat/types';
@@ -8,6 +9,16 @@ export const figureTiming: Record<string, Record<number, number>> = {
   'eng-present-progressive': { 6: 7 },
   'sci1-plant-groups': { 6: 7 },
   'sci1-solution-properties': { 33: 27 },
+  'sci1-earthquake': { 16: 13 },
+  'sci2-plant-photo': { 5: 2 },
+  'sci1-state-change': { 21: 19 },
+  'sci2-electric-energy': { 19: 14 },
+  'geo2-tohoku': { 43: 37 },
+  'geo2-kt-industry': { 13: 10 },
+  'sci2-fronts': { 15: 11 },
+  'sci3-solar-system-planets': { 36: 33 },
+  'geo1-africa-economy': { 11: 9 },
+  'geo1-climate-zones': { 40: 34 },
   'geo1-europe-nature': { 8: 5 },
   'human-origins': { 5: 4, 11: 10 },
   'ancient-civilizations': { 3: 2, 16: 15 },
@@ -267,14 +278,20 @@ export function chatFigures({ id, content }: HistoryChat) {
     string,
     Record<
       string,
-      { name: string; alt: string; caption: string; anchor: string }
+      {
+        name: string;
+        alt: string;
+        caption: string;
+        anchor: string;
+        replaces?: string;
+      }
     >
   > = workbookImages;
   for (const [key, entry] of Object.entries(extras[id] ?? {})) {
     const index = Number(key);
     const msg = content[index];
     if (
-      !figures.has(index) &&
+      figures.get(index)?.src === entry.replaces &&
       msg?.type === 'message' &&
       plainLabel(msg.text)
         .replace(/<[^>]+>/g, '')
@@ -293,6 +310,17 @@ export function chatFigures({ id, content }: HistoryChat) {
         attached.add(index);
     });
   }
+  // A location map precedes the first lesson only. Keep the original audio indexes.
+  const opening = (regionMaps as Record<string, Omit<ImageContent, 'type'>>)[
+    id
+  ];
+  if (opening) figures.set(0, { ...opening, type: 'image' });
+  if (
+    content[1]?.type === 'image' &&
+    (opening ||
+      ['geo2-cs-industry', 'geo2-kn-urban', 'geo2-cb-highland'].includes(id))
+  )
+    attached.add(1);
   return { figures, attached };
 }
 

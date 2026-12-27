@@ -70,12 +70,15 @@ export const quadFuncParabolaChat: HistoryChat = {
       steps: [
         {
           formula: '$y = ax^2$（$a \\neq 0$）',
-          annotation: '$y$ は $x$ の2<ruby>乗<rt>じょう</rt></ruby>に<ruby>比例<rt>ひれい</rt></ruby>する',
+          annotation:
+            '$y$ は $x$ の2<ruby>乗<rt>じょう</rt></ruby>に<ruby>比例<rt>ひれい</rt></ruby>する',
         },
         {
-          formula: '$x$ が $n$ <ruby>倍<rt>ばい</rt></ruby> → $y$ は $n^2$ <ruby>倍<rt>ばい</rt></ruby>',
+          formula:
+            '$x$ が $n$ <ruby>倍<rt>ばい</rt></ruby> → $y$ は $n^2$ <ruby>倍<rt>ばい</rt></ruby>',
           animateInsert: true,
-          annotation: '<ruby>例<rt>れい</rt></ruby>：$x$ が2<ruby>倍<rt>ばい</rt></ruby> → $y$ は4<ruby>倍<rt>ばい</rt></ruby>、$x$ が3<ruby>倍<rt>ばい</rt></ruby> → $y$ は9<ruby>倍<rt>ばい</rt></ruby>',
+          annotation:
+            '<ruby>例<rt>れい</rt></ruby>：$x$ が2<ruby>倍<rt>ばい</rt></ruby> → $y$ は4<ruby>倍<rt>ばい</rt></ruby>、$x$ が3<ruby>倍<rt>ばい</rt></ruby> → $y$ は9<ruby>倍<rt>ばい</rt></ruby>',
         },
       ],
     },
@@ -115,7 +118,8 @@ export const quadFuncParabolaChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: 'y = x² の<ruby>値<rt>あたい</rt></ruby>の<ruby>表<rt>ひょう</rt></ruby>',
+      title:
+        'y = x² の<ruby>値<rt>あたい</rt></ruby>の<ruby>表<rt>ひょう</rt></ruby>',
       steps: [
         {
           formula: '$x = -3$ → $y = 9$',
@@ -126,11 +130,13 @@ export const quadFuncParabolaChat: HistoryChat = {
         },
         {
           formula: '$x = 0$ → $y = 0$',
-          annotation: '<ruby>頂点<rt>ちょうてん</rt></ruby>（<ruby>原点<rt>げんてん</rt></ruby>）',
+          annotation:
+            '<ruby>頂点<rt>ちょうてん</rt></ruby>（<ruby>原点<rt>げんてん</rt></ruby>）',
         },
         {
           formula: '$x = 1$ → $y = 1$、$x = 2$ → $y = 4$、$x = 3$ → $y = 9$',
-          annotation: '<ruby>左右対称<rt>さゆうたいしょう</rt></ruby>になっている！',
+          annotation:
+            '<ruby>左右対称<rt>さゆうたいしょう</rt></ruby>になっている！',
         },
       ],
     },
@@ -138,7 +144,8 @@ export const quadFuncParabolaChat: HistoryChat = {
       type: 'image',
       src: '/images/math/grade3/parabola-comparison.svg',
       alt: 'y=ax²のグラフ比較',
-      caption: 'aの<ruby>値<rt>あたい</rt></ruby>でグラフの<ruby>形<rt>かたち</rt></ruby>が<ruby>変<rt>か</rt></ruby>わる',
+      caption:
+        'aの<ruby>値<rt>あたい</rt></ruby>でグラフの<ruby>形<rt>かたち</rt></ruby>が<ruby>変<rt>か</rt></ruby>わる',
     },
     {
       type: 'message',
@@ -170,15 +177,32 @@ export const quadFuncParabolaChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '$y = -3x^2$ のグラフはどれ？',
+      question:
+        '$y=-3x^2$ の放物線の開く向きと幅は？ 幅は $y=x^2$ と比べよう。',
       options: [
-        { letter: 'A', text: '<ruby>上<rt>うえ</rt></ruby>に<ruby>開<rt>ひら</rt></ruby>く<ruby>細<rt>ほそ</rt></ruby>い<ruby>放物線<rt>ほうぶつせん</rt></ruby>', correct: false },
-        { letter: 'B', text: '<ruby>下<rt>した</rt></ruby>に<ruby>開<rt>ひら</rt></ruby>く<ruby>細<rt>ほそ</rt></ruby>い<ruby>放物線<rt>ほうぶつせん</rt></ruby>', correct: true },
-        { letter: 'C', text: '<ruby>上<rt>うえ</rt></ruby>に<ruby>開<rt>ひら</rt></ruby>く<ruby>広<rt>ひろ</rt></ruby>い<ruby>放物線<rt>ほうぶつせん</rt></ruby>', correct: false },
-        { letter: 'D', text: '<ruby>下<rt>した</rt></ruby>に<ruby>開<rt>ひら</rt></ruby>く<ruby>広<rt>ひろ</rt></ruby>い<ruby>放物線<rt>ほうぶつせん</rt></ruby>', correct: false },
+        {
+          letter: 'A',
+          text: '<ruby>上<rt>うえ</rt></ruby>に<ruby>開<rt>ひら</rt></ruby>く<ruby>細<rt>ほそ</rt></ruby>い<ruby>放物線<rt>ほうぶつせん</rt></ruby>',
+          correct: false,
+        },
+        {
+          letter: 'B',
+          text: '<ruby>下<rt>した</rt></ruby>に<ruby>開<rt>ひら</rt></ruby>く<ruby>細<rt>ほそ</rt></ruby>い<ruby>放物線<rt>ほうぶつせん</rt></ruby>',
+          correct: true,
+        },
+        {
+          letter: 'C',
+          text: '<ruby>上<rt>うえ</rt></ruby>に<ruby>開<rt>ひら</rt></ruby>く<ruby>広<rt>ひろ</rt></ruby>い<ruby>放物線<rt>ほうぶつせん</rt></ruby>',
+          correct: false,
+        },
+        {
+          letter: 'D',
+          text: '<ruby>下<rt>した</rt></ruby>に<ruby>開<rt>ひら</rt></ruby>く<ruby>広<rt>ひろ</rt></ruby>い<ruby>放物線<rt>ほうぶつせん</rt></ruby>',
+          correct: false,
+        },
       ],
       explanation:
-        '$a = -3$ なので $a < 0$ → <ruby>下<rt>した</rt></ruby><ruby>開<rt>びら</rt></ruby>き。\n$|a| = 3$ は<ruby>大<rt>おお</rt></ruby>きいので<ruby>細<rt>ほそ</rt></ruby>い<ruby>放物線<rt>ほうぶつせん</rt></ruby>になるよ。',
+        '係数が負なので下に開くよ。$x=1$ で原点から縦に $3$ 進むので、同じ高さの差なら $y=x^2$ より横幅が狭いね。',
     },
     {
       type: 'summary-point',
@@ -186,15 +210,32 @@ export const quadFuncParabolaChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '$y = \\frac{1}{2}x^2$ のグラフはどれ？',
+      question:
+        '$y=\\frac{1}{2}x^2$ の放物線の開く向きと幅は？ 幅は $y=x^2$ と比べよう。',
       options: [
-        { letter: 'A', text: '<ruby>下<rt>した</rt></ruby>に<ruby>開<rt>ひら</rt></ruby>く<ruby>広<rt>ひろ</rt></ruby>い<ruby>放物線<rt>ほうぶつせん</rt></ruby>', correct: false },
-        { letter: 'B', text: '<ruby>上<rt>うえ</rt></ruby>に<ruby>開<rt>ひら</rt></ruby>く<ruby>細<rt>ほそ</rt></ruby>い<ruby>放物線<rt>ほうぶつせん</rt></ruby>', correct: false },
-        { letter: 'C', text: '<ruby>上<rt>うえ</rt></ruby>に<ruby>開<rt>ひら</rt></ruby>く<ruby>広<rt>ひろ</rt></ruby>い<ruby>放物線<rt>ほうぶつせん</rt></ruby>', correct: true },
-        { letter: 'D', text: '<ruby>下<rt>した</rt></ruby>に<ruby>開<rt>ひら</rt></ruby>く<ruby>細<rt>ほそ</rt></ruby>い<ruby>放物線<rt>ほうぶつせん</rt></ruby>', correct: false },
+        {
+          letter: 'A',
+          text: '<ruby>下<rt>した</rt></ruby>に<ruby>開<rt>ひら</rt></ruby>く<ruby>広<rt>ひろ</rt></ruby>い<ruby>放物線<rt>ほうぶつせん</rt></ruby>',
+          correct: false,
+        },
+        {
+          letter: 'B',
+          text: '<ruby>上<rt>うえ</rt></ruby>に<ruby>開<rt>ひら</rt></ruby>く<ruby>細<rt>ほそ</rt></ruby>い<ruby>放物線<rt>ほうぶつせん</rt></ruby>',
+          correct: false,
+        },
+        {
+          letter: 'C',
+          text: '<ruby>上<rt>うえ</rt></ruby>に<ruby>開<rt>ひら</rt></ruby>く<ruby>広<rt>ひろ</rt></ruby>い<ruby>放物線<rt>ほうぶつせん</rt></ruby>',
+          correct: true,
+        },
+        {
+          letter: 'D',
+          text: '<ruby>下<rt>した</rt></ruby>に<ruby>開<rt>ひら</rt></ruby>く<ruby>細<rt>ほそ</rt></ruby>い<ruby>放物線<rt>ほうぶつせん</rt></ruby>',
+          correct: false,
+        },
       ],
       explanation:
-        '$a = \\frac{1}{2} > 0$ → <ruby>上<rt>うえ</rt></ruby><ruby>開<rt>びら</rt></ruby>き。$|a| = \\frac{1}{2} < 1$ → <ruby>広<rt>ひろ</rt></ruby>い<ruby>放物線<rt>ほうぶつせん</rt></ruby>',
+        '係数が正なので上に開くよ。$x$ が同じなら高さは $y=x^2$ の半分。同じ高さで比べると幅が広くなるね。',
     },
     {
       type: 'date',
@@ -227,10 +268,12 @@ export const quadFuncParabolaChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '<ruby>比例定数<rt>ひれいていすう</rt></ruby> a の<ruby>求<rt>もと</rt></ruby>め<ruby>方<rt>かた</rt></ruby>',
+      title:
+        '<ruby>比例定数<rt>ひれいていすう</rt></ruby> a の<ruby>求<rt>もと</rt></ruby>め<ruby>方<rt>かた</rt></ruby>',
       steps: [
         {
-          formula: '$y = ax^2$ に $x = 3, y = 18$ を<ruby>代入<rt>だいにゅう</rt></ruby>',
+          formula:
+            '$y = ax^2$ に $x = 3, y = 18$ を<ruby>代入<rt>だいにゅう</rt></ruby>',
           annotation: '$18 = a \\times 3^2$',
         },
         {
@@ -275,7 +318,8 @@ export const quadFuncParabolaChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '$y$ は $x$ の2<ruby>乗<rt>じょう</rt></ruby>に<ruby>比例<rt>ひれい</rt></ruby>し、$x = 5$ のとき $y = 50$。$y$ を $x$ の<ruby>式<rt>しき</rt></ruby>で<ruby>表<rt>あらわ</rt></ruby>すと？',
+      question:
+        '$y$ は $x$ の2<ruby>乗<rt>じょう</rt></ruby>に<ruby>比例<rt>ひれい</rt></ruby>し、$x = 5$ のとき $y = 50$。$y$ を $x$ の<ruby>式<rt>しき</rt></ruby>で<ruby>表<rt>あらわ</rt></ruby>すと？',
       options: [
         { letter: 'A', text: '$y = 2x^2$', correct: true },
         { letter: 'B', text: '$y = 10x^2$', correct: false },
@@ -291,7 +335,7 @@ export const quadFuncParabolaChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '$y$ は $x$ の2<ruby>乗<rt>じょう</rt></ruby>に<ruby>比例<rt>ひれい</rt></ruby>し、$x = -3$ のとき $y = 27$。$a$ の<ruby>値<rt>あたい</rt></ruby>は？',
+      question: '$y=ax^2$ で、$x=-3$ のとき $y=27$。比例定数 $a$ は？',
       options: [
         { letter: 'A', text: '$a = 9$', correct: false },
         { letter: 'B', text: '$a = -3$', correct: false },
@@ -325,21 +369,25 @@ export const quadFuncParabolaChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: 'グラフから<ruby>式<rt>しき</rt></ruby>を<ruby>求<rt>もと</rt></ruby>める',
+      title:
+        'グラフから<ruby>式<rt>しき</rt></ruby>を<ruby>求<rt>もと</rt></ruby>める',
       steps: [
         {
           formula: '$-8 = a \\times 2^2 = 4a$',
-          annotation: '<ruby>点<rt>てん</rt></ruby> $(2, -8)$ を<ruby>代入<rt>だいにゅう</rt></ruby>',
+          annotation:
+            '<ruby>点<rt>てん</rt></ruby> $(2, -8)$ を<ruby>代入<rt>だいにゅう</rt></ruby>',
         },
         {
           formula: '$a = -2$',
           animateInsert: true,
-          annotation: '$a < 0$ → <ruby>下<rt>した</rt></ruby>に<ruby>開<rt>ひら</rt></ruby>く<ruby>放物線<rt>ほうぶつせん</rt></ruby>',
+          annotation:
+            '$a < 0$ → <ruby>下<rt>した</rt></ruby>に<ruby>開<rt>ひら</rt></ruby>く<ruby>放物線<rt>ほうぶつせん</rt></ruby>',
         },
         {
           formula: '$y = -2x^2$',
           animateInsert: true,
-          annotation: '<ruby>式<rt>しき</rt></ruby>が<ruby>決定<rt>けってい</rt></ruby>！',
+          annotation:
+            '<ruby>式<rt>しき</rt></ruby>が<ruby>決定<rt>けってい</rt></ruby>！',
         },
       ],
     },
@@ -373,7 +421,8 @@ export const quadFuncParabolaChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '<ruby>放物線<rt>ほうぶつせん</rt></ruby> $y = ax^2$ が<ruby>点<rt>てん</rt></ruby> $(4, 8)$ を<ruby>通<rt>とお</rt></ruby>る。$a$ の<ruby>値<rt>あたい</rt></ruby>は？',
+      question:
+        '<ruby>放物線<rt>ほうぶつせん</rt></ruby> $y = ax^2$ が<ruby>点<rt>てん</rt></ruby> $(4, 8)$ を<ruby>通<rt>とお</rt></ruby>る。$a$ の<ruby>値<rt>あたい</rt></ruby>は？',
       options: [
         { letter: 'A', text: '$a = 2$', correct: false },
         { letter: 'B', text: '$a = 1$', correct: false },
@@ -381,7 +430,7 @@ export const quadFuncParabolaChat: HistoryChat = {
         { letter: 'D', text: '$a = \\dfrac{1}{2}$', correct: true },
       ],
       explanation:
-        '$8 = a \\times 4^2 = 16a$ → $a = \\dfrac{8}{16} = \\dfrac{1}{2}$。\n$|a| < 1$ なので<ruby>広<rt>ひろ</rt></ruby>い<ruby>放物線<rt>ほうぶつせん</rt></ruby>だね。',
+        '$(4,8)$ を代入すると $8=a\\times4^2=16a$。両辺を $16$ で割ると $a=\\frac{1}{2}$ だよ。',
     },
     {
       type: 'summary-point',
@@ -389,7 +438,8 @@ export const quadFuncParabolaChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '<ruby>放物線<rt>ほうぶつせん</rt></ruby> $y = ax^2$ が<ruby>点<rt>てん</rt></ruby> $(-6, 12)$ を<ruby>通<rt>とお</rt></ruby>る。$a$ の<ruby>値<rt>あたい</rt></ruby>は？',
+      question:
+        '<ruby>放物線<rt>ほうぶつせん</rt></ruby> $y = ax^2$ が<ruby>点<rt>てん</rt></ruby> $(-6, 12)$ を<ruby>通<rt>とお</rt></ruby>る。$a$ の<ruby>値<rt>あたい</rt></ruby>は？',
       options: [
         { letter: 'A', text: '$a = \\dfrac{1}{3}$', correct: true },
         { letter: 'B', text: '$a = 3$', correct: false },

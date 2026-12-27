@@ -132,7 +132,8 @@ export const postwarOrderChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '1919年に朝鮮で起きた独立運動は？',
+      question:
+        '1919年、朝鮮で日本の植民地支配に反対し、全国に広がった運動は？',
       options: [
         { letter: 'A', text: '五・四運動', correct: false },
         { letter: 'B', text: '三・一独立運動', correct: true },

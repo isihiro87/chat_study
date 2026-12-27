@@ -81,18 +81,24 @@ export const simulEqBasicsChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '<ruby>二元一次方程式<rt>にげんいちじほうていしき</rt></ruby>の<ruby>例<rt>れい</rt></ruby>',
+      title:
+        '<ruby>二元一次方程式<rt>にげんいちじほうていしき</rt></ruby>の<ruby>例<rt>れい</rt></ruby>',
       steps: [
         {
-          formula: '$x + y = 5$ ← ✓ <ruby>二元一次方程式<rt>にげんいちじほうていしき</rt></ruby>',
-          annotation: '$x$ と $y$ の2つの<ruby>文字<rt>もじ</rt></ruby>、どちらも1<ruby>次<rt>じ</rt></ruby>',
+          formula:
+            '$x + y = 5$ ← ✓ <ruby>二元一次方程式<rt>にげんいちじほうていしき</rt></ruby>',
+          annotation:
+            '$x$ と $y$ の2つの<ruby>文字<rt>もじ</rt></ruby>、どちらも1<ruby>次<rt>じ</rt></ruby>',
         },
         {
-          formula: '$2x - 3y = 1$ ← ✓ <ruby>二元一次方程式<rt>にげんいちじほうていしき</rt></ruby>',
-          annotation: '$x$ と $y$ の2つの<ruby>文字<rt>もじ</rt></ruby>、どちらも1<ruby>次<rt>じ</rt></ruby>',
+          formula:
+            '$2x - 3y = 1$ ← ✓ <ruby>二元一次方程式<rt>にげんいちじほうていしき</rt></ruby>',
+          annotation:
+            '$x$ と $y$ の2つの<ruby>文字<rt>もじ</rt></ruby>、どちらも1<ruby>次<rt>じ</rt></ruby>',
         },
         {
-          formula: '$x^2 + y = 4$ ← ✗ <ruby>二元一次方程式<rt>にげんいちじほうていしき</rt></ruby>ではない',
+          formula:
+            '$x^2 + y = 4$ ← ✗ <ruby>二元一次方程式<rt>にげんいちじほうていしき</rt></ruby>ではない',
           annotation: '$x^2$ があるので「一次」ではない',
         },
       ],
@@ -124,7 +130,8 @@ export const simulEqBasicsChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '<ruby>次<rt>つぎ</rt></ruby>のうち、<ruby>二元一次方程式<rt>にげんいちじほうていしき</rt></ruby>はどれ？',
+      question:
+        '<ruby>次<rt>つぎ</rt></ruby>のうち、<ruby>二元一次方程式<rt>にげんいちじほうていしき</rt></ruby>はどれ？',
       options: [
         { letter: 'A', text: '$x^2 + y = 5$', correct: false },
         { letter: 'B', text: '$xy = 6$', correct: false },
@@ -132,7 +139,7 @@ export const simulEqBasicsChat: HistoryChat = {
         { letter: 'D', text: '$2x + 3 = 11$', correct: false },
       ],
       explanation:
-        'A は $x^2$ があるので<ruby>二次<rt>にじ</rt></ruby>。B の $xy$ も<ruby>二次<rt>にじ</rt></ruby>。D は<ruby>一元<rt>いちげん</rt></ruby>（$x$ だけ）。\n$\\textcolor{#D97706}{3x - 2y = 7}$ が<ruby>二元一次方程式<rt>にげんいちじほうていしき</rt></ruby>！',
+        '$3x-2y=7$ は文字が2種類で、左辺の項がどちらも1次だよ。$x^2$ や $xy$ は2次の項で、$2x+3=11$ は文字が1種類だけだね。',
     },
 
     // ── セクション2: 連立方程式と解の意味 ──
@@ -170,7 +177,8 @@ export const simulEqBasicsChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '<ruby>連立方程式<rt>れんりつほうていしき</rt></ruby>の<ruby>表<rt>ひょう</rt></ruby>し<ruby>方<rt>かた</rt></ruby>',
+      title:
+        '<ruby>連立方程式<rt>れんりつほうていしき</rt></ruby>の<ruby>表<rt>ひょう</rt></ruby>し<ruby>方<rt>かた</rt></ruby>',
       steps: [
         {
           formula:
@@ -207,7 +215,8 @@ export const simulEqBasicsChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '$\\begin{cases} x + y = 5 \\\\ x - y = 1 \\end{cases}$ の<ruby>解<rt>かい</rt></ruby>は？',
+      question:
+        '$\\begin{cases} x + y = 5 \\\\ x - y = 1 \\end{cases}$ の<ruby>解<rt>かい</rt></ruby>は？',
       options: [
         { letter: 'A', text: '$x = 2, y = 3$', correct: false },
         { letter: 'B', text: '$x = 4, y = 1$', correct: false },
@@ -246,21 +255,28 @@ export const simulEqBasicsChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '<ruby>解<rt>かい</rt></ruby>の<ruby>確認<rt>かくにん</rt></ruby>の<ruby>手順<rt>てじゅん</rt></ruby>',
+      title:
+        '<ruby>解<rt>かい</rt></ruby>の<ruby>確認<rt>かくにん</rt></ruby>の<ruby>手順<rt>てじゅん</rt></ruby>',
       steps: [
         {
-          formula: '$\\textcircled{1}$ に<ruby>代入<rt>だいにゅう</rt></ruby>: $2 \\times 4 + 3 = 8 + 3 = 11$ ✓',
-          annotation: '<ruby>左辺<rt>さへん</rt></ruby> $= 11 =$ <ruby>右辺<rt>うへん</rt></ruby>で<ruby>成<rt>な</rt></ruby>り<ruby>立<rt>た</rt></ruby>つ',
+          formula:
+            '$\\textcircled{1}$ に<ruby>代入<rt>だいにゅう</rt></ruby>: $2 \\times 4 + 3 = 8 + 3 = 11$ ✓',
+          annotation:
+            '<ruby>左辺<rt>さへん</rt></ruby> $= 11 =$ <ruby>右辺<rt>うへん</rt></ruby>で<ruby>成<rt>な</rt></ruby>り<ruby>立<rt>た</rt></ruby>つ',
         },
         {
-          formula: '$\\textcircled{2}$ に<ruby>代入<rt>だいにゅう</rt></ruby>: $4 - 3 = 1$ ✓',
-          annotation: '<ruby>左辺<rt>さへん</rt></ruby> $= 1 =$ <ruby>右辺<rt>うへん</rt></ruby>で<ruby>成<rt>な</rt></ruby>り<ruby>立<rt>た</rt></ruby>つ',
+          formula:
+            '$\\textcircled{2}$ に<ruby>代入<rt>だいにゅう</rt></ruby>: $4 - 3 = 1$ ✓',
+          annotation:
+            '<ruby>左辺<rt>さへん</rt></ruby> $= 1 =$ <ruby>右辺<rt>うへん</rt></ruby>で<ruby>成<rt>な</rt></ruby>り<ruby>立<rt>た</rt></ruby>つ',
         },
         {
-          formula: '<ruby>両方<rt>りょうほう</rt></ruby>とも ✓ → $x = 4, y = 3$ は<ruby>解<rt>かい</rt></ruby>！',
+          formula:
+            '<ruby>両方<rt>りょうほう</rt></ruby>とも ✓ → $x = 4, y = 3$ は<ruby>解<rt>かい</rt></ruby>！',
           isResult: true,
           animateInsert: true,
-          annotation: '2つの<ruby>式<rt>しき</rt></ruby>を<ruby>両方<rt>りょうほう</rt></ruby><ruby>満<rt>み</rt></ruby>たすから<ruby>解<rt>かい</rt></ruby>',
+          annotation:
+            '2つの<ruby>式<rt>しき</rt></ruby>を<ruby>両方<rt>りょうほう</rt></ruby><ruby>満<rt>み</rt></ruby>たすから<ruby>解<rt>かい</rt></ruby>',
         },
       ],
     },
@@ -280,21 +296,26 @@ export const simulEqBasicsChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '<ruby>解<rt>かい</rt></ruby>ではない<ruby>場合<rt>ばあい</rt></ruby>',
+      title:
+        '<ruby>解<rt>かい</rt></ruby>ではない<ruby>場合<rt>ばあい</rt></ruby>',
       steps: [
         {
           formula: '$\\textcircled{1}$: $6 + 4 = 10$ ✓',
-          annotation: '<ruby>式<rt>しき</rt></ruby>①は<ruby>成<rt>な</rt></ruby>り<ruby>立<rt>た</rt></ruby>つ',
+          annotation:
+            '<ruby>式<rt>しき</rt></ruby>①は<ruby>成<rt>な</rt></ruby>り<ruby>立<rt>た</rt></ruby>つ',
         },
         {
           formula: '$\\textcircled{2}$: $6 - 4 = 2 \\neq 4$ ✗',
-          annotation: '<ruby>式<rt>しき</rt></ruby>②は<ruby>成<rt>な</rt></ruby>り<ruby>立<rt>た</rt></ruby>たない！',
+          annotation:
+            '<ruby>式<rt>しき</rt></ruby>②は<ruby>成<rt>な</rt></ruby>り<ruby>立<rt>た</rt></ruby>たない！',
         },
         {
-          formula: '<ruby>片方<rt>かたほう</rt></ruby>が ✗ → $x = 6, y = 4$ は<ruby>解<rt>かい</rt></ruby>ではない',
+          formula:
+            '<ruby>片方<rt>かたほう</rt></ruby>が ✗ → $x = 6, y = 4$ は<ruby>解<rt>かい</rt></ruby>ではない',
           isResult: true,
           animateInsert: true,
-          annotation: '<ruby>両方<rt>りょうほう</rt></ruby><ruby>成<rt>な</rt></ruby>り<ruby>立<rt>た</rt></ruby>たなければ<ruby>解<rt>かい</rt></ruby>とは<ruby>言<rt>い</rt></ruby>えない',
+          annotation:
+            '<ruby>両方<rt>りょうほう</rt></ruby><ruby>成<rt>な</rt></ruby>り<ruby>立<rt>た</rt></ruby>たなければ<ruby>解<rt>かい</rt></ruby>とは<ruby>言<rt>い</rt></ruby>えない',
         },
       ],
     },
@@ -311,12 +332,29 @@ export const simulEqBasicsChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '$\\begin{cases} 3x + y = 7 \\\\ x - 2y = 0 \\end{cases}$ で $x = 2, y = 1$ は<ruby>解<rt>かい</rt></ruby>？',
+      question:
+        '① $3x+y=7$、② $x-2y=0$ の連立方程式で、$x=2$、$y=1$ は解になる？',
       options: [
-        { letter: 'A', text: '<ruby>解<rt>かい</rt></ruby>である', correct: true },
-        { letter: 'B', text: '①だけ<ruby>成<rt>な</rt></ruby>り<ruby>立<rt>た</rt></ruby>つので<ruby>解<rt>かい</rt></ruby>ではない', correct: false },
-        { letter: 'C', text: '②だけ<ruby>成<rt>な</rt></ruby>り<ruby>立<rt>た</rt></ruby>つので<ruby>解<rt>かい</rt></ruby>ではない', correct: false },
-        { letter: 'D', text: 'どちらも<ruby>成<rt>な</rt></ruby>り<ruby>立<rt>た</rt></ruby>たないので<ruby>解<rt>かい</rt></ruby>ではない', correct: false },
+        {
+          letter: 'A',
+          text: '<ruby>解<rt>かい</rt></ruby>である',
+          correct: true,
+        },
+        {
+          letter: 'B',
+          text: '①だけ<ruby>成<rt>な</rt></ruby>り<ruby>立<rt>た</rt></ruby>つので<ruby>解<rt>かい</rt></ruby>ではない',
+          correct: false,
+        },
+        {
+          letter: 'C',
+          text: '②だけ<ruby>成<rt>な</rt></ruby>り<ruby>立<rt>た</rt></ruby>つので<ruby>解<rt>かい</rt></ruby>ではない',
+          correct: false,
+        },
+        {
+          letter: 'D',
+          text: 'どちらも<ruby>成<rt>な</rt></ruby>り<ruby>立<rt>た</rt></ruby>たないので<ruby>解<rt>かい</rt></ruby>ではない',
+          correct: false,
+        },
       ],
       explanation:
         '①: $3 \\times 2 + 1 = 7$ ✓。②: $2 - 2 \\times 1 = 0$ ✓。\n<ruby>両方<rt>りょうほう</rt></ruby><ruby>成<rt>な</rt></ruby>り<ruby>立<rt>た</rt></ruby>つので $\\textcolor{#D97706}{<ruby>解<rt>かい</rt></ruby>である}$！',
@@ -353,11 +391,13 @@ export const simulEqBasicsChat: HistoryChat = {
       title: '$x + y = 7$ の<ruby>表<rt>ひょう</rt></ruby>',
       steps: [
         {
-          formula: '$x = 1 \\rightarrow y = 6$、$x = 2 \\rightarrow y = 5$、$x = 3 \\rightarrow y = 4$',
+          formula:
+            '$x = 1 \\rightarrow y = 6$、$x = 2 \\rightarrow y = 5$、$x = 3 \\rightarrow y = 4$',
           annotation: '$y = 7 - x$ で<ruby>計算<rt>けいさん</rt></ruby>',
         },
         {
-          formula: '$x = 4 \\rightarrow y = 3$、$x = 5 \\rightarrow y = 2$、$x = 6 \\rightarrow y = 1$',
+          formula:
+            '$x = 4 \\rightarrow y = 3$、$x = 5 \\rightarrow y = 2$、$x = 6 \\rightarrow y = 1$',
           annotation: '<ruby>続<rt>つづ</rt></ruby>き',
         },
       ],
@@ -374,11 +414,13 @@ export const simulEqBasicsChat: HistoryChat = {
       title: '$x - y = 1$ の<ruby>表<rt>ひょう</rt></ruby>',
       steps: [
         {
-          formula: '$x = 1 \\rightarrow y = 0$、$x = 2 \\rightarrow y = 1$、$x = 3 \\rightarrow y = 2$',
+          formula:
+            '$x = 1 \\rightarrow y = 0$、$x = 2 \\rightarrow y = 1$、$x = 3 \\rightarrow y = 2$',
           annotation: '$y = x - 1$ で<ruby>計算<rt>けいさん</rt></ruby>',
         },
         {
-          formula: '$x = 4 \\rightarrow y = 3$、$x = 5 \\rightarrow y = 4$、$x = 6 \\rightarrow y = 5$',
+          formula:
+            '$x = 4 \\rightarrow y = 3$、$x = 5 \\rightarrow y = 4$、$x = 6 \\rightarrow y = 5$',
           annotation: '<ruby>続<rt>つづ</rt></ruby>き',
         },
       ],
@@ -432,7 +474,8 @@ export const simulEqBasicsChat: HistoryChat = {
 
     {
       type: 'quiz',
-      question: '$\\begin{cases} x + y = 10 \\\\ x - y = 4 \\end{cases}$ のとき、$x$ の<ruby>値<rt>あたい</rt></ruby>は？',
+      question:
+        '$\\begin{cases} x + y = 10 \\\\ x - y = 4 \\end{cases}$ のとき、$x$ の<ruby>値<rt>あたい</rt></ruby>は？',
       options: [
         { letter: 'A', text: '$x = 3$', correct: false },
         { letter: 'B', text: '$x = 5$', correct: false },

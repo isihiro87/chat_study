@@ -82,15 +82,16 @@ export const strataChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '河口から最も遠くまで運ばれて堆積するのはどれか。',
+      question:
+        '川で運ばれる粒のうち、最も細かく、河口から遠くまで運ばれやすいものは？',
       options: [
         { letter: 'A', text: '泥', correct: true },
-        { letter: 'B', text: '砂', correct: false },
+        { letter: 'B', text: '細かい砂', correct: false },
         { letter: 'C', text: 'れき', correct: false },
-        { letter: 'D', text: '火山灰', correct: false },
+        { letter: 'D', text: '粗い砂', correct: false },
       ],
       explanation:
-        '<strong>正解はA「<ruby>泥<rp>(</rp><rt>どろ</rt><rp>)</rp></ruby>」</strong>です。<ruby>粒<rp>(</rp><rt>つぶ</rt><rp>)</rp></ruby>が小さいほど<ruby>遠<rp>(</rp><rt>とお</rt><rp>)</rp></ruby>くまで<ruby>運<rp>(</rp><rt>はこ</rt><rp>)</rp></ruby>ばれるため、<ruby>泥<rp>(</rp><rt>どろ</rt><rp>)</rp></ruby>は<ruby>沖合<rp>(</rp><rt>おきあい</rt><rp>)</rp></ruby>まで<ruby>運搬<rp>(</rp><rt>うんぱん</rt><rp>)</rp></ruby>されて<ruby>堆積<rp>(</rp><rt>たいせき</rt><rp>)</rp></ruby>します。',
+        '粒が小さい泥は水中で沈むのに時間がかかります。大きなれきや砂に比べ、岸から離れた所まで運ばれやすくなります。',
     },
     {
       type: 'date',
@@ -146,7 +147,8 @@ export const strataChat: HistoryChat = {
       type: 'image',
       src: '/images/science/grade1/earth/fossil-examples.png',
       alt: '示準化石と示相化石',
-      caption: '上段：示準化石（三葉虫・アンモナイト・ビカリア）、下段：示相化石（サンゴ・シジミ・シダ）',
+      caption:
+        '上段：示準化石（三葉虫・アンモナイト・ビカリア）、下段：示相化石（サンゴ・シジミ・シダ）',
     },
     {
       type: 'image',

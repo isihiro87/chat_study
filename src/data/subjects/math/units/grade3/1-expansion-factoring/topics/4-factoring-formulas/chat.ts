@@ -308,10 +308,10 @@ export const factoringFormulasChat: HistoryChat = {
     {
       type: 'quiz',
       question:
-        '$2x^2 + 6x - 8$ を<ruby>因数分解<rt>いんすうぶんかい</rt></ruby>すると？',
+        '$2x^2+6x-8$ を、共通因数を先にくくってから最後まで因数分解すると？',
       options: [
         { letter: 'A', text: '$2(x+4)(x-1)$', correct: true },
-        { letter: 'B', text: '$(2x-2)(x+4)$', correct: false },
+        { letter: 'B', text: '$2(x-4)(x-1)$', correct: false },
         { letter: 'C', text: '$2(x^2+3x-4)$', correct: false },
         { letter: 'D', text: '$2(x-4)(x+1)$', correct: false },
       ],
@@ -325,7 +325,7 @@ export const factoringFormulasChat: HistoryChat = {
     {
       type: 'quiz',
       question:
-        '$5x^2 - 45$ を<ruby>因数分解<rt>いんすうぶんかい</rt></ruby>すると？',
+        '$5x^2-45$ を、共通因数を先にくくってから最後まで因数分解すると？',
       options: [
         { letter: 'A', text: '$(5x+9)(x-5)$', correct: false },
         { letter: 'B', text: '$5(x+3)(x-3)$', correct: true },

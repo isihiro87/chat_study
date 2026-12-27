@@ -84,7 +84,9 @@ export function useChatReader(
   shown: number,
   step: number,
   waiting: boolean,
-  advance: () => void
+  advance: () => void,
+  paused = false,
+  readingDelay = 0
 ) {
   const [auto, setAuto] = useState(false);
   const [active, setActive] = useState(false);
@@ -102,11 +104,14 @@ export function useChatReader(
   const [finished, setFinished] = useState<string | null>(null);
   const position = [id, shown, step, waiting].join(':');
   useEffect(() => {
-    if (!auto || !active || waiting || finished !== position) return;
-    const timer = window.setTimeout(() => advanceRef.current(), 350);
+    if (paused || !auto || !active || waiting || finished !== position) return;
+    const timer = window.setTimeout(
+      () => advanceRef.current(),
+      350 + readingDelay
+    );
     return () => clearTimeout(timer);
-  }, [active, auto, finished, position, waiting]);
-  const silentAuto = auto && !active;
+  }, [active, auto, finished, position, waiting, paused, readingDelay]);
+  const silentAuto = auto && !active && !paused;
   useEffect(() => {
     advanceRef.current = advance;
   }, [advance]);
@@ -137,7 +142,10 @@ export function useChatReader(
         current.type === 'image' ? 5000 : 2000,
         parts.join('').length * 155 + 600
       );
-      const timeout = window.setTimeout(() => advanceRef.current(), duration);
+      const timeout = window.setTimeout(
+        () => advanceRef.current(),
+        duration + readingDelay
+      );
       return () => clearTimeout(timeout);
     }
     let cancelled = false;
@@ -246,6 +254,7 @@ export function useChatReader(
     id,
     active,
     silentAuto,
+    readingDelay,
     content,
     shown,
     step,

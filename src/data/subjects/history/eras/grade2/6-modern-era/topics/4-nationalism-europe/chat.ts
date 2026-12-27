@@ -69,12 +69,13 @@ export const nationalismEuropeChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '国民としての一体感を育むため、国が定めた学校教育を何という？',
+      question:
+        '保護者に、子どもを一定期間学校に通わせることを義務づけた制度は？',
       options: [
-        { letter: 'A', text: '徴兵制', correct: false },
-        { letter: 'B', text: '普通選挙', correct: false },
+        { letter: 'A', text: '高等教育', correct: false },
+        { letter: 'B', text: '社会教育', correct: false },
         { letter: 'C', text: '義務教育', correct: true },
-        { letter: 'D', text: '政党政治', correct: false },
+        { letter: 'D', text: '職業教育', correct: false },
       ],
       explanation:
         '<strong>正解はC「<ruby>義務教育<rp>(</rp><rt>ぎむきょういく</rt><rp>)</rp></ruby>」</strong>です。同じ言葉や歴史を学ぶことで<ruby>国民<rp>(</rp><rt>こくみん</rt><rp>)</rp></ruby>としての<ruby>一体感<rp>(</rp><rt>いったいかん</rt><rp>)</rp></ruby>が育まれました。',

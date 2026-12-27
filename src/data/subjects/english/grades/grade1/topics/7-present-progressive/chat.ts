@@ -153,7 +153,7 @@ export const presentProgressiveChat: HistoryChat = {
         { letter: 'D', text: 'ussing', correct: false },
       ],
       explanation:
-        'use は語尾の e をとって <strong>using</strong>。e で<ruby>終<rt>お</rt></ruby>わる<ruby>動詞<rt>どうし</rt></ruby>のルール。',
+        'use の最後の e は発音しないので、e を取って ing をつけるよ。use → using。see は最後の ee を残して seeing になるよ。',
     },
     {
       type: 'date',

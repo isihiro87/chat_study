@@ -3,8 +3,10 @@ import type { HistoryChat } from '../../../../../../../../data/history-chat/type
 export const literalRelationsChat: HistoryChat = {
   id: 'math-g1-lit-relations',
   icon: '⚖️',
-  title: '<ruby>関係<rt>かんけい</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す<ruby>式<rt>しき</rt></ruby>',
-  subtitle: '〜<ruby>中<rt>ちゅう</rt></ruby>1<ruby>数学<rt>すうがく</rt></ruby>〜 <ruby>等式<rt>とうしき</rt></ruby>と<ruby>不等式<rt>ふとうしき</rt></ruby>',
+  title:
+    '<ruby>関係<rt>かんけい</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す<ruby>式<rt>しき</rt></ruby>',
+  subtitle:
+    '〜<ruby>中<rt>ちゅう</rt></ruby>1<ruby>数学<rt>すうがく</rt></ruby>〜 <ruby>等式<rt>とうしき</rt></ruby>と<ruby>不等式<rt>ふとうしき</rt></ruby>',
   characters: [
     {
       id: 'teacher',
@@ -55,12 +57,16 @@ export const literalRelationsChat: HistoryChat = {
       title: '<ruby>等式<rt>とうしき</rt></ruby>の<ruby>しくみ</ruby>',
       steps: [
         {
-          formula: '$\\underbrace{x + 3}_{\\text{左辺}} = \\underbrace{10}_{\\text{右辺}}$',
-          annotation: '$=$ の<ruby>左<rt>ひだり</rt></ruby>が「<ruby>左辺<rt>さへん</rt></ruby>」、<ruby>右<rt>みぎ</rt></ruby>が「<ruby>右辺<rt>うへん</rt></ruby>」',
+          formula:
+            '$\\underbrace{x + 3}_{\\text{左辺}} = \\underbrace{10}_{\\text{右辺}}$',
+          annotation:
+            '$=$ の<ruby>左<rt>ひだり</rt></ruby>が「<ruby>左辺<rt>さへん</rt></ruby>」、<ruby>右<rt>みぎ</rt></ruby>が「<ruby>右辺<rt>うへん</rt></ruby>」',
         },
         {
-          formula: '<ruby>両辺<rt>りょうへん</rt></ruby> = <ruby>左辺<rt>さへん</rt></ruby> + <ruby>右辺<rt>うへん</rt></ruby>',
-          annotation: '<ruby>両方<rt>りょうほう</rt></ruby>あわせて「<ruby>両辺<rt>りょうへん</rt></ruby>」と<ruby>呼<rt>よ</rt></ruby>ぶ',
+          formula:
+            '<ruby>両辺<rt>りょうへん</rt></ruby> = <ruby>左辺<rt>さへん</rt></ruby> + <ruby>右辺<rt>うへん</rt></ruby>',
+          annotation:
+            '<ruby>両方<rt>りょうほう</rt></ruby>あわせて「<ruby>両辺<rt>りょうへん</rt></ruby>」と<ruby>呼<rt>よ</rt></ruby>ぶ',
           animateInsert: true,
         },
       ],
@@ -81,20 +87,25 @@ export const literalRelationsChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '<ruby>文章<rt>ぶんしょう</rt></ruby>→<ruby>等式<rt>とうしき</rt></ruby>にする<ruby>例<rt>れい</rt></ruby>',
+      title:
+        '<ruby>文章<rt>ぶんしょう</rt></ruby>→<ruby>等式<rt>とうしき</rt></ruby>にする<ruby>例<rt>れい</rt></ruby>',
       steps: [
         {
-          formula: '「$x$ <ruby>個<rt>こ</rt></ruby>のあめを4<ruby>人<rt>にん</rt></ruby>で<ruby>分<rt>わ</rt></ruby>けると1<ruby>人<rt>り</rt></ruby> $6$ <ruby>個<rt>こ</rt></ruby>」',
-          annotation: '<ruby>数量<rt>すうりょう</rt></ruby>の<ruby>関係<rt>かんけい</rt></ruby>を<ruby>読<rt>よ</rt></ruby>み<ruby>取<rt>と</rt></ruby>ろう',
+          formula:
+            '「$x$ <ruby>個<rt>こ</rt></ruby>のあめを4<ruby>人<rt>にん</rt></ruby>で<ruby>分<rt>わ</rt></ruby>けると1<ruby>人<rt>り</rt></ruby> $6$ <ruby>個<rt>こ</rt></ruby>」',
+          annotation:
+            '<ruby>数量<rt>すうりょう</rt></ruby>の<ruby>関係<rt>かんけい</rt></ruby>を<ruby>読<rt>よ</rt></ruby>み<ruby>取<rt>と</rt></ruby>ろう',
         },
         {
           formula: '$x \\div 4 = 6$',
-          annotation: '$x$ <ruby>個<rt>こ</rt></ruby>を4<ruby>人<rt>にん</rt></ruby>で<ruby>割<rt>わ</rt></ruby>る = 6<ruby>個<rt>こ</rt></ruby>',
+          annotation:
+            '$x$ <ruby>個<rt>こ</rt></ruby>を4<ruby>人<rt>にん</rt></ruby>で<ruby>割<rt>わ</rt></ruby>る = 6<ruby>個<rt>こ</rt></ruby>',
           animateInsert: true,
         },
         {
           formula: '$\\textcolor{#D97706}{\\dfrac{x}{4} = 6}$',
-          annotation: '÷は<ruby>分数<rt>ぶんすう</rt></ruby>で<ruby>表<rt>あらわ</rt></ruby>そう！',
+          annotation:
+            '÷は<ruby>分数<rt>ぶんすう</rt></ruby>で<ruby>表<rt>あらわ</rt></ruby>そう！',
           isResult: true,
           animateInsert: true,
         },
@@ -106,7 +117,8 @@ export const literalRelationsChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '「$y$ <ruby>個<rt>こ</rt></ruby>のあめを 5<ruby>人<rt>にん</rt></ruby>で<ruby>分<rt>わ</rt></ruby>けると1<ruby>人<rt>り</rt></ruby> 8<ruby>個<rt>こ</rt></ruby>」を<ruby>等式<rt>とうしき</rt></ruby>で<ruby>表<rt>あらわ</rt></ruby>すと？',
+      question:
+        '「$y$ <ruby>個<rt>こ</rt></ruby>のあめを 5<ruby>人<rt>にん</rt></ruby>で<ruby>分<rt>わ</rt></ruby>けると1<ruby>人<rt>り</rt></ruby> 8<ruby>個<rt>こ</rt></ruby>」を<ruby>等式<rt>とうしき</rt></ruby>で<ruby>表<rt>あらわ</rt></ruby>すと？',
       options: [
         { letter: 'A', text: '$5y = 8$', correct: false },
         { letter: 'B', text: '$\\dfrac{y}{5} = 8$', correct: true },
@@ -133,24 +145,29 @@ export const literalRelationsChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '<ruby>不等号<rt>ふとうごう</rt></ruby>の<ruby>種類<rt>しゅるい</rt></ruby>',
+      title:
+        '<ruby>不等号<rt>ふとうごう</rt></ruby>の<ruby>種類<rt>しゅるい</rt></ruby>',
       steps: [
         {
           formula: '$a > b$',
-          annotation: '$a$ は $b$ <strong>より<ruby>大<rt>おお</rt></ruby>きい</strong>',
+          annotation:
+            '$a$ は $b$ <strong>より<ruby>大<rt>おお</rt></ruby>きい</strong>',
         },
         {
           formula: '$a < b$',
-          annotation: '$a$ は $b$ <strong>より<ruby>小<rt>ちい</rt></ruby>さい</strong>',
+          annotation:
+            '$a$ は $b$ <strong>より<ruby>小<rt>ちい</rt></ruby>さい</strong>',
         },
         {
           formula: '$a \\geqq b$',
-          annotation: '$a$ は $b$ <strong><ruby>以上<rt>いじょう</rt></ruby></strong>（$b$ と<ruby>同<rt>おな</rt></ruby>じかそれより<ruby>大<rt>おお</rt></ruby>きい）',
+          annotation:
+            '$a$ は $b$ <strong><ruby>以上<rt>いじょう</rt></ruby></strong>（$b$ と<ruby>同<rt>おな</rt></ruby>じかそれより<ruby>大<rt>おお</rt></ruby>きい）',
           animateInsert: true,
         },
         {
           formula: '$a \\leqq b$',
-          annotation: '$a$ は $b$ <strong><ruby>以下<rt>いか</rt></ruby></strong>（$b$ と<ruby>同<rt>おな</rt></ruby>じかそれより<ruby>小<rt>ちい</rt></ruby>さい）',
+          annotation:
+            '$a$ は $b$ <strong><ruby>以下<rt>いか</rt></ruby></strong>（$b$ と<ruby>同<rt>おな</rt></ruby>じかそれより<ruby>小<rt>ちい</rt></ruby>さい）',
           animateInsert: true,
         },
       ],
@@ -171,20 +188,25 @@ export const literalRelationsChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '「<ruby>以上<rt>いじょう</rt></ruby>」と「より<ruby>大<rt>おお</rt></ruby>きい」の<ruby>違<rt>ちが</rt></ruby>い',
+      title:
+        '「<ruby>以上<rt>いじょう</rt></ruby>」と「より<ruby>大<rt>おお</rt></ruby>きい」の<ruby>違<rt>ちが</rt></ruby>い',
       steps: [
         {
-          formula: '$a \\geqq 5$：$a$ は $5$ <ruby>以上<rt>いじょう</rt></ruby>',
-          annotation: '$a = 5$ も<ruby>含<rt>ふく</rt></ruby>む（$5, 6, 7, ...$）',
+          formula:
+            '$a \\geqq 5$：$a$ は $5$ <ruby>以上<rt>いじょう</rt></ruby>',
+          annotation:
+            '$a = 5$ も<ruby>含<rt>ふく</rt></ruby>む（$5, 6, 7, ...$）',
         },
         {
           formula: '$a > 5$：$a$ は $5$ より<ruby>大<rt>おお</rt></ruby>きい',
-          annotation: '$a = 5$ は<ruby>含<rt>ふく</rt></ruby>まない（$6, 7, 8, ...$）',
+          annotation:
+            '$a = 5$ は<ruby>含<rt>ふく</rt></ruby>まない（$6, 7, 8, ...$）',
           animateInsert: true,
         },
         {
           formula: '$a < 5$：$a$ は $5$ <ruby>未満<rt>みまん</rt></ruby>',
-          annotation: '「<ruby>未満<rt>みまん</rt></ruby>」= $5$ を<ruby>含<rt>ふく</rt></ruby>まない（$..., 3, 4$）',
+          annotation:
+            '「<ruby>未満<rt>みまん</rt></ruby>」= $5$ を<ruby>含<rt>ふく</rt></ruby>まない（$..., 3, 4$）',
           animateInsert: true,
         },
       ],
@@ -202,7 +224,8 @@ export const literalRelationsChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '「$x$ は $3$ <ruby>以上<rt>いじょう</rt></ruby>」を<ruby>不等式<rt>ふとうしき</rt></ruby>で<ruby>表<rt>あらわ</rt></ruby>すと？',
+      question:
+        '「$x$ は $3$ <ruby>以上<rt>いじょう</rt></ruby>」を<ruby>不等式<rt>ふとうしき</rt></ruby>で<ruby>表<rt>あらわ</rt></ruby>すと？',
       options: [
         { letter: 'A', text: '$x > 3$', correct: false },
         { letter: 'B', text: '$x < 3$', correct: false },
@@ -229,15 +252,20 @@ export const literalRelationsChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '<ruby>文章<rt>ぶんしょう</rt></ruby>→<ruby>不等式<rt>ふとうしき</rt></ruby>',
+      title:
+        '<ruby>文章<rt>ぶんしょう</rt></ruby>→<ruby>不等式<rt>ふとうしき</rt></ruby>',
       steps: [
         {
-          formula: '<ruby>代金<rt>だいきん</rt></ruby> = $x \\times 3 = 3x$ <ruby>円<rt>えん</rt></ruby>',
-          annotation: 'まず<ruby>数量<rt>すうりょう</rt></ruby>を<ruby>文字式<rt>もじしき</rt></ruby>で<ruby>表<rt>あらわ</rt></ruby>す',
+          formula:
+            '<ruby>代金<rt>だいきん</rt></ruby> = $x \\times 3 = 3x$ <ruby>円<rt>えん</rt></ruby>',
+          annotation:
+            'まず<ruby>数量<rt>すうりょう</rt></ruby>を<ruby>文字式<rt>もじしき</rt></ruby>で<ruby>表<rt>あらわ</rt></ruby>す',
         },
         {
-          formula: 'キーワード：「$500$ <ruby>円<rt>えん</rt></ruby><ruby>以下<rt>いか</rt></ruby>」',
-          annotation: '「<ruby>以下<rt>いか</rt></ruby>」→ $\\leqq$ を<ruby>使<rt>つか</rt></ruby>う！',
+          formula:
+            'キーワード：「$500$ <ruby>円<rt>えん</rt></ruby><ruby>以下<rt>いか</rt></ruby>」',
+          annotation:
+            '「<ruby>以下<rt>いか</rt></ruby>」→ $\\leqq$ を<ruby>使<rt>つか</rt></ruby>う！',
           animateInsert: true,
         },
         {
@@ -264,7 +292,8 @@ export const literalRelationsChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '「$a$ <ruby>円<rt>えん</rt></ruby>は $1000$ <ruby>円<rt>えん</rt></ruby><ruby>未満<rt>みまん</rt></ruby>である」を<ruby>不等式<rt>ふとうしき</rt></ruby>で<ruby>表<rt>あらわ</rt></ruby>すと？',
+      question:
+        '「$a$ <ruby>円<rt>えん</rt></ruby>は $1000$ <ruby>円<rt>えん</rt></ruby><ruby>未満<rt>みまん</rt></ruby>である」を<ruby>不等式<rt>ふとうしき</rt></ruby>で<ruby>表<rt>あらわ</rt></ruby>すと？',
       options: [
         { letter: 'A', text: '$a > 1000$', correct: false },
         { letter: 'B', text: '$a \\leqq 1000$', correct: false },
@@ -272,7 +301,7 @@ export const literalRelationsChat: HistoryChat = {
         { letter: 'D', text: '$a < 1000$', correct: true },
       ],
       explanation:
-        '「<ruby>未満<rt>みまん</rt></ruby>」は「より<ruby>小<rt>ちい</rt></ruby>さい」という<ruby>意味<rt>いみ</rt></ruby>。$1000$ を<ruby>含<rt>ふく</rt></ruby>まないから $\\textcolor{#D97706}{a < 1000}$\n$\\leqq$ は「<ruby>以下<rt>いか</rt></ruby>」のときに<ruby>使<rt>つか</rt></ruby>うから<ruby>注意<rt>ちゅうい</rt></ruby>！',
+        '「未満」では境目の $1000$ 円を含まないよ。$999$ 円なら当てはまるけれど、$1000$ 円は当てはまらないので $a\\lt1000$ だね。',
     },
     {
       type: 'end',

@@ -111,15 +111,15 @@ export const asiaSouthWestChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: 'インドで急成長しているICT産業の中心都市は？',
+      question: '「インドのシリコンバレー」と呼ばれる南部の都市は？',
       options: [
         { letter: 'A', text: 'ムンバイ', correct: false },
-        { letter: 'B', text: 'バンガロール', correct: true },
+        { letter: 'B', text: 'ベンガルール（バンガロール）', correct: true },
         { letter: 'C', text: 'デリー', correct: false },
         { letter: 'D', text: 'コルカタ', correct: false },
       ],
       explanation:
-        '<strong>正解はB</strong>です。バンガロールはインドのICT（<ruby>情報通信技術<rp>(</rp><rt>じょうほうつうしんぎじゅつ</rt><rp>)</rp></ruby>）産業の中心地です。',
+        'ベンガルールはバンガロールとも呼ばれます。ソフトウェア開発などのICT関連企業が集まっています。',
     },
     {
       type: 'date',

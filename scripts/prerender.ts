@@ -31,7 +31,7 @@ const canonicalOf = (path: string): string =>
   `${BASE_URL}${path.endsWith('/') ? path : `${path}/`}`;
 const SITE_NAME = 'チャットでスタディ';
 const DEFAULT_DESC =
-  '中学1〜3年の数学・英語・理科・社会を単元別に学べる無料教材。解説付き練習問題と印刷用プリント、暗記カード、一問一答、4択クイズ、タイピングで定期テスト対策ができます。';
+  '中学1〜3年の数学・英語・理科・社会を単元別に学べる無料教材。解説付き練習問題と印刷用プリント、一問一答、4択クイズ、タイピングで定期テスト対策ができます。';
 
 const DIST_DIR = resolve(import.meta.dirname, '..', 'dist');
 
@@ -138,7 +138,7 @@ function buildTopPage(): PageData {
       <p><a href="/practice/history/">中学歴史の一問一答</a>・<a href="/practice/geography/">中学地理の練習問題</a>・<a href="/practice/math/">数学</a>・<a href="/practice/science/">理科</a>・<a href="/practice/english/">英語</a></p>
       <p><a href="/practice/qa/">教科別の一問一答クイズ</a>・<a href="/practice/terms/">重要用語・英単語の一覧</a></p>
       <h2><a href="/practice/chats/">チャット解説一覧</a></h2><a href="/for-parents/">保護者の方へ</a>・<a href="/premium/">プレミアムコース</a><h2>ゲームで覚える</h2>
-      <ul><li><a href="/flashcards/">社会・理科・英語の暗記カード</a></li><li><a href="/game/">中学生の勉強ゲーム・4択クイズ</a></li><li><a href="/typing/top/">地理・歴史・英語・理科のタイピングゲーム</a></li></ul>
+      <ul><li><a href="/game/">中学生の勉強ゲーム・4択クイズ</a></li><li><a href="/typing/top/">地理・歴史・英語・理科のタイピングゲーム</a></li></ul>
     `,
   };
 }
@@ -159,14 +159,14 @@ function buildSubjectPage(subjectId: string): PageData {
   return {
     path: `/subjects/${subjectId}`,
     title: `中学${subject.name}の単元一覧と学習教材`,
-    description: `中学${subject.name}の単元を一覧から選べます。解説で要点をつかみ、暗記カードと確認クイズで定期テストの復習をしましょう。`,
+    description: `中学${subject.name}の単元を一覧から選べます。解説で要点をつかみ、確認クイズで定期テストの復習をしましょう。`,
     breadcrumbs: [
       { name: 'ホーム', path: '/' },
       { name: subject.name, path: `/subjects/${subjectId}` },
     ],
     contentHtml: `
       <h1>中学${esc(subject.name)}</h1>
-      <p>中学${esc(subject.name)}をチャット形式の解説・フラッシュカード・クイズで楽しく学べます。</p>
+      <p>中学${esc(subject.name)}をチャット形式の解説とクイズで楽しく学べます。</p>
       <h2>単元一覧</h2>
       <ul>${eraLinks}</ul>
     `,
@@ -189,7 +189,7 @@ function buildEraPage(subjectId: string, era: Era): PageData {
   return {
     path: `/subjects/${subjectId}/eras/${era.id}`,
     title: `${era.name}の単元一覧 - ${subject.name}`,
-    description: `${era.name}（${era.period}）の単元一覧。学習したいテーマを選んで、解説・暗記カード・クイズで復習できます。`,
+    description: `${era.name}（${era.period}）の単元一覧。学習したいテーマを選んで、解説とクイズで復習できます。`,
     breadcrumbs: [
       { name: 'ホーム', path: '/' },
       { name: subject.name, path: `/subjects/${subjectId}` },
@@ -250,7 +250,7 @@ function buildTopicPage(subjectId: string, era: Era, topic: Topic): PageData {
   return {
     path: `/subjects/${subjectId}/eras/${era.id}/topics/${topic.id}`,
     title: `${topic.name}の解説と確認クイズ｜中学${subject.name}`,
-    description: `${topic.name}（${topic.subtitle}）をチャット解説・フラッシュカード・クイズで学べます。中学${subject.name}の定期テスト対策に。`,
+    description: `${topic.name}（${topic.subtitle}）をチャット解説とクイズで学べます。中学${subject.name}の定期テスト対策に。`,
     breadcrumbs: [
       { name: 'ホーム', path: '/' },
       { name: subject.name, path: `/subjects/${subjectId}` },

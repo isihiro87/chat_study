@@ -4,7 +4,8 @@ export const inverseProportionChat: HistoryChat = {
   id: 'math-g1-inverse',
   icon: '📉',
   title: '<ruby>反比例<rt>はんぴれい</rt></ruby>',
-  subtitle: '〜<ruby>中<rt>ちゅう</rt></ruby>1<ruby>数学<rt>すうがく</rt></ruby>〜 $y = \\frac{a}{x}$ の<ruby>双曲線<rt>そうきょくせん</rt></ruby>',
+  subtitle:
+    '〜<ruby>中<rt>ちゅう</rt></ruby>1<ruby>数学<rt>すうがく</rt></ruby>〜 $y = \\frac{a}{x}$ の<ruby>双曲線<rt>そうきょくせん</rt></ruby>',
   characters: [
     {
       id: 'teacher',
@@ -52,23 +53,28 @@ export const inverseProportionChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '<ruby>面積<rt>めんせき</rt></ruby>が $12\\text{cm}^2$ の<ruby>長方形<rt>ちょうほうけい</rt></ruby>',
+      title:
+        '<ruby>面積<rt>めんせき</rt></ruby>が $12\\text{cm}^2$ の<ruby>長方形<rt>ちょうほうけい</rt></ruby>',
       steps: [
         {
           formula: '$x = 1$ → $y = 12$',
-          annotation: '<ruby>縦<rt>たて</rt></ruby>1cm、<ruby>横<rt>よこ</rt></ruby>12cm',
+          annotation:
+            '<ruby>縦<rt>たて</rt></ruby>1cm、<ruby>横<rt>よこ</rt></ruby>12cm',
         },
         {
           formula: '$x = 2$ → $y = 6$',
-          annotation: '<ruby>縦<rt>たて</rt></ruby>2cm、<ruby>横<rt>よこ</rt></ruby>6cm',
+          annotation:
+            '<ruby>縦<rt>たて</rt></ruby>2cm、<ruby>横<rt>よこ</rt></ruby>6cm',
         },
         {
           formula: '$x = 3$ → $y = 4$',
-          annotation: '<ruby>縦<rt>たて</rt></ruby>3cm、<ruby>横<rt>よこ</rt></ruby>4cm',
+          annotation:
+            '<ruby>縦<rt>たて</rt></ruby>3cm、<ruby>横<rt>よこ</rt></ruby>4cm',
         },
         {
           formula: '$x = 6$ → $y = 2$',
-          annotation: '<ruby>縦<rt>たて</rt></ruby>6cm、<ruby>横<rt>よこ</rt></ruby>2cm',
+          annotation:
+            '<ruby>縦<rt>たて</rt></ruby>6cm、<ruby>横<rt>よこ</rt></ruby>2cm',
           animateInsert: true,
         },
       ],
@@ -104,7 +110,8 @@ export const inverseProportionChat: HistoryChat = {
           formula: '$6 \\times 2 = 12$',
         },
         {
-          formula: '→ $\\textcolor{#D97706}{xy = 12}$（<ruby>積<rt>せき</rt></ruby>が<ruby>一定<rt>いってい</rt></ruby>！）',
+          formula:
+            '→ $\\textcolor{#D97706}{xy = 12}$（<ruby>積<rt>せき</rt></ruby>が<ruby>一定<rt>いってい</rt></ruby>！）',
           isResult: true,
           animateInsert: true,
         },
@@ -126,15 +133,19 @@ export const inverseProportionChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '<ruby>反比例<rt>はんぴれい</rt></ruby>の<ruby>式<rt>しき</rt></ruby>',
+      title:
+        '<ruby>反比例<rt>はんぴれい</rt></ruby>の<ruby>式<rt>しき</rt></ruby>',
       steps: [
         {
           formula: '$y = \\frac{a}{x}$',
-          annotation: '$a$ は<ruby>比例定数<rt>ひれいていすう</rt></ruby>（$a \\neq 0$）',
+          annotation:
+            '$a$ は<ruby>比例定数<rt>ひれいていすう</rt></ruby>（$a \\neq 0$）',
         },
         {
-          formula: '$xy = a$（$x$ と $y$ の<ruby>積<rt>せき</rt></ruby>が<ruby>一定<rt>いってい</rt></ruby>）',
-          annotation: 'この<ruby>形<rt>かたち</rt></ruby>で<ruby>反比例<rt>はんぴれい</rt></ruby>を<ruby>判別<rt>はんべつ</rt></ruby>できる！',
+          formula:
+            '$xy = a$（$x$ と $y$ の<ruby>積<rt>せき</rt></ruby>が<ruby>一定<rt>いってい</rt></ruby>）',
+          annotation:
+            'この<ruby>形<rt>かたち</rt></ruby>で<ruby>反比例<rt>はんぴれい</rt></ruby>を<ruby>判別<rt>はんべつ</rt></ruby>できる！',
           animateInsert: true,
         },
       ],
@@ -145,7 +156,8 @@ export const inverseProportionChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '$y$ が $x$ に<ruby>反比例<rt>はんぴれい</rt></ruby>し、$x = 4$ のとき $y = 5$。<ruby>比例定数<rt>ひれいていすう</rt></ruby> $a$ はいくつ？',
+      question:
+        '$y$ が $x$ に<ruby>反比例<rt>はんぴれい</rt></ruby>し、$x = 4$ のとき $y = 5$。<ruby>比例定数<rt>ひれいていすう</rt></ruby> $a$ はいくつ？',
       options: [
         { letter: 'A', text: '$a = 1.25$', correct: false },
         { letter: 'B', text: '$a = 9$', correct: false },
@@ -172,19 +184,22 @@ export const inverseProportionChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '$x$ が $n$ <ruby>倍<rt>ばい</rt></ruby> → $y$ は $\\frac{1}{n}$ <ruby>倍<rt>ばい</rt></ruby>',
+      title:
+        '$x$ が $n$ <ruby>倍<rt>ばい</rt></ruby> → $y$ は $\\frac{1}{n}$ <ruby>倍<rt>ばい</rt></ruby>',
       steps: [
         {
           formula: '$y = \\frac{12}{x}$ で $x = 2$ → $y = 6$',
         },
         {
           formula: '$x$ が2<ruby>倍<rt>ばい</rt></ruby>: $x = 4$ → $y = 3$',
-          annotation: '$y$ は $\\frac{1}{2}$ <ruby>倍<rt>ばい</rt></ruby>！（$6 \\times \\frac{1}{2} = 3$）',
+          annotation:
+            '$y$ は $\\frac{1}{2}$ <ruby>倍<rt>ばい</rt></ruby>！（$6 \\times \\frac{1}{2} = 3$）',
           animateInsert: true,
         },
         {
           formula: '$x$ が3<ruby>倍<rt>ばい</rt></ruby>: $x = 6$ → $y = 2$',
-          annotation: '$y$ は $\\frac{1}{3}$ <ruby>倍<rt>ばい</rt></ruby>！（$6 \\times \\frac{1}{3} = 2$）',
+          annotation:
+            '$y$ は $\\frac{1}{3}$ <ruby>倍<rt>ばい</rt></ruby>！（$6 \\times \\frac{1}{3} = 2$）',
           isResult: true,
         },
       ],
@@ -205,8 +220,7 @@ export const inverseProportionChat: HistoryChat = {
         { letter: 'C', text: '$6$', correct: true },
         { letter: 'D', text: '$54$', correct: false },
       ],
-      explanation:
-        '$y = \\frac{18}{3} = \\textcolor{#D97706}{6}$ だよ。',
+      explanation: '$y = \\frac{18}{3} = \\textcolor{#D97706}{6}$ だよ。',
     },
     {
       type: 'date',
@@ -239,19 +253,23 @@ export const inverseProportionChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '<ruby>双曲線<rt>そうきょくせん</rt></ruby>の<ruby>位置<rt>いち</rt></ruby>',
+      title:
+        '<ruby>双曲線<rt>そうきょくせん</rt></ruby>の<ruby>位置<rt>いち</rt></ruby>',
       steps: [
         {
-          formula: '$a > 0$: <ruby>右上<rt>みぎうえ</rt></ruby>と<ruby>左下<rt>ひだりした</rt></ruby>',
+          formula:
+            '$a > 0$: <ruby>右上<rt>みぎうえ</rt></ruby>と<ruby>左下<rt>ひだりした</rt></ruby>',
           annotation: '$x > 0$ で $y > 0$、$x < 0$ で $y < 0$',
         },
         {
-          formula: '$a < 0$: <ruby>左上<rt>ひだりうえ</rt></ruby>と<ruby>右下<rt>みぎした</rt></ruby>',
+          formula:
+            '$a < 0$: <ruby>左上<rt>ひだりうえ</rt></ruby>と<ruby>右下<rt>みぎした</rt></ruby>',
           annotation: '$x > 0$ で $y < 0$、$x < 0$ で $y > 0$',
           animateInsert: true,
         },
         {
-          formula: '<ruby>座標軸<rt>ざひょうじく</rt></ruby>とは<ruby>交<rt>まじ</rt></ruby>わらない！',
+          formula:
+            '<ruby>座標軸<rt>ざひょうじく</rt></ruby>とは<ruby>交<rt>まじ</rt></ruby>わらない！',
           annotation: '$x = 0$ や $y = 0$ にはならない',
           isResult: true,
         },
@@ -270,15 +288,28 @@ export const inverseProportionChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '<ruby>反比例<rt>はんぴれい</rt></ruby> $y = \\frac{-6}{x}$ のグラフはどの<ruby>領域<rt>りょういき</rt></ruby>にある？',
+      question:
+        '<ruby>反比例<rt>はんぴれい</rt></ruby> $y = \\frac{-6}{x}$ のグラフはどの<ruby>領域<rt>りょういき</rt></ruby>にある？',
       options: [
-        { letter: 'A', text: '<ruby>右上<rt>みぎうえ</rt></ruby>と<ruby>左下<rt>ひだりした</rt></ruby>', correct: false },
-        { letter: 'B', text: '<ruby>左上<rt>ひだりうえ</rt></ruby>と<ruby>右下<rt>みぎした</rt></ruby>', correct: true },
-        { letter: 'C', text: '<ruby>右上<rt>みぎうえ</rt></ruby>と<ruby>右下<rt>みぎした</rt></ruby>', correct: false },
-        { letter: 'D', text: '<ruby>原点<rt>げんてん</rt></ruby>を<ruby>通<rt>とお</rt></ruby>る', correct: false },
+        {
+          letter: 'A',
+          text: '<ruby>右上<rt>みぎうえ</rt></ruby>と<ruby>左下<rt>ひだりした</rt></ruby>',
+          correct: false,
+        },
+        {
+          letter: 'B',
+          text: '<ruby>左上<rt>ひだりうえ</rt></ruby>と<ruby>右下<rt>みぎした</rt></ruby>',
+          correct: true,
+        },
+        {
+          letter: 'C',
+          text: '<ruby>右上<rt>みぎうえ</rt></ruby>と<ruby>右下<rt>みぎした</rt></ruby>',
+          correct: false,
+        },
+        { letter: 'D', text: '左上と左下', correct: false },
       ],
       explanation:
-        '$a = -6 < 0$ なので、<ruby>左上<rt>ひだりうえ</rt></ruby>と<ruby>右下<rt>みぎした</rt></ruby>に<ruby>双曲線<rt>そうきょくせん</rt></ruby>があるよ。',
+        '$x$ と $y$ の積は $-6$。符号が逆になるので、$x$ が正なら右下、負なら左上にグラフがあるよ。',
     },
     {
       type: 'end',

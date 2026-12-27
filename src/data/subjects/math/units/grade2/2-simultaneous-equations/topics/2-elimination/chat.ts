@@ -79,7 +79,8 @@ export const eliminationChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '<ruby>足<rt>た</rt></ruby>して $y$ を<ruby>消去<rt>しょうきょ</rt></ruby>',
+      title:
+        '<ruby>足<rt>た</rt></ruby>して $y$ を<ruby>消去<rt>しょうきょ</rt></ruby>',
       steps: [
         {
           formula:
@@ -92,7 +93,8 @@ export const eliminationChat: HistoryChat = {
           formula: '$x = 5$',
           isResult: true,
           animateInsert: true,
-          annotation: '<ruby>両辺<rt>りょうへん</rt></ruby>を $2$ で<ruby>割<rt>わ</rt></ruby>る',
+          annotation:
+            '<ruby>両辺<rt>りょうへん</rt></ruby>を $2$ で<ruby>割<rt>わ</rt></ruby>る',
         },
         {
           formula: '$5 + y = 7 \\quad \\Rightarrow \\quad y = 2$',
@@ -115,7 +117,8 @@ export const eliminationChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '$\\begin{cases} 2x + y = 9 \\\\ 2x - y = 3 \\end{cases}$ を<ruby>加減法<rt>かげんほう</rt></ruby>で<ruby>解<rt>と</rt></ruby>くと $x$ は？',
+      question:
+        '$\\begin{cases} 2x + y = 9 \\\\ 2x - y = 3 \\end{cases}$ を<ruby>加減法<rt>かげんほう</rt></ruby>で<ruby>解<rt>と</rt></ruby>くと $x$ は？',
       options: [
         { letter: 'A', text: '$x = 2$', correct: false },
         { letter: 'B', text: '$x = 6$', correct: false },
@@ -165,10 +168,12 @@ export const eliminationChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '②を $2$ <ruby>倍<rt>ばい</rt></ruby>して<ruby>係数<rt>けいすう</rt></ruby>をそろえる',
+      title:
+        '②を $2$ <ruby>倍<rt>ばい</rt></ruby>して<ruby>係数<rt>けいすう</rt></ruby>をそろえる',
       steps: [
         {
-          formula: "$\\textcircled{2} \\times 2 \\Rightarrow \\textcircled{2}'\\ : 2x + 2y = 12$",
+          formula:
+            "$\\textcircled{2} \\times 2 \\Rightarrow \\textcircled{2}'\\ : 2x + 2y = 12$",
           annotation:
             '$x$ の<ruby>係数<rt>けいすう</rt></ruby>が<ruby>両方<rt>りょうほう</rt></ruby> $2$ にそろった！',
         },
@@ -176,7 +181,8 @@ export const eliminationChat: HistoryChat = {
           formula:
             '$\\begin{array}{rrcl} & 2x + 3y &=& 16 \\\\ -) & 2x + 2y &=& 12 \\\\ \\hline & y &=& 4 \\end{array}$',
           animateInsert: true,
-          annotation: "$\\textcircled{1} - \\textcircled{2}'$ で $x$ が<ruby>消<rt>き</rt></ruby>えた",
+          annotation:
+            "$\\textcircled{1} - \\textcircled{2}'$ で $x$ が<ruby>消<rt>き</rt></ruby>えた",
         },
         {
           formula: '$x + 4 = 6 \\quad \\Rightarrow \\quad x = 2$',
@@ -206,7 +212,8 @@ export const eliminationChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '$\\begin{cases} 3x + y = 10 \\\\ x + y = 4 \\end{cases}$ を<ruby>加減法<rt>かげんほう</rt></ruby>で<ruby>解<rt>と</rt></ruby>くと $x$ は？',
+      question:
+        '$\\begin{cases} 3x + y = 10 \\\\ x + y = 4 \\end{cases}$ を<ruby>加減法<rt>かげんほう</rt></ruby>で<ruby>解<rt>と</rt></ruby>くと $x$ は？',
       options: [
         { letter: 'A', text: '$x = 2$', correct: false },
         { letter: 'B', text: '$x = 4$', correct: false },
@@ -256,27 +263,32 @@ export const eliminationChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '<ruby>両方<rt>りょうほう</rt></ruby><ruby>定数倍<rt>ていすうばい</rt></ruby>して<ruby>解<rt>と</rt></ruby>く',
+      title:
+        '<ruby>両方<rt>りょうほう</rt></ruby><ruby>定数倍<rt>ていすうばい</rt></ruby>して<ruby>解<rt>と</rt></ruby>く',
       steps: [
         {
-          formula: "$\\textcircled{1} \\times 3 \\Rightarrow \\textcircled{1}'\\ : 6x + 9y = 36$",
+          formula:
+            "$\\textcircled{1} \\times 3 \\Rightarrow \\textcircled{1}'\\ : 6x + 9y = 36$",
           annotation: '①を $3$ <ruby>倍<rt>ばい</rt></ruby>',
         },
         {
-          formula: "$\\textcircled{2} \\times 2 \\Rightarrow \\textcircled{2}'\\ : 6x + 4y = 26$",
+          formula:
+            "$\\textcircled{2} \\times 2 \\Rightarrow \\textcircled{2}'\\ : 6x + 4y = 26$",
           annotation: '②を $2$ <ruby>倍<rt>ばい</rt></ruby>',
         },
         {
           formula:
             '$\\begin{array}{rrcl} & 6x + 9y &=& 36 \\\\ -) & 6x + 4y &=& 26 \\\\ \\hline & 5y &=& 10 \\end{array}$',
           animateInsert: true,
-          annotation: "$\\textcircled{1}' - \\textcircled{2}'$ で $x$ が<ruby>消<rt>き</rt></ruby>えた",
+          annotation:
+            "$\\textcircled{1}' - \\textcircled{2}'$ で $x$ が<ruby>消<rt>き</rt></ruby>えた",
         },
         {
           formula: '$y = 2$',
           isResult: true,
           animateInsert: true,
-          annotation: '<ruby>両辺<rt>りょうへん</rt></ruby>を $5$ で<ruby>割<rt>わ</rt></ruby>る',
+          annotation:
+            '<ruby>両辺<rt>りょうへん</rt></ruby>を $5$ で<ruby>割<rt>わ</rt></ruby>る',
         },
         {
           formula: '$3x + 4 = 13 \\quad \\Rightarrow \\quad x = 3$',
@@ -299,15 +311,32 @@ export const eliminationChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '$\\begin{cases} 3x + 4y = 18 \\\\ 5x + 2y = 16 \\end{cases}$ で $y$ を<ruby>消<rt>け</rt></ruby>すには②を<ruby>何倍<rt>なんばい</rt></ruby>する？',
+      question:
+        '① $3x+4y=18$、② $5x+2y=16$。①と $y$ の係数をそろえるには、②を何倍する？',
       options: [
-        { letter: 'A', text: '$3$ <ruby>倍<rt>ばい</rt></ruby>', correct: false },
-        { letter: 'B', text: '$2$ <ruby>倍<rt>ばい</rt></ruby>', correct: true },
-        { letter: 'C', text: '$4$ <ruby>倍<rt>ばい</rt></ruby>', correct: false },
-        { letter: 'D', text: '$5$ <ruby>倍<rt>ばい</rt></ruby>', correct: false },
+        {
+          letter: 'A',
+          text: '$3$ <ruby>倍<rt>ばい</rt></ruby>',
+          correct: false,
+        },
+        {
+          letter: 'B',
+          text: '$2$ <ruby>倍<rt>ばい</rt></ruby>',
+          correct: true,
+        },
+        {
+          letter: 'C',
+          text: '$4$ <ruby>倍<rt>ばい</rt></ruby>',
+          correct: false,
+        },
+        {
+          letter: 'D',
+          text: '$5$ <ruby>倍<rt>ばい</rt></ruby>',
+          correct: false,
+        },
       ],
       explanation:
-        '$y$ の<ruby>係数<rt>けいすう</rt></ruby>は $4$ と $2$。②を $\\textcolor{#D97706}{2}$ <ruby>倍<rt>ばい</rt></ruby>すれば<ruby>係数<rt>けいすう</rt></ruby>が $4$ にそろう。\n①−②\'で $y$ が<ruby>消<rt>き</rt></ruby>える！',
+        "$y$ の<ruby>係数<rt>けいすう</rt></ruby>は $4$ と $2$。②を $\\textcolor{#D97706}{2}$ <ruby>倍<rt>ばい</rt></ruby>すれば<ruby>係数<rt>けいすう</rt></ruby>が $4$ にそろう。\n①−②'で $y$ が<ruby>消<rt>き</rt></ruby>える！",
     },
     // ===== セクション4: 引き算で消す場合 =====
     {
@@ -337,7 +366,8 @@ export const eliminationChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '<ruby>引<rt>ひ</rt></ruby>くときの<ruby>注意<rt>ちゅうい</rt></ruby>',
+      title:
+        '<ruby>引<rt>ひ</rt></ruby>くときの<ruby>注意<rt>ちゅうい</rt></ruby>',
       steps: [
         {
           formula:
@@ -381,7 +411,8 @@ export const eliminationChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '$\\begin{cases} 3x + 2y = 8 \\\\ 2x + 5y = 9 \\end{cases}$ を<ruby>加減法<rt>かげんほう</rt></ruby>で<ruby>解<rt>と</rt></ruby>くとき、$y$ を<ruby>消<rt>け</rt></ruby>すには①を<ruby>何倍<rt>なんばい</rt></ruby>、②を<ruby>何倍<rt>なんばい</rt></ruby>する？',
+      question:
+        '① $3x+2y=8$、② $2x+5y=9$。$y$ の係数を両方とも $10$ にするには？',
       options: [
         { letter: 'A', text: '①×2、②×3', correct: false },
         { letter: 'B', text: '①×5、②×3', correct: false },
@@ -397,7 +428,7 @@ export const eliminationChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '$\\begin{cases} 4x + 3y = 19 \\\\ 4x + y = 13 \\end{cases}$ で①−②を<ruby>計算<rt>けいさん</rt></ruby>すると？',
+      question: '① $4x+3y=19$、② $4x+y=13$。①から②を辺々引くと？',
       options: [
         { letter: 'A', text: '$2y = 6$', correct: true },
         { letter: 'B', text: '$4y = 6$', correct: false },

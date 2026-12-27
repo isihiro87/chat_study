@@ -147,7 +147,8 @@ export const kofunEraChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '稲荷山古墳の鉄剣に刻まれていた大王の名前は？',
+      question:
+        '埼玉県の稲荷山古墳から出土した鉄剣に、金の文字で名前が刻まれた人物は？',
       options: [
         { letter: 'A', text: '聖徳太子', correct: false },
         { letter: 'B', text: 'ワカタケル大王', correct: true },

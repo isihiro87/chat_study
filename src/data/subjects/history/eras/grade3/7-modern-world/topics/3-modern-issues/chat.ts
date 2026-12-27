@@ -150,7 +150,7 @@ export const modernIssuesChat: HistoryChat = {
       options: [
         { letter: 'A', text: 'APEC', correct: false },
         { letter: 'B', text: 'MDGs', correct: false },
-        { letter: 'C', text: 'SDGs（持続可能な開発目標）', correct: true },
+        { letter: 'C', text: 'SDGs', correct: true },
         { letter: 'D', text: 'ODA', correct: false },
       ],
       explanation:

@@ -22,7 +22,7 @@ for(const label of ['すべて','中1理科','中2理科','中3理科','中1地�
 html+='</nav><main>';
 let n=0;
 for(const [src,f] of cards){
- const labels=[...new Set(f.links.map(({id})=>id.startsWith('sci')?'中'+id[3]+'理科':id.startsWith('geo')?'中'+id[3]+'地理':/^(jomon-era|yayoi-era|kofun-era|tenpyo-culture|kamakura-society|three-capitals)$/.test(id)?'歴史':'その他'))].join(' ');
+ const labels=[...new Set(f.links.map(({id})=>id.startsWith('sci')?'中'+id[3]+'理科':id.startsWith('geo')?'中'+id[3]+'地理':/^(eng-|math-)/.test(id)?'その他':'歴史'))].join(' ');
  const data='data:image/webp;base64,'+fs.readFileSync('public'+src).toString('base64');
  html+='<article data-tags="'+labels+'"><small>'+String(++n).padStart(2,'0')+'　'+labels+'</small><button aria-label="図を拡大"><img alt="'+esc(f.alt)+'" src="'+data+'"></button><h2>'+esc(f.alt)+'</h2><p>'+esc(f.caption||'')+(weatherSources[src]?'<br>出典　気象庁「日々の天気図」2024年'+weatherSources[src][1]+'（抜粋）':'')+'</p>'+f.links.map(({id,name})=>'<a href="http://127.0.0.1:4176/chat/'+id+'/" target="_blank">'+esc(name)+' を開く ↗</a>').join('')+'</article>';
 }

@@ -96,7 +96,8 @@ export const neutralizationChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '塩酸（HCl）と水酸化ナトリウム（NaOH）の中和でできる塩（えん）は？',
+      question:
+        '塩酸（HCl）と水酸化ナトリウム（NaOH）の中和でできる塩（えん）は？',
       options: [
         { letter: 'A', text: '塩化カリウム', correct: false },
         { letter: 'B', text: '硫酸ナトリウム', correct: false },
@@ -169,7 +170,8 @@ export const neutralizationChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '硫酸と水酸化バリウムの中和で白い沈殿ができる物質は？',
+      question:
+        '硫酸と水酸化バリウム水溶液を混ぜたとき、白い沈殿となる物質は？',
       options: [
         { letter: 'A', text: '塩化ナトリウム', correct: false },
         { letter: 'B', text: '炭酸カルシウム', correct: false },

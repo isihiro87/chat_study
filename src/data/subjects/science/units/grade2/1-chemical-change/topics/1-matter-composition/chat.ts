@@ -199,15 +199,27 @@ export const matterCompositionChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '原子の性質として正しいものはどれ？',
+      question: '化学変化の前後で、原子はどうなる？',
       options: [
-        { letter: 'A', text: '化学変化で別の原子に変わることがある', correct: false },
-        { letter: 'B', text: 'それ以上分割できない', correct: true },
-        { letter: 'C', text: '化学変化で新しくできることがある', correct: false },
+        {
+          letter: 'A',
+          text: '化学変化で別の原子に変わることがある',
+          correct: false,
+        },
+        {
+          letter: 'B',
+          text: '一つの原子がさらに小さな粒に分かれることはない',
+          correct: true,
+        },
+        {
+          letter: 'C',
+          text: '化学変化で新しくできることがある',
+          correct: false,
+        },
         { letter: 'D', text: '化学変化でなくなることがある', correct: false },
       ],
       explanation:
-        '<strong>正解はB「それ以上<ruby>分割<rp>(</rp><rt>ぶんかつ</rt><rp>)</rp></ruby>できない」</strong>です。<ruby>原子<rp>(</rp><rt>げんし</rt><rp>)</rp></ruby>は分割不可・他の<ruby>種類<rp>(</rp><rt>しゅるい</rt><rp>)</rp></ruby>に変わらない・なくならないし新しくできない、の3つの<ruby>性質<rp>(</rp><rt>せいしつ</rt><rp>)</rp></ruby>をもちます。',
+        '化学変化では原子の組み合わせが変わります。原子そのものが分かれたり消えたりしないので、種類ごとの数は反応の前後で同じです。',
     },
     {
       type: 'date',

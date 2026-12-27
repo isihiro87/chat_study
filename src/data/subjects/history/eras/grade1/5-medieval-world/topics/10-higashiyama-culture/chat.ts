@@ -96,7 +96,8 @@ export const higashiyamaCultureChat: HistoryChat = {
         { letter: 'C', text: '平等院', correct: false },
         { letter: 'D', text: '龍安寺', correct: false },
       ],
-      explanation: '<strong>正解はB「<ruby>銀閣<rp>(</rp><rt>ぎんかく</rt><rp>)</rp></ruby>」</strong>です。8代将軍<strong><ruby>足利義政<rp>(</rp><rt>あしかがよしまさ</rt><rp>)</rp></ruby></strong>が建てた<ruby>銀閣<rp>(</rp><rt>ぎんかく</rt><rp>)</rp></ruby>（<ruby>慈照寺<rp>(</rp><rt>じしょうじ</rt><rp>)</rp></ruby>）は、<ruby>東山文化<rp>(</rp><rt>ひがしやまぶんか</rt><rp>)</rp></ruby>を代表する<ruby>簡素<rp>(</rp><rt>かんそ</rt><rp>)</rp></ruby>で深みのある建物です。',
+      explanation:
+        '<strong>正解はB「<ruby>銀閣<rp>(</rp><rt>ぎんかく</rt><rp>)</rp></ruby>」</strong>です。8代将軍<strong><ruby>足利義政<rp>(</rp><rt>あしかがよしまさ</rt><rp>)</rp></ruby></strong>が建てた<ruby>銀閣<rp>(</rp><rt>ぎんかく</rt><rp>)</rp></ruby>（<ruby>慈照寺<rp>(</rp><rt>じしょうじ</rt><rp>)</rp></ruby>）は、<ruby>東山文化<rp>(</rp><rt>ひがしやまぶんか</rt><rp>)</rp></ruby>を代表する<ruby>簡素<rp>(</rp><rt>かんそ</rt><rp>)</rp></ruby>で深みのある建物です。',
     },
     {
       type: 'date',
@@ -160,7 +161,8 @@ export const higashiyamaCultureChat: HistoryChat = {
         { letter: 'C', text: '尾形光琳', correct: false },
         { letter: 'D', text: '雪舟', correct: true },
       ],
-      explanation: '<strong>正解はD「<ruby>雪舟<rp>(</rp><rt>せっしゅう</rt><rp>)</rp></ruby>」</strong>です。<strong>雪舟</strong>は明に<ruby>渡<rp>(</rp><rt>わた</rt><rp>)</rp></ruby>って<ruby>水墨画<rp>(</rp><rt>すいぼくが</rt><rp>)</rp></ruby>を学び、日本独自の水墨画を大成しました。代表作は「<ruby>秋冬山水図<rp>(</rp><rt>しゅうとうさんすいず</rt><rp>)</rp></ruby>」です。',
+      explanation:
+        '<strong>正解はD「<ruby>雪舟<rp>(</rp><rt>せっしゅう</rt><rp>)</rp></ruby>」</strong>です。<strong>雪舟</strong>は明に<ruby>渡<rp>(</rp><rt>わた</rt><rp>)</rp></ruby>って<ruby>水墨画<rp>(</rp><rt>すいぼくが</rt><rp>)</rp></ruby>を学び、日本独自の水墨画を大成しました。代表作は「<ruby>秋冬山水図<rp>(</rp><rt>しゅうとうさんすいず</rt><rp>)</rp></ruby>」です。',
     },
     {
       type: 'date',
@@ -211,14 +213,15 @@ export const higashiyamaCultureChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '室町時代に始まった、質素で静かな美を大切にするお茶の文化を何という？',
+      question: '安土桃山時代に千利休が大成し、わびの精神を重んじた文化は？',
       options: [
         { letter: 'A', text: '連歌', correct: false },
         { letter: 'B', text: '生け花', correct: false },
         { letter: 'C', text: '枯山水', correct: false },
         { letter: 'D', text: '茶の湯', correct: true },
       ],
-      explanation: '<strong>正解はD「<ruby>茶<rp>(</rp><rt>ちゃ</rt><rp>)</rp></ruby>の<ruby>湯<rp>(</rp><rt>ゆ</rt><rp>)</rp></ruby>」</strong>です。<ruby>室町時代<rp>(</rp><rt>むろまちじだい</rt><rp>)</rp></ruby>に始まった<ruby>茶<rp>(</rp><rt>ちゃ</rt><rp>)</rp></ruby>の<ruby>湯<rp>(</rp><rt>ゆ</rt><rp>)</rp></ruby>（<ruby>侘<rp>(</rp><rt>わ</rt><rp>)</rp></ruby>び<ruby>茶<rp>(</rp><rt>ちゃ</rt><rp>)</rp></ruby>）は、現在の<ruby>茶道<rp>(</rp><rt>さどう</rt><rp>)</rp></ruby>の<ruby>起源<rp>(</rp><rt>きげん</rt><rp>)</rp></ruby>です。',
+      explanation:
+        '<strong>正解はD「<ruby>茶<rp>(</rp><rt>ちゃ</rt><rp>)</rp></ruby>の<ruby>湯<rp>(</rp><rt>ゆ</rt><rp>)</rp></ruby>」</strong>です。<ruby>室町時代<rp>(</rp><rt>むろまちじだい</rt><rp>)</rp></ruby>に始まった<ruby>茶<rp>(</rp><rt>ちゃ</rt><rp>)</rp></ruby>の<ruby>湯<rp>(</rp><rt>ゆ</rt><rp>)</rp></ruby>（<ruby>侘<rp>(</rp><rt>わ</rt><rp>)</rp></ruby>び<ruby>茶<rp>(</rp><rt>ちゃ</rt><rp>)</rp></ruby>）は、現在の<ruby>茶道<rp>(</rp><rt>さどう</rt><rp>)</rp></ruby>の<ruby>起源<rp>(</rp><rt>きげん</rt><rp>)</rp></ruby>です。',
     },
     {
       type: 'date',
@@ -276,7 +279,8 @@ export const higashiyamaCultureChat: HistoryChat = {
         { letter: 'C', text: '書院造', correct: true },
         { letter: 'D', text: '武家造', correct: false },
       ],
-      explanation: '<strong>正解はC「<ruby>書院造<rp>(</rp><rt>しょいんづくり</rt><rp>)</rp></ruby>」</strong>です。<ruby>畳<rp>(</rp><rt>たたみ</rt><rp>)</rp></ruby>・<ruby>障子<rp>(</rp><rt>しょうじ</rt><rp>)</rp></ruby>・ふすまを使った建築様式で、<strong><ruby>東山文化<rp>(</rp><rt>ひがしやまぶんか</rt><rp>)</rp></ruby></strong>を代表し、現在の<ruby>和室<rp>(</rp><rt>わしつ</rt><rp>)</rp></ruby>の<ruby>原型<rp>(</rp><rt>げんけい</rt><rp>)</rp></ruby>です。',
+      explanation:
+        '<strong>正解はC「<ruby>書院造<rp>(</rp><rt>しょいんづくり</rt><rp>)</rp></ruby>」</strong>です。<ruby>畳<rp>(</rp><rt>たたみ</rt><rp>)</rp></ruby>・<ruby>障子<rp>(</rp><rt>しょうじ</rt><rp>)</rp></ruby>・ふすまを使った建築様式で、<strong><ruby>東山文化<rp>(</rp><rt>ひがしやまぶんか</rt><rp>)</rp></ruby></strong>を代表し、現在の<ruby>和室<rp>(</rp><rt>わしつ</rt><rp>)</rp></ruby>の<ruby>原型<rp>(</rp><rt>げんけい</rt><rp>)</rp></ruby>です。',
     },
     {
       type: 'end',

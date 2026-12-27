@@ -240,12 +240,16 @@ export const stateChangeChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '水が凍ると体積はどうなる？',
+      question: '同じ質量の水が凍ると、体積はどうなる？',
       options: [
         { letter: 'A', text: '小さくなる', correct: false },
         { letter: 'B', text: '大きくなる', correct: true },
         { letter: 'C', text: '変わらない', correct: false },
-        { letter: 'D', text: '質量が減る', correct: false },
+        {
+          letter: 'D',
+          text: '凍る前の温度だけで増減が逆になる',
+          correct: false,
+        },
       ],
       explanation:
         '<strong>正解はB「大きくなる」</strong>です。水は<ruby>例外<rp>(</rp><rt>れいがい</rt><rp>)</rp></ruby>で、<ruby>凍<rp>(</rp><rt>こお</rt><rp>)</rp></ruby>ると<ruby>結晶構造<rp>(</rp><rt>けっしょうこうぞう</rt><rp>)</rp></ruby>にすき<ruby>間<rp>(</rp><rt>ま</rt><rp>)</rp></ruby>が多く<ruby>体積<rp>(</rp><rt>たいせき</rt><rp>)</rp></ruby>が<ruby>増<rp>(</rp><rt>ふ</rt><rp>)</rp></ruby>えます。',

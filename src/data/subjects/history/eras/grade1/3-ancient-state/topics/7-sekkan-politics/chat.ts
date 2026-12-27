@@ -137,7 +137,8 @@ export const sekkanPoliticsChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '摂関政治の全盛期を築いた人物は？',
+      question:
+        '摂関政治の全盛期に「この世をば」で始まる望月の歌を詠んだ人物は？',
       options: [
         { letter: 'A', text: '藤原頼通', correct: false },
         { letter: 'B', text: '菅原道真', correct: false },
@@ -145,7 +146,7 @@ export const sekkanPoliticsChat: HistoryChat = {
         { letter: 'D', text: '藤原道長', correct: true },
       ],
       explanation:
-        '<strong>正解はD「<ruby>藤原道長<rp>(</rp><rt>ふじわらのみちなが</rt><rp>)</rp></ruby>」</strong>です。<ruby>道長<rp>(</rp><rt>みちなが</rt><rp>)</rp></ruby>は4人の<ruby>娘<rp>(</rp><rt>むすめ</rt><rp>)</rp></ruby>を天皇に<ruby>嫁<rp>(</rp><rt>とつ</rt><rp>)</rp></ruby>がせ、<ruby>摂関政治<rp>(</rp><rt>せっかんせいじ</rt><rp>)</rp></ruby>の<ruby>全盛期<rp>(</rp><rt>ぜんせいき</rt><rp>)</rp></ruby>を築きました。',
+        '藤原道長は娘たちを天皇のきさきにし、天皇の外戚として権力を握りました。息子の頼通は平等院鳳凰堂を建てた人物です。',
     },
     {
       type: 'end',

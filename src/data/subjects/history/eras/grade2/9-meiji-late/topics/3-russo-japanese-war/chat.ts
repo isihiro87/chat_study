@@ -69,12 +69,12 @@ export const russoJapaneseWarChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '1902年に日本とイギリスが結んだ同盟は？',
+      question: 'ロシアの東アジア進出を警戒し、日本が1902年に結んだ同盟は？',
       options: [
-        { letter: 'A', text: '日独同盟', correct: false },
-        { letter: 'B', text: '三国同盟', correct: false },
+        { letter: 'A', text: '日独伊三国同盟', correct: false },
+        { letter: 'B', text: '三国協商', correct: false },
         { letter: 'C', text: '日英同盟', correct: true },
-        { letter: 'D', text: '日清同盟', correct: false },
+        { letter: 'D', text: '露仏同盟', correct: false },
       ],
       explanation:
         '<strong>正解はC「<ruby>日英同盟<rp>(</rp><rt>にちえいどうめい</rt><rp>)</rp></ruby>」</strong>です。ロシアの南下を<ruby>警戒<rp>(</rp><rt>けいかい</rt><rp>)</rp></ruby>する両国の<ruby>利害<rp>(</rp><rt>りがい</rt><rp>)</rp></ruby>が<ruby>一致<rp>(</rp><rt>いっち</rt><rp>)</rp></ruby>しました。',
@@ -140,7 +140,8 @@ export const russoJapaneseWarChat: HistoryChat = {
       type: 'image',
       src: '/images/history/grade2/9-meiji-late/russo-japanese-war-map.jpeg',
       alt: '日露戦争の戦場図',
-      caption: '日英同盟（1902年）を背景に、旅順・奉天・日本海海戦で勝利。ポーツマス条約（1905年）',
+      caption:
+        '日英同盟（1902年）を背景に、旅順・奉天・日本海海戦で勝利。ポーツマス条約（1905年）',
     },
     {
       type: 'summary-point',

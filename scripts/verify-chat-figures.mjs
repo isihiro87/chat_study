@@ -9,7 +9,7 @@ for (const id of Object.keys(extras)) assert.ok(chatLoaders[id], id);
 for (const prefix of ['geo', 'sci', 'history']) {
   let units = 0, sections = 0, total = 0, mapped = 0;
   for (const [id, load] of Object.entries(chatLoaders)) {
-    if (prefix === 'history' ? !extras[id] || /^(geo|sci)/.test(id) : !id.startsWith(prefix)) continue;
+    if (prefix === 'history' ? /^(geo|sci|math-|eng-)/.test(id) : !id.startsWith(prefix)) continue;
     const chat = await load();
     const { figures, attached } = chatFigures(chat);
     units++;
@@ -46,7 +46,8 @@ for (const [id, map] of Object.entries(figureTiming)) {
     assert.ok(!chat.content.slice(Math.min(i,target),Math.max(i,target)).some(c=>c.type==='quiz'),label);
     const figure = figures.get(target);
     assert.ok(figure && fs.statSync('public' + figure.src).size, label);
-    if (!/^(sci|geo)/.test(id)) assert.equal(figure.src,chat.content[i].src,label);
+    const edit = extras[id]?.[target];
+    if (!/^(sci|geo)/.test(id)) assert.equal(edit?.replaces ?? figure.src,chat.content[i].src,label);
     timed++;
   }
 }

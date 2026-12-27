@@ -1,3 +1,4 @@
+import { desktopTyping, typingLink } from '../utils/typingLink';
 import { useState, useCallback, useMemo, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { ArrowLeft, Home, Clock, Star, X } from 'lucide-react';
@@ -9,11 +10,8 @@ import {
   markPopupShown,
 } from '../utils/sessionStudyTracker';
 import { TabBar } from '../components/common/TabBar';
-import { VideoPlayer } from '../components/learning/VideoPlayer';
-import { FlashcardDeck } from '../components/learning/FlashcardDeck';
 import { QuizView } from '../components/learning/QuizView';
 import { ChatContainer } from '../components/history-chat/ChatContainer';
-import { Header } from '../components/common/Header';
 import {
   getTopic,
   loadChat,
@@ -23,8 +21,8 @@ import {
 import { getSubject } from '../data/subjects';
 import { NotFoundPage } from './NotFoundPage';
 import { SEOHead } from '../components/common/SEOHead';
-import { saveQuizAttempt, saveFlashcardSession } from '../firebase/firestore';
-import { estimateReadingTime } from '../utils/estimateReadingTime';
+import { saveQuizAttempt } from '../firebase/firestore';
+import { lessonPlan } from '../utils/estimateReadingTime';
 import { trackEvent } from '../utils/gtag';
 import { classifyError, handleChunkError } from '../utils/classifyError';
 import { ErrorScreen } from '../components/common/ErrorScreen';
@@ -60,19 +58,15 @@ export function LearningPage() {
   const [isLoading, setIsLoading] = useState(true);
   const [loadError, setLoadError] = useState<LoadErrorType | null>(null);
 
+  const typingHref = topic && desktopTyping() ? typingLink(topic) : undefined;
   const [activeTab, setActiveTabRaw] = useState<TabType>(() => {
     if (topicId) {
       const saved = sessionStorage.getItem(`activeTab:${topicId}`);
-      if (
-        saved === 'chat' ||
-        saved === 'flashcard' ||
-        saved === 'quiz' ||
-        saved === 'video'
-      ) {
+      if (saved === 'chat' || saved === 'quiz') {
         return saved;
       }
     }
-    return topic?.chatId ? 'chat' : 'flashcard';
+    return topic?.chatId ? 'chat' : 'quiz';
   });
   const setActiveTab = useCallback(
     (tab: TabType) => {
@@ -83,7 +77,6 @@ export function LearningPage() {
     },
     [topicId]
   );
-  const [cardProgress, setCardProgress] = useState({ current: 1, total: 1 });
   const [quizProgress, setQuizProgress] = useState({ current: 1, total: 1 });
   const [chatProgress, setChatProgress] = useState({ current: 0, total: 1 });
   const [quizNewBest, setQuizNewBest] = useState(false);
@@ -108,7 +101,6 @@ export function LearningPage() {
 
   const {
     markChatRead,
-    markFlashcardCompleted,
     updateQuizScore,
     getTopicProgress,
     isBookmarked,
@@ -121,7 +113,6 @@ export function LearningPage() {
     if (!topicProgress) return [];
     const tabs: TabType[] = [];
     if (topicProgress.chatRead) tabs.push('chat');
-    if (topicProgress.flashcardCompleted) tabs.push('flashcard');
     if (topicProgress.quizBestScore !== null) tabs.push('quiz');
     return tabs;
   }, [topicProgress]);
@@ -175,7 +166,7 @@ export function LearningPage() {
 
   // チャットの推定読了時間
   const chatEstimatedMinutes = useMemo(() => {
-    return chat ? estimateReadingTime(chat.content) : 0;
+    return chat ? lessonPlan(chat).minutes : 0;
   }, [chat]);
 
   const hiddenTabs: TabType[] = useMemo(() => {
@@ -183,8 +174,6 @@ export function LearningPage() {
     if (!chat) hidden.push('chat');
     return hidden;
   }, [chat]);
-
-  const disabledTabs: TabType[] = ['video'];
 
   // 前後トピックのナビゲーション情報（era をまたぐ場合は各トピックの eraId を使用）
   const topicNavigation = useMemo(() => {
@@ -206,7 +195,13 @@ export function LearningPage() {
 
   // トピック変更時にデフォルトタブにリセット（別トピックへの遷移対応）
   useEffect(() => {
-    setActiveTab(topic?.chatId ? 'chat' : 'flashcard');
+    setActiveTab(
+      new URLSearchParams(window.location.search).get('mode') === 'quiz'
+        ? 'quiz'
+        : topic?.chatId
+          ? 'chat'
+          : 'quiz'
+    );
   }, [topicId, topic?.chatId, setActiveTab]);
 
   // タブ切り替え時にスクロール位置をリセット
@@ -214,14 +209,11 @@ export function LearningPage() {
     window.scrollTo(0, 0);
   }, [activeTab]);
 
-  // クイズ・フラッシュカード進行中のページ離脱確認
+  // クイズ進行中のページ離脱確認
   const isInProgress =
-    (activeTab === 'quiz' &&
-      quizProgress.current > 1 &&
-      quizProgress.current <= quizProgress.total) ||
-    (activeTab === 'flashcard' &&
-      cardProgress.current > 1 &&
-      cardProgress.current <= cardProgress.total);
+    activeTab === 'quiz' &&
+    quizProgress.current > 1 &&
+    quizProgress.current <= quizProgress.total;
   useEffect(() => {
     if (!isInProgress) return;
     const handler = (e: BeforeUnloadEvent) => {
@@ -230,13 +222,6 @@ export function LearningPage() {
     window.addEventListener('beforeunload', handler);
     return () => window.removeEventListener('beforeunload', handler);
   }, [isInProgress]);
-
-  const handleCardProgressChange = useCallback(
-    (current: number, total: number) => {
-      setCardProgress({ current, total });
-    },
-    []
-  );
 
   const handleQuizProgressChange = useCallback(
     (current: number, total: number) => {
@@ -258,36 +243,6 @@ export function LearningPage() {
   const handleChatComplete = useCallback(() => {
     if (topicId) markChatRead(topicId);
   }, [topicId, markChatRead]);
-
-  const handleFlashcardComplete = useCallback(() => {
-    if (topicId) {
-      markFlashcardCompleted(topicId);
-      trackEvent('flashcard_complete', topicId);
-    }
-  }, [topicId, markFlashcardCompleted]);
-
-  const handleFlashcardCompleteWithDetails = useCallback(
-    (data: {
-      totalCards: number;
-      firstRoundRemembered: number;
-      firstRoundTotal: number;
-      reviewRounds: number;
-      cardResults: {
-        cardId: string;
-        rememberedCount: number;
-        againCount: number;
-      }[];
-    }) => {
-      if (!topicId || !subjectId || !eraId) return;
-      saveFlashcardSession({
-        topicId,
-        subjectId,
-        eraId,
-        ...data,
-      });
-    },
-    [topicId, subjectId, eraId]
-  );
 
   const handleQuizComplete = useCallback(
     (score: number, total: number) => {
@@ -512,7 +467,7 @@ export function LearningPage() {
     <>
       <SEOHead
         title={`${topic.name}の解説と確認クイズ｜中学${subject?.name ?? '学習'}`}
-        description={`${topic.name}（${topic.subtitle}）をチャット解説・フラッシュカード・クイズで学べます。中学${subject?.name ?? ''}の定期テスト対策に。`}
+        description={`${topic.name}（${topic.subtitle}）をチャット解説とクイズで学べます。中学${subject?.name ?? ''}の定期テスト対策に。`}
         path={`/subjects/${subjectId}/eras/${eraId}/topics/${topicId}`}
         breadcrumbs={[
           { name: 'ホーム', path: '/' },
@@ -556,7 +511,7 @@ export function LearningPage() {
             key={`${topicId}-${contentKey}`}
             chat={chat}
             embedded
-            onNavigateToFlashcard={() => setActiveTab('flashcard')}
+            typingHref={typingHref}
             onNavigateToQuiz={() => setActiveTab('quiz')}
             onComplete={handleChatComplete}
             onProgressChange={handleChatProgressChange}
@@ -566,35 +521,6 @@ export function LearningPage() {
           />
         </div>
       )}
-
-      {/* フラッシュカードタブ（常にマウント、display制御で表示切替） */}
-      <div
-        className="flex h-dvh flex-col bg-gray-50"
-        style={{ display: activeTab === 'flashcard' ? 'flex' : 'none' }}
-      >
-        {progressHeader(cardProgress)}
-        <main className="flex-1 overflow-hidden">
-          <FlashcardDeck
-            key={`${topicId}-${contentKey}`}
-            cards={content.flashcards}
-            onProgressChange={handleCardProgressChange}
-            onComplete={handleFlashcardComplete}
-            onCompleteWithDetails={handleFlashcardCompleteWithDetails}
-            chatGPTInfo={
-              subjectId
-                ? {
-                    subjectId,
-                    topicName: topic.name,
-                    topicSubtitle: topic.subtitle,
-                  }
-                : undefined
-            }
-            subjectId={subjectId}
-            topicId={topicId}
-            resumeMode={resumeMode}
-          />
-        </main>
-      </div>
 
       {/* クイズタブ（常にマウント、display制御で表示切替） */}
       <div
@@ -628,23 +554,10 @@ export function LearningPage() {
         </main>
       </div>
 
-      {/* 動画タブ（常にマウント、display制御で表示切替） */}
-      <div
-        className="min-h-screen bg-gray-50 pb-16"
-        style={{ display: activeTab === 'video' ? 'block' : 'none' }}
-      >
-        <Header title={topic.name} subtitle={topic.subtitle} showBack />
-        <main className="mx-auto max-w-md px-4 py-4">
-          <VideoPlayer videos={content.videos} />
-        </main>
-      </div>
-
       {/* 初回オンボーディングバナー */}
       {showOnboarding && (
         <div className="fixed bottom-16 left-0 right-0 z-30 flex items-center justify-between bg-amber-50 px-4 py-2.5 text-xs text-amber-700 shadow-sm">
-          <span>
-            下のタブで「チャット解説」「フラッシュカード」「クイズ」を切り替えられます
-          </span>
+          <span>下のタブで「チャット」と「クイズ」を切り替えられます</span>
           <button
             onClick={() => {
               setShowOnboarding(false);
@@ -660,10 +573,10 @@ export function LearningPage() {
 
       {/* TabBar（共通、常に表示） */}
       <TabBar
+        typingHref={typingHref}
         activeTab={activeTab}
         onTabChange={setActiveTab}
         hiddenTabs={hiddenTabs}
-        disabledTabs={disabledTabs}
         completedTabs={completedTabs}
       />
 

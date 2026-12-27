@@ -67,7 +67,8 @@ export const internationalRelationsChat: HistoryChat = {
       type: 'image',
       src: '/images/history/grade2/8-meiji-early/iwakura-mission-map.jpeg',
       alt: '岩倉使節団の世界地図',
-      caption: '約1年10か月の視察。条約改正は失敗したが、近代化の方向性が確認された',
+      caption:
+        '約1年10か月の視察。条約改正は失敗したが、近代化の方向性が確認された',
     },
     {
       type: 'message',
@@ -156,7 +157,8 @@ export const internationalRelationsChat: HistoryChat = {
       type: 'image',
       src: '/images/history/grade2/8-meiji-early/meiji-borders-map.jpeg',
       alt: '明治期の国境画定',
-      caption: '樺太・千島交換条約（1875年）、琉球処分（1879年）、小笠原諸島（1876年）',
+      caption:
+        '樺太・千島交換条約（1875年）、琉球処分（1879年）、小笠原諸島（1876年）',
     },
     {
       type: 'summary-point',
@@ -164,7 +166,8 @@ export const internationalRelationsChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '1879年、琉球を沖縄県とした一連の動きを何という？',
+      question:
+        '1879年に首里城を明治政府が接収し、沖縄県を置くまでの一連の動きを何という？',
       options: [
         { letter: 'A', text: '廃藩置県', correct: false },
         { letter: 'B', text: '版籍奉還', correct: false },

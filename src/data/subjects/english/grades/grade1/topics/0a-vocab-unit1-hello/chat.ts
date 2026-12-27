@@ -110,8 +110,7 @@ export const unit1HelloVocabChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question:
-        '「<ruby>私<rt>わたし</rt></ruby>を ケン と<ruby>呼<rt>よ</rt></ruby>んでください」を<ruby>英語<rt>えいご</rt></ruby>で<ruby>言<rt>い</rt></ruby>うと？',
+      question: '「私をケンと呼んでください」を英語で言うと？',
       options: [
         { letter: 'A', text: 'Call I Ken.', correct: false },
         { letter: 'B', text: 'Call my Ken.', correct: false },
@@ -119,7 +118,7 @@ export const unit1HelloVocabChat: HistoryChat = {
         { letter: 'D', text: 'Call mine Ken.', correct: false },
       ],
       explanation:
-        '<strong><ruby>正解<rt>せいかい</rt></ruby>は C</strong>。「<ruby>呼<rt>よ</rt></ruby>ぶ」のうしろの「<ruby>私<rt>わたし</rt></ruby>を」は <strong>me</strong> を<ruby>使<rt>つか</rt></ruby>うよ。Call <strong>me</strong> Ken.（<ruby>私<rt>わたし</rt></ruby>をケンと<ruby>呼<rt>よ</rt></ruby>んで）',
+        'Call の後ろには「誰を」「何と」の順に置くよ。「私を」は me だから Call me Ken. だね。',
     },
 
     // ============================================================

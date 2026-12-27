@@ -73,10 +73,12 @@ export const quadFuncRealWorldChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '<ruby>制動距離<rt>せいどうきょり</rt></ruby>の<ruby>問題<rt>もんだい</rt></ruby>',
+      title:
+        '<ruby>制動距離<rt>せいどうきょり</rt></ruby>の<ruby>問題<rt>もんだい</rt></ruby>',
       steps: [
         {
-          formula: '<ruby>制動距離<rt>せいどうきょり</rt></ruby> $y$ m は<ruby>速度<rt>そくど</rt></ruby> $v$ km/h の2<ruby>乗<rt>じょう</rt></ruby>に<ruby>比例<rt>ひれい</rt></ruby>',
+          formula:
+            '<ruby>制動距離<rt>せいどうきょり</rt></ruby> $y$ m は<ruby>速度<rt>そくど</rt></ruby> $v$ km/h の2<ruby>乗<rt>じょう</rt></ruby>に<ruby>比例<rt>ひれい</rt></ruby>',
           annotation: '$y = av^2$ とおく',
         },
         {
@@ -88,11 +90,14 @@ export const quadFuncRealWorldChat: HistoryChat = {
           formula: '$y = 0.01v^2$',
           animateInsert: true,
           isResult: true,
-          annotation: 'これで<ruby>任意<rt>にんい</rt></ruby>の<ruby>速度<rt>そくど</rt></ruby>から<ruby>制動距離<rt>せいどうきょり</rt></ruby>が<ruby>求<rt>もと</rt></ruby>められる！',
+          annotation:
+            'これで<ruby>任意<rt>にんい</rt></ruby>の<ruby>速度<rt>そくど</rt></ruby>から<ruby>制動距離<rt>せいどうきょり</rt></ruby>が<ruby>求<rt>もと</rt></ruby>められる！',
         },
         {
-          formula: '<ruby>時速<rt>じそく</rt></ruby>60km → $y = 0.01 \\times 60^2 = 36$ m',
-          annotation: '<ruby>速度<rt>そくど</rt></ruby>2<ruby>倍<rt>ばい</rt></ruby>で<ruby>距離<rt>きょり</rt></ruby>は4<ruby>倍<rt>ばい</rt></ruby>（9m → 36m）',
+          formula:
+            '<ruby>時速<rt>じそく</rt></ruby>60km → $y = 0.01 \\times 60^2 = 36$ m',
+          annotation:
+            '<ruby>速度<rt>そくど</rt></ruby>2<ruby>倍<rt>ばい</rt></ruby>で<ruby>距離<rt>きょり</rt></ruby>は4<ruby>倍<rt>ばい</rt></ruby>（9m → 36m）',
         },
       ],
     },
@@ -109,7 +114,8 @@ export const quadFuncRealWorldChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '<ruby>制動距離<rt>せいどうきょり</rt></ruby> $y = 0.01v^2$ で<ruby>時速<rt>じそく</rt></ruby>90kmのとき<ruby>制動距離<rt>せいどうきょり</rt></ruby>は？',
+      question:
+        '速さが時速 $v$ km のとき、制動距離 $y$ m は $y=0.01v^2$ とする。時速90kmなら何m？',
       options: [
         { letter: 'A', text: '$81$ m', correct: true },
         { letter: 'B', text: '$90$ m', correct: false },
@@ -142,8 +148,10 @@ export const quadFuncRealWorldChat: HistoryChat = {
       title: 'ふりこの<ruby>問題<rt>もんだい</rt></ruby>',
       steps: [
         {
-          formula: 'ひもの<ruby>長<rt>なが</rt></ruby>さ $L$ cm、1<ruby>往復<rt>おうふく</rt></ruby>の<ruby>時間<rt>じかん</rt></ruby> $T$ <ruby>秒<rt>びょう</rt></ruby>',
-          annotation: '$T^2$ が $L$ に<ruby>比例<rt>ひれい</rt></ruby>する → $T^2 = aL$',
+          formula:
+            'ひもの<ruby>長<rt>なが</rt></ruby>さ $L$ cm、1<ruby>往復<rt>おうふく</rt></ruby>の<ruby>時間<rt>じかん</rt></ruby> $T$ <ruby>秒<rt>びょう</rt></ruby>',
+          annotation:
+            '$T^2$ が $L$ に<ruby>比例<rt>ひれい</rt></ruby>する → $T^2 = aL$',
         },
         {
           formula: '$L = 25$ のとき $T = 1$',
@@ -156,8 +164,10 @@ export const quadFuncRealWorldChat: HistoryChat = {
           isResult: true,
         },
         {
-          formula: '$L = 100$ のとき $T^2 = 4$ → $T = 2$ <ruby>秒<rt>びょう</rt></ruby>',
-          annotation: '$L$ が4<ruby>倍<rt>ばい</rt></ruby> → $T$ は2<ruby>倍<rt>ばい</rt></ruby>',
+          formula:
+            '$L = 100$ のとき $T^2 = 4$ → $T = 2$ <ruby>秒<rt>びょう</rt></ruby>',
+          annotation:
+            '$L$ が4<ruby>倍<rt>ばい</rt></ruby> → $T$ は2<ruby>倍<rt>ばい</rt></ruby>',
         },
       ],
     },
@@ -177,7 +187,8 @@ export const quadFuncRealWorldChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '<ruby>時速<rt>じそく</rt></ruby>40kmの<ruby>制動距離<rt>せいどうきょり</rt></ruby>が16mのとき、<ruby>時速<rt>じそく</rt></ruby>80kmの<ruby>制動距離<rt>せいどうきょり</rt></ruby>は？',
+      question:
+        '同じ条件で制動距離は速さの2乗に比例するものとする。時速40kmで16mなら、時速80kmでは何m？',
       options: [
         { letter: 'A', text: '$32$ m', correct: false },
         { letter: 'B', text: '$48$ m', correct: false },
@@ -193,7 +204,8 @@ export const quadFuncRealWorldChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: 'ふりこで $T^2 = 0.04L$ のとき、$T = 3$ <ruby>秒<rt>びょう</rt></ruby>にするには $L$ は<ruby>何<rt>なん</rt></ruby>cm？',
+      question:
+        'ふりこで $T^2 = 0.04L$ のとき、$T = 3$ <ruby>秒<rt>びょう</rt></ruby>にするには $L$ は<ruby>何<rt>なん</rt></ruby>cm？',
       options: [
         { letter: 'A', text: '$75$ cm', correct: false },
         { letter: 'B', text: '$225$ cm', correct: true },
@@ -230,11 +242,14 @@ export const quadFuncRealWorldChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '<ruby>図形<rt>ずけい</rt></ruby>の<ruby>移動<rt>いどう</rt></ruby>の<ruby>例<rt>れい</rt></ruby>',
+      title:
+        '<ruby>図形<rt>ずけい</rt></ruby>の<ruby>移動<rt>いどう</rt></ruby>の<ruby>例<rt>れい</rt></ruby>',
       steps: [
         {
-          formula: '1<ruby>辺<rt>ぺん</rt></ruby> 6cm の<ruby>正方形<rt>せいほうけい</rt></ruby>が $x$ cm <ruby>重<rt>かさ</rt></ruby>なるとき',
-          annotation: '<ruby>重<rt>かさ</rt></ruby>なる<ruby>部分<rt>ぶぶん</rt></ruby>は<ruby>直角二等辺三角形<rt>ちょっかくにとうへんさんかくけい</rt></ruby>',
+          formula:
+            '1<ruby>辺<rt>ぺん</rt></ruby> 6cm の<ruby>正方形<rt>せいほうけい</rt></ruby>が $x$ cm <ruby>重<rt>かさ</rt></ruby>なるとき',
+          annotation:
+            '<ruby>重<rt>かさ</rt></ruby>なる<ruby>部分<rt>ぶぶん</rt></ruby>は<ruby>直角二等辺三角形<rt>ちょっかくにとうへんさんかくけい</rt></ruby>',
         },
         {
           formula: '$y = \\frac{1}{2} \\times x \\times x = \\frac{1}{2}x^2$',
@@ -243,7 +258,8 @@ export const quadFuncRealWorldChat: HistoryChat = {
           annotation: '$0 \\leq x \\leq 6$ の<ruby>範囲<rt>はんい</rt></ruby>',
         },
         {
-          formula: '<ruby>面積<rt>めんせき</rt></ruby>が $8$ cm² のとき: $8 = \\frac{1}{2}x^2$ → $x^2 = 16$ → $x = 4$',
+          formula:
+            '<ruby>面積<rt>めんせき</rt></ruby>が $8$ cm² のとき: $8 = \\frac{1}{2}x^2$ → $x^2 = 16$ → $x = 4$',
           annotation: '$x > 0$ だから $x = 4$ cm',
         },
       ],
@@ -261,7 +277,8 @@ export const quadFuncRealWorldChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '<ruby>重<rt>かさ</rt></ruby>なる<ruby>面積<rt>めんせき</rt></ruby> $y = \\frac{1}{2}x^2$ で $y = 18$ のとき $x$ は？（$x > 0$）',
+      question:
+        '<ruby>重<rt>かさ</rt></ruby>なる<ruby>面積<rt>めんせき</rt></ruby> $y = \\frac{1}{2}x^2$ で $y = 18$ のとき $x$ は？（$x > 0$）',
       options: [
         { letter: 'A', text: '$x = 36$', correct: false },
         { letter: 'B', text: '$x = 9$', correct: false },
@@ -312,12 +329,29 @@ export const quadFuncRealWorldChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '<ruby>駐車料金<rt>ちゅうしゃりょうきん</rt></ruby>が「<ruby>最初<rt>さいしょ</rt></ruby>の1<ruby>時間<rt>じかん</rt></ruby>500<ruby>円<rt>えん</rt></ruby>、<ruby>以後<rt>いご</rt></ruby>30<ruby>分<rt>ぷん</rt></ruby>ごとに200<ruby>円<rt>えん</rt></ruby>」のとき、2<ruby>時間<rt>じかん</rt></ruby>30<ruby>分<rt>ぷん</rt></ruby>の<ruby>料金<rt>りょうきん</rt></ruby>は？',
+      question:
+        '<ruby>駐車料金<rt>ちゅうしゃりょうきん</rt></ruby>が「<ruby>最初<rt>さいしょ</rt></ruby>の1<ruby>時間<rt>じかん</rt></ruby>500<ruby>円<rt>えん</rt></ruby>、<ruby>以後<rt>いご</rt></ruby>30<ruby>分<rt>ぷん</rt></ruby>ごとに200<ruby>円<rt>えん</rt></ruby>」のとき、2<ruby>時間<rt>じかん</rt></ruby>30<ruby>分<rt>ぷん</rt></ruby>の<ruby>料金<rt>りょうきん</rt></ruby>は？',
       options: [
-        { letter: 'A', text: '$900$ <ruby>円<rt>えん</rt></ruby>', correct: false },
-        { letter: 'B', text: '$1100$ <ruby>円<rt>えん</rt></ruby>', correct: true },
-        { letter: 'C', text: '$1300$ <ruby>円<rt>えん</rt></ruby>', correct: false },
-        { letter: 'D', text: '$1500$ <ruby>円<rt>えん</rt></ruby>', correct: false },
+        {
+          letter: 'A',
+          text: '$900$ <ruby>円<rt>えん</rt></ruby>',
+          correct: false,
+        },
+        {
+          letter: 'B',
+          text: '$1100$ <ruby>円<rt>えん</rt></ruby>',
+          correct: true,
+        },
+        {
+          letter: 'C',
+          text: '$1300$ <ruby>円<rt>えん</rt></ruby>',
+          correct: false,
+        },
+        {
+          letter: 'D',
+          text: '$1500$ <ruby>円<rt>えん</rt></ruby>',
+          correct: false,
+        },
       ],
       explanation:
         '<ruby>最初<rt>さいしょ</rt></ruby>1<ruby>時間<rt>じかん</rt></ruby>: $500$<ruby>円<rt>えん</rt></ruby>。<ruby>残<rt>のこ</rt></ruby>り1<ruby>時間<rt>じかん</rt></ruby>30<ruby>分<rt>ぷん</rt></ruby> = 30<ruby>分<rt>ぷん</rt></ruby>×3<ruby>回<rt>かい</rt></ruby> → $200 \\times 3 = 600$<ruby>円<rt>えん</rt></ruby>。\n<ruby>合計<rt>ごうけい</rt></ruby> $500 + 600 = \\textcolor{#D97706}{1100}$<ruby>円<rt>えん</rt></ruby>',
@@ -328,12 +362,12 @@ export const quadFuncRealWorldChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '<ruby>次<rt>つぎ</rt></ruby>のうち<ruby>関数<rt>かんすう</rt></ruby>はどれ？',
+      question: '一つ目の値を決めると二つ目の値がただ一つに決まる関係は？',
       options: [
-        { letter: 'A', text: 'サイコロの<ruby>出<rt>で</rt></ruby>た<ruby>目<rt>め</rt></ruby>と<ruby>次<rt>つぎ</rt></ruby>に<ruby>出<rt>で</rt></ruby>る<ruby>目<rt>め</rt></ruby>の<ruby>関係<rt>かんけい</rt></ruby>', correct: false },
-        { letter: 'B', text: '<ruby>正方形<rt>せいほうけい</rt></ruby>の1<ruby>辺<rt>ぺん</rt></ruby>と<ruby>面積<rt>めんせき</rt></ruby>の<ruby>関係<rt>かんけい</rt></ruby>', correct: true },
-        { letter: 'C', text: '<ruby>名前<rt>なまえ</rt></ruby>と<ruby>誕生日<rt>たんじょうび</rt></ruby>の<ruby>関係<rt>かんけい</rt></ruby>', correct: false },
-        { letter: 'D', text: '<ruby>天気<rt>てんき</rt></ruby>と<ruby>気温<rt>きおん</rt></ruby>の<ruby>関係<rt>かんけい</rt></ruby>', correct: false },
+        { letter: 'A', text: 'サイコロの1回目の目と2回目の目', correct: false },
+        { letter: 'B', text: '正方形の1辺の長さと面積', correct: true },
+        { letter: 'C', text: '長方形の横の長さと面積', correct: false },
+        { letter: 'D', text: '三角形の底辺の長さと面積', correct: false },
       ],
       explanation:
         '1<ruby>辺<rt>ぺん</rt></ruby> $x$ が<ruby>決<rt>き</rt></ruby>まれば<ruby>面積<rt>めんせき</rt></ruby> $y = x^2$ も1つに<ruby>決<rt>き</rt></ruby>まるから<ruby>関数<rt>かんすう</rt></ruby>だよ。',

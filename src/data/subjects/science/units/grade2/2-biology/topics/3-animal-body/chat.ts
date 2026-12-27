@@ -150,12 +150,39 @@ export const animalBodyChat: HistoryChat = {
       explanation:
         '<strong>正解はA「<ruby>肝臓<rp>(</rp><rt>かんぞう</rt><rp>)</rp></ruby>」</strong>です。ブドウ<ruby>糖<rp>(</rp><rt>とう</rt><rp>)</rp></ruby>とアミノ<ruby>酸<rp>(</rp><rt>さん</rt><rp>)</rp></ruby>は<ruby>柔毛<rp>(</rp><rt>じゅうもう</rt><rp>)</rp></ruby>の<ruby>毛細<rp>(</rp><rt>もうさい</rt><rp>)</rp></ruby><ruby>血管<rp>(</rp><rt>けっかん</rt><rp>)</rp></ruby>に入り、まず<ruby>肝臓<rp>(</rp><rt>かんぞう</rt><rp>)</rp></ruby>へ運ばれます。',
     },
-    {type:'date', text:'だ<ruby>液<rp>(</rp><rt>えき</rt><rp>)</rp></ruby>の<ruby>実験<rp>(</rp><rt>じっけん</rt><rp>)</rp></ruby>'},
-    {type:'narrator', text:'だ<ruby>液<rp>(</rp><rt>えき</rt><rp>)</rp></ruby>による<ruby>消化<rp>(</rp><rt>しょうか</rt><rp>)</rp></ruby>を<ruby>確<rp>(</rp><rt>たし</rt><rp>)</rp></ruby>かめる<ruby>実験<rp>(</rp><rt>じっけん</rt><rp>)</rp></ruby>をやってみよう。'},
-    {type:'message', side:'left', characterId:'teacher', expression:'explaining', text:'デンプン<ruby>溶液<rp>(</rp><rt>ようえき</rt><rp>)</rp></ruby>にだ<ruby>液<rp>(</rp><rt>えき</rt><rp>)</rp></ruby>を入れた<ruby>試験管<rp>(</rp><rt>しけんかん</rt><rp>)</rp></ruby>Aと、水を入れた<ruby>試験管<rp>(</rp><rt>しけんかん</rt><rp>)</rp></ruby>Bを<strong>約37℃</strong>で10分<ruby>保温<rp>(</rp><rt>ほおん</rt><rp>)</rp></ruby>するよ。<ruby>体温<rp>(</rp><rt>たいおん</rt><rp>)</rp></ruby>に近い<ruby>温度<rp>(</rp><rt>おんど</rt><rp>)</rp></ruby>で<ruby>消化酵素<rp>(</rp><rt>しょうかこうそ</rt><rp>)</rp></ruby>がよくはたらくんだ'},
-    {type:'message', side:'right', characterId:'student', expression:'curious', text:'その後どうやって<ruby>確認<rp>(</rp><rt>かくにん</rt><rp>)</rp></ruby>するんですか？'},
-    {type:'message', side:'left', characterId:'teacher', expression:'excited', text:'<strong><span class="keyword">ベネジクト<ruby>液<rp>(</rp><rt>えき</rt><rp>)</rp></ruby></span></strong>を加えて<ruby>加熱<rp>(</rp><rt>かねつ</rt><rp>)</rp></ruby>！Aは<strong><ruby>赤褐色<rp>(</rp><rt>せきかっしょく</rt><rp>)</rp></ruby></strong>に変化するよ。デンプンが<ruby>麦芽糖<rp>(</rp><rt>ばくがとう</rt><rp>)</rp></ruby>に<ruby>分解<rp>(</rp><rt>ぶんかい</rt><rp>)</rp></ruby>された<ruby>証拠<rp>(</rp><rt>しょうこ</rt><rp>)</rp></ruby>だ。Bは変化しない'},
-    {type:'summary-point', text:'だ液＋デンプン→37℃で保温→<span class="keyword">ベネジクト液</span>で加熱→赤褐色＝麦芽糖ができた証拠'},
+    {
+      type: 'date',
+      text: 'だ<ruby>液<rp>(</rp><rt>えき</rt><rp>)</rp></ruby>の<ruby>実験<rp>(</rp><rt>じっけん</rt><rp>)</rp></ruby>',
+    },
+    {
+      type: 'narrator',
+      text: 'だ<ruby>液<rp>(</rp><rt>えき</rt><rp>)</rp></ruby>による<ruby>消化<rp>(</rp><rt>しょうか</rt><rp>)</rp></ruby>を<ruby>確<rp>(</rp><rt>たし</rt><rp>)</rp></ruby>かめる<ruby>実験<rp>(</rp><rt>じっけん</rt><rp>)</rp></ruby>をやってみよう。',
+    },
+    {
+      type: 'message',
+      side: 'left',
+      characterId: 'teacher',
+      expression: 'explaining',
+      text: 'デンプン<ruby>溶液<rp>(</rp><rt>ようえき</rt><rp>)</rp></ruby>にだ<ruby>液<rp>(</rp><rt>えき</rt><rp>)</rp></ruby>を入れた<ruby>試験管<rp>(</rp><rt>しけんかん</rt><rp>)</rp></ruby>Aと、水を入れた<ruby>試験管<rp>(</rp><rt>しけんかん</rt><rp>)</rp></ruby>Bを<strong>約37℃</strong>で10分<ruby>保温<rp>(</rp><rt>ほおん</rt><rp>)</rp></ruby>するよ。<ruby>体温<rp>(</rp><rt>たいおん</rt><rp>)</rp></ruby>に近い<ruby>温度<rp>(</rp><rt>おんど</rt><rp>)</rp></ruby>で<ruby>消化酵素<rp>(</rp><rt>しょうかこうそ</rt><rp>)</rp></ruby>がよくはたらくんだ',
+    },
+    {
+      type: 'message',
+      side: 'right',
+      characterId: 'student',
+      expression: 'curious',
+      text: 'その後どうやって<ruby>確認<rp>(</rp><rt>かくにん</rt><rp>)</rp></ruby>するんですか？',
+    },
+    {
+      type: 'message',
+      side: 'left',
+      characterId: 'teacher',
+      expression: 'excited',
+      text: '<strong><span class="keyword">ベネジクト<ruby>液<rp>(</rp><rt>えき</rt><rp>)</rp></ruby></span></strong>を加えて<ruby>加熱<rp>(</rp><rt>かねつ</rt><rp>)</rp></ruby>！Aは<strong><ruby>赤褐色<rp>(</rp><rt>せきかっしょく</rt><rp>)</rp></ruby></strong>に変化するよ。デンプンが<ruby>麦芽糖<rp>(</rp><rt>ばくがとう</rt><rp>)</rp></ruby>に<ruby>分解<rp>(</rp><rt>ぶんかい</rt><rp>)</rp></ruby>された<ruby>証拠<rp>(</rp><rt>しょうこ</rt><rp>)</rp></ruby>だ。Bは変化しない',
+    },
+    {
+      type: 'summary-point',
+      text: 'だ液＋デンプン→37℃で保温→<span class="keyword">ベネジクト液</span>で加熱→赤褐色＝麦芽糖ができた証拠',
+    },
     {
       type: 'quiz',
       question: 'だ液の実験で約37℃に保温する理由は？',
@@ -163,7 +190,11 @@ export const animalBodyChat: HistoryChat = {
         { letter: 'A', text: '水を蒸発させるため', correct: false },
         { letter: 'B', text: '細菌を殺すため', correct: false },
         { letter: 'C', text: 'デンプンを溶かすため', correct: false },
-        { letter: 'D', text: '体温に近い温度で消化酵素がよくはたらくから', correct: true },
+        {
+          letter: 'D',
+          text: '体温に近い温度で消化酵素がよくはたらくから',
+          correct: true,
+        },
       ],
       explanation:
         '<strong>正解はD</strong>です。<ruby>消化酵素<rp>(</rp><rt>しょうかこうそ</rt><rp>)</rp></ruby>は<ruby>体温<rp>(</rp><rt>たいおん</rt><rp>)</rp></ruby>に近い約37℃で最もよくはたらくため、この<ruby>温度<rp>(</rp><rt>おんど</rt><rp>)</rp></ruby>で<ruby>保温<rp>(</rp><rt>ほおん</rt><rp>)</rp></ruby>します。',
@@ -290,23 +321,50 @@ export const animalBodyChat: HistoryChat = {
       explanation:
         '<strong>正解はB「<ruby>肝臓<rp>(</rp><rt>かんぞう</rt><rp>)</rp></ruby>」</strong>です。<ruby>肝臓<rp>(</rp><rt>かんぞう</rt><rp>)</rp></ruby>は<ruby>有害<rp>(</rp><rt>ゆうがい</rt><rp>)</rp></ruby>なアンモニアを<ruby>無害<rp>(</rp><rt>むがい</rt><rp>)</rp></ruby>な<ruby>尿素<rp>(</rp><rt>にょうそ</rt><rp>)</rp></ruby>に変えます。<ruby>腎臓<rp>(</rp><rt>じんぞう</rt><rp>)</rp></ruby>は<ruby>血液<rp>(</rp><rt>けつえき</rt><rp>)</rp></ruby>から<ruby>不要物<rp>(</rp><rt>ふようぶつ</rt><rp>)</rp></ruby>をこし出して<ruby>尿<rp>(</rp><rt>にょう</rt><rp>)</rp></ruby>を作ります。',
     },
-    {type:'date', text:'<ruby>血管<rp>(</rp><rt>けっかん</rt><rp>)</rp></ruby>の<ruby>種類<rp>(</rp><rt>しゅるい</rt><rp>)</rp></ruby>'},
-    {type:'narrator', text:'<ruby>血管<rp>(</rp><rt>けっかん</rt><rp>)</rp></ruby>には3つの<ruby>種類<rp>(</rp><rt>しゅるい</rt><rp>)</rp></ruby>があります。それぞれの<ruby>特徴<rp>(</rp><rt>とくちょう</rt><rp>)</rp></ruby>を<ruby>覚<rp>(</rp><rt>おぼ</rt><rp>)</rp></ruby>えよう。'},
-    {type:'message', side:'left', characterId:'teacher', expression:'explaining', text:'<ruby>血管<rp>(</rp><rt>けっかん</rt><rp>)</rp></ruby>は3<ruby>種類<rp>(</rp><rt>しゅるい</rt><rp>)</rp></ruby>！<br/>・<strong><ruby>動脈<rp>(</rp><rt>どうみゃく</rt><rp>)</rp></ruby></strong>：<ruby>壁<rp>(</rp><rt>かべ</rt><rp>)</rp></ruby>が<ruby>厚<rp>(</rp><rt>あつ</rt><rp>)</rp></ruby>く<ruby>弾力<rp>(</rp><rt>だんりょく</rt><rp>)</rp></ruby>がある<br/>・<strong><ruby>静脈<rp>(</rp><rt>じょうみゃく</rt><rp>)</rp></ruby></strong>：<ruby>壁<rp>(</rp><rt>かべ</rt><rp>)</rp></ruby>が<ruby>薄<rp>(</rp><rt>うす</rt><rp>)</rp></ruby>く、<ruby>逆流<rp>(</rp><rt>ぎゃくりゅう</rt><rp>)</rp></ruby>を<ruby>防<rp>(</rp><rt>ふせ</rt><rp>)</rp></ruby>ぐ<strong><ruby>弁<rp>(</rp><rt>べん</rt><rp>)</rp></ruby></strong>がある<br/>・<strong><ruby>毛細<rp>(</rp><rt>もうさい</rt><rp>)</rp></ruby><ruby>血管<rp>(</rp><rt>けっかん</rt><rp>)</rp></ruby></strong>：<ruby>壁<rp>(</rp><rt>かべ</rt><rp>)</rp></ruby>が1<ruby>層<rp>(</rp><rt>そう</rt><rp>)</rp></ruby>で<ruby>非常<rp>(</rp><rt>ひじょう</rt><rp>)</rp></ruby>に<ruby>薄<rp>(</rp><rt>うす</rt><rp>)</rp></ruby>い'},
-    {type:'message', side:'right', characterId:'student', expression:'thinking', text:'<ruby>毛細<rp>(</rp><rt>もうさい</rt><rp>)</rp></ruby><ruby>血管<rp>(</rp><rt>けっかん</rt><rp>)</rp></ruby>の<ruby>壁<rp>(</rp><rt>かべ</rt><rp>)</rp></ruby>が<ruby>薄<rp>(</rp><rt>うす</rt><rp>)</rp></ruby>いのはなぜですか？'},
-    {type:'message', side:'left', characterId:'teacher', expression:'happy', text:'<ruby>養分<rp>(</rp><rt>ようぶん</rt><rp>)</rp></ruby>やO<sub>2</sub>、CO<sub>2</sub>などの<ruby>物質<rp>(</rp><rt>ぶっしつ</rt><rp>)</rp></ruby>を<ruby>効率<rp>(</rp><rt>こうりつ</rt><rp>)</rp></ruby>よく<ruby>交換<rp>(</rp><rt>こうかん</rt><rp>)</rp></ruby>するためだよ。<ruby>血<rp>(</rp><rt>けっ</rt><rp>)</rp></ruby>しょうの一部がしみ出て<strong><span class="keyword"><ruby>組織液<rp>(</rp><rt>そしきえき</rt><rp>)</rp></ruby></span></strong>となり、<ruby>細胞<rp>(</rp><rt>さいぼう</rt><rp>)</rp></ruby>との<ruby>物質<rp>(</rp><rt>ぶっしつ</rt><rp>)</rp></ruby>のやり取りをしているんだ'},
-    {type:'summary-point', text:'動脈＝壁が厚い。静脈＝弁あり。毛細血管＝壁が薄く物質交換。<span class="keyword">組織液</span>＝血しょうがしみ出たもの'},
+    {
+      type: 'date',
+      text: '<ruby>血管<rp>(</rp><rt>けっかん</rt><rp>)</rp></ruby>の<ruby>種類<rp>(</rp><rt>しゅるい</rt><rp>)</rp></ruby>',
+    },
+    {
+      type: 'narrator',
+      text: '<ruby>血管<rp>(</rp><rt>けっかん</rt><rp>)</rp></ruby>には3つの<ruby>種類<rp>(</rp><rt>しゅるい</rt><rp>)</rp></ruby>があります。それぞれの<ruby>特徴<rp>(</rp><rt>とくちょう</rt><rp>)</rp></ruby>を<ruby>覚<rp>(</rp><rt>おぼ</rt><rp>)</rp></ruby>えよう。',
+    },
+    {
+      type: 'message',
+      side: 'left',
+      characterId: 'teacher',
+      expression: 'explaining',
+      text: '<ruby>血管<rp>(</rp><rt>けっかん</rt><rp>)</rp></ruby>は3<ruby>種類<rp>(</rp><rt>しゅるい</rt><rp>)</rp></ruby>！<br/>・<strong><ruby>動脈<rp>(</rp><rt>どうみゃく</rt><rp>)</rp></ruby></strong>：<ruby>壁<rp>(</rp><rt>かべ</rt><rp>)</rp></ruby>が<ruby>厚<rp>(</rp><rt>あつ</rt><rp>)</rp></ruby>く<ruby>弾力<rp>(</rp><rt>だんりょく</rt><rp>)</rp></ruby>がある<br/>・<strong><ruby>静脈<rp>(</rp><rt>じょうみゃく</rt><rp>)</rp></ruby></strong>：<ruby>壁<rp>(</rp><rt>かべ</rt><rp>)</rp></ruby>が<ruby>薄<rp>(</rp><rt>うす</rt><rp>)</rp></ruby>く、<ruby>逆流<rp>(</rp><rt>ぎゃくりゅう</rt><rp>)</rp></ruby>を<ruby>防<rp>(</rp><rt>ふせ</rt><rp>)</rp></ruby>ぐ<strong><ruby>弁<rp>(</rp><rt>べん</rt><rp>)</rp></ruby></strong>がある<br/>・<strong><ruby>毛細<rp>(</rp><rt>もうさい</rt><rp>)</rp></ruby><ruby>血管<rp>(</rp><rt>けっかん</rt><rp>)</rp></ruby></strong>：<ruby>壁<rp>(</rp><rt>かべ</rt><rp>)</rp></ruby>が1<ruby>層<rp>(</rp><rt>そう</rt><rp>)</rp></ruby>で<ruby>非常<rp>(</rp><rt>ひじょう</rt><rp>)</rp></ruby>に<ruby>薄<rp>(</rp><rt>うす</rt><rp>)</rp></ruby>い',
+    },
+    {
+      type: 'message',
+      side: 'right',
+      characterId: 'student',
+      expression: 'thinking',
+      text: '<ruby>毛細<rp>(</rp><rt>もうさい</rt><rp>)</rp></ruby><ruby>血管<rp>(</rp><rt>けっかん</rt><rp>)</rp></ruby>の<ruby>壁<rp>(</rp><rt>かべ</rt><rp>)</rp></ruby>が<ruby>薄<rp>(</rp><rt>うす</rt><rp>)</rp></ruby>いのはなぜですか？',
+    },
+    {
+      type: 'message',
+      side: 'left',
+      characterId: 'teacher',
+      expression: 'happy',
+      text: '<ruby>養分<rp>(</rp><rt>ようぶん</rt><rp>)</rp></ruby>やO<sub>2</sub>、CO<sub>2</sub>などの<ruby>物質<rp>(</rp><rt>ぶっしつ</rt><rp>)</rp></ruby>を<ruby>効率<rp>(</rp><rt>こうりつ</rt><rp>)</rp></ruby>よく<ruby>交換<rp>(</rp><rt>こうかん</rt><rp>)</rp></ruby>するためだよ。<ruby>血<rp>(</rp><rt>けっ</rt><rp>)</rp></ruby>しょうの一部がしみ出て<strong><span class="keyword"><ruby>組織液<rp>(</rp><rt>そしきえき</rt><rp>)</rp></ruby></span></strong>となり、<ruby>細胞<rp>(</rp><rt>さいぼう</rt><rp>)</rp></ruby>との<ruby>物質<rp>(</rp><rt>ぶっしつ</rt><rp>)</rp></ruby>のやり取りをしているんだ',
+    },
+    {
+      type: 'summary-point',
+      text: '動脈＝壁が厚い。静脈＝弁あり。毛細血管＝壁が薄く物質交換。<span class="keyword">組織液</span>＝血しょうがしみ出たもの',
+    },
     {
       type: 'quiz',
-      question: '逆流を防ぐ弁があるのはどの血管？',
+      question: '脚から心臓へ血液を戻すとき、途中に逆流を防ぐ弁がある血管は？',
       options: [
         { letter: 'A', text: '静脈', correct: true },
         { letter: 'B', text: '動脈', correct: false },
         { letter: 'C', text: '毛細血管', correct: false },
-        { letter: 'D', text: 'リンパ管', correct: false },
+        { letter: 'D', text: '大動脈', correct: false },
       ],
       explanation:
-        '<strong>正解はA「<ruby>静脈<rp>(</rp><rt>じょうみゃく</rt><rp>)</rp></ruby>」</strong>です。<ruby>静脈<rp>(</rp><rt>じょうみゃく</rt><rp>)</rp></ruby>は<ruby>壁<rp>(</rp><rt>かべ</rt><rp>)</rp></ruby>が<ruby>薄<rp>(</rp><rt>うす</rt><rp>)</rp></ruby>いため、<ruby>逆流<rp>(</rp><rt>ぎゃくりゅう</rt><rp>)</rp></ruby>を<ruby>防<rp>(</rp><rt>ふせ</rt><rp>)</rp></ruby>ぐ<ruby>弁<rp>(</rp><rt>べん</rt><rp>)</rp></ruby>がついています。',
+        '脚の静脈では、筋肉が縮むと血管が押されて血液が移動します。弁が逆向きの流れを止めるので、血液は心臓へ向かいます。',
     },
     {
       type: 'end',

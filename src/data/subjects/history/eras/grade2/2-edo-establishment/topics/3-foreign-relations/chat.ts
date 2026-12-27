@@ -102,7 +102,8 @@ export const foreignRelationsEdoChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: 'オランダ商館長が幕府に提出した海外情報の報告書は？',
+      question:
+        '長崎の出島にいた商館長が幕府に提出した、海外の情勢を伝える報告書は？',
       options: [
         { letter: 'A', text: '解体新書', correct: false },
         { letter: 'B', text: 'オランダ風説書', correct: true },

@@ -1,0 +1,80 @@
+{
+  "geo1-asia-basics": {
+    "type": "image",
+    "src": "/images/chat/atlas-geo1-asia-basics.webp",
+    "alt": "アジア州の地図（1 中国、2 日本、3 インド、4 インドネシア、5 サウジアラビア、6 モンゴル）",
+    "caption": "アジア州の位置を確認しよう。番号は主な国の位置。タップで拡大。"
+  },
+  "geo1-europe-nature": {
+    "type": "image",
+    "src": "/images/chat/atlas-geo1-europe-nature.webp",
+    "alt": "ヨーロッパ州の地図（1 イギリス、2 フランス、3 ドイツ、4 イタリア、5 スペイン、6 ロシア）",
+    "caption": "ヨーロッパ州の位置を確認しよう。番号は主な国の位置。タップで拡大。"
+  },
+  "geo1-africa-nature": {
+    "type": "image",
+    "src": "/images/chat/atlas-geo1-africa-nature.webp",
+    "alt": "アフリカ州の地図（1 エジプト、2 ナイジェリア、3 ケニア、4 南アフリカ共和国、5 ガーナ、6 アルジェリア）",
+    "caption": "アフリカ州の位置を確認しよう。番号は主な国の位置。タップで拡大。"
+  },
+  "geo1-north-america-nature": {
+    "type": "image",
+    "src": "/images/chat/atlas-geo1-north-america-nature.webp",
+    "alt": "北アメリカ州の地図（1 カナダ、2 アメリカ合衆国、3 メキシコ、4 キューバ、5 パナマ）",
+    "caption": "北アメリカ州の位置を確認しよう。番号は主な国の位置。タップで拡大。"
+  },
+  "geo1-south-america-nature": {
+    "type": "image",
+    "src": "/images/chat/atlas-geo1-south-america-nature.webp",
+    "alt": "南アメリカ州の地図（1 ブラジル、2 アルゼンチン、3 チリ、4 ペルー、5 コロンビア）",
+    "caption": "南アメリカ州の位置を確認しよう。番号は主な国の位置。タップで拡大。"
+  },
+  "geo1-oceania-nature": {
+    "type": "image",
+    "src": "/images/chat/atlas-geo1-oceania-nature.webp",
+    "alt": "オセアニア州の地図（1 オーストラリア、2 ニュージーランド、3 パプアニューギニア、4 フィジー、5 サモア）",
+    "caption": "オセアニア州の位置を確認しよう。番号は主な国の位置。タップで拡大。"
+  },
+  "geo2-kyushu": {
+    "type": "image",
+    "src": "/images/chat/atlas-geo2-kyushu.webp",
+    "alt": "九州地方の地図（1 福岡、2 佐賀、3 長崎、4 熊本、5 大分、6 宮崎、7 鹿児島、8 沖縄）",
+    "caption": "九州地方の位置を確認しよう。番号は都道府県の位置。タップで拡大。"
+  },
+  "geo2-cs-nature": {
+    "type": "image",
+    "src": "/images/chat/atlas-geo2-cs-nature.webp",
+    "alt": "中国・四国地方の地図（1 鳥取、2 島根、3 岡山、4 広島、5 山口、6 徳島、7 香川、8 愛媛、9 高知）",
+    "caption": "中国・四国地方の位置を確認しよう。番号は都道府県の位置。タップで拡大。"
+  },
+  "geo2-kn-nature": {
+    "type": "image",
+    "src": "/images/chat/atlas-geo2-kn-nature.webp",
+    "alt": "近畿地方の地図（1 三重、2 滋賀、3 京都、4 大阪、5 兵庫、6 奈良、7 和歌山）",
+    "caption": "近畿地方の位置を確認しよう。番号は都道府県の位置。タップで拡大。"
+  },
+  "geo2-cb-tokai": {
+    "type": "image",
+    "src": "/images/chat/atlas-geo2-cb-tokai.webp",
+    "alt": "中部地方の地図（1 新潟、2 富山、3 石川、4 福井、5 山梨、6 長野、7 岐阜、8 静岡、9 愛知）",
+    "caption": "中部地方の位置を確認しよう。番号は都道府県の位置。タップで拡大。"
+  },
+  "geo2-kt-nature": {
+    "type": "image",
+    "src": "/images/chat/atlas-geo2-kt-nature.webp",
+    "alt": "関東地方の地図（1 茨城、2 栃木、3 群馬、4 埼玉、5 千葉、6 東京、7 神奈川）",
+    "caption": "関東地方の位置を確認しよう。番号は都道府県の位置。タップで拡大。"
+  },
+  "geo2-tohoku": {
+    "type": "image",
+    "src": "/images/chat/atlas-geo2-tohoku.webp",
+    "alt": "東北地方の地図（1 青森、2 岩手、3 宮城、4 秋田、5 山形、6 福島）",
+    "caption": "東北地方の位置を確認しよう。番号は都道府県の位置。タップで拡大。"
+  },
+  "geo2-hokkaido": {
+    "type": "image",
+    "src": "/images/chat/atlas-geo2-hokkaido.webp",
+    "alt": "北海道地方の地図（1 北海道）",
+    "caption": "北海道地方の位置を確認しよう。番号は都道府県の位置。タップで拡大。"
+  }
+}

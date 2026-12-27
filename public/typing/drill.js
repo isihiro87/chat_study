@@ -1348,8 +1348,10 @@
     prepare();
   };
   renderSets(); renderTiles(); syncChips(); updateStartLabel(); show('home');
-  if (data.lessonId) {
-    setId = data.lessonId;
+  const requestedSet = new URLSearchParams(location.search).get('set');
+  const linkedSet = requestedSet && ['rika','chizu-nihon','chizu-sekai'].includes(data.subject) && data.sets.find(s=>s.id===requestedSet && !s.review && !s.id.endsWith('-mix'));
+  if (data.lessonId || linkedSet) {
+    setId = data.lessonId || linkedSet.id;
     prepare();
   }
 })();

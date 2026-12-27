@@ -189,15 +189,15 @@ export const europeIssuesChat: HistoryChat = {
     {
       type: 'quiz',
       question:
-        'ロシアがパイプラインでヨーロッパに供給しているエネルギー資源は？',
+        'ロシアからヨーロッパへ、パイプラインで大量に運ばれてきた資源の組み合わせは？',
       options: [
-        { letter: 'A', text: '鉄鉱石と石炭', correct: false },
+        { letter: 'A', text: '石油と石炭', correct: false },
         { letter: 'B', text: '石油と天然ガス', correct: true },
-        { letter: 'C', text: 'ボーキサイトとレアメタル', correct: false },
-        { letter: 'D', text: '木材と羊毛', correct: false },
+        { letter: 'C', text: '石炭と天然ガス', correct: false },
+        { letter: 'D', text: '鉄鉱石と石炭', correct: false },
       ],
       explanation:
-        '<strong>正解はB</strong>です。ロシアは<ruby>石油<rp>(</rp><rt>せきゆ</rt><rp>)</rp></ruby>と<ruby>天然<rp>(</rp><rt>てんねん</rt><rp>)</rp></ruby>ガスをパイプラインでヨーロッパに<ruby>供給<rp>(</rp><rt>きょうきゅう</rt><rp>)</rp></ruby>しています。',
+        '石油は液体、天然ガスは気体なので、どちらも管を通して遠くまで運べます。',
     },
     {
       type: 'end',

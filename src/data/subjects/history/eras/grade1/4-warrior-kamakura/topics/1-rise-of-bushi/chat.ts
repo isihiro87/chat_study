@@ -117,15 +117,16 @@ export const riseOfBushiChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '武士が血縁や主従関係で結んだ集団を何というか？',
+      question:
+        '平安時代、血縁や主従関係で結びつき、地域の土地を武力で守った集団は？',
       options: [
-        { letter: 'A', text: '守護', correct: false },
-        { letter: 'B', text: '御家人', correct: false },
+        { letter: 'A', text: '防人', correct: false },
+        { letter: 'B', text: '雑兵', correct: false },
         { letter: 'C', text: '武士団', correct: true },
-        { letter: 'D', text: '地頭', correct: false },
+        { letter: 'D', text: '僧兵', correct: false },
       ],
       explanation:
-        '<strong>正解はC「<ruby>武士団<rp>(</rp><rt>ぶしだん</rt><rp>)</rp></ruby>」</strong>です。<ruby>武士<rp>(</rp><rt>ぶし</rt><rp>)</rp></ruby>たちは<ruby>血縁<rp>(</rp><rt>けつえん</rt><rp>)</rp></ruby>関係や<ruby>主従<rp>(</rp><rt>しゅじゅう</rt><rp>)</rp></ruby>関係で結ばれた<strong>武士団</strong>を形成し、<ruby>惣領<rp>(</rp><rt>そうりょう</rt><rp>)</rp></ruby>を中心にまとまりました。',
+        '地方の武士たちは、一人では守りきれない土地を守るため、一族や家来をまとめて武士団をつくりました。',
     },
     {
       type: 'narrator',

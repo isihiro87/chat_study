@@ -130,15 +130,16 @@ export const kantoNatureChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '関東平野の台地を覆う火山灰が堆積した赤土の層を何というか？',
+      question:
+        '東京や埼玉の台地を覆う、火山灰が積もってできた赤土を何という？',
       options: [
         { letter: 'A', text: '関東ローム層', correct: true },
-        { letter: 'B', text: 'シラス台地', correct: false },
-        { letter: 'C', text: '洪積台地', correct: false },
-        { letter: 'D', text: 'ローム台地', correct: false },
+        { letter: 'B', text: 'シラス', correct: false },
+        { letter: 'C', text: '黒土', correct: false },
+        { letter: 'D', text: '砂れき層', correct: false },
       ],
       explanation:
-        '<strong>正解はA「<ruby>関東<rp>(</rp><rt>かんとう</rt><rp>)</rp></ruby>ローム<ruby>層<rp>(</rp><rt>そう</rt><rp>)</rp></ruby>」</strong>です。<ruby>火山灰<rp>(</rp><rt>かざんばい</rt><rp>)</rp></ruby>が<ruby>堆積<rp>(</rp><rt>たいせき</rt><rp>)</rp></ruby>してできた赤土の層で、水はけがよく<ruby>畑作<rp>(</rp><rt>はたさく</rt><rp>)</rp></ruby>に利用されています。',
+        '関東ローム層は、火山灰などが長い年月をかけて積もってできました。水はけのよい台地では畑作が盛んです。',
     },
     {
       type: 'date',

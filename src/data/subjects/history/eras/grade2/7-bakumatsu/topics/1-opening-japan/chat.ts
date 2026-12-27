@@ -83,7 +83,7 @@ export const openingJapanChat: HistoryChat = {
         { letter: 'D', text: 'リンカン', correct: false },
       ],
       explanation:
-        '<strong>正解はC「ペリー」</strong>です。<ruby>蒸気<rp>(</rp><rt>じょうき</rt><rp>)</rp></ruby>をあげる<ruby>黒船<rp>(</rp><rt>くろふね</rt><rp>)</rp></ruby>に人々は<ruby>驚<rp>(</rp><rt>おどろ</rt><rp>)</rp></ruby>き、日本の<ruby>開国<rp>(</rp><rt>かいこく</rt><rp>)</rp></ruby>を<ruby>迫<rp>(</rp><rt>せま</rt><rp>)</rp></ruby>りました。',
+        'アメリカのペリーは1853年、黒船を率いて浦賀に来航し、幕府に開国を求めました。翌年、日米和親条約が結ばれました。',
     },
     {
       type: 'message',
@@ -139,7 +139,8 @@ export const openingJapanChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '日米修好通商条約で日本が認めた、外国人を日本の法律で裁けない権利は？',
+      question:
+        '日米修好通商条約で、日本にいるアメリカ人の事件をアメリカの領事が裁くと認めた権利は？',
       options: [
         { letter: 'A', text: '関税自主権', correct: false },
         { letter: 'B', text: '領事裁判権', correct: true },

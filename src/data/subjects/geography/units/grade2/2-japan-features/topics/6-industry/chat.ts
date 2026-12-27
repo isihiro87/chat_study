@@ -171,7 +171,7 @@ export const industryChat: HistoryChat = {
     {
       type: 'quiz',
       question:
-        '関東から九州北部の太平洋沿いに工業地帯が連なる地域を何というか？',
+        '関東南部から瀬戸内を経て九州北部まで、工業地帯・地域が帯状に続く地域は？',
       options: [
         { letter: 'A', text: '東海道', correct: false },
         { letter: 'B', text: '四大工業地帯', correct: false },

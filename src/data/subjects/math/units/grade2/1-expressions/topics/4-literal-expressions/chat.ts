@@ -3,8 +3,10 @@ import type { HistoryChat } from '../../../../../../../../data/history-chat/type
 export const literalExpressionsChat: HistoryChat = {
   id: 'math-g2-literal-expr',
   icon: '🔤',
-  title: '<ruby>文字式<rt>もじしき</rt></ruby>の<ruby>利用<rt>りよう</rt></ruby>',
-  subtitle: '〜<ruby>中<rt>ちゅう</rt></ruby>2<ruby>数学<rt>すうがく</rt></ruby>〜 <ruby>整数<rt>せいすう</rt></ruby>の<ruby>性質<rt>せいしつ</rt></ruby>を<ruby>証明<rt>しょうめい</rt></ruby>しよう',
+  title:
+    '<ruby>文字式<rt>もじしき</rt></ruby>の<ruby>利用<rt>りよう</rt></ruby>',
+  subtitle:
+    '〜<ruby>中<rt>ちゅう</rt></ruby>2<ruby>数学<rt>すうがく</rt></ruby>〜 <ruby>整数<rt>せいすう</rt></ruby>の<ruby>性質<rt>せいしつ</rt></ruby>を<ruby>証明<rt>しょうめい</rt></ruby>しよう',
   characters: [
     {
       id: 'teacher',
@@ -53,18 +55,24 @@ export const literalExpressionsChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '<ruby>整数<rt>せいすう</rt></ruby>の<ruby>表<rt>あらわ</rt></ruby>し<ruby>方<rt>かた</rt></ruby>',
+      title:
+        '<ruby>整数<rt>せいすう</rt></ruby>の<ruby>表<rt>あらわ</rt></ruby>し<ruby>方<rt>かた</rt></ruby>',
       steps: [
         {
-          formula: '<span class="keyword"><ruby>偶数<rt>ぐうすう</rt></ruby></span> → $2n$',
-          annotation: '$n$ は<ruby>整数<rt>せいすう</rt></ruby>。2 でぴったり<ruby>割<rt>わ</rt></ruby>れる<ruby>数<rt>かず</rt></ruby>',
+          formula:
+            '<span class="keyword"><ruby>偶数<rt>ぐうすう</rt></ruby></span> → $2n$',
+          annotation:
+            '$n$ は<ruby>整数<rt>せいすう</rt></ruby>。2 でぴったり<ruby>割<rt>わ</rt></ruby>れる<ruby>数<rt>かず</rt></ruby>',
         },
         {
-          formula: '<span class="keyword"><ruby>奇数<rt>きすう</rt></ruby></span> → $2n + 1$',
-          annotation: '<ruby>偶数<rt>ぐうすう</rt></ruby>に 1 <ruby>足<rt>た</rt></ruby>した<ruby>数<rt>かず</rt></ruby>',
+          formula:
+            '<span class="keyword"><ruby>奇数<rt>きすう</rt></ruby></span> → $2n + 1$',
+          annotation:
+            '<ruby>偶数<rt>ぐうすう</rt></ruby>に 1 <ruby>足<rt>た</rt></ruby>した<ruby>数<rt>かず</rt></ruby>',
         },
         {
-          formula: '<ruby>連続<rt>れんぞく</rt></ruby>する3<ruby>整数<rt>せいすう</rt></ruby> → $n,\\; n+1,\\; n+2$',
+          formula:
+            '<ruby>連続<rt>れんぞく</rt></ruby>する3<ruby>整数<rt>せいすう</rt></ruby> → $n,\\; n+1,\\; n+2$',
           animateInsert: true,
           annotation: '<ruby>例<rt>れい</rt></ruby>: 5, 6, 7 なら $n = 5$',
         },
@@ -90,7 +98,8 @@ export const literalExpressionsChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '<ruby>整数<rt>せいすう</rt></ruby> $n$ を<ruby>使<rt>つか</rt></ruby>って<ruby>奇数<rt>きすう</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>すと？',
+      question:
+        '<ruby>整数<rt>せいすう</rt></ruby> $n$ を<ruby>使<rt>つか</rt></ruby>って<ruby>奇数<rt>きすう</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>すと？',
       options: [
         { letter: 'A', text: '$2n$', correct: false },
         { letter: 'B', text: '$n + 1$', correct: false },
@@ -114,21 +123,25 @@ export const literalExpressionsChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '<ruby>連続<rt>れんぞく</rt></ruby>する3<ruby>整数<rt>せいすう</rt></ruby>の<ruby>和<rt>わ</rt></ruby>',
+      title:
+        '<ruby>連続<rt>れんぞく</rt></ruby>する3<ruby>整数<rt>せいすう</rt></ruby>の<ruby>和<rt>わ</rt></ruby>',
       steps: [
         {
-          formula: '<ruby>連続<rt>れんぞく</rt></ruby>する3<ruby>整数<rt>せいすう</rt></ruby>: $n,\\; n+1,\\; n+2$',
+          formula:
+            '<ruby>連続<rt>れんぞく</rt></ruby>する3<ruby>整数<rt>せいすう</rt></ruby>: $n,\\; n+1,\\; n+2$',
           annotation: '① $n$ は<ruby>整数<rt>せいすう</rt></ruby>とする',
         },
         {
           formula: '$n + (n+1) + (n+2) = 3n + 3$',
           animateInsert: true,
-          annotation: '② <ruby>和<rt>わ</rt></ruby>を<ruby>計算<rt>けいさん</rt></ruby>する',
+          annotation:
+            '② <ruby>和<rt>わ</rt></ruby>を<ruby>計算<rt>けいさん</rt></ruby>する',
         },
         {
           formula: '$= 3(n + 1)$',
           animateInsert: true,
-          annotation: '③ $3 \\times$ (<ruby>整数<rt>せいすう</rt></ruby>) の<ruby>形<rt>かたち</rt></ruby> → <strong>3の<ruby>倍数<rt>ばいすう</rt></ruby></strong>！',
+          annotation:
+            '③ $3 \\times$ (<ruby>整数<rt>せいすう</rt></ruby>) の<ruby>形<rt>かたち</rt></ruby> → <strong>3の<ruby>倍数<rt>ばいすう</rt></ruby></strong>！',
         },
       ],
     },
@@ -153,16 +166,19 @@ export const literalExpressionsChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '<ruby>奇数<rt>きすう</rt></ruby> − <ruby>偶数<rt>ぐうすう</rt></ruby> = <ruby>奇数<rt>きすう</rt></ruby>の<ruby>証明<rt>しょうめい</rt></ruby>',
+      title:
+        '<ruby>奇数<rt>きすう</rt></ruby> − <ruby>偶数<rt>ぐうすう</rt></ruby> = <ruby>奇数<rt>きすう</rt></ruby>の<ruby>証明<rt>しょうめい</rt></ruby>',
       steps: [
         {
-          formula: '<ruby>奇数<rt>きすう</rt></ruby>: $2m + 1$、<ruby>偶数<rt>ぐうすう</rt></ruby>: $2n$',
+          formula:
+            '<ruby>奇数<rt>きすう</rt></ruby>: $2m + 1$、<ruby>偶数<rt>ぐうすう</rt></ruby>: $2n$',
           annotation: '① $m, n$ は<ruby>整数<rt>せいすう</rt></ruby>とする',
         },
         {
           formula: '$(2m + 1) - 2n = 2m - 2n + 1 = 2(m - n) + 1$',
           animateInsert: true,
-          annotation: '③ $2 \\times$ (<ruby>整数<rt>せいすう</rt></ruby>) $+ 1$ → <strong><ruby>奇数<rt>きすう</rt></ruby></strong>！',
+          annotation:
+            '③ $2 \\times$ (<ruby>整数<rt>せいすう</rt></ruby>) $+ 1$ → <strong><ruby>奇数<rt>きすう</rt></ruby></strong>！',
         },
       ],
     },
@@ -179,7 +195,8 @@ export const literalExpressionsChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '<ruby>偶数<rt>ぐうすう</rt></ruby>と<ruby>偶数<rt>ぐうすう</rt></ruby>の<ruby>和<rt>わ</rt></ruby>を<ruby>文字<rt>もじ</rt></ruby>で<ruby>計算<rt>けいさん</rt></ruby>すると？（$m, n$ は<ruby>整数<rt>せいすう</rt></ruby>）',
+      question:
+        '二つの偶数を $2m$、$2n$ と表すとき、その和を $2$ でくくった式は？（$m,n$ は整数）',
       options: [
         { letter: 'A', text: '$4mn$', correct: false },
         { letter: 'B', text: '$2(m + n)$', correct: true },
@@ -217,21 +234,26 @@ export const literalExpressionsChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: 'けた<ruby>入<rt>い</rt></ruby>れ<ruby>替<rt>か</rt></ruby>えの<ruby>証明<rt>しょうめい</rt></ruby>',
+      title:
+        'けた<ruby>入<rt>い</rt></ruby>れ<ruby>替<rt>か</rt></ruby>えの<ruby>証明<rt>しょうめい</rt></ruby>',
       steps: [
         {
-          formula: 'もとの<ruby>数<rt>かず</rt></ruby>: $10a + b$、<ruby>入<rt>い</rt></ruby>れ<ruby>替<rt>か</rt></ruby>えた<ruby>数<rt>かず</rt></ruby>: $10b + a$',
-          annotation: '① <ruby>文字<rt>もじ</rt></ruby>で<ruby>表<rt>あらわ</rt></ruby>す',
+          formula:
+            'もとの<ruby>数<rt>かず</rt></ruby>: $10a + b$、<ruby>入<rt>い</rt></ruby>れ<ruby>替<rt>か</rt></ruby>えた<ruby>数<rt>かず</rt></ruby>: $10b + a$',
+          annotation:
+            '① <ruby>文字<rt>もじ</rt></ruby>で<ruby>表<rt>あらわ</rt></ruby>す',
         },
         {
           formula: '$(10a + b) + (10b + a) = 11a + 11b$',
           animateInsert: true,
-          annotation: '② <ruby>和<rt>わ</rt></ruby>を<ruby>計算<rt>けいさん</rt></ruby>する',
+          annotation:
+            '② <ruby>和<rt>わ</rt></ruby>を<ruby>計算<rt>けいさん</rt></ruby>する',
         },
         {
           formula: '$= 11(a + b)$',
           animateInsert: true,
-          annotation: '③ $11 \\times$ (<ruby>整数<rt>せいすう</rt></ruby>) → <strong>11の<ruby>倍数<rt>ばいすう</rt></ruby></strong>！',
+          annotation:
+            '③ $11 \\times$ (<ruby>整数<rt>せいすう</rt></ruby>) → <strong>11の<ruby>倍数<rt>ばいすう</rt></ruby></strong>！',
         },
       ],
     },
@@ -244,12 +266,29 @@ export const literalExpressionsChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '2けたの<ruby>自然数<rt>しぜんすう</rt></ruby>と、<ruby>十<rt>じゅう</rt></ruby>の<ruby>位<rt>くらい</rt></ruby>と<ruby>一<rt>いち</rt></ruby>の<ruby>位<rt>くらい</rt></ruby>を<ruby>入<rt>い</rt></ruby>れ<ruby>替<rt>か</rt></ruby>えた<ruby>数<rt>かず</rt></ruby>の<ruby>差<rt>さ</rt></ruby>は<ruby>何<rt>なに</rt></ruby>の<ruby>倍数<rt>ばいすう</rt></ruby>？',
+      question:
+        '2けたの<ruby>自然数<rt>しぜんすう</rt></ruby>と、<ruby>十<rt>じゅう</rt></ruby>の<ruby>位<rt>くらい</rt></ruby>と<ruby>一<rt>いち</rt></ruby>の<ruby>位<rt>くらい</rt></ruby>を<ruby>入<rt>い</rt></ruby>れ<ruby>替<rt>か</rt></ruby>えた<ruby>数<rt>かず</rt></ruby>の<ruby>差<rt>さ</rt></ruby>は<ruby>何<rt>なに</rt></ruby>の<ruby>倍数<rt>ばいすう</rt></ruby>？',
       options: [
-        { letter: 'A', text: '7の<ruby>倍数<rt>ばいすう</rt></ruby>', correct: false },
-        { letter: 'B', text: '9の<ruby>倍数<rt>ばいすう</rt></ruby>', correct: true },
-        { letter: 'C', text: '11の<ruby>倍数<rt>ばいすう</rt></ruby>', correct: false },
-        { letter: 'D', text: '13の<ruby>倍数<rt>ばいすう</rt></ruby>', correct: false },
+        {
+          letter: 'A',
+          text: '7の<ruby>倍数<rt>ばいすう</rt></ruby>',
+          correct: false,
+        },
+        {
+          letter: 'B',
+          text: '9の<ruby>倍数<rt>ばいすう</rt></ruby>',
+          correct: true,
+        },
+        {
+          letter: 'C',
+          text: '11の<ruby>倍数<rt>ばいすう</rt></ruby>',
+          correct: false,
+        },
+        {
+          letter: 'D',
+          text: '13の<ruby>倍数<rt>ばいすう</rt></ruby>',
+          correct: false,
+        },
       ],
       explanation:
         '$(10a+b) - (10b+a) = 9a - 9b = \\textcolor{#D97706}{9(a-b)}$。\n$9 \\times$ (<ruby>整数<rt>せいすう</rt></ruby>) なので<strong>9の<ruby>倍数<rt>ばいすう</rt></ruby></strong>！',
@@ -272,21 +311,25 @@ export const literalExpressionsChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '<ruby>等式<rt>とうしき</rt></ruby>の<ruby>変形<rt>へんけい</rt></ruby>：$y$ について<ruby>解<rt>と</rt></ruby>く',
+      title:
+        '<ruby>等式<rt>とうしき</rt></ruby>の<ruby>変形<rt>へんけい</rt></ruby>：$y$ について<ruby>解<rt>と</rt></ruby>く',
       steps: [
         {
           formula: '$3x + 2y = 8$',
-          annotation: '$y$ を<ruby>左辺<rt>さへん</rt></ruby>に<ruby>残<rt>のこ</rt></ruby>したい',
+          annotation:
+            '$y$ を<ruby>左辺<rt>さへん</rt></ruby>に<ruby>残<rt>のこ</rt></ruby>したい',
         },
         {
           formula: '$2y = 8 - 3x$',
           animateInsert: true,
-          annotation: '$3x$ を<ruby>右辺<rt>うへん</rt></ruby>に<ruby>移項<rt>いこう</rt></ruby>',
+          annotation:
+            '$3x$ を<ruby>右辺<rt>うへん</rt></ruby>に<ruby>移項<rt>いこう</rt></ruby>',
         },
         {
           formula: '$y = \\frac{8 - 3x}{2}$',
           animateInsert: true,
-          annotation: '<ruby>両辺<rt>りょうへん</rt></ruby>を 2 で<ruby>割<rt>わ</rt></ruby>って<ruby>完成<rt>かんせい</rt></ruby>！',
+          annotation:
+            '<ruby>両辺<rt>りょうへん</rt></ruby>を 2 で<ruby>割<rt>わ</rt></ruby>って<ruby>完成<rt>かんせい</rt></ruby>！',
         },
       ],
     },
@@ -310,19 +353,37 @@ export const literalExpressionsChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '<ruby>連続<rt>れんぞく</rt></ruby>する3つの<ruby>整数<rt>せいすう</rt></ruby>の<ruby>和<rt>わ</rt></ruby>は<ruby>何<rt>なに</rt></ruby>の<ruby>倍数<rt>ばいすう</rt></ruby>になる？',
+      question:
+        '<ruby>連続<rt>れんぞく</rt></ruby>する3つの<ruby>整数<rt>せいすう</rt></ruby>の<ruby>和<rt>わ</rt></ruby>は<ruby>何<rt>なに</rt></ruby>の<ruby>倍数<rt>ばいすう</rt></ruby>になる？',
       options: [
-        { letter: 'A', text: '2の<ruby>倍数<rt>ばいすう</rt></ruby>', correct: false },
-        { letter: 'B', text: '6の<ruby>倍数<rt>ばいすう</rt></ruby>', correct: false },
-        { letter: 'C', text: '5の<ruby>倍数<rt>ばいすう</rt></ruby>', correct: false },
-        { letter: 'D', text: '3の<ruby>倍数<rt>ばいすう</rt></ruby>', correct: true },
+        {
+          letter: 'A',
+          text: '2の<ruby>倍数<rt>ばいすう</rt></ruby>',
+          correct: false,
+        },
+        {
+          letter: 'B',
+          text: '6の<ruby>倍数<rt>ばいすう</rt></ruby>',
+          correct: false,
+        },
+        {
+          letter: 'C',
+          text: '5の<ruby>倍数<rt>ばいすう</rt></ruby>',
+          correct: false,
+        },
+        {
+          letter: 'D',
+          text: '3の<ruby>倍数<rt>ばいすう</rt></ruby>',
+          correct: true,
+        },
       ],
       explanation:
         '$n + (n+1) + (n+2) = 3n + 3 = \\textcolor{#D97706}{3(n+1)}$。\n$3 \\times$ (<ruby>整数<rt>せいすう</rt></ruby>) の<ruby>形<rt>かたち</rt></ruby>なので<strong>3の<ruby>倍数<rt>ばいすう</rt></ruby></strong>！',
     },
     {
       type: 'quiz',
-      question: '$S = \\frac{1}{2}(a + b)h$ を $h$ について<ruby>解<rt>と</rt></ruby>くと？',
+      question:
+        '$S = \\frac{1}{2}(a + b)h$ を $h$ について<ruby>解<rt>と</rt></ruby>くと？',
       options: [
         { letter: 'A', text: '$h = \\frac{S}{2(a+b)}$', correct: false },
         { letter: 'B', text: '$h = \\frac{S - a - b}{2}$', correct: false },

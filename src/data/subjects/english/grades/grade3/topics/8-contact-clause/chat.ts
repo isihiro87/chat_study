@@ -160,7 +160,7 @@ export const contactClauseChat: HistoryChat = {
       options: [
         { letter: 'A', text: 'what', correct: false },
         { letter: 'B', text: 'who', correct: false },
-        { letter: 'C', text: 'that（または省略）', correct: true },
+        { letter: 'C', text: 'that', correct: true },
         { letter: 'D', text: 'where', correct: false },
       ],
       explanation:

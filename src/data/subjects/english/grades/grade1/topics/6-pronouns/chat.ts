@@ -290,31 +290,31 @@ export const pronounsChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '「あなたは夏と冬、どちらが好きですか。」を英語にすると？',
+      question: '「夏と冬、どちらのほうが好きですか」を英語で言うと？',
       options: [
         {
           letter: 'A',
-          text: 'What do you like, summer or winter?',
+          text: 'What do you like better, summer or winter?',
           correct: false,
         },
         {
           letter: 'B',
-          text: 'Which do you like, summer or winter?',
+          text: 'Which do you like better, summer or winter?',
           correct: true,
         },
         {
           letter: 'C',
-          text: 'Who do you like, summer or winter?',
+          text: 'Who do you like better, summer or winter?',
           correct: false,
         },
         {
           letter: 'D',
-          text: 'Whose do you like, summer or winter?',
+          text: 'Whose do you like better, summer or winter?',
           correct: false,
         },
       ],
       explanation:
-        '2つから<ruby>選<rt>えら</rt></ruby>ぶときは <strong>Which</strong> を使うよ。Which do you like, summer or winter?',
+        '二つの中から選ぶときは Which、好きな度合いを比べるときは better を使うよ。',
     },
     {
       type: 'comparison',

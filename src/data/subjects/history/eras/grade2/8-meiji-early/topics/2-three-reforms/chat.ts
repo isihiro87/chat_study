@@ -147,7 +147,7 @@ export const threeReformsChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '地租改正で、税額の基準とされた土地の価格を何という？',
+      question: '地租改正で、当初その3％を税として納める基準となったのは何？',
       options: [
         { letter: 'A', text: '地価', correct: true },
         { letter: 'B', text: '地券', correct: false },

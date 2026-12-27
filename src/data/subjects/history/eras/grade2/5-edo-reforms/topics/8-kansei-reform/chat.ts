@@ -73,7 +73,7 @@ export const kanseiReformChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '寛政の改革を行った、吉宗の孫である老中は？',
+      question: '寛政の改革で、ききんに備えて村に穀物を蓄えさせた老中は？',
       options: [
         { letter: 'A', text: '田沼意次', correct: false },
         { letter: 'B', text: '水野忠邦', correct: false },
@@ -81,7 +81,7 @@ export const kanseiReformChat: HistoryChat = {
         { letter: 'D', text: '新井白石', correct: false },
       ],
       explanation:
-        '<strong>正解はC「<ruby>松平定信<rp>(</rp><rt>まつだいらさだのぶ</rt><rp>)</rp></ruby>」</strong>です。<ruby>徳川吉宗<rp>(</rp><rt>とくがわよしむね</rt><rp>)</rp></ruby>の孫で、祖父の政治をお手本に厳しい改革を行いました。',
+        '松平定信は天明のききんの経験から、各地に穀物を蓄えさせる囲米を進めました。',
     },
     {
       type: 'message',

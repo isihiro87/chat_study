@@ -105,7 +105,8 @@ export const socialClassesChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '江戸時代、百姓を5戸ずつ組にして連帯責任を負わせた制度は？',
+      question:
+        '江戸時代、近所の百姓に年貢の納入などで連帯責任を負わせた仕組みは？',
       options: [
         { letter: 'A', text: '検地', correct: false },
         { letter: 'B', text: '参勤交代', correct: false },
