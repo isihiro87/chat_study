@@ -86,7 +86,8 @@ export function useChatReader(
   waiting: boolean,
   advance: () => void,
   paused = false,
-  readingDelay = 0
+  readingDelay = 0,
+  visible = true
 ) {
   const [auto, setAuto] = useState(false);
   const [active, setActive] = useState(false);
@@ -94,6 +95,7 @@ export function useChatReader(
   const [rate, setRate] = useState(() => (hasRecordings(id) ? 1.1 : 1));
   const rateRef = useRef(rate);
   const advanceRef = useRef(advance);
+  const handoffUntil = useRef(0);
   const player = useRef<HTMLAudioElement | null>(null);
   const recorded = hasRecordings(id);
   // Speed changes must not tear down the active clip or reset the auto timer.
@@ -104,14 +106,31 @@ export function useChatReader(
   const [finished, setFinished] = useState<string | null>(null);
   const position = [id, shown, step, waiting].join(':');
   useEffect(() => {
-    if (paused || !auto || !active || waiting || finished !== position) return;
+    if (
+      !visible ||
+      paused ||
+      !auto ||
+      !active ||
+      waiting ||
+      finished !== position
+    )
+      return;
     const timer = window.setTimeout(
       () => advanceRef.current(),
       350 + readingDelay
     );
     return () => clearTimeout(timer);
-  }, [active, auto, finished, position, waiting, paused, readingDelay]);
-  const silentAuto = auto && !active && !paused;
+  }, [
+    active,
+    auto,
+    finished,
+    position,
+    waiting,
+    paused,
+    readingDelay,
+    visible,
+  ]);
+  const silentAuto = visible && auto && !active && !paused;
   useEffect(() => {
     advanceRef.current = advance;
   }, [advance]);
@@ -120,8 +139,14 @@ export function useChatReader(
     setError(false);
   }, [id]);
   useEffect(() => {
+    if (!visible) {
+      setAuto(false);
+      setActive(false);
+    }
+  }, [visible]);
+  useEffect(() => {
     setFinished(null);
-    if (!active && !silentAuto) return;
+    if (!visible || (!active && !silentAuto)) return;
     const synth = window.speechSynthesis;
     const current = content[shown - 1];
     if (!current) {
@@ -172,6 +197,17 @@ export function useChatReader(
         return () => clearTimeout(timer);
       }
       const audio = (player.current ??= new Audio());
+      let pending: number | undefined;
+      function releaseClip() {
+        window.clearTimeout(pending);
+        audio.onended = null;
+        audio.onerror = null;
+        audio.pause();
+        // Drop buffered data and pending media events without seeking to the
+        // beginning of the preceding speaker's recording.
+        audio.removeAttribute('src');
+        audio.load();
+      }
       function fail() {
         if (cancelled) return;
         setError(true);
@@ -185,18 +221,30 @@ export function useChatReader(
           setFinished(position);
           return;
         }
+        audio.muted = false;
         audio.src = src;
         audio.playbackRate = rateRef.current;
+        audio.onerror = fail;
+        audio.onended = () => {
+          if (cancelled || !audio.ended) return;
+          releaseClip();
+          if (queue.length) pending = window.setTimeout(playClip, 120);
+          else setFinished(position);
+        };
         audio.play().catch(fail);
       }
-      audio.onerror = fail;
-      audio.onended = playClip;
-      playClip();
+      // Keep the first play inside the user's gesture. If a tap interrupted
+      // speech, let another quick tap cancel this turn before it can sound.
+      const delay = handoffUntil.current - performance.now();
+      if (delay > 0) pending = window.setTimeout(playClip, delay);
+      else playClip();
       return () => {
         cancelled = true;
-        audio.onended = null;
-        audio.onerror = null;
-        audio.pause();
+        if (!audio.paused && !audio.ended) {
+          audio.muted = true;
+          handoffUntil.current = performance.now() + 140;
+        }
+        releaseClip();
       };
     }
     let utterance: SpeechSynthesisUtterance | undefined;
@@ -254,6 +302,7 @@ export function useChatReader(
     id,
     active,
     silentAuto,
+    visible,
     readingDelay,
     content,
     shown,

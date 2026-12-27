@@ -3,6 +3,9 @@ import fs from 'node:fs';
 import { chatLoaders } from '../src/data/generated/topic-registry.generated.ts';
 import { chatFigures } from '../src/utils/chatFigures.ts';
 import { experiments } from '../src/utils/experimentNotes.ts';
+const terrain = JSON.parse(
+  fs.readFileSync('src/utils/terrainMaps.json', 'utf8')
+);
 const groups = ['実験', '地域地図', '理科', '地理', '歴史'];
 const cards = groups.map(() => []);
 function escape(s) {
@@ -13,12 +16,15 @@ function escape(s) {
 }
 for (const [id, load] of Object.entries(chatLoaders)) {
   const chat = await load();
-  for (const [i, f] of chatFigures(chat).figures) {
+  const figures = [...chatFigures(chat).figures];
+  if (terrain[id]) figures.push([-1, terrain[id]]);
+  for (const [i, f] of figures) {
     const e = experiments[id + '/' + i];
-    if (!e && !/^\/images\/chat\/(work|study|atlas)-/.test(f.src)) continue;
+    if (!e && !/^\/images\/chat\/(work|study|atlas|terrain)-/.test(f.src))
+      continue;
     const g = e
       ? 0
-      : f.src.includes('/atlas-')
+      : i === -1 || f.src.includes('/atlas-')
         ? 1
         : id.startsWith('sci')
           ? 2

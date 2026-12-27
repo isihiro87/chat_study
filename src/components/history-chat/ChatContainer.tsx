@@ -1,3 +1,4 @@
+import { RegionalMap } from './RegionalMap';
 import { experiments } from '../../utils/experimentNotes';
 import { flushSync } from 'react-dom';
 import { injectSpeakerIcons } from '../../utils/injectSpeakerIcons';
@@ -35,6 +36,7 @@ import type {
 
 interface ChatContainerProps {
   chat: HistoryChat;
+  visible?: boolean;
   embedded?: boolean; // TabBar内に埋め込む場合はtrue
   typingHref?: string;
   onNavigateToQuiz?: () => void;
@@ -48,6 +50,7 @@ interface ChatContainerProps {
 export function ChatContainer({
   chat,
   embedded = false,
+  visible = true,
   typingHref,
   onNavigateToQuiz,
   onComplete,
@@ -143,7 +146,8 @@ export function ChatContainer({
     isWaitingForQuiz,
     next,
     atBreak,
-    readingDelay
+    readingDelay,
+    visible
   );
   const {
     speak,
@@ -355,7 +359,9 @@ export function ChatContainer({
                     return (
                       <div key={key}>
                         <DateSeparator text={content.text} />
-                        {figure && <ChatImageBlock {...figure} map />}
+                        {figure && (
+                          <RegionalMap id={chat.id} location={figure} />
+                        )}
                       </div>
                     );
 

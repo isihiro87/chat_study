@@ -3,6 +3,10 @@ import { lessonPlan } from '../src/utils/estimateReadingTime.ts';
 import { chatFigures } from '../src/utils/chatFigures.ts';
 import { experiments } from '../src/utils/experimentNotes.ts';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const terrain = JSON.parse(
+  fs.readFileSync('src/utils/terrainMaps.json', 'utf8')
+);
 const seen = [],
   counts = {},
   long = [],
@@ -16,6 +20,8 @@ for (const [id, load] of Object.entries(chatLoaders)) {
   if (figures.get(0)?.src.includes('atlas-')) {
     assert.equal(chat.content[0].type, 'date', id);
     assert.ok(!/industry|urban|highland|issues|society|development/.test(id));
+    assert.ok(terrain[id]?.caption && terrain[id].alt, id);
+    assert.ok(fs.statSync('public' + terrain[id].src).size > 0, id);
     maps++;
   }
   for (const [i] of figures)
@@ -46,6 +52,7 @@ console.log({
   n: long.length,
 });
 assert.equal(maps, 13);
+assert.equal(Object.keys(terrain).length, maps);
 assert.deepEqual(
   Object.keys(experiments).filter((k) => !seen.includes(k)),
   []

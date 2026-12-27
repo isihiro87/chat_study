@@ -1,0 +1,67 @@
+{
+  "geo1-asia-basics": {
+    "src": "/images/chat/terrain-geo1-asia-basics.webp",
+    "alt": "アジア州の主な地形と川。1 黄河、2 長江、3 メコン川、4 ガンジス川、5 インダス川、6 ヒマラヤ山脈、7 チベット高原",
+    "caption": "山脈の南を流れるガンジス川と、東に流れる黄河・長江をたどろう。"
+  },
+  "geo1-europe-nature": {
+    "src": "/images/chat/terrain-geo1-europe-nature.webp",
+    "alt": "ヨーロッパ州の主な地形と川。1 ライン川、2 ドナウ川、3 ボルガ川、4 アルプス山脈、5 ピレネー山脈、6 北ヨーロッパ平原",
+    "caption": "北海に注ぐライン川と、黒海に注ぐドナウ川の流れる向きを比べよう。"
+  },
+  "geo1-africa-nature": {
+    "src": "/images/chat/terrain-geo1-africa-nature.webp",
+    "alt": "アフリカ州の主な地形と川。1 ナイル川、2 コンゴ川、3 ニジェール川、4 アトラス山脈、5 キリマンジャロ、6 サハラ砂漠、7 コンゴ盆地",
+    "caption": "ナイル川は砂漠を北に流れ、地中海に注ぐ。"
+  },
+  "geo1-north-america-nature": {
+    "src": "/images/chat/terrain-geo1-north-america-nature.webp",
+    "alt": "北アメリカ州の主な地形と川。1 ミシシッピ川、2 コロラド川、3 セントローレンス川、4 ロッキー山脈、5 アパラチア山脈、6 グレートプレーンズ、7 五大湖",
+    "caption": "西のロッキー山脈と東のアパラチア山脈の間を、ミシシッピ川が南へ流れる。"
+  },
+  "geo1-south-america-nature": {
+    "src": "/images/chat/terrain-geo1-south-america-nature.webp",
+    "alt": "南アメリカ州の主な地形と川。1 アマゾン川、2 パラナ川、3 アンデス山脈、4 アマゾン盆地、5 ブラジル高原、6 パンパ",
+    "caption": "西のアンデス山脈から大西洋へ向かうアマゾン川をたどろう。"
+  },
+  "geo1-oceania-nature": {
+    "src": "/images/chat/terrain-geo1-oceania-nature.webp",
+    "alt": "オセアニア州の主な地形と川。1 マレー川、2 ダーリング川、3 グレートディバイディング山脈、4 南アルプス山脈、5 中央低地、6 西部高原",
+    "caption": "オーストラリア東部の山脈と、その西側を流れる川に注目。"
+  },
+  "geo2-kyushu": {
+    "src": "/images/chat/terrain-geo2-kyushu.webp",
+    "alt": "九州地方の主な地形と川。1 筑後川、2 球磨川、3 九州山地、4 阿蘇山、5 桜島、6 筑紫平野、7 宮崎平野、8 シラス台地",
+    "caption": "筑後川が筑紫平野を通って有明海に注ぐ様子を確認しよう。"
+  },
+  "geo2-cs-nature": {
+    "src": "/images/chat/terrain-geo2-cs-nature.webp",
+    "alt": "中国・四国地方の主な地形と川。1 吉野川、2 四万十川、3 中国山地、4 四国山地、5 大山、6 瀬戸内海、7 讃岐平野、8 高知平野",
+    "caption": "瀬戸内海を囲む中国山地と四国山地の位置を比べよう。"
+  },
+  "geo2-kn-nature": {
+    "src": "/images/chat/terrain-geo2-kn-nature.webp",
+    "alt": "近畿地方の主な地形と川。1 淀川、2 紀の川、3 紀伊山地、4 琵琶湖、5 京都盆地、6 大阪平野、7 奈良盆地",
+    "caption": "琵琶湖から流れ出る水は、淀川を通って大阪湾に注ぐ。"
+  },
+  "geo2-cb-tokai": {
+    "src": "/images/chat/terrain-geo2-cb-tokai.webp",
+    "alt": "中部地方の主な地形と川。1 信濃川、2 木曽川、3 天竜川、4 飛騨山脈、5 木曽山脈、6 赤石山脈、7 富士山、8 濃尾平野、9 越後平野",
+    "caption": "日本アルプスをつくる３つの山脈と、北と南に分かれて流れる川を見よう。"
+  },
+  "geo2-kt-nature": {
+    "src": "/images/chat/terrain-geo2-kt-nature.webp",
+    "alt": "関東地方の主な地形と川。1 利根川、2 荒川、3 多摩川、4 関東山地、5 筑波山、6 関東平野、7 霞ヶ浦、8 東京湾",
+    "caption": "関東平野を流れる利根川と、東京湾に注ぐ荒川・多摩川を比べよう。"
+  },
+  "geo2-tohoku": {
+    "src": "/images/chat/terrain-geo2-tohoku.webp",
+    "alt": "東北地方の主な地形と川。1 北上川、2 最上川、3 阿武隈川、4 奥羽山脈、5 出羽山地、6 北上高地、7 庄内平野、8 仙台平野",
+    "caption": "奥羽山脈を境に、北上川は太平洋、最上川は日本海へ注ぐ。"
+  },
+  "geo2-hokkaido": {
+    "src": "/images/chat/terrain-geo2-hokkaido.webp",
+    "alt": "北海道地方の主な地形と川。1 石狩川、2 十勝川、3 天塩川、4 日高山脈、5 大雪山、6 石狩平野、7 十勝平野、8 根釧台地",
+    "caption": "日高山脈の東側に広がる十勝平野と、西側の石狩平野を見比べよう。"
+  }
+}

@@ -510,6 +510,7 @@ export function LearningPage() {
           <ChatContainer
             key={`${topicId}-${contentKey}`}
             chat={chat}
+            visible={activeTab === 'chat'}
             embedded
             typingHref={typingHref}
             onNavigateToQuiz={() => setActiveTab('quiz')}
