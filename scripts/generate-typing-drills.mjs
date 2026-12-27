@@ -190,7 +190,7 @@ if(!/^(localhost|127\\.0\\.0\\.1|\\[::1\\])$/.test(location.hostname)){gtag('js'
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/typing/drill.css?v=${CSS_V}">
+<link rel="stylesheet" href="/typing/drill.css?v=${CSS_V}${nav === 'kokki' ? '-flag' : ''}">
 <link rel="stylesheet" href="/typing/selection.css?v=4">
 </head>
 <body class="subj-${nav}">
