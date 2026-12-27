@@ -1,6 +1,9 @@
 import { useState, useMemo } from 'react';
 import type { QuizQuestion, Difficulty } from '../../data/types';
-import { loadQuizPreferences, saveQuizPreferences } from '../../utils/setupPreferencesStorage';
+import {
+  loadQuizPreferences,
+  saveQuizPreferences,
+} from '../../utils/setupPreferencesStorage';
 
 export interface QuizSetupConfig {
   questionCount: number | null;
@@ -10,7 +13,11 @@ export interface QuizSetupConfig {
 
 interface QuizSetupProps {
   questions: QuizQuestion[];
-  onStart: (filteredQuestions: QuizQuestion[], selectedDifficulties: Difficulty[], config: QuizSetupConfig) => void;
+  onStart: (
+    filteredQuestions: QuizQuestion[],
+    selectedDifficulties: Difficulty[],
+    config: QuizSetupConfig
+  ) => void;
   subjectId?: string;
 }
 
@@ -26,16 +33,35 @@ function getDifficulty(q: QuizQuestion): Difficulty {
   return q.difficulty ?? 'standard';
 }
 
-export default function QuizSetup({ questions, onStart, subjectId }: QuizSetupProps) {
+export default function QuizSetup({
+  questions,
+  onStart,
+  subjectId,
+}: QuizSetupProps) {
   const savedPrefs = useMemo(() => loadQuizPreferences(subjectId), [subjectId]);
-  const [selectedDifficulties, setSelectedDifficulties] = useState<Set<Difficulty>>(
-    () => new Set(savedPrefs.selectedDifficulties),
+  const [selectedDifficulties, setSelectedDifficulties] = useState<
+    Set<Difficulty>
+  >(
+    () =>
+      new Set(
+        questions.some((q) =>
+          savedPrefs.selectedDifficulties.includes(getDifficulty(q))
+        )
+          ? savedPrefs.selectedDifficulties
+          : questions.map(getDifficulty)
+      )
   );
-  const [questionCount, setQuestionCount] = useState<number | null>(savedPrefs.questionCount);
+  const [questionCount, setQuestionCount] = useState<number | null>(
+    savedPrefs.questionCount
+  );
   const [shuffleOrder, setShuffleOrder] = useState(savedPrefs.shuffleOrder);
 
   const countByDifficulty = useMemo(() => {
-    const counts: Record<Difficulty, number> = { basic: 0, standard: 0, advanced: 0 };
+    const counts: Record<Difficulty, number> = {
+      basic: 0,
+      standard: 0,
+      advanced: 0,
+    };
     for (const q of questions) {
       counts[getDifficulty(q)]++;
     }
@@ -90,7 +116,9 @@ export default function QuizSetup({ questions, onStart, subjectId }: QuizSetupPr
   return (
     <div className="mx-auto max-w-md px-4 py-6">
       <div className="rounded-xl bg-white p-5 shadow-sm">
-        <h3 className="mb-4 text-center text-lg font-bold text-gray-800">クイズ設定</h3>
+        <h3 className="mb-4 text-center text-lg font-bold text-gray-800">
+          クイズ設定
+        </h3>
 
         {/* 難易度選択 */}
         <div className="mb-5">
@@ -152,7 +180,14 @@ export default function QuizSetup({ questions, onStart, subjectId }: QuizSetupPr
                 type="number"
                 min={1}
                 max={filteredQuestions.length}
-                value={questionCount !== null && !QUESTION_PRESETS.includes(questionCount as typeof QUESTION_PRESETS[number]) ? questionCount : ''}
+                value={
+                  questionCount !== null &&
+                  !QUESTION_PRESETS.includes(
+                    questionCount as (typeof QUESTION_PRESETS)[number]
+                  )
+                    ? questionCount
+                    : ''
+                }
                 placeholder="数値"
                 onChange={(e) => {
                   const v = parseInt(e.target.value, 10);
@@ -163,7 +198,10 @@ export default function QuizSetup({ questions, onStart, subjectId }: QuizSetupPr
                   }
                 }}
                 className={`w-16 rounded-lg border-2 px-2 py-1.5 text-center text-sm font-medium transition-colors ${
-                  questionCount !== null && !QUESTION_PRESETS.includes(questionCount as typeof QUESTION_PRESETS[number])
+                  questionCount !== null &&
+                  !QUESTION_PRESETS.includes(
+                    questionCount as (typeof QUESTION_PRESETS)[number]
+                  )
                     ? 'border-amber-500 bg-amber-50 text-amber-700'
                     : 'border-gray-200 bg-white text-gray-600'
                 }`}

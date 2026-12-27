@@ -45,7 +45,7 @@ interface UseHistoryChatReturn {
 function getInitialShownIndex(content: ChatContent[]): number {
   for (let i = 0; i < content.length; i++) {
     if (content[i].type === 'message' || content[i].type === 'quiz') {
-      return i;
+      return i === 0 && content[i].type === 'message' ? 1 : i;
     }
   }
   return 1;

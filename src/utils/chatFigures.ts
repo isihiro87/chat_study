@@ -69,7 +69,20 @@ export const figureTiming: Record<string, Record<number, number>> = {
 };
 
 // Keep the original indexes for recordings, quiz answers and saved progress.
-export function chatFigures({ id, content }: HistoryChat) {
+export function chatFigures(chat: HistoryChat) {
+  if (!chat.source) return sourceFigures(chat);
+  const { start, chat: original } = chat.source;
+  const all = sourceFigures(original);
+  const figures = new Map<number, ImageContent>(),
+    attached = new Set<number>();
+  for (let i = 0; i < chat.content.length - 1; i++) {
+    const image = all.figures.get(start + i);
+    if (image) figures.set(i, image);
+    if (all.attached.has(start + i)) attached.add(i);
+  }
+  return { figures, attached };
+}
+function sourceFigures({ id, content }: HistoryChat) {
   const figures = new Map<number, ImageContent>();
   const attached = new Set<number>();
   if (/^(sci|geo)/.test(id) || figureTiming[id]) {

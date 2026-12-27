@@ -21,7 +21,7 @@ import {
   topicMetas,
   chatLoaders,
   contentLoaders,
-} from '../src/data/generated/topic-registry.generated.js';
+} from '../src/data/studyRegistry.js';
 import type { Era, Topic, Subject } from '../src/data/types.js';
 import type { HistoryChat } from '../src/data/history-chat/types.js';
 const BASE_URL = 'https://www.chatstudy.jp';

@@ -55,13 +55,15 @@ export function estimateReadingTime(content: ChatContent[]) {
     : 0;
 }
 export function lessonPlan(chat: HistoryChat) {
+  const id = chat.source?.chat.id ?? chat.id,
+    offset = chat.source?.start ?? 0;
   const visuals = chatFigures(chat);
-  const audio = (times as Record<string, Record<number, number>>)[chat.id];
+  const audio = (times as Record<string, Record<number, number>>)[id];
   const duration = chat.content.map((item, i) => {
     if (visuals.attached.has(i)) return 0;
     const f = visuals.figures.get(i),
-      note = experiments[chat.id + '/' + i];
-    let n = seconds(item, audio?.[i]);
+      note = experiments[id + '/' + (i + offset)];
+    let n = seconds(item, audio?.[i + offset]);
     if (note)
       n +=
         7 +
@@ -76,56 +78,5 @@ export function lessonPlan(chat: HistoryChat) {
     else if (f) n += seconds(f);
     return n;
   });
-  const sum = (a: number, b: number) =>
-    duration.slice(a, b).reduce((n, v) => n + v, 0);
-  const end = duration.length,
-    total = sum(0, end);
-  const cuts = chat.content.flatMap((v, i) =>
-    i && v.type === 'date' ? [i] : []
-  );
-  // Use topic headings first. A long chapter without headings may break after a completed quiz.
-  if (total > 315)
-    chat.content.forEach((v, i) => {
-      if (
-        v.type === 'quiz' &&
-        chat.content[i + 1]?.type === 'message' &&
-        sum(0, i + 1) > 65 &&
-        sum(i + 1, end) > 65 &&
-        !cuts.some((k) => Math.abs(k - i) < 4)
-      )
-        cuts.push(i + 1);
-    });
-  cuts.sort((a, b) => a - b);
-  const starts = [0];
-  const goal =
-    chat.id === 'geo2-kyushu' ? 3 : total > 315 ? Math.ceil(total / 260) : 1;
-  for (let j = 1; j < goal; j++) {
-    const from = starts[starts.length - 1];
-    const rest = goal - j,
-      ideal = sum(from, end) / (rest + 1);
-    const options = cuts.filter(
-      (k) => k > from && sum(from, k) >= 60 && sum(k, end) >= 60
-    );
-    const best = options.sort(
-      (a, b) => Math.abs(sum(from, a) - ideal) - Math.abs(sum(from, b) - ideal)
-    )[0];
-    if (best === undefined) break;
-    starts.push(best);
-  }
-  return {
-    minutes: starts.reduce(
-      (n, start, i) => n + minutes(sum(start, starts[i + 1] ?? end)),
-      0
-    ),
-    parts: starts.map((start, i) => {
-      const stop = starts[i + 1] ?? end,
-        header = chat.content[start];
-      return {
-        start,
-        stop,
-        minutes: minutes(sum(start, stop)),
-        title: header?.type === 'date' ? plainLabel(header.text) : '続き',
-      };
-    }),
-  };
+  return { minutes: minutes(duration.reduce((a, b) => a + b, 0)) };
 }

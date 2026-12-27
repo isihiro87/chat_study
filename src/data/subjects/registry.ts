@@ -6,7 +6,7 @@ import {
   contentLoaders,
   chatLoaders,
   type TopicMeta,
-} from '../generated/topic-registry.generated';
+} from '../studyRegistry';
 
 // 科目別Era集約
 const erasBySubject: Record<string, Era[]> = {};
@@ -35,7 +35,9 @@ export function getEra(eraId: string): Era | undefined {
 
 // Era内トピック取得
 export function getTopicsByEra(eraId: string): TopicMeta[] {
-  return allTopics.filter((t) => t.eraId === eraId).sort((a, b) => a.order - b.order);
+  return allTopics
+    .filter((t) => t.eraId === eraId)
+    .sort((a, b) => a.order - b.order);
 }
 
 // トピックメタデータ取得（科目横断検索）
@@ -53,7 +55,9 @@ const contentCache = new Map<string, TopicContent>();
 const chatCache = new Map<string, HistoryChat>();
 
 // トピックコンテンツを非同期ロード（キャッシュ付き）
-export async function loadTopicContent(topicId: string): Promise<TopicContent | undefined> {
+export async function loadTopicContent(
+  topicId: string
+): Promise<TopicContent | undefined> {
   const cached = contentCache.get(topicId);
   if (cached) return cached;
   const loader = contentLoaders[topicId];
@@ -64,7 +68,9 @@ export async function loadTopicContent(topicId: string): Promise<TopicContent | 
 }
 
 // チャットデータを非同期ロード（キャッシュ付き）
-export async function loadChat(chatId: string): Promise<HistoryChat | undefined> {
+export async function loadChat(
+  chatId: string
+): Promise<HistoryChat | undefined> {
   const cached = chatCache.get(chatId);
   if (cached) return cached;
   const loader = chatLoaders[chatId];
@@ -76,14 +82,14 @@ export async function loadChat(chatId: string): Promise<HistoryChat | undefined>
 
 // 複数トピックのコンテンツを並列ロード
 export async function loadMultipleTopicContents(
-  topicIds: string[],
+  topicIds: string[]
 ): Promise<Map<string, TopicContent>> {
   const results = new Map<string, TopicContent>();
   await Promise.all(
     topicIds.map(async (id) => {
       const content = await loadTopicContent(id);
       if (content) results.set(id, content);
-    }),
+    })
   );
   return results;
 }

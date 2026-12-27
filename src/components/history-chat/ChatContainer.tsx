@@ -65,6 +65,7 @@ export function ChatContainer({
       const saved = loadResumeState<ChatSavedState>(topicId, 'chat');
       if (
         saved &&
+        saved.shownIndex < chat.content.length &&
         Object.keys(saved.quizAnswers).every(
           (i) => chat.content[Number(i)]?.type === 'quiz'
         )
@@ -106,30 +107,18 @@ export function ChatContainer({
 
   // 音声再生機能
   const cast = chatCast(subjectId);
+  const sourceId = chat.source?.chat.id ?? chat.id,
+    offset = chat.source?.start ?? 0;
   const artwork = useMemo(() => {
-    let sequence = 0;
+    let sequence = chat.source?.narrators ?? 0;
     return chat.content.map((item) =>
       item.type === 'narrator' && /^(eng-|math-)/.test(chat.id)
-        ? narratorArt(chat.id, sequence++)
+        ? narratorArt(sourceId, sequence++)
         : undefined
     );
-  }, [chat]);
-  const { parts, minutes: estimatedMinutes } = useMemo(
-    () => lessonPlan(chat),
-    [chat]
-  );
-  const partIndex = Math.max(
-    0,
-    parts.findIndex((p) => shownIndex <= p.stop)
-  );
-  const part = parts[partIndex];
-  const upcoming = parts[partIndex + 1];
-  const atBreak =
-    !!upcoming &&
-    shownIndex === part.stop &&
-    !isWaitingForQuiz &&
-    !isWaitingForWhiteboard;
-  const material = experiments[chat.id + '/' + (shownIndex - 1)];
+  }, [chat, sourceId]);
+  const { minutes: estimatedMinutes } = useMemo(() => lessonPlan(chat), [chat]);
+  const material = experiments[sourceId + '/' + (offset + shownIndex - 1)];
   const readingDelay = material
     ? Math.round(
         (material.method + material.result + material.reason).length * 145
@@ -139,13 +128,13 @@ export function ChatContainer({
       : 0;
   const reader = useChatReader(
     cast,
-    chat.id,
+    sourceId,
     chat.content,
     shownIndex,
     getWhiteboardRevealedSteps(shownIndex - 1),
     isWaitingForQuiz,
     next,
-    atBreak,
+    offset,
     readingDelay,
     visible
   );
@@ -266,7 +255,7 @@ export function ChatContainer({
 
   // タップハンドラ
   const handleTap = () => {
-    if (!isWaitingForQuiz && !isComplete && !atBreak) {
+    if (!isWaitingForQuiz && !isComplete) {
       next();
     }
   };
@@ -287,7 +276,7 @@ export function ChatContainer({
   // クイズ待ち状態: 選択肢をタップ、ホワイトボード展開中: タップして次のステップ、初回またはクイズ回答後: タップして次へ
   const promptMessage = isWaitingForQuiz
     ? '❓ 選択肢をタップ！'
-    : isComplete || reader.auto || atBreak
+    : isComplete || reader.auto
       ? ''
       : isWaitingForWhiteboard
         ? '▼ タップして次のステップ'
@@ -318,15 +307,6 @@ export function ChatContainer({
           />
         )}
 
-        {parts.length > 1 && (
-          <div className="flex shrink-0 items-center justify-between gap-2 border-b border-teal-100 bg-teal-50 px-4 py-2 text-xs font-bold text-teal-900">
-            <span className="shrink-0">
-              第{partIndex + 1}回 / 全{parts.length}回
-            </span>
-            <span className="truncate">{part.title}</span>
-            <span className="shrink-0">約{part.minutes}分</span>
-          </div>
-        )}
         {/* チャットエリア */}
         <div
           ref={scrollRef}
@@ -348,8 +328,7 @@ export function ChatContainer({
           <div className="px-0 py-5">
             <AnimatePresence>
               {visibleContent.map((_, index) => {
-                if (index < part.start || visuals.attached.has(index))
-                  return null;
+                if (visuals.attached.has(index)) return null;
                 const figure = visuals.figures.get(index);
                 const content = display[index];
                 const key = `content-${index}`;
@@ -360,7 +339,7 @@ export function ChatContainer({
                       <div key={key}>
                         <DateSeparator text={content.text} />
                         {figure && (
-                          <RegionalMap id={chat.id} location={figure} />
+                          <RegionalMap id={sourceId} location={figure} />
                         )}
                       </div>
                     );
@@ -390,7 +369,9 @@ export function ChatContainer({
                         {figure && (
                           <ChatImageBlock
                             {...figure}
-                            experiment={experiments[chat.id + '/' + index]}
+                            experiment={
+                              experiments[sourceId + '/' + (offset + index)]
+                            }
                           />
                         )}
                       </div>
@@ -528,20 +509,6 @@ export function ChatContainer({
           </div>
         </div>
 
-        {atBreak && upcoming && (
-          <div className="shrink-0 bg-white px-3 py-2 text-center">
-            <p className="mb-1 text-xs font-bold text-teal-800">
-              第{partIndex + 1}回 おつかれさま！
-            </p>
-            <button
-              type="button"
-              onClick={next}
-              className="w-full rounded-xl bg-teal-700 px-2 py-2 text-sm font-bold text-white"
-            >
-              第{partIndex + 2}回へ {upcoming.title}（約{upcoming.minutes}分）
-            </button>
-          </div>
-        )}
         {/* タップ促進プロンプト */}
         {promptMessage && (
           <motion.div

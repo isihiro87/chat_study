@@ -13,7 +13,7 @@ import {
   eraMetas,
   topicMetas,
   chatLoaders,
-} from '../src/data/generated/topic-registry.generated.js';
+} from '../src/data/studyRegistry.js';
 const BASE_URL = 'https://www.chatstudy.jp';
 
 interface SitemapEntry {

@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import {
   chatLoaders,
   topicMetas,
-} from '../src/data/generated/topic-registry.generated.ts';
+} from '../src/data/studyRegistry.ts';
 import { chatLabel } from '../src/utils/chatSeo.ts';
 import { narratorArt } from '../src/utils/narratorArt.ts';
 import { chatPronunciation } from '../src/utils/chatPronunciation.ts';
@@ -27,11 +27,11 @@ for (const { chatId } of topicMetas) {
   const passages = chat.content.filter((r) => r.type === 'narrator');
   totals.narrations = (totals.narrations || 0) + passages.length;
   passages.forEach((_, index) => {
-    const art = narratorArt(chat.id, index);
+    const art = narratorArt(chat.source?.chat.id??chat.id, index+(chat.source?.narrators??0));
     check(art && fs.existsSync('dist' + art.backgroundImage.slice(4, -1)),
       'narration illustration ' + index);
   });
-  check(!narratorArt(chat.id, passages.length), 'unused illustration');
+  check(!narratorArt(chat.source?.chat.id??chat.id,(chat.source?.chat??chat).content.filter(r=>r.type==="narrator").length), 'unused illustration');
   const title = html.match(/<title>(.*?)<\/title>/)?.[1];
   const description = html.match(/name="description" content="([^"]*)"/)?.[1];
   check(!routes.has(route) && sitemap.includes(route + '</loc>'), 'route');

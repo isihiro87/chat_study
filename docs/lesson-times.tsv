@@ -1,289 +1,458 @@
-﻿教材ID	合計目安（分）	回数	各回の目安と開始位置
-eng-vocab-unit1	10	3	3分 Part 1: エディの自己紹介 ／ 3分 Part 2: 趣味を伝えることば ／ 4分 Part 3: 学校・興味のことば
-eng-be-verbs	8	2	4分 be動詞の基本 ／ 4分 「〜ですか？」の文
-eng-exclamatives	6	2	2分 How で「なんて〜！」と強調する ／ 4分 主語 + be動詞 をうしろにつける完成形
-eng-general-verbs	8	2	4分 一般動詞の基本 ／ 4分 「〜しない」と「〜しますか？」
-eng-nouns	4	1	4分 名詞の「1つ」と「2つ以上」
-eng-nouns-advanced	6	2	3分 不規則な複数形 ／ 3分 these と those（複数の「これら・あれら」）
-eng-question-words	5	2	3分 what と who ／ 2分 how の使い方
-eng-question-patterns	5	1	5分 Where の答えと前置詞
-eng-third-person-singular	8	3	3分 he / she / it のときの動詞 ／ 3分 「〜しない」「〜しますか？」 ／ 2分 続き
-eng-pronouns	9	3	4分 「だれが」を表す言葉 ／ 3分 「〜を」「〜に」を表す形 ／ 2分 Which で「どちら？」と聞く
-eng-present-progressive	10	3	4分 「今〜しているところ」の言い方 ／ 4分 「〜していない」「〜していますか？」 ／ 2分 疑問詞と組み合わせる
-eng-past-tense	7	2	4分 be動詞の過去形 ／ 3分 過去形の「〜しなかった」「〜しましたか？」と過去進行形
-eng-imperatives	7	2	3分 基本の命令文 ／ 4分 否定の命令文
-eng-sentence-structures	7	2	3分 SV・SVC・SVOの基本パターン ／ 4分 SVOO・SVOCのパターン
-eng-conjunctions	6	2	2分 when と because ／ 4分 if と that
-eng-infinitives	6	2	2分 不定詞（to + 動詞のもとの形）〜すること ／ 4分 「〜するために」と「〜するための」
-eng-modal-verbs	6	2	3分 can / must / have to ／ 3分 may / should
-eng-comparison	11	3	3分 比較級（〜より…だ） ／ 5分 最上級と as〜as ／ 3分 使い分けマスター（in/of, Which/Who疑問文）
-eng-passive-voice	11	3	3分 受け身の基本 ／ 5分 受け身の否定文・疑問文 ／ 3分 be called と by 以外の前置詞
-eng-present-perfect	7	2	4分 現在完了（継続） ／ 3分 現在完了（完了・結果）
-eng-subjunctive	9	3	4分 If I were 〜 / 仮定法過去 ／ 2分 If + 一般動詞の過去形 ／ 3分 現実の文との比較
-eng-make-show	5	1	5分 make +「〜を」+「〜に」
-eng-present-perfect-progressive	5	1	5分 現在完了進行形の基本
-eng-infinitives-advanced	6	2	2分 It is ... for 人 to ~ ／ 4分 want 人 to / let 人 do
-eng-indirect-questions	5	1	5分 間接疑問文（what / who）
-eng-past-participle-modifier	5	1	5分 過去分詞の後置修飾 基本
-eng-present-participle-modifier	5	1	5分 現在分詞の後置修飾 基本
-eng-contact-clause	8	2	4分 名詞＋主語＋動詞 パターン ／ 4分 いろいろな接触節のパターン
-eng-relative-pronouns	9	3	2分 who で「人」を説明しよう ／ 4分 which / that で「もの」を説明しよう ／ 3分 関係代名詞節が主語になる文
-geo1-earth-shape	6	2	3分 陸地と海洋の割合 ／ 3分 世界の六つの州
-geo1-world-countries	8	2	3分 国旗と国名のひみつ ／ 5分 国境と面積のちがい
-geo1-location-maps	9	2	5分 緯度と経度 ／ 4分 地球儀と世界地図
-geo1-japan-position	6	2	3分 緯度・経度で見る日本の位置 ／ 3分 同じ緯度の国々との比較
-geo1-time-difference	7	2	3分 経度と時差のしくみ ／ 4分 日付変更線の役割
-geo1-territory	8	2	5分 日本の領域（領土・領海・領空） ／ 3分 日本の領土問題
-geo1-prefectures	8	2	4分 廃藩置県と47都道府県のなりたち ／ 4分 県庁所在地
-geo1-climate-life	7	2	3分 寒帯・亜寒帯の暮らし ／ 4分 熱帯・高山地域の暮らし
-geo1-climate-zones	8	2	3分 五つの気候帯 ／ 5分 温帯・亜寒帯・寒帯の気候区
-geo1-culture-religion	9	3	4分 気候に合わせた住居の工夫 ／ 1分 生活のグローバル化 ／ 4分 世界の宗教と生活への影響
-geo1-asia-basics	6	2	4分 アジア州の自然と文化 ／ 2分 アジアNIESの発展
-geo1-north-america-nature	8	2	4分 自然環境と多文化社会 ／ 4分 適地適作と大規模農業
-geo1-north-america-industry	7	2	4分 工業の変化とICT産業 ／ 3分 ニューヨークとウォール街
-geo1-south-america-nature	7	2	4分 自然と文化 ／ 3分 パンパでの牧畜とアルゼンチン
-geo1-south-america-development	6	2	4分 開発と環境問題 ／ 2分 焼畑農業の仕組みと課題
-geo1-oceania-nature	8	2	4分 自然と文化 ／ 4分 他地域との結び付き
-geo1-oceania-society	7	2	4分 移民と多文化社会 ／ 3分 多文化社会の具体例
-geo1-asia-east-southeast	8	2	4分 中国と韓国 ／ 4分 東南アジア
-geo1-asia-south-west	6	2	2分 南アジアと西アジア・中央アジア ／ 4分 南アジアのヒンドゥー教とガンジス川
-geo1-europe-nature	8	2	4分 自然と文化 ／ 4分 地中海性気候と混合農業
-geo1-europe-eu	5	2	3分 ヨーロッパ統合とEU ／ 2分 ルーラル・ツーリズム
-geo1-europe-issues	4	1	4分 統合の課題
-geo1-africa-nature	7	2	3分 アフリカの自然と歴史 ／ 4分 ナイル川とキリマンジャロ
-geo1-africa-economy	6	2	2分 産業の課題 ／ 4分 ギニア湾沿岸のカカオ生産
-geo1-africa-society	7	2	3分 社会の変化 ／ 4分 砂漠化問題
-geo2-research-methods	5	2	3分 調査テーマの決め方 ／ 2分 調査結果のまとめと発表
-geo2-topographic-maps	6	2	4分 縮尺の理解と距離の計算 ／ 2分 新旧の地形図の比較
-geo2-fieldwork	5	2	3分 ルートマップと事前準備 ／ 2分 聞き取り調査のマナー
-geo2-landforms	8	2	5分 環太平洋造山帯と日本の山地 ／ 3分 日本の海岸と海流
-geo2-climate	5	2	2分 日本の気候の特徴 ／ 3分 6つの気候区分
-geo2-disasters	6	2	4分 地震・津波・火山による災害 ／ 2分 防災・減災の取り組み
-geo2-population	6	2	3分 都市への人口集中と過密 ／ 3分 過疎化と少子高齢化
-geo2-energy	7	2	4分 鉱産資源の輸入依存 ／ 3分 持続可能な社会に向けて
-geo2-industry	6	2	2分 農業と食料自給率 ／ 4分 工業とサービス業
-geo2-regional-division	7	2	4分 地域区分とは何か ／ 3分 7つの地方区分
-geo2-kyushu	9	3	3分 火山とシラス台地 ／ 4分 温暖な気候と自然エネルギー ／ 2分 公害からエコタウンへ
-geo2-tohoku	9	2	5分 奥羽山脈と気候 ／ 4分 工業と交通
-geo2-hokkaido	7	2	3分 広大な土地と亜寒帯気候 ／ 4分 大規模農業と酪農
-geo2-cs-nature	4	1	4分 3つの地域と気候の違い
-geo2-cs-industry	6	2	3分 瀬戸内工業地域と産業 ／ 3分 過疎化とICT活用の地域おこし
-geo2-kn-nature	8	2	3分 近畿地方の自然環境 ／ 5分 歴史的な古都と景観保全
-geo2-kn-urban	5	2	2分 ニュータウンと都市再開発 ／ 3分 農山村の過疎化と地域おこし
-geo2-cb-tokai	5	2	3分 日本アルプスと3つの地域 ／ 2分 東海地方と中京工業地帯
-geo2-cb-highland	4	1	4分 中央高地の農業と工業
-geo2-kt-nature	5	1	5分 関東平野と自然環境
-geo2-kt-industry	5	1	5分 東京大都市圏と産業構造
-human-origins	4	1	4分 約700万年前〜
-ancient-civilizations	3	1	3分 紀元前3000年頃
-chinese-civilization	3	1	3分 紀元前1600年頃〜
-greece-rome	3	1	3分 紀元前8世紀頃〜
-world-religions	3	1	3分 紀元前5世紀〜7世紀
-jomon-era	5	1	5分 数万年前〜
-yayoi-era	5	1	5分 紀元前4世紀頃〜
-kofun-era	5	1	5分 3世紀後半〜
-shotoku-asuka	3	1	3分 593年〜
-taika-reform	3	1	3分 645年〜
-ritsuryo-nara	3	1	3分 701年〜
-handen-tax	3	1	3分 奈良時代
-tenpyo-culture	3	1	3分 8世紀
-heian-capital	3	1	3分 794年
-sekkan-politics	3	1	3分 10〜11世紀
-kokufu-culture	3	1	3分 10〜11世紀
-rise-of-bushi	5	1	5分 10世紀ごろ
-insei-taira	4	1	4分 12世紀
-kamakura-bakufu	4	1	4分 12世紀末〜
-kamakura-society	4	1	4分 鎌倉時代
-kamakura-culture	4	1	4分 鎌倉時代
-medieval-europe-islam	3	1	3分 11世紀〜16世紀
-higashiyama-culture	6	2	3分 東山文化（15世紀後半） ／ 3分 茶の湯・生け花・連歌
-mongol-empire	4	1	4分 13世紀〜
-mongol-invasion	5	1	5分 1274年〜1333年
-muromachi-bakufu	4	1	4分 1334年〜14世紀末
-east-asia-trade	5	1	5分 15世紀
-muromachi-industry	5	1	5分 室町時代の農業
-muromachi-people	4	1	4分 惣の自治と農民の団結
-sengoku-era	8	2	5分 応仁の乱（1467年〜） ／ 3分 一揆と民衆の力
-kitayama-culture	3	1	3分 北山文化（14世紀末〜15世紀初め）
-europe-change	3	1	3分 4世紀〜16世紀
-europe-spread	4	1	4分 15世紀〜16世紀
-nanban-trade	4	1	4分 1543年〜16世紀後半
-nobunaga-hideyoshi	3	1	3分 1560年〜1590年
-hideyoshi-policy	3	1	3分 1580年代〜1590年代
-momoyama-culture	3	1	3分 16世紀後半
-edo-bakufu	3	1	3分 1600年〜1603年
-sakoku	3	1	3分 1630年代
-foreign-relations-edo	3	1	3分 江戸時代（鎖国後）
-ryukyu-ainu	3	1	3分 江戸時代
-social-classes	4	1	4分 江戸時代
-agriculture-industry	3	1	3分 江戸時代
-three-capitals	3	1	3分 江戸時代
-transportation	3	1	3分 江戸時代
-bakuhan-system	3	1	3分 江戸時代初期
-genroku-culture	3	1	3分 元禄年間（1688年〜1704年）
-kyoho-reform	6	2	3分 享保元年（1716年） ／ 3分 続き
-tanuma-politics	4	1	4分 安永・天明年間（1772年〜1786年）
-kasei-culture	4	1	4分 文化・文政年間（1804年〜1830年）
-foreign-ships	4	1	4分 文政8年（1825年）
-tempo-reform	4	1	4分 天保12年（1841年）
-three-reforms-summary	7	2	4分 江戸時代後半 ／ 3分 続き
-kansei-reform	4	1	4分 天明7年（1787年）
-new-learning	4	1	4分 江戸時代後期
-british-revolution	3	1	3分 17〜18世紀のヨーロッパ
-american-independence	3	1	3分 18世紀後半のアメリカ
-french-revolution	3	1	3分 1789年 フランス
-nationalism-europe	3	1	3分 19世紀のヨーロッパ
-russia-expansion	3	1	3分 19世紀のロシア
-america-expansion	3	1	3分 19世紀のアメリカ
-industrial-revolution	3	1	3分 18世紀後半のイギリス
-western-asia-invasion	3	1	3分 19世紀のアジア
-opening-japan	3	1	3分 1853年 浦賀
-post-opening	3	1	3分 1858年以降の日本
-fall-of-bakufu	3	1	3分 1860年代の日本
-meiji-restoration	3	1	3分 1868年 明治時代のはじまり
-three-reforms	3	1	3分 1872〜1873年
-fukoku-kyohei	3	1	3分 明治時代初期
-international-relations	3	1	3分 1871年
-freedom-movement	3	1	3分 1874年
-constitution	3	1	3分 1885年〜1890年
-treaty-revision	3	1	3分 明治時代後期
-sino-japanese-war	3	1	3分 1894年
-russo-japanese-war	3	1	3分 1904年
-korea-annexation	3	1	3分 1906年〜1912年
-japan-industrial-revolution	3	1	3分 明治時代後期
-meiji-culture	3	1	3分 明治時代
-ww1-outbreak	5	1	5分 1914年〜1918年
-japan-in-ww1	4	1	4分 1914年〜1918年
-russian-revolution	4	1	4分 1917年〜1922年
-postwar-order	5	1	5分 1919年〜1920年代
-political-reform	5	1	5分 大正時代
-social-movements	5	1	5分 大正時代
-mass-culture	5	1	5分 大正時代
-great-depression	3	1	3分 1929年〜1930年代
-manchurian-incident	4	1	4分 1931年〜1936年
-sino-japanese-war-showa	4	1	4分 1937年〜1940年代
-ww2-outbreak	4	1	4分 1939年〜1941年
-pacific-war	4	1	4分 1941年12月8日
-wartime-life	4	1	4分 1943年〜1945年
-end-of-war	5	1	5分 1945年4月〜6月
-occupation	3	1	3分 1945年8月〜
-postwar-constitution	3	1	3分 1946年〜1947年
-cold-war	4	1	4分 1945年〜1950年代
-japan-independence	4	1	4分 1951年〜1952年
-postwar-international	4	1	4分 1955年〜1960年代
-economic-growth	4	1	4分 1950年代後半〜1960年代
-postwar-culture	4	1	4分 1949年〜1960年代
-cold-war-end	4	1	4分 1985年〜1989年
-heisei-japan	4	1	4分 1992年〜1993年
-modern-issues	4	1	4分 1990年代〜2010年代
-math-g1-pos-neg-meaning	5	1	5分 正の数と負の数って？
-math-g1-add-sub	5	1	5分 同符号の加法
-math-g1-mul-div	5	1	5分 乗法の符号ルール
-math-g1-various	7	2	4分 累乗と指数 ／ 3分 分配法則
-math-g1-lit-notation	5	1	5分 文字を使って数量を表そう
-math-g1-lit-calc	6	2	3分 項と係数 ／ 3分 かっこのはずし方
-math-g1-lit-relations	6	2	4分 等式ってなに？ ／ 2分 文章から不等式をつくろう
-math-g1-eq-basics	5	1	5分 方程式ってなに？
-math-g1-eq-fractions	5	1	5分 小数の方程式
-math-g1-eq-apps	6	2	2分 比例式を解こう ／ 4分 文章題に挑戦！
-math-g1-proportion	7	2	4分 関数ってなに？ ／ 3分 座標と比例のグラフ
-math-g1-inverse	5	2	2分 反比例ってなに？ ／ 3分 反比例の性質
-math-g1-graphs	7	2	3分 グラフから式を読み取ろう ／ 4分 反比例の利用
-math-g2-monomial-poly	11	3	4分 単項式と多項式って？ ／ 3分 多項式の次数 ／ 4分 同類項をまとめよう
-math-g2-poly-add-sub	8	2	4分 多項式の加法 ／ 4分 多項式÷数
-math-g2-mono-mul-div	7	2	4分 単項式のかけ算 ／ 3分 単項式の割り算
-math-g2-literal-expr	7	2	3分 数の表し方 ／ 4分 2けたの自然数の表し方
-math-g2-simul-eq-basics	10	3	3分 二元一次方程式ってなに？ ／ 4分 連立方程式と解の意味 ／ 3分 表を使って解を見つけよう
-math-g2-elimination	9	3	4分 加減法の基本—足して文字を消そう ／ 2分 両方を定数倍する場合 ／ 3分 引き算で消す場合
-math-g2-substitution	11	3	4分 代入法ってなに？ ／ 3分 式を変形してから代入 ／ 4分 加減法と代入法の使い分け
-math-g2-various-simul-eq	14	4	3分 かっこがある連立方程式 ／ 4分 分数を含む連立方程式 ／ 3分 $A = B = C$ の形の方程式 ／ 4分 連立方程式の解と文字の値
-math-g2-simul-eq-apps	9	3	2分 文章題の解き方—立式の手順 ／ 3分 数量・代金の問題 ／ 4分 割合の問題
-math-g2-simul-eq-apps-adv	6	2	3分 速さ・時間・距離の問題 ／ 3分 食塩水の濃度の問題
-math-g2-linear-func-meaning	3	1	3分 一次関数ってなに？
-math-g2-slope-intercept	3	1	3分 傾きってなに？
-math-g2-find-linear-eq	4	1	4分 パターン①：傾き＋切片
-math-g2-eq-and-graphs	5	1	5分 ax + by = c のグラフ
-math-g2-linear-func-apps	10	3	2分 距離と時間のグラフ読みとり ／ 3分 2人のグラフと出会い ／ 5分 水量と一次関数
-math-g3-expansion-basics	10	3	3分 式の展開ってなに？ ／ 4分 符号に気をつけよう ／ 3分 異なる文字の展開 (a+b)(c+d)
-math-g3-expansion-formulas	5	2	3分 乗法の公式を覚えよう ／ 2分 和と差の積
-math-g3-expansion-advanced	6	2	4分 置き換えを使った展開 ／ 2分 式のおきかえ
-math-g3-factoring-basics	9	3	4分 因数分解ってなに？ ／ 3分 和と差の積で因数分解 ／ 2分 係数つきの因数分解
-math-g3-factoring-formulas	11	3	3分 「かけて○足して△」テクニック ／ 4分 2乗の公式で因数分解 ／ 4分 置き換えを使った因数分解
-math-g3-calc-applications	8	2	4分 整数の性質を証明しよう ／ 4分 式の値を求めよう
-math-g3-sqrt-meaning	9	2	4分 面積2の正方形の一辺は？ ／ 5分 $(\sqrt{a})^2$ の計算
-math-g3-sqrt-mul-div	6	2	3分 ルートのかけ算 ／ 3分 $a\sqrt{b}$ と $\sqrt{c}$ の変換
-math-g3-rationalization	6	2	3分 分母にルートがあると困る？ ／ 3分 分母を先に簡単にしてから有理化
-math-g3-sqrt-add-expand	9	2	5分 ルートの足し算・引き算 ／ 4分 $(\sqrt{a} + b)^2$ の展開
-math-g3-quad-eq-basics	7	2	3分 二次方程式ってなに？ ／ 4分 ax² = b 型のバリエーション
-math-g3-quad-eq-factoring	8	2	4分 $A \times B = 0$ の原則 ／ 4分 完全平方式と解が1つだけのパターン
-math-g3-quad-formula	8	2	5分 平方完成ってなに？ ／ 3分 解の公式の注意点と導出
-math-g3-quad-eq-apps	10	3	3分 二次方程式の利用 ／ 4分 図形の問題に挑戦 ／ 3分 動く点の問題に挑戦
-math-g3-quad-func-parabola	9	3	4分 y=ax²ってどんな関数？ ／ 2分 比例定数 a を求めよう ／ 3分 放物線の式を求めよう
-math-g3-quad-func-range	7	2	4分 y = ax² の値の変化 ／ 3分 変域から $a$ を求める逆問題
-math-g3-rate-of-change	8	2	4分 変化の割合ってなに？ ／ 4分 平均の速さを求めよう
-math-g3-quad-func-real	8	2	4分 制動距離と y = ax² ／ 4分 図形の移動と面積
-sci1-observation	6	2	4分 生物の観察と記録 ／ 2分 生物の分類のしかた
-sci1-microscope-detail	6	2	4分 プレパラートの作り方 ／ 2分 顕微鏡の各部分と双眼実体顕微鏡
-sci1-flower-seed	8	2	4分 花のつくりと受粉 ／ 4分 種子をつくらない植物
-sci1-plant-groups	8	2	4分 双子葉類と単子葉類の詳細 ／ 4分 コケ植物の詳細
-sci1-vertebrates	8	2	4分 脊椎動物の5つのグループ ／ 4分 恒温動物と変温動物
-sci1-invertebrates	8	2	4分 無脊椎動物 ／ 4分 軟体動物のくわしいつくり
-sci1-substance-properties	8	2	4分 物体と物質 ／ 4分 実験器具の使い方
-sci1-gas-properties	8	2	4分 身のまわりの気体 ／ 4分 アンモニアの噴水実験
-sci1-solution-properties	7	2	3分 物質が水にとけるようす ／ 4分 質量パーセント濃度
-sci1-state-change	8	2	5分 物質の状態変化 ／ 3分 ロウの状態変化と粒子モデル
-sci1-light	8	2	4分 光の直進と反射 ／ 4分 鏡にうつる像
-sci1-sound	8	2	5分 音の発生と伝わり方 ／ 3分 弦の振動と音
-sci1-force	7	2	4分 力の3つのはたらき ／ 3分 力の表し方とつり合い
-sci1-volcano	6	2	3分 マグマと火山の形 ／ 3分 火成岩のつくりと種類
-sci1-earthquake	5	1	5分 地震のゆれの伝わり方
-sci1-strata	6	2	4分 地層のなり立ち ／ 2分 大地の変動
-sci2-matter-composition	7	2	3分 分解（化学変化） ／ 4分 原子と元素
-sci2-chemical-combination	5	1	5分 化合
-sci2-oxidation-reduction	9	3	4分 酸化と燃焼 ／ 2分 還元 ／ 3分 還元実験の詳細と応用
-sci2-mass-conservation	4	1	4分 質量保存の法則
-sci2-chemical-energy	4	1	4分 発熱反応と吸熱反応
-sci2-cells	7	2	3分 顕微鏡の使い方 ／ 4分 単細胞生物と多細胞生物
-sci2-plant-photo	6	2	3分 葉と光合成 ／ 3分 気孔と蒸散
-sci2-animal-body	10	3	3分 消化のしくみ ／ 4分 だ液の実験 ／ 3分 血液の成分と排出
-sci2-plant-transport	5	1	5分 維管束（水と養分の通り道）
-sci2-sensory	4	1	4分 刺激の受けとり
-sci2-nerves	4	1	4分 神経のはたらき
-sci2-weather-observation	4	1	4分 気象観測
-sci2-pressure-atmosphere	7	2	2分 大気圧 ／ 5分 等圧線と天気図
-sci2-isobars-wind	3	1	3分 等圧線と風
-sci2-humidity-dewpoint	7	2	5分 水蒸気と湿度 ／ 2分 気温と湿度の1日の変化
-sci2-cloud-formation	5	1	5分 雲の発生と水の循環
-sci2-fronts	6	2	2分 気団と前線 ／ 4分 前線の種類と天気の変化
-sci2-atmospheric-circulation	5	2	3分 地球規模の大気循環 ／ 2分 日本付近の気団
-sci2-japan-seasons	8	2	3分 日本の四季の天気 ／ 5分 つゆ・台風・天気の予測
-sci2-static-electricity	4	1	4分 静電気と帯電
-sci2-cathode-electron	4	1	4分 陰極線と電子、電流の正体
-sci2-circuit-ohm	4	1	4分 回路の基本と測定
-sci2-electric-energy	7	2	4分 電力（W） ／ 3分 電気の利用と電気料金
-sci2-ohms-law	5	1	5分 オームの法則と抵抗
-sci2-current-magnetism	5	2	3分 磁界と磁力線 ／ 2分 電流が磁界から受ける力とモーター
-sci2-electromagnetic-induction	5	1	5分 電磁誘導と誘導電流
-sci3-electrolyte-electrolysis	7	2	3分 電解質と非電解質 ／ 4分 塩化銅水溶液の電気分解
-sci3-atom-ion	5	2	3分 原子の構造 ／ 2分 電離式
-sci3-acid-alkali-property	9	3	3分 酸性・アルカリ性の性質 ／ 3分 酸・アルカリの電離 ／ 3分 酸性・アルカリ性を示すものの正体の実験
-sci3-neutralization	6	2	3分 中和反応 ／ 3分 さまざまな中和反応
-sci3-battery-basics	8	2	5分 電池のしくみ ／ 3分 イオン化傾向と金属の置き換え反応
-sci3-battery-types	5	1	5分 ダニエル電池
-sci3-cell-division	7	2	4分 1日目 細胞分裂と成長 ／ 3分 3日目 無性生殖
-sci3-reproduction	5	1	5分 4日目 有性生殖と発生
-sci3-heredity-rules	6	2	2分 1日目 遺伝の規則性 ／ 4分 続き
-sci3-dna-technology	5	1	5分 1日目 遺伝子の本体DNA
-sci3-vertebrate-evolution	5	1	5分 学習1: 生物の歴史
-sci3-evolution-evidence	5	1	5分 鳥類の出現と始祖鳥
-sci3-object-motion	7	2	4分 速さと運動の記録 ／ 3分 速さが変わる運動
-sci3-force-action	6	2	2分 力の合成と分解 ／ 4分 慣性の法則と作用・反作用
-sci3-energy-work	4	1	4分 エネルギーの種類と力学的エネルギー
-sci3-water-pressure	4	1	4分 水圧と浮力
-sci3-work-conversion	8	2	4分 仕事と仕事の原理 ／ 4分 エネルギーの変換と保存
-sci3-celestial-basic	5	1	5分 太陽と恒星
-sci3-celestial-observation	7	2	4分 天球と観測方法 ／ 3分 南中高度の計算と太陽の通り道
-sci3-moon-venus-basic	5	1	5分 月の満ち欠け
-sci3-moon-venus-detail	7	2	4分 月の公転と観測 ／ 3分 日食と月食のしくみ
-sci3-solar-system-planets	8	2	5分 太陽系の惑星 ／ 3分 衛星と小天体
-sci3-universe	4	1	4分 宇宙の広がり
+﻿教材ID	目安（分）	単元名
+eng-vocab-unit1	3	自己紹介の英単語
+eng-vocab-unit1-unit-2	3	趣味を伝える英単語
+eng-vocab-unit1-unit-3	4	学校と興味の英単語
+eng-be-verbs	4	be動詞の基本と否定文
+eng-be-verbs-unit-2	4	be動詞の疑問文と短縮形
+eng-exclamatives	3	HowとWhatの感嘆文
+eng-exclamatives-unit-2	3	感嘆文の語順と複数形
+eng-general-verbs	4	一般動詞の基本
+eng-general-verbs-unit-2	4	一般動詞の否定文と疑問文
+eng-nouns	4	名詞をマスターしよう
+eng-nouns-advanced	4	不規則な複数形とHow many
+eng-nouns-advanced-unit-2	2	theseとthoseの使い方
+eng-question-words	3	疑問詞 what・who・where・when
+eng-question-words-unit-2	2	疑問詞 howの使い方
+eng-question-patterns	5	疑問詞の応用パターン
+eng-third-person-singular	4	三単現のsとes
+eng-third-person-singular-unit-2	4	三単現の否定文と疑問文
+eng-third-person-singular-unit-3	2	三単現と頻度を表す副詞
+eng-pronouns	4	代名詞と所有格
+eng-pronouns-unit-2	3	代名詞の目的格と所有代名詞
+eng-pronouns-unit-3	2	Whichで選択をたずねる
+eng-present-progressive	4	現在進行形の基本
+eng-present-progressive-unit-2	4	現在進行形の否定文と疑問文
+eng-present-progressive-unit-3	2	疑問詞と現在進行形
+eng-past-tense	4	be動詞と一般動詞の過去形
+eng-past-tense-unit-2	2	過去の否定文・疑問文と過去進行形
+eng-imperatives	3	命令文の基本
+eng-imperatives-unit-2	4	否定の命令文と誘い方
+eng-sentence-structures	3	文の構造 SV・SVC・SVO
+eng-sentence-structures-unit-2	4	文の構造 SVOO・SVOC
+eng-conjunctions	2	接続詞 when・because
+eng-conjunctions-unit-2	3	接続詞 if・that
+eng-infinitives	2	不定詞で「〜すること」を表す
+eng-infinitives-unit-2	3	不定詞で目的を表す・名詞を説明する
+eng-modal-verbs	3	助動詞 can・mustとhave to
+eng-modal-verbs-unit-2	3	助動詞 may・should
+eng-comparison	3	比較級の基本
+eng-comparison-unit-2	5	最上級とas…as
+eng-comparison-unit-3	2	比較表現の使い分け
+eng-passive-voice	3	受け身の基本
+eng-passive-voice-unit-2	5	受け身の否定文と疑問文
+eng-passive-voice-unit-3	3	be calledとbyの省略
+eng-present-perfect	4	現在完了の継続・経験
+eng-present-perfect-unit-2	3	現在完了の完了・結果
+eng-subjunctive	4	仮定法 If I were
+eng-subjunctive-unit-2	3	一般動詞を使う仮定法
+eng-subjunctive-unit-3	3	仮定法と現実の文の比較
+eng-make-show	5	make・show の使い方
+eng-present-perfect-progressive	5	現在完了進行形を覚えよう
+eng-infinitives-advanced	2	不定詞 It is … for 人 to
+eng-infinitives-advanced-unit-2	3	人に行動を促す表現
+eng-indirect-questions	5	間接疑問文を覚えよう
+eng-past-participle-modifier	5	過去分詞でうしろから説明しよう
+eng-present-participle-modifier	5	現在分詞でうしろから説明しよう
+eng-contact-clause	4	接触節の基本
+eng-contact-clause-unit-2	4	接触節の応用
+eng-relative-pronouns	2	関係代名詞 who
+eng-relative-pronouns-unit-2	5	関係代名詞 which・that
+eng-relative-pronouns-unit-3	3	関係代名詞で主語を説明する文
+geo1-earth-shape	4	地球の陸地と海洋
+geo1-earth-shape-unit-2	3	世界の六つの州
+geo1-world-countries	4	国旗と国名
+geo1-world-countries-unit-2	5	国境と国の面積
+geo1-location-maps	5	緯度と経度
+geo1-location-maps-unit-2	4	地球儀と世界地図
+geo1-japan-position	4	緯度・経度で見る日本
+geo1-japan-position-unit-2	3	日本と同じ緯度の国々
+geo1-time-difference	4	経度と時差
+geo1-time-difference-unit-2	4	日付変更線
+geo1-territory	6	日本の領土・領海・領空
+geo1-territory-unit-2	2	日本の領土問題
+geo1-prefectures	4	廃藩置県と都道府県
+geo1-prefectures-unit-2	4	都道府県と県庁所在地
+geo1-climate-life	4	寒帯・亜寒帯の暮らし
+geo1-climate-life-unit-2	4	熱帯・高山地域の暮らし
+geo1-climate-zones	3	世界の五つの気候帯
+geo1-climate-zones-unit-2	5	温帯・亜寒帯・寒帯の気候区
+geo1-culture-religion	4	気候と住居の工夫
+geo1-culture-religion-unit-2	2	生活のグローバル化
+geo1-culture-religion-unit-3	4	世界の宗教と暮らし
+geo1-asia-basics	4	アジア州の自然と文化
+geo1-asia-basics-unit-2	2	アジアNIESの発展
+geo1-north-america-nature	4	北アメリカ州の自然と多文化社会
+geo1-north-america-nature-unit-2	4	北アメリカ州の適地適作と大規模農業
+geo1-north-america-industry	4	北アメリカ州の工業とICT産業
+geo1-north-america-industry-unit-2	3	ニューヨークと世界の金融
+geo1-south-america-nature	5	南アメリカ州の自然と暮らし
+geo1-south-america-nature-unit-2	3	アルゼンチンの牧畜とブラジルの移民
+geo1-south-america-development	4	南アメリカ州の開発と環境問題
+geo1-south-america-development-unit-2	2	アマゾンの焼畑農業と課題
+geo1-oceania-nature	4	オセアニア州の自然と文化
+geo1-oceania-nature-unit-2	4	オセアニア州と他地域の結び付き
+geo1-oceania-society	4	オセアニア州の移民と多文化社会
+geo1-oceania-society-unit-2	3	オセアニア州の多文化共生と環境
+geo1-asia-east-southeast	4	中国と韓国
+geo1-asia-east-southeast-unit-2	4	東南アジアの産業と暮らし
+geo1-asia-south-west	2	南アジア・西アジア・中央アジア
+geo1-asia-south-west-unit-2	4	南アジアの宗教と西アジアの資源
+geo1-europe-nature	4	ヨーロッパ州の自然と文化
+geo1-europe-nature-unit-2	4	ヨーロッパ州の気候と農業
+geo1-europe-eu	4	ヨーロッパ統合とEU
+geo1-europe-eu-unit-2	2	ヨーロッパの農村観光と環境
+geo1-europe-issues	4	ヨーロッパ州(3) 課題・ロシア
+geo1-africa-nature	3	アフリカ州の自然と歴史
+geo1-africa-nature-unit-2	4	ナイル川とキリマンジャロ
+geo1-africa-economy	2	アフリカ州の産業と課題
+geo1-africa-economy-unit-2	4	ギニア湾沿岸のカカオ生産
+geo1-africa-society	3	アフリカ州の社会の変化
+geo1-africa-society-unit-2	4	アフリカ州の砂漠化問題
+geo2-research-methods	3	地域調査のテーマと準備
+geo2-research-methods-unit-2	2	調査結果のまとめと発表
+geo2-topographic-maps	4	地形図の縮尺と距離
+geo2-topographic-maps-unit-2	2	新旧の地形図の比較
+geo2-fieldwork	3	野外調査の準備とルートマップ
+geo2-fieldwork-unit-2	2	聞き取り調査の進め方
+geo2-landforms	5	日本の山地と造山帯
+geo2-landforms-unit-2	2	日本の海岸と海流
+geo2-climate	3	日本の気候の特徴
+geo2-climate-unit-2	3	日本の六つの気候区分
+geo2-disasters	4	地震・津波・火山による災害
+geo2-disasters-unit-2	2	防災と減災
+geo2-population	3	都市への人口集中と過密
+geo2-population-unit-2	3	過疎化と少子高齢化
+geo2-energy	4	日本の資源と輸入依存
+geo2-energy-unit-2	2	持続可能な社会とエネルギー
+geo2-industry	2	日本の農業と食料自給率
+geo2-industry-unit-2	4	日本の工業とサービス業
+geo2-regional-division	4	地域区分の考え方
+geo2-regional-division-unit-2	2	日本の七つの地方区分
+geo2-kyushu	3	九州地方の火山とシラス台地
+geo2-kyushu-unit-2	4	九州地方の気候・農業と自然エネルギー
+geo2-kyushu-unit-3	2	九州地方の工業と公害対策
+geo2-tohoku	5	東北地方の地形と気候
+geo2-tohoku-unit-2	3	東北地方の工業と交通
+geo2-hokkaido	3	北海道地方の自然と気候
+geo2-hokkaido-unit-2	4	北海道地方の大規模農業と酪農
+geo2-cs-nature	4	中国・四国地方①
+geo2-cs-industry	4	中国・四国地方の工業と産業
+geo2-cs-industry-unit-2	2	中国・四国地方の過疎化と地域おこし
+geo2-kn-nature	3	近畿地方の自然と大阪大都市圏
+geo2-kn-nature-unit-2	5	近畿地方の古都と景観保全
+geo2-kn-urban	3	近畿地方のニュータウンと都市再開発
+geo2-kn-urban-unit-2	3	近畿地方の農山村と地域おこし
+geo2-cb-tokai	4	中部地方の地形と三つの地域
+geo2-cb-tokai-unit-2	2	東海地方と中京工業地帯
+geo2-cb-highland	4	中部地方②（中央高地と北陸）
+geo2-kt-nature	5	関東の自然と東京
+geo2-kt-industry	5	東京大都市圏と関東の産業
+human-origins	4	人類の出現と進化
+ancient-civilizations	3	古代文明の誕生
+chinese-civilization	3	中国文明の発展
+greece-rome	3	ギリシャ・ローマの世界
+world-religions	3	世界の三大宗教
+jomon-era	5	旧石器時代と縄文時代
+yayoi-era	5	弥生時代
+kofun-era	5	古墳時代と大和政権
+shotoku-asuka	3	聖徳太子と飛鳥文化
+taika-reform	3	大化の改新
+ritsuryo-nara	3	律令国家と奈良時代
+handen-tax	3	班田収授法と税制度
+tenpyo-culture	3	天平文化
+heian-capital	3	平安京と新しい仏教
+sekkan-politics	3	摂関政治
+kokufu-culture	3	国風文化
+rise-of-bushi	5	武士の成長
+insei-taira	4	院政と平氏の政治
+kamakura-bakufu	4	鎌倉幕府の成立
+kamakura-society	4	鎌倉時代の社会
+kamakura-culture	4	鎌倉文化と新しい仏教
+medieval-europe-islam	3	中世ヨーロッパとイスラーム
+higashiyama-culture	3	東山文化と銀閣
+higashiyama-culture-unit-2	3	茶の湯・生け花・連歌
+mongol-empire	4	モンゴル帝国
+mongol-invasion	5	元寇と鎌倉幕府の滅亡
+muromachi-bakufu	4	室町幕府の成立
+east-asia-trade	5	東アジアとの交流
+muromachi-industry	5	室町時代の産業
+muromachi-people	4	室町時代の民衆
+sengoku-era	5	応仁の乱と戦国大名
+sengoku-era-unit-2	3	一揆と民衆の力
+kitayama-culture	3	北山文化と能楽
+europe-change	3	ヨーロッパの変革
+europe-spread	4	大航海時代
+nanban-trade	4	南蛮貿易とキリスト教
+nobunaga-hideyoshi	3	信長・秀吉の天下統一
+hideyoshi-policy	3	秀吉の政策と朝鮮出兵
+momoyama-culture	3	桃山文化
+edo-bakufu	3	江戸幕府の成立
+sakoku	3	鎖国への道
+foreign-relations-edo	3	鎖国下の対外関係
+ryukyu-ainu	3	琉球とアイヌ
+social-classes	4	江戸時代の身分制度
+agriculture-industry	3	新田開発と産業の発展
+three-capitals	3	三都の繁栄
+transportation	3	五街道と水運
+bakuhan-system	3	幕藩体制の安定
+genroku-culture	3	元禄文化
+kyoho-reform	3	享保の改革と徳川吉宗
+kyoho-reform-unit-2	3	公事方御定書と手工業の発達
+tanuma-politics	4	田沼意次の政治
+kasei-culture	4	化政文化
+foreign-ships	4	外国船の影と強まる危機
+tempo-reform	4	天保の改革
+three-reforms-summary	4	江戸の三大改革と人物
+three-reforms-summary-unit-2	3	江戸の三大改革の共通点と違い
+kansei-reform	4	寛政の改革
+new-learning	4	新しい学問の発展
+british-revolution	3	イギリスの革命
+american-independence	3	アメリカの独立革命
+french-revolution	3	フランス革命
+nationalism-europe	3	ヨーロッパの国民意識の高まり
+russia-expansion	3	ロシアの拡大と発展
+america-expansion	3	アメリカの拡大と発展
+industrial-revolution	3	産業革命と資本主義
+western-asia-invasion	3	欧米のアジア侵略
+opening-japan	3	開国と不平等条約
+post-opening	3	開国後の政治と経済
+fall-of-bakufu	3	江戸幕府の滅亡
+meiji-restoration	3	明治維新と新政府
+three-reforms	3	三大改革
+fukoku-kyohei	3	富国強兵と文明開化
+international-relations	3	岩倉使節団と国境画定
+freedom-movement	3	自由民権運動
+constitution	3	大日本帝国憲法と議会
+treaty-revision	3	条約改正
+sino-japanese-war	3	日清戦争と三国干渉
+russo-japanese-war	3	日露戦争
+korea-annexation	3	韓国併合と辛亥革命
+japan-industrial-revolution	3	日本の産業革命
+meiji-culture	3	近代文化の形成
+ww1-outbreak	5	第一次世界大戦の勃発
+japan-in-ww1	4	日本の参戦と二十一か条の要求
+russian-revolution	4	ロシア革命とソ連の成立
+postwar-order	5	戦後秩序とアジアの抵抗
+political-reform	5	政治の変革
+social-movements	5	社会運動の広がり
+mass-culture	5	大衆文化の成熟
+great-depression	3	世界恐慌とファシズムの台頭
+manchurian-incident	4	満州事変と軍部の暴走
+sino-japanese-war-showa	4	日中戦争の泥沼化
+ww2-outbreak	4	第二次世界大戦の勃発
+pacific-war	4	太平洋戦争と日本の敗退
+wartime-life	4	銃後の苦しみと総動員
+end-of-war	5	終戦への道
+occupation	3	占領と民主化
+postwar-constitution	3	日本国憲法と民主化
+cold-war	4	冷戦の始まり
+japan-independence	4	日本の独立回復
+postwar-international	4	国際社会への復帰
+economic-growth	4	高度経済成長
+postwar-culture	4	戦後の文化
+cold-war-end	4	冷戦の終結
+heisei-japan	4	平成の日本
+modern-issues	4	現代の課題
+math-g1-pos-neg-meaning	5	<ruby>正<rt>せい</rt></ruby>の<ruby>数<rt>すう</rt></ruby>・<ruby>負<rt>ふ</rt></ruby>の<ruby>数<rt>すう</rt></ruby>と<ruby>絶対値<rt>ぜったいち</rt></ruby>
+math-g1-add-sub	5	<ruby>加法<rt>かほう</rt></ruby>と<ruby>減法<rt>げんぽう</rt></ruby>
+math-g1-mul-div	5	<ruby>乗法<rt>じょうほう</rt></ruby>と<ruby>除法<rt>じょほう</rt></ruby>
+math-g1-various	4	累乗と四則混合計算
+math-g1-various-unit-2	3	分配法則と素因数分解
+math-g1-lit-notation	5	<ruby>文字式<rt>もじしき</rt></ruby>の<ruby>表<rt>あらわ</rt></ruby>し<ruby>方<rt>かた</rt></ruby>
+math-g1-lit-calc	4	項・係数と同類項
+math-g1-lit-calc-unit-2	3	かっこのある文字式と乗除
+math-g1-lit-relations	4	等式と不等式
+math-g1-lit-relations-unit-2	2	文章から不等式をつくる
+math-g1-eq-basics	5	方程式の基本と移項を学ぼう
+math-g1-eq-fractions	5	小数・分数の方程式を攻略しよう
+math-g1-eq-apps	2	比例式の解き方
+math-g1-eq-apps-unit-2	4	比例式の文章題
+math-g1-proportion	4	関数と比例の基本
+math-g1-proportion-unit-2	3	座標と比例のグラフ
+math-g1-inverse	3	反比例の基本
+math-g1-inverse-unit-2	3	反比例の性質とグラフ
+math-g1-graphs	3	比例のグラフと式の利用
+math-g1-graphs-unit-2	4	反比例の利用
+math-g2-monomial-poly	4	単項式と多項式
+math-g2-monomial-poly-unit-2	3	多項式の次数
+math-g2-monomial-poly-unit-3	3	同類項の整理
+math-g2-poly-add-sub	5	多項式の加法と減法
+math-g2-poly-add-sub-unit-2	4	多項式と数の乗除
+math-g2-mono-mul-div	4	単項式の乗法
+math-g2-mono-mul-div-unit-2	3	単項式の除法
+math-g2-literal-expr	3	文字式で数を表す
+math-g2-literal-expr-unit-2	4	文字式で2けたの数を表す
+math-g2-simul-eq-basics	3	二元一次方程式
+math-g2-simul-eq-basics-unit-2	5	連立方程式と解の意味
+math-g2-simul-eq-basics-unit-3	3	表で連立方程式の解を探す
+math-g2-elimination	4	加減法の基本と係数のそろえ方
+math-g2-elimination-unit-2	2	加減法で両方の式を定数倍する
+math-g2-elimination-unit-3	3	加減法で式を引く
+math-g2-substitution	4	代入法の基本
+math-g2-substitution-unit-2	3	式を変形して代入する方法
+math-g2-substitution-unit-3	3	加減法と代入法の使い分け
+math-g2-various-simul-eq	3	かっこを含む連立方程式
+math-g2-various-simul-eq-unit-2	5	分数を含む連立方程式
+math-g2-various-simul-eq-unit-3	3	A＝B＝Cの連立方程式
+math-g2-various-simul-eq-unit-4	4	連立方程式の解と文字の値
+math-g2-simul-eq-apps	2	連立方程式の立て方
+math-g2-simul-eq-apps-unit-2	4	連立方程式と数量・代金
+math-g2-simul-eq-apps-unit-3	4	連立方程式と割合
+math-g2-simul-eq-apps-adv	3	連立方程式と速さ・時間・距離
+math-g2-simul-eq-apps-adv-unit-2	3	連立方程式と食塩水の濃度
+math-g2-linear-func-meaning	3	一次関数の意味を知ろう
+math-g2-slope-intercept	3	グラフの傾きと切片をマスター
+math-g2-find-linear-eq	4	一次関数の式を求めよう
+math-g2-eq-and-graphs	5	方程式とグラフの関係
+math-g2-linear-func-apps	2	距離と時間のグラフ
+math-g2-linear-func-apps-unit-2	3	一次関数と2人の出会い
+math-g2-linear-func-apps-unit-3	5	一次関数と水量
+math-g3-expansion-basics	3	式の展開の基本
+math-g3-expansion-basics-unit-2	4	展開と符号の扱い
+math-g3-expansion-basics-unit-3	2	異なる文字を含む式の展開
+math-g3-expansion-formulas	3	乗法公式と展開
+math-g3-expansion-formulas-unit-2	2	和と差の積の展開
+math-g3-expansion-advanced	5	置き換えを使った展開
+math-g3-expansion-advanced-unit-2	2	式の置き換えの応用
+math-g3-factoring-basics	4	因数分解と共通因数
+math-g3-factoring-basics-unit-2	4	和と差の積を使う因数分解
+math-g3-factoring-basics-unit-3	2	係数のある式の因数分解
+math-g3-factoring-formulas	3	積と和から考える因数分解
+math-g3-factoring-formulas-unit-2	4	2乗の公式を使う因数分解
+math-g3-factoring-formulas-unit-3	3	置き換えを使う因数分解
+math-g3-calc-applications	4	整数の性質の証明
+math-g3-calc-applications-unit-2	4	展開・因数分解と式の値
+math-g3-sqrt-meaning	4	平方根の意味
+math-g3-sqrt-meaning-unit-2	5	平方根と2乗の関係
+math-g3-sqrt-mul-div	3	平方根の乗除
+math-g3-sqrt-mul-div-unit-2	3	根号の内外の数の変形
+math-g3-rationalization	4	分母の有理化
+math-g3-rationalization-unit-2	3	分母を簡単にしてから有理化する方法
+math-g3-sqrt-add-expand	5	平方根の加減
+math-g3-sqrt-add-expand-unit-2	3	根号を含む式の展開
+math-g3-quad-eq-basics	4	二次方程式の基本
+math-g3-quad-eq-basics-unit-2	4	平方根を使う二次方程式
+math-g3-quad-eq-factoring	4	因数分解で解く二次方程式
+math-g3-quad-eq-factoring-unit-2	4	完全平方式と重解
+math-g3-quad-formula	6	平方完成と解の公式
+math-g3-quad-formula-unit-2	3	解の公式の導き方と注意点
+math-g3-quad-eq-apps	3	二次方程式の文章題
+math-g3-quad-eq-apps-unit-2	4	二次方程式と図形
+math-g3-quad-eq-apps-unit-3	3	二次方程式と動く点
+math-g3-quad-func-parabola	4	関数 y＝ax² の基本
+math-g3-quad-func-parabola-unit-2	3	関数 y＝ax² の比例定数
+math-g3-quad-func-parabola-unit-3	2	放物線の式の求め方
+math-g3-quad-func-range	4	関数 y＝ax² の変域
+math-g3-quad-func-range-unit-2	3	変域から比例定数を求める方法
+math-g3-rate-of-change	4	関数 y＝ax² の変化の割合
+math-g3-rate-of-change-unit-2	4	変化の割合と平均の速さ
+math-g3-quad-func-real	4	二次関数と制動距離
+math-g3-quad-func-real-unit-2	4	二次関数と図形の移動・面積
+sci1-observation	5	生物の観察と記録
+sci1-observation-unit-2	2	生物の分類のしかた
+sci1-microscope-detail	4	プレパラートの作り方
+sci1-microscope-detail-unit-2	2	顕微鏡と双眼実体顕微鏡
+sci1-flower-seed	4	花のつくりと受粉
+sci1-flower-seed-unit-2	4	胞子でふえる植物とマツの花
+sci1-plant-groups	5	双子葉類・単子葉類とシダ植物
+sci1-plant-groups-unit-2	4	コケ植物と植物の分類
+sci1-vertebrates	5	脊椎動物の五つのグループ
+sci1-vertebrates-unit-2	4	恒温動物と変温動物
+sci1-invertebrates	4	無脊椎動物の分類
+sci1-invertebrates-unit-2	4	軟体動物のつくり
+sci1-substance-properties	4	物体と物質
+sci1-substance-properties-unit-2	4	実験器具の使い方
+sci1-gas-properties	4	身のまわりの気体
+sci1-gas-properties-unit-2	4	アンモニアの噴水実験
+sci1-solution-properties	4	物質が水にとけるしくみ
+sci1-solution-properties-unit-2	4	質量パーセント濃度
+sci1-state-change	5	物質の状態変化
+sci1-state-change-unit-2	3	ロウの状態変化と粒子モデル
+sci1-light	4	光の直進と反射
+sci1-light-unit-2	4	鏡にうつる像
+sci1-sound	5	音の発生と伝わり方
+sci1-sound-unit-2	3	弦の振動と音
+sci1-force	4	力の三つのはたらき
+sci1-force-unit-2	3	力の表し方とつり合い
+sci1-volcano	3	マグマと火山の形
+sci1-volcano-unit-2	3	火成岩のつくりと種類
+sci1-earthquake	5	動き続ける大地
+sci1-strata	4	地層のでき方
+sci1-strata-unit-2	2	大地の変動
+sci2-matter-composition	3	分解と化学変化
+sci2-matter-composition-unit-2	4	原子と元素
+sci2-chemical-combination	5	物質どうしの化学変化
+sci2-oxidation-reduction	5	酸化と燃焼
+sci2-oxidation-reduction-unit-2	2	還元のしくみ
+sci2-oxidation-reduction-unit-3	3	還元実験と応用
+sci2-mass-conservation	4	化学変化と物質の質量
+sci2-chemical-energy	4	化学変化とその利用
+sci2-cells	4	顕微鏡で見る細胞
+sci2-cells-unit-2	4	単細胞生物と多細胞生物
+sci2-plant-photo	4	葉と光合成
+sci2-plant-photo-unit-2	3	気孔と蒸散
+sci2-animal-body	4	消化と吸収
+sci2-animal-body-unit-2	4	だ液の実験と呼吸・血液循環
+sci2-animal-body-unit-3	3	血液と排出・血管の種類
+sci2-plant-transport	5	水と養分の通り道
+sci2-sensory	4	感覚器官
+sci2-nerves	4	神経と運動
+sci2-weather-observation	4	気象の観測と圧力
+sci2-pressure-atmosphere	3	大気圧のしくみ
+sci2-pressure-atmosphere-unit-2	4	等圧線と天気図
+sci2-isobars-wind	3	等圧線と風
+sci2-humidity-dewpoint	5	水蒸気と湿度
+sci2-humidity-dewpoint-unit-2	2	気温と湿度の1日の変化
+sci2-cloud-formation	5	雲のでき方
+sci2-fronts	2	気団と前線
+sci2-fronts-unit-2	4	前線の種類と天気の変化
+sci2-atmospheric-circulation	4	地球規模の大気循環
+sci2-atmospheric-circulation-unit-2	2	日本付近の気団
+sci2-japan-seasons	3	日本の四季と天気
+sci2-japan-seasons-unit-2	5	梅雨・台風と天気予報
+sci2-static-electricity	4	静電気と放電
+sci2-cathode-electron	4	陰極線と電子・放射線
+sci2-circuit-ohm	4	回路と電流・電圧
+sci2-electric-energy	4	電力の計算
+sci2-electric-energy-unit-2	3	電気の利用と電気料金
+sci2-ohms-law	5	オームの法則と抵抗
+sci2-current-magnetism	3	磁界と磁力線
+sci2-current-magnetism-unit-2	2	電流が磁界から受ける力とモーター
+sci2-electromagnetic-induction	5	電流と磁界（2）
+sci3-electrolyte-electrolysis	3	電解質と非電解質
+sci3-electrolyte-electrolysis-unit-2	4	塩化銅水溶液の電気分解
+sci3-atom-ion	3	原子の構造
+sci3-atom-ion-unit-2	2	イオンと電離式
+sci3-acid-alkali-property	3	酸性・アルカリ性の性質
+sci3-acid-alkali-property-unit-2	4	酸・アルカリの電離
+sci3-acid-alkali-property-unit-3	2	酸性・アルカリ性の正体
+sci3-neutralization	3	中和反応のしくみ
+sci3-neutralization-unit-2	3	さまざまな中和反応
+sci3-battery-basics	5	電池のしくみ
+sci3-battery-basics-unit-2	3	イオン化傾向と金属の置き換え
+sci3-battery-types	5	いろいろな電池
+sci3-cell-division	5	細胞分裂と成長
+sci3-cell-division-unit-2	2	無性生殖と有性生殖
+sci3-reproduction	5	有性生殖と減数分裂
+sci3-heredity-rules	2	遺伝の規則性と純系
+sci3-heredity-rules-unit-2	4	分離の法則と孫の形質
+sci3-dna-technology	5	DNAと遺伝子技術
+sci3-vertebrate-evolution	5	脊椎動物の進化
+sci3-evolution-evidence	5	進化の証拠と多様性
+sci3-object-motion	5	速さと運動の記録
+sci3-object-motion-unit-2	3	速さが変わる運動
+sci3-force-action	3	力の合成と分解
+sci3-force-action-unit-2	4	慣性の法則と作用・反作用
+sci3-energy-work	4	エネルギーと力学的エネルギー
+sci3-water-pressure	4	水圧と浮力
+sci3-work-conversion	4	仕事と仕事の原理
+sci3-work-conversion-unit-2	3	エネルギーの変換と保存
+sci3-celestial-basic	5	地球の運動と天体の動き①
+sci3-celestial-observation	4	天球と天体の観測
+sci3-celestial-observation-unit-2	2	南中高度と太陽の通り道
+sci3-moon-venus-basic	5	月と金星の見え方①
+sci3-moon-venus-detail	5	月の公転と見え方
+sci3-moon-venus-detail-unit-2	3	日食と月食
+sci3-solar-system-planets	5	太陽系の惑星
+sci3-solar-system-planets-unit-2	2	衛星と小天体
+sci3-universe	4	宇宙の広がり

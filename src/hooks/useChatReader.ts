@@ -85,7 +85,7 @@ export function useChatReader(
   step: number,
   waiting: boolean,
   advance: () => void,
-  paused = false,
+  sourceOffset = 0,
   readingDelay = 0,
   visible = true
 ) {
@@ -106,31 +106,15 @@ export function useChatReader(
   const [finished, setFinished] = useState<string | null>(null);
   const position = [id, shown, step, waiting].join(':');
   useEffect(() => {
-    if (
-      !visible ||
-      paused ||
-      !auto ||
-      !active ||
-      waiting ||
-      finished !== position
-    )
+    if (!visible || !auto || !active || waiting || finished !== position)
       return;
     const timer = window.setTimeout(
       () => advanceRef.current(),
       350 + readingDelay
     );
     return () => clearTimeout(timer);
-  }, [
-    active,
-    auto,
-    finished,
-    position,
-    waiting,
-    paused,
-    readingDelay,
-    visible,
-  ]);
-  const silentAuto = visible && auto && !active && !paused;
+  }, [active, auto, finished, position, waiting, readingDelay, visible]);
+  const silentAuto = visible && auto && !active;
   useEffect(() => {
     advanceRef.current = advance;
   }, [advance]);
@@ -179,7 +163,10 @@ export function useChatReader(
     if (recorded) {
       const queue = items.flatMap((item, offset) => {
         if (item.type !== 'narrator' && item.type !== 'message') return [];
-        const src = recordingAt(id, shown - items.length + offset);
+        const src = recordingAt(
+          id,
+          sourceOffset + shown - items.length + offset
+        );
         return src ? [src] : [];
       });
       if (!queue.length) {
@@ -303,6 +290,7 @@ export function useChatReader(
     active,
     silentAuto,
     visible,
+    sourceOffset,
     readingDelay,
     content,
     shown,
