@@ -263,12 +263,12 @@ sci2-circuit-ohm	4	1	4分 回路の基本と測定
 sci2-electric-energy	7	2	4分 電力（W） ／ 3分 電気の利用と電気料金
 sci2-ohms-law	5	1	5分 オームの法則と抵抗
 sci2-current-magnetism	5	2	3分 磁界と磁力線 ／ 2分 電流が磁界から受ける力とモーター
-sci2-electromagnetic-induction	4	1	4分 電磁誘導と誘導電流
+sci2-electromagnetic-induction	5	1	5分 電磁誘導と誘導電流
 sci3-electrolyte-electrolysis	7	2	3分 電解質と非電解質 ／ 4分 塩化銅水溶液の電気分解
-sci3-atom-ion	5	1	5分 原子の構造
-sci3-acid-alkali-property	8	2	4分 酸性・アルカリ性の性質 ／ 4分 pHとイオン
-sci3-neutralization	5	1	5分 中和反応
-sci3-battery-basics	7	2	4分 電池のしくみ ／ 3分 イオン化傾向と金属の置き換え反応
+sci3-atom-ion	5	2	3分 原子の構造 ／ 2分 電離式
+sci3-acid-alkali-property	9	3	3分 酸性・アルカリ性の性質 ／ 3分 酸・アルカリの電離 ／ 3分 酸性・アルカリ性を示すものの正体の実験
+sci3-neutralization	6	2	3分 中和反応 ／ 3分 さまざまな中和反応
+sci3-battery-basics	8	2	5分 電池のしくみ ／ 3分 イオン化傾向と金属の置き換え反応
 sci3-battery-types	5	1	5分 ダニエル電池
 sci3-cell-division	7	2	4分 1日目 細胞分裂と成長 ／ 3分 3日目 無性生殖
 sci3-reproduction	5	1	5分 4日目 有性生殖と発生
