@@ -128,7 +128,19 @@ export function LearningPage() {
         loadTopicContent(tid),
         chatId ? loadChat(chatId) : Promise.resolve(undefined),
       ]);
-      setContent(loadedContent ?? null);
+      setContent(
+        loadedContent
+          ? {
+              ...loadedContent,
+              quiz: {
+                ...loadedContent.quiz,
+                questions: loadedContent.quiz.questions.filter(
+                  (q) => q.type !== 'reorder' && q.options.length === 4
+                ),
+              },
+            }
+          : null
+      );
       setChat(loadedChat ?? null);
     } catch (err) {
       const errorType = classifyError(err);
@@ -467,7 +479,7 @@ export function LearningPage() {
     <>
       <SEOHead
         title={`${topic.name}の解説と確認クイズ｜中学${subject?.name ?? '学習'}`}
-        description={`${topic.name}（${topic.subtitle}）をチャット解説とクイズで学べます。中学${subject?.name ?? ''}の定期テスト対策に。`}
+        description={`${topic.name}（${topic.subtitle}）をチャット解説と四択クイズで学べます。中学${subject?.name ?? ''}の定期テスト対策に。`}
         path={`/subjects/${subjectId}/eras/${eraId}/topics/${topicId}`}
         breadcrumbs={[
           { name: 'ホーム', path: '/' },
@@ -558,7 +570,7 @@ export function LearningPage() {
       {/* 初回オンボーディングバナー */}
       {showOnboarding && (
         <div className="fixed bottom-16 left-0 right-0 z-30 flex items-center justify-between bg-amber-50 px-4 py-2.5 text-xs text-amber-700 shadow-sm">
-          <span>下のタブで「チャット」と「クイズ」を切り替えられます</span>
+          <span>下のタブで「チャット」と「四択クイズ」を切り替えられます</span>
           <button
             onClick={() => {
               setShowOnboarding(false);

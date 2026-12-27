@@ -1,17 +1,13 @@
 // Security: dangerouslySetInnerHTML is used with static TypeScript data only (no user input or API data).
 import { motion } from 'framer-motion';
-import {
-  RotateCcw,
-  Trophy,
-  Keyboard,
-  HelpCircle,
-  MessageCircle,
-} from 'lucide-react';
-import { buildChatGPTUrl } from '../../utils/chatgptPrompt';
+import { RotateCcw, Trophy, Keyboard, HelpCircle } from 'lucide-react';
+import type { StudyQuestion } from '../../utils/chatgptPrompt';
+import { ExploreQuestion } from '../learning/ExploreQuestion';
 import { renderMathInHtml } from '../../utils/math-formula';
 
 interface SummaryCardProps {
   points: string[];
+  mistakes: StudyQuestion[];
   score: number;
   totalQuizzes: number;
   onReplay: () => void;
@@ -69,6 +65,7 @@ export function SummaryCard({
   onReplay,
   typingHref,
   onNavigateToQuiz,
+  mistakes,
   chatTitle,
   chatSubtitle,
   subjectId,
@@ -76,16 +73,6 @@ export function SummaryCard({
   const percentage =
     totalQuizzes > 0 ? Math.round((score / totalQuizzes) * 100) : 0;
   const rank = totalQuizzes > 0 ? getRankInfo(percentage) : null;
-
-  const handleOpenChatGPT = () => {
-    const url = buildChatGPTUrl({
-      title: chatTitle,
-      subtitle: chatSubtitle,
-      points,
-      subjectId,
-    });
-    window.open(url, '_blank', 'noopener,noreferrer');
-  };
 
   return (
     <motion.div
@@ -174,62 +161,42 @@ export function SummaryCard({
               className="mb-3 text-sm font-bold text-amber-800"
               style={{ fontFamily: "'Zen Maru Gothic', sans-serif" }}
             >
-              💡 暗記を定着させよう！
+              次の練習
             </p>
-            <p className="mb-3 text-sm text-amber-700">
-              クイズで理解度をチェックしてみよう！
-            </p>
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
+              {onNavigateToQuiz && (
+                <button
+                  onClick={onNavigateToQuiz}
+                  className="flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-teal-700 px-3 py-2.5 text-sm font-medium text-white shadow-sm transition-transform active:scale-95"
+                  style={{ fontFamily: "'Zen Maru Gothic', sans-serif" }}
+                >
+                  <HelpCircle className="h-4 w-4 flex-shrink-0" />
+                  四択クイズ
+                </button>
+              )}
               {typingHref && (
                 <a
                   href={typingHref}
                   target="_blank"
                   rel="noopener"
-                  className="flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-amber-500 px-4 py-2.5 text-sm font-medium text-white shadow-sm transition-transform active:scale-95"
+                  className="flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-amber-700 px-3 py-2.5 text-sm font-medium text-white shadow-sm transition-transform active:scale-95"
                   style={{ fontFamily: "'Zen Maru Gothic', sans-serif" }}
                 >
                   <Keyboard className="h-4 w-4 flex-shrink-0" />
                   タイピング
                 </a>
               )}
-              {onNavigateToQuiz && (
-                <button
-                  onClick={onNavigateToQuiz}
-                  className="flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-green-500 px-4 py-2.5 text-sm font-medium text-white shadow-sm transition-transform active:scale-95"
-                  style={{ fontFamily: "'Zen Maru Gothic', sans-serif" }}
-                >
-                  <HelpCircle className="h-4 w-4 flex-shrink-0" />
-                  クイズに挑戦
-                </button>
-              )}
             </div>
           </div>
         )}
 
-        {/* ChatGPTでもっと深く知る */}
-        <div className="mb-4 rounded-lg bg-gray-50 p-4">
-          <p
-            className="mb-3 text-sm font-bold text-gray-700"
-            style={{ fontFamily: "'Zen Maru Gothic', sans-serif" }}
-          >
-            🎓 AI先生ともっと深く学ぼう！
-          </p>
-          <p className="mb-3 text-sm text-gray-600">
-            ChatGPTのAI先生と対話しながら、理解を深めよう！
-          </p>
-          <button
-            onClick={handleOpenChatGPT}
-            className="flex w-full items-center justify-center gap-2 rounded-full border-2 border-gray-200 bg-white px-4 py-2.5 text-sm font-medium text-gray-700 shadow-sm transition-transform active:scale-95"
-            style={{ fontFamily: "'Zen Maru Gothic', sans-serif" }}
-          >
-            <MessageCircle className="h-4 w-4" />
-            ChatGPTでもっと深く知る
-          </button>
-          <p className="mt-3 text-center text-xs text-gray-500">
-            💡 開いたら 送信ボタン を押すだけで会話スタート！
-          </p>
-        </div>
-
+        <ExploreQuestion
+          title={chatTitle}
+          subtitle={chatSubtitle}
+          points={points}
+          mistakes={mistakes}
+          subjectId={subjectId}
+        />
         {/* リプレイボタン */}
         <button
           onClick={onReplay}

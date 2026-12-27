@@ -14,7 +14,7 @@ interface TabBarProps {
 
 const allTabs: { id: TabType; label: string; icon: React.ElementType }[] = [
   { id: 'chat', label: 'チャット', icon: MessageCircle },
-  { id: 'quiz', label: 'クイズ', icon: HelpCircle },
+  { id: 'quiz', label: '四択クイズ', icon: HelpCircle },
 ];
 
 export const TabBar = memo(function TabBar({

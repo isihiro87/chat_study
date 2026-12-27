@@ -1,6 +1,13 @@
 import { useState, useCallback, useEffect, useRef, useMemo } from 'react';
 import { useParams, useNavigate, useLocation, Link } from 'react-router-dom';
-import { ArrowLeft, Home, Settings, ChevronRight, AlertTriangle, BookOpen } from 'lucide-react';
+import {
+  ArrowLeft,
+  Home,
+  Settings,
+  ChevronRight,
+  AlertTriangle,
+  BookOpen,
+} from 'lucide-react';
 import { RandomQuizSetup } from '../components/random-quiz/RandomQuizSetup';
 import { QuizView } from '../components/learning/QuizView';
 import { Header } from '../components/common/Header';
@@ -29,7 +36,10 @@ export function RandomQuizPage() {
   const [quiz, setQuiz] = useState<Quiz | null>(null);
   const [quizKey, setQuizKey] = useState(0);
   const [quizProgress, setQuizProgress] = useState({ current: 1, total: 1 });
-  const [lastConfig, setLastConfig] = useState<{ topicIds: string[]; count: number } | null>(null);
+  const [lastConfig, setLastConfig] = useState<{
+    topicIds: string[];
+    count: number;
+  } | null>(null);
   const [wrongQuestions, setWrongQuestions] = useState<QuizQuestion[]>([]);
 
   // Auto-start when navigated with preselected topics (from popup)
@@ -47,18 +57,24 @@ export function RandomQuizPage() {
     }
   }, [initialTopicIds]);
 
-  const handleStart = useCallback(async (topicIds: string[], questionCount: number) => {
-    const generated = await buildRandomQuiz(topicIds, questionCount);
-    if (generated.questions.length === 0) return;
-    setQuiz(generated);
-    setLastConfig({ topicIds, count: questionCount });
-    setQuizKey((prev) => prev + 1);
-    setMode('quiz');
-  }, []);
+  const handleStart = useCallback(
+    async (topicIds: string[], questionCount: number) => {
+      const generated = await buildRandomQuiz(topicIds, questionCount);
+      if (generated.questions.length === 0) return;
+      setQuiz(generated);
+      setLastConfig({ topicIds, count: questionCount });
+      setQuizKey((prev) => prev + 1);
+      setMode('quiz');
+    },
+    []
+  );
 
   const handleRetry = useCallback(async () => {
     if (!lastConfig) return;
-    const generated = await buildRandomQuiz(lastConfig.topicIds, lastConfig.count);
+    const generated = await buildRandomQuiz(
+      lastConfig.topicIds,
+      lastConfig.count
+    );
     setQuiz(generated);
     setQuizKey((prev) => prev + 1);
     setWrongQuestions([]);
@@ -74,9 +90,12 @@ export function RandomQuizPage() {
     setQuizProgress({ current, total });
   }, []);
 
-  const handleCompleteWithWrongQuestions = useCallback((wrongs: QuizQuestion[]) => {
-    setWrongQuestions(wrongs);
-  }, []);
+  const handleCompleteWithWrongQuestions = useCallback(
+    (wrongs: QuizQuestion[]) => {
+      setWrongQuestions(wrongs);
+    },
+    []
+  );
 
   // Compute weak topics from wrong questions
   const weakTopics = useMemo(() => {
@@ -84,7 +103,10 @@ export function RandomQuizPage() {
     const countByTopic = new Map<string, number>();
     for (const q of wrongQuestions) {
       if (q.sourceTopicId) {
-        countByTopic.set(q.sourceTopicId, (countByTopic.get(q.sourceTopicId) ?? 0) + 1);
+        countByTopic.set(
+          q.sourceTopicId,
+          (countByTopic.get(q.sourceTopicId) ?? 0) + 1
+        );
       }
     }
     return Array.from(countByTopic.entries())
@@ -108,7 +130,11 @@ export function RandomQuizPage() {
   if (mode === 'setup') {
     return (
       <div className="flex h-dvh flex-col bg-gray-50">
-        <Header title="まとめクイズ" subtitle={`${subject.name} - 範囲をえらぼう`} showBack />
+        <Header
+          title="まとめクイズ"
+          subtitle={`${subject.name} - 範囲をえらぼう`}
+          showBack
+        />
         <main className="flex-1 overflow-hidden">
           <RandomQuizSetup
             subjectId={subjectId}
@@ -133,7 +159,9 @@ export function RandomQuizPage() {
             <ArrowLeft className="h-6 w-6 text-gray-600" />
           </button>
           <div className="min-w-0 flex-1">
-            <h1 className="truncate text-lg font-bold text-gray-800">まとめクイズ</h1>
+            <h1 className="truncate text-lg font-bold text-gray-800">
+              まとめクイズ
+            </h1>
             <p className="truncate text-sm text-gray-500">{subject.name}</p>
           </div>
           <div className="flex-shrink-0 rounded-full bg-primary/10 px-3 py-1 text-sm font-medium text-primary">
@@ -153,6 +181,11 @@ export function RandomQuizPage() {
           <QuizView
             key={quizKey}
             quiz={quiz}
+            chatGPTInfo={{
+              subjectId: subject.id,
+              topicName: subject.name + 'のまとめクイズ',
+              topicSubtitle: subject.name,
+            }}
             onProgressChange={handleProgressChange}
             onCompleteWithWrongQuestions={handleCompleteWithWrongQuestions}
             extraResultButtons={

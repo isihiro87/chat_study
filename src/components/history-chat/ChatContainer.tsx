@@ -484,7 +484,24 @@ export function ChatContainer({
                     return (
                       <div key={key} ref={summaryRef}>
                         <SummaryCard
-                          points={(content as EndContent).points}
+                          points={(chat.content[index] as EndContent).points}
+                          mistakes={chat.content.flatMap((q, i) => {
+                            if (q.type !== 'quiz' || quizResults[i] !== false)
+                              return [];
+                            const answer = quizAnswers[i];
+                            return [
+                              {
+                                question: q.question,
+                                options: q.options.map((o) => o.text),
+                                choice:
+                                  answer == null
+                                    ? undefined
+                                    : q.options[answer]?.text,
+                                answer: q.options.find((o) => o.correct)?.text,
+                                explanation: q.explanation,
+                              },
+                            ];
+                          })}
                           score={score}
                           totalQuizzes={totalQuizzes}
                           onReplay={() => {

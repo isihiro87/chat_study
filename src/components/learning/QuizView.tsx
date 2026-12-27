@@ -1,14 +1,28 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Check, X, RotateCcw, Trophy, RefreshCw, ChevronLeft, ChevronRight, Shuffle, Settings, MessageCircle } from 'lucide-react';
+import {
+  Check,
+  X,
+  RotateCcw,
+  Trophy,
+  RefreshCw,
+  ChevronLeft,
+  ChevronRight,
+  Shuffle,
+  Settings,
+} from 'lucide-react';
 import { useQuiz } from '../../hooks/useQuiz';
 import type { QuizSavedState } from '../../hooks/useQuiz';
 import type { Quiz, QuizQuestion, Difficulty } from '../../data/types';
 import { MathText } from '../common/MathText';
 import { ProgressIndicator } from '../common/ProgressIndicator';
-import { buildChatGPTUrl } from '../../utils/chatgptPrompt';
+import { ExploreQuestion } from './ExploreQuestion';
 import QuizSetup, { type QuizSetupConfig } from './QuizSetup';
-import { saveResumeState, loadResumeState, clearResumeState } from '../../utils/resumeState';
+import {
+  saveResumeState,
+  loadResumeState,
+  clearResumeState,
+} from '../../utils/resumeState';
 
 interface QuizResumeState {
   setupConfig: QuizSetupConfig;
@@ -32,9 +46,20 @@ interface QuizViewProps {
   quiz: Quiz;
   onProgressChange?: (current: number, total: number) => void;
   onComplete?: (score: number, total: number) => void;
-  onCompleteWithDifficulties?: (score: number, total: number, difficulties: Difficulty[]) => void;
+  onCompleteWithDifficulties?: (
+    score: number,
+    total: number,
+    difficulties: Difficulty[]
+  ) => void;
   onCompleteWithWrongQuestions?: (wrongQuestions: QuizQuestion[]) => void;
-  onCompleteWithDetails?: (data: { score: number; total: number; answers: (number | null)[]; timings: number[]; questions: QuizQuestion[]; difficulties: string[] }) => void;
+  onCompleteWithDetails?: (data: {
+    score: number;
+    total: number;
+    answers: (number | null)[];
+    timings: number[];
+    questions: QuizQuestion[];
+    difficulties: string[];
+  }) => void;
   isNewBest?: boolean;
   navigation?: TopicNavigationInfo;
   extraResultButtons?: React.ReactNode;
@@ -45,13 +70,30 @@ interface QuizViewProps {
 }
 
 function ResultMessage({ percentage }: { percentage: number }) {
-  const { emoji, message, color } = percentage === 100
-    ? { emoji: '🎉', message: 'パーフェクト！すごい！', color: 'text-emerald-600' }
-    : percentage >= 80
-      ? { emoji: '🌟', message: 'すごい！よく覚えてるね！', color: 'text-emerald-600' }
-      : percentage >= 60
-        ? { emoji: '👍', message: 'いい調子！もう少しで完璧！', color: 'text-amber-600' }
-        : { emoji: '💪', message: '復習して覚えよう！', color: 'text-gray-600' };
+  const { emoji, message, color } =
+    percentage === 100
+      ? {
+          emoji: '🎉',
+          message: 'パーフェクト！すごい！',
+          color: 'text-emerald-600',
+        }
+      : percentage >= 80
+        ? {
+            emoji: '🌟',
+            message: 'すごい！よく覚えてるね！',
+            color: 'text-emerald-600',
+          }
+        : percentage >= 60
+          ? {
+              emoji: '👍',
+              message: 'いい調子！もう少しで完璧！',
+              color: 'text-amber-600',
+            }
+          : {
+              emoji: '💪',
+              message: '復習して覚えよう！',
+              color: 'text-gray-600',
+            };
 
   return (
     <div className="text-center">
@@ -108,7 +150,9 @@ function ReorderQuestionInput({
       {/* 解答欄 */}
       <div className="mb-4 min-h-[52px] rounded-xl border-2 border-dashed border-gray-300 bg-gray-50 p-3">
         {selectedIndices.length === 0 ? (
-          <p className="text-center text-sm text-gray-400">単語をタップして並べよう</p>
+          <p className="text-center text-sm text-gray-400">
+            単語をタップして並べよう
+          </p>
         ) : (
           <div className="flex flex-wrap items-center gap-2">
             {selectedIndices.map((wordIndex, posIndex) => (
@@ -122,7 +166,9 @@ function ReorderQuestionInput({
               </button>
             ))}
             {punctuation && (
-              <span className="text-sm font-bold text-gray-600">{punctuation}</span>
+              <span className="text-sm font-bold text-gray-600">
+                {punctuation}
+              </span>
             )}
           </div>
         )}
@@ -156,9 +202,7 @@ function ReorderQuestionInput({
           onClick={() => onSubmit(selectedIndices)}
           disabled={!isAllPlaced}
           className={`rounded-full px-10 py-3 font-bold transition-transform active:scale-95 ${
-            isAllPlaced
-              ? 'bg-gray-800 text-white'
-              : 'bg-gray-200 text-gray-400'
+            isAllPlaced ? 'bg-gray-800 text-white' : 'bg-gray-200 text-gray-400'
           }`}
           style={{ fontFamily: "'Zen Maru Gothic', sans-serif" }}
         >
@@ -169,11 +213,30 @@ function ReorderQuestionInput({
   );
 }
 
-export function QuizView({ quiz, onProgressChange, onComplete, onCompleteWithDifficulties, onCompleteWithWrongQuestions, onCompleteWithDetails, isNewBest, navigation, extraResultButtons, chatGPTInfo, subjectId, topicId, resumeMode }: QuizViewProps) {
+export function QuizView({
+  quiz,
+  onProgressChange,
+  onComplete,
+  onCompleteWithDifficulties,
+  onCompleteWithWrongQuestions,
+  onCompleteWithDetails,
+  isNewBest,
+  navigation,
+  extraResultButtons,
+  chatGPTInfo,
+  subjectId,
+  topicId,
+  resumeMode,
+}: QuizViewProps) {
   // 復元状態の読み込み（初回レンダー時のみ）
   const [resumeData] = useState<QuizResumeState | null>(() => {
     if (resumeMode && topicId) {
-      return loadResumeState<QuizResumeState>(topicId, 'quiz');
+      const saved = loadResumeState<QuizResumeState>(topicId, 'quiz');
+      return saved?.activeQuestionIds.every((id) =>
+        quiz.questions.some((q) => q.id === id)
+      )
+        ? saved
+        : null;
     }
     return null;
   });
@@ -182,17 +245,17 @@ export function QuizView({ quiz, onProgressChange, onComplete, onCompleteWithDif
   const [setupComplete, setSetupComplete] = useState(resumeData !== null);
   const [activeQuestions, setActiveQuestions] = useState<QuizQuestion[]>(() => {
     if (resumeData) {
-      return quiz.questions.filter((q) =>
-        resumeData.activeQuestionIds.includes(q.id),
+      return resumeData.activeQuestionIds.map(
+        (id) => quiz.questions.find((q) => q.id === id)!
       );
     }
     return [];
   });
-  const [selectedDifficulties, setSelectedDifficulties] = useState<Difficulty[]>(
-    resumeData?.selectedDifficulties ?? [],
-  );
+  const [selectedDifficulties, setSelectedDifficulties] = useState<
+    Difficulty[]
+  >(resumeData?.selectedDifficulties ?? []);
   const [setupConfig, setSetupConfig] = useState<QuizSetupConfig | null>(
-    resumeData?.setupConfig ?? null,
+    resumeData?.setupConfig ?? null
   );
   const [quizGeneration, setQuizGeneration] = useState(0);
   const [usedQuestionIds, setUsedQuestionIds] = useState<Set<string>>(() => {
@@ -211,7 +274,7 @@ export function QuizView({ quiz, onProgressChange, onComplete, onCompleteWithDif
   const hasRemainingQuestions = useMemo(() => {
     if (!setupConfig || quizGeneration > 0) return false;
     const totalFiltered = quiz.questions.filter((q) =>
-      setupConfig.selectedDifficulties.includes(q.difficulty ?? 'standard'),
+      setupConfig.selectedDifficulties.includes(q.difficulty ?? 'standard')
     ).length;
     return activeQuestions.length < totalFiltered;
   }, [setupConfig, quizGeneration, quiz.questions, activeQuestions.length]);
@@ -256,7 +319,19 @@ export function QuizView({ quiz, onProgressChange, onComplete, onCompleteWithDif
       selectedDifficulties,
       quiz: { isStarted, currentIndex, answers, score },
     });
-  }, [topicId, setupComplete, isComplete, isReviewMode, isStarted, currentIndex, answers, score, setupConfig, activeQuestions, selectedDifficulties]);
+  }, [
+    topicId,
+    setupComplete,
+    isComplete,
+    isReviewMode,
+    isStarted,
+    currentIndex,
+    answers,
+    score,
+    setupConfig,
+    activeQuestions,
+    selectedDifficulties,
+  ]);
 
   // 「続きの問題を解く」で問題セットが変わったら、新しいquizでreset
   useEffect(() => {
@@ -276,7 +351,11 @@ export function QuizView({ quiz, onProgressChange, onComplete, onCompleteWithDif
   useEffect(() => {
     if (isComplete && !isReviewMode) {
       onComplete?.(score, filteredQuiz.questions.length);
-      onCompleteWithDifficulties?.(score, filteredQuiz.questions.length, selectedDifficulties);
+      onCompleteWithDifficulties?.(
+        score,
+        filteredQuiz.questions.length,
+        selectedDifficulties
+      );
       if (onCompleteWithWrongQuestions && wrongAnswers.length > 0) {
         const wrongQs = wrongAnswers.map((idx) => filteredQuiz.questions[idx]);
         onCompleteWithWrongQuestions(wrongQs);
@@ -291,18 +370,35 @@ export function QuizView({ quiz, onProgressChange, onComplete, onCompleteWithDif
       });
       if (topicId) clearResumeState(topicId, 'quiz');
     }
-  }, [isComplete, isReviewMode, score, filteredQuiz.questions.length, onComplete, onCompleteWithDifficulties, onCompleteWithWrongQuestions, onCompleteWithDetails, wrongAnswers, filteredQuiz.questions, selectedDifficulties, topicId, answers, answerTimings]);
+  }, [
+    isComplete,
+    isReviewMode,
+    score,
+    filteredQuiz.questions.length,
+    onComplete,
+    onCompleteWithDifficulties,
+    onCompleteWithWrongQuestions,
+    onCompleteWithDetails,
+    wrongAnswers,
+    filteredQuiz.questions,
+    selectedDifficulties,
+    topicId,
+    answers,
+    answerTimings,
+  ]);
 
   // 続きの問題を解く: 同じ設定で再選定（出題済み問題を除外）
   const handleNewQuestions = () => {
     if (!setupConfig) return;
     const allQuestions = quiz.questions;
     const filtered = allQuestions.filter((q) =>
-      setupConfig.selectedDifficulties.includes(q.difficulty ?? 'standard'),
+      setupConfig.selectedDifficulties.includes(q.difficulty ?? 'standard')
     );
-    const count = setupConfig.questionCount === null || setupConfig.questionCount >= filtered.length
-      ? filtered.length
-      : setupConfig.questionCount;
+    const count =
+      setupConfig.questionCount === null ||
+      setupConfig.questionCount >= filtered.length
+        ? filtered.length
+        : setupConfig.questionCount;
 
     // 未使用問題と使用済み問題を分離
     const unused = filtered.filter((q) => !usedQuestionIds.has(q.id));
@@ -328,12 +424,16 @@ export function QuizView({ quiz, onProgressChange, onComplete, onCompleteWithDif
       const remaining = count - unused.length;
       let supplement: QuizQuestion[];
       if (setupConfig.shuffleOrder) {
-        supplement = [...used].sort(() => Math.random() - 0.5).slice(0, remaining);
+        supplement = [...used]
+          .sort(() => Math.random() - 0.5)
+          .slice(0, remaining);
         selected = [...unused, ...supplement].sort(() => Math.random() - 0.5);
       } else {
         supplement = used.slice(0, remaining);
         // 元のfiltered配列内の順序を維持
-        const selectedIds = new Set([...unused, ...supplement].map((q) => q.id));
+        const selectedIds = new Set(
+          [...unused, ...supplement].map((q) => q.id)
+        );
         selected = filtered.filter((q) => selectedIds.has(q.id));
       }
       // 出題履歴をリセットして今回分を記録
@@ -380,9 +480,13 @@ export function QuizView({ quiz, onProgressChange, onComplete, onCompleteWithDif
 
   if (isComplete) {
     const displayScore = isReviewMode ? reviewScore : score;
-    const displayTotal = isReviewMode ? totalQuestions : filteredQuiz.questions.length;
+    const displayTotal = isReviewMode
+      ? totalQuestions
+      : filteredQuiz.questions.length;
     const percentage = Math.round((displayScore / displayTotal) * 100);
-    const retryCount = isReviewMode ? reviewWrongAnswers.length : wrongAnswers.length;
+    const retryCount = isReviewMode
+      ? reviewWrongAnswers.length
+      : wrongAnswers.length;
 
     return (
       <div className="h-full overflow-y-auto px-4 pt-8 pb-24">
@@ -466,46 +570,38 @@ export function QuizView({ quiz, onProgressChange, onComplete, onCompleteWithDif
             </div>
           )}
 
-          {/* ChatGPTでもっと深く知る */}
           {chatGPTInfo && (
-            <div className="mt-6 w-full max-w-xs">
-              <div className="rounded-xl bg-gray-50 p-4">
-                <p
-                  className="mb-2 text-sm font-bold text-gray-700"
-                  style={{ fontFamily: "'Zen Maru Gothic', sans-serif" }}
-                >
-                  🎓 AI先生ともっと深く学ぼう！
-                </p>
-                <p className="mb-3 text-sm text-gray-600">
-                  ChatGPTのAI先生と対話しながら、理解を深めよう！
-                </p>
-                <button
-                  onClick={() => {
-                    const url = buildChatGPTUrl({
-                      title: chatGPTInfo.topicName,
-                      subtitle: chatGPTInfo.topicSubtitle,
-                      points: [],
-                      subjectId: chatGPTInfo.subjectId,
-                    });
-                    window.open(url, '_blank', 'noopener,noreferrer');
-                  }}
-                  className="flex w-full items-center justify-center gap-2 rounded-full border-2 border-gray-200 bg-white px-4 py-2.5 text-sm font-medium text-gray-700 shadow-sm transition-transform active:scale-95"
-                  style={{ fontFamily: "'Zen Maru Gothic', sans-serif" }}
-                >
-                  <MessageCircle className="h-4 w-4" />
-                  ChatGPTでもっと深く知る
-                </button>
-                <p className="mt-2 text-center text-xs text-gray-500">
-                  💡 開いたら 送信ボタン を押すだけで会話スタート！
-                </p>
-              </div>
-            </div>
+            <ExploreQuestion
+              title={chatGPTInfo.topicName}
+              subtitle={chatGPTInfo.topicSubtitle}
+              subjectId={chatGPTInfo.subjectId}
+              points={filteredQuiz.questions.map(
+                (q) => q.question + ' → ' + q.options[q.correctIndex]
+              )}
+              mistakes={(isReviewMode ? reviewWrongAnswers : wrongAnswers).map(
+                (i) => {
+                  const q = filteredQuiz.questions[i];
+                  const chosen = answers[i];
+                  return {
+                    question: q.question,
+                    options: q.options,
+                    answer: q.options[q.correctIndex],
+                    choice:
+                      isReviewMode || chosen == null
+                        ? undefined
+                        : q.options[chosen],
+                    explanation: q.explanation,
+                  };
+                }
+              )}
+            />
           )}
-
           {/* 前後の内容へのナビゲーション */}
           {navigation && (navigation.prev || navigation.next) && (
             <div className="mt-6 w-full max-w-xs space-y-2">
-              <p className="text-center text-xs text-gray-400">他の内容を学習する</p>
+              <p className="text-center text-xs text-gray-400">
+                他の内容を学習する
+              </p>
               {navigation.next && (
                 <Link
                   to={navigation.next.path}
@@ -546,24 +642,40 @@ export function QuizView({ quiz, onProgressChange, onComplete, onCompleteWithDif
     ? selectedAnswer === 0
     : selectedAnswer === currentQuestion?.correctIndex;
 
-  const formatReorderSentence = (indices: number[], words: string[], punctuation?: '.' | '?') => {
-    const sentence = indices.map((idx, pos) => {
-      const word = words[idx];
-      return pos === 0 ? word.charAt(0).toUpperCase() + word.slice(1) : word;
-    }).join(' ');
+  const formatReorderSentence = (
+    indices: number[],
+    words: string[],
+    punctuation?: '.' | '?'
+  ) => {
+    const sentence = indices
+      .map((idx, pos) => {
+        const word = words[idx];
+        return pos === 0 ? word.charAt(0).toUpperCase() + word.slice(1) : word;
+      })
+      .join(' ');
     return punctuation ? sentence + punctuation : sentence;
   };
 
   const selectedOptionText = isReorderQuestion
-    ? (reorderAnswer && currentQuestion?.words
-        ? formatReorderSentence(reorderAnswer, currentQuestion.words, currentQuestion.punctuation)
-        : '')
-    : (selectedAnswer !== null ? currentQuestion?.options[selectedAnswer] : '');
+    ? reorderAnswer && currentQuestion?.words
+      ? formatReorderSentence(
+          reorderAnswer,
+          currentQuestion.words,
+          currentQuestion.punctuation
+        )
+      : ''
+    : selectedAnswer !== null
+      ? currentQuestion?.options[selectedAnswer]
+      : '';
 
   const correctOptionText = isReorderQuestion
-    ? (currentQuestion?.correctOrder && currentQuestion?.words
-        ? formatReorderSentence(currentQuestion.correctOrder, currentQuestion.words, currentQuestion.punctuation)
-        : '')
+    ? currentQuestion?.correctOrder && currentQuestion?.words
+      ? formatReorderSentence(
+          currentQuestion.correctOrder,
+          currentQuestion.words,
+          currentQuestion.punctuation
+        )
+      : ''
     : (currentQuestion?.options[currentQuestion.correctIndex] ?? '');
 
   return (
@@ -584,9 +696,7 @@ export function QuizView({ quiz, onProgressChange, onComplete, onCompleteWithDif
             variant={isReviewMode ? 'review' : 'default'}
           />
 
-          <div
-            className="mt-3 rounded-2xl border-2 border-gray-200 bg-white p-4"
-          >
+          <div className="mt-3 rounded-2xl border-2 border-gray-200 bg-white p-4">
             <div className="mb-1 flex items-center gap-2">
               <span className="rounded-full bg-gray-100 px-2.5 py-0.5 text-sm font-bold text-gray-600">
                 Q{currentIndex + 1}
@@ -608,108 +718,128 @@ export function QuizView({ quiz, onProgressChange, onComplete, onCompleteWithDif
 
         {/* 選択肢 / 正誤フィードバック エリア */}
         <div className="px-4 pt-2 pb-4">
-            {isAnswered ? (
-              /* 正誤フィードバック */
-              <div>
-                {/* 正誤表示 */}
-                <div className={`rounded-2xl p-4 ${isCorrectAnswer ? 'bg-emerald-50 border-2 border-emerald-300' : 'bg-red-50 border-2 border-red-300'}`}>
-                  <div className="mb-3 flex items-center gap-2">
-                    {isCorrectAnswer ? (
-                      <>
-                        <div className="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-500">
-                          <Check className="h-5 w-5 text-white" />
-                        </div>
-                        <span className="text-lg font-bold text-emerald-700" style={{ fontFamily: "'Zen Maru Gothic', sans-serif" }}>
-                          正解！
-                        </span>
-                      </>
-                    ) : (
-                      <>
-                        <div className="flex h-8 w-8 items-center justify-center rounded-full bg-red-500">
-                          <X className="h-5 w-5 text-white" />
-                        </div>
-                        <span className="text-lg font-bold text-red-700" style={{ fontFamily: "'Zen Maru Gothic', sans-serif" }}>
-                          不正解
-                        </span>
-                      </>
-                    )}
-                  </div>
-
-                  {/* ユーザーの回答と正答 */}
-                  <div className="space-y-2">
-                    {!isCorrectAnswer && (
-                      <div className="flex items-start gap-2 rounded-lg bg-emerald-100 p-2.5">
-                        <span className="flex-shrink-0 text-sm font-bold text-emerald-700">正答:</span>
-                          <MathText text={correctOptionText ?? ''} className="text-base font-bold text-emerald-800" />
-                      </div>
-                    )}
-                    <div className="flex items-start gap-2">
-                      <span className="flex-shrink-0 text-sm font-bold text-gray-400">あなたの回答:</span>
-                      <MathText text={selectedOptionText ?? ''} className={`text-sm ${isCorrectAnswer ? 'font-medium text-emerald-700' : 'text-gray-500'}`} />
-                    </div>
-                  </div>
-                </div>
-
-                {/* 解説 */}
-                {currentQuestion?.explanation && (
-                  <div className="mt-3 rounded-xl bg-gray-50 p-4">
-                    <p
-                      className="mb-1 text-sm font-bold text-gray-700"
-                      style={{ fontFamily: "'Zen Maru Gothic', sans-serif" }}
-                    >
-                      解説
-                    </p>
-                    <MathText
-                      text={currentQuestion.explanation}
-                      as="p"
-                      className="whitespace-pre-line text-sm leading-relaxed text-gray-600"
-                      style={{ fontFamily: "'Noto Sans JP', sans-serif" }}
-                    />
-                  </div>
-                )}
-
-                {/* 次へボタン */}
-                <div className="flex justify-center pt-3">
-                  <button
-                    onClick={nextQuestion}
-                    className="rounded-full bg-gray-800 px-10 py-3 font-bold text-white transition-transform active:scale-95"
-                    style={{ fontFamily: "'Zen Maru Gothic', sans-serif" }}
-                  >
-                    {currentIndex < totalQuestions - 1 ? '次の問題へ' : '結果を見る'}
-                  </button>
-                </div>
-              </div>
-            ) : isReorderQuestion && currentQuestion ? (
-              /* 並べ替え問題 */
-              <ReorderQuestionInput
-                question={currentQuestion}
-                onSubmit={submitReorderAnswer}
-                questionKey={`${currentIndex}-${isReviewMode}`}
-              />
-            ) : (
-              /* 選択肢リスト */
+          {isAnswered ? (
+            /* 正誤フィードバック */
+            <div>
+              {/* 正誤表示 */}
               <div
-                key={`options-${currentIndex}-${isReviewMode}`}
-                className="flex flex-col space-y-2.5"
+                className={`rounded-2xl p-4 ${isCorrectAnswer ? 'bg-emerald-50 border-2 border-emerald-300' : 'bg-red-50 border-2 border-red-300'}`}
               >
-                {currentQuestion?.options.map((option: string, index: number) => (
-                  <button
-                    key={index}
-                    onClick={() => selectAnswer(index)}
-                    className="flex w-full cursor-pointer items-center gap-3 rounded-xl border-2 border-gray-200 bg-white p-3.5 text-left transition-all hover:border-gray-300 hover:bg-gray-50 hover:shadow-sm active:scale-[0.98]"
-                  >
-                    <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-gray-100 text-sm font-bold text-gray-600">
-                      {String.fromCharCode(65 + index)}
+                <div className="mb-3 flex items-center gap-2">
+                  {isCorrectAnswer ? (
+                    <>
+                      <div className="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-500">
+                        <Check className="h-5 w-5 text-white" />
+                      </div>
+                      <span
+                        className="text-lg font-bold text-emerald-700"
+                        style={{ fontFamily: "'Zen Maru Gothic', sans-serif" }}
+                      >
+                        正解！
+                      </span>
+                    </>
+                  ) : (
+                    <>
+                      <div className="flex h-8 w-8 items-center justify-center rounded-full bg-red-500">
+                        <X className="h-5 w-5 text-white" />
+                      </div>
+                      <span
+                        className="text-lg font-bold text-red-700"
+                        style={{ fontFamily: "'Zen Maru Gothic', sans-serif" }}
+                      >
+                        不正解
+                      </span>
+                    </>
+                  )}
+                </div>
+
+                {/* ユーザーの回答と正答 */}
+                <div className="space-y-2">
+                  {!isCorrectAnswer && (
+                    <div className="flex items-start gap-2 rounded-lg bg-emerald-100 p-2.5">
+                      <span className="flex-shrink-0 text-sm font-bold text-emerald-700">
+                        正答:
+                      </span>
+                      <MathText
+                        text={correctOptionText ?? ''}
+                        className="text-base font-bold text-emerald-800"
+                      />
+                    </div>
+                  )}
+                  <div className="flex items-start gap-2">
+                    <span className="flex-shrink-0 text-sm font-bold text-gray-400">
+                      あなたの回答:
                     </span>
                     <MathText
-                      text={option}
-                      className="flex-1 font-medium text-gray-800"
-                      style={{ fontFamily: "'Noto Sans JP', sans-serif" }}
+                      text={selectedOptionText ?? ''}
+                      className={`text-sm ${isCorrectAnswer ? 'font-medium text-emerald-700' : 'text-gray-500'}`}
                     />
-                  </button>
-                ))}
+                  </div>
+                </div>
               </div>
-            )}
+
+              {/* 解説 */}
+              {currentQuestion?.explanation && (
+                <div className="mt-3 rounded-xl bg-gray-50 p-4">
+                  <p
+                    className="mb-1 text-sm font-bold text-gray-700"
+                    style={{ fontFamily: "'Zen Maru Gothic', sans-serif" }}
+                  >
+                    解説
+                  </p>
+                  <MathText
+                    text={currentQuestion.explanation}
+                    as="p"
+                    className="whitespace-pre-line text-sm leading-relaxed text-gray-600"
+                    style={{ fontFamily: "'Noto Sans JP', sans-serif" }}
+                  />
+                </div>
+              )}
+
+              {/* 次へボタン */}
+              <div className="flex justify-center pt-3">
+                <button
+                  onClick={nextQuestion}
+                  className="rounded-full bg-gray-800 px-10 py-3 font-bold text-white transition-transform active:scale-95"
+                  style={{ fontFamily: "'Zen Maru Gothic', sans-serif" }}
+                >
+                  {currentIndex < totalQuestions - 1
+                    ? '次の問題へ'
+                    : '結果を見る'}
+                </button>
+              </div>
+            </div>
+          ) : isReorderQuestion && currentQuestion ? (
+            /* 並べ替え問題 */
+            <ReorderQuestionInput
+              question={currentQuestion}
+              onSubmit={submitReorderAnswer}
+              questionKey={`${currentIndex}-${isReviewMode}`}
+            />
+          ) : (
+            /* 選択肢リスト */
+            <div
+              key={`options-${currentIndex}-${isReviewMode}`}
+              className="flex flex-col space-y-2.5"
+            >
+              {currentQuestion?.options.map((option: string, index: number) => (
+                <button
+                  key={index}
+                  onClick={() => selectAnswer(index)}
+                  className="flex w-full cursor-pointer items-center gap-3 rounded-xl border-2 border-gray-200 bg-white p-3.5 text-left transition-all hover:border-gray-300 hover:bg-gray-50 hover:shadow-sm active:scale-[0.98]"
+                >
+                  <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-gray-100 text-sm font-bold text-gray-600">
+                    {String.fromCharCode(65 + index)}
+                  </span>
+                  <MathText
+                    text={option}
+                    className="flex-1 font-medium text-gray-800"
+                    style={{ fontFamily: "'Noto Sans JP', sans-serif" }}
+                  />
+                </button>
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </div>
