@@ -192,7 +192,7 @@ export const variousCalcChat: HistoryChat = {
         },
         {
           formula: '$= 4 + 3 \\times \\textcolor{#D97706}{4}$',
-          annotation: '① <ruby>累乗<rt>るいじょう</rt></ruby>: $(-2)^2 = 4$',
+          annotation: '② <ruby>累乗<rt>るいじょう</rt></ruby>: $(-2)^2 = 4$',
           animateInsert: true,
         },
         {
@@ -217,7 +217,7 @@ export const variousCalcChat: HistoryChat = {
     },
     {
       type: 'summary-point',
-      text: '<ruby>四則混合計算<rt>しそくこんごうけいさん</rt></ruby>の<ruby>順番<rt>じゅんばん</rt></ruby>: <ruby>累乗<rt>るいじょう</rt></ruby> → かっこ → <ruby>乗除<rt>じょうじょ</rt></ruby> → <ruby>加減<rt>かげん</rt></ruby>。',
+      text: '<ruby>四則混合計算<rt>しそくこんごうけいさん</rt></ruby>の<ruby>順番<rt>じゅんばん</rt></ruby>: かっこの中を先に計算。かっこの中でも外でも、<ruby>累乗<rt>るいじょう</rt></ruby> → <ruby>乗除<rt>じょうじょ</rt></ruby> → <ruby>加減<rt>かげん</rt></ruby>。',
     },
     {
       type: 'quiz',
@@ -285,7 +285,7 @@ export const variousCalcChat: HistoryChat = {
       side: 'left',
       characterId: 'teacher',
       expression: 'encouraging',
-      text: 'そのとおり！<ruby>例<rt>たと</rt></ruby>えば $99 \\times 7 = (100 - 1) \\times 7 = 700 - 7 = 693$ のように、<ruby>計算<rt>けいさん</rt></ruby>を<ruby>楽<rt>らく</rt></ruby>にできるよ！',
+      text: 'できるよ！ $99 \\times 7 + 1 \\times 7$ は、どちらにも $7$ があるね。<br/>$7$ でくくると、$(99 + 1) \\times 7$。<br/>あとは $100 \\times 7 = 700$ だよ。',
     },
     {
       type: 'date',
@@ -393,7 +393,7 @@ export const variousCalcChat: HistoryChat = {
       type: 'end',
       points: [
         '<ruby>累乗<rt>るいじょう</rt></ruby> = <ruby>同<rt>おな</rt></ruby>じ<ruby>数<rt>かず</rt></ruby>のかけ<ruby>算<rt>ざん</rt></ruby>の<ruby>繰<rt>く</rt></ruby>り<ruby>返<rt>かえ</rt></ruby>し。$(-a)^n$ と $-a^n$ は<ruby>別物<rt>べつもの</rt></ruby>',
-        '<ruby>計算<rt>けいさん</rt></ruby>の<ruby>順番<rt>じゅんばん</rt></ruby>: <ruby>累乗<rt>るいじょう</rt></ruby> → かっこ → <ruby>乗除<rt>じょうじょ</rt></ruby> → <ruby>加減<rt>かげん</rt></ruby>',
+        '<ruby>計算<rt>けいさん</rt></ruby>の<ruby>順番<rt>じゅんばん</rt></ruby>: かっこの中を先に計算。<ruby>累乗<rt>るいじょう</rt></ruby> → <ruby>乗除<rt>じょうじょ</rt></ruby> → <ruby>加減<rt>かげん</rt></ruby>',
         '<ruby>分配法則<rt>ぶんぱいほうそく</rt></ruby>: $a(b+c) = ab + ac$',
         '<ruby>素因数分解<rt>そいんすうぶんかい</rt></ruby>: <ruby>小<rt>ちい</rt></ruby>さい<ruby>素数<rt>そすう</rt></ruby>から<ruby>順<rt>じゅん</rt></ruby>に<ruby>割<rt>わ</rt></ruby>る',
       ],

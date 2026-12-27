@@ -179,7 +179,7 @@ export const solutionPropertiesChat: HistoryChat = {
       side: 'left',
       characterId: 'teacher',
       expression: 'excited',
-      text: '<ruby>溶液<rp>(</rp><rt>ようえき</rt><rp>)</rp></ruby>の<ruby>質量<rp>(</rp><rt>しつりょう</rt><rp>)</rp></ruby>は25g＋100g＝<strong>125g</strong>だから、<br/>25÷125×100＝<strong>20%</strong>だよ！<ruby>溶液<rp>(</rp><rt>ようえき</rt><rp>)</rp></ruby>（<ruby>溶質<rp>(</rp><rt>ようしつ</rt><rp>)</rp></ruby>＋<ruby>溶媒<rp>(</rp><rt>ようばい</rt><rp>)</rp></ruby>）の<ruby>質量<rp>(</rp><rt>しつりょう</rt><rp>)</rp></ruby>で<ruby>割<rp>(</rp><rt>わ</rt><rp>)</rp></ruby>るのがポイントだ',
+      text: '<strong>20％</strong>だよ。水100gに砂糖25gを加えると、砂糖水は125g。<br/>25 ÷ 125 × 100 ＝ 20<br/>水だけでなく、<strong>砂糖水全体の質量</strong>で割るんだ。',
     },
     {
       type: 'message',

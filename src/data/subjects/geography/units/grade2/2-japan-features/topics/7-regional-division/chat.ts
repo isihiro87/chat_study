@@ -93,15 +93,15 @@ export const regionalDivisionChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '地域区分の基準として使われないものはどれ？',
+      question: '自然環境に注目して地域を分けるときに使う基準はどれ？',
       options: [
-        { letter: 'A', text: '地形や気候', correct: false },
-        { letter: 'B', text: '人口や産業', correct: false },
+        { letter: 'A', text: '人口や人口密度', correct: false },
+        { letter: 'B', text: '産業の種類', correct: false },
         { letter: 'C', text: '言語や方言', correct: false },
-        { letter: 'D', text: '地域区分に使えない基準はない', correct: true },
+        { letter: 'D', text: '地形や気候', correct: true },
       ],
       explanation:
-        '<strong>正解はD</strong>です。地形・気候・人口・産業・文化などさまざまな<ruby>基準<rp>(</rp><rt>きじゅん</rt><rp>)</rp></ruby>で地域を区分できます。',
+        '自然環境を比べるなら地形や気候に注目します。人口や産業、言語などを基準にすると、別の地域区分ができます。',
     },
     {
       type: 'summary-point',
@@ -262,7 +262,8 @@ export const regionalDivisionChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '日本の伝統的な地方区分の数として正しいものはどれ？',
+      question:
+        '中国・四国を一つの地方とし、沖縄を九州地方に含めると、日本は何地方に分かれる？',
       options: [
         { letter: 'A', text: '5つ', correct: false },
         { letter: 'B', text: '6つ', correct: false },

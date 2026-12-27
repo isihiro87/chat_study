@@ -245,7 +245,7 @@ export const energyChat: HistoryChat = {
     {
       type: 'quiz',
       question:
-        '使い終わった携帯電話などからレアメタルを回収する考え方を何というか？',
+        '廃棄された携帯電話などに含まれる金属資源を、鉱山に見立てて何という？',
       options: [
         { letter: 'A', text: 'リサイクル', correct: false },
         { letter: 'B', text: '都市鉱山', correct: true },
@@ -253,7 +253,7 @@ export const energyChat: HistoryChat = {
         { letter: 'D', text: 'エコタウン', correct: false },
       ],
       explanation:
-        '<strong>正解はB</strong>です。<ruby>都市鉱山<rp>(</rp><rt>としこうざん</rt><rp>)</rp></ruby>は使用済み電子機器から金や銀、レアメタルを回収する考え方です。',
+        '都市鉱山とは、身の回りの電子機器などに蓄積された金属資源のことです。そこから金や銀を回収し、再利用することがリサイクルです。',
     },
     {
       type: 'summary-point',

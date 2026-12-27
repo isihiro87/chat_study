@@ -106,7 +106,7 @@ export const kinkiUrbanChat: HistoryChat = {
         { letter: 'A', text: 'お台場', correct: false },
         { letter: 'B', text: 'ポートアイランド', correct: true },
         { letter: 'C', text: 'りんくうタウン', correct: false },
-        { letter: 'D', text: '六甲アイランド', correct: false },
+        { letter: 'D', text: '夢洲', correct: false },
       ],
       explanation:
         '<strong>正解はB「ポートアイランド」</strong>です。神戸市が<ruby>丘陵<rp>(</rp><rt>きゅうりょう</rt><rp>)</rp></ruby>を削った土で海を埋め立てて造った<ruby>人工島<rp>(</rp><rt>じんこうとう</rt><rp>)</rp></ruby>で、住宅・商業・研究施設が集まっています。',

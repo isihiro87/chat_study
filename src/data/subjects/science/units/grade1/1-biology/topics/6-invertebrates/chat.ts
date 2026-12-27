@@ -225,7 +225,8 @@ export const invertebratesChat: HistoryChat = {
       type: 'image',
       src: '/images/science/grade1/biology/invertebrate-diversity.png',
       alt: '無脊椎動物の多様性',
-      caption: '節足動物（甲虫）、軟体動物（イカ）、棘皮動物（ウニ）、環形動物（ミミズ）',
+      caption:
+        '節足動物（甲虫）、軟体動物（イカ）、棘皮動物（ウニ）、環形動物（ミミズ）',
     },
     {
       type: 'summary-point',
@@ -233,7 +234,7 @@ export const invertebratesChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: 'イカの移動方法はどれ？',
+      question: 'イカが敵からすばやく逃げるとき、ろうとを使ってどう移動する？',
       options: [
         { letter: 'A', text: 'あしで歩く', correct: false },
         { letter: 'B', text: 'ひれで泳ぐ', correct: false },

@@ -78,7 +78,8 @@ export const frenchRevolutionChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: 'フランス革命のきっかけとなった1789年の事件は？',
+      question:
+        '1789年7月14日にパリの民衆が起こした、フランス革命を象徴する事件は？',
       options: [
         { letter: 'A', text: '名誉革命', correct: false },
         { letter: 'B', text: 'ボストン茶会事件', correct: false },
@@ -112,7 +113,8 @@ export const frenchRevolutionChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: 'フランス革命で発表された、自由・平等・国民主権を謳った文書は？',
+      question:
+        'フランス革命で発表された、自由・平等・国民主権を謳った文書は？',
       options: [
         { letter: 'A', text: '独立宣言', correct: false },
         { letter: 'B', text: 'ナポレオン法典', correct: false },

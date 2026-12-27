@@ -52,15 +52,18 @@ export const factoringBasicsChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '<ruby>展開<rt>てんかい</rt></ruby>と<ruby>因数分解<rt>いんすうぶんかい</rt></ruby>の<ruby>関係<rt>かんけい</rt></ruby>',
+      title:
+        '<ruby>展開<rt>てんかい</rt></ruby>と<ruby>因数分解<rt>いんすうぶんかい</rt></ruby>の<ruby>関係<rt>かんけい</rt></ruby>',
       steps: [
         {
           formula: '$a(b + c) \\rightarrow ab + ac$',
-          annotation: '← これが<ruby>展開<rt>てんかい</rt></ruby>（かっこを<ruby>外<rt>はず</rt></ruby>す）',
+          annotation:
+            '← これが<ruby>展開<rt>てんかい</rt></ruby>（かっこを<ruby>外<rt>はず</rt></ruby>す）',
         },
         {
           formula: '$ab + ac \\rightarrow a(b + c)$',
-          annotation: '← これが<ruby>因数分解<rt>いんすうぶんかい</rt></ruby>（かっこに<ruby>戻<rt>もど</rt></ruby>す）',
+          annotation:
+            '← これが<ruby>因数分解<rt>いんすうぶんかい</rt></ruby>（かっこに<ruby>戻<rt>もど</rt></ruby>す）',
         },
       ],
     },
@@ -84,7 +87,8 @@ export const factoringBasicsChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '$ab + ac$ を<ruby>因数分解<rt>いんすうぶんかい</rt></ruby>すると？',
+      question:
+        '$ab + ac$ を<ruby>因数分解<rt>いんすうぶんかい</rt></ruby>すると？',
       options: [
         { letter: 'A', text: '$a(b + c)$', correct: true },
         { letter: 'B', text: '$b(a + c)$', correct: false },
@@ -107,22 +111,26 @@ export const factoringBasicsChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '<ruby>共通因数<rt>きょうつういんすう</rt></ruby>のくくり<ruby>出<rt>だ</rt></ruby>し',
+      title:
+        '<ruby>共通因数<rt>きょうつういんすう</rt></ruby>のくくり<ruby>出<rt>だ</rt></ruby>し',
       steps: [
         {
           formula: '$6x + 9$',
-          annotation: '6 と 9 の<ruby>共通因数<rt>きょうつういんすう</rt></ruby>は？ → <strong>3</strong>',
+          annotation:
+            '6 と 9 の<ruby>共通因数<rt>きょうつういんすう</rt></ruby>は？ → <strong>3</strong>',
         },
         {
           formula: '$3 \\times 2x + 3 \\times 3$',
           animateInsert: true,
-          annotation: '3 でくくれる<ruby>形<rt>かたち</rt></ruby>に<ruby>書<rt>か</rt></ruby>きかえよう',
+          annotation:
+            '3 でくくれる<ruby>形<rt>かたち</rt></ruby>に<ruby>書<rt>か</rt></ruby>きかえよう',
         },
         {
           formula: '$3(2x + 3)$',
           isResult: true,
           animateInsert: true,
-          annotation: '3 をかっこの<ruby>外<rt>そと</rt></ruby>に<ruby>出<rt>だ</rt></ruby>して<ruby>完成<rt>かんせい</rt></ruby>！',
+          annotation:
+            '3 をかっこの<ruby>外<rt>そと</rt></ruby>に<ruby>出<rt>だ</rt></ruby>して<ruby>完成<rt>かんせい</rt></ruby>！',
         },
       ],
     },
@@ -142,22 +150,26 @@ export const factoringBasicsChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '<ruby>文字<rt>もじ</rt></ruby>の<ruby>共通因数<rt>きょうつういんすう</rt></ruby>',
+      title:
+        '<ruby>文字<rt>もじ</rt></ruby>の<ruby>共通因数<rt>きょうつういんすう</rt></ruby>',
       steps: [
         {
           formula: '$x^2 + 3x$',
-          annotation: '<ruby>両方<rt>りょうほう</rt></ruby>の<ruby>項<rt>こう</rt></ruby>に <strong>x</strong> が<ruby>入<rt>はい</rt></ruby>っている！',
+          annotation:
+            '<ruby>両方<rt>りょうほう</rt></ruby>の<ruby>項<rt>こう</rt></ruby>に <strong>x</strong> が<ruby>入<rt>はい</rt></ruby>っている！',
         },
         {
           formula: '$x \\times x + x \\times 3$',
           animateInsert: true,
-          annotation: 'x でくくれる<ruby>形<rt>かたち</rt></ruby>に<ruby>分解<rt>ぶんかい</rt></ruby>',
+          annotation:
+            'x でくくれる<ruby>形<rt>かたち</rt></ruby>に<ruby>分解<rt>ぶんかい</rt></ruby>',
         },
         {
           formula: '$x(x + 3)$',
           isResult: true,
           animateInsert: true,
-          annotation: 'x をくくり<ruby>出<rt>だ</rt></ruby>して<ruby>完成<rt>かんせい</rt></ruby>！',
+          annotation:
+            'x をくくり<ruby>出<rt>だ</rt></ruby>して<ruby>完成<rt>かんせい</rt></ruby>！',
         },
       ],
     },
@@ -177,7 +189,8 @@ export const factoringBasicsChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '$6x^2 - 12x$ を<ruby>因数分解<rt>いんすうぶんかい</rt></ruby>すると？',
+      question:
+        '$6x^2 - 12x$ を<ruby>因数分解<rt>いんすうぶんかい</rt></ruby>すると？',
       options: [
         { letter: 'A', text: '$6x(x-2)$', correct: true },
         { letter: 'B', text: '$6(x^2-2x)$', correct: false },
@@ -193,7 +206,8 @@ export const factoringBasicsChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '$8a^2b + 12ab^2$ を<ruby>因数分解<rt>いんすうぶんかい</rt></ruby>すると？',
+      question:
+        '$8a^2b + 12ab^2$ を<ruby>因数分解<rt>いんすうぶんかい</rt></ruby>すると？',
       options: [
         { letter: 'A', text: '$4ab(2a + 3b)$', correct: true },
         { letter: 'B', text: '$4a(2ab + 3b^2)$', correct: false },
@@ -220,13 +234,15 @@ export const factoringBasicsChat: HistoryChat = {
       steps: [
         {
           formula: '$x^2 - 25$',
-          annotation: '$x^2 - 5^2$ の<ruby>形<rt>かたち</rt></ruby>！ $a=x, b=5$',
+          annotation:
+            '$x^2 - 5^2$ の<ruby>形<rt>かたち</rt></ruby>！ $a=x, b=5$',
         },
         {
           formula: '$(x + 5)(x - 5)$',
           isResult: true,
           animateInsert: true,
-          annotation: '<ruby>和<rt>わ</rt></ruby>と<ruby>差<rt>さ</rt></ruby>の<ruby>積<rt>せき</rt></ruby>の<ruby>公式<rt>こうしき</rt></ruby>で<ruby>一発<rt>いっぱつ</rt></ruby>！',
+          annotation:
+            '<ruby>和<rt>わ</rt></ruby>と<ruby>差<rt>さ</rt></ruby>の<ruby>積<rt>せき</rt></ruby>の<ruby>公式<rt>こうしき</rt></ruby>で<ruby>一発<rt>いっぱつ</rt></ruby>！',
         },
       ],
     },
@@ -246,7 +262,8 @@ export const factoringBasicsChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '$9x^2 - 25$ を<ruby>因数分解<rt>いんすうぶんかい</rt></ruby>すると？',
+      question:
+        '$9x^2 - 25$ を<ruby>因数分解<rt>いんすうぶんかい</rt></ruby>すると？',
       options: [
         { letter: 'A', text: '$(9x+25)(9x-25)$', correct: false },
         { letter: 'B', text: '$(x+5)(9x-5)$', correct: false },
@@ -262,15 +279,15 @@ export const factoringBasicsChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '$x^2 - 49$ を<ruby>因数分解<rt>いんすうぶんかい</rt></ruby>すると？',
+      question:
+        '$x^2 - 49$ を<ruby>因数分解<rt>いんすうぶんかい</rt></ruby>すると？',
       options: [
         { letter: 'A', text: '$(x-7)^2$', correct: false },
         { letter: 'B', text: '$(x+7)(x-7)$', correct: true },
         { letter: 'C', text: '$(x+49)(x-1)$', correct: false },
-        { letter: 'D', text: '$(x-7)(x-7)$', correct: false },
+        { letter: 'D', text: '$(x+7)^2$', correct: false },
       ],
-      explanation:
-        '$x^2 - 49 = x^2 - 7^2 = \\textcolor{#D97706}{(x+7)(x-7)}$',
+      explanation: '$x^2 - 49 = x^2 - 7^2 = \\textcolor{#D97706}{(x+7)(x-7)}$',
     },
     {
       type: 'date',
@@ -285,11 +302,13 @@ export const factoringBasicsChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '<ruby>平方<rt>へいほう</rt></ruby>の<ruby>公式<rt>こうしき</rt></ruby>の<ruby>見分<rt>みわ</rt></ruby>け<ruby>方<rt>かた</rt></ruby>',
+      title:
+        '<ruby>平方<rt>へいほう</rt></ruby>の<ruby>公式<rt>こうしき</rt></ruby>の<ruby>見分<rt>みわ</rt></ruby>け<ruby>方<rt>かた</rt></ruby>',
       steps: [
         {
           formula: '$x^2 + 12x + 36$',
-          annotation: '<ruby>最後<rt>さいご</rt></ruby>の $36 = 6^2$。<ruby>真<rt>ま</rt></ruby>ん<ruby>中<rt>なか</rt></ruby>は $2 \\times x \\times 6 = 12x$？ → ✓',
+          annotation:
+            '<ruby>最後<rt>さいご</rt></ruby>の $36 = 6^2$。<ruby>真<rt>ま</rt></ruby>ん<ruby>中<rt>なか</rt></ruby>は $2 \\times x \\times 6 = 12x$？ → ✓',
         },
         {
           formula: '$(x + 6)^2$',
@@ -319,7 +338,8 @@ export const factoringBasicsChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '$x^2 + 10x + 25$ を<ruby>因数分解<rt>いんすうぶんかい</rt></ruby>すると？',
+      question:
+        '$x^2 + 10x + 25$ を<ruby>因数分解<rt>いんすうぶんかい</rt></ruby>すると？',
       options: [
         { letter: 'A', text: '$(x+25)(x+1)$', correct: false },
         { letter: 'B', text: '$(x+10)(x+5)$', correct: false },
@@ -346,7 +366,8 @@ export const factoringBasicsChat: HistoryChat = {
       steps: [
         {
           formula: '$9x^2 + 6x + 1$',
-          annotation: '$9x^2 = (3x)^2$、$1 = 1^2$。<ruby>真<rt>ま</rt></ruby>ん<ruby>中<rt>なか</rt></ruby>は $2 \\times 3x \\times 1 = 6x$？ → ✓',
+          annotation:
+            '$9x^2 = (3x)^2$、$1 = 1^2$。<ruby>真<rt>ま</rt></ruby>ん<ruby>中<rt>なか</rt></ruby>は $2 \\times 3x \\times 1 = 6x$？ → ✓',
         },
         {
           formula: '$(3x + 1)^2$',
@@ -372,7 +393,8 @@ export const factoringBasicsChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '$4a^2 - 20ab + 25b^2$ を<ruby>因数分解<rt>いんすうぶんかい</rt></ruby>すると？',
+      question:
+        '$4a^2 - 20ab + 25b^2$ を<ruby>因数分解<rt>いんすうぶんかい</rt></ruby>すると？',
       options: [
         { letter: 'A', text: '$(2a+5b)^2$', correct: false },
         { letter: 'B', text: '$(2a+5b)(2a-5b)$', correct: false },
@@ -388,7 +410,8 @@ export const factoringBasicsChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '$16x^2 - 24xy + 9y^2$ を<ruby>因数分解<rt>いんすうぶんかい</rt></ruby>すると？',
+      question:
+        '$16x^2 - 24xy + 9y^2$ を<ruby>因数分解<rt>いんすうぶんかい</rt></ruby>すると？',
       options: [
         { letter: 'A', text: '$(4x+3y)^2$', correct: false },
         { letter: 'B', text: '$(4x-3y)(4x+3y)$', correct: false },

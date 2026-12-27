@@ -123,6 +123,26 @@ for (const path of paths) {
         options.forEach((v, i) => {
           if (i !== Number(index)) entry.wrong.add(normalize(v));
         });
+        // In a comparison, listing only the correct option in the prompt gives it away.
+        if (
+          path.includes('/rika/') &&
+          /^[^、？]+(?:と|・)[^、？]+で/.test(q) &&
+          answer.length >= 2 &&
+          q.includes(answer)
+        ) {
+          assert(
+            options.some((v) => v !== answer && q.includes(v)),
+            path + ' ' + q
+          );
+        }
+        if (q.includes('亜鉛板の表面に付く金属'))
+          assert.deepEqual(
+            new Set(options),
+            new Set(['銅', '鉄', '銀', '亜鉛']),
+            path
+          );
+        if (q.includes('冷戦でアメリカとソ連がそれぞれ'))
+          assert.equal(answer, '西側陣営・東側陣営', path);
         if (answer === '黄河')
           assert(!options.includes('長江') && q.includes('畑作'), path);
         if (answer === '快慶')

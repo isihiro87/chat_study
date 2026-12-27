@@ -172,15 +172,15 @@ export const flowerSeedChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '双子葉類の葉脈はどのタイプ？',
+      question: '双子葉類と単子葉類に多い葉脈を、この順に並べたものは？',
       options: [
-        { letter: 'A', text: '網状脈', correct: true },
-        { letter: 'B', text: '放射脈', correct: false },
-        { letter: 'C', text: '平行脈', correct: false },
-        { letter: 'D', text: '羽状脈', correct: false },
+        { letter: 'A', text: '網状脈・平行脈', correct: true },
+        { letter: 'B', text: '平行脈・網状脈', correct: false },
+        { letter: 'C', text: '平行脈・平行脈', correct: false },
+        { letter: 'D', text: '網状脈・網状脈', correct: false },
       ],
       explanation:
-        '<strong>正解はA</strong>です。<ruby>双子葉類<rp>(</rp><rt>そうしようるい</rt><rp>)</rp></ruby>は<ruby>網状脈<rp>(</rp><rt>もうじょうみゃく</rt><rp>)</rp></ruby>で、<ruby>単子葉類<rp>(</rp><rt>たんしようるい</rt><rp>)</rp></ruby>は<ruby>平行脈<rp>(</rp><rt>へいこうみゃく</rt><rp>)</rp></ruby>です。',
+        '双子葉類には網目のように枝分かれする網状脈が、単子葉類には筋が並んだ平行脈が多いよ。',
     },
     {
       type: 'date',

@@ -66,22 +66,28 @@ export const quadFormulaChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '<ruby>平方完成<rt>へいほうかんせい</rt></ruby>のやり<ruby>方<rt>かた</rt></ruby>',
+      title:
+        '<ruby>平方完成<rt>へいほうかんせい</rt></ruby>のやり<ruby>方<rt>かた</rt></ruby>',
       steps: [
         {
           formula: '$x^2 + bx$',
-          annotation: '$b$ の<ruby>半分<rt>はんぶん</rt></ruby>の2<ruby>乗<rt>じょう</rt></ruby>を<ruby>足<rt>た</rt></ruby>して<ruby>引<rt>ひ</rt></ruby>く',
+          annotation:
+            '$b$ の<ruby>半分<rt>はんぶん</rt></ruby>の2<ruby>乗<rt>じょう</rt></ruby>を<ruby>足<rt>た</rt></ruby>して<ruby>引<rt>ひ</rt></ruby>く',
         },
         {
-          formula: '$x^2 + bx + \\left(\\frac{b}{2}\\right)^2 - \\left(\\frac{b}{2}\\right)^2$',
+          formula:
+            '$x^2 + bx + \\left(\\frac{b}{2}\\right)^2 - \\left(\\frac{b}{2}\\right)^2$',
           animateInsert: true,
-          annotation: '$(b/2)^2$ を<ruby>足<rt>た</rt></ruby>しても<ruby>引<rt>ひ</rt></ruby>いても<ruby>値<rt>あたい</rt></ruby>は<ruby>変<rt>か</rt></ruby>わらない！',
+          annotation:
+            '$(b/2)^2$ を<ruby>足<rt>た</rt></ruby>しても<ruby>引<rt>ひ</rt></ruby>いても<ruby>値<rt>あたい</rt></ruby>は<ruby>変<rt>か</rt></ruby>わらない！',
         },
         {
-          formula: '$\\left(x + \\frac{b}{2}\\right)^2 - \\left(\\frac{b}{2}\\right)^2$',
+          formula:
+            '$\\left(x + \\frac{b}{2}\\right)^2 - \\left(\\frac{b}{2}\\right)^2$',
           animateInsert: true,
           isResult: true,
-          annotation: '<ruby>前半<rt>ぜんはん</rt></ruby>がきれいな2<ruby>乗<rt>じょう</rt></ruby>の<ruby>形<rt>かたち</rt></ruby>に！',
+          annotation:
+            '<ruby>前半<rt>ぜんはん</rt></ruby>がきれいな2<ruby>乗<rt>じょう</rt></ruby>の<ruby>形<rt>かたち</rt></ruby>に！',
         },
       ],
     },
@@ -110,17 +116,20 @@ export const quadFormulaChat: HistoryChat = {
         {
           formula: '$(x + 2)^2 - 4 - 5 = 0$',
           animateInsert: true,
-          annotation: '$x^2 + 4x$ を $(x+2)^2 - 4$ に<ruby>変換<rt>へんかん</rt></ruby>',
+          annotation:
+            '$x^2 + 4x$ を $(x+2)^2 - 4$ に<ruby>変換<rt>へんかん</rt></ruby>',
         },
         {
           formula: '$(x + 2)^2 = 9$',
           animateInsert: true,
-          annotation: '<ruby>移項<rt>いこう</rt></ruby>して<ruby>整理<rt>せいり</rt></ruby>',
+          annotation:
+            '<ruby>移項<rt>いこう</rt></ruby>して<ruby>整理<rt>せいり</rt></ruby>',
         },
         {
           formula: '$x + 2 = \\pm 3$',
           animateInsert: true,
-          annotation: '<ruby>両辺<rt>りょうへん</rt></ruby>の<ruby>平方根<rt>へいほうこん</rt></ruby>をとる',
+          annotation:
+            '<ruby>両辺<rt>りょうへん</rt></ruby>の<ruby>平方根<rt>へいほうこん</rt></ruby>をとる',
         },
         {
           formula: '$x = 1, x = -5$',
@@ -142,12 +151,13 @@ export const quadFormulaChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '$x^2 - 6x + 5 = 0$ を<ruby>平方完成<rt>へいほうかんせい</rt></ruby>で<ruby>解<rt>と</rt></ruby>くと？',
+      question:
+        '$x^2 - 6x + 5 = 0$ を<ruby>平方完成<rt>へいほうかんせい</rt></ruby>で<ruby>解<rt>と</rt></ruby>くと？',
       options: [
         { letter: 'A', text: '$x = 1, x = 5$', correct: true },
         { letter: 'B', text: '$x = -1, x = -5$', correct: false },
         { letter: 'C', text: '$x = 2, x = 3$', correct: false },
-        { letter: 'D', text: '$x = 3 \\pm 2$', correct: false },
+        { letter: 'D', text: '$x=2, x=4$', correct: false },
       ],
       explanation:
         '$(x-3)^2 - 9 + 5 = 0$ → $(x-3)^2 = 4$ → $x - 3 = \\pm 2$ → $x = \\textcolor{#D97706}{1, 5}$',
@@ -169,13 +179,15 @@ export const quadFormulaChat: HistoryChat = {
       steps: [
         {
           formula: '$ax^2 + bx + c = 0$',
-          annotation: '$a, b, c$ を<ruby>代入<rt>だいにゅう</rt></ruby>するだけ！',
+          annotation:
+            '$a, b, c$ を<ruby>代入<rt>だいにゅう</rt></ruby>するだけ！',
         },
         {
           formula: '$x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$',
           animateInsert: true,
           isResult: true,
-          annotation: 'どんな<ruby>二次方程式<rt>にじほうていしき</rt></ruby>でも<ruby>解<rt>と</rt></ruby>ける<ruby>万能<rt>ばんのう</rt></ruby><ruby>公式<rt>こうしき</rt></ruby>！',
+          annotation:
+            'どんな<ruby>二次方程式<rt>にじほうていしき</rt></ruby>でも<ruby>解<rt>と</rt></ruby>ける<ruby>万能<rt>ばんのう</rt></ruby><ruby>公式<rt>こうしき</rt></ruby>！',
         },
       ],
     },
@@ -195,16 +207,19 @@ export const quadFormulaChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '$2x^2 + 5x - 3 = 0$ を<ruby>解<rt>かい</rt></ruby>の<ruby>公式<rt>こうしき</rt></ruby>で',
+      title:
+        '$2x^2 + 5x - 3 = 0$ を<ruby>解<rt>かい</rt></ruby>の<ruby>公式<rt>こうしき</rt></ruby>で',
       steps: [
         {
-          formula: '$x = \\frac{-5 \\pm \\sqrt{25 - 4 \\times 2 \\times (-3)}}{2 \\times 2}$',
+          formula:
+            '$x = \\frac{-5 \\pm \\sqrt{25 - 4 \\times 2 \\times (-3)}}{2 \\times 2}$',
           annotation: '$a=2, b=5, c=-3$ を<ruby>代入<rt>だいにゅう</rt></ruby>',
         },
         {
           formula: '$x = \\frac{-5 \\pm \\sqrt{25 + 24}}{4}$',
           animateInsert: true,
-          annotation: '$-4 \\times 2 \\times (-3) = +24$ に<ruby>注意<rt>ちゅうい</rt></ruby>！',
+          annotation:
+            '$-4 \\times 2 \\times (-3) = +24$ に<ruby>注意<rt>ちゅうい</rt></ruby>！',
         },
         {
           formula: '$x = \\frac{-5 \\pm 7}{4}$',
@@ -214,7 +229,8 @@ export const quadFormulaChat: HistoryChat = {
         {
           formula: '$x = \\frac{1}{2}, x = -3$',
           isResult: true,
-          annotation: '$\\frac{-5+7}{4} = \\frac{1}{2}$、$\\frac{-5-7}{4} = -3$',
+          annotation:
+            '$\\frac{-5+7}{4} = \\frac{1}{2}$、$\\frac{-5-7}{4} = -3$',
         },
       ],
     },
@@ -234,7 +250,8 @@ export const quadFormulaChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '$x^2 + 2x - 3 = 0$ を<ruby>解<rt>かい</rt></ruby>の<ruby>公式<rt>こうしき</rt></ruby>で<ruby>解<rt>と</rt></ruby>くと？（$a=1, b=2, c=-3$）',
+      question:
+        '$x^2 + 2x - 3 = 0$ を<ruby>解<rt>かい</rt></ruby>の<ruby>公式<rt>こうしき</rt></ruby>で<ruby>解<rt>と</rt></ruby>くと？（$a=1, b=2, c=-3$）',
       options: [
         { letter: 'A', text: '$x = -1, x = 3$', correct: false },
         { letter: 'B', text: '$x = 1, x = -3$', correct: true },
@@ -250,11 +267,12 @@ export const quadFormulaChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '$x^2 + 3x - 10 = 0$ を<ruby>解<rt>かい</rt></ruby>の<ruby>公式<rt>こうしき</rt></ruby>で<ruby>解<rt>と</rt></ruby>くと？',
+      question:
+        '$x^2 + 3x - 10 = 0$ を<ruby>解<rt>かい</rt></ruby>の<ruby>公式<rt>こうしき</rt></ruby>で<ruby>解<rt>と</rt></ruby>くと？',
       options: [
-        { letter: 'A', text: '$x = -5, x = 2$', correct: false },
-        { letter: 'B', text: '$x = 5, x = -2$', correct: true },
-        { letter: 'C', text: '$x = \\frac{-3 \\pm 7}{2}$', correct: false },
+        { letter: 'A', text: '$x = 5, x = -2$', correct: false },
+        { letter: 'B', text: '$x = -5, x = 2$', correct: true },
+        { letter: 'C', text: '$x = 5, x = 2$', correct: false },
         { letter: 'D', text: '$x = -5, x = -2$', correct: false },
       ],
       explanation:
@@ -287,16 +305,19 @@ export const quadFormulaChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '$\\sqrt{}$ が<ruby>残<rt>のこ</rt></ruby>る<ruby>例<rt>れい</rt></ruby>：$x^2 - 5x - 5 = 0$',
+      title:
+        '$\\sqrt{}$ が<ruby>残<rt>のこ</rt></ruby>る<ruby>例<rt>れい</rt></ruby>：$x^2 - 5x - 5 = 0$',
       steps: [
         {
           formula: '$x = \\frac{5 \\pm \\sqrt{25 + 20}}{2}$',
-          annotation: '$a=1, b=-5, c=-5$ を<ruby>代入<rt>だいにゅう</rt></ruby>。$-b = 5$ に<ruby>注意<rt>ちゅうい</rt></ruby>！',
+          annotation:
+            '$a=1, b=-5, c=-5$ を<ruby>代入<rt>だいにゅう</rt></ruby>。$-b = 5$ に<ruby>注意<rt>ちゅうい</rt></ruby>！',
         },
         {
           formula: '$x = \\frac{5 \\pm \\sqrt{45}}{2}$',
           animateInsert: true,
-          annotation: '$\\sqrt{45}$ をさらに<ruby>簡単<rt>かんたん</rt></ruby>にできる？',
+          annotation:
+            '$\\sqrt{45}$ をさらに<ruby>簡単<rt>かんたん</rt></ruby>にできる？',
         },
         {
           formula: '$x = \\frac{5 \\pm 3\\sqrt{5}}{2}$',
@@ -322,32 +343,39 @@ export const quadFormulaChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '<ruby>解<rt>かい</rt></ruby>の<ruby>公式<rt>こうしき</rt></ruby>の<ruby>導出<rt>どうしゅつ</rt></ruby>イメージ',
+      title:
+        '<ruby>解<rt>かい</rt></ruby>の<ruby>公式<rt>こうしき</rt></ruby>の<ruby>導出<rt>どうしゅつ</rt></ruby>イメージ',
       steps: [
         {
           formula: '$ax^2 + bx + c = 0$',
-          annotation: '<ruby>両辺<rt>りょうへん</rt></ruby>を $a$ で<ruby>割<rt>わ</rt></ruby>る',
+          annotation:
+            '<ruby>両辺<rt>りょうへん</rt></ruby>を $a$ で<ruby>割<rt>わ</rt></ruby>る',
         },
         {
           formula: '$x^2 + \\frac{b}{a}x = -\\frac{c}{a}$',
           animateInsert: true,
-          annotation: '<ruby>定数項<rt>ていすうこう</rt></ruby>を<ruby>移項<rt>いこう</rt></ruby>',
+          annotation:
+            '<ruby>定数項<rt>ていすうこう</rt></ruby>を<ruby>移項<rt>いこう</rt></ruby>',
         },
         {
-          formula: '$\\left(x + \\frac{b}{2a}\\right)^2 = \\frac{b^2 - 4ac}{4a^2}$',
+          formula:
+            '$\\left(x + \\frac{b}{2a}\\right)^2 = \\frac{b^2 - 4ac}{4a^2}$',
           animateInsert: true,
-          annotation: '<ruby>左辺<rt>さへん</rt></ruby>を<ruby>平方完成<rt>へいほうかんせい</rt></ruby>',
+          annotation:
+            '<ruby>左辺<rt>さへん</rt></ruby>を<ruby>平方完成<rt>へいほうかんせい</rt></ruby>',
         },
         {
           formula: '$x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$',
           isResult: true,
-          annotation: '<ruby>平方根<rt>へいほうこん</rt></ruby>をとって<ruby>移項<rt>いこう</rt></ruby>すれば<ruby>完成<rt>かんせい</rt></ruby>！',
+          annotation:
+            '<ruby>平方根<rt>へいほうこん</rt></ruby>をとって<ruby>移項<rt>いこう</rt></ruby>すれば<ruby>完成<rt>かんせい</rt></ruby>！',
         },
       ],
     },
     {
       type: 'quiz',
-      question: '$x^2 - 4x + 1 = 0$ を<ruby>解<rt>かい</rt></ruby>の<ruby>公式<rt>こうしき</rt></ruby>で<ruby>解<rt>と</rt></ruby>くと？',
+      question:
+        '$x^2 - 4x + 1 = 0$ を<ruby>解<rt>かい</rt></ruby>の<ruby>公式<rt>こうしき</rt></ruby>で<ruby>解<rt>と</rt></ruby>くと？',
       options: [
         { letter: 'A', text: '$x = 2 \\pm \\sqrt{3}$', correct: true },
         { letter: 'B', text: '$x = -2 \\pm \\sqrt{3}$', correct: false },
@@ -363,7 +391,8 @@ export const quadFormulaChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '$x^2 - 2x - 1 = 0$ を<ruby>解<rt>かい</rt></ruby>の<ruby>公式<rt>こうしき</rt></ruby>で<ruby>解<rt>と</rt></ruby>くと？',
+      question:
+        '$x^2 - 2x - 1 = 0$ を<ruby>解<rt>かい</rt></ruby>の<ruby>公式<rt>こうしき</rt></ruby>で<ruby>解<rt>と</rt></ruby>くと？',
       options: [
         { letter: 'A', text: '$x = 1 \\pm \\sqrt{3}$', correct: false },
         { letter: 'B', text: '$x = -1 \\pm \\sqrt{2}$', correct: false },

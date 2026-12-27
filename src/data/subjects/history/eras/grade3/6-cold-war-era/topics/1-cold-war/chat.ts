@@ -61,7 +61,7 @@ export const coldWarChat: HistoryChat = {
       side: 'left',
       characterId: 'researcher',
       expression: 'happy',
-      text: '1945年には<strong><span class="keyword"><ruby>国際連合<rp>(</rp><rt>こくさいれんごう</rt><rp>)</rp></ruby></span></strong>が設立されて、<strong><span class="keyword"><ruby>安全保障理事会<rp>(</rp><rt>あんぜんほしょうりじかい</rt><rp>)</rp></ruby></span></strong>が世界の<ruby>平和<rp>(</rp><rt>へいわ</rt><rp>)</rp></ruby>を守る役割を<ruby>担<rp>(</rp><rt>にな</rt><rp>)</rp></ruby>ったんだ。でも<ruby>常任理事国<rp>(</rp><rt>じょうにんりじこく</rt><rp>)</rp></ruby>の<strong><span class="keyword"><ruby>拒否権<rp>(</rp><rt>きょひけん</rt><rp>)</rp></ruby></span></strong>があって、米ソが対立する問題では<ruby>機能不全<rp>(</rp><rt>きのうふぜん</rt><rp>)</rp></ruby>に<ruby>陥<rp>(</rp><rt>おちい</rt><rp>)</rp></ruby>ったんだよ',
+      text: 'たとえば、国際連合で米ソの意見が対立すると、決定ができないことがあったよ。<br/>1945年にできた国際連合の<ruby>安全保障理事会<rt>あんぜんほしょうりじかい</rt></ruby>では、米ソなどの<ruby>常任理事国<rt>じょうにんりじこく</rt></ruby>が、重要な決定に反対して成立を止められるんだ。これを<strong><ruby>拒否権<rt>きょひけん</rt></ruby></strong>というよ。',
     },
     {
       type: 'message',
@@ -95,7 +95,7 @@ export const coldWarChat: HistoryChat = {
     },
     {
       type: 'date',
-      text: '1949年〜1960年',
+      text: '1949年〜1960年代',
     },
     {
       type: 'narrator',

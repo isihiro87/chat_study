@@ -85,7 +85,7 @@ export const heiseiJapanChat: HistoryChat = {
         { letter: 'A', text: '国際平和協力法（PKO協力法）', correct: true },
         { letter: 'B', text: '自衛隊法', correct: false },
         { letter: 'C', text: '日米安保条約', correct: false },
-        { letter: 'D', text: '安全保障条約', correct: false },
+        { letter: 'D', text: 'テロ対策特別措置法', correct: false },
       ],
       explanation:
         '<strong>正解はA「<ruby>国際平和協力法<rp>(</rp><rt>こくさいへいわきょうりょくほう</rt><rp>)</rp></ruby>（PKO<ruby>協力法<rp>(</rp><rt>きょうりょくほう</rt><rp>)</rp></ruby>）」</strong>です。この<ruby>法律<rp>(</rp><rt>ほうりつ</rt><rp>)</rp></ruby>により<ruby>自衛隊<rp>(</rp><rt>じえいたい</rt><rp>)</rp></ruby>の<ruby>国連<rp>(</rp><rt>こくれん</rt><rp>)</rp></ruby><ruby>平和維持活動<rp>(</rp><rt>へいわいじかつどう</rt><rp>)</rp></ruby>への<ruby>参加<rp>(</rp><rt>さんか</rt><rp>)</rp></ruby>が<ruby>可能<rp>(</rp><rt>かのう</rt><rp>)</rp></ruby>になりました。',

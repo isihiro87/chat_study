@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import { chatLoaders } from '../src/data/generated/topic-registry.generated.ts';
-import { chatFigures } from '../src/utils/chatFigures.ts';
+import { chatFigures, figureTiming } from '../src/utils/chatFigures.ts';
 
 const extras = JSON.parse(fs.readFileSync('src/utils/workbookImages.json','utf8'));
 for (const id of Object.keys(extras)) assert.ok(chatLoaders[id], id);
@@ -32,3 +32,22 @@ for (const prefix of ['geo', 'sci', 'history']) {
   }
   console.log({prefix, units, sections, total, mapped});
 }
+
+let timed = 0;
+for (const [id, map] of Object.entries(figureTiming)) {
+  const chat = await chatLoaders[id]();
+  const {figures, attached} = chatFigures(chat);
+  for (const [key, target] of Object.entries(map)) {
+    const i = Number(key);
+    const label = id + ' ' + i + ' → ' + target;
+    assert.equal(chat.content[i]?.type, 'image', label);
+    assert.equal(chat.content[target]?.side, 'left', label);
+    assert.ok(attached.has(i), label);
+    assert.ok(!chat.content.slice(Math.min(i,target),Math.max(i,target)).some(c=>c.type==='quiz'),label);
+    const figure = figures.get(target);
+    assert.ok(figure && fs.statSync('public' + figure.src).size, label);
+    if (!/^(sci|geo)/.test(id)) assert.equal(figure.src,chat.content[i].src,label);
+    timed++;
+  }
+}
+console.log({timed,lessons:Object.keys(figureTiming).length});

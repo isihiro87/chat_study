@@ -79,11 +79,13 @@ export const variousSimulEqChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: 'かっこを<ruby>展開<rt>てんかい</rt></ruby>して<ruby>整理<rt>せいり</rt></ruby>',
+      title:
+        'かっこを<ruby>展開<rt>てんかい</rt></ruby>して<ruby>整理<rt>せいり</rt></ruby>',
       steps: [
         {
           formula: '$2(x + 3) + y = 11$',
-          annotation: '<ruby>分配法則<rt>ぶんぱいほうそく</rt></ruby>で<ruby>展開<rt>てんかい</rt></ruby>！',
+          annotation:
+            '<ruby>分配法則<rt>ぶんぱいほうそく</rt></ruby>で<ruby>展開<rt>てんかい</rt></ruby>！',
         },
         {
           formula: '$2x + 6 + y = 11$',
@@ -93,7 +95,8 @@ export const variousSimulEqChat: HistoryChat = {
         {
           formula: "$\\textcircled{1}'\\ 2x + y = 5$",
           isResult: true,
-          annotation: '$6$ を<ruby>右辺<rt>うへん</rt></ruby>に<ruby>移項<rt>いこう</rt></ruby>: $11 - 6 = 5$',
+          annotation:
+            '$6$ を<ruby>右辺<rt>うへん</rt></ruby>に<ruby>移項<rt>いこう</rt></ruby>: $11 - 6 = 5$',
         },
       ],
     },
@@ -106,18 +109,21 @@ export const variousSimulEqChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '<ruby>加減法<rt>かげんほう</rt></ruby>で<ruby>解<rt>と</rt></ruby>く',
+      title:
+        '<ruby>加減法<rt>かげんほう</rt></ruby>で<ruby>解<rt>と</rt></ruby>く',
       steps: [
         {
           formula:
             '$\\begin{array}{rrcl} & 2x + y &=& 5 \\\\ +) & x - y &=& 1 \\\\ \\hline & 3x &=& 6 \\end{array}$',
           animateInsert: true,
-          annotation: "$\\textcircled{1}' + \\textcircled{2}$ で $y$ が<ruby>消<rt>き</rt></ruby>える！",
+          annotation:
+            "$\\textcircled{1}' + \\textcircled{2}$ で $y$ が<ruby>消<rt>き</rt></ruby>える！",
         },
         {
           formula: '$x = 2,\\ y = 1$',
           isResult: true,
-          annotation: '$x = 2$ を②に<ruby>代入<rt>だいにゅう</rt></ruby>: $2 - y = 1$ → $y = 1$',
+          annotation:
+            '$x = 2$ を②に<ruby>代入<rt>だいにゅう</rt></ruby>: $2 - y = 1$ → $y = 1$',
         },
       ],
     },
@@ -134,17 +140,20 @@ export const variousSimulEqChat: HistoryChat = {
       steps: [
         {
           formula: '$5(x - 1) = 3(y + 1)$',
-          annotation: '<ruby>両方<rt>りょうほう</rt></ruby><ruby>展開<rt>てんかい</rt></ruby>！',
+          annotation:
+            '<ruby>両方<rt>りょうほう</rt></ruby><ruby>展開<rt>てんかい</rt></ruby>！',
         },
         {
           formula: '$5x - 5 = 3y + 3$',
           animateInsert: true,
-          annotation: '<ruby>左辺<rt>さへん</rt></ruby>も<ruby>右辺<rt>うへん</rt></ruby>もかっこを<ruby>外<rt>はず</rt></ruby>す',
+          annotation:
+            '<ruby>左辺<rt>さへん</rt></ruby>も<ruby>右辺<rt>うへん</rt></ruby>もかっこを<ruby>外<rt>はず</rt></ruby>す',
         },
         {
           formula: '$5x - 3y = 8$',
           isResult: true,
-          annotation: '$3y$ を<ruby>左辺<rt>さへん</rt></ruby>に、$-5$ を<ruby>右辺<rt>うへん</rt></ruby>に<ruby>移項<rt>いこう</rt></ruby>',
+          annotation:
+            '$3y$ を<ruby>左辺<rt>さへん</rt></ruby>に、$-5$ を<ruby>右辺<rt>うへん</rt></ruby>に<ruby>移項<rt>いこう</rt></ruby>',
         },
       ],
     },
@@ -184,8 +193,7 @@ export const variousSimulEqChat: HistoryChat = {
         {
           formula:
             '$\\begin{cases} \\frac{x}{2} + \\frac{y}{3} = 2 \\quad \\cdots \\textcircled{1} \\\\ x + y = 5 \\quad \\cdots \\textcircled{2} \\end{cases}$',
-          annotation:
-            '①に<ruby>分数<rt>ぶんすう</rt></ruby>がある！',
+          annotation: '①に<ruby>分数<rt>ぶんすう</rt></ruby>がある！',
         },
       ],
     },
@@ -208,12 +216,15 @@ export const variousSimulEqChat: HistoryChat = {
       title: '<ruby>分数<rt>ぶんすう</rt></ruby>をはらう',
       steps: [
         {
-          formula: "$\\textcircled{1} \\times 6 \\Rightarrow \\textcircled{1}'\\ 3x + 2y = 12$",
+          formula:
+            "$\\textcircled{1} \\times 6 \\Rightarrow \\textcircled{1}'\\ 3x + 2y = 12$",
           animateInsert: true,
-          annotation: '<ruby>分母<rt>ぶんぼ</rt></ruby>の<ruby>最小公倍数<rt>さいしょうこうばいすう</rt></ruby> $6$ をかける',
+          annotation:
+            '<ruby>分母<rt>ぶんぼ</rt></ruby>の<ruby>最小公倍数<rt>さいしょうこうばいすう</rt></ruby> $6$ をかける',
         },
         {
-          formula: "$\\textcircled{2} \\times 2 \\Rightarrow \\textcircled{2}'\\ 2x + 2y = 10$",
+          formula:
+            "$\\textcircled{2} \\times 2 \\Rightarrow \\textcircled{2}'\\ 2x + 2y = 10$",
           annotation: '$y$ の<ruby>係数<rt>けいすう</rt></ruby>をそろえる',
         },
         {
@@ -225,7 +236,8 @@ export const variousSimulEqChat: HistoryChat = {
         {
           formula: '$x = 2,\\ y = 3$',
           isResult: true,
-          annotation: '$x = 2$ を②に<ruby>代入<rt>だいにゅう</rt></ruby>: $y = 5 - 2 = 3$',
+          annotation:
+            '$x = 2$ を②に<ruby>代入<rt>だいにゅう</rt></ruby>: $y = 5 - 2 = 3$',
         },
       ],
     },
@@ -247,17 +259,20 @@ export const variousSimulEqChat: HistoryChat = {
         {
           formula: '$2(x - 1) + 3y = 12$',
           animateInsert: true,
-          annotation: '$6$ をかけた<ruby>後<rt>あと</rt></ruby>、かっこを<ruby>展開<rt>てんかい</rt></ruby>！',
+          annotation:
+            '$6$ をかけた<ruby>後<rt>あと</rt></ruby>、かっこを<ruby>展開<rt>てんかい</rt></ruby>！',
         },
         {
           formula: '$2x - 2 + 3y = 12$',
           animateInsert: true,
-          annotation: '<ruby>展開<rt>てんかい</rt></ruby>して<ruby>整理<rt>せいり</rt></ruby>',
+          annotation:
+            '<ruby>展開<rt>てんかい</rt></ruby>して<ruby>整理<rt>せいり</rt></ruby>',
         },
         {
           formula: '$2x + 3y = 14$',
           isResult: true,
-          annotation: '<ruby>分数<rt>ぶんすう</rt></ruby>をはらう + <ruby>展開<rt>てんかい</rt></ruby>のダブル<ruby>技<rt>わざ</rt></ruby>！',
+          annotation:
+            '<ruby>分数<rt>ぶんすう</rt></ruby>をはらう + <ruby>展開<rt>てんかい</rt></ruby>のダブル<ruby>技<rt>わざ</rt></ruby>！',
         },
       ],
     },
@@ -274,7 +289,8 @@ export const variousSimulEqChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '$\\frac{x}{4} + \\frac{y}{6} = 2$ の<ruby>分数<rt>ぶんすう</rt></ruby>をはらうには<ruby>何<rt>なに</rt></ruby>をかける？',
+      question:
+        '$\\frac{x}{4}+\\frac{y}{6}=2$ の分数をはらうために両辺にかける最小の自然数は？',
       options: [
         { letter: 'A', text: '$12$', correct: true },
         { letter: 'B', text: '$6$', correct: false },
@@ -304,8 +320,7 @@ export const variousSimulEqChat: HistoryChat = {
         {
           formula:
             '$\\begin{cases} 0.3x + 0.4y = 1.7 \\quad \\cdots \\textcircled{1} \\\\ x - y = 1 \\quad \\cdots \\textcircled{2} \\end{cases}$',
-          annotation:
-            '①に<ruby>小数<rt>しょうすう</rt></ruby>がある！',
+          annotation: '①に<ruby>小数<rt>しょうすう</rt></ruby>がある！',
         },
       ],
     },
@@ -328,18 +343,22 @@ export const variousSimulEqChat: HistoryChat = {
       title: '<ruby>小数<rt>しょうすう</rt></ruby>をなくす',
       steps: [
         {
-          formula: "$\\textcircled{1} \\times 10 \\Rightarrow \\textcircled{1}'\\ 3x + 4y = 17$",
+          formula:
+            "$\\textcircled{1} \\times 10 \\Rightarrow \\textcircled{1}'\\ 3x + 4y = 17$",
           animateInsert: true,
-          annotation: '$10$ <ruby>倍<rt>ばい</rt></ruby>で<ruby>小数<rt>しょうすう</rt></ruby>が<ruby>消<rt>き</rt></ruby>えた！',
+          annotation:
+            '$10$ <ruby>倍<rt>ばい</rt></ruby>で<ruby>小数<rt>しょうすう</rt></ruby>が<ruby>消<rt>き</rt></ruby>えた！',
         },
         {
           formula: '$\\textcircled{2}$ より $x = y + 1$',
-          annotation: '②を $x$ について<ruby>解<rt>と</rt></ruby>く（<ruby>代入法<rt>だいにゅうほう</rt></ruby>）',
+          annotation:
+            '②を $x$ について<ruby>解<rt>と</rt></ruby>く（<ruby>代入法<rt>だいにゅうほう</rt></ruby>）',
         },
         {
           formula: '$3(y + 1) + 4y = 17$',
           animateInsert: true,
-          annotation: "$\\textcircled{1}'$ に<ruby>代入<rt>だいにゅう</rt></ruby>",
+          annotation:
+            "$\\textcircled{1}'$ に<ruby>代入<rt>だいにゅう</rt></ruby>",
         },
         {
           formula: '$7y = 14 \\Rightarrow y = 2$',
@@ -349,7 +368,8 @@ export const variousSimulEqChat: HistoryChat = {
         {
           formula: '$x = 3,\\ y = 2$',
           isResult: true,
-          annotation: '$y = 2$ を②に<ruby>代入<rt>だいにゅう</rt></ruby>: $x = 2 + 1 = 3$',
+          annotation:
+            '$y = 2$ を②に<ruby>代入<rt>だいにゅう</rt></ruby>: $x = 2 + 1 = 3$',
         },
       ],
     },
@@ -366,12 +386,14 @@ export const variousSimulEqChat: HistoryChat = {
       steps: [
         {
           formula: '$0.02x + 0.05y = 0.16$',
-          annotation: '<ruby>小数第<rt>しょうすうだい</rt></ruby>2<ruby>位<rt>い</rt></ruby>まである',
+          annotation:
+            '<ruby>小数第<rt>しょうすうだい</rt></ruby>2<ruby>位<rt>い</rt></ruby>まである',
         },
         {
           formula: '$2x + 5y = 16$',
           isResult: true,
-          annotation: '$100$ <ruby>倍<rt>ばい</rt></ruby>で<ruby>整数<rt>せいすう</rt></ruby>に！',
+          annotation:
+            '$100$ <ruby>倍<rt>ばい</rt></ruby>で<ruby>整数<rt>せいすう</rt></ruby>に！',
         },
       ],
     },
@@ -381,7 +403,7 @@ export const variousSimulEqChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '$0.5x + 0.2y = 2.6$ を<ruby>整数<rt>せいすう</rt></ruby>にすると？',
+      question: '$0.5x+0.2y=2.6$ の両辺を $10$ 倍すると？',
       options: [
         { letter: 'A', text: '$50x + 20y = 260$', correct: false },
         { letter: 'B', text: '$5x + 2y = 2.6$', correct: false },
@@ -410,7 +432,8 @@ export const variousSimulEqChat: HistoryChat = {
       steps: [
         {
           formula: '$x - y = 3x - 5y = 2$',
-          annotation: '3つの<ruby>式<rt>しき</rt></ruby>が<ruby>等<rt>ひと</rt></ruby>しい！どう<ruby>解<rt>と</rt></ruby>く？',
+          annotation:
+            '3つの<ruby>式<rt>しき</rt></ruby>が<ruby>等<rt>ひと</rt></ruby>しい！どう<ruby>解<rt>と</rt></ruby>く？',
         },
       ],
     },
@@ -430,7 +453,8 @@ export const variousSimulEqChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '2つの<ruby>式<rt>しき</rt></ruby>に<ruby>分<rt>わ</rt></ruby>ける',
+      title:
+        '2つの<ruby>式<rt>しき</rt></ruby>に<ruby>分<rt>わ</rt></ruby>ける',
       steps: [
         {
           formula: '$x - y = 3x - 5y = 2$',
@@ -440,7 +464,8 @@ export const variousSimulEqChat: HistoryChat = {
           formula:
             '$\\begin{cases} x - y = 2 \\quad \\cdots \\textcircled{1} \\\\ 3x - 5y = 2 \\quad \\cdots \\textcircled{2} \\end{cases}$',
           animateInsert: true,
-          annotation: 'いつもの<ruby>連立方程式<rt>れんりつほうていしき</rt></ruby>になった！',
+          annotation:
+            'いつもの<ruby>連立方程式<rt>れんりつほうていしき</rt></ruby>になった！',
         },
       ],
     },
@@ -460,12 +485,14 @@ export const variousSimulEqChat: HistoryChat = {
         {
           formula: '$3y + 6 - 5y = 2 \\Rightarrow -2y = -4 \\Rightarrow y = 2$',
           animateInsert: true,
-          annotation: '<ruby>展開<rt>てんかい</rt></ruby>して<ruby>整理<rt>せいり</rt></ruby>',
+          annotation:
+            '<ruby>展開<rt>てんかい</rt></ruby>して<ruby>整理<rt>せいり</rt></ruby>',
         },
         {
           formula: '$x = 4,\\ y = 2$',
           isResult: true,
-          annotation: '$y = 2$ を①に<ruby>代入<rt>だいにゅう</rt></ruby>: $x = 2 + 2 = 4$',
+          annotation:
+            '$y = 2$ を①に<ruby>代入<rt>だいにゅう</rt></ruby>: $x = 2 + 2 = 4$',
         },
       ],
     },
@@ -492,11 +519,13 @@ export const variousSimulEqChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '<ruby>右辺<rt>うへん</rt></ruby>が<ruby>定数<rt>ていすう</rt></ruby>のパターン',
+      title:
+        '<ruby>右辺<rt>うへん</rt></ruby>が<ruby>定数<rt>ていすう</rt></ruby>のパターン',
       steps: [
         {
           formula: '$2x + 1 = 3y - 2 = 7$',
-          annotation: 'それぞれ $= 7$ として<ruby>独立<rt>どくりつ</rt></ruby>に<ruby>解<rt>と</rt></ruby>ける！',
+          annotation:
+            'それぞれ $= 7$ として<ruby>独立<rt>どくりつ</rt></ruby>に<ruby>解<rt>と</rt></ruby>ける！',
         },
         {
           formula: '$2x + 1 = 7 \\Rightarrow x = 3$',
@@ -511,7 +540,8 @@ export const variousSimulEqChat: HistoryChat = {
         {
           formula: '$x = 3,\\ y = 3$',
           isResult: true,
-          annotation: 'それぞれ<ruby>独立<rt>どくりつ</rt></ruby>に<ruby>解<rt>と</rt></ruby>けた！',
+          annotation:
+            'それぞれ<ruby>独立<rt>どくりつ</rt></ruby>に<ruby>解<rt>と</rt></ruby>けた！',
         },
       ],
     },
@@ -521,7 +551,8 @@ export const variousSimulEqChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '$3x + 1 = 2y - 3 = 10$ のとき、$x$ の<ruby>値<rt>あたい</rt></ruby>は？',
+      question:
+        '$3x + 1 = 2y - 3 = 10$ のとき、$x$ の<ruby>値<rt>あたい</rt></ruby>は？',
       options: [
         { letter: 'A', text: '$x = 3$', correct: true },
         { letter: 'B', text: '$x = 4$', correct: false },
@@ -551,7 +582,8 @@ export const variousSimulEqChat: HistoryChat = {
         {
           formula:
             '$\\begin{cases} ax + 2y = 7 \\quad \\cdots \\textcircled{1} \\\\ 3x + by = 8 \\quad \\cdots \\textcircled{2} \\end{cases}$',
-          annotation: '$a, b$ が<ruby>未知<rt>みち</rt></ruby>。<ruby>解<rt>かい</rt></ruby>は $x = 1, y = 2$',
+          annotation:
+            '$a, b$ が<ruby>未知<rt>みち</rt></ruby>。<ruby>解<rt>かい</rt></ruby>は $x = 1, y = 2$',
         },
       ],
     },
@@ -571,11 +603,13 @@ export const variousSimulEqChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '<ruby>解<rt>かい</rt></ruby>を<ruby>代入<rt>だいにゅう</rt></ruby>して<ruby>求<rt>もと</rt></ruby>める',
+      title:
+        '<ruby>解<rt>かい</rt></ruby>を<ruby>代入<rt>だいにゅう</rt></ruby>して<ruby>求<rt>もと</rt></ruby>める',
       steps: [
         {
           formula: '$\\textcircled{1}$: $a \\cdot 1 + 2 \\cdot 2 = 7$',
-          annotation: '$x = 1, y = 2$ を①に<ruby>代入<rt>だいにゅう</rt></ruby>',
+          annotation:
+            '$x = 1, y = 2$ を①に<ruby>代入<rt>だいにゅう</rt></ruby>',
         },
         {
           formula: '$a + 4 = 7 \\Rightarrow a = 3$',
@@ -584,7 +618,8 @@ export const variousSimulEqChat: HistoryChat = {
         },
         {
           formula: '$\\textcircled{2}$: $3 \\cdot 1 + b \\cdot 2 = 8$',
-          annotation: '$x = 1, y = 2$ を②に<ruby>代入<rt>だいにゅう</rt></ruby>',
+          annotation:
+            '$x = 1, y = 2$ を②に<ruby>代入<rt>だいにゅう</rt></ruby>',
         },
         {
           formula: '$3 + 2b = 8 \\Rightarrow b = \\frac{5}{2}$',
@@ -594,7 +629,8 @@ export const variousSimulEqChat: HistoryChat = {
         {
           formula: '$a = 3,\\ b = \\frac{5}{2}$',
           isResult: true,
-          annotation: '<ruby>検算<rt>けんざん</rt></ruby>: ① $3 + 4 = 7$ ✓、② $3 + 5 = 8$ ✓',
+          annotation:
+            '<ruby>検算<rt>けんざん</rt></ruby>: ① $3 + 4 = 7$ ✓、② $3 + 5 = 8$ ✓',
         },
       ],
     },
@@ -619,18 +655,21 @@ export const variousSimulEqChat: HistoryChat = {
         {
           formula:
             '$\\begin{cases} ax + by = 5 \\\\ bx + ay = 7 \\end{cases}$ の<ruby>解<rt>かい</rt></ruby>が $x = 3, y = 1$',
-          annotation: '$a, b$ が<ruby>両方<rt>りょうほう</rt></ruby>の<ruby>式<rt>しき</rt></ruby>に<ruby>入<rt>はい</rt></ruby>っている！',
+          annotation:
+            '$a, b$ が<ruby>両方<rt>りょうほう</rt></ruby>の<ruby>式<rt>しき</rt></ruby>に<ruby>入<rt>はい</rt></ruby>っている！',
         },
         {
           formula:
             '$\\begin{cases} 3a + b = 5 \\quad \\cdots \\textcircled{1} \\\\ 3b + a = 7 \\quad \\cdots \\textcircled{2} \\end{cases}$',
           animateInsert: true,
-          annotation: '<ruby>代入<rt>だいにゅう</rt></ruby>すると $a, b$ の<ruby>連立方程式<rt>れんりつほうていしき</rt></ruby>に！',
+          annotation:
+            '<ruby>代入<rt>だいにゅう</rt></ruby>すると $a, b$ の<ruby>連立方程式<rt>れんりつほうていしき</rt></ruby>に！',
         },
         {
           formula: '$a = 1,\\ b = 2$',
           isResult: true,
-          annotation: '①より $b = 5 - 3a$。②に<ruby>代入<rt>だいにゅう</rt></ruby>: $3(5-3a) + a = 7$ → $a = 1$',
+          annotation:
+            '①より $b = 5 - 3a$。②に<ruby>代入<rt>だいにゅう</rt></ruby>: $3(5-3a) + a = 7$ → $a = 1$',
         },
       ],
     },
@@ -649,7 +688,8 @@ export const variousSimulEqChat: HistoryChat = {
     // ===== クイズ =====
     {
       type: 'quiz',
-      question: '$\\frac{x}{3} + \\frac{y}{2} = 4$ の<ruby>分数<rt>ぶんすう</rt></ruby>をはらうには<ruby>両辺<rt>りょうへん</rt></ruby>に<ruby>何<rt>なに</rt></ruby>をかける？',
+      question:
+        '$\\frac{x}{3}+\\frac{y}{2}=4$ の分数をはらうために両辺にかける最小の自然数は？',
       options: [
         { letter: 'A', text: '$2$', correct: false },
         { letter: 'B', text: '$3$', correct: false },
@@ -661,19 +701,36 @@ export const variousSimulEqChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '$0.04x + 0.12y = 0.8$ を<ruby>整数<rt>せいすう</rt></ruby>にするには<ruby>何倍<rt>なんばい</rt></ruby>する？',
+      question: '$0.04x+0.12y=0.8$ の小数点を右に2けた移すには両辺を何倍する？',
       options: [
-        { letter: 'A', text: '$4$ <ruby>倍<rt>ばい</rt></ruby>', correct: false },
-        { letter: 'B', text: '$10$ <ruby>倍<rt>ばい</rt></ruby>', correct: false },
-        { letter: 'C', text: '$100$ <ruby>倍<rt>ばい</rt></ruby>', correct: true },
-        { letter: 'D', text: '$1000$ <ruby>倍<rt>ばい</rt></ruby>', correct: false },
+        {
+          letter: 'A',
+          text: '$4$ <ruby>倍<rt>ばい</rt></ruby>',
+          correct: false,
+        },
+        {
+          letter: 'B',
+          text: '$10$ <ruby>倍<rt>ばい</rt></ruby>',
+          correct: false,
+        },
+        {
+          letter: 'C',
+          text: '$100$ <ruby>倍<rt>ばい</rt></ruby>',
+          correct: true,
+        },
+        {
+          letter: 'D',
+          text: '$1000$ <ruby>倍<rt>ばい</rt></ruby>',
+          correct: false,
+        },
       ],
       explanation:
         '<ruby>小数第<rt>しょうすうだい</rt></ruby>2<ruby>位<rt>い</rt></ruby>まであるので $\\textcolor{#D97706}{100}$ <ruby>倍<rt>ばい</rt></ruby>！\n$4x + 12y = 80$ になるよ。\nさらに $4$ で<ruby>割<rt>わ</rt></ruby>ると $x + 3y = 20$。',
     },
     {
       type: 'quiz',
-      question: '$x + 2y = 3x - y = 10$ を<ruby>連立方程式<rt>れんりつほうていしき</rt></ruby>にしたとき、<ruby>正<rt>ただ</rt></ruby>しいのはどれ？',
+      question:
+        '$x + 2y = 3x - y = 10$ を<ruby>連立方程式<rt>れんりつほうていしき</rt></ruby>にしたとき、<ruby>正<rt>ただ</rt></ruby>しいのはどれ？',
       options: [
         {
           letter: 'A',

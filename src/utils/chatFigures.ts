@@ -2,14 +2,71 @@ import workbookImages from './workbookImages.json';
 import { plainLabel } from './ruby';
 import type { HistoryChat, ImageContent } from '../data/history-chat/types';
 
+// Reviewed pairs: original image index → the message that explains it.
+// Keep indexes stable for saved progress and recorded speech.
+export const figureTiming: Record<string, Record<number, number>> = {
+  'eng-present-progressive': { 6: 7 },
+  'sci1-plant-groups': { 6: 7 },
+  'sci1-solution-properties': { 33: 27 },
+  'geo1-europe-nature': { 8: 5 },
+  'human-origins': { 5: 4, 11: 10 },
+  'ancient-civilizations': { 3: 2, 16: 15 },
+  'chinese-civilization': { 17: 16 },
+  'greece-rome': { 5: 4, 17: 16 },
+  'kofun-era': { 5: 4 },
+  'shotoku-asuka': { 6: 2, 13: 12 },
+  'ritsuryo-nara': { 7: 4, 14: 12 },
+  'handen-tax': { 7: 4 },
+  'heian-capital': { 13: 12 },
+  'sekkan-politics': { 7: 4 },
+  'kokufu-culture': { 3: 2 },
+  'insei-taira': { 3: 2, 15: 14 },
+  'kamakura-bakufu': { 5: 4, 8: 7 },
+  'kamakura-society': { 5: 4 },
+  'kamakura-culture': { 3: 2, 18: 17 },
+  'higashiyama-culture': { 5: 4, 13: 12 },
+  'mongol-empire': { 5: 4 },
+  'mongol-invasion': { 3: 2 },
+  'muromachi-bakufu': { 5: 4 },
+  'east-asia-trade': { 3: 2, 6: 5 },
+  'sengoku-era': { 22: 21 },
+  'kitayama-culture': { 5: 4 },
+  'europe-spread': { 3: 2 },
+  'nanban-trade': { 4: 2 },
+  'nobunaga-hideyoshi': { 6: 5 },
+  'hideyoshi-policy': { 3: 2, 8: 7 },
+  'momoyama-culture': { 8: 7 },
+  'edo-bakufu': { 14: 13 },
+  'agriculture-industry': { 5: 4 },
+  'three-capitals': { 3: 2 },
+  transportation: { 3: 2 },
+  'kasei-culture': { 16: 15 },
+  'kansei-reform': { 10: 9 },
+  'new-learning': { 14: 13 },
+  'nationalism-europe': { 10: 9 },
+  'russia-expansion': { 3: 2 },
+  'industrial-revolution': { 3: 2 },
+  'opening-japan': { 3: 2, 14: 13 },
+  'fall-of-bakufu': { 11: 10 },
+  'meiji-restoration': { 11: 10 },
+  'fukoku-kyohei': { 7: 6 },
+  'international-relations': { 5: 4 },
+  constitution: { 12: 11 },
+  'sino-japanese-war': { 7: 6 },
+  'mass-culture': { 4: 3 },
+  'economic-growth': { 6: 5 },
+};
+
 // Keep the original indexes for recordings, quiz answers and saved progress.
 export function chatFigures({ id, content }: HistoryChat) {
   const figures = new Map<number, ImageContent>();
   const attached = new Set<number>();
-  if (/^(sci|geo)/.test(id)) {
+  if (/^(sci|geo)/.test(id) || figureTiming[id]) {
     content.forEach((item, index) => {
       if (item.type !== 'image') return;
-      let target = index - 1;
+      const reviewed = figureTiming[id]?.[index];
+      if (reviewed === undefined && !/^(sci|geo)/.test(id)) return;
+      let target = reviewed ?? index - 1;
       if (
         id === 'sci2-pressure-atmosphere' &&
         item.alt === '気圧と風のしくみ'

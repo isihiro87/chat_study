@@ -9,6 +9,9 @@ const plan = 'tmp/audio-split.json';
 const assigned = fs.existsSync(plan) ? new Set(JSON.parse(fs.readFileSync(plan, 'utf8'))) : null;
 const original = process.argv.includes('--original');
 if (original && !assigned) throw Error('Missing audio split plan');
+// Explicit single-project run. Stop the split workers before starting this mode.
+const remaining = process.argv.includes('--remaining');
+if (remaining && !original) throw Error('--remaining requires --original');
 const profile = original ? 'original' : 'local';
 const envFile = original ? process.env.CHAT_ORIGINAL_ENV : '.env.local';
 const local = envFile && fs.existsSync(envFile)
@@ -24,7 +27,7 @@ const drafts = JSON.parse(
   fs.readFileSync('tmp/chat-reading-drafts.json', 'utf8')
 );
 const model = 'gemini-3.8-flash-tts';
-const queue = drafts.filter(r => !assigned || assigned.has(r.id) === original).filter(
+const queue = drafts.filter(r => remaining || !assigned || assigned.has(r.id) === original).filter(
   (r) => !/[<>$\\]|そうしようるいのかず|ふのかず/.test(r.text)
 );
 const dir = 'tmp/chat-renders';
@@ -32,7 +35,8 @@ fs.mkdirSync(dir, { recursive: true });
 const ledger = dir + '/split-costs.jsonl';
 let estimated = fs.existsSync(ledger) ? fs.readFileSync(ledger,'utf8').trim().split('\n').filter(Boolean).map(JSON.parse)
   .reduce((sum,r)=>sum+(r.profile===profile?r.yen:0),0) : 0;
-const limit = original ? 680 : 1700;
+const limit = remaining ? Number(process.env.CHAT_ORIGINAL_TOTAL_YEN) : original ? 680 : 1700;
+if (!Number.isFinite(limit) || limit <= 0) throw Error('Missing or invalid total budget');
 let failures = 0,
   done = 0,
   cursor = 0;
@@ -44,7 +48,7 @@ function log(obj) {
 }
 // Pace all workers together. A 429 pauses the entire queue.
 let nextRequest=0, pauseUntil=0;
-let spacing=original ? 12000 : 20000;
+const spacing = remaining ? 8000 : original ? 12000 : 20000;
 const batchSize = 20;
 
 async function throttle() {
@@ -69,6 +73,7 @@ async function worker() {
     try {
       if (!fs.existsSync(base + '.wav')) {
         if (assigned && estimated + 5 >= limit) {
+          install();
           log({budgetPause:true,estimated});
           throw new Error('Estimated budget reached for ' + profile);
         }
@@ -189,7 +194,7 @@ async function worker() {
     if (done === 2 || done % batchSize === 0) {
       console.log(done, 'generated');
       install();
-      if (done % batchSize === 0 && cursor < queue.length) await wait(300000);
+      if (!remaining && done % batchSize === 0 && cursor < queue.length) await wait(300000);
     }
   }
 }

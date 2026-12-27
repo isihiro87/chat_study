@@ -84,15 +84,18 @@ export const rationalizationChat: HistoryChat = {
           annotation: '<ruby>分母<rt>ぶんぼ</rt></ruby>にルートがある',
         },
         {
-          formula: '$= \\frac{1 \\times \\sqrt{2}}{\\sqrt{2} \\times \\sqrt{2}}$',
+          formula:
+            '$= \\frac{1 \\times \\sqrt{2}}{\\sqrt{2} \\times \\sqrt{2}}$',
           animateInsert: true,
-          annotation: '<ruby>分母<rt>ぶんぼ</rt></ruby><ruby>分子<rt>ぶんし</rt></ruby>に $\\sqrt{2}$ をかける',
+          annotation:
+            '<ruby>分母<rt>ぶんぼ</rt></ruby><ruby>分子<rt>ぶんし</rt></ruby>に $\\sqrt{2}$ をかける',
         },
         {
           formula: '$= \\frac{\\sqrt{2}}{2}$',
           isResult: true,
           animateInsert: true,
-          annotation: '$\\sqrt{2} \\times \\sqrt{2} = 2$ でルートが<ruby>消<rt>き</rt></ruby>えた！',
+          annotation:
+            '$\\sqrt{2} \\times \\sqrt{2} = 2$ でルートが<ruby>消<rt>き</rt></ruby>えた！',
         },
       ],
     },
@@ -116,7 +119,8 @@ export const rationalizationChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '$\\frac{1}{\\sqrt{5}}$ を<ruby>有理化<rt>ゆうりか</rt></ruby>すると？',
+      question:
+        '$\\frac{1}{\\sqrt{5}}$ を<ruby>有理化<rt>ゆうりか</rt></ruby>すると？',
       options: [
         { letter: 'A', text: '$\\frac{\\sqrt{5}}{5}$', correct: true },
         { letter: 'B', text: '$\\frac{1}{5}$', correct: false },
@@ -143,18 +147,22 @@ export const rationalizationChat: HistoryChat = {
       steps: [
         {
           formula: '$\\frac{3}{\\sqrt{5}}$',
-          annotation: '<ruby>分母<rt>ぶんぼ</rt></ruby><ruby>分子<rt>ぶんし</rt></ruby>に $\\sqrt{5}$ をかける',
+          annotation:
+            '<ruby>分母<rt>ぶんぼ</rt></ruby><ruby>分子<rt>ぶんし</rt></ruby>に $\\sqrt{5}$ をかける',
         },
         {
-          formula: '$= \\frac{3 \\times \\sqrt{5}}{\\sqrt{5} \\times \\sqrt{5}}$',
+          formula:
+            '$= \\frac{3 \\times \\sqrt{5}}{\\sqrt{5} \\times \\sqrt{5}}$',
           animateInsert: true,
-          annotation: '<ruby>分子<rt>ぶんし</rt></ruby>は $3\\sqrt{5}$、<ruby>分母<rt>ぶんぼ</rt></ruby>は 5',
+          annotation:
+            '<ruby>分子<rt>ぶんし</rt></ruby>は $3\\sqrt{5}$、<ruby>分母<rt>ぶんぼ</rt></ruby>は 5',
         },
         {
           formula: '$= \\frac{3\\sqrt{5}}{5}$',
           isResult: true,
           animateInsert: true,
-          annotation: '<ruby>完成<rt>かんせい</rt></ruby>！<ruby>約分<rt>やくぶん</rt></ruby>できるかもチェック',
+          annotation:
+            '<ruby>完成<rt>かんせい</rt></ruby>！<ruby>約分<rt>やくぶん</rt></ruby>できるかもチェック',
         },
       ],
     },
@@ -188,7 +196,8 @@ export const rationalizationChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '$\\frac{4}{\\sqrt{2}}$ を<ruby>有理化<rt>ゆうりか</rt></ruby>すると？',
+      question:
+        '$\\frac{4}{\\sqrt{2}}$ を<ruby>有理化<rt>ゆうりか</rt></ruby>すると？',
       options: [
         { letter: 'A', text: '$\\frac{4\\sqrt{2}}{4}$', correct: false },
         { letter: 'B', text: '$4\\sqrt{2}$', correct: false },
@@ -204,9 +213,10 @@ export const rationalizationChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '$\\frac{10}{\\sqrt{5}}$ を<ruby>有理化<rt>ゆうりか</rt></ruby>すると？',
+      question:
+        '$\\frac{10}{\\sqrt{5}}$ を<ruby>有理化<rt>ゆうりか</rt></ruby>すると？',
       options: [
-        { letter: 'A', text: '$\\frac{10\\sqrt{5}}{5}$', correct: false },
+        { letter: 'A', text: '$\\frac{2\\sqrt{5}}{5}$', correct: false },
         { letter: 'B', text: '$10\\sqrt{5}$', correct: false },
         { letter: 'C', text: '$2\\sqrt{5}$', correct: true },
         { letter: 'D', text: '$5\\sqrt{2}$', correct: false },
@@ -231,18 +241,21 @@ export const rationalizationChat: HistoryChat = {
       steps: [
         {
           formula: '$\\frac{4}{\\sqrt{8}} = \\frac{4}{2\\sqrt{2}}$',
-          annotation: '$\\sqrt{8} = 2\\sqrt{2}$ に<ruby>変形<rt>へんけい</rt></ruby>',
+          annotation:
+            '$\\sqrt{8} = 2\\sqrt{2}$ に<ruby>変形<rt>へんけい</rt></ruby>',
         },
         {
           formula: '$= \\frac{2}{\\sqrt{2}}$',
           animateInsert: true,
-          annotation: '<ruby>約分<rt>やくぶん</rt></ruby>して<ruby>簡単<rt>かんたん</rt></ruby>にする',
+          annotation:
+            '<ruby>約分<rt>やくぶん</rt></ruby>して<ruby>簡単<rt>かんたん</rt></ruby>にする',
         },
         {
           formula: '$= \\frac{2\\sqrt{2}}{2} = \\sqrt{2}$',
           isResult: true,
           animateInsert: true,
-          annotation: '<ruby>有理化<rt>ゆうりか</rt></ruby>してさらに<ruby>約分<rt>やくぶん</rt></ruby>',
+          annotation:
+            '<ruby>有理化<rt>ゆうりか</rt></ruby>してさらに<ruby>約分<rt>やくぶん</rt></ruby>',
         },
       ],
     },
@@ -266,9 +279,10 @@ export const rationalizationChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '$\\frac{6}{\\sqrt{12}}$ を<ruby>有理化<rt>ゆうりか</rt></ruby>すると？',
+      question:
+        '$\\frac{6}{\\sqrt{12}}$ を<ruby>有理化<rt>ゆうりか</rt></ruby>すると？',
       options: [
-        { letter: 'A', text: '$\\frac{6\\sqrt{12}}{12}$', correct: false },
+        { letter: 'A', text: '$3\\sqrt{3}$', correct: false },
         { letter: 'B', text: '$\\sqrt{3}$', correct: true },
         { letter: 'C', text: '$\\frac{\\sqrt{3}}{2}$', correct: false },
         { letter: 'D', text: '$2\\sqrt{3}$', correct: false },
@@ -293,13 +307,15 @@ export const rationalizationChat: HistoryChat = {
       steps: [
         {
           formula: '$\\frac{1}{\\sqrt{2}} = \\frac{\\sqrt{2}}{2}$',
-          annotation: '<ruby>先<rt>さき</rt></ruby>に<ruby>有理化<rt>ゆうりか</rt></ruby>',
+          annotation:
+            '<ruby>先<rt>さき</rt></ruby>に<ruby>有理化<rt>ゆうりか</rt></ruby>',
         },
         {
           formula: '$= \\frac{1.414}{2} = 0.707$',
           isResult: true,
           animateInsert: true,
-          annotation: '$\\sqrt{2} = 1.414$ を<ruby>代入<rt>だいにゅう</rt></ruby>',
+          annotation:
+            '$\\sqrt{2} = 1.414$ を<ruby>代入<rt>だいにゅう</rt></ruby>',
         },
       ],
     },
@@ -312,7 +328,8 @@ export const rationalizationChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '$\\sqrt{3} = 1.732$ として $\\frac{6}{\\sqrt{3}}$ の<ruby>値<rt>あたい</rt></ruby>は？',
+      question:
+        '$\\sqrt{3} = 1.732$ として $\\frac{6}{\\sqrt{3}}$ の<ruby>値<rt>あたい</rt></ruby>は？',
       options: [
         { letter: 'A', text: '$3.464$', correct: true },
         { letter: 'B', text: '$1.732$', correct: false },
@@ -328,7 +345,8 @@ export const rationalizationChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '$\\sqrt{5} = 2.236$ として $\\frac{10}{\\sqrt{5}}$ の<ruby>値<rt>あたい</rt></ruby>は？',
+      question:
+        '$\\sqrt{5} = 2.236$ として $\\frac{10}{\\sqrt{5}}$ の<ruby>値<rt>あたい</rt></ruby>は？',
       options: [
         { letter: 'A', text: '$2.236$', correct: false },
         { letter: 'B', text: '$4.472$', correct: true },

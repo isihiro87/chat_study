@@ -64,7 +64,7 @@ export const subjunctiveChat: HistoryChat = {
       side: 'left',
       characterId: 'teacher',
       expression: 'happy',
-      text: 'すごい！いいところに<ruby>気<rt>き</rt></ruby>づいたね！ <ruby>仮定法<rt>かていほう</rt></ruby>のルールはこうだよ。<br/><br/>📌 <strong><ruby>現実<rt>げんじつ</rt></ruby>とちがうことを言うとき、<ruby>過去<rt>かこ</rt></ruby>の形を使う</strong><br/>📌 be<ruby>動詞<rt>どうし</rt></ruby>は<ruby>全部<rt>ぜんぶ</rt></ruby> <strong>were</strong> にする（I were, he were, she were...）<br/>📌 「〜するのに」は <strong>would + <ruby>動詞<rt>どうし</rt></ruby></strong><br/><br/><ruby>過去<rt>かこ</rt></ruby>の形を使うけど、<ruby>過去<rt>かこ</rt></ruby>の<ruby>話<rt>はなし</rt></ruby>じゃないのがポイント！「<ruby>今<rt>いま</rt></ruby>もし〜だったら」という<ruby>想像<rt>そうぞう</rt></ruby>だよ。',
+      text: '今の<ruby>現実<rt>げんじつ</rt></ruby>とちがうことを想像しているから、ここでは am の代わりに <strong>were</strong> を使うよ。<br/>If I were you は「もし私があなただったら」。<br/>この文では、<strong>if の中は過去形</strong>、そのあとは <strong>would ＋ 動詞の原形</strong> だよ。',
     },
     {
       type: 'message',
@@ -109,7 +109,7 @@ export const subjunctiveChat: HistoryChat = {
         },
         {
           letter: 'C',
-          text: 'If I was you, I would study harder.',
+          text: 'If I were you, I would studied harder.',
           correct: false,
         },
         { letter: 'D', text: 'If I were you, I study harder.', correct: false },
@@ -322,12 +322,12 @@ export const subjunctiveChat: HistoryChat = {
         "現実の文「I'm not good at math.」を I wish を使って仮定法にすると？",
       options: [
         { letter: 'A', text: 'I wish I am good at math.', correct: false },
-        { letter: 'B', text: 'I wish I was good at math.', correct: false },
+        { letter: 'B', text: 'I wish I be good at math.', correct: false },
         { letter: 'C', text: 'I wish I were good at math.', correct: true },
         { letter: 'D', text: "I wish I weren't good at math.", correct: false },
       ],
       explanation:
-        'am not → <strong>were</strong> にして<ruby>否定<rt>ひてい</rt></ruby>を<ruby>外<rt>はず</rt></ruby>す。<ruby>仮定法<rt>かていほう</rt></ruby>では be<ruby>動詞<rt>どうし</rt></ruby>は<ruby>全部<rt>ぜんぶ</rt></ruby> were だよ。',
+        '「数学が得意だったらなあ」と今の事実と違う願いを表すよ。学校で習う仮定法では I の後にも were を使うよ。',
     },
     {
       type: 'comparison',

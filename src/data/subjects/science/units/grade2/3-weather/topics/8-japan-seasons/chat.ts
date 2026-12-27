@@ -97,7 +97,7 @@ export const japanSeasonsChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '夏に日本を覆い、高温多湿をもたらす気圧はどれか。',
+      question: '夏に日本を覆い、高温多湿の天気をもたらす高気圧は？',
       options: [
         { letter: 'A', text: 'オホーツク海高気圧', correct: false },
         { letter: 'B', text: 'シベリア高気圧', correct: false },

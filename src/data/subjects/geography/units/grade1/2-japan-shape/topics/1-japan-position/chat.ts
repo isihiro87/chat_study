@@ -291,7 +291,7 @@ export const japanPositionChat: HistoryChat = {
       options: [
         { letter: 'A', text: 'キリマンジャロ山', correct: false },
         { letter: 'B', text: 'サハラ砂漠の中央部', correct: true },
-        { letter: 'C', text: 'ナイル川', correct: false },
+        { letter: 'C', text: 'コンゴ盆地', correct: false },
         { letter: 'D', text: '地中海沿岸', correct: false },
       ],
       explanation:

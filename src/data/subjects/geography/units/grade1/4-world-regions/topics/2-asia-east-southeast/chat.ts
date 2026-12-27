@@ -230,7 +230,8 @@ export const asiaEastSoutheastChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '東南アジアの10か国が加盟する経済協力組織は？',
+      question:
+        '東南アジアの国々が地域の平和や経済協力のためにつくった組織は？',
       options: [
         { letter: 'A', text: 'EU', correct: false },
         { letter: 'B', text: 'APEC', correct: false },
@@ -238,7 +239,7 @@ export const asiaEastSoutheastChat: HistoryChat = {
         { letter: 'D', text: 'OPEC', correct: false },
       ],
       explanation:
-        '<strong>正解はC</strong>です。ASEAN（<ruby>東南<rp>(</rp><rt>とうなん</rt><rp>)</rp></ruby>アジア<ruby>諸国連合<rp>(</rp><rt>しょこくれんごう</rt><rp>)</rp></ruby>）は東南アジアの10か国が加盟する組織です。',
+        'ASEANは東南アジア諸国連合の略称です。加盟国が協力して、地域の平和や経済の発展をめざしています。',
     },
     {
       type: 'date',

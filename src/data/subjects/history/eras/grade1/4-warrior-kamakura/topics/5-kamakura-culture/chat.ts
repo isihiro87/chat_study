@@ -89,14 +89,15 @@ export const kamakuraCultureChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '東大寺南大門の金剛力士像を作った仏師は？',
+      question: '快慶らとともに東大寺南大門の金剛力士像を制作した仏師は？',
       options: [
         { letter: 'A', text: '運慶', correct: true },
-        { letter: 'B', text: '快慶', correct: false },
+        { letter: 'B', text: '鞍作鳥', correct: false },
         { letter: 'C', text: '定朝', correct: false },
         { letter: 'D', text: '行基', correct: false },
       ],
-      explanation: '<strong>正解はA「<ruby>運慶<rp>(</rp><rt>うんけい</rt><rp>)</rp></ruby>」</strong>です。<strong>運慶</strong>は<ruby>快慶<rp>(</rp><rt>かいけい</rt><rp>)</rp></ruby>らとともに<ruby>東大寺<rp>(</rp><rt>とうだいじ</rt><rp>)</rp></ruby><ruby>南大門<rp>(</rp><rt>なんだいもん</rt><rp>)</rp></ruby>の<ruby>金剛力士像<rp>(</rp><rt>こんごうりきしぞう</rt><rp>)</rp></ruby>を<ruby>制作<rp>(</rp><rt>せいさく</rt><rp>)</rp></ruby>しました。力強く<ruby>写実的<rp>(</rp><rt>しゃじつてき</rt><rp>)</rp></ruby>な作風が特徴です。',
+      explanation:
+        '<strong>正解はA「<ruby>運慶<rp>(</rp><rt>うんけい</rt><rp>)</rp></ruby>」</strong>です。<strong>運慶</strong>は<ruby>快慶<rp>(</rp><rt>かいけい</rt><rp>)</rp></ruby>らとともに<ruby>東大寺<rp>(</rp><rt>とうだいじ</rt><rp>)</rp></ruby><ruby>南大門<rp>(</rp><rt>なんだいもん</rt><rp>)</rp></ruby>の<ruby>金剛力士像<rp>(</rp><rt>こんごうりきしぞう</rt><rp>)</rp></ruby>を<ruby>制作<rp>(</rp><rt>せいさく</rt><rp>)</rp></ruby>しました。力強く<ruby>写実的<rp>(</rp><rt>しゃじつてき</rt><rp>)</rp></ruby>な作風が特徴です。',
     },
     {
       type: 'narrator',
@@ -170,14 +171,16 @@ export const kamakuraCultureChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '「南無阿弥陀仏」と念仏を唱えて救われると説き、浄土宗を開いたのは？',
+      question:
+        '「南無阿弥陀仏」と念仏を唱えて救われると説き、浄土宗を開いたのは？',
       options: [
         { letter: 'A', text: '親鸞', correct: false },
         { letter: 'B', text: '一遍', correct: false },
         { letter: 'C', text: '日蓮', correct: false },
         { letter: 'D', text: '法然', correct: true },
       ],
-      explanation: '<strong>正解はD「<ruby>法然<rp>(</rp><rt>ほうねん</rt><rp>)</rp></ruby>」</strong>です。<strong>法然</strong>は<ruby>念仏<rp>(</rp><rt>ねんぶつ</rt><rp>)</rp></ruby>を唱えれば<ruby>誰<rp>(</rp><rt>だれ</rt><rp>)</rp></ruby>でも<ruby>極楽浄土<rp>(</rp><rt>ごくらくじょうど</rt><rp>)</rp></ruby>に行けると説き、<ruby>浄土宗<rp>(</rp><rt>じょうどしゅう</rt><rp>)</rp></ruby>を開きました。弟子の<ruby>親鸞<rp>(</rp><rt>しんらん</rt><rp>)</rp></ruby>は<ruby>浄土真宗<rp>(</rp><rt>じょうどしんしゅう</rt><rp>)</rp></ruby>を広めました。',
+      explanation:
+        '<strong>正解はD「<ruby>法然<rp>(</rp><rt>ほうねん</rt><rp>)</rp></ruby>」</strong>です。<strong>法然</strong>は<ruby>念仏<rp>(</rp><rt>ねんぶつ</rt><rp>)</rp></ruby>を唱えれば<ruby>誰<rp>(</rp><rt>だれ</rt><rp>)</rp></ruby>でも<ruby>極楽浄土<rp>(</rp><rt>ごくらくじょうど</rt><rp>)</rp></ruby>に行けると説き、<ruby>浄土宗<rp>(</rp><rt>じょうどしゅう</rt><rp>)</rp></ruby>を開きました。弟子の<ruby>親鸞<rp>(</rp><rt>しんらん</rt><rp>)</rp></ruby>は<ruby>浄土真宗<rp>(</rp><rt>じょうどしんしゅう</rt><rp>)</rp></ruby>を広めました。',
     },
     {
       type: 'end',

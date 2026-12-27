@@ -1,2 +1,5 @@
 国旗の画像は svg-country-flags ( https://github.com/hjnilsson/country-flags ) を使っています。
 元は Wikipedia (Wikimedia Commons) の国旗の画像で、パブリックドメインです。縦横比は各国の国旗のとおりです。
+
+シリア（sy.svg）は Wikimedia Commons の Flag of Syria (2025-).svg（AnonMoos ほか、パブリックドメイン）を使用。
+https://commons.wikimedia.org/wiki/File:Flag_of_Syria_(2025-).svg

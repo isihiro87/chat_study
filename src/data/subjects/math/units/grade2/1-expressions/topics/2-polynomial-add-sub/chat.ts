@@ -3,8 +3,10 @@ import type { HistoryChat } from '../../../../../../../../data/history-chat/type
 export const polynomialAddSubChat: HistoryChat = {
   id: 'math-g2-poly-add-sub',
   icon: '➕',
-  title: '<ruby>多項式<rt>たこうしき</rt></ruby>の<ruby>加法<rt>かほう</rt></ruby>・<ruby>減法<rt>げんぽう</rt></ruby>',
-  subtitle: '〜<ruby>中<rt>ちゅう</rt></ruby>2<ruby>数学<rt>すうがく</rt></ruby>〜 <ruby>同類項<rt>どうるいこう</rt></ruby>をまとめよう',
+  title:
+    '<ruby>多項式<rt>たこうしき</rt></ruby>の<ruby>加法<rt>かほう</rt></ruby>・<ruby>減法<rt>げんぽう</rt></ruby>',
+  subtitle:
+    '〜<ruby>中<rt>ちゅう</rt></ruby>2<ruby>数学<rt>すうがく</rt></ruby>〜 <ruby>同類項<rt>どうるいこう</rt></ruby>をまとめよう',
   characters: [
     {
       id: 'teacher',
@@ -57,7 +59,8 @@ export const polynomialAddSubChat: HistoryChat = {
       steps: [
         {
           formula: '$(3x + 2y) + (5x - 3y)$',
-          annotation: 'かっこの<ruby>前<rt>まえ</rt></ruby>が「+」→ そのまま<ruby>外<rt>はず</rt></ruby>す',
+          annotation:
+            'かっこの<ruby>前<rt>まえ</rt></ruby>が「+」→ そのまま<ruby>外<rt>はず</rt></ruby>す',
         },
         {
           formula: '$= 3x + 2y + 5x - 3y$',
@@ -66,7 +69,8 @@ export const polynomialAddSubChat: HistoryChat = {
         {
           formula: '$= (3+5)x + (2-3)y = 8x - y$',
           animateInsert: true,
-          annotation: '$x$ の<ruby>仲間<rt>なかま</rt></ruby>と $y$ の<ruby>仲間<rt>なかま</rt></ruby>をグループ<ruby>分<rt>わ</rt></ruby>け',
+          annotation:
+            '$x$ の<ruby>仲間<rt>なかま</rt></ruby>と $y$ の<ruby>仲間<rt>なかま</rt></ruby>をグループ<ruby>分<rt>わ</rt></ruby>け',
         },
       ],
     },
@@ -115,16 +119,19 @@ export const polynomialAddSubChat: HistoryChat = {
       steps: [
         {
           formula: '$(5a - 2b) - (3a - 7b)$',
-          annotation: '「−」のかっこ → <ruby>符号<rt>ふごう</rt></ruby><ruby>反転<rt>はんてん</rt></ruby>！',
+          annotation:
+            '「−」のかっこ → <ruby>符号<rt>ふごう</rt></ruby><ruby>反転<rt>はんてん</rt></ruby>！',
         },
         {
           formula: '$= 5a - 2b \\textcolor{#D97706}{- 3a + 7b}$',
           animateInsert: true,
-          annotation: '$3a → -3a$、$-7b → \\textcolor{#D97706}{+7b}$ に<ruby>変<rt>か</rt></ruby>わる！',
+          annotation:
+            '$3a → -3a$、$-7b → \\textcolor{#D97706}{+7b}$ に<ruby>変<rt>か</rt></ruby>わる！',
         },
         {
           formula: '$= (5-3)a + (-2+7)b = 2a + 5b$',
-          annotation: '<ruby>同類項<rt>どうるいこう</rt></ruby>をまとめて<ruby>完成<rt>かんせい</rt></ruby>！',
+          annotation:
+            '<ruby>同類項<rt>どうるいこう</rt></ruby>をまとめて<ruby>完成<rt>かんせい</rt></ruby>！',
         },
       ],
     },
@@ -165,15 +172,18 @@ export const polynomialAddSubChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '<ruby>分配<rt>ぶんぱい</rt></ruby><ruby>法則<rt>ほうそく</rt></ruby>の<ruby>例<rt>れい</rt></ruby>',
+      title:
+        '<ruby>分配<rt>ぶんぱい</rt></ruby><ruby>法則<rt>ほうそく</rt></ruby>の<ruby>例<rt>れい</rt></ruby>',
       steps: [
         {
           formula: '$-3(2x - 4y)$',
-          annotation: '$-3$ を<ruby>中<rt>なか</rt></ruby>の<ruby>各項<rt>かくこう</rt></ruby>にかける',
+          annotation:
+            '$-3$ を<ruby>中<rt>なか</rt></ruby>の<ruby>各項<rt>かくこう</rt></ruby>にかける',
         },
         {
           formula: '$= (-3) \\times 2x + (-3) \\times (-4y)$',
-          annotation: '<ruby>符号<rt>ふごう</rt></ruby>に<ruby>注意<rt>ちゅうい</rt></ruby>して1つずつかける',
+          annotation:
+            '<ruby>符号<rt>ふごう</rt></ruby>に<ruby>注意<rt>ちゅうい</rt></ruby>して1つずつかける',
         },
         {
           formula: '$= -6x + 12y$',
@@ -219,16 +229,19 @@ export const polynomialAddSubChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '<ruby>多項式<rt>たこうしき</rt></ruby>÷<ruby>数<rt>すう</rt></ruby>の<ruby>例<rt>れい</rt></ruby>',
+      title:
+        '<ruby>多項式<rt>たこうしき</rt></ruby>÷<ruby>数<rt>すう</rt></ruby>の<ruby>例<rt>れい</rt></ruby>',
       steps: [
         {
           formula: '$(9a - 15b) \\div 3$',
-          annotation: '<ruby>各項<rt>かくこう</rt></ruby>を $3$ で<ruby>割<rt>わ</rt></ruby>る',
+          annotation:
+            '<ruby>各項<rt>かくこう</rt></ruby>を $3$ で<ruby>割<rt>わ</rt></ruby>る',
         },
         {
           formula: '$= \\frac{9a}{3} - \\frac{15b}{3} = 3a - 5b$',
           animateInsert: true,
-          annotation: '1つずつ<ruby>割<rt>わ</rt></ruby>り<ruby>算<rt>ざん</rt></ruby>して<ruby>完成<rt>かんせい</rt></ruby>！',
+          annotation:
+            '1つずつ<ruby>割<rt>わ</rt></ruby>り<ruby>算<rt>ざん</rt></ruby>して<ruby>完成<rt>かんせい</rt></ruby>！',
         },
       ],
     },
@@ -250,7 +263,8 @@ export const polynomialAddSubChat: HistoryChat = {
       steps: [
         {
           formula: '$2(x + y) + 6(x - 2y)$',
-          annotation: 'それぞれの<ruby>数<rt>かず</rt></ruby>を<ruby>分配<rt>ぶんぱい</rt></ruby>する',
+          annotation:
+            'それぞれの<ruby>数<rt>かず</rt></ruby>を<ruby>分配<rt>ぶんぱい</rt></ruby>する',
         },
         {
           formula: '$= 2x + 2y + 6x - 12y$',
@@ -259,7 +273,8 @@ export const polynomialAddSubChat: HistoryChat = {
         },
         {
           formula: '$= (2+6)x + (2-12)y = 8x - 10y$',
-          annotation: '<ruby>同類項<rt>どうるいこう</rt></ruby>をまとめて<ruby>完成<rt>かんせい</rt></ruby>！',
+          annotation:
+            '<ruby>同類項<rt>どうるいこう</rt></ruby>をまとめて<ruby>完成<rt>かんせい</rt></ruby>！',
         },
       ],
     },
@@ -296,20 +311,24 @@ export const polynomialAddSubChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '<ruby>分数<rt>ぶんすう</rt></ruby>の<ruby>式<rt>しき</rt></ruby>の<ruby>計算<rt>けいさん</rt></ruby>',
+      title:
+        '<ruby>分数<rt>ぶんすう</rt></ruby>の<ruby>式<rt>しき</rt></ruby>の<ruby>計算<rt>けいさん</rt></ruby>',
       steps: [
         {
           formula: '$\\frac{3x - y}{2} - \\frac{3x - 2y}{3}$',
-          annotation: '<ruby>分母<rt>ぶんぼ</rt></ruby>の<ruby>最小公倍数<rt>さいしょうこうばいすう</rt></ruby>は $6$',
+          annotation:
+            '<ruby>分母<rt>ぶんぼ</rt></ruby>の<ruby>最小公倍数<rt>さいしょうこうばいすう</rt></ruby>は $6$',
         },
         {
           formula: '$= \\frac{3(3x - y)}{6} - \\frac{2(3x - 2y)}{6}$',
           animateInsert: true,
-          annotation: '<ruby>通分<rt>つうぶん</rt></ruby>して<ruby>分母<rt>ぶんぼ</rt></ruby>を $6$ にそろえる',
+          annotation:
+            '<ruby>通分<rt>つうぶん</rt></ruby>して<ruby>分母<rt>ぶんぼ</rt></ruby>を $6$ にそろえる',
         },
         {
           formula: '$= \\frac{9x - 3y - 6x + 4y}{6} = \\frac{3x + y}{6}$',
-          annotation: '<ruby>分子<rt>ぶんし</rt></ruby>を<ruby>展開<rt>てんかい</rt></ruby>し<ruby>同類項<rt>どうるいこう</rt></ruby>をまとめて<ruby>完成<rt>かんせい</rt></ruby>！',
+          annotation:
+            '<ruby>分子<rt>ぶんし</rt></ruby>を<ruby>展開<rt>てんかい</rt></ruby>し<ruby>同類項<rt>どうるいこう</rt></ruby>をまとめて<ruby>完成<rt>かんせい</rt></ruby>！',
         },
       ],
     },
@@ -319,9 +338,10 @@ export const polynomialAddSubChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '$\\frac{x + 2y}{3} + \\frac{x - y}{6}$ を<ruby>計算<rt>けいさん</rt></ruby>すると？',
+      question:
+        '$\\frac{x + 2y}{3} + \\frac{x - y}{6}$ を<ruby>計算<rt>けいさん</rt></ruby>すると？',
       options: [
-        { letter: 'A', text: '$\\frac{3x + 3y}{6}$', correct: false },
+        { letter: 'A', text: '$\\frac{3x+5y}{6}$', correct: false },
         { letter: 'B', text: '$\\frac{3x + y}{6}$', correct: false },
         { letter: 'C', text: '$\\frac{2x + 3y}{6}$', correct: false },
         { letter: 'D', text: '$\\frac{x + y}{2}$', correct: true },
@@ -343,20 +363,25 @@ export const polynomialAddSubChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '<ruby>式<rt>しき</rt></ruby>の<ruby>値<rt>あたい</rt></ruby>の<ruby>求<rt>もと</rt></ruby>め<ruby>方<rt>かた</rt></ruby>',
+      title:
+        '<ruby>式<rt>しき</rt></ruby>の<ruby>値<rt>あたい</rt></ruby>の<ruby>求<rt>もと</rt></ruby>め<ruby>方<rt>かた</rt></ruby>',
       steps: [
         {
-          formula: '$3(2x + y) - 2(x - 3y)$ に $x = -2, y = 3$ を<ruby>代入<rt>だいにゅう</rt></ruby>',
-          annotation: 'いきなり<ruby>代入<rt>だいにゅう</rt></ruby>しない！まず<ruby>整理<rt>せいり</rt></ruby>する',
+          formula:
+            '$3(2x + y) - 2(x - 3y)$ に $x = -2, y = 3$ を<ruby>代入<rt>だいにゅう</rt></ruby>',
+          annotation:
+            'いきなり<ruby>代入<rt>だいにゅう</rt></ruby>しない！まず<ruby>整理<rt>せいり</rt></ruby>する',
         },
         {
           formula: '$= 6x + 3y - 2x + 6y = 4x + 9y$',
           animateInsert: true,
-          annotation: '<ruby>同類項<rt>どうるいこう</rt></ruby>をまとめてから<ruby>代入<rt>だいにゅう</rt></ruby>！',
+          annotation:
+            '<ruby>同類項<rt>どうるいこう</rt></ruby>をまとめてから<ruby>代入<rt>だいにゅう</rt></ruby>！',
         },
         {
           formula: '$= 4 \\times (-2) + 9 \\times 3 = -8 + 27 = 19$',
-          annotation: '<ruby>簡単<rt>かんたん</rt></ruby>になった<ruby>式<rt>しき</rt></ruby>に<ruby>代入<rt>だいにゅう</rt></ruby>して<ruby>完成<rt>かんせい</rt></ruby>！',
+          annotation:
+            '<ruby>簡単<rt>かんたん</rt></ruby>になった<ruby>式<rt>しき</rt></ruby>に<ruby>代入<rt>だいにゅう</rt></ruby>して<ruby>完成<rt>かんせい</rt></ruby>！',
         },
       ],
     },
@@ -369,7 +394,8 @@ export const polynomialAddSubChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '$2(3a - b) + (a + 5b)$ を<ruby>整理<rt>せいり</rt></ruby>してから $a = \\frac{1}{2}, b = -1$ を<ruby>代入<rt>だいにゅう</rt></ruby>した<ruby>値<rt>あたい</rt></ruby>は？',
+      question:
+        '$2(3a - b) + (a + 5b)$ を<ruby>整理<rt>せいり</rt></ruby>してから $a = \\frac{1}{2}, b = -1$ を<ruby>代入<rt>だいにゅう</rt></ruby>した<ruby>値<rt>あたい</rt></ruby>は？',
       options: [
         { letter: 'A', text: '$\\frac{1}{2}$', correct: true },
         { letter: 'B', text: '$-\\frac{1}{2}$', correct: false },

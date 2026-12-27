@@ -95,11 +95,16 @@ export const staticElectricityChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: 'ストローを布でこすったとき、ストローが−に帯電した。このとき起きたことは？',
+      question:
+        'ストローを布でこすったとき、ストローが−に帯電した。このとき起きたことは？',
       options: [
         { letter: 'A', text: '布からストローへ電子が移動した', correct: true },
         { letter: 'B', text: 'ストローから布へ電子が移動した', correct: false },
-        { letter: 'C', text: 'ストローの中で＋の電気が発生した', correct: false },
+        {
+          letter: 'C',
+          text: 'ストローの中で＋の電気が発生した',
+          correct: false,
+        },
         { letter: 'D', text: '布の中で−の電気が消滅した', correct: false },
       ],
       explanation:
@@ -157,9 +162,17 @@ export const staticElectricityChat: HistoryChat = {
       question: '雷はどのような現象か、正しいものを選べ。',
       options: [
         { letter: 'A', text: '雲の中で電子が消滅する現象', correct: false },
-        { letter: 'B', text: '地面から雲へ電流が流れる現象', correct: false },
+        {
+          letter: 'B',
+          text: '雨粒が電気を帯びずに発光する現象',
+          correct: false,
+        },
         { letter: 'C', text: '真空放電の一種', correct: false },
-        { letter: 'D', text: '雲にたまった静電気が空気中を放電する現象', correct: true },
+        {
+          letter: 'D',
+          text: '雲にたまった静電気が空気中を放電する現象',
+          correct: true,
+        },
       ],
       explanation:
         '<strong>正解はD「<ruby>雲<rp>(</rp><rt>くも</rt><rp>)</rp></ruby>にたまった<ruby>静電気<rp>(</rp><rt>せいでんき</rt><rp>)</rp></ruby>が空気中を<ruby>放電<rp>(</rp><rt>ほうでん</rt><rp>)</rp></ruby>する<ruby>現象<rp>(</rp><rt>げんしょう</rt><rp>)</rp></ruby>」</strong>です。空気はふつう電気を通しませんが、大量の電気がたまると<ruby>放電<rp>(</rp><rt>ほうでん</rt><rp>)</rp></ruby>が起こります。',

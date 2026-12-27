@@ -160,7 +160,8 @@ export const socialClassesChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '江戸時代、自分の田畑を持つ百姓を何という？',
+      question:
+        '江戸時代、水のみ百姓に対して、自分の田畑を持ち年貢を納める百姓を何という？',
       options: [
         { letter: 'A', text: '水のみ百姓', correct: false },
         { letter: 'B', text: '小作人', correct: false },

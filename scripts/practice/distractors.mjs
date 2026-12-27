@@ -13,6 +13,72 @@ const vocab = options('vocabulary'),
 
 // The typing prompts sometimes give away two alternatives. Ask for one precise property here.
 const prompts = {
+  'マツとアブラナで裸子植物は？': [
+    '胚珠がむき出しの裸子植物は？',
+    'アブラナ',
+    'サクラ',
+    'イネ',
+  ],
+  'スギとアブラナで被子植物は？': [
+    '胚珠が子房の中にある被子植物は？',
+    'スギ',
+    'マツ',
+    'イチョウ',
+  ],
+  'アサガオとトウモロコシで単子葉類は？': [
+    '単子葉類に分類されるのは？',
+    'アサガオ',
+    'ヒマワリ',
+    'アブラナ',
+  ],
+  '砂糖・食塩・デンプンで水に入れるとにごるのは？': [
+    '少量を常温の水に混ぜると白くにごる粉は？',
+    '砂糖',
+    '食塩',
+    'ミョウバン',
+  ],
+  '砂糖と食塩で加熱しても焦げないのは？': [
+    '加熱しても黒く焦げない白い粉は？',
+    '砂糖',
+    'デンプン',
+    '小麦粉',
+  ],
+  '食塩とミョウバンで溶解度の温度変化が小さいのは？': [
+    '水温を20℃から60℃に上げても溶解度がほとんど変わらないのは？',
+    'ミョウバン',
+    '硝酸カリウム',
+    '砂糖',
+  ],
+  '乾電池とコンセントで直流を供給するのは？': [
+    '乾電池と家庭用コンセントの電流は、それぞれどの種類？',
+    '乾電池は交流・コンセントは直流',
+    'どちらも直流',
+    'どちらも交流',
+  ],
+  '塩酸と食塩水でBTB溶液を黄色にするのは？': [
+    '緑色のBTB溶液を黄色に変える水溶液は？',
+    '食塩水',
+    '石灰水',
+    '水酸化ナトリウム水溶液',
+  ],
+  '硫酸銅水溶液に亜鉛板を入れると付着する金属は？': [
+    '硫酸銅水溶液に入れた亜鉛板の表面に付く金属は？',
+    '亜鉛',
+    '鉄',
+    '銀',
+  ],
+  '銅と炭素で酸素と結びつきやすいのは？': [
+    '酸化銅と炭素の混合物を加熱すると、酸化銅から酸素を奪うのは？',
+    '銅',
+    '二酸化炭素',
+    '酸化銅',
+  ],
+  '水とエタノールの蒸留で最初に割合が増すのは？': [
+    '水とエタノールを蒸留すると、最初に集めた液体で元の液体より割合が高くなるのは？',
+    '水',
+    '両方とも高くなる',
+    'どちらも変わらない',
+  ],
   '砂糖とデンプンで水に溶けるのは？': [
     '常温の水に溶けて透明な水溶液をつくるのは？',
     'デンプン',
@@ -211,6 +277,26 @@ const prompts = {
   ],
 };
 // An answer can be correct for the original wording even if it differs from the key.
+const historyComparisons = {
+  '冷戦で対立した西側と東側の二つの陣営をまとめて何という？': [
+    '冷戦でアメリカとソ連がそれぞれ中心となった陣営は？（アメリカ・ソ連の順）',
+    '東側陣営・西側陣営',
+    '連合国・枢軸国',
+    '協商国・同盟国',
+  ],
+  '1879年、琉球を沖縄県とした一連の動きは？': [
+    '琉球藩の設置から沖縄県の設置までの一連の動きは？',
+    '廃藩置県',
+    '版籍奉還',
+    '台湾出兵',
+  ],
+  '古墳時代に鏡・玉・剣の3つを合わせて何と呼ぶ？': [
+    '皇位のしるしとして受け継がれる鏡・玉・剣の総称は？',
+    '三角縁神獣鏡',
+    '正倉院宝物',
+    '副葬品',
+  ],
+};
 const historyQuestions = new Map([
   [
     '中国文明が発生した代表的な川は？',
@@ -237,8 +323,26 @@ const historyQuestions = new Map([
     '古代メソポタミアで月の満ち欠けをもとにした暦は？',
   ],
 ]);
+// Two-source comparisons require both answers, unlike a typing prompt.
+export function pairedAnswer(item, slug) {
+  if (
+    slug === 'history' &&
+    item.ask === '冷戦で対立した西側と東側の二つの陣営をまとめて何という？'
+  )
+    return '西側陣営・東側陣営';
+  if (
+    slug === 'rika' &&
+    item.ask === '乾電池とコンセントで直流を供給するのは？'
+  )
+    return '乾電池は直流・コンセントは交流';
+}
 export function questionFor(item, slug) {
-  if (slug === 'history') return historyQuestions.get(item.ask) || item.ask;
+  if (slug === 'history')
+    return (
+      historyComparisons[item.ask]?.[0] ||
+      historyQuestions.get(item.ask) ||
+      item.ask
+    );
   if (slug === 'eitango')
     return (
       {
@@ -263,6 +367,8 @@ export function questionFor(item, slug) {
   );
 }
 export function distractors(it, slug, pool) {
+  if (slug === 'history' && historyComparisons[it.ask])
+    return historyComparisons[it.ask].slice(1);
   const a = it.term;
   if (slug === 'rika' && !prompts[it.ask]) {
     const precise = {

@@ -196,7 +196,7 @@ export const europeNatureChat: HistoryChat = {
       side: 'left',
       characterId: 'teacher',
       expression: 'happy',
-      text: '乾燥に強い<strong><span class="keyword">オリーブ</span></strong>や<strong>ぶどう</strong>、<strong>小麦</strong>などが<ruby>栽培<rp>(</rp><rt>さいばい</rt><rp>)</rp></ruby>されているよ。イタリア料理にオリーブオイルが多いのも、この気候と関係しているんだ',
+      text: '夏の<ruby>乾燥<rt>かんそう</rt></ruby>に強い<strong>オリーブ</strong>や<strong>ぶどう</strong>が育つよ。雨が多い冬には<strong>小麦</strong>を育てるんだ。季節によって作物をうまく選んでいるね。',
     },
     {
       type: 'message',

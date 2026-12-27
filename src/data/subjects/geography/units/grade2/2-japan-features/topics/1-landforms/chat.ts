@@ -109,7 +109,8 @@ export const landformsChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '本州中央部にある、東日本と西日本の地質の境目を何というか？',
+      question:
+        '本州中央部に広がり、糸魚川静岡構造線を西の縁とする大きな溝状の地帯は？',
       options: [
         { letter: 'A', text: 'フォッサマグナ', correct: true },
         { letter: 'B', text: '中央構造線', correct: false },

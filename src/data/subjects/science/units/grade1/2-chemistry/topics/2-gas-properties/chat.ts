@@ -109,7 +109,7 @@ export const gasPropertiesChat: HistoryChat = {
         { letter: 'D', text: '石灰水＋塩酸', correct: false },
       ],
       explanation:
-        '<strong>正解はB「<ruby>石灰石<rp>(</rp><rt>せっかいせき</rt><rp>)</rp></ruby>＋うすい<ruby>塩酸<rp>(</rp><rt>えんさん</rt><rp>)</rp></ruby>」</strong>です。Bは<ruby>酸素<rp>(</rp><rt>さんそ</rt><rp>)</rp></ruby>、Cは<ruby>水素<rp>(</rp><rt>すいそ</rt><rp>)</rp></ruby>の<ruby>発生方法<rp>(</rp><rt>はっせいほうほう</rt><rp>)</rp></ruby>です。',
+        '<strong>正解はB「石灰石＋うすい塩酸」</strong>です。二酸化マンガンと過酸化水素水では酸素、亜鉛とうすい塩酸では水素が発生します。',
     },
     {
       type: 'date',
@@ -325,7 +325,7 @@ export const gasPropertiesChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '次の気体のうち、空気より軽いのはどれ？',
+      question: '同じ温度・圧力で、次のうち最も密度が小さい気体は？',
       options: [
         { letter: 'A', text: '酸素', correct: false },
         { letter: 'B', text: '水素', correct: true },
@@ -333,7 +333,7 @@ export const gasPropertiesChat: HistoryChat = {
         { letter: 'D', text: '二酸化炭素', correct: false },
       ],
       explanation:
-        '<strong>正解はB「<ruby>水素<rp>(</rp><rt>すいそ</rt><rp>)</rp></ruby>」</strong>です。<ruby>密度<rp>(</rp><rt>みつど</rt><rp>)</rp></ruby>の<ruby>順<rp>(</rp><rt>じゅん</rt><rp>)</rp></ruby>はCO₂＞O₂＞<ruby>空気<rp>(</rp><rt>くうき</rt><rp>)</rp></ruby>＞N₂＞NH₃＞H₂で、<ruby>水素<rp>(</rp><rt>すいそ</rt><rp>)</rp></ruby>は最も<ruby>軽<rp>(</rp><rt>かる</rt><rp>)</rp></ruby>い<ruby>気体<rp>(</rp><rt>きたい</rt><rp>)</rp></ruby>です。',
+        '<strong>正解はB「水素」</strong>。窒素も空気より少し軽いですが、4つの中では水素の密度が最も小さくなります。',
     },
     {
       type: 'end',

@@ -113,7 +113,7 @@ export const americanIndependenceChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '「すべての人間は平等」という理念を掲げた文書は？',
+      question: '1776年にアメリカで発表され、人間の平等を掲げた文書は？',
       options: [
         { letter: 'A', text: '権利章典', correct: false },
         { letter: 'B', text: '人権宣言', correct: false },

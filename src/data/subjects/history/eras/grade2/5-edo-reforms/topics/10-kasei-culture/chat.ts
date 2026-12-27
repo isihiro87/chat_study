@@ -116,7 +116,7 @@ export const kaseiCultureChat: HistoryChat = {
       question: '「南総里見八犬伝」を書いた作者は？',
       options: [
         { letter: 'A', text: '式亭三馬', correct: false },
-        { letter: 'B', text: '滝沢馬琴', correct: false },
+        { letter: 'B', text: '井原西鶴', correct: false },
         { letter: 'C', text: '曲亭馬琴', correct: true },
         { letter: 'D', text: '十返舎一九', correct: false },
       ],

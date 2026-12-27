@@ -96,14 +96,15 @@ export const fieldworkChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '野外調査の事前準備で最も重要なものはどれ？',
+      question: '野外調査で歩く道順や観察地点を書き込んだ地図は？',
       options: [
-        { letter: 'A', text: '報告書のテンプレート作成', correct: false },
-        { letter: 'B', text: 'お弁当の準備', correct: false },
-        { letter: 'C', text: 'ルートマップの作成', correct: true },
-        { letter: 'D', text: '調査結果の予想', correct: false },
+        { letter: 'A', text: '土地利用図', correct: false },
+        { letter: 'B', text: '地形図', correct: false },
+        { letter: 'C', text: 'ルートマップ', correct: true },
+        { letter: 'D', text: 'ハザードマップ', correct: false },
       ],
-      explanation: '<strong>正解はC</strong>です。調査経路や<ruby>観察<rp>(</rp><rt>かんさつ</rt><rp>)</rp></ruby>ポイントを記入したルートマップを作ることで、<ruby>効率的<rp>(</rp><rt>こうりつてき</rt><rp>)</rp></ruby>に調査できます。',
+      explanation:
+        '<strong>正解はC</strong>です。調査経路や<ruby>観察<rp>(</rp><rt>かんさつ</rt><rp>)</rp></ruby>ポイントを記入したルートマップを作ることで、<ruby>効率的<rp>(</rp><rt>こうりつてき</rt><rp>)</rp></ruby>に調査できます。',
     },
     {
       type: 'date',
@@ -139,7 +140,7 @@ export const fieldworkChat: HistoryChat = {
       side: 'left',
       characterId: 'teacher',
       expression: 'excited',
-      text: '<strong><span class="keyword">スケッチ</span></strong>には写真にない良さがあるんだ。自分が<strong>注目した点を<ruby>強調<rp>(</rp><rt>きょうちょう</rt><rp>)</rp></ruby></strong>して記録できるんだよ。たとえば、土地の使われ方を<ruby>簡略化<rp>(</rp><rt>かんりゃくか</rt><rp>)</rp></ruby>して図にするような場面で役立つね',
+      text: '写真も役立つよ。でも、畑と住宅の<ruby>境目<rt>さかいめ</rt></ruby>を調べるならどうかな？<br/>スケッチなら、電柱や車は省いて、畑と住宅の境目だけを太い線で目立たせられるよ。',
     },
     {
       type: 'message',
@@ -168,7 +169,8 @@ export const fieldworkChat: HistoryChat = {
         { letter: 'C', text: '短時間で記録できる', correct: false },
         { letter: 'D', text: '色を正確に残せる', correct: false },
       ],
-      explanation: '<strong>正解はB</strong>です。スケッチは自分が<ruby>注目<rp>(</rp><rt>ちゅうもく</rt><rp>)</rp></ruby>した点を<ruby>強調<rp>(</rp><rt>きょうちょう</rt><rp>)</rp></ruby>して記録できるのが特長です。',
+      explanation:
+        '<strong>正解はB</strong>です。スケッチは自分が<ruby>注目<rp>(</rp><rt>ちゅうもく</rt><rp>)</rp></ruby>した点を<ruby>強調<rp>(</rp><rt>きょうちょう</rt><rp>)</rp></ruby>して記録できるのが特長です。',
     },
     {
       type: 'date',
@@ -222,14 +224,16 @@ export const fieldworkChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '野外調査の前に作成する、調査経路や観察ポイントを書き込んだ地図を何というか？',
+      question:
+        '野外調査の前に作成する、調査経路や観察ポイントを書き込んだ地図を何というか？',
       options: [
         { letter: 'A', text: 'ルートマップ', correct: true },
         { letter: 'B', text: '地形図', correct: false },
         { letter: 'C', text: '主題図', correct: false },
         { letter: 'D', text: '白地図', correct: false },
       ],
-      explanation: '<strong>正解はA「ルートマップ」</strong>です。調査経路や<ruby>観察<rp>(</rp><rt>かんさつ</rt><rp>)</rp></ruby>ポイントを書き込んで、効率的に調査を進めるための地図です。',
+      explanation:
+        '<strong>正解はA「ルートマップ」</strong>です。調査経路や<ruby>観察<rp>(</rp><rt>かんさつ</rt><rp>)</rp></ruby>ポイントを書き込んで、効率的に調査を進めるための地図です。',
     },
     {
       type: 'summary-point',
@@ -244,7 +248,8 @@ export const fieldworkChat: HistoryChat = {
         { letter: 'C', text: '調査目的を伝えず質問してよい', correct: false },
         { letter: 'D', text: '個人情報の取り扱いに注意する', correct: true },
       ],
-      explanation: '<strong>正解はD</strong>です。<ruby>個人<rp>(</rp><rt>こじん</rt><rp>)</rp></ruby>情報の取り<ruby>扱<rp>(</rp><rt>あつか</rt><rp>)</rp></ruby>いに注意し、相手の<ruby>許可<rp>(</rp><rt>きょか</rt><rp>)</rp></ruby>なく録音しないことが大切です。',
+      explanation:
+        '<strong>正解はD</strong>です。<ruby>個人<rp>(</rp><rt>こじん</rt><rp>)</rp></ruby>情報の取り<ruby>扱<rp>(</rp><rt>あつか</rt><rp>)</rp></ruby>いに注意し、相手の<ruby>許可<rp>(</rp><rt>きょか</rt><rp>)</rp></ruby>なく録音しないことが大切です。',
     },
     {
       type: 'end',

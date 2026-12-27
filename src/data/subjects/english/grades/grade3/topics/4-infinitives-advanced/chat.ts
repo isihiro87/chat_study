@@ -63,7 +63,7 @@ export const infinitivesAdvancedChat: HistoryChat = {
       side: 'left',
       characterId: 'teacher',
       expression: 'happy',
-      text: 'この文のしくみを<ruby>分解<rt>ぶんかい</rt></ruby>してみよう！<br/><br/><strong>It is</strong> + important + <strong>for us</strong> + <strong>to study</strong> English.<br/><br/>・<strong>It is important</strong> =「<ruby>大切<rt>たいせつ</rt></ruby>です」<br/>・<strong>for us</strong> =「<ruby>私<rt>わたし</rt></ruby>たちにとって」<br/>・<strong>to study English</strong> =「<ruby>英語<rt>えいご</rt></ruby>を<ruby>勉強<rt>べんきょう</rt></ruby>すること」<br/><br/>つまり「〜にとって…することは <ruby>大切<rt>たいせつ</rt></ruby>だ」という<ruby>意味<rt>いみ</rt></ruby>になるんだ。',
+      text: 'この It は「それ」と訳さず、後ろの <strong>to study English</strong>（英語を勉強すること）を指しているよ。<br/><strong>for us</strong> は「私たちにとって」。<br/>It is important for us to study English.<br/>「私たちにとって、英語を勉強することは大切です。」',
     },
     {
       type: 'message',
@@ -94,7 +94,7 @@ export const infinitivesAdvancedChat: HistoryChat = {
       options: [
         {
           letter: 'A',
-          text: 'For us it is fun to speak English.',
+          text: 'It is fun for we to speak English.',
           correct: false,
         },
         {
@@ -104,12 +104,12 @@ export const infinitivesAdvancedChat: HistoryChat = {
         },
         {
           letter: 'C',
-          text: 'It is fun to speak English for us.',
+          text: 'It is fun for us speak English.',
           correct: false,
         },
         {
           letter: 'D',
-          text: 'To speak English is fun for us it.',
+          text: 'It is fun for us to speaking English.',
           correct: false,
         },
       ],

@@ -98,7 +98,8 @@ export const kyohoReformChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '大名に米を献上させる代わりに参勤交代の江戸滞在を短くした制度は？',
+      question:
+        '大名に米を献上させる代わりに参勤交代の江戸滞在を短くした制度は？',
       options: [
         { letter: 'A', text: '目安箱', correct: false },
         { letter: 'B', text: '倹約令', correct: false },
@@ -172,7 +173,8 @@ export const kyohoReformChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '裁判の基準となる法律を定めたものは？',
+      question:
+        '徳川吉宗のもとで、幕府の裁判の基準としてまとめられた法令集は？',
       options: [
         { letter: 'A', text: '武家諸法度', correct: false },
         { letter: 'B', text: '公事方御定書', correct: true },
@@ -220,7 +222,8 @@ export const kyohoReformChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '問屋が農民に道具やお金を貸して家で製品を作らせる仕組みを何という？',
+      question:
+        '問屋が農民に道具やお金を貸して家で製品を作らせる仕組みを何という？',
       options: [
         { letter: 'A', text: '問屋制家内工業', correct: true },
         { letter: 'B', text: '株仲間', correct: false },
@@ -241,7 +244,11 @@ export const kyohoReformChat: HistoryChat = {
         { letter: 'A', text: '問屋制家内工業', correct: false },
         { letter: 'B', text: '座', correct: false },
         { letter: 'C', text: '株仲間', correct: false },
-        { letter: 'D', text: '工場制手工業（マニュファクチュア）', correct: true },
+        {
+          letter: 'D',
+          text: '工場制手工業（マニュファクチュア）',
+          correct: true,
+        },
       ],
       explanation:
         '<strong>正解はD「<ruby>工場制手工業<rp>(</rp><rt>こうじょうせいしゅこうぎょう</rt><rp>)</rp></ruby>（マニュファクチュア）」</strong>です。<ruby>分業<rp>(</rp><rt>ぶんぎょう</rt><rp>)</rp></ruby>により、より<ruby>効率的<rp>(</rp><rt>こうりつてき</rt><rp>)</rp></ruby>に生産できるようになりました。',

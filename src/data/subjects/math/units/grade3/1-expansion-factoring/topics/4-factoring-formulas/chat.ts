@@ -56,16 +56,19 @@ export const factoringFormulasChat: HistoryChat = {
       steps: [
         {
           formula: '$x^2 + 7x + 12$',
-          annotation: 'かけて <strong>12</strong>、<ruby>足<rt>た</rt></ruby>して <strong>7</strong> になる2つの<ruby>数<rt>かず</rt></ruby>は？',
+          annotation:
+            'かけて <strong>12</strong>、<ruby>足<rt>た</rt></ruby>して <strong>7</strong> になる2つの<ruby>数<rt>かず</rt></ruby>は？',
         },
         {
           formula: '$12 = 1 \\times 12, 2 \\times 6, 3 \\times 4$',
           animateInsert: true,
-          annotation: '12 になる<ruby>組<rt>く</rt></ruby>み<ruby>合<rt>あ</rt></ruby>わせを<ruby>書<rt>か</rt></ruby>き<ruby>出<rt>だ</rt></ruby>す！',
+          annotation:
+            '12 になる<ruby>組<rt>く</rt></ruby>み<ruby>合<rt>あ</rt></ruby>わせを<ruby>書<rt>か</rt></ruby>き<ruby>出<rt>だ</rt></ruby>す！',
         },
         {
           formula: '$3 + 4 = 7$ ✓',
-          annotation: '<ruby>足<rt>た</rt></ruby>して 7 になるのは <strong>3 と 4</strong>！',
+          annotation:
+            '<ruby>足<rt>た</rt></ruby>して 7 になるのは <strong>3 と 4</strong>！',
         },
         {
           formula: '$(x + 3)(x + 4)$',
@@ -95,7 +98,8 @@ export const factoringFormulasChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '$x^2 + 9x + 20$ を<ruby>因数分解<rt>いんすうぶんかい</rt></ruby>すると？',
+      question:
+        '$x^2 + 9x + 20$ を<ruby>因数分解<rt>いんすうぶんかい</rt></ruby>すると？',
       options: [
         { letter: 'A', text: '$(x+4)(x+5)$', correct: true },
         { letter: 'B', text: '$(x+2)(x+10)$', correct: false },
@@ -122,16 +126,20 @@ export const factoringFormulasChat: HistoryChat = {
       steps: [
         {
           formula: '$x^2 + 2x - 15$',
-          annotation: 'かけて <strong>−15</strong>、<ruby>足<rt>た</rt></ruby>して <strong>2</strong> になる2つの<ruby>数<rt>かず</rt></ruby>は？',
+          annotation:
+            'かけて <strong>−15</strong>、<ruby>足<rt>た</rt></ruby>して <strong>2</strong> になる2つの<ruby>数<rt>かず</rt></ruby>は？',
         },
         {
-          formula: '$-15 = (-3) \\times 5, 3 \\times (-5), (-1) \\times 15, 1 \\times (-15)$',
+          formula:
+            '$-15 = (-3) \\times 5, 3 \\times (-5), (-1) \\times 15, 1 \\times (-15)$',
           animateInsert: true,
-          annotation: 'かけてマイナスだから、<ruby>片方<rt>かたほう</rt></ruby>がマイナス！',
+          annotation:
+            'かけてマイナスだから、<ruby>片方<rt>かたほう</rt></ruby>がマイナス！',
         },
         {
           formula: '$(-3) + 5 = 2$ ✓',
-          annotation: '<ruby>足<rt>た</rt></ruby>して 2 になるのは <strong>−3 と 5</strong>！',
+          annotation:
+            '<ruby>足<rt>た</rt></ruby>して 2 になるのは <strong>−3 と 5</strong>！',
         },
         {
           formula: '$(x - 3)(x + 5)$',
@@ -161,7 +169,8 @@ export const factoringFormulasChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '$x^2 - x - 20$ を<ruby>因数分解<rt>いんすうぶんかい</rt></ruby>すると？',
+      question:
+        '$x^2 - x - 20$ を<ruby>因数分解<rt>いんすうぶんかい</rt></ruby>すると？',
       options: [
         { letter: 'A', text: '$(x-5)(x-4)$', correct: false },
         { letter: 'B', text: '$(x-5)(x+4)$', correct: true },
@@ -184,11 +193,13 @@ export const factoringFormulasChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '<ruby>公式<rt>こうしき</rt></ruby>を<ruby>使<rt>つか</rt></ruby>った<ruby>因数分解<rt>いんすうぶんかい</rt></ruby>',
+      title:
+        '<ruby>公式<rt>こうしき</rt></ruby>を<ruby>使<rt>つか</rt></ruby>った<ruby>因数分解<rt>いんすうぶんかい</rt></ruby>',
       steps: [
         {
           formula: '$a^2 + 2ab + b^2 = (a + b)^2$',
-          annotation: '2<ruby>乗<rt>じょう</rt></ruby>の<ruby>公式<rt>こうしき</rt></ruby>の<ruby>逆<rt>ぎゃく</rt></ruby>',
+          annotation:
+            '2<ruby>乗<rt>じょう</rt></ruby>の<ruby>公式<rt>こうしき</rt></ruby>の<ruby>逆<rt>ぎゃく</rt></ruby>',
         },
         {
           formula: '$a^2 - 2ab + b^2 = (a - b)^2$',
@@ -197,7 +208,8 @@ export const factoringFormulasChat: HistoryChat = {
         {
           formula: '$a^2 - b^2 = (a + b)(a - b)$',
           animateInsert: true,
-          annotation: '<ruby>和<rt>わ</rt></ruby>と<ruby>差<rt>さ</rt></ruby>の<ruby>積<rt>せき</rt></ruby>の<ruby>逆<rt>ぎゃく</rt></ruby>',
+          annotation:
+            '<ruby>和<rt>わ</rt></ruby>と<ruby>差<rt>さ</rt></ruby>の<ruby>積<rt>せき</rt></ruby>の<ruby>逆<rt>ぎゃく</rt></ruby>',
         },
       ],
     },
@@ -217,7 +229,8 @@ export const factoringFormulasChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '$x^2 - 8x + 16$ を<ruby>因数分解<rt>いんすうぶんかい</rt></ruby>すると？',
+      question:
+        '$x^2 - 8x + 16$ を<ruby>因数分解<rt>いんすうぶんかい</rt></ruby>すると？',
       options: [
         { letter: 'A', text: '$(x-4)(x+4)$', correct: false },
         { letter: 'B', text: '$(x-4)^2$', correct: true },
@@ -233,7 +246,8 @@ export const factoringFormulasChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '$x^2 - 64$ を<ruby>因数分解<rt>いんすうぶんかい</rt></ruby>すると？',
+      question:
+        '$x^2 - 64$ を<ruby>因数分解<rt>いんすうぶんかい</rt></ruby>すると？',
       options: [
         { letter: 'A', text: '$(x-8)^2$', correct: false },
         { letter: 'B', text: '$(x-32)(x+2)$', correct: false },
@@ -256,11 +270,13 @@ export const factoringFormulasChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '2<ruby>段階<rt>だんかい</rt></ruby><ruby>因数分解<rt>いんすうぶんかい</rt></ruby>: $3x^2 + 9x + 6$',
+      title:
+        '2<ruby>段階<rt>だんかい</rt></ruby><ruby>因数分解<rt>いんすうぶんかい</rt></ruby>: $3x^2 + 9x + 6$',
       steps: [
         {
           formula: '$3x^2 + 9x + 6$',
-          annotation: 'すべての<ruby>項<rt>こう</rt></ruby>に <strong>3</strong> が<ruby>共通<rt>きょうつう</rt></ruby>！',
+          annotation:
+            'すべての<ruby>項<rt>こう</rt></ruby>に <strong>3</strong> が<ruby>共通<rt>きょうつう</rt></ruby>！',
         },
         {
           formula: '$3(x^2 + 3x + 2)$',
@@ -291,7 +307,8 @@ export const factoringFormulasChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '$2x^2 + 6x - 8$ を<ruby>因数分解<rt>いんすうぶんかい</rt></ruby>すると？',
+      question:
+        '$2x^2 + 6x - 8$ を<ruby>因数分解<rt>いんすうぶんかい</rt></ruby>すると？',
       options: [
         { letter: 'A', text: '$2(x+4)(x-1)$', correct: true },
         { letter: 'B', text: '$(2x-2)(x+4)$', correct: false },
@@ -307,7 +324,8 @@ export const factoringFormulasChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '$5x^2 - 45$ を<ruby>因数分解<rt>いんすうぶんかい</rt></ruby>すると？',
+      question:
+        '$5x^2 - 45$ を<ruby>因数分解<rt>いんすうぶんかい</rt></ruby>すると？',
       options: [
         { letter: 'A', text: '$(5x+9)(x-5)$', correct: false },
         { letter: 'B', text: '$5(x+3)(x-3)$', correct: true },
@@ -330,11 +348,13 @@ export const factoringFormulasChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '<ruby>置<rt>お</rt></ruby>き<ruby>換<rt>か</rt></ruby>え: $(x+2)^2 + 5(x+2) + 6$',
+      title:
+        '<ruby>置<rt>お</rt></ruby>き<ruby>換<rt>か</rt></ruby>え: $(x+2)^2 + 5(x+2) + 6$',
       steps: [
         {
           formula: '$(x+2)^2 + 5(x+2) + 6$',
-          annotation: '$(x+2)$ が<ruby>共通<rt>きょうつう</rt></ruby>のかたまり！ $M = x+2$ と<ruby>置<rt>お</rt></ruby>く',
+          annotation:
+            '$(x+2)$ が<ruby>共通<rt>きょうつう</rt></ruby>のかたまり！ $M = x+2$ と<ruby>置<rt>お</rt></ruby>く',
         },
         {
           formula: '$M^2 + 5M + 6$',
@@ -349,7 +369,8 @@ export const factoringFormulasChat: HistoryChat = {
           formula: '$(x + 4)(x + 5)$',
           isResult: true,
           animateInsert: true,
-          annotation: '$M$ を $(x+2)$ に<ruby>戻<rt>もど</rt></ruby>す！ $x+2+2=x+4$、$x+2+3=x+5$',
+          annotation:
+            '$M$ を $(x+2)$ に<ruby>戻<rt>もど</rt></ruby>す！ $x+2+2=x+4$、$x+2+3=x+5$',
         },
       ],
     },
@@ -366,11 +387,12 @@ export const factoringFormulasChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '$(x-1)^2 - 7(x-1) + 10$ を<ruby>因数分解<rt>いんすうぶんかい</rt></ruby>すると？',
+      question:
+        '$(x-1)^2 - 7(x-1) + 10$ を<ruby>因数分解<rt>いんすうぶんかい</rt></ruby>すると？',
       options: [
         { letter: 'A', text: '$(x-3)(x+6)$', correct: false },
         { letter: 'B', text: '$(x+3)(x-6)$', correct: false },
-        { letter: 'C', text: '$(x-6)(x-3)$', correct: false },
+        { letter: 'C', text: '$(x+3)(x+6)$', correct: false },
         { letter: 'D', text: '$(x-3)(x-6)$', correct: true },
       ],
       explanation:
@@ -393,18 +415,21 @@ export const factoringFormulasChat: HistoryChat = {
       steps: [
         {
           formula: '$ax - ay + bx - by$',
-          annotation: '<ruby>前<rt>まえ</rt></ruby>2つと<ruby>後<rt>うし</rt></ruby>ろ2つでグループ<ruby>分<rt>わ</rt></ruby>け',
+          annotation:
+            '<ruby>前<rt>まえ</rt></ruby>2つと<ruby>後<rt>うし</rt></ruby>ろ2つでグループ<ruby>分<rt>わ</rt></ruby>け',
         },
         {
           formula: '$a(x - y) + b(x - y)$',
           animateInsert: true,
-          annotation: '<ruby>各<rt>かく</rt></ruby>グループで<ruby>共通因数<rt>きょうつういんすう</rt></ruby>をくくる',
+          annotation:
+            '<ruby>各<rt>かく</rt></ruby>グループで<ruby>共通因数<rt>きょうつういんすう</rt></ruby>をくくる',
         },
         {
           formula: '$(x - y)(a + b)$',
           isResult: true,
           animateInsert: true,
-          annotation: '$(x-y)$ が<ruby>共通因数<rt>きょうつういんすう</rt></ruby>！さらにくくって<ruby>完成<rt>かんせい</rt></ruby>！',
+          annotation:
+            '$(x-y)$ が<ruby>共通因数<rt>きょうつういんすう</rt></ruby>！さらにくくって<ruby>完成<rt>かんせい</rt></ruby>！',
         },
       ],
     },
@@ -417,7 +442,8 @@ export const factoringFormulasChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '$y(x-3) + 4(x-3)$ を<ruby>因数分解<rt>いんすうぶんかい</rt></ruby>すると？',
+      question:
+        '$y(x-3) + 4(x-3)$ を<ruby>因数分解<rt>いんすうぶんかい</rt></ruby>すると？',
       options: [
         { letter: 'A', text: '$(x-3)(y-4)$', correct: false },
         { letter: 'B', text: '$4y(x-3)$', correct: false },
@@ -433,11 +459,12 @@ export const factoringFormulasChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '$mx + my - nx - ny$ を<ruby>因数分解<rt>いんすうぶんかい</rt></ruby>すると？',
+      question:
+        '$mx + my - nx - ny$ を<ruby>因数分解<rt>いんすうぶんかい</rt></ruby>すると？',
       options: [
         { letter: 'A', text: '$(m+n)(x+y)$', correct: false },
         { letter: 'B', text: '$(m-n)(x-y)$', correct: false },
-        { letter: 'C', text: '$(m-n)(x+y)$', correct: false },
+        { letter: 'C', text: '$(m+n)(x-y)$', correct: false },
         { letter: 'D', text: '$(x+y)(m-n)$', correct: true },
       ],
       explanation:

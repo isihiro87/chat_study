@@ -145,7 +145,7 @@ export const generalVerbsChat: HistoryChat = {
         { letter: 'D', text: 'studies', correct: true },
       ],
       explanation:
-        'She は1人なので s つき形にするよ。study は y で<ruby>終<rt>お</rt></ruby>わるから y を i にかえて es → <strong>studies</strong>',
+        '主語が She で現在の習慣を表すので、三単現の形にするよ。study は「子音字＋y」で終わるから studies。play は「母音字＋y」なので plays だよ。',
     },
     {
       type: 'date',

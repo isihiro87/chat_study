@@ -433,7 +433,7 @@ export const sqrtMeaningChat: HistoryChat = {
     {
       type: 'quiz',
       question:
-        '$5200$m を<ruby>有効数字<rt>ゆうこうすうじ</rt></ruby>2けたで $a \\times 10^n$ の<ruby>形<rt>かたち</rt></ruby>に<ruby>表<rt>あらわ</rt></ruby>すと？',
+        '$5200$ m の数値を有効数字2けたで $a\\times10^n$（$1\\leq a<10$、$n$ は整数）の形にすると？',
       options: [
         { letter: 'A', text: '$0.52 \\times 10^4$', correct: false },
         { letter: 'B', text: '$52 \\times 10^2$', correct: false },
@@ -450,7 +450,7 @@ export const sqrtMeaningChat: HistoryChat = {
     {
       type: 'quiz',
       question:
-        '$37200$ を<ruby>有効数字<rt>ゆうこうすうじ</rt></ruby>3けたで $a \\times 10^n$ の<ruby>形<rt>かたち</rt></ruby>にすると？',
+        '$37200$ を有効数字3けたで $a\\times10^n$（$1\\leq a<10$、$n$ は整数）の形にすると？',
       options: [
         { letter: 'A', text: '$372 \\times 10^2$', correct: false },
         { letter: 'B', text: '$3.72 \\times 10^4$', correct: true },

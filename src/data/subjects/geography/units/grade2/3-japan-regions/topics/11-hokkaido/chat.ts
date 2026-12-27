@@ -155,7 +155,7 @@ export const hokkaidoChat: HistoryChat = {
     {
       type: 'quiz',
       question:
-        '2020年に北海道白老町に開設された、アイヌ文化を紹介する施設は？',
+        '北海道白老町にある、国立アイヌ民族博物館や国立民族共生公園などを含む施設全体の愛称は？',
       options: [
         { letter: 'A', text: 'ウポポイ（民族共生象徴空間）', correct: true },
         { letter: 'B', text: '国立アイヌ民族博物館', correct: false },

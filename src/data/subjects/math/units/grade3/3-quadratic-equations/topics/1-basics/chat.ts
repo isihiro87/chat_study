@@ -66,11 +66,13 @@ export const quadEqBasicsChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '<ruby>二次方程式<rt>にじほうていしき</rt></ruby>の<ruby>標準形<rt>ひょうじゅんけい</rt></ruby>',
+      title:
+        '<ruby>二次方程式<rt>にじほうていしき</rt></ruby>の<ruby>標準形<rt>ひょうじゅんけい</rt></ruby>',
       steps: [
         {
           formula: '$ax^2 + bx + c = 0$（$a \\neq 0$）',
-          annotation: '$a, b, c$ は<ruby>定数<rt>ていすう</rt></ruby>。$a$ は0<ruby>以外<rt>いがい</rt></ruby>！',
+          annotation:
+            '$a, b, c$ は<ruby>定数<rt>ていすう</rt></ruby>。$a$ は0<ruby>以外<rt>いがい</rt></ruby>！',
         },
       ],
     },
@@ -94,7 +96,8 @@ export const quadEqBasicsChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '<ruby>次<rt>つぎ</rt></ruby>のうち<ruby>二次方程式<rt>にじほうていしき</rt></ruby>はどれ？',
+      question:
+        '<ruby>次<rt>つぎ</rt></ruby>のうち<ruby>二次方程式<rt>にじほうていしき</rt></ruby>はどれ？',
       options: [
         { letter: 'A', text: '$3x + 5 = 0$', correct: false },
         { letter: 'B', text: '$x^2 - 4x + 3 = 0$', correct: true },
@@ -142,18 +145,21 @@ export const quadEqBasicsChat: HistoryChat = {
       steps: [
         {
           formula: '$x^2 = 9$',
-          annotation: '<ruby>両辺<rt>りょうへん</rt></ruby>の<ruby>平方根<rt>へいほうこん</rt></ruby>をとる',
+          annotation:
+            '<ruby>両辺<rt>りょうへん</rt></ruby>の<ruby>平方根<rt>へいほうこん</rt></ruby>をとる',
         },
         {
           formula: '$x = \\pm\\sqrt{9}$',
           animateInsert: true,
-          annotation: 'プラスとマイナスの<ruby>両方<rt>りょうほう</rt></ruby>を<ruby>忘<rt>わす</rt></ruby>れないで！',
+          annotation:
+            'プラスとマイナスの<ruby>両方<rt>りょうほう</rt></ruby>を<ruby>忘<rt>わす</rt></ruby>れないで！',
         },
         {
           formula: '$x = \\pm 3$',
           animateInsert: true,
           isResult: true,
-          annotation: '$x = 3$ と $x = -3$ の$\\textcolor{#D97706}{2\\text{つ}}$が<ruby>解<rt>かい</rt></ruby>',
+          annotation:
+            '$x = 3$ と $x = -3$ の$\\textcolor{#D97706}{2\\text{つ}}$が<ruby>解<rt>かい</rt></ruby>',
         },
       ],
     },
@@ -237,18 +243,21 @@ export const quadEqBasicsChat: HistoryChat = {
       steps: [
         {
           formula: '$2x^2 = 54$',
-          annotation: '<ruby>移項<rt>いこう</rt></ruby>して<ruby>右辺<rt>うへん</rt></ruby>にまとめる',
+          annotation:
+            '<ruby>移項<rt>いこう</rt></ruby>して<ruby>右辺<rt>うへん</rt></ruby>にまとめる',
         },
         {
           formula: '$x^2 = 27$',
           animateInsert: true,
-          annotation: '<ruby>両辺<rt>りょうへん</rt></ruby>を2で<ruby>割<rt>わ</rt></ruby>る',
+          annotation:
+            '<ruby>両辺<rt>りょうへん</rt></ruby>を2で<ruby>割<rt>わ</rt></ruby>る',
         },
         {
           formula: '$x = \\pm\\sqrt{27} = \\pm 3\\sqrt{3}$',
           animateInsert: true,
           isResult: true,
-          annotation: '$\\sqrt{27} = 3\\sqrt{3}$ に<ruby>簡単<rt>かんたん</rt></ruby>にする！',
+          annotation:
+            '$\\sqrt{27} = 3\\sqrt{3}$ に<ruby>簡単<rt>かんたん</rt></ruby>にする！',
         },
       ],
     },
@@ -302,13 +311,15 @@ export const quadEqBasicsChat: HistoryChat = {
         {
           formula: '$x - 3 = \\pm\\sqrt{5}$',
           animateInsert: true,
-          annotation: '<ruby>平方根<rt>へいほうこん</rt></ruby>をとる（$\\pm$ を<ruby>忘<rt>わす</rt></ruby>れずに！）',
+          annotation:
+            '<ruby>平方根<rt>へいほうこん</rt></ruby>をとる（$\\pm$ を<ruby>忘<rt>わす</rt></ruby>れずに！）',
         },
         {
           formula: '$x = 3 \\pm \\sqrt{5}$',
           animateInsert: true,
           isResult: true,
-          annotation: '<ruby>両辺<rt>りょうへん</rt></ruby>に3を<ruby>足<rt>た</rt></ruby>す',
+          annotation:
+            '<ruby>両辺<rt>りょうへん</rt></ruby>に3を<ruby>足<rt>た</rt></ruby>す',
         },
       ],
     },
@@ -336,11 +347,11 @@ export const quadEqBasicsChat: HistoryChat = {
       options: [
         { letter: 'A', text: '$x = 4 \\pm \\sqrt{7}$', correct: false },
         { letter: 'B', text: '$x = -4 \\pm \\sqrt{7}$', correct: true },
-        { letter: 'C', text: '$x = \\pm\\sqrt{7} - 4$', correct: false },
+        { letter: 'C', text: '$x = 4 \\pm 7$', correct: false },
         { letter: 'D', text: '$x = -4 \\pm 7$', correct: false },
       ],
       explanation:
-        '$x + 4 = \\pm\\sqrt{7}$ → $x = \\textcolor{#D97706}{-4 \\pm \\sqrt{7}}$。BとCは<ruby>同<rt>おな</rt></ruby>じ<ruby>意味<rt>いみ</rt></ruby>に<ruby>見<rt>み</rt></ruby>えるけど、<ruby>正<rt>ただ</rt></ruby>しい<ruby>書<rt>か</rt></ruby>き<ruby>方<rt>かた</rt></ruby>はBだよ。',
+        '$x+4=\\pm\\sqrt{7}$。両辺から $4$ を引くと $x=-4\\pm\\sqrt{7}$ だよ。',
     },
     {
       type: 'end',

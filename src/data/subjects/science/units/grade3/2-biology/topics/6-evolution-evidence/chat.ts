@@ -68,7 +68,8 @@ export const evolutionEvidenceChat: HistoryChat = {
       type: 'image',
       src: '/images/science/grade3/biology/archaeopteryx.png',
       alt: '始祖鳥の復元図と骨格',
-      caption: '羽毛（鳥類の特徴）と歯・翼の爪・長い尾骨（ハチュウ類の特徴）をもつ',
+      caption:
+        '羽毛（鳥類の特徴）と歯・翼の爪・長い尾骨（ハチュウ類の特徴）をもつ',
     },
     {
       type: 'message',
@@ -196,10 +197,10 @@ export const evolutionEvidenceChat: HistoryChat = {
         { letter: 'A', text: 'トンボの翅とスズメの翼', correct: false },
         { letter: 'B', text: 'イカの目とヒトの目', correct: false },
         { letter: 'C', text: 'クジラのひれとヒトのうで', correct: true },
-        { letter: 'D', text: 'チョウの口とカの口', correct: false },
+        { letter: 'D', text: 'サメの胸びれとイカのひれ', correct: false },
       ],
       explanation:
-        '<strong>正解はC「クジラのひれとヒトのうで」</strong>です。形や<ruby>働<rp>(</rp><rt>はたら</rt><rp>)</rp></ruby>きは<ruby>異<rp>(</rp><rt>こと</rt><rp>)</rp></ruby>なりますが、<ruby>骨格<rp>(</rp><rt>こっかく</rt><rp>)</rp></ruby>の基本<ruby>構造<rp>(</rp><rt>こうぞう</rt><rp>)</rp></ruby>が共通しており、<ruby>相同器官<rp>(</rp><rt>そうどうきかん</rt><rp>)</rp></ruby>です。トンボの<ruby>翅<rp>(</rp><rt>はね</rt><rp>)</rp></ruby>とスズメの<ruby>翼<rp>(</rp><rt>つばさ</rt><rp>)</rp></ruby>は骨の構造が全く異なるので相同器官ではありません。',
+        '<strong>正解はC「クジラのひれとヒトのうで」</strong>。使い方は異なりますが、共通の祖先に由来し、骨の基本的な配置が似ています。',
     },
 
     // ── まとめ ──

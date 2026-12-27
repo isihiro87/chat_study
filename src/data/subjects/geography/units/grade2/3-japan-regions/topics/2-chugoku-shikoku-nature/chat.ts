@@ -119,7 +119,7 @@ export const chugokuShikokuNatureChat: HistoryChat = {
     {
       type: 'quiz',
       question:
-        '瀬戸内地方で降水量が少ないことへの対策として、香川県に多くつくられたものは何か？',
+        '香川県で、農業用の雨水をためておくために古くから数多く造られたものは？',
       options: [
         { letter: 'A', text: '砂防ダム', correct: false },
         { letter: 'B', text: '用水路', correct: false },

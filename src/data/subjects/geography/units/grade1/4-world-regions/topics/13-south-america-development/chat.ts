@@ -198,9 +198,9 @@ export const southAmericaDevelopmentChat: HistoryChat = {
       type: 'quiz',
       question: 'ブラジルで世界一の生産量を誇る農産物は？',
       options: [
-        { letter: 'A', text: '大豆', correct: false },
+        { letter: 'A', text: '米', correct: false },
         { letter: 'B', text: '小麦', correct: false },
-        { letter: 'C', text: 'サトウキビ', correct: false },
+        { letter: 'C', text: 'じゃがいも', correct: false },
         { letter: 'D', text: 'コーヒー豆', correct: true },
       ],
       explanation:

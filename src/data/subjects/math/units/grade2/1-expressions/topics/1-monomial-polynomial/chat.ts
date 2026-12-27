@@ -3,8 +3,10 @@ import type { HistoryChat } from '../../../../../../../../data/history-chat/type
 export const monomialPolynomialChat: HistoryChat = {
   id: 'math-g2-monomial-poly',
   icon: '📝',
-  title: '<ruby>単項式<rt>たんこうしき</rt></ruby>と<ruby>多項式<rt>たこうしき</rt></ruby>',
-  subtitle: '〜<ruby>中<rt>ちゅう</rt></ruby>2<ruby>数学<rt>すうがく</rt></ruby>〜 <ruby>式<rt>しき</rt></ruby>の<ruby>種類<rt>しゅるい</rt></ruby>と<ruby>次数<rt>じすう</rt></ruby>',
+  title:
+    '<ruby>単項式<rt>たんこうしき</rt></ruby>と<ruby>多項式<rt>たこうしき</rt></ruby>',
+  subtitle:
+    '〜<ruby>中<rt>ちゅう</rt></ruby>2<ruby>数学<rt>すうがく</rt></ruby>〜 <ruby>式<rt>しき</rt></ruby>の<ruby>種類<rt>しゅるい</rt></ruby>と<ruby>次数<rt>じすう</rt></ruby>',
   characters: [
     {
       id: 'teacher',
@@ -56,11 +58,13 @@ export const monomialPolynomialChat: HistoryChat = {
       steps: [
         {
           formula: '$3x, -5ab, 7$',
-          annotation: '<ruby>数<rt>かず</rt></ruby>や<ruby>文字<rt>もじ</rt></ruby>のかけ<ruby>算<rt>ざん</rt></ruby>だけの<ruby>式<rt>しき</rt></ruby>',
+          annotation:
+            '<ruby>数<rt>かず</rt></ruby>や<ruby>文字<rt>もじ</rt></ruby>のかけ<ruby>算<rt>ざん</rt></ruby>だけの<ruby>式<rt>しき</rt></ruby>',
         },
         {
           formula: '$3x + 2y - 5$',
-          annotation: '<ruby>足<rt>た</rt></ruby>し<ruby>算<rt>ざん</rt></ruby>・<ruby>引<rt>ひ</rt></ruby>き<ruby>算<rt>ざん</rt></ruby>でつながった<ruby>式<rt>しき</rt></ruby>',
+          annotation:
+            '<ruby>足<rt>た</rt></ruby>し<ruby>算<rt>ざん</rt></ruby>・<ruby>引<rt>ひ</rt></ruby>き<ruby>算<rt>ざん</rt></ruby>でつながった<ruby>式<rt>しき</rt></ruby>',
         },
       ],
     },
@@ -112,7 +116,8 @@ export const monomialPolynomialChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '<ruby>多項式<rt>たこうしき</rt></ruby> $5x - 3y + 7$ の<ruby>項<rt>こう</rt></ruby>の<ruby>数<rt>かず</rt></ruby>はいくつ？',
+      question:
+        '<ruby>多項式<rt>たこうしき</rt></ruby> $5x - 3y + 7$ の<ruby>項<rt>こう</rt></ruby>の<ruby>数<rt>かず</rt></ruby>はいくつ？',
       options: [
         { letter: 'A', text: '2つ', correct: false },
         { letter: 'B', text: '3つ', correct: true },
@@ -139,20 +144,27 @@ export const monomialPolynomialChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '<ruby>次数<rt>じすう</rt></ruby>と<ruby>係数<rt>けいすう</rt></ruby>の<ruby>例<rt>れい</rt></ruby>',
+      title:
+        '<ruby>次数<rt>じすう</rt></ruby>と<ruby>係数<rt>けいすう</rt></ruby>の<ruby>例<rt>れい</rt></ruby>',
       steps: [
         {
-          formula: '$5x^2$ → <ruby>係数<rt>けいすう</rt></ruby>: 5, <ruby>次数<rt>じすう</rt></ruby>: 2',
-          annotation: 'x が 2<ruby>個<rt>こ</rt></ruby>かけ<ruby>合<rt>あ</rt></ruby>わされている',
+          formula:
+            '$5x^2$ → <ruby>係数<rt>けいすう</rt></ruby>: 5, <ruby>次数<rt>じすう</rt></ruby>: 2',
+          annotation:
+            'x が 2<ruby>個<rt>こ</rt></ruby>かけ<ruby>合<rt>あ</rt></ruby>わされている',
         },
         {
-          formula: '$-3ab$ → <ruby>係数<rt>けいすう</rt></ruby>: -3, <ruby>次数<rt>じすう</rt></ruby>: 2',
-          annotation: 'a と b で<ruby>文字<rt>もじ</rt></ruby>が 2<ruby>個<rt>こ</rt></ruby>',
+          formula:
+            '$-3ab$ → <ruby>係数<rt>けいすう</rt></ruby>: -3, <ruby>次数<rt>じすう</rt></ruby>: 2',
+          annotation:
+            'a と b で<ruby>文字<rt>もじ</rt></ruby>が 2<ruby>個<rt>こ</rt></ruby>',
         },
         {
-          formula: '$4x^2y$ → <ruby>係数<rt>けいすう</rt></ruby>: 4, <ruby>次数<rt>じすう</rt></ruby>: 3',
+          formula:
+            '$4x^2y$ → <ruby>係数<rt>けいすう</rt></ruby>: 4, <ruby>次数<rt>じすう</rt></ruby>: 3',
           animateInsert: true,
-          annotation: 'x が 2<ruby>個<rt>こ</rt></ruby> + y が 1<ruby>個<rt>こ</rt></ruby> = <ruby>合計<rt>ごうけい</rt></ruby> 3<ruby>個<rt>こ</rt></ruby>',
+          annotation:
+            'x が 2<ruby>個<rt>こ</rt></ruby> + y が 1<ruby>個<rt>こ</rt></ruby> = <ruby>合計<rt>ごうけい</rt></ruby> 3<ruby>個<rt>こ</rt></ruby>',
         },
       ],
     },
@@ -190,12 +202,29 @@ export const monomialPolynomialChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '<ruby>単項式<rt>たんこうしき</rt></ruby> $-6a^2b$ の<ruby>係数<rt>けいすう</rt></ruby>と<ruby>次数<rt>じすう</rt></ruby>は？',
+      question:
+        '<ruby>単項式<rt>たんこうしき</rt></ruby> $-6a^2b$ の<ruby>係数<rt>けいすう</rt></ruby>と<ruby>次数<rt>じすう</rt></ruby>は？',
       options: [
-        { letter: 'A', text: '<ruby>係数<rt>けいすう</rt></ruby> $-6$、<ruby>次数<rt>じすう</rt></ruby> $2$', correct: false },
-        { letter: 'B', text: '<ruby>係数<rt>けいすう</rt></ruby> $6$、<ruby>次数<rt>じすう</rt></ruby> $3$', correct: false },
-        { letter: 'C', text: '<ruby>係数<rt>けいすう</rt></ruby> $-6$、<ruby>次数<rt>じすう</rt></ruby> $3$', correct: true },
-        { letter: 'D', text: '<ruby>係数<rt>けいすう</rt></ruby> $-6$、<ruby>次数<rt>じすう</rt></ruby> $4$', correct: false },
+        {
+          letter: 'A',
+          text: '<ruby>係数<rt>けいすう</rt></ruby> $-6$、<ruby>次数<rt>じすう</rt></ruby> $2$',
+          correct: false,
+        },
+        {
+          letter: 'B',
+          text: '<ruby>係数<rt>けいすう</rt></ruby> $6$、<ruby>次数<rt>じすう</rt></ruby> $3$',
+          correct: false,
+        },
+        {
+          letter: 'C',
+          text: '<ruby>係数<rt>けいすう</rt></ruby> $-6$、<ruby>次数<rt>じすう</rt></ruby> $3$',
+          correct: true,
+        },
+        {
+          letter: 'D',
+          text: '<ruby>係数<rt>けいすう</rt></ruby> $-6$、<ruby>次数<rt>じすう</rt></ruby> $4$',
+          correct: false,
+        },
       ],
       explanation:
         '<ruby>係数<rt>けいすう</rt></ruby>は $\\textcolor{#D97706}{-6}$。<ruby>次数<rt>じすう</rt></ruby>は $a$ が2<ruby>個<rt>こ</rt></ruby> + $b$ が1<ruby>個<rt>こ</rt></ruby> = $\\textcolor{#D97706}{3}$ だよ。',
@@ -213,15 +242,18 @@ export const monomialPolynomialChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '<ruby>多項式<rt>たこうしき</rt></ruby>の<ruby>次数<rt>じすう</rt></ruby>',
+      title:
+        '<ruby>多項式<rt>たこうしき</rt></ruby>の<ruby>次数<rt>じすう</rt></ruby>',
       steps: [
         {
           formula: '$3x^2 + 5x - 1$',
-          annotation: '<ruby>各項<rt>かくこう</rt></ruby>の<ruby>次数<rt>じすう</rt></ruby>: 2, 1, 0 → <ruby>多項式<rt>たこうしき</rt></ruby>の<ruby>次数<rt>じすう</rt></ruby>は <strong>2</strong>（2<ruby>次式<rt>じしき</rt></ruby>）',
+          annotation:
+            '<ruby>各項<rt>かくこう</rt></ruby>の<ruby>次数<rt>じすう</rt></ruby>: 2, 1, 0 → <ruby>多項式<rt>たこうしき</rt></ruby>の<ruby>次数<rt>じすう</rt></ruby>は <strong>2</strong>（2<ruby>次式<rt>じしき</rt></ruby>）',
         },
         {
           formula: '$2a + 3b - 7$',
-          annotation: '<ruby>各項<rt>かくこう</rt></ruby>の<ruby>次数<rt>じすう</rt></ruby>: 1, 1, 0 → <ruby>多項式<rt>たこうしき</rt></ruby>の<ruby>次数<rt>じすう</rt></ruby>は <strong>1</strong>（1<ruby>次式<rt>じしき</rt></ruby>）',
+          annotation:
+            '<ruby>各項<rt>かくこう</rt></ruby>の<ruby>次数<rt>じすう</rt></ruby>: 1, 1, 0 → <ruby>多項式<rt>たこうしき</rt></ruby>の<ruby>次数<rt>じすう</rt></ruby>は <strong>1</strong>（1<ruby>次式<rt>じしき</rt></ruby>）',
         },
       ],
     },
@@ -234,7 +266,8 @@ export const monomialPolynomialChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '<ruby>多項式<rt>たこうしき</rt></ruby> $x^2y + 3xy - 2y$ の<ruby>次数<rt>じすう</rt></ruby>は？',
+      question:
+        '<ruby>多項式<rt>たこうしき</rt></ruby> $x^2y + 3xy - 2y$ の<ruby>次数<rt>じすう</rt></ruby>は？',
       options: [
         { letter: 'A', text: '1', correct: false },
         { letter: 'B', text: '3', correct: true },
@@ -257,19 +290,26 @@ export const monomialPolynomialChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '<ruby>同類項<rt>どうるいこう</rt></ruby>の<ruby>例<rt>れい</rt></ruby>',
+      title:
+        '<ruby>同類項<rt>どうるいこう</rt></ruby>の<ruby>例<rt>れい</rt></ruby>',
       steps: [
         {
-          formula: '$3x$ と $-5x$ → <ruby>同類項<rt>どうるいこう</rt></ruby>（<ruby>文字<rt>もじ</rt></ruby>が<ruby>同<rt>おな</rt></ruby>じ $x$）',
-          annotation: '<ruby>係数<rt>けいすう</rt></ruby>が<ruby>違<rt>ちが</rt></ruby>っても<ruby>文字<rt>もじ</rt></ruby>の<ruby>部分<rt>ぶぶん</rt></ruby>が<ruby>同<rt>おな</rt></ruby>じならOK！',
+          formula:
+            '$3x$ と $-5x$ → <ruby>同類項<rt>どうるいこう</rt></ruby>（<ruby>文字<rt>もじ</rt></ruby>が<ruby>同<rt>おな</rt></ruby>じ $x$）',
+          annotation:
+            '<ruby>係数<rt>けいすう</rt></ruby>が<ruby>違<rt>ちが</rt></ruby>っても<ruby>文字<rt>もじ</rt></ruby>の<ruby>部分<rt>ぶぶん</rt></ruby>が<ruby>同<rt>おな</rt></ruby>じならOK！',
         },
         {
-          formula: '$2a^2b$ と $-7a^2b$ → <ruby>同類項<rt>どうるいこう</rt></ruby>',
-          annotation: '$a^2b$ の<ruby>部分<rt>ぶぶん</rt></ruby>が<ruby>同<rt>おな</rt></ruby>じ！',
+          formula:
+            '$2a^2b$ と $-7a^2b$ → <ruby>同類項<rt>どうるいこう</rt></ruby>',
+          annotation:
+            '$a^2b$ の<ruby>部分<rt>ぶぶん</rt></ruby>が<ruby>同<rt>おな</rt></ruby>じ！',
         },
         {
-          formula: '$3x$ と $3x^2$ → <ruby>同類項<rt>どうるいこう</rt></ruby>ではない！',
-          annotation: '$x$ と $x^2$ は<ruby>違<rt>ちが</rt></ruby>う<ruby>文字<rt>もじ</rt></ruby>の<ruby>部分<rt>ぶぶん</rt></ruby>',
+          formula:
+            '$3x$ と $3x^2$ → <ruby>同類項<rt>どうるいこう</rt></ruby>ではない！',
+          annotation:
+            '$x$ と $x^2$ は<ruby>違<rt>ちが</rt></ruby>う<ruby>文字<rt>もじ</rt></ruby>の<ruby>部分<rt>ぶぶん</rt></ruby>',
         },
       ],
     },
@@ -300,12 +340,12 @@ export const monomialPolynomialChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '$5xy$ と<ruby>同類項<rt>どうるいこう</rt></ruby>なのはどれ？',
+      question: '両方とも $5xy$ と同類項になる組はどれ？',
       options: [
-        { letter: 'A', text: '$3x^2y$', correct: false },
-        { letter: 'B', text: '$-2xy$', correct: false },
-        { letter: 'C', text: '$7yx$', correct: false },
-        { letter: 'D', text: 'B と C の<ruby>両方<rt>りょうほう</rt></ruby>', correct: true },
+        { letter: 'A', text: '$3x^2y$ と $-2xy$', correct: false },
+        { letter: 'B', text: '$-2xy$ と $7xy^2$', correct: false },
+        { letter: 'C', text: '$3x^2y$ と $7yx$', correct: false },
+        { letter: 'D', text: '$-2xy$ と $7yx$', correct: true },
       ],
       explanation:
         '$-2xy$ も $7yx$ も<ruby>文字<rt>もじ</rt></ruby>の<ruby>部分<rt>ぶぶん</rt></ruby>は $xy$（$yx = xy$）で<ruby>同<rt>おな</rt></ruby>じ。\n$3x^2y$ は $x^2$ があるので<ruby>別物<rt>べつもの</rt></ruby>！',
@@ -327,24 +367,29 @@ export const monomialPolynomialChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '<ruby>同類項<rt>どうるいこう</rt></ruby>をまとめる<ruby>例<rt>れい</rt></ruby>',
+      title:
+        '<ruby>同類項<rt>どうるいこう</rt></ruby>をまとめる<ruby>例<rt>れい</rt></ruby>',
       steps: [
         {
           formula: '$5x + 3x = (5+3)x = 8x$',
-          annotation: '<ruby>係数<rt>けいすう</rt></ruby>どうしを<ruby>足<rt>た</rt></ruby>す',
+          annotation:
+            '<ruby>係数<rt>けいすう</rt></ruby>どうしを<ruby>足<rt>た</rt></ruby>す',
         },
         {
           formula: '$7a - 4a = (7-4)a = 3a$',
-          annotation: '<ruby>係数<rt>けいすう</rt></ruby>どうしを<ruby>引<rt>ひ</rt></ruby>く',
+          annotation:
+            '<ruby>係数<rt>けいすう</rt></ruby>どうしを<ruby>引<rt>ひ</rt></ruby>く',
         },
         {
           formula: '$x^2 + 9x + 3x^2 - 4x$',
           animateInsert: true,
-          annotation: '$x^2$ の<ruby>同類項<rt>どうるいこう</rt></ruby>と $x$ の<ruby>同類項<rt>どうるいこう</rt></ruby>を<ruby>別々<rt>べつべつ</rt></ruby>にまとめる',
+          annotation:
+            '$x^2$ の<ruby>同類項<rt>どうるいこう</rt></ruby>と $x$ の<ruby>同類項<rt>どうるいこう</rt></ruby>を<ruby>別々<rt>べつべつ</rt></ruby>にまとめる',
         },
         {
           formula: '$= (1+3)x^2 + (9-4)x = 4x^2 + 5x$',
-          annotation: '<ruby>答<rt>こた</rt></ruby>え！<ruby>次数<rt>じすう</rt></ruby>の<ruby>高<rt>たか</rt></ruby>い<ruby>順<rt>じゅん</rt></ruby>に<ruby>並<rt>なら</rt></ruby>べよう',
+          annotation:
+            '<ruby>答<rt>こた</rt></ruby>え！<ruby>次数<rt>じすう</rt></ruby>の<ruby>高<rt>たか</rt></ruby>い<ruby>順<rt>じゅん</rt></ruby>に<ruby>並<rt>なら</rt></ruby>べよう',
         },
       ],
     },
@@ -357,7 +402,8 @@ export const monomialPolynomialChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '$2x - y + 4y + 5x$ を<ruby>同類項<rt>どうるいこう</rt></ruby>でまとめると？',
+      question:
+        '$2x - y + 4y + 5x$ を<ruby>同類項<rt>どうるいこう</rt></ruby>でまとめると？',
       options: [
         { letter: 'A', text: '$7x + 3y$', correct: true },
         { letter: 'B', text: '$11xy$', correct: false },
@@ -387,16 +433,19 @@ export const monomialPolynomialChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '<ruby>分数<rt>ぶんすう</rt></ruby>の<ruby>係数<rt>けいすう</rt></ruby>の<ruby>計算<rt>けいさん</rt></ruby>',
+      title:
+        '<ruby>分数<rt>ぶんすう</rt></ruby>の<ruby>係数<rt>けいすう</rt></ruby>の<ruby>計算<rt>けいさん</rt></ruby>',
       steps: [
         {
           formula: '$\\frac{1}{2}a + \\frac{1}{3}a$',
-          annotation: '<ruby>通分<rt>つうぶん</rt></ruby>しよう（<ruby>分母<rt>ぶんぼ</rt></ruby>の<ruby>最小公倍数<rt>さいしょうこうばいすう</rt></ruby>は $6$）',
+          annotation:
+            '<ruby>通分<rt>つうぶん</rt></ruby>しよう（<ruby>分母<rt>ぶんぼ</rt></ruby>の<ruby>最小公倍数<rt>さいしょうこうばいすう</rt></ruby>は $6$）',
         },
         {
           formula: '$= \\frac{3}{6}a + \\frac{2}{6}a = \\frac{5}{6}a$',
           animateInsert: true,
-          annotation: '<ruby>通分<rt>つうぶん</rt></ruby>して<ruby>係数<rt>けいすう</rt></ruby>をまとめる！',
+          annotation:
+            '<ruby>通分<rt>つうぶん</rt></ruby>して<ruby>係数<rt>けいすう</rt></ruby>をまとめる！',
         },
       ],
     },
@@ -420,15 +469,19 @@ export const monomialPolynomialChat: HistoryChat = {
       steps: [
         {
           formula: '$\\frac{1}{2}a + b - \\frac{1}{3}a + 2b$',
-          annotation: '$a$ の<ruby>同類項<rt>どうるいこう</rt></ruby>と $b$ の<ruby>同類項<rt>どうるいこう</rt></ruby>に<ruby>分<rt>わ</rt></ruby>ける',
+          annotation:
+            '$a$ の<ruby>同類項<rt>どうるいこう</rt></ruby>と $b$ の<ruby>同類項<rt>どうるいこう</rt></ruby>に<ruby>分<rt>わ</rt></ruby>ける',
         },
         {
-          formula: '$a$: $\\frac{1}{2}a - \\frac{1}{3}a = \\frac{3}{6}a - \\frac{2}{6}a = \\frac{1}{6}a$',
-          annotation: '$a$ の<ruby>同類項<rt>どうるいこう</rt></ruby>を<ruby>通分<rt>つうぶん</rt></ruby>してまとめる',
+          formula:
+            '$a$: $\\frac{1}{2}a - \\frac{1}{3}a = \\frac{3}{6}a - \\frac{2}{6}a = \\frac{1}{6}a$',
+          annotation:
+            '$a$ の<ruby>同類項<rt>どうるいこう</rt></ruby>を<ruby>通分<rt>つうぶん</rt></ruby>してまとめる',
         },
         {
           formula: '$b$: $b + 2b = 3b$',
-          annotation: '$b$ の<ruby>同類項<rt>どうるいこう</rt></ruby>をまとめる',
+          annotation:
+            '$b$ の<ruby>同類項<rt>どうるいこう</rt></ruby>をまとめる',
         },
         {
           formula: '<ruby>答<rt>こた</rt></ruby>え: $\\frac{1}{6}a + 3b$',
@@ -439,7 +492,8 @@ export const monomialPolynomialChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '$\\frac{2}{3}x - \\frac{1}{4}x$ を<ruby>計算<rt>けいさん</rt></ruby>すると？',
+      question:
+        '$\\frac{2}{3}x - \\frac{1}{4}x$ を<ruby>計算<rt>けいさん</rt></ruby>すると？',
       options: [
         { letter: 'A', text: '$\\frac{1}{7}x$', correct: false },
         { letter: 'B', text: '$\\frac{2}{12}x$', correct: false },

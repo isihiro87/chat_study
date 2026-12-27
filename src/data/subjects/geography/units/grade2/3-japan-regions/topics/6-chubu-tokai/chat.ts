@@ -164,11 +164,11 @@ export const chubuTokaiChat: HistoryChat = {
       options: [
         { letter: 'A', text: '三大河川', correct: false },
         { letter: 'B', text: '中部三川', correct: false },
-        { letter: 'C', text: '濃尾三川', correct: false },
+        { letter: 'C', text: '信濃三川', correct: false },
         { letter: 'D', text: '木曽三川', correct: true },
       ],
       explanation:
-        '<strong>正解はD「<ruby>木曽三川<rp>(</rp><rt>きそさんせん</rt><rp>)</rp></ruby>」</strong>です。木曽川・<ruby>長良川<rp>(</rp><rt>ながらがわ</rt><rp>)</rp></ruby>・<ruby>揖斐川<rp>(</rp><rt>いびがわ</rt><rp>)</rp></ruby>の3本の川の総称で、<ruby>濃尾<rp>(</rp><rt>のうび</rt><rp>)</rp></ruby>平野の下流域で合流します。',
+        '木曽川・長良川・揖斐川をまとめて木曽三川といいます。濃尾平野の西部を流れ、伊勢湾に注ぎます。',
     },
     {
       type: 'date',

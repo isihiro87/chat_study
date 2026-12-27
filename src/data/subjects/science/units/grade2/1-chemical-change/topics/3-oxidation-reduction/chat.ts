@@ -171,9 +171,21 @@ export const oxidationReductionChat: HistoryChat = {
       type: 'quiz',
       question: 'スチールウールを燃焼させた後の性質として正しいものは？',
       options: [
-        { letter: 'A', text: 'やわらかくなり、磁石に強く引きつけられる', correct: false },
-        { letter: 'B', text: 'もろくなり、磁石に引きつけられにくくなる', correct: true },
-        { letter: 'C', text: '硬くなり、電気をよく通すようになる', correct: false },
+        {
+          letter: 'A',
+          text: 'やわらかくなり、磁石に強く引きつけられる',
+          correct: false,
+        },
+        {
+          letter: 'B',
+          text: 'もろくなり、磁石に引きつけられにくくなる',
+          correct: true,
+        },
+        {
+          letter: 'C',
+          text: '硬くなり、電気をよく通すようになる',
+          correct: false,
+        },
         { letter: 'D', text: '性質は変わらず、色だけが変わる', correct: false },
       ],
       explanation:
@@ -246,15 +258,15 @@ export const oxidationReductionChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '酸化と還元について正しいものはどれ？',
+      question: '酸化銅と炭素を加熱して銅と二酸化炭素ができた。何が起きた？',
       options: [
-        { letter: 'A', text: '酸化と還元は常に同時に起こる', correct: true },
-        { letter: 'B', text: '還元だけが起こることがある', correct: false },
-        { letter: 'C', text: '酸化だけが起こることがある', correct: false },
-        { letter: 'D', text: '酸化と還元は交互に起こる', correct: false },
+        { letter: 'A', text: '酸化銅の還元と炭素の酸化', correct: true },
+        { letter: 'B', text: '酸化銅の酸化と炭素の還元', correct: false },
+        { letter: 'C', text: '酸化銅と炭素の両方の酸化', correct: false },
+        { letter: 'D', text: '酸化銅と炭素の両方の還元', correct: false },
       ],
       explanation:
-        '<strong>正解はA「<ruby>酸化<rp>(</rp><rt>さんか</rt><rp>)</rp></ruby>と<ruby>還元<rp>(</rp><rt>かんげん</rt><rp>)</rp></ruby>は<ruby>常<rp>(</rp><rt>つね</rt><rp>)</rp></ruby>に<ruby>同時<rp>(</rp><rt>どうじ</rt><rp>)</rp></ruby>に<ruby>起<rp>(</rp><rt>お</rt><rp>)</rp></ruby>こる」</strong>です。<ruby>一方<rp>(</rp><rt>いっぽう</rt><rp>)</rp></ruby>が<ruby>酸素<rp>(</rp><rt>さんそ</rt><rp>)</rp></ruby>を<ruby>得<rp>(</rp><rt>え</rt><rp>)</rp></ruby>れば、もう<ruby>一方<rp>(</rp><rt>いっぽう</rt><rp>)</rp></ruby>は<ruby>酸素<rp>(</rp><rt>さんそ</rt><rp>)</rp></ruby>を<ruby>失<rp>(</rp><rt>うしな</rt><rp>)</rp></ruby>います。',
+        '<strong>正解はA</strong>。酸化銅が酸素を失って銅に戻る一方、炭素はその酸素を受け取って二酸化炭素になります。',
     },
     {
       type: 'date',

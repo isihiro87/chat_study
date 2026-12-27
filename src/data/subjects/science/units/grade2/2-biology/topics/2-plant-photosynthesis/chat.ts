@@ -75,7 +75,7 @@ export const plantPhotosynthesisChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '光合成でつくられる養分は何？',
+      question: '光合成が行われた葉で、ヨウ素液を青紫色に変える養分は？',
       options: [
         { letter: 'A', text: 'ブドウ糖', correct: false },
         { letter: 'B', text: 'タンパク質', correct: false },
@@ -83,7 +83,7 @@ export const plantPhotosynthesisChat: HistoryChat = {
         { letter: 'D', text: 'デンプン', correct: true },
       ],
       explanation:
-        '<strong>正解はD「デンプン」</strong>です。<ruby>光合成<rp>(</rp><rt>こうごうせい</rt><rp>)</rp></ruby>では<ruby>光<rp>(</rp><rt>ひかり</rt><rp>)</rp></ruby>＋CO₂＋水からデンプンと<ruby>酸素<rp>(</rp><rt>さんそ</rt><rp>)</rp></ruby>がつくられます。',
+        '<strong>正解はD「デンプン」</strong>。光合成でできた糖の一部はデンプンになり、葉に蓄えられます。',
     },
     {
       type: 'message',

@@ -118,11 +118,11 @@ export const populationChat: HistoryChat = {
     {
       type: 'quiz',
       question:
-        '札幌・仙台・広島・福岡のように、地方の中心となる都市を何というか？',
+        '札幌・仙台・広島・福岡のように、地方全体の行政や経済の中心となる都市の呼び名は？',
       options: [
         { letter: 'A', text: '地方中枢都市', correct: true },
-        { letter: 'B', text: '三大都市圏', correct: false },
-        { letter: 'C', text: '政令指定都市', correct: false },
+        { letter: 'B', text: 'ベッドタウン', correct: false },
+        { letter: 'C', text: 'ニュータウン', correct: false },
         { letter: 'D', text: '衛星都市', correct: false },
       ],
       explanation:

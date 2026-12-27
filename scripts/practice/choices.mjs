@@ -1,8 +1,16 @@
 import { readFileSync } from 'node:fs';
+const reviewedItems = JSON.parse(
+  readFileSync(new URL('./reviewed-items.json', import.meta.url), 'utf8')
+);
 const clozeItems = JSON.parse(
   readFileSync(new URL('./grammar-cloze.json', import.meta.url), 'utf8')
 );
-import { distractors, questionFor, relatedTerms } from './distractors.mjs';
+import {
+  distractors,
+  questionFor,
+  relatedTerms,
+  pairedAnswer,
+} from './distractors.mjs';
 import { seatQuiz, capitalWrong } from './geo-options.mjs';
 import { PREFS } from '../lib/prefectures.mjs';
 import fs from 'node:fs';
@@ -118,6 +126,10 @@ function graphCategory(item) {
   return item.id.split('-')[1];
 }
 export function buildChoices({ topics, esc }) {
+  // Mixed units reuse items. Each editorial correction must apply at least once.
+  const unusedReviews = new Set(
+    Object.values(reviewedItems).flatMap(Object.values)
+  );
   fs.mkdirSync('dist' + root + 'maps', { recursive: true });
   const stock = new Map();
   for (const t of topics)
@@ -179,7 +191,14 @@ export function buildChoices({ topics, esc }) {
                   it.term
               ]
             : null;
-        const answer = gap ? gap[0] : seat?.answer || it.term;
+        const review = reviewedItems[slug]?.[it.id || it.ask];
+        if (review) unusedReviews.delete(review);
+        const sourceAnswer = gap
+          ? gap[0]
+          : seat?.answer || pairedAnswer(it, slug) || it.term;
+        if (review && review.answer !== sourceAnswer)
+          throw Error('Review outdated: ' + it.id);
+        const answer = review?.replacement || sourceAnswer;
         const masked =
           gap &&
           it.term.replace(new RegExp('\\b' + answer + '\\b'), '（　　　）');
@@ -189,32 +208,35 @@ export function buildChoices({ topics, esc }) {
             masked.replace('（　　　）', answer) !== it.term)
         )
           throw Error('穴埋め ' + it.id);
-        const q = gap
-          ? '「' +
-            questionFor(it, slug) +
-            '」に合うように空欄を埋めよう。' +
-            masked
-          : seat
-            ? seat.question
-            : slug === 'genso'
-              ? it.ask + 'の元素記号は？'
-              : subject === 'english'
-                ? '「' +
-                  questionFor(it, slug) +
-                  '」' +
-                  (it.note ? '（' + it.note + '）' : '') +
-                  'に合う' +
-                  (slug === 'grammar' ? '英文' : '英語') +
-                  'は？'
-                : ['souri', 'tenno'].includes(slug)
-                  ? it.ask + 'は誰？'
-                  : questionFor(it, slug);
+        const q =
+          review?.question ||
+          (gap
+            ? '「' +
+              questionFor(it, slug) +
+              '」に合うように空欄を埋めよう。' +
+              masked
+            : seat
+              ? seat.question
+              : slug === 'genso'
+                ? it.ask + 'の元素記号は？'
+                : subject === 'english'
+                  ? '「' +
+                    questionFor(it, slug) +
+                    '」' +
+                    (it.note ? '（' + it.note + '）' : '') +
+                    'に合う' +
+                    (slug === 'grammar' ? '英文' : '英語') +
+                    'は？'
+                  : ['souri', 'tenno'].includes(slug)
+                    ? it.ask + 'は誰？'
+                    : questionFor(it, slug));
         const seed = path + i + q;
         const correct = norm(answer);
         const forbidden = pictures.has(it.id)
           ? new Set([correct])
           : new Set(answers.get(norm(it.ask)));
         const curated =
+          review?.wrong ||
           gap?.slice(1) ||
           seat?.wrong ||
           distractors(it, slug, pool) ||
@@ -286,8 +308,14 @@ export function buildChoices({ topics, esc }) {
             ],
           }[category];
           if (extras) {
-            for (const [key] of graphById.get(it.id).parts)
+            for (const [key] of graphById.get(it.id).parts) {
               forbidden.add(norm(key));
+              if (key === '原油・粗油') forbidden.add(norm('原油'));
+              if (key === 'EU')
+                ['ドイツ', 'フランス', 'イタリア'].forEach((country) =>
+                  forbidden.add(norm(country))
+                );
+            }
             const start = hash(seed) % extras.length;
             for (let j = 0; j < extras.length; j++)
               add(extras[(j + start) % extras.length]);
@@ -308,13 +336,15 @@ export function buildChoices({ topics, esc }) {
         const pos = (hash(seed + answer) >>> 14) % 4;
         [choices[pos], choices[0]] = [choices[0], choices[pos]];
         total++;
-        const note = gap
-          ? esc(it.term)
-          : seat
-            ? esc(seat.note)
-            : it.note && it.note !== answer && subject !== 'english'
-              ? '（' + esc(it.note) + '）'
-              : '';
+        const note = review?.replacement
+          ? ''
+          : gap
+            ? esc(it.term)
+            : seat
+              ? esc(seat.note)
+              : it.note && it.note !== answer && subject !== 'english'
+                ? '（' + esc(it.note) + '）'
+                : '';
         // A single region at 100% cannot identify a crop on its own.
         const clue = graphById
           .get(it.id)
@@ -339,6 +369,10 @@ export function buildChoices({ topics, esc }) {
     }
     catalog.push({ slug, label, subject, path: home, units });
   }
+  if (unusedReviews.size)
+    throw Error(
+      '出題元が見つからない修正: ' + JSON.stringify([...unusedReviews])
+    );
   console.log('4択出題数', total, '既存の選択肢を利用', reused);
   // IDs track cumulative mastery. Correct indices recover previously saved quizzes.
   const mixDir = 'dist/typing/mix-catalog';

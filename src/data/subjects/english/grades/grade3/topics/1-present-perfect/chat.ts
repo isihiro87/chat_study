@@ -228,11 +228,11 @@ export const presentPerfectChat: HistoryChat = {
       options: [
         { letter: 'A', text: 'I have yet eaten lunch.', correct: false },
         { letter: 'B', text: 'I have already eaten lunch.', correct: true },
-        { letter: 'C', text: 'I already have eaten lunch.', correct: false },
+        { letter: 'C', text: 'I have already ate lunch.', correct: false },
         { letter: 'D', text: 'I ate already lunch.', correct: false },
       ],
       explanation:
-        '「もう〜した」は <strong>have already + <ruby>過去分詞<rt>かこぶんし</rt></ruby></strong>。already は have と<ruby>過去分詞<rt>かこぶんし</rt></ruby>の<ruby>間<rt>あいだ</rt></ruby>に入れるよ。',
+        '現在完了の形は have＋過去分詞。eat の過去形は ate、過去分詞は eaten だよ。ここでは have と eaten の間に already を入れているね。',
     },
     {
       type: 'comparison',

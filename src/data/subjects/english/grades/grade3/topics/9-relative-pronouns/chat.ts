@@ -173,13 +173,17 @@ export const relativePronounsChat: HistoryChat = {
       type: 'quiz',
       question: '「これは私が見つけた猫です。」を英語にすると？',
       options: [
-        { letter: 'A', text: 'This is the cat who I found.', correct: false },
+        { letter: 'A', text: 'This is the cat that found me.', correct: false },
         { letter: 'B', text: 'This is the cat that I found.', correct: true },
-        { letter: 'C', text: 'This is the cat which I found.', correct: false },
+        {
+          letter: 'C',
+          text: 'This is the cat that I found it.',
+          correct: false,
+        },
         { letter: 'D', text: 'This is the cat what I found.', correct: false },
       ],
       explanation:
-        '<ruby>猫<rt>ねこ</rt></ruby>は「もの」だから which か that を使えるよ。who は人にしか使えないよ。which でもOKだけど、<strong>that</strong> が一番よく使われるよ。',
+        'I found the cat. の the cat が関係代名詞 that に置きかわるよ。I found の後ろに it を重ねないのがポイント。',
     },
     // === セクション3: 目的格の関係代名詞 ===
     {

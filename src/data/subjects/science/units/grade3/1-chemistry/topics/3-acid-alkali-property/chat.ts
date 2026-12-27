@@ -73,7 +73,8 @@ export const acidAlkaliPropertyChat: HistoryChat = {
       type: 'image',
       src: '/images/science/grade3/chemistry/litmus-paper.svg',
       alt: 'リトマス紙の色変化',
-      caption: '青色リトマス紙は酸性で赤に、赤色リトマス紙はアルカリ性で青に変化',
+      caption:
+        '青色リトマス紙は酸性で赤に、赤色リトマス紙はアルカリ性で青に変化',
     },
     {
       type: 'message',
@@ -101,14 +102,14 @@ export const acidAlkaliPropertyChat: HistoryChat = {
       side: 'right',
       characterId: 'student',
       expression: 'surprised',
-      text: '<ruby>酸性<rp>(</rp><rt>さんせい</rt><rp>)</rp></ruby>の<ruby>水溶液<rp>(</rp><rt>すいようえき</rt><rp>)</rp></ruby>は<ruby>金属<rp>(</rp><rt>きんぞく</rt><rp>)</rp></ruby>と<ruby>反応<rp>(</rp><rt>はんのう</rt><rp>)</rp></ruby>するんですね！アルカリ<ruby>性<rp>(</rp><rt>せい</rt><rp>)</rp></ruby>では<ruby>反応<rp>(</rp><rt>はんのう</rt><rp>)</rp></ruby>しないんですか？',
+      text: 'うすい塩酸とマグネシウムで水素が出るんですね。アルカリ性の水溶液でも、金属と反応して水素が出ますか？',
     },
     {
       type: 'message',
       side: 'left',
       characterId: 'teacher',
       expression: 'thinking',
-      text: 'アルカリ<ruby>性<rp>(</rp><rt>せい</rt><rp>)</rp></ruby>の<ruby>水溶液<rp>(</rp><rt>すいようえき</rt><rp>)</rp></ruby>にマグネシウムリボンを入れても<ruby>変化<rp>(</rp><rt>へんか</rt><rp>)</rp></ruby>なし。H<sup>+</sup>がないから<ruby>水素<rp>(</rp><rt>すいそ</rt><rp>)</rp></ruby>は<ruby>発生<rp>(</rp><rt>はっせい</rt><rp>)</rp></ruby>しないんだ',
+      text: '金属と水溶液の組み合わせによるよ。うすい水酸化ナトリウム水溶液にマグネシウムを入れても、ほとんど変化は見られないんだ。でも、アルミニウムなら反応して水素が出るよ。',
     },
     {
       type: 'summary-point',
@@ -256,21 +257,21 @@ export const acidAlkaliPropertyChat: HistoryChat = {
       side: 'left',
       characterId: 'teacher',
       expression: 'explaining',
-      text: 'うすい<ruby>塩酸<rp>(</rp><rt>えんさん</rt><rp>)</rp></ruby>をしみこませたろ<ruby>紙<rp>(</rp><rt>し</rt><rp>)</rp></ruby>の<ruby>中央<rp>(</rp><rt>ちゅうおう</rt><rp>)</rp></ruby>に<ruby>青色<rp>(</rp><rt>あおいろ</rt><rp>)</rp></ruby>リトマス<ruby>紙<rp>(</rp><rt>し</rt><rp>)</rp></ruby>を置いて<ruby>電圧<rp>(</rp><rt>でんあつ</rt><rp>)</rp></ruby>をかけると…<ruby>青色<rp>(</rp><rt>あおいろ</rt><rp>)</rp></ruby>リトマス<ruby>紙<rp>(</rp><rt>し</rt><rp>)</rp></ruby>が<ruby>赤色<rp>(</rp><rt>あかいろ</rt><rp>)</rp></ruby>に<ruby>変<rp>(</rp><rt>か</rt><rp>)</rp></ruby>わった<ruby>部分<rp>(</rp><rt>ぶぶん</rt><rp>)</rp></ruby>が<strong><ruby>陽極<rp>(</rp><rt>ようきょく</rt><rp>)</rp></ruby><ruby>側<rp>(</rp><rt>がわ</rt><rp>)</rp></ruby></strong>に広がったんだ！',
+      text: '青色リトマス紙の中央に、うすい塩酸をしみこませた糸を置くと、そこが赤くなるよ。<br/>電圧をかけると、<strong>赤い部分が<ruby>陰極<rt>いんきょく</rt></ruby>側</strong>に広がったんだ。',
     },
     {
       type: 'message',
       side: 'right',
       characterId: 'student',
       expression: 'thinking',
-      text: '<ruby>陽極<rp>(</rp><rt>ようきょく</rt><rp>)</rp></ruby><ruby>側<rp>(</rp><rt>がわ</rt><rp>)</rp></ruby>に<ruby>色<rp>(</rp><rt>いろ</rt><rp>)</rp></ruby>が広がるってことは…<ruby>酸性<rp>(</rp><rt>さんせい</rt><rp>)</rp></ruby>を示すものは<ruby>反対<rp>(</rp><rt>はんたい</rt><rp>)</rp></ruby>の<ruby>陰極<rp>(</rp><rt>いんきょく</rt><rp>)</rp></ruby>に<ruby>向<rp>(</rp><rt>む</rt><rp>)</rp></ruby>かってるんですか？',
+      text: '赤い部分が<ruby>陰極<rt>いんきょく</rt></ruby>側に広がったなら、酸性を示すイオンも陰極に向かったんですか？',
     },
     {
       type: 'message',
       side: 'left',
       characterId: 'teacher',
       expression: 'excited',
-      text: 'そのとおり！H<sup>+</sup>は<strong>＋の<ruby>電気<rp>(</rp><rt>でんき</rt><rp>)</rp></ruby></strong>を帯びているから<ruby>陰極<rp>(</rp><rt>いんきょく</rt><rp>)</rp></ruby>に<ruby>移動<rp>(</rp><rt>いどう</rt><rp>)</rp></ruby>する。だから<ruby>変色部分<rp>(</rp><rt>へんしょくぶぶん</rt><rp>)</rp></ruby>は<ruby>陽極<rp>(</rp><rt>ようきょく</rt><rp>)</rp></ruby><ruby>側<rp>(</rp><rt>がわ</rt><rp>)</rp></ruby>に広がるんだ。<br/><ruby>逆<rp>(</rp><rt>ぎゃく</rt><rp>)</rp></ruby>に、<ruby>水酸化<rp>(</rp><rt>すいさんか</rt><rp>)</rp></ruby>ナトリウム<ruby>水溶液<rp>(</rp><rt>すいようえき</rt><rp>)</rp></ruby>で<ruby>同<rp>(</rp><rt>おな</rt><rp>)</rp></ruby>じ<ruby>実験<rp>(</rp><rt>じっけん</rt><rp>)</rp></ruby>をすると、<ruby>赤色<rp>(</rp><rt>あかいろ</rt><rp>)</rp></ruby>リトマス<ruby>紙<rp>(</rp><rt>し</rt><rp>)</rp></ruby>の<ruby>変色<rp>(</rp><rt>へんしょく</rt><rp>)</rp></ruby>は<strong><ruby>陰極<rp>(</rp><rt>いんきょく</rt><rp>)</rp></ruby><ruby>側<rp>(</rp><rt>がわ</rt><rp>)</rp></ruby></strong>に広がる。OH<sup>−</sup>は<strong>−の<ruby>電気<rp>(</rp><rt>でんき</rt><rp>)</rp></ruby></strong>を帯びているから<ruby>陽極<rp>(</rp><rt>ようきょく</rt><rp>)</rp></ruby>に<ruby>移動<rp>(</rp><rt>いどう</rt><rp>)</rp></ruby>するんだ',
+      text: 'そのとおり！H<sup>+</sup>は＋の電気を帯びているから、−の<ruby>陰極<rt>いんきょく</rt></ruby>に向かうよ。<br/>水酸化ナトリウム水溶液と赤色リトマス紙で試すと、今度は<strong>青い部分が<ruby>陽極<rt>ようきょく</rt></ruby>側</strong>に広がるんだ。−の電気を帯びたOH<sup>−</sup>が、＋の陽極に向かうからだよ。',
     },
     {
       type: 'message',
@@ -281,19 +282,20 @@ export const acidAlkaliPropertyChat: HistoryChat = {
     },
     {
       type: 'summary-point',
-      text: '電気泳動の実験：塩酸で青色リトマス紙の変色は<span class="keyword">陽極側</span>に広がる（H⁺が陰極に移動）。NaOHで赤色リトマス紙の変色は<span class="keyword">陰極側</span>に広がる（OH⁻が陽極に移動）',
+      text: '塩酸では赤色が<strong>陰極側</strong>へ（H⁺の移動）。水酸化ナトリウム水溶液では青色が<strong>陽極側</strong>へ（OH⁻の移動）。',
     },
     {
       type: 'quiz',
-      question: '塩酸を使った電気泳動の実験で、青色リトマス紙の変色が広がるのはどちら側？',
+      question:
+        '塩酸を使った電気泳動の実験で、青色リトマス紙の変色が広がるのはどちら側？',
       options: [
         { letter: 'A', text: '両方同じ', correct: false },
-        { letter: 'B', text: '陰極側', correct: false },
-        { letter: 'C', text: '陽極側', correct: true },
+        { letter: 'B', text: '陰極側', correct: true },
+        { letter: 'C', text: '陽極側', correct: false },
         { letter: 'D', text: '変色しない', correct: false },
       ],
       explanation:
-        '<strong>正解はC「<ruby>陽極<rp>(</rp><rt>ようきょく</rt><rp>)</rp></ruby>側」</strong>です。H⁺は＋の電気を帯びているので<ruby>陰極<rp>(</rp><rt>いんきょく</rt><rp>)</rp></ruby>に<ruby>移動<rp>(</rp><rt>いどう</rt><rp>)</rp></ruby>し、<ruby>変色部分<rp>(</rp><rt>へんしょくぶぶん</rt><rp>)</rp></ruby>は<ruby>陽極<rp>(</rp><rt>ようきょく</rt><rp>)</rp></ruby>側に広がります。',
+        '<strong>正解はB「陰極側」</strong>。青色リトマス紙を赤くするH⁺は、プラスの電気を帯びているので、マイナスの陰極に向かいます。',
     },
     {
       type: 'end',

@@ -80,7 +80,7 @@ export const passiveVoiceChat: HistoryChat = {
       side: 'left',
       characterId: 'teacher',
       expression: 'explaining',
-      text: '<ruby>過去分詞<rt>かこぶんし</rt></ruby>は<ruby>動詞<rt>どうし</rt></ruby>の<ruby>特別<rt>とくべつ</rt></ruby>な形で、<ruby>受<rt>う</rt></ruby>け<ruby>身<rt>み</rt></ruby>の文を作るときなどに使うよ。<br/><br/>ふつうの<ruby>動詞<rt>どうし</rt></ruby>は<ruby>過去形<rt>かこけい</rt></ruby>と<ruby>同<rt>おな</rt></ruby>じ形が<ruby>多<rt>おお</rt></ruby>い：<br/>play → play<strong>ed</strong> / use → us<strong>ed</strong><br/><br/><ruby>特別<rt>とくべつ</rt></ruby>な形のものもある：<br/>write → written / make → made / speak → spoken<br/><br/>もっと<ruby>例文<rt>れいぶん</rt></ruby>を見てみよう！<br/><br/><strong>English is spoken in many countries.</strong><br/>（<ruby>英語<rt>えいご</rt></ruby>は<ruby>多<rt>おお</rt></ruby>くの<ruby>国<rt>くに</rt></ruby>で<ruby>話<rt>はな</rt></ruby>されています。）<br/><br/><strong>This chair is made of wood.</strong><br/>（このいすは<ruby>木<rt>き</rt></ruby>で<ruby>作<rt>つく</rt></ruby>られています。）',
+      text: '<ruby>過去分詞<rt>かこぶんし</rt></ruby>は受け身などに使う形だよ。過去形と同じことも、ちがうこともあるんだ。<br/><strong>原形 → 過去形 → 過去分詞</strong> の順に見よう。<br/>make → made → <strong>made</strong><br/>write → wrote → <strong>written</strong><br/>speak → spoke → <strong>spoken</strong><br/><br/>This chair is made of wood.<br/>（このいすは木で作られています。）<br/>English is spoken in many countries.<br/>（英語は多くの国で話されています。）',
       speakable: [
         'English is spoken in many countries.',
         'This chair is made of wood.',

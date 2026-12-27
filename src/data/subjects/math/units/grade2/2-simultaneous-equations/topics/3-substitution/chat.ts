@@ -85,7 +85,8 @@ export const substitutionChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '$y = x + 3$、$2x + y = 12$ を<ruby>代入法<rt>だいにゅうほう</rt></ruby>で<ruby>解<rt>と</rt></ruby>くと $x$ は？',
+      question:
+        '$y = x + 3$、$2x + y = 12$ を<ruby>代入法<rt>だいにゅうほう</rt></ruby>で<ruby>解<rt>と</rt></ruby>くと $x$ は？',
       options: [
         { letter: 'A', text: '$x = 2$', correct: false },
         { letter: 'B', text: '$x = 4$', correct: false },
@@ -129,12 +130,14 @@ export const substitutionChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '<ruby>代入法<rt>だいにゅうほう</rt></ruby>で<ruby>解<rt>と</rt></ruby>く',
+      title:
+        '<ruby>代入法<rt>だいにゅうほう</rt></ruby>で<ruby>解<rt>と</rt></ruby>く',
       steps: [
         {
           formula: '$x + 2x = 9$',
           animateInsert: true,
-          annotation: '②の $y$ に $2x$ を<ruby>代入<rt>だいにゅう</rt></ruby>！',
+          annotation:
+            '②の $y$ に $2x$ を<ruby>代入<rt>だいにゅう</rt></ruby>！',
         },
         {
           formula: '$3x = 9$',
@@ -144,7 +147,8 @@ export const substitutionChat: HistoryChat = {
         {
           formula: '$x = 3$',
           isResult: true,
-          annotation: '<ruby>両辺<rt>りょうへん</rt></ruby>を3で<ruby>割<rt>わ</rt></ruby>る',
+          annotation:
+            '<ruby>両辺<rt>りょうへん</rt></ruby>を3で<ruby>割<rt>わ</rt></ruby>る',
         },
       ],
     },
@@ -190,17 +194,20 @@ export const substitutionChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '<ruby>代入<rt>だいにゅう</rt></ruby>して<ruby>解<rt>と</rt></ruby>く',
+      title:
+        '<ruby>代入<rt>だいにゅう</rt></ruby>して<ruby>解<rt>と</rt></ruby>く',
       steps: [
         {
           formula: '$2(y + 1) + y = 8$',
           animateInsert: true,
-          annotation: '②の $x$ に $(y + 1)$ を<ruby>代入<rt>だいにゅう</rt></ruby>',
+          annotation:
+            '②の $x$ に $(y + 1)$ を<ruby>代入<rt>だいにゅう</rt></ruby>',
         },
         {
           formula: '$2y + 2 + y = 8$',
           animateInsert: true,
-          annotation: 'かっこを<ruby>展開<rt>てんかい</rt></ruby>（<ruby>分配法則<rt>ぶんぱいほうそく</rt></ruby>）',
+          annotation:
+            'かっこを<ruby>展開<rt>てんかい</rt></ruby>（<ruby>分配法則<rt>ぶんぱいほうそく</rt></ruby>）',
         },
         {
           formula: '$3y + 2 = 8$',
@@ -209,7 +216,8 @@ export const substitutionChat: HistoryChat = {
         {
           formula: '$y = 2,\\ x = 3$',
           isResult: true,
-          annotation: '$y = 2$ を①に<ruby>代入<rt>だいにゅう</rt></ruby>: $x = 2 + 1 = 3$',
+          annotation:
+            '$y = 2$ を①に<ruby>代入<rt>だいにゅう</rt></ruby>: $x = 2 + 1 = 3$',
         },
       ],
     },
@@ -277,17 +285,20 @@ export const substitutionChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '<ruby>変形<rt>へんけい</rt></ruby>してから<ruby>代入<rt>だいにゅう</rt></ruby>',
+      title:
+        '<ruby>変形<rt>へんけい</rt></ruby>してから<ruby>代入<rt>だいにゅう</rt></ruby>',
       steps: [
         {
           formula: '$\\textcircled{1} \\Rightarrow y = 5 - x$',
           animateInsert: true,
-          annotation: '①を $y =$ の<ruby>形<rt>かたち</rt></ruby>に<ruby>変形<rt>へんけい</rt></ruby>',
+          annotation:
+            '①を $y =$ の<ruby>形<rt>かたち</rt></ruby>に<ruby>変形<rt>へんけい</rt></ruby>',
         },
         {
           formula: '$3x + 2(5 - x) = 13$',
           animateInsert: true,
-          annotation: '②の $y$ に $(5 - x)$ を<ruby>代入<rt>だいにゅう</rt></ruby>',
+          annotation:
+            '②の $y$ に $(5 - x)$ を<ruby>代入<rt>だいにゅう</rt></ruby>',
         },
         {
           formula: '$3x + 10 - 2x = 13$',
@@ -335,12 +346,14 @@ export const substitutionChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '<ruby>代入<rt>だいにゅう</rt></ruby>して<ruby>解<rt>と</rt></ruby>く',
+      title:
+        '<ruby>代入<rt>だいにゅう</rt></ruby>して<ruby>解<rt>と</rt></ruby>く',
       steps: [
         {
           formula: '$x - 3(8 - 2x) = -3$',
           animateInsert: true,
-          annotation: '②の $y$ に $(8 - 2x)$ を<ruby>代入<rt>だいにゅう</rt></ruby>',
+          annotation:
+            '②の $y$ に $(8 - 2x)$ を<ruby>代入<rt>だいにゅう</rt></ruby>',
         },
         {
           formula: '$x - 24 + 6x = -3$',
@@ -378,7 +391,8 @@ export const substitutionChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '$x + 2y = 7$、$3x - y = 7$ を<ruby>代入法<rt>だいにゅうほう</rt></ruby>で<ruby>解<rt>と</rt></ruby>くとき、①をどう<ruby>変形<rt>へんけい</rt></ruby>する？',
+      question:
+        '$x + 2y = 7$、$3x - y = 7$ を<ruby>代入法<rt>だいにゅうほう</rt></ruby>で<ruby>解<rt>と</rt></ruby>くとき、①をどう<ruby>変形<rt>へんけい</rt></ruby>する？',
       options: [
         { letter: 'A', text: '$y = 7 - x$', correct: false },
         { letter: 'B', text: '$x = 7 + 2y$', correct: false },
@@ -413,12 +427,14 @@ export const substitutionChat: HistoryChat = {
       title: '<ruby>使<rt>つか</rt></ruby>い<ruby>分<rt>わ</rt></ruby>けガイド',
       steps: [
         {
-          formula: '<ruby>代入法<rt>だいにゅうほう</rt></ruby>が<ruby>向<rt>む</rt></ruby>いているとき',
+          formula:
+            '<ruby>代入法<rt>だいにゅうほう</rt></ruby>が<ruby>向<rt>む</rt></ruby>いているとき',
           annotation:
             '$y = \\circ\\circ$ や $x = \\circ\\circ$ の<ruby>形<rt>かたち</rt></ruby>がそのままある / <ruby>係数<rt>けいすう</rt></ruby>1の<ruby>文字<rt>もじ</rt></ruby>がある',
         },
         {
-          formula: '<ruby>加減法<rt>かげんほう</rt></ruby>が<ruby>向<rt>む</rt></ruby>いているとき',
+          formula:
+            '<ruby>加減法<rt>かげんほう</rt></ruby>が<ruby>向<rt>む</rt></ruby>いているとき',
           annotation:
             '<ruby>同<rt>おな</rt></ruby>じ<ruby>文字<rt>もじ</rt></ruby>の<ruby>係数<rt>けいすう</rt></ruby>がそろっている / <ruby>係数<rt>けいすう</rt></ruby>が<ruby>大<rt>おお</rt></ruby>きい',
         },
@@ -433,7 +449,8 @@ export const substitutionChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '<ruby>問題<rt>もんだい</rt></ruby>A: <ruby>代入法<rt>だいにゅうほう</rt></ruby><ruby>向<rt>む</rt></ruby>き',
+      title:
+        '<ruby>問題<rt>もんだい</rt></ruby>A: <ruby>代入法<rt>だいにゅうほう</rt></ruby><ruby>向<rt>む</rt></ruby>き',
       steps: [
         {
           formula:
@@ -444,7 +461,8 @@ export const substitutionChat: HistoryChat = {
         {
           formula: '$3x + 5x = 16 \\rightarrow 8x = 16 \\rightarrow x = 2$',
           isResult: true,
-          annotation: '$y = 5 \\times 2 = 10$。<ruby>答<rt>こた</rt></ruby>え: $x = 2,\\ y = 10$',
+          annotation:
+            '$y = 5 \\times 2 = 10$。<ruby>答<rt>こた</rt></ruby>え: $x = 2,\\ y = 10$',
         },
       ],
     },
@@ -457,7 +475,8 @@ export const substitutionChat: HistoryChat = {
     },
     {
       type: 'whiteboard',
-      title: '<ruby>問題<rt>もんだい</rt></ruby>B: <ruby>加減法<rt>かげんほう</rt></ruby><ruby>向<rt>む</rt></ruby>き',
+      title:
+        '<ruby>問題<rt>もんだい</rt></ruby>B: <ruby>加減法<rt>かげんほう</rt></ruby><ruby>向<rt>む</rt></ruby>き',
       steps: [
         {
           formula:
@@ -466,7 +485,8 @@ export const substitutionChat: HistoryChat = {
             '$2x$ の<ruby>係数<rt>けいすう</rt></ruby>がそろっている！①−②で $x$ が<ruby>消<rt>き</rt></ruby>える！',
         },
         {
-          formula: '$\\textcircled{1} - \\textcircled{2}: 4y = 8 \\rightarrow y = 2$',
+          formula:
+            '$\\textcircled{1} - \\textcircled{2}: 4y = 8 \\rightarrow y = 2$',
           isResult: true,
           annotation: '$2x - y = 4 \\rightarrow 2x = 6 \\rightarrow x = 3$',
         },
@@ -502,7 +522,8 @@ export const substitutionChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '$y = 3x$、$2x + y = 10$ を<ruby>代入法<rt>だいにゅうほう</rt></ruby>で<ruby>解<rt>と</rt></ruby>くと $x$ は？',
+      question:
+        '$y = 3x$、$2x + y = 10$ を<ruby>代入法<rt>だいにゅうほう</rt></ruby>で<ruby>解<rt>と</rt></ruby>くと $x$ は？',
       options: [
         { letter: 'A', text: '$x = 1$', correct: false },
         { letter: 'B', text: '$x = 3$', correct: false },
@@ -514,7 +535,8 @@ export const substitutionChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '$x + y = 5$、$3x + 2y = 13$ を<ruby>代入法<rt>だいにゅうほう</rt></ruby>で<ruby>解<rt>と</rt></ruby>くと $x$ は？',
+      question:
+        '$x + y = 5$、$3x + 2y = 13$ を<ruby>代入法<rt>だいにゅうほう</rt></ruby>で<ruby>解<rt>と</rt></ruby>くと $x$ は？',
       options: [
         { letter: 'A', text: '$x = 2$', correct: false },
         { letter: 'B', text: '$x = 3$', correct: true },
@@ -526,7 +548,8 @@ export const substitutionChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '次のうち、<ruby>代入法<rt>だいにゅうほう</rt></ruby>で<ruby>解<rt>と</rt></ruby>くのが<ruby>最<rt>もっと</rt></ruby>も<ruby>楽<rt>らく</rt></ruby>なのはどれ？',
+      question:
+        '一方の式がすでに $y=$ の形で、そのままもう一方の式に代入できるのは？',
       options: [
         { letter: 'A', text: '$y = 5x$, $3x + y = 16$', correct: true },
         { letter: 'B', text: '$2x + 3y = 12$, $2x - y = 4$', correct: false },
@@ -534,7 +557,7 @@ export const substitutionChat: HistoryChat = {
         { letter: 'D', text: '$5x + 4y = 23$, $5x + 2y = 17$', correct: false },
       ],
       explanation:
-        'Bは $y = 5x$ の<ruby>形<rt>かたち</rt></ruby>がそのままあるので、<ruby>代入法<rt>だいにゅうほう</rt></ruby>ですぐ<ruby>解<rt>と</rt></ruby>ける！A・C・Dは<ruby>係数<rt>けいすう</rt></ruby>がそろっているので<ruby>加減法<rt>かげんほう</rt></ruby><ruby>向<rt>む</rt></ruby>き。',
+        '$y=5x$ なので、$3x+y=16$ の $y$ を $5x$ に置きかえると $3x+5x=16$ になるよ。',
     },
     {
       type: 'end',

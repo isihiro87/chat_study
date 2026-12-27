@@ -183,24 +183,27 @@ export const chubuHighlandChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question:
-        '北陸地方で伝統的工芸品が発達した背景として正しいものはどれか？',
+      question: '北陸地方の冬の気候は、農家の手工業の発達にどう関係した？',
       options: [
-        { letter: 'A', text: '温暖な気候で農業の合間に行った', correct: false },
-        { letter: 'B', text: '外国からの技術伝来で始まった', correct: false },
+        {
+          letter: 'A',
+          text: '冬も温暖で、屋外で作業しやすかった',
+          correct: false,
+        },
+        { letter: 'B', text: '冬の乾燥を利用して製品を干せた', correct: false },
         {
           letter: 'C',
-          text: '冬の豪雪で農作業ができず副業として手工業が発達した',
+          text: '雪で農作業が難しい時期に、屋内で副業ができた',
           correct: true,
         },
         {
           letter: 'D',
-          text: '大都市の需要に応えるために始まった',
+          text: '冬の日照時間が長く、作業時間を確保できた',
           correct: false,
         },
       ],
       explanation:
-        '<strong>正解はC</strong>です。北陸は冬に<ruby>大量<rp>(</rp><rt>たいりょう</rt><rp>)</rp></ruby>の雪が降る<ruby>豪雪<rp>(</rp><rt>ごうせつ</rt><rp>)</rp></ruby>地帯で、<ruby>農閑期<rp>(</rp><rt>のうかんき</rt><rp>)</rp></ruby>の<ruby>副業<rp>(</rp><rt>ふくぎょう</rt><rp>)</rp></ruby>として<ruby>手工業<rp>(</rp><rt>しゅこうぎょう</rt><rp>)</rp></ruby>が発達し、<ruby>輪島塗<rp>(</rp><rt>わじまぬり</rt><rp>)</rp></ruby>・<ruby>鯖江<rp>(</rp><rt>さばえ</rt><rp>)</rp></ruby>のメガネなどの伝統的工芸品につながりました。',
+        '北陸では雪が多い冬に農作業が難しくなります。農家がその時期の収入を得るために、屋内で手工業に取り組みました。',
     },
     {
       type: 'end',

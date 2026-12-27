@@ -111,15 +111,27 @@ export const electrolyteElectrolysisChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: '蒸留水に電流が流れない理由はどれ？',
+      question: '蒸留水に電流がほとんど流れないのはなぜ？',
       options: [
-        { letter: 'A', text: '蒸留水は非電解質だから', correct: false },
-        { letter: 'B', text: '蒸留水は電気を通しやすいから', correct: false },
-        { letter: 'C', text: '蒸留水の温度が低いから', correct: false },
-        { letter: 'D', text: '蒸留水にイオンが存在しないから', correct: true },
+        { letter: 'A', text: '水分子が全く動かないから', correct: false },
+        {
+          letter: 'B',
+          text: '陽イオンと陰イオンの数が等しいから',
+          correct: false,
+        },
+        {
+          letter: 'C',
+          text: '水分子が電極に引き寄せられるから',
+          correct: false,
+        },
+        {
+          letter: 'D',
+          text: '電気を運ぶイオンがごく少ないから',
+          correct: true,
+        },
       ],
       explanation:
-        '<strong>正解はD</strong>です。<ruby>蒸留水<rp>(</rp><rt>じょうりゅうすい</rt><rp>)</rp></ruby>にはイオンが<ruby>存在<rp>(</rp><rt>そんざい</rt><rp>)</rp></ruby>しないため、電気を<ruby>運<rp>(</rp><rt>はこ</rt><rp>)</rp></ruby>ぶ<ruby>粒子<rp>(</rp><rt>りゅうし</rt><rp>)</rp></ruby>がなく電流が流れません。',
+        '<strong>正解はD</strong>。蒸留水にもわずかにイオンはありますが、電流を運べるイオンがごく少ないためです。',
     },
     {
       type: 'image',

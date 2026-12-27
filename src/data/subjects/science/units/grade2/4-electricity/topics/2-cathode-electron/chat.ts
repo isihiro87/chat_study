@@ -162,15 +162,15 @@ export const cathodeElectronChat: HistoryChat = {
     },
     {
       type: 'quiz',
-      question: 'α線を遮ることができるものはどれ？',
+      question: 'α線の透過力の弱さを示す例として、最も薄く軽い遮へい材はどれ？',
       options: [
         { letter: 'A', text: '鉛の壁', correct: false },
-        { letter: 'B', text: '紙', correct: true },
+        { letter: 'B', text: '紙1枚', correct: true },
         { letter: 'C', text: 'アルミニウム板', correct: false },
         { letter: 'D', text: 'コンクリート', correct: false },
       ],
       explanation:
-        '<strong>正解はB「<ruby>紙<rp>(</rp><rt>かみ</rt><rp>)</rp></ruby>」</strong>です。α<ruby>線<rp>(</rp><rt>せん</rt><rp>)</rp></ruby>は<ruby>透過性<rp>(</rp><rt>とうかせい</rt><rp>)</rp></ruby>が<ruby>最<rp>(</rp><rt>もっと</rt><rp>)</rp></ruby>も<ruby>低<rp>(</rp><rt>ひく</rt><rp>)</rp></ruby>く、<ruby>紙<rp>(</rp><rt>かみ</rt><rp>)</rp></ruby>で<ruby>遮<rp>(</rp><rt>さえぎ</rt><rp>)</rp></ruby>ることができます。β<ruby>線<rp>(</rp><rt>せん</rt><rp>)</rp></ruby>はアルミニウム<ruby>板<rp>(</rp><rt>ばん</rt><rp>)</rp></ruby>、γ<ruby>線<rp>(</rp><rt>せん</rt><rp>)</rp></ruby>は<ruby>鉛<rp>(</rp><rt>なまり</rt><rp>)</rp></ruby>やコンクリートが<ruby>必要<rp>(</rp><rt>ひつよう</rt><rp>)</rp></ruby>です。',
+        '<strong>正解はB「紙1枚」</strong>。ほかの材料でも遮れますが、α線は透過力が弱いため紙1枚で止まります。',
     },
     {
       type: 'end',
