@@ -925,6 +925,7 @@
     const it = current();
     S.units = raw ? R.compileRaw(it.ans) : R.compileKana(it.ans);
     if (EN && rules.case) for (const unit of S.units) unit.romans = [unit.disp];
+    S.activity?.step(S.k+1,S.list.length);
     S.metrics?.begin(it.id,it.ask,it.term||it.ans,S.hide);
     S.u = 0; S.buf = ''; S.revealed = !S.hide; S.lookedNow = false; S.missRun = 0;
     $('ask').textContent = it.ask;
@@ -971,6 +972,7 @@
   function reveal(reason='manual') {
     if (!S.running || S.revealed) return;
     clearTimeout(S.timer);
+    S.activity?.action('reveal');
     S.metrics?.reveal(reason);
     S.revealed = true; S.lookedNow = true;
     const it = current();

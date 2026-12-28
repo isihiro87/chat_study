@@ -90,10 +90,7 @@
       "questions": [
         "eng-gv-q1",
         "eng-gv-q2",
-        "eng-gv-q3",
-        "eng-gv-q11",
-        "eng-gv-q13",
-        "eng-gv-q24"
+        "eng-gv-q11"
       ]
     },
     {
@@ -108,7 +105,10 @@
         "eng-gv-q21",
         "eng-gv-q22",
         "eng-gv-q23",
-        "eng-gv-q25"
+        "eng-gv-q25",
+        "eng-gv-q3",
+        "eng-gv-q13",
+        "eng-gv-q24"
       ]
     }
   ],
@@ -2580,17 +2580,16 @@
       "questions": [
         "math-g1-eq-apps-q4",
         "math-g1-eq-apps-q8",
-        "math-g1-eq-apps-q15",
-        "math-g1-eq-apps-q16"
+        "math-g1-eq-apps-q1",
+        "math-g1-eq-apps-q2",
+        "math-g1-eq-apps-q3",
+        "math-g1-eq-apps-q14"
       ]
     },
     {
       "start": 11,
       "name": "比例式の文章題",
       "questions": [
-        "math-g1-eq-apps-q1",
-        "math-g1-eq-apps-q2",
-        "math-g1-eq-apps-q3",
         "math-g1-eq-apps-q5",
         "math-g1-eq-apps-q6",
         "math-g1-eq-apps-q7",
@@ -2599,7 +2598,6 @@
         "math-g1-eq-apps-q11",
         "math-g1-eq-apps-q12",
         "math-g1-eq-apps-q13",
-        "math-g1-eq-apps-q14",
         "math-g1-eq-apps-q17",
         "math-g1-eq-apps-q18",
         "math-g1-eq-apps-q19",
@@ -2608,7 +2606,9 @@
         "math-g1-eq-apps-q22",
         "math-g1-eq-apps-q23",
         "math-g1-eq-apps-q24",
-        "math-g1-eq-apps-q25"
+        "math-g1-eq-apps-q25",
+        "math-g1-eq-apps-q15",
+        "math-g1-eq-apps-q16"
       ]
     }
   ],
@@ -3427,7 +3427,18 @@
       "questions": [
         "math-g3-ff-q4",
         "math-g3-ff-q5",
-        "math-g3-ff-q6"
+        "math-g3-ff-q6",
+        "math-g3-ff-q13",
+        "math-g3-ff-q14",
+        "math-g3-ff-q15",
+        "math-g3-ff-q17",
+        "math-g3-ff-q22",
+        "math-g3-ff-q25",
+        "math-g3-factoring-formulas-q1",
+        "math-g3-ff-q7",
+        "math-g3-ff-q20",
+        "math-g3-ff-q23",
+        "math-g3-ff-q28"
       ]
     },
     {
@@ -3439,16 +3450,10 @@
         "math-g3-ff-q8",
         "math-g3-ff-q9",
         "math-g3-ff-q10",
-        "math-g3-ff-q13",
-        "math-g3-ff-q14",
-        "math-g3-ff-q15",
         "math-g3-ff-q16",
-        "math-g3-ff-q17",
         "math-g3-ff-q18",
         "math-g3-ff-q19",
         "math-g3-ff-q21",
-        "math-g3-ff-q22",
-        "math-g3-ff-q25",
         "math-g3-ff-q26",
         "math-g3-ff-q27"
       ]
@@ -3457,14 +3462,9 @@
       "start": 31,
       "name": "置き換えを使う因数分解",
       "questions": [
-        "math-g3-factoring-formulas-q1",
-        "math-g3-ff-q7",
         "math-g3-ff-q11",
         "math-g3-ff-q12",
-        "math-g3-ff-q20",
-        "math-g3-ff-q23",
-        "math-g3-ff-q24",
-        "math-g3-ff-q28"
+        "math-g3-ff-q24"
       ]
     }
   ],
@@ -4269,7 +4269,8 @@
         "sci1-pg-q20",
         "sci1-pg-q21",
         "sci1-pg-q22",
-        "sci1-pg-q29"
+        "sci1-pg-q29",
+        "sci1-pg-q4"
       ]
     },
     {
@@ -4279,7 +4280,6 @@
         "sci1-pg-q1",
         "sci1-pg-q2",
         "sci1-pg-q3",
-        "sci1-pg-q4",
         "sci1-pg-q9",
         "sci1-pg-q10",
         "sci1-pg-q11",
@@ -4452,20 +4452,20 @@
         "sci1-gp-q24",
         "sci1-gp-q29",
         "sci1-gp-q34",
-        "sci1-gp-q35"
+        "sci1-gp-q35",
+        "sci1-gp-q11",
+        "sci1-gp-q13",
+        "sci1-gp-q14",
+        "sci1-gp-q15",
+        "sci1-gp-q33"
       ]
     },
     {
       "start": 24,
       "name": "アンモニアの噴水実験と気体の確認",
       "questions": [
-        "sci1-gp-q11",
-        "sci1-gp-q13",
-        "sci1-gp-q14",
-        "sci1-gp-q15",
         "sci1-gp-q30",
         "sci1-gp-q31",
-        "sci1-gp-q33",
         "sci1-gp-q9",
         "sci1-gp-q12",
         "sci1-gp-q17",

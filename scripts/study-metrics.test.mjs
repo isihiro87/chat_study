@@ -13,12 +13,19 @@ function browser({
   navigator = {},
   storage = new Map(),
   date = '2026-12-28T23:59:00+09:00',
+  reports,
   search = '',
 } = {}) {
   let ms = 0;
   const window = new EventTarget(),
     document = new EventTarget(),
     events = [];
+  if (reports) {
+    window.crypto = { randomUUID: () => 'test' };
+    window.itemStats = {
+      save: (unit, review, rows) => reports.push({ unit, review, rows }),
+    };
+  }
   window.gtag = (action, name, params) => events.push({ name, ...params });
   const localStorage = {
     getItem: (key) => storage.get(key) ?? null,
@@ -154,4 +161,56 @@ test('report uses starts, seconds and mature first-use cohorts', () => {
     ])[0].到達者,
     9
   );
+});
+
+test('checkpoints separate cumulative duration from incremental question events', async () => {
+  const reports = [];
+  const { begin, advance } = browser({ reports });
+  const a = begin('quiz', 'test', 'review');
+  a.step(1, 2, 'a');
+  advance(2200);
+  a.answer(2, 0);
+  a.answer(1, 0);
+  a.pause(true);
+  advance(30000);
+  a.pause(false);
+  a.step(2, 2, 'b');
+  advance(1000);
+  a.answer(-1, 1);
+  a.stop(true);
+  a.stop();
+  await Promise.resolve();
+  const rows = reports.flatMap((r) => r.rows);
+  assert.ok(reports.every((r) => r.unit === 'study-v1/quiz/test' && r.review));
+  assert.deepEqual(
+    rows.map((r) => r.state),
+    ['start', 'progress', 'complete']
+  );
+  assert.equal(rows.at(-1).ms, 3200);
+  const events = rows
+    .flatMap((r) => r.events)
+    .filter((e) => e.type === 'answer');
+  assert.deepEqual(
+    events.map((e) => [e.id, e.ms, e.choice]),
+    [
+      ['a', 2200, 2],
+      ['b', 1000, -1],
+    ]
+  );
+});
+test('long study runs are split into bounded event batches', async () => {
+  const reports = [];
+  const { begin, advance } = browser({ reports });
+  const a = begin('chat', 'abc');
+  for (let i = 1; i <= 35; i++) {
+    a.step(i, 35);
+    advance(100);
+    a.action('back');
+  }
+  a.stop();
+  await Promise.resolve();
+  const rows = reports.flatMap((r) => r.rows);
+  assert.ok(rows.every((r, i) => r.seq === i && r.events.length <= 12));
+  assert.equal(rows.flatMap((r) => r.events).length, 70);
+  assert.equal(rows.at(-1).state, 'exit');
 });

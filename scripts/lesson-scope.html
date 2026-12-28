@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>チャットと四択の対応確認</title>
+<style>body{margin:0 auto;padding:20px;max-width:1120px;background:#f4f7fa;font:15px/1.65 system-ui;color:#1d334d}h1{font-size:24px}button,select,input{font:inherit;padding:8px;border:1px solid #bbcbd9;border-radius:8px;background:white;color:inherit;max-width:100%}button[aria-pressed=true]{background:#125f64;color:white}nav{position:sticky;top:0;padding:10px 0;background:#f4f7fa;display:flex;flex-wrap:wrap;gap:6px}details{margin:8px 0;border:1px solid #cedce4;border-radius:10px;background:white;padding:10px 15px}summary{cursor:pointer;font-weight:bold}article{border-top:1px solid #dbdfe8;padding:10px;overflow-wrap:anywhere}small{color:#516989}b{color:#ac4109}em{color:#006d65;font-style:normal;font-weight:bold}a{color:#175ea4}p{margin:6px 0}section{display:grid;gap:12px;grid-template-columns:1fr 1fr}section div{min-width:0;overflow-wrap:anywhere;max-height:66vh;overflow:auto}section p{padding:6px;background:#eef6f7;border-radius:6px}@media(max-width:720px){section{display:block}section div{max-height:44vh}}</style>
+<h1>チャットと四択の対応確認</h1>
+<p>単元を開くと本文と問題を比較できます。個別確認は、担当単元の見直しや説明の補足を勧める問題です。復習として成立する問題も含みます。</p>
+<p>機械照合では、会話・板書・ナレーション・図の説明などを対象に、正答の表記や指定した文法・数学用語を検索。チャット内のクイズ・終了画面・画像の中の文字は対象外です。表記の有無だけで適否は決まりません。</p>
+<nav><button id="focus">個別確認</button><button id="units">全単元</button><button id="math">数学の共通出題先</button><button id="qa">独立版四択</button><select id="subject"><option value="">全教科</option></select><input id="search" type="search" placeholder="単元名・問題・正答・ID"></nav>
+<p id="count"></p><main></main>
+<script id="json" type="application/json">PAYLOAD</script><script>
+const {selected,pages,labels}=JSON.parse(document.getElementById('json').textContent),get=id=>document.getElementById(id),main=document.querySelector('main'),names=new Map(selected.map(l=>[l.id,l.name]));
+let mode='units';
+function el(tag,text,parent){const e=document.createElement(tag);e.textContent=text;parent.appendChild(e);return e}
+function link(url,name,parent){const e=el('a',name,parent);e.href='https://www.chatstudy.jp'+url;e.target='_blank';e.rel='noopener';parent.append('　')}
+for(const [id,name] of Object.entries(labels))el('option',name,get('subject')).value=id;
+function render(){
+ main.replaceChildren();let n=0,total=0;
+ const qa=['qa','math'].includes(mode),s=get('subject').value,k=get('search').value.toLowerCase();
+ get('subject').hidden=qa;
+ document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.id===mode));
+ for(const l of qa?pages:selected){
+ if(!qa&&s&&s!==l.subject||mode==='math'&&l.inbound.length<2)continue;
+ const title=qa?l.name:labels[l.subject]+'　'+l.name;
+ const all=qa?l.items:l.qs;
+ const filtered=all.filter(q=>(mode!=='focus'||q[4]==='個別確認')&&(!k||[title,l.id,l.url,...q].join(' ').toLowerCase().includes(k)));
+ if(!filtered.length)continue;
+ n++;total+=filtered.length;
+ const d=el('details','',main);el('summary',title+'　'+filtered.length+' / '+all.length+'問',d);
+ d.addEventListener('toggle',()=>{
+ if(!d.open||d.children.length>1)return;
+ const box=el('p','',d);
+ if(qa){
+ link(l.url,'四択を開く',box);
+ for(const id of new Set([...l.inbound,...l.links]))link('/chat/'+id+'/',names.get(id)||id,box);
+ if(!l.links.length)el('small','クイズ内に直接のチャットリンクなし',box);
+ }else{
+ link('/chat/'+l.id+'/',l.id,box);
+ if(l.link)link(l.link,'単独チャットからの四択',box);
+ el('small','掲載問題は教科ページ内の四択',box);
+ }
+ const columns=el(qa?'aside':'section','',d);
+ if(!qa){const body=el('div','',columns);l.body.forEach((t,i)=>{let p=el('p','',body);el('small',(i+1)+' '+l.types[i]+'　',p);p.append(t)})}
+ const list=el('div','',columns);
+ for(const q of filtered){const row=el('article','',list);el('small',q[0],row);el('p',q[1],row);el('em',q[2],row);el('p','',row);el(qa||q[4]!=='個別確認'?'small':'b',qa?q[3]:q[4]+'　'+q[5],row);if(!qa)el('p',q[3],row)}
+ });
+ }
+ get('count').textContent=n+(qa?'ページ':'単元')+'　'+total.toLocaleString()+'問'+(qa?'　章末や総復習などの重複を含む。数学の共通出題先は複数の単独チャットから同一の四択へ進むページ。':'');
+}
+for(const b of document.querySelectorAll('button'))b.onclick=()=>{mode=b.id;get('search').value='';render()};
+get('subject').onchange=render;get('search').oninput=render;render();
+</script></html>

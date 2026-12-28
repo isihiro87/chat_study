@@ -258,7 +258,11 @@
     $('input[name=order]:checked')?.value ?? 'sequence';
   let activity;
   function measure(mode) {
-    activity = window.studyMetrics?.begin('quiz', location.pathname.slice('/practice/qa/'.length, -1), mode);
+    activity = window.studyMetrics?.begin(
+      'quiz',
+      location.pathname.slice('/practice/qa/'.length, -1),
+      mode
+    );
   }
   function startRound(count, order, continuous) {
     const pool = scope();
@@ -426,6 +430,7 @@
         delete session.attempts;
       }
     }
+    activity?.answer(index, item.correct);
     session.answers.push(index);
     if (session.answers.length === session.ids.length) activity?.stop(true);
     delete session.choiceOrder;
@@ -531,11 +536,12 @@
         stage.innerHTML =
           bar +
           '<div class="question-card">' +
-          `<div class="prompt">${prompt}</div><div class="options">${session.choiceOrder.map((i, position) => `<button data-choice="${i}" aria-keyshortcuts="${position + 1} ${'ABCD'[position]}"><i>${'ABCD'[position]}</i><span class="choice-text">${formatted(row.answers[i])}</span></button>`).join('')}</div><button class="unknown" data-choice="-1" aria-keyshortcuts="Space">わからない<span class="shortcut">（スペース）</span></button></div>`;
+          `<div class="prompt">${prompt}</div><div class="options${row.answers.some(a => String(a).length > 32) ? ' long-options' : ''}">${session.choiceOrder.map((i, position) => `<button data-choice="${i}" aria-keyshortcuts="${position + 1} ${'ABCD'[position]}"><i>${'ABCD'[position]}</i><span class="choice-text">${formatted(row.answers[i])}</span></button>`).join('')}</div><button class="unknown" data-choice="-1" aria-keyshortcuts="Space">わからない<span class="shortcut">（スペース）</span></button></div>`;
       }
     }
     if (screen === 'question') {
       opened = performance.now();
+      activity?.step(answers.length + 1, count, rows[ids[answers.length]].id);
       window.itemStats?.start();
     }
     stage.querySelector('h2').focus({ preventScroll: true });

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useRef, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Check,
@@ -15,7 +15,7 @@ import { useQuiz } from '../../hooks/useQuiz';
 import type { QuizSavedState } from '../../hooks/useQuiz';
 import type { Quiz, QuizQuestion, Difficulty } from '../../data/types';
 import { MathText } from '../common/MathText';
-import { ProgressIndicator } from '../common/ProgressIndicator';
+
 import { ExploreQuestion } from './ExploreQuestion';
 import QuizSetup, { type QuizSetupConfig } from './QuizSetup';
 import {
@@ -43,6 +43,7 @@ interface TopicNavigationInfo {
 }
 
 interface QuizViewProps {
+  visible?: boolean;
   quiz: Quiz;
   onProgressChange?: (current: number, total: number) => void;
   onComplete?: (score: number, total: number) => void;
@@ -214,6 +215,7 @@ function ReorderQuestionInput({
 }
 
 export function QuizView({
+  visible = true,
   quiz,
   onProgressChange,
   onComplete,
@@ -302,6 +304,51 @@ export function QuizView({
     reviewScore,
     answerTimings,
   } = useQuiz(filteredQuiz, resumeData?.quiz);
+
+  const activity = useRef<StudyActivity | undefined>(undefined);
+  useEffect(
+    () => () => {
+      activity.current?.stop();
+      activity.current = undefined;
+    },
+    [topicId]
+  );
+  useEffect(() => {
+    if (!topicId) return;
+    if (!isStarted || isComplete) {
+      activity.current?.stop(isComplete);
+      activity.current = undefined;
+      return;
+    }
+    if (!visible) {
+      activity.current?.pause(true);
+      return;
+    }
+    if (!currentQuestion) return;
+    activity.current ??= window.studyMetrics?.begin(
+      'quiz',
+      topicId,
+      isReviewMode ? 'review' : resumeData ? 'resume' : 'standard'
+    );
+    activity.current?.pause(false);
+    if (!isAnswered)
+      activity.current?.step(
+        currentIndex + 1,
+        totalQuestions,
+        currentQuestion.id
+      );
+  }, [
+    topicId,
+    isStarted,
+    isComplete,
+    visible,
+    currentQuestion,
+    isReviewMode,
+    resumeData,
+    isAnswered,
+    currentIndex,
+    totalQuestions,
+  ]);
 
   useEffect(() => {
     onProgressChange?.(currentIndex + 1, totalQuestions);
@@ -454,6 +501,16 @@ export function QuizView({
   };
 
   // セットアップ画面
+  // Keep the original option index for grading and analysis.
+  const optionOrder = useMemo(() => {
+    const order = (currentQuestion?.options ?? []).map((_, i) => i);
+    for (let i = order.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [order[i], order[j]] = [order[j], order[i]];
+    }
+    return order;
+  }, [currentQuestion, isReviewMode, setupComplete]);
+
   if (!setupComplete) {
     return (
       <QuizSetup
@@ -681,7 +738,7 @@ export function QuizView({
   return (
     <div className="h-full overflow-y-auto pb-16">
       <div className="mx-auto w-full max-w-md">
-        {/* プログレスドット + 問題文 */}
+        {/* 進捗バー + 問題文 */}
         <div className="px-4 pt-2">
           {isReviewMode && (
             <div className="mb-2 flex justify-center">
@@ -690,17 +747,21 @@ export function QuizView({
               </span>
             </div>
           )}
-          <ProgressIndicator
-            current={currentIndex}
-            total={totalQuestions}
-            variant={isReviewMode ? 'review' : 'default'}
-          />
-
-          <div className="mt-3 rounded-2xl border-2 border-gray-200 bg-white p-4">
-            <div className="mb-1 flex items-center gap-2">
-              <span className="rounded-full bg-gray-100 px-2.5 py-0.5 text-sm font-bold text-gray-600">
-                Q{currentIndex + 1}
+          <div className="flex items-center gap-3 py-1">
+            {!onProgressChange && (
+              <span className="text-sm font-bold text-blue-900">
+                {currentIndex + 1}/{totalQuestions}
               </span>
+            )}
+            <progress
+              aria-label="解答済み"
+              className="h-1.5 w-full overflow-hidden rounded-full [&::-webkit-progress-bar]:bg-blue-100 [&::-webkit-progress-value]:bg-blue-600"
+              max={totalQuestions}
+              value={currentIndex + Number(isAnswered)}
+            />
+          </div>
+          <div className="mt-3 rounded-2xl border border-blue-100 bg-blue-50 p-4">
+            <div>
               {isReorderQuestion && (
                 <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-600">
                   並べ替え
@@ -723,6 +784,7 @@ export function QuizView({
             <div>
               {/* 正誤表示 */}
               <div
+                role="status"
                 className={`rounded-2xl p-4 ${isCorrectAnswer ? 'bg-emerald-50 border-2 border-emerald-300' : 'bg-red-50 border-2 border-red-300'}`}
               >
                 <div className="mb-3 flex items-center gap-2">
@@ -800,7 +862,7 @@ export function QuizView({
               <div className="flex justify-center pt-3">
                 <button
                   onClick={nextQuestion}
-                  className="rounded-full bg-gray-800 px-10 py-3 font-bold text-white transition-transform active:scale-95"
+                  className="w-full rounded-xl bg-blue-700 px-10 py-3 font-bold text-white transition-transform active:scale-95"
                   style={{ fontFamily: "'Zen Maru Gothic', sans-serif" }}
                 >
                   {currentIndex < totalQuestions - 1
@@ -822,22 +884,30 @@ export function QuizView({
               key={`options-${currentIndex}-${isReviewMode}`}
               className="flex flex-col space-y-2.5"
             >
-              {currentQuestion?.options.map((option: string, index: number) => (
-                <button
-                  key={index}
-                  onClick={() => selectAnswer(index)}
-                  className="flex w-full cursor-pointer items-center gap-3 rounded-xl border-2 border-gray-200 bg-white p-3.5 text-left transition-all hover:border-gray-300 hover:bg-gray-50 hover:shadow-sm active:scale-[0.98]"
-                >
-                  <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-gray-100 text-sm font-bold text-gray-600">
-                    {String.fromCharCode(65 + index)}
-                  </span>
-                  <MathText
-                    text={option}
-                    className="flex-1 font-medium text-gray-800"
-                    style={{ fontFamily: "'Noto Sans JP', sans-serif" }}
-                  />
-                </button>
-              ))}
+              {currentQuestion &&
+                optionOrder.map((index, position) => (
+                  <button
+                    key={index}
+                    onClick={() => {
+                      if (!isAnswered)
+                        activity.current?.answer(
+                          index,
+                          currentQuestion.correctIndex
+                        );
+                      selectAnswer(index);
+                    }}
+                    className="flex w-full cursor-pointer items-center min-h-14 gap-3 rounded-2xl border-2 border-blue-100 bg-white p-3 text-left shadow-[0_2px_0_#dbeafe] transition-colors hover:border-blue-400 hover:bg-blue-50 focus-visible:outline-blue-600 active:scale-[0.98]"
+                  >
+                    <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-xl bg-blue-50 text-sm font-bold text-blue-700">
+                      {String.fromCharCode(65 + position)}
+                    </span>
+                    <MathText
+                      text={currentQuestion.options[index]}
+                      className="min-w-0 flex-1 font-medium text-blue-950 [overflow-wrap:anywhere]"
+                      style={{ fontFamily: "'Noto Sans JP', sans-serif" }}
+                    />
+                  </button>
+                ))}
             </div>
           )}
         </div>

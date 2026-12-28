@@ -1,4 +1,3 @@
-import workbook from './generated/math-workbook.json';
 import work from './generated/work-index.json';
 import { plainLabel } from '../utils/ruby';
 import * as source from './generated/topic-registry.generated';
@@ -38,9 +37,7 @@ export const eraMetas: Era[] = [
   })),
 ];
 export const algebraQuizPaths = new Map([
-  ...workbook.flatMap((c) =>
-    c.sections.flatMap((s) => s.links.map((id) => [id, s.path] as const))
-  ),
+  // Only dedicated drills are valid shortcuts. Workbook sections can span several lessons.
   ...[...algebra, ...geometry].map((u) => [u.id, u.path] as const),
 ]);
 

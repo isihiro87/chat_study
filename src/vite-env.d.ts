@@ -23,6 +23,12 @@ interface StudyActivity {
   stop(completed?: boolean): void;
   pause(paused: boolean): void;
   touch(): void;
+  step(position: number, count: number, id?: string): void;
+  answer(choice: number, correct: number): void;
+  action(
+    name: 'back' | 'audio' | 'speed' | 'auto' | 'reveal' | 'skip',
+    value?: number | boolean
+  ): void;
 }
 interface Window {
   studyMetrics?: {

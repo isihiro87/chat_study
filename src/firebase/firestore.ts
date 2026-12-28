@@ -3,6 +3,7 @@ import { db, auth } from './config';
 
 interface QuizAnswerDetail {
   questionIndex: number;
+  questionId?: string;
   correct: boolean;
   chosenOption: number | null;
   correctOption: number;
@@ -27,7 +28,11 @@ interface FlashcardSessionData {
   firstRoundRemembered: number;
   firstRoundTotal: number;
   reviewRounds: number;
-  cardResults: { cardId: string; rememberedCount: number; againCount: number }[];
+  cardResults: {
+    cardId: string;
+    rememberedCount: number;
+    againCount: number;
+  }[];
 }
 
 function getUserId(): string | null {
@@ -48,7 +53,9 @@ export async function saveQuizAttempt(data: QuizAttemptData): Promise<void> {
   }
 }
 
-export async function saveFlashcardSession(data: FlashcardSessionData): Promise<void> {
+export async function saveFlashcardSession(
+  data: FlashcardSessionData
+): Promise<void> {
   const uid = getUserId();
   if (!uid) return;
 
@@ -61,4 +68,3 @@ export async function saveFlashcardSession(data: FlashcardSessionData): Promise<
     console.warn('Failed to save flashcard session:', e);
   }
 }
-

@@ -807,7 +807,7 @@ function beginPlay(retest, originalDeck){
   if(!S.subject._weak&&!S.subject._mix)
     S.session.begin(cfg.subjectId,S.flow===GAME_KEY?GAME_KEY:S.flow==='test'?'recall-v2':'copy-v2',S.flow===GAME_KEY?TRAVEL_SEC:S.testTotal);
   runCountdown(()=>{
-    S.activity=window.studyMetrics?.begin('typing','history/'+cfg.subjectId.replaceAll(':','/'),S.subject._weak||S.original?'review':S.subject._mix?'mix':'standard');
+    S.activity=window.studyMetrics?.begin('typing','history/'+String(cfg.subjectId).replaceAll(':','/'),S.subject._weak||S.original?'review':S.subject._mix?'mix':'standard');
     S.startAt=performance.now(); if(S.flow===GAME_KEY) startTravelClock(); nextQuestion(); });
 }
 
@@ -856,6 +856,7 @@ function nextQuestion(){
   S.hide=d.hide;
   const [ask, ans, term] = d.item;
   const units=compileAnswer(ans, S.subject.mode);
+  S.activity?.step(S.deckPos,S.deck.length);
   S.metrics?.begin(qKey(d.item),ask,term||ans,d.hide);
   S.cur={ ask, ans, term:term||ans, units, idx:0, buf:'', revealed: d.hide?0:units.length, missed:false, missRun:0 };
   clearTimeout(missTimer); $('romanLine').classList.remove('bad'); $('stage').classList.remove('shake');
@@ -875,6 +876,7 @@ function revealAnswer(reason='manual'){
   if(!S.running || !S.hide || !S.cur || S.cur.revealed || $('pauseDialog').open) return;
   clearRevealTimer();
   $('revealBar').style.width='0';
+  S.activity?.action('reveal');
   S.metrics?.reveal(typeof reason==='string'?reason:'manual');
   S.cur.revealed=S.cur.units.length;
   renderGuide();

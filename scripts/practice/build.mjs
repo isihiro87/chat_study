@@ -523,7 +523,7 @@ if (fs.existsSync('dist/typing')) {
     const html = fs.readFileSync(path,'utf8');
     if (!html.includes('/typing/item-stats.js') || html.includes('/study-metrics.js')) continue;
     fs.writeFileSync(path, html
-      .replace('</head>', '<script defer src="/study-metrics.js?v=1"></script></head>')
-      .replace(/(drill|study)\.js\?v=(\d+)/g, '$1.js?v=$2-m1'));
+      .replace('</head>', '<script defer src="/study-metrics.js?v=2"></script></head>')
+      .replace(/(drill|study)\.js\?v=(\d+)/g, '$1.js?v=$2-m2'));
   }
 }

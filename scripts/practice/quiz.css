@@ -1586,3 +1586,19 @@ h2 .gap-sentence {
 .wb-section details a {background:transparent;justify-content:flex-start;text-align:left;}
 .wb-chapter > a {background:#256bde;color:white;}
 .wb-chapter a:hover {filter:brightness(.96);}
+
+.options.long-options {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+.options.long-options button { min-height: 56px; line-height: 1.55; }
+.options button:focus-visible, .unknown:focus-visible {
+  outline: 3px solid #195ec5;
+  outline-offset: 3px;
+}
+.unknown { min-height: 44px; }
+@media (max-width: 640px) {
+  .options button { min-height: 54px; }
+  .prompt h2 { line-height: 1.55; overflow-wrap: anywhere; }
+  .unknown .shortcut { display: none; }
+}

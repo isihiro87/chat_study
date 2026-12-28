@@ -1,3 +1,4 @@
+import { lessonQuestions } from '../data/lessonQuiz';
 import { algebraTopicSeo } from '../utils/chatSeo';
 import { desktopTyping, typingLink } from '../utils/typingLink';
 import { useState, useCallback, useMemo, useEffect } from 'react';
@@ -135,9 +136,7 @@ export function LearningPage() {
               ...loadedContent,
               quiz: {
                 ...loadedContent.quiz,
-                questions: loadedContent.quiz.questions.filter(
-                  (q) => q.type !== 'reorder' && q.options.length === 4
-                ),
+                questions: lessonQuestions(tid, loadedContent.quiz.questions),
               },
             }
           : null
@@ -304,6 +303,7 @@ export function LearningPage() {
         totalQuestions: data.total,
         answers: data.questions.map((q, i) => ({
           questionIndex: i,
+          questionId: q.id,
           correct: data.answers[i] === q.correctIndex,
           chosenOption: data.answers[i],
           correctOption: q.correctIndex,
@@ -558,6 +558,7 @@ export function LearningPage() {
           <QuizView
             key={`${topicId}-${contentKey}`}
             quiz={content.quiz}
+            visible={activeTab === 'quiz'}
             onProgressChange={handleQuizProgressChange}
             onComplete={handleQuizComplete}
             onCompleteWithDifficulties={handleQuizCompleteWithDifficulties}

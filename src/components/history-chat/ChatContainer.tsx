@@ -123,8 +123,27 @@ export function ChatContainer({
     if (!isWaitingForQuiz) recordStep();
     advance();
   }, [advance, recordStep, isWaitingForQuiz]);
+  useEffect(() => {
+    const row = chat.content[shownIndex - 1];
+    if (visible && row)
+      activity.current?.step(
+        shownIndex,
+        totalContent,
+        row.type === 'quiz' && isWaitingForQuiz
+          ? 'step-' + shownIndex
+          : undefined
+      );
+  }, [visible, chat, shownIndex, totalContent, isWaitingForQuiz]);
   const selectAnswer = (choice: number) => {
     recordStep();
+    const row = chat.content[shownIndex - 1];
+    if (row?.type === 'quiz' && isWaitingForQuiz) {
+      activity.current?.step(shownIndex, totalContent, 'step-' + shownIndex);
+      activity.current?.answer(
+        choice,
+        row.options.findIndex((o) => o.correct)
+      );
+    }
     answer(choice);
   };
   useEffect(() => {
@@ -574,6 +593,7 @@ export function ChatContainer({
             onClick={() => {
               stop();
               reader.stop();
+              activity.current?.action('back');
               previous();
             }}
           >
@@ -592,6 +612,7 @@ export function ChatContainer({
                 className="flex min-h-8 items-center gap-1 rounded-lg px-1.5 font-semibold hover:bg-stone-200 aria-pressed:bg-teal-50 aria-pressed:text-teal-800"
                 onClick={() => {
                   if (isSpeaking) stop();
+                  activity.current?.action('audio', !reader.active);
                   reader.toggle();
                 }}
               >
@@ -602,7 +623,10 @@ export function ChatContainer({
                 aria-label="読み上げ速度"
                 className="min-h-8 bg-transparent"
                 value={reader.rate}
-                onChange={(e) => reader.setRate(Number(e.target.value))}
+                onChange={(e) => {
+                  activity.current?.action('speed', Number(e.target.value));
+                  reader.setRate(Number(e.target.value));
+                }}
               >
                 {[0.8, 1, 1.1, 1.2, 1.5].map((rate) => (
                   <option key={rate} value={rate}>
@@ -617,7 +641,10 @@ export function ChatContainer({
               type="checkbox"
               className="size-4 accent-teal-700"
               checked={reader.auto}
-              onChange={(e) => reader.setAuto(e.target.checked)}
+              onChange={(e) => {
+                activity.current?.action('auto', e.target.checked);
+                reader.setAuto(e.target.checked);
+              }}
             />
             自動で進む
           </label>

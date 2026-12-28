@@ -1,3 +1,4 @@
+import { lessonQuestions } from '../src/data/lessonQuiz.ts';
 // Run with node --import tsx scripts/verify-study-units.mjs
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -38,15 +39,22 @@ for (const t of source.topicMetas) {
     assert.ok(chat.content.at(-1).points.length, topic.id);
     const qs = data.quiz.questions.filter(choice);
     assert.ok(qs.length, topic.id);
-    const seen = new Set();
-    for (const q of qs) {
-      const options = q.options.map(chatLabel);
-      const label = topic.id + '/' + q.id;
-      assert.ok(options.every(Boolean) && options[q.correctIndex], label);
-      assert.equal(new Set(options).size, 4, label);
-      const key = JSON.stringify([chatLabel(q.question),options[q.correctIndex]]);
-      assert.ok(!seen.has(key),label);
-      seen.add(key);
+    const focused = lessonQuestions(topic.id, data.quiz.questions);
+    assert.ok(focused.length >= 3, topic.id);
+    for (const set of [qs, focused]) {
+      const seen = new Set();
+      for (const q of set) {
+        const options = q.options.map(chatLabel);
+        const label = topic.id + '/' + q.id;
+        assert.ok(options.every(Boolean) && options[q.correctIndex], label);
+        assert.equal(new Set(options).size, 4, label);
+        const key = JSON.stringify([
+          chatLabel(q.question),
+          options[q.correctIndex],
+        ]);
+        assert.ok(!seen.has(key), label);
+        seen.add(key);
+      }
     }
     ids.push(...qs.map((q) => q.id));
     const after = chatFigures(chat);
