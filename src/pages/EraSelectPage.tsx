@@ -1,3 +1,5 @@
+import { MathWorkbook } from '../components/MathWorkbook';
+import workbook from '../data/generated/math-workbook.json';
 import {
   UnitBackground,
   UnitProgress,
@@ -94,10 +96,12 @@ export function EraSelectPage() {
           subject={subjectId}
           title={'中' + selectedGrade + 'の' + subject.name}
           detail={
-            singleEra
-              ? ''
-              : filteredEras.length +
-                (subjectId === 'history' ? 'つの時代' : '分野')
+            subjectId === 'math'
+              ? workbook.filter((c) => c.grade === selectedGrade).length + '章'
+              : singleEra
+                ? ''
+                : filteredEras.length +
+                  (subjectId === 'history' ? 'つの時代' : '分野')
           }
           total={total}
           completed={completed}
@@ -114,7 +118,9 @@ export function EraSelectPage() {
             まとめクイズ
           </Link>
         </div>
-        {singleEra ? (
+        {subjectId === 'math' ? (
+          <MathWorkbook grade={selectedGrade} progress={progress} />
+        ) : singleEra ? (
           <UnitList
             subject={subjectId}
             topics={directTopics}
@@ -172,7 +178,7 @@ export function EraSelectPage() {
         )}
         {subjectId === 'math' && !!total && (
           <a
-            href="/practice/qa/subject/math/"
+            href={`/practice/qa/subject/math/chu${selectedGrade}/`}
             className="my-4 block rounded-xl bg-teal-50 p-4 text-center font-bold text-teal-800"
           >
             代数・図形・確率・データの四択クイズ ›

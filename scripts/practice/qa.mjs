@@ -1,3 +1,4 @@
+import workbook from '../../src/data/generated/math-workbook.json' with {type:'json'};
 import fs from 'node:fs';
 const root = '/practice/qa/';
 const site = 'https://www.chatstudy.jp';
@@ -147,6 +148,15 @@ export function buildQA({
       )
       .map((t) => ({ id: chatId(t), title: t.title }));
   }
+  const lessonNames=new Map(bySubject.math.map(t=>[t.id,t.title]));
+  const chapterList=(chapters,workUnits)=>chapters.map(c=>{
+  const links=c.sections.map(s=>{
+    const u=workUnits.find(t=>t.path===s.path);
+    const more=s.links.slice(1).map(id=>'<a href="/chat/'+id+'/">'+escape(lessonNames.get(id))+' ›</a>').join('');
+    return '<section class="wb-section"><h3><span>'+s.order+'</span>'+escape(s.name)+'</h3><div><a href="/chat/'+s.links[0]+'/">チャットで学ぶ</a><a href="'+s.path+'">四択クイズ（'+u.questions.length+'問）</a></div>'+(more?'<details><summary>テーマ別の解説（'+(s.links.length-1)+'）</summary>'+more+'</details>':'')+'</section>'
+  }).join('');
+  return '<section class="wb-chapter"><h2>第'+c.chapter+'章　'+escape(c.title)+'</h2>'+links+(c.sections.length>1?'<a href="'+c.path+'">章全体から出題 ›</a>':'')+'</section>';
+  }).join('');
   const library = root + 'cards/';
   const categories = Object.entries(subjects);
   const games = choices.flatMap((g) =>
@@ -181,7 +191,7 @@ export function buildQA({
     const math =
       path.startsWith(root + 'algebra/') ||
       path.startsWith(root + 'geometry/') ||
-      path === subjectPath('math');
+      path.startsWith(subjectPath('math'));
     const reference = references.get(path);
     const lookup = reference
       ? `<a class="archive lookup-link" href="${reference.href}">${escape(reference.title)}　›</a>`
@@ -229,7 +239,7 @@ export function buildQA({
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${escape(title)}｜クイズでスタディ</title><meta name="description" content="${escape(desc)}"><link rel="canonical" href="${canonical}">
 <meta property="og:title" content="${escape(title)}"><meta property="og:description" content="${escape(desc)}"><meta property="og:url" content="${canonical}"><meta property="og:type" content="website"><meta property="og:locale" content="ja_JP"><meta property="og:site_name" content="クイズでスタディ"><meta property="og:image" content="${site}/practice/share.png"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/favicon.png"><link rel="stylesheet" href="${root}quiz.css?v=14"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap">
+<link rel="icon" href="/favicon.png"><link rel="stylesheet" href="${root}quiz.css?v=15"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap">
 <script type="application/ld+json">${JSON.stringify(ld).replaceAll('<', '\\u003c')}</script>${kind === 'play' ? '<script defer src="/typing/ranking-config.js"></script><script defer src="/typing/item-stats.js"></script><script defer src="/typing/ranking.js?v=16"></script>' : ''}<link rel="stylesheet" href="/typing/mix.css"><script defer src="/typing/mix.js?v=4"></script><script defer src="${root}quiz.js?v=12"></script></head>
 <body class="${kind}">${menu(math)}<main>${bread}${body}${lookup}</main><footer><a href="/practice/terms/">用語一覧</a><a href="${root}">一問一答トップ</a>${math ? '' : '<a href="/typing/top/">タイプでスタディ</a>'}<a href="/practice/">練習問題</a><a href="/">チャットでスタディ</a></footer></body></html>`
     );
@@ -281,6 +291,7 @@ export function buildQA({
       [[n, path]],
       hero(n + 'の一問一答', '練習する内容を選ぼう') +
         tabs(s) +
+        (s==='math'?'<div class="grades">'+[1,2,3].map(g=>'<a href="'+path+'chu'+g+'/"><b>中'+g+'</b>'+workbook.filter(c=>c.grade===g).length+'章　›</a>').join('')+'</div>':'')+
         cards(list) +
         (s === 'math'
           ? '<a class="archive" href="/practice/math/">数学の練習問題とプリント　›</a>'
@@ -288,7 +299,13 @@ export function buildQA({
       'subject'
     );
   }
-  for (const { slug, subject, label, path, units, bundles = [] } of choices) {
+  for(const g of [1,2,3]){
+    const path=subjectPath('math')+'chu'+g+'/';
+    const chapters=workbook.filter(c=>c.grade===g);
+    const title='中'+g+'数学の一問一答とチャット解説';
+    publish(path,title+'｜章別の四択問題',title+'。'+chapters.map(c=>c.title).join('、')+'を章と単元で選んで復習。',[['数学',subjectPath('math')],['中'+g,path]],hero(title,'第1章から順に、学びたい単元を選ぼう')+chapterList(chapters,choices.flatMap(g=>g.workUnits??[])));
+  }
+  for (const { slug, subject, label, path, units, bundles = [],workUnits=[] } of choices) {
     const trail = [
       [subjects[subject], subjectPath(subject)],
       [
@@ -408,10 +425,10 @@ export function buildQA({
                 .join('、') +
               'など、授業の範囲に合わせて復習できます。',
         [...trail, [gradeName(g), gradePath(g)]],
-        heading(name, '練習する単元を選ぼう') + sections(set)
+        heading(name, '練習する単元を選ぼう') + (subject==='math'?chapterList(workbook.filter(c=>c.slug===slug&&c.grade===Number(g.at(-1))),workUnits)+'<h2>解き方別の集中練習</h2>':'')+ sections(set)
       );
     }
-    for (const unit of [...units, ...bundles]) {
+    for (const unit of [...units, ...bundles,...workUnits]) {
       const { grade, parts, questions, desc, title, name, typing } = unit;
       const graded = grades.includes(grade);
       const back = graded ? gradePath(grade) : path;
@@ -422,7 +439,7 @@ export function buildQA({
       const explain = related.length
         ? `<details class="explore"><summary>この範囲をチャットで学ぶ</summary>${related.map((t) => `<a href="/chat/${t.id}/">${escape(t.title)}　›</a>`).join('')}</details>`
         : '';
-      const siblings = (unit.members ? bundles : units).filter(
+      const siblings = (unit.work ? workUnits.filter(u=>!!u.members===!!unit.members) : unit.members ? bundles : units).filter(
         (u) => (u.grade || '') === (grade || '')
       );
       const position = siblings.indexOf(unit);
@@ -465,7 +482,7 @@ export function buildQA({
       const mathTopic = unit.members
         ? unit.field
         : unit.field + '「' + name + '」';
-      const mathTitle =
+      const mathTitle = unit.work ? title+'｜四択クイズ・解説付き' :
         gradeName(grade || '') +
         '数学｜' +
         mathTopic +
@@ -498,7 +515,7 @@ export function buildQA({
               '・4択' +
               questions.length +
               '問',
-        subject === 'math'
+        unit.work ? desc : subject === 'math'
           ? unit.members
             ? desc + '範囲全体からも、単元を絞っても練習できます。'
             : gradeName(grade) +

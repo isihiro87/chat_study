@@ -1,0 +1,91 @@
+#1 正の数・負の数
+正負の数と絶対値|pos-neg-meaning||pos-neg-meaning:1-16
+正負の数の加法・減法|add-sub|add subtract|add-sub:1-6
+正負の数の乗法・除法|mul-div|multiply divide|mul-div:1-6
+累乗と四則混合計算|various|power order|various:1-10
+数の広がり・素因数分解と正負の数の利用|various.2||various:12-18
+#1 文字の式
+文字を使った式と代入|lit-notation|value|lit-notation:1-10,13-16
+項・係数と同類項の計算|lit-calc|like|lit-notation:11-12 lit-calc:1-4
+かっこのある文字式と乗除|lit-calc.2|distribute|lit-calc:7-16
+等式と不等式|lit-relations*||lit-relations:1-16
+#1 方程式
+方程式の解・等式の性質と移項|eq-basics|transpose linear both|eq-basics:1-6
+小数・分数の方程式と比例式|eq-fractions eq-apps|fraction|eq-fractions:1-5 eq-apps:1-4,16
+方程式と比例式の文章題|eq-apps.2||eq-apps:5-15,17
+#1 変化と対応
+関数と比例|proportion|proportion|proportion:1-8
+座標と比例のグラフ|proportion.2||graphs:1-8,12-13,15-16
+反比例の式とグラフ|inverse*|inverse|inverse:1-7 graphs:9-11,14
+比例と反比例の利用|graphs*||@variation
+#1 平面図形
+直線・線分・半直線と角|+lines||plane-move:1-7
+平行移動・回転移動・対称移動|+move||plane-move:8-16
+基本の作図とその利用|+construct|bisector|plane-construction:1-9,11-16
+円とおうぎ形|arc|arc sector|circle-fan:1-6
+#1 空間図形
+角柱・角錐と正多面体|+solids||space-solids:1-8,10
+空間の位置関係・回転体と投影図|+space||space-solids:11-12,14-18
+立体の体積と表面積|prism|prism pyramid cylinder cone|space-measure:1-18
+#1 データの活用
+度数分布・ヒストグラムと代表値|+data|relative mean median spread|data-analysis:4,6,10-12,18
+実験の結果にもとづく確率|+trial||@trial
+#2 式の計算
+単項式・多項式と式の加減|monomial-poly* poly-add-sub|subtract-polynomials|monomial-poly:1-16 poly-add-sub:1-6
+いろいろな多項式の計算|poly-add-sub.2||poly-add-sub:7-17
+単項式の乗法・除法|mono-mul-div*|product quotient|mono-mul-div:1-8
+文字式による説明と等式の変形|literal-expr*|isolate|literal-expr:1-14
+#2 連立方程式
+連立方程式の解と加減法|simul-eq-basics* elimination*|elimination|simul-eq-basics:1-8
+代入法といろいろな連立方程式|substitution* various-simul-eq*|substitution|@system
+個数・代金・割合の文章題|simul-eq-apps*|tickets|simul-eq-apps:1-8
+速さと濃度の文章題|simul-eq-apps-adv*||simul-eq-apps-adv:1-6,8-10,14-16
+#2 一次関数
+一次関数の変化の割合とグラフ|linear-func-meaning slope-intercept|slope intercept|linear-func-meaning:1-8
+一次関数の式の求め方|find-linear-eq|line|find-linear-eq:1-8
+方程式のグラフと直線の交点|eq-and-graphs||eq-and-graphs:1-16
+一次関数の利用|linear-func-apps*||linear-func-apps:1-16
+#2 図形の調べ方
+対頂角・平行線と三角形の角|parallel|parallel exterior|angles:1-8
+多角形の角と三角形の合同条件|+congruence|polygon|congruence:1-13
+仮定・結論と証明の進め方|+proof||congruence:14-18 @proof
+#2 図形の性質と証明
+二等辺三角形の性質とその逆|isosceles|isosceles|triangles:1-9,12-17
+直角三角形の合同条件|+right||triangles:10-11 @right
+平行四辺形の性質|parallelogram|parallelogram|quadrilaterals:1-5,8,17
+平行四辺形になる条件|+conditions||quadrilaterals:6-7 @conditions
+特別な四角形と平行線・面積|+area||quadrilaterals:9-16 @equalarea
+#2 場合の数と確率
+場合の数と確率の求め方|+counting|marbles|probability:1-11
+組み合わせ・余事象と確率の利用|cards|cards without-replacement|probability:12-19
+#2 箱ひげ図とデータの活用
+四分位数と箱ひげ図の読み取り|quartile|quartile iqr|boxplot:1-12
+#3 式の展開と因数分解
+多項式の乗法と展開|expansion-basics*|expand|expansion-basics:1-8
+乗法公式と置き換えによる展開|expansion-formulas* expansion-advanced*|square|expansion-formulas:1-6 expansion-advanced:1-5
+共通因数と公式による因数分解|factoring-basics* factoring-formulas*|common factor|factoring-formulas:1-6
+式の値と整数の性質の証明|calc-applications*||calc-applications:1-16
+#3 平方根
+平方根の意味と大小|sqrt-meaning*||sqrt-meaning:1-16
+根号の乗除と分母の有理化|sqrt-mul-div* rationalization*|simplify rationalize|sqrt-mul-div:1-8
+根号の加減・展開と利用|sqrt-add-expand*|radical-add|sqrt-add-expand:1-12
+#3 二次方程式
+因数分解と平方根を使う解き方|quad-eq-basics* quad-eq-factoring*|square-root quadratic|quad-eq-basics:1-6
+平方完成と解の公式|quad-formula*|formula|quad-formula:1-6
+二次方程式の文章題と動点|quad-eq-apps*||quad-eq-apps:1-16
+#3 関数 y＝ax²
+比例定数と放物線のグラフ|quad-func-parabola*|parabola|quad-func-parabola:1-20
+変域と変化の割合|quad-func-range* rate-of-change*|rate|quad-func-range:1-20
+日常の事象と関数|quad-func-real*||quad-func-real:1-16
+#3 図形と相似
+相似な図形と三角形の相似条件|+similar|length|@similar
+平行線と線分の比|+ratio||@ratio
+中点連結定理とその利用|+midpoint||@midpoint
+相似比・面積比・体積比とその利用|area|area volume|area-volume-ratio:1-12
+#3 円の性質
+円周角・中心角と定理の逆|inscribed|inscribed central|@circle
+#3 三平方の定理
+直角三角形の3辺の関係と定理の逆|hypotenuse|hypotenuse leg|pythagorean-meaning:1-20
+平面・空間図形への利用|diagonal|diagonal|pythagorean-plane:1-15 pythagorean-space:1-15
+#3 標本調査とデータの活用
+全数調査・無作為抽出と推定|estimate|estimate capture|sampling-meaning:1-18

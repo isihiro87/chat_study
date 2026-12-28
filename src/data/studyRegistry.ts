@@ -1,3 +1,5 @@
+import workbook from './generated/math-workbook.json';
+import work from './generated/work-index.json';
 import { plainLabel } from '../utils/ruby';
 import * as source from './generated/topic-registry.generated';
 import type { TopicMeta } from './generated/topic-registry.generated';
@@ -35,9 +37,12 @@ export const eraMetas: Era[] = [
     order: 100 + grade,
   })),
 ];
-export const algebraQuizPaths = new Map(
-  [...algebra, ...geometry].map((u) => [u.id, u.path])
-);
+export const algebraQuizPaths = new Map([
+  ...workbook.flatMap((c) =>
+    c.sections.flatMap((s) => s.links.map((id) => [id, s.path] as const))
+  ),
+  ...[...algebra, ...geometry].map((u) => [u.id, u.path] as const),
+]);
 
 export const topicMetas: TopicMeta[] = [];
 export const contentLoaders: typeof source.contentLoaders = {};
@@ -164,6 +169,13 @@ type Lesson = {
   questions: import('./types').QuizQuestion[];
 };
 async function algebraLesson(id: string) {
+  if (id.startsWith('math-work-'))
+    return (
+      (await import('./generated/work-lessons.json')).default as Record<
+        string,
+        Lesson
+      >
+    )[id];
   if (id.startsWith('math-geometry-'))
     return (
       (await import('./generated/geometry-lessons.json')).default as Record<
@@ -175,14 +187,15 @@ async function algebraLesson(id: string) {
     .default as Record<string, Lesson>;
   return lessons[id];
 }
-for (const [order, u] of [...algebra, ...geometry].entries()) {
+for (const [order, u] of [...algebra, ...geometry, ...work].entries()) {
   const { id, grade, name, field } = u;
   topicMetas.push({
     id,
     chatId: id,
     eraId:
-      (id.startsWith('math-geometry-') ? 'math-geometry-' : 'math-algebra-') +
-      grade,
+      (id.startsWith('math-geometry-') || id.startsWith('math-work-')
+        ? 'math-geometry-'
+        : 'math-algebra-') + grade,
     name,
     subtitle: field,
     icon: '📝',

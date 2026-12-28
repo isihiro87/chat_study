@@ -1,5 +1,11 @@
+import workbook from '../data/generated/math-workbook.json';
 import { useMemo } from 'react';
-import { getTopic, getTopicsByEra, getErasBySubject, getEra } from '../data/subjects/registry';
+import {
+  getTopic,
+  getTopicsByEra,
+  getErasBySubject,
+  getEra,
+} from '../data/subjects/registry';
 import type { TopicMeta } from '../data/subjects/registry';
 
 interface TopicNavigation {
@@ -9,15 +15,27 @@ interface TopicNavigation {
   eraId: string | null;
 }
 
-export function useTopicNavigation(topicId: string | undefined): TopicNavigation {
+export function useTopicNavigation(
+  topicId: string | undefined
+): TopicNavigation {
   return useMemo(() => {
     if (!topicId) {
-      return { prevTopic: null, nextTopic: null, currentTopic: null, eraId: null };
+      return {
+        prevTopic: null,
+        nextTopic: null,
+        currentTopic: null,
+        eraId: null,
+      };
     }
 
     const currentTopic = getTopic(topicId);
     if (!currentTopic) {
-      return { prevTopic: null, nextTopic: null, currentTopic: null, eraId: null };
+      return {
+        prevTopic: null,
+        nextTopic: null,
+        currentTopic: null,
+        eraId: null,
+      };
     }
 
     const eraId = currentTopic.eraId;
@@ -36,13 +54,26 @@ export function useTopicNavigation(topicId: string | undefined): TopicNavigation
       allTopicsFlat.push(...topics);
     }
 
+    if (currentEra.subjectId === 'math') {
+      const order = new Map(
+        workbook
+          .flatMap((c) => c.sections.flatMap((s) => s.links))
+          .map((id, i) => [id, i])
+      );
+      allTopicsFlat.sort(
+        (a, b) => (order.get(a.id) ?? Infinity) - (order.get(b.id) ?? Infinity)
+      );
+    }
     const currentIndex = allTopicsFlat.findIndex((t) => t.id === topicId);
     if (currentIndex === -1) {
       return { prevTopic: null, nextTopic: null, currentTopic, eraId };
     }
 
     const prevTopic = currentIndex > 0 ? allTopicsFlat[currentIndex - 1] : null;
-    const nextTopic = currentIndex < allTopicsFlat.length - 1 ? allTopicsFlat[currentIndex + 1] : null;
+    const nextTopic =
+      currentIndex < allTopicsFlat.length - 1
+        ? allTopicsFlat[currentIndex + 1]
+        : null;
 
     return { prevTopic, nextTopic, currentTopic, eraId };
   }, [topicId]);

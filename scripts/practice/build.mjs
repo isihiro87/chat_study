@@ -1,3 +1,4 @@
+import {workbookUnits} from './workbook.mjs';
 import { geometry } from './geometry.mjs';
 import { buildActivities } from './activities.mjs';
 import { buildLab } from './lab/build.mjs';
@@ -285,8 +286,10 @@ const mathGames = [algebra, geometry].map((build) =>
 );
 supplement([...choices, ...mathGames], esc);
 writeMix(choices, 'dist/practice/qa/mix-catalog');
-for (const { slug, units } of mathGames) {
-  const sets = units.map((u) => ({
+for (const game of mathGames) {
+  const {slug, units}=game;
+  game.workUnits=workbookUnits(game);
+  const sets = [...units,...game.workUnits.filter(u=>!u.members)].map((u) => ({
     unit: u.id,
     name: u.title,
     path: u.path,

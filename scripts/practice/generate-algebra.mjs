@@ -1,3 +1,4 @@
+import {generateWorkbook} from './workbook.mjs';
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import { geometry } from './geometry.mjs';
@@ -99,3 +100,5 @@ for (const build of [algebra, geometry]) {
   }))
     fs.writeFileSync(new URL(file + '.json', dir), JSON.stringify(data) + '\n');
 }
+
+generateWorkbook(dir);

@@ -628,7 +628,7 @@ export function LearningPage() {
           onStart={() => {
             setShowSummaryPopup(false);
             const nextPath = nextTopic
-              ? `/subjects/${subjectId}/eras/${eraId}/topics/${nextTopic.id}`
+              ? `/subjects/${subjectId}/eras/${nextTopic.eraId}/topics/${nextTopic.id}`
               : undefined;
             navigate(`/subjects/${subjectId}/random-quiz`, {
               state: {

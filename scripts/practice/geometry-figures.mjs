@@ -105,3 +105,24 @@ export function cuboid(x, y, z) {
     '直方体の空間対角線を赤、底面の対角線を破線で示した見取り図。単位はcm。'
   );
 }
+
+export function parallelCut(t) {
+  const a = [110, 20],
+    b = [32, 134],
+    c = [226, 134];
+  const point = (end) => a.map((v, i) => v + t * (end[i] - v));
+  const d = point(b),
+    e = point(c);
+  return figure(
+    line(a, b) +
+      line(b, c) +
+      line(c, a) +
+      line(d, e, 'accent') +
+      note(110, 10, 'A') +
+      note(22, 140, 'B') +
+      note(236, 140, 'C') +
+      note(d[0] - 14, d[1], 'D') +
+      note(e[0] + 14, e[1], 'E'),
+    '三角形ABCの辺AB上のDと辺AC上のEを結んだ図'
+  );
+}
