@@ -9,6 +9,26 @@ export function chatLabel(text: string) {
     .trim();
 }
 
+export function algebraTopicSeo(
+  id: string,
+  name: string,
+  field: string,
+  grade?: number
+) {
+  if (!id.startsWith('math-algebra-')) return;
+  const label = '中' + grade + '数学';
+  return {
+    title: label + '｜' + field + '「' + name + '」の確認テスト10問',
+    description:
+      label +
+      'の' +
+      field +
+      'から「' +
+      name +
+      '」を10問の四択で確認。チャットで例題と途中式を確認してから、答えと解説で復習できます。',
+  };
+}
+
 export function chatSeo(
   chat: HistoryChat,
   subject: string,
@@ -25,6 +45,26 @@ export function chatSeo(
     item.type === 'quiz' ? [chatLabel(item.question)] : []
   );
   const detail = chatLabel(subtitle).replace(/をマスター$|を理解しよう$/, '');
+  if (chat.id.startsWith('math-algebra-')) {
+    const ask = chat.content.find((item) => item.type === 'message');
+    const intro = ask?.type === 'message' ? chatLabel(ask.text) : '';
+    return {
+      title: label + '｜' + detail + '「' + name + '」の解き方と例題',
+      description:
+        label +
+        'の' +
+        detail +
+        '「' +
+        name +
+        '」を会話と板書で解説。' +
+        (!/[\\{}]/.test(intro) ? intro : '') +
+        '途中式を一つずつ追い、確認問題' +
+        questions.length +
+        '問で理解を確かめられます。',
+      sections,
+      questions,
+    };
+  }
   const question = questions.find(
     (q) =>
       q.length >= 8 &&

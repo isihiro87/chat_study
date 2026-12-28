@@ -74,7 +74,7 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(['subjectId','mode','param','started'])
         && request.resource.data.started == request.time
         && request.resource.data.subjectId is string && request.resource.data.subjectId.size() <= 64
-        && request.resource.data.mode in ['recall-v2','copy-v2','nenpyo']
+        && request.resource.data.mode in ['recall-v2','copy-v2','nenpyo','quiz-v1']
         && request.resource.data.param is int && request.resource.data.param > 0 && request.resource.data.param <= 5000;
       allow update: if resource.data.keys().hasAll(['started'])
         && request.resource.data.keys().hasOnly(['finished','doc','correct','misses','recalled','completed','millis'])
@@ -95,6 +95,15 @@ service cloud.firestore {
       return d.mode=='nenpyo' ? travelScore(d,r) :
         (d.param==r.completed && math.abs(d.score-expected)<=0.500001);
     }
+    function quizScore(d,r,pct) {
+      let seconds = (r.millis / 1000.0 + 10 * r.misses) / r.completed;
+      let accuracy = r.correct * 1.0 / r.completed;
+      let bonus = math.floor(60 * r.correct * (accuracy * accuracy) / math.sqrt(seconds));
+      return d.subjectId.matches('quiz-[a-z0-9_-]+') && d.era==d.subjectId
+        && d.param==r.completed && r.correct+r.misses==r.completed && r.recalled==0
+        && r.millis>=250*r.completed && d.kpm==0 && d.acc==pct
+        && d.score==100*r.correct+bonus;
+    }
     function verifiedRun(d,doc) {
       let path=/databases/$(database)/documents/rankRuns/$(d.runId);
       let begin=get(path).data;
@@ -106,11 +115,11 @@ service cloud.firestore {
         && request.time-begin.started>=duration.value(r.millis-200,'ms')
         && r.completed is int && r.completed>0 && r.completed<=5000
         && r.recalled is int && r.recalled>=0 && r.recalled<=r.completed
-        && r.correct is int && r.correct>=r.completed && r.correct<=500000
+        && r.correct is int && r.correct>=0 && r.correct<=500000
         && r.misses is int && r.misses>=0 && r.misses<=500000
-        && d.kpm<=1200 && math.abs(d.kpm-r.correct*60000.0 / r.millis)<=0.501
+        && (d.mode=="quiz-v1" ? quizScore(d,r,pct) : (r.correct>=r.completed && d.kpm<=1200 && math.abs(d.kpm-r.correct*60000.0 / r.millis)<=0.501
         && d.acc== (r.misses==0?100:(pct>=100?99:pct))
-        && scoreMatches(d,r);
+        && scoreMatches(d,r)));
     }
     function isValidRanking(d,doc) {
       return d.keys().hasOnly(['name','score','subjectId','era','mode','param','acc','kpm','rank','created_at','runId'])

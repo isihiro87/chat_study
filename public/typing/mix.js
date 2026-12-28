@@ -239,5 +239,5 @@ window.studyMix = (() => {
     }
   }
   if (!qa && enabled && window.startTypingMix) queueMicrotask(launch);
-  return { mark, quizBank, wanted, launch, picker };
+  return { mark, mastered, quizBank, wanted, launch, picker };
 })();

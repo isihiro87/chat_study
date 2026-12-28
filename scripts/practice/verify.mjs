@@ -1,4 +1,5 @@
 // Run from marutto-study after npm run build with node scripts/practice/verify.mjs
+import './verify-algebra.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -102,11 +103,20 @@ for (const path of paths) {
     if (rows.length && /\/(souri|tenno)\//.test(path)) {
       assert.doesNotMatch(html, /name="order"|id="counts"/, path);
       const ids = [...html.matchAll(/data-reign="(\d+)"/g)].map((m) => +m[1]);
-      const spans = [...html.matchAll(/<option value="(\d+)-(\d+)"/g)].flatMap(
-        ([, a, b]) => ids.filter((n) => n >= +a && n <= +b)
-      );
-      assert.equal(ids.length, rows.length, path);
-      assert.deepEqual(spans, ids, path);
+      const groups = [...html.matchAll(/<optgroup[^>]*>(.*?)<\/optgroup>/gs)];
+      assert.equal(groups.length, 2, path);
+      for (const [i, [, group]] of groups.entries()) {
+        const spans = [
+          ...group.matchAll(/<option value="(\d+)-(\d+)"/g),
+        ].flatMap(([, a, b]) => ids.filter((n) => n >= +a && n <= +b));
+        assert.equal(ids.length, rows.length, path);
+        // The final five can overlap, or appear in the ten-step menu only.
+        const expected =
+          i === 1 && rows.length % 10 === 5
+            ? ids.filter((n) => n <= rows.length - 5)
+            : ids;
+        assert.deepEqual([...new Set(spans)], expected, path);
+      }
     }
     for (const [article, index, list, answer] of rows) {
       const options = [...list.matchAll(/<li>(.*?)<\/li>/gs)].map((m) => m[1]);

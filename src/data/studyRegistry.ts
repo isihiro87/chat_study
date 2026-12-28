@@ -4,7 +4,26 @@ import type { TopicMeta } from './generated/topic-registry.generated';
 import type { HistoryChat, ChatContent } from './history-chat/types';
 import units from './studyUnits.json';
 
-export { eraMetas, type TopicMeta } from './generated/topic-registry.generated';
+import algebra from './generated/algebra-index.json';
+import type { Era } from './types';
+export type { TopicMeta };
+export const eraMetas: Era[] = [
+  ...source.eraMetas,
+  ...[1, 2, 3].map((grade) => ({
+    id: 'math-algebra-' + grade,
+    grade,
+    subjectId: 'math',
+    name: '中' + grade + '・代数の解き方',
+    subtitle: [
+      ...new Set(algebra.filter((u) => u.grade === grade).map((u) => u.field)),
+    ].join('・'),
+    period: '',
+    icon: '📝',
+    order: 100 + grade,
+  })),
+];
+export const algebraQuizPaths = new Map(algebra.map((u) => [u.id, u.path]));
+
 export const topicMetas: TopicMeta[] = [];
 export const contentLoaders: typeof source.contentLoaders = {};
 export const chatLoaders: typeof source.chatLoaders = {};
@@ -123,4 +142,68 @@ for (const t of source.topicMetas) {
       };
     };
   });
+}
+
+type Lesson = {
+  content: ChatContent[];
+  questions: import('./types').QuizQuestion[];
+};
+async function algebraLesson(id: string) {
+  const lessons = (await import('./generated/algebra-lessons.json'))
+    .default as Record<string, Lesson>;
+  return lessons[id];
+}
+for (const [order, u] of algebra.entries()) {
+  const { id, grade, name, field } = u;
+  topicMetas.push({
+    id,
+    chatId: id,
+    eraId: 'math-algebra-' + grade,
+    name,
+    subtitle: field,
+    icon: '📝',
+    order,
+    hasExamples: false,
+  });
+  chatLoaders[id] = async () => ({
+    id,
+    icon: '📝',
+    title: name,
+    subtitle: '中' + grade + '数学・' + field,
+    characters: [
+      {
+        id: 'teacher',
+        name: '先生',
+        emoji: '👩‍🏫',
+        colorFrom: '#2563eb',
+        colorTo: '#60a5fa',
+      },
+      {
+        id: 'student',
+        name: '生徒',
+        emoji: '👦',
+        colorFrom: '#059669',
+        colorTo: '#34d399',
+      },
+    ],
+    content: (await algebraLesson(id)).content,
+  });
+  contentLoaders[id] = async () => {
+    const { content, questions } = await algebraLesson(id);
+    const end = content.at(-1);
+    return {
+      chatId: id,
+      quiz: { questions },
+      videos: [],
+      flashcards: [],
+      explanation: {
+        sections: [
+          {
+            title: name,
+            content: end?.type === 'end' ? end.points.join(' ') : field,
+          },
+        ],
+      },
+    };
+  };
 }

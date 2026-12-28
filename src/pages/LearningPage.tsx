@@ -1,3 +1,4 @@
+import { algebraTopicSeo } from '../utils/chatSeo';
 import { desktopTyping, typingLink } from '../utils/typingLink';
 import { useState, useCallback, useMemo, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
@@ -475,11 +476,23 @@ export function LearningPage() {
     </header>
   );
 
+  const algebraSeo = algebraTopicSeo(
+    topic.id,
+    topic.name,
+    topic.subtitle,
+    era?.grade
+  );
   return (
     <>
       <SEOHead
-        title={`${topic.name}の解説と確認クイズ｜中学${subject?.name ?? '学習'}`}
-        description={`${topic.name}（${topic.subtitle}）をチャット解説と四択クイズで学べます。中学${subject?.name ?? ''}の定期テスト対策に。`}
+        title={
+          algebraSeo?.title ??
+          `${topic.name}の解説と確認クイズ｜中学${subject?.name ?? '学習'}`
+        }
+        description={
+          algebraSeo?.description ??
+          `${topic.name}（${topic.subtitle}）をチャット解説と四択クイズで学べます。中学${subject?.name ?? ''}の定期テスト対策に。`
+        }
         path={`/subjects/${subjectId}/eras/${eraId}/topics/${topicId}`}
         breadcrumbs={[
           { name: 'ホーム', path: '/' },

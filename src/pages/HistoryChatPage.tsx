@@ -1,3 +1,4 @@
+import { algebraQuizPaths } from '../data/studyRegistry';
 import { desktopTyping, typingLink } from '../utils/typingLink';
 import { useState, useEffect, useCallback } from 'react';
 import { useParams } from 'react-router-dom';
@@ -123,13 +124,14 @@ export function HistoryChatPage() {
         typingHref={desktopTyping() ? typingLink(topic) : undefined}
         onNavigateToQuiz={() =>
           window.location.assign(
-            '/subjects/' +
-              subject.id +
-              '/eras/' +
-              era.id +
-              '/topics/' +
-              topic.id +
-              '/?mode=quiz'
+            algebraQuizPaths.get(topic.id) ??
+              '/subjects/' +
+                subject.id +
+                '/eras/' +
+                era.id +
+                '/topics/' +
+                topic.id +
+                '/?mode=quiz'
           )
         }
       />

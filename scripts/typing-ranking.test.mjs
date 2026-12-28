@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import fs from 'node:fs';
 
-function session(driver = false) {
+function session(driver = false, expression = 'new TypingSession()') {
   const input = fs.readFileSync(
     new URL('../public/typing/ranking.js', import.meta.url),
     'utf8'
@@ -20,7 +20,7 @@ function session(driver = false) {
       removeItem() {},
     },
   });
-  return vm.runInContext(input + '\nnew TypingSession()', context);
+  return vm.runInContext(input + '\n' + expression, context);
 }
 const entry = {
   subjectId: 'kokki-r0',
@@ -71,4 +71,28 @@ test('entry must match the observed input count and the original scope', () => {
     s.finish(e, count, 0, 0, 10, 2);
     assert(s.excluded);
   }
+});
+
+test('quiz scores reward faster full clears and penalize misses', () => {
+  const points = session(false, 'quizPoints');
+  assert.equal(points(0, 5, 1500), 0);
+  assert.equal(points(5, 5, 20000), 650);
+  assert.equal(points(5, 5, 5000), 800);
+  assert(points(5, 5, 2500) > 800);
+  assert(points(4, 5, 1500) < points(5, 5, 20000));
+  for (const count of [5, 10, 30, 50, 197]) {
+    for (let i = 1; i <= count; i++) {
+      assert(points(i, count, count * 2000) > points(i - 1, count, count * 2000));
+    }
+  }
+});
+
+test('quiz practice records are stable and separated by scope', () => {
+  const rivals = session(false, 'practiceRivals');
+  const board = (id) => rivals(id, 'quiz-v1', 10);
+  const first = board('quiz-history-edo-all-s');
+  assert(first.length >= 5);
+  assert.deepEqual(first, board('quiz-history-edo-all-s'));
+  assert.notDeepEqual(first, board('quiz-history-edo-all-r'));
+  assert(first.every((x) => x.name && x.score > 0 && x.score < 1600));
 });

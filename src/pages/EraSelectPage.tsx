@@ -171,9 +171,12 @@ export function EraSelectPage() {
           </p>
         )}
         {subjectId === 'math' && !!total && (
-          <p className="py-4 text-center text-xs text-slate-500">
-            数学の教材は順次追加しています。
-          </p>
+          <a
+            href="/practice/qa/algebra/"
+            className="my-4 block rounded-xl bg-teal-50 p-4 text-center font-bold text-teal-800"
+          >
+            代数の例題チャットと四択クイズ ›
+          </a>
         )}
       </main>
     </div>

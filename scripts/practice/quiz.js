@@ -12,9 +12,35 @@
   });
   const setup = $('#setup');
   const stage = $('#stage');
-  if (!stage) return;
-  const bank = $('#bank');
   const mix = window.studyMix;
+  function updateCards() {
+    const cards = document.querySelectorAll(
+      '[data-prerequisites]:not(#unlock)'
+    );
+    if (!cards.length) return;
+    const done = mix?.mastered() ?? new Set();
+    for (const card of cards) {
+      const groups = JSON.parse(card.dataset.prerequisites);
+      const n = groups.filter(([, , ids]) =>
+        ids.every((id) => done.has(id))
+      ).length;
+      const status = card.matches('section')
+        ? card.querySelector('h3 small')
+        : card.parentElement.querySelector('small');
+      status.dataset.label ??= status.textContent;
+      status.textContent =
+        n === groups.length
+          ? status.dataset.label
+          : '🔒 ' + n + ' / ' + groups.length + ' 単元';
+    }
+  }
+  if (!stage) {
+    updateCards();
+    window.addEventListener('pageshow', updateCards);
+    window.addEventListener('storage', updateCards);
+    return;
+  }
+  const bank = $('#bank');
   if (mix?.wanted) {
     try {
       await mix.quizBank(bank);
@@ -30,13 +56,27 @@
   const levels = [...document.querySelectorAll('input[name=level]')];
   const selectedLevels = () =>
     levels.filter((el) => el.checked).map((el) => el.value);
+  // Preserve plain text for saved results and statistics, and reuse the
+  // pre-rendered MathML for the question, feedback and review screens.
+  const formulas = new Map();
+  if (location.pathname.startsWith('/practice/qa/algebra/') && !mix?.wanted) {
+    for (const el of bank.querySelectorAll(
+      'article h2, article li, article details > span'
+    )) {
+      const plain = el.cloneNode(true);
+      plain
+        .querySelectorAll('[data-formula]')
+        .forEach((m) => m.replaceWith(m.dataset.formula));
+      formulas.set(plain.textContent, el.innerHTML);
+      el.dataset.plain = plain.textContent;
+    }
+  }
+  const readText = (el) => el.dataset.plain ?? el.textContent;
   const rows = Array.from(bank.querySelectorAll('article'), (article) => {
     const fragment = article.cloneNode(true);
-    const answers = [...fragment.querySelectorAll('li')].map(
-      (li) => li.textContent
-    );
-    const question = fragment.querySelector('h2').textContent;
-    const detail = fragment.querySelector('details span').textContent;
+    const answers = [...fragment.querySelectorAll('li')].map(readText);
+    const question = readText(fragment.querySelector('h2'));
+    const detail = readText(fragment.querySelector('details > span'));
     fragment.querySelectorAll('h2,ol,details').forEach((el) => el.remove());
     return {
       id: article.dataset.item,
@@ -80,11 +120,12 @@
         : [];
     });
   };
+  const formatted = (s) => formulas.get(s) ?? esc(s);
   function formatQuestion(question) {
     const mark = 'に合うように空欄を埋めよう。';
     const split = question.indexOf(mark) + mark.length;
     if (split < mark.length || !question.includes('（　　　）'))
-      return esc(question);
+      return formatted(question);
     return (
       esc(question.slice(0, split)) +
       '<span class="gap-sentence" lang="en">' +
@@ -110,15 +151,223 @@
     }
     return values;
   }
+  // Only an uninterrupted first attempt can submit. Saved progress still earns points.
+  let run, opened;
+  function startRank(count) {
+    run = null;
+    if (session.review || mix?.wanted || typeof TypingSession === 'undefined')
+      return;
+    const area = location.pathname.split('/qa/')[1].replace(/\//g, '-');
+    const group = levels.length
+      ? selectedLevels().join('')
+      : range?.value || 'all';
+    const id =
+      'quiz-' +
+      area +
+      group +
+      '-' +
+      ($('input[name=order]:checked')?.value === 'random' ? 'r' : 's');
+    run = new TypingSession();
+    run.begin(id, 'quiz-v1', count);
+  }
+  function renderPoints(good, count) {
+    if (session.millis == null || typeof quizPoints !== 'function') return;
+    const ms = session.millis;
+    const score = quizPoints(good, count, ms);
+    const block = document.createElement('div');
+    block.className = 'quiz-points';
+    $('.result p').after(block);
+    block.innerHTML =
+      '<b>' +
+      score +
+      ' 点</b><br>正解 ' +
+      good * 100 +
+      ' 点 ＋ スピード ' +
+      (score - good * 100) +
+      ' 点<br>平均 ' +
+      (ms / count / 1000).toFixed(2) +
+      ' 秒／問<details><summary>得点のしくみ</summary>正解１問100点。正答率が高く、平均解答時間が短いほど加点。誤答・わからないは加点の計算時だけ１問につき10秒を加えます。解説を読む時間は含みません。</details>';
+    if (session.review || mix?.wanted) return;
+    const round = run;
+    if (!round || round.excluded || ms < Math.max(1000, count * 250)) {
+      block.insertAdjacentHTML(
+        'beforeend',
+        '<small>途中再開や自動入力など、記録を確認できない回は登録できません。</small>'
+      );
+      return;
+    }
+    const entry = {
+      ...round.scope,
+      era: round.scope.subjectId,
+      score,
+      acc: Math.round((good * 100) / count),
+      kpm: 0,
+      rank: '',
+    };
+    round.finish(entry, good, count - good, 0, count, ms / 1000);
+    const form = document.createElement('form');
+    form.className = 'quiz-register';
+    form.innerHTML =
+      '<small>公開用のニックネーム（本名は使わないでね）</small><input required maxlength="12" aria-label="ニックネーム" placeholder="ニックネーム"><button type="submit" class="primary">' +
+      (onlineReady ? '' : '端末内') +
+      'ランキングに登録</button><small role="status"></small>';
+    block.after(form);
+    const input = form.querySelector('input'),
+      button = form.querySelector('button'),
+      status = form.querySelector('[role=status]');
+    input.value = LS.get('quiz_nickname', getProfile()?.name || '');
+    form.onsubmit = async (e) => {
+      e.preventDefault();
+      if (button.disabled) return;
+      button.disabled = true;
+      const name = cleanName(input.value);
+      input.disabled = true;
+      status.textContent = '登録中…';
+      const result = await submitScore({ ...entry, name }, round);
+      if (!result.ok) {
+        input.disabled = button.disabled = false;
+        status.textContent = result.error;
+        return;
+      }
+      LS.set('quiz_nickname', name);
+      const board = await fetchBoard({
+        era: entry.era,
+        mode: entry.mode,
+        param: count,
+      });
+      const local = localBoard().find((x) =>
+        matchCat(x, { era: entry.era, mode: entry.mode, param: count })
+      );
+      const online = board.online && !result.error;
+      const players = online
+        ? board.rows.map((x) => ({ ...x, me: x.docId === rankDocId(entry) }))
+        : [];
+      const best = result.best ?? local?.score ?? score;
+      if (!players.some((x) => x.me))
+        players.push({ name: local?.name || name, score: best, me: true });
+      const practice = practiceRivals(
+        entry.era,
+        entry.mode,
+        count,
+        null,
+        document.title
+      );
+      const list = players.concat(practice).sort((a, b) => b.score - a.score);
+      const pos = list.findIndex((x) => x.me);
+      const place =
+        online && players.length > 100
+          ? '100位圏外'
+          : placeAt(list, pos) + '位';
+      form.innerHTML =
+        '<b>' +
+        (online ? '' : '端末内') +
+        'ランキング　' +
+        place +
+        '</b><small>同じ範囲・出題順・問題数の自己ベストを比較<br>練習用の記録を含みます</small><div class="quiz-board"></div>';
+      const table = form.querySelector('.quiz-board');
+      list.forEach((x, i) => {
+        const row = document.createElement('div');
+        if (x.me) row.className = 'me';
+        row.innerHTML =
+          '<span>' +
+          placeAt(list, i) +
+          '位</span><span>' +
+          esc(x.name) +
+          (x.name === CREATOR_NAME ? '（管理人）' : '') +
+          (x.me ? '（自分）' : '') +
+          '</span><span>' +
+          x.score +
+          '点</span>';
+        table.append(row);
+      });
+      if (pos > 4) table.scrollTop = table.querySelector('.me').offsetTop - 80;
+    };
+  }
+
   function start(
     ids = scope(),
     review = false,
     continuous = session.continuous
   ) {
-    session = { ids, review, continuous, answers: [], screen: 'question' };
+    session = {
+      ids,
+      review,
+      continuous,
+      millis: 0,
+      answers: [],
+      screen: 'question',
+    };
+    startRank(ids.length);
     show();
   }
+  const unlock = $('#unlock');
+  function updateAccess() {
+    if (!unlock || mix?.wanted) return true;
+    let groups = JSON.parse(unlock.dataset.prerequisites || '[]');
+    if (!groups.length && range) {
+      groups = [...range.options]
+        .filter(
+          (o) =>
+            o.value &&
+            (!reigns || o.parentElement === reigns.querySelector('optgroup'))
+        )
+        .map((o) => {
+          const [from, to] = o.value.split('-').map(Number);
+          return [
+            o.label,
+            null,
+            rows
+              .filter((r) =>
+                reigns
+                  ? Number(r.reign) >= from && Number(r.reign) <= to
+                  : r.part === o.value
+              )
+              .map((r) => r.id),
+          ];
+        });
+    }
+    if (!groups.length) return true;
+    const done = mix?.mastered() ?? new Set();
+    const remaining = groups.filter(([, , ids]) =>
+      ids.some((id) => !done.has(id))
+    );
+    const locked = remaining.length > 0;
+    if (range) {
+      const all = range.querySelector('option[value=""]');
+      all.disabled = locked;
+      all.dataset.label ??= all.textContent;
+      all.textContent = (locked ? '🔒 ' : '') + all.dataset.label;
+      if (locked && !range.value)
+        range.value = range.querySelector('option:not([value=""])').value;
+    }
+    unlock.hidden = !locked;
+    unlock.replaceChildren();
+    if (locked) {
+      const info = document.createElement('p');
+      info.textContent =
+        '🔒 各単元の全問に正解すると、範囲全体に挑戦できます。';
+      const count = document.createElement('strong');
+      count.textContent =
+        'クリア ' +
+        (groups.length - remaining.length) +
+        ' / ' +
+        groups.length +
+        ' 単元';
+      unlock.append(count, info);
+      if (!range) {
+        const link = document.createElement('a');
+        link.href = remaining[0][1];
+        link.textContent = remaining[0][0] + ' に進む ›';
+        unlock.append(link);
+        setup.hidden = true;
+        return false;
+      }
+    }
+    return true;
+  }
   function load() {
+    if (!updateAccess()) return;
+    run = null;
     const ids = scope();
     signature = JSON.stringify(ids.map((i) => rows[i]))
       .split('')
@@ -172,6 +421,7 @@
     if ($('.mix-open')) $('.mix-open').hidden = false;
     stage.hidden = true;
     stage.replaceChildren();
+    if (!updateAccess()) return;
     setup.hidden = false;
     $('#restart').hidden = true;
     if (range) range.parentElement.hidden = false;
@@ -184,7 +434,7 @@
         !mix?.wanted &&
         location.pathname.replace(/\/index\.html$|\/$/, '') ===
           '/practice/qa/kokki/all';
-      const presets = world ? [10, 30, 50] : [5, 10, 20, 30, 50];
+      const presets = world ? [5, 10, 30, 50] : [5, 10, 20, 30, 50];
       const sizes = presets.filter((n) => n < size).concat(size);
       $('#counts').innerHTML = sizes
         .map(
@@ -210,6 +460,7 @@
     window.scrollTo(0, 0);
   }
   $('#begin').onclick = () => {
+    if (setup.hidden || !updateAccess()) return;
     const ids = scope();
     if ($('input[name=order]:checked')?.value === 'random') shuffle(ids);
     start(
@@ -226,8 +477,11 @@
     );
   const misses = () =>
     session.ids.filter((i, j) => session.answers[j] !== rows[i].correct);
-  function choose(index) {
+  function choose(index, event) {
     if (session.screen !== 'question' || advanceTimer !== undefined) return;
+    if (session.millis != null)
+      session.millis += Math.max(1, Math.round(performance.now() - opened));
+    run?.observe(event);
     const item = rows[session.ids[session.answers.length]];
     if (index === item.correct) mix?.mark(item.id);
     const metrics = window.itemStats;
@@ -302,6 +556,7 @@
     const good = score();
     const bar = `<div class="status"><span>${review ? '解き直し　' : ''}第 <b>${number}</b> 問 / ${count}問</span><span role="status">${session.continuous ? '解答済み　' + answers.length : '正解　' + good}問</span></div><progress aria-label="解答済み" value="${answers.length}" max="${count}"></progress>`;
     if ($('.mix-open')) $('.mix-open').hidden = true;
+    if (unlock) unlock.hidden = true;
     setup.hidden = true;
     if (range) range.parentElement.hidden = true;
     stage.hidden = false;
@@ -320,10 +575,11 @@
             const item = rows[i],
               ok = answers[j] === item.correct;
             return `<div data-correct="${ok}"><b class="${ok ? 'right' : 'wrong'}">${ok ? '○' : '×'} 第${j + 1}問</b> ${formatQuestion(item.question)}${item.media}
-            ${ok ? '' : '<p class="wrong">自分の答え　' + esc(item.answers[answers[j]] ?? 'わからない') + '</p>'}
-            <p class="right">${ok ? '自分の答え（正解）' : '正解'}　${esc(item.answers[item.correct])}</p>${item.detail ? '<small>' + esc(item.detail) + '</small>' : ''}</div>`;
+            ${ok ? '' : '<p class="wrong">自分の答え　' + formatted(item.answers[answers[j]] ?? 'わからない') + '</p>'}
+            <p class="right">${ok ? '自分の答え（正解）' : '正解'}　${formatted(item.answers[item.correct])}</p>${item.detail ? '<small>' + formatted(item.detail) + '</small>' : ''}</div>`;
           })
           .join('')}</details>`;
+      renderPoints(good, count);
       const filter = $('#onlyWrong');
       filter.onchange = () => {
         stage
@@ -347,25 +603,28 @@
           '<div class="question-card">' +
           `<div class="feedback ${ok ? 'yes' : 'no'}"><div class="verdict"><img src="/typing/art/${ok ? 'noa-joy' : 'noa-point'}.webp" alt=""><h2 tabindex="-1">${verdict}</h2></div>
           <div class="recap">${prompt}</div>
-          ${ok ? '' : '<div class="answer wrong"><small>自分の答え</small>' + esc(row.answers[chosen] ?? 'わからない') + '</div>'}
-          <div class="answer right"><small>正しい答え</small>${esc(row.answers[row.correct])}</div>
-          ${row.detail ? '<p class="detail">' + esc(row.detail) + '</p>' : ''}
+          ${ok ? '' : '<div class="answer wrong"><small>自分の答え</small>' + formatted(row.answers[chosen] ?? 'わからない') + '</div>'}
+          <div class="answer right"><small>正しい答え</small>${formatted(row.answers[row.correct])}</div>
+          ${row.detail ? '<p class="detail">' + formatted(row.detail) + '</p>' : ''}
           <div class="dock"><button class="primary" data-action="next">${number === count ? '結果を見る' : '次の問題へ'}　→</button></div></div></div>`;
       } else {
         stage.innerHTML =
           bar +
           '<div class="question-card">' +
-          `<div class="prompt">${prompt}</div><div class="options">${session.choiceOrder.map((i, position) => `<button data-choice="${i}"><i>${'ABCD'[position]}</i>${esc(row.answers[i])}</button>`).join('')}</div><button class="unknown" data-choice="-1" aria-keyshortcuts="Space">わからない<span class="shortcut">（スペース）</span></button></div>`;
+          `<div class="prompt">${prompt}</div><div class="options">${session.choiceOrder.map((i, position) => `<button data-choice="${i}"><i>${'ABCD'[position]}</i>${formatted(row.answers[i])}</button>`).join('')}</div><button class="unknown" data-choice="-1" aria-keyshortcuts="Space">わからない<span class="shortcut">（スペース）</span></button></div>`;
       }
     }
-    if (screen === 'question') window.itemStats?.start();
+    if (screen === 'question') {
+      opened = performance.now();
+      window.itemStats?.start();
+    }
     stage.querySelector('h2').focus({ preventScroll: true });
     window.scrollTo(0, 0);
   }
   stage.addEventListener('click', (e) => {
     const b = e.target.closest('button');
     if (!b || !stage.contains(b) || e.detail > 1) return;
-    if (b.hasAttribute('data-choice')) choose(Number(b.dataset.choice));
+    if (b.hasAttribute('data-choice')) choose(Number(b.dataset.choice), e);
     if (b.dataset.action === 'next' && session.screen === 'feedback') {
       session.screen =
         session.answers.length === session.ids.length ? 'result' : 'question';
@@ -393,20 +652,21 @@
       e.ctrlKey ||
       e.metaKey ||
       e.altKey ||
-      e.target.closest('select,button,a,summary')
+      e.target.closest('select,button,a,summary,form input')
     )
       return;
     if (!setup.hidden) {
       if (e.key === 'Enter') $('#begin').click();
       return;
     }
+    if (!session) return;
     if (session.screen === 'question' && e.key === ' ') {
       e.preventDefault();
-      choose(-1);
+      choose(-1, e);
       return;
     }
     if (session.screen === 'question' && /^[1-4]$/.test(e.key))
-      choose(session.choiceOrder[Number(e.key) - 1]);
+      choose(session.choiceOrder[Number(e.key) - 1], e);
     else if (session.screen === 'feedback' && e.key === 'Enter')
       stage.querySelector('[data-action=next]').click();
   });
@@ -445,4 +705,19 @@
     window.addEventListener('hashchange', route);
   }
   route();
+  const reloadGate = () => {
+    if (
+      stage.hidden &&
+      unlock &&
+      !mix?.wanted &&
+      (range || unlock.dataset.prerequisites)
+    )
+      load();
+  };
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted) reloadGate();
+  });
+  window.addEventListener('storage', (e) => {
+    if (e.key?.startsWith('study-mastery:')) reloadGate();
+  });
 })();

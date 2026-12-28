@@ -1,4 +1,4 @@
-import { chatSeo, chatLabel } from '../src/utils/chatSeo.js';
+import { algebraTopicSeo, chatSeo, chatLabel } from '../src/utils/chatSeo.js';
 import { plainLabel } from '../src/utils/ruby.js';
 /**
  * プリレンダリングスクリプト
@@ -19,6 +19,7 @@ import { subjects } from '../src/data/subjects/index.js';
 import {
   eraMetas,
   topicMetas,
+  algebraQuizPaths,
   chatLoaders,
   contentLoaders,
 } from '../src/data/studyRegistry.js';
@@ -210,6 +211,12 @@ function buildTopicPage(subjectId: string, era: Era, topic: Topic): PageData {
   if (!data) throw new Error(`Unknown subject: ${subjectId}`);
   const { subject } = data;
 
+  const algebraSeo = algebraTopicSeo(
+    topic.id,
+    topic.name,
+    topic.subtitle,
+    era.grade
+  );
   const neighbors = data.topics.filter((t) => t.eraId === era.id);
   const position = neighbors.indexOf(topic);
   const adjacent = [neighbors[position - 1], neighbors[position + 1]]
@@ -243,14 +250,21 @@ function buildTopicPage(subjectId: string, era: Era, topic: Topic): PageData {
     topic.content.quiz.questions.length > 0
       ? `<h2>確認クイズ</h2><ol>${topic.content.quiz.questions
           .slice(0, 5)
-          .map((q) => `<li>${esc(q.question)}</li>`)
+          .map(
+            (q) =>
+              `<li>${esc(algebraSeo ? chatLabel(q.question) : q.question)}</li>`
+          )
           .join('')}</ol>`
       : '';
 
   return {
     path: `/subjects/${subjectId}/eras/${era.id}/topics/${topic.id}`,
-    title: `${topic.name}の解説と確認クイズ｜中学${subject.name}`,
-    description: `${topic.name}（${topic.subtitle}）をチャット解説とクイズで学べます。中学${subject.name}の定期テスト対策に。`,
+    title:
+      algebraSeo?.title ??
+      `${topic.name}の解説と確認クイズ｜中学${subject.name}`,
+    description:
+      algebraSeo?.description ??
+      `${topic.name}（${topic.subtitle}）をチャット解説とクイズで学べます。中学${subject.name}の定期テスト対策に。`,
     breadcrumbs: [
       { name: 'ホーム', path: '/' },
       { name: subject.name, path: `/subjects/${subjectId}` },
@@ -289,6 +303,7 @@ function buildChatPage(chat: HistoryChat): PageData {
     topic.subtitle,
     era.grade
   );
+  const practicePath = algebraQuizPaths.get(chat.id);
   const contentText = chat.content
     .map((item) => {
       switch (item.type) {
@@ -372,6 +387,7 @@ function buildChatPage(chat: HistoryChat): PageData {
       <h1>${esc(chat.title)}</h1>
       <p>${esc(chat.subtitle)}</p>
       <p><a href="/subjects/${subject.id}/">中学${esc(subject.name)}</a>・<a href="${topicPath}">${esc(topic.name)}の確認クイズ</a></p>
+      ${practicePath ? `<p><a href="${practicePath}">${esc(topic.name)}の四択練習問題に挑戦</a></p>` : ''}
       <article>
         ${chat.intro ? '<p>' + esc(chat.intro) + '</p>' : ''}
         ${contentText}

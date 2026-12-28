@@ -31,6 +31,7 @@ const history: Record<string, string> = {
 export function typingLink(topic: (typeof allTopics)[number]) {
   const era = getEra(topic.eraId),
     id = (topic.chatId ?? topic.id).replace(/-unit-\d+$/, '');
+  if (era?.subjectId === 'math') return undefined;
   let path = 'top/';
   if (era?.subjectId === 'history') path = (history[era.id] ?? 'edo') + '/';
   if (era?.subjectId === 'english')

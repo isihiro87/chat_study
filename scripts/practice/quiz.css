@@ -1187,3 +1187,254 @@ h2 .gap-sentence {
   background: #eaf4ff;
   border-radius: 6px;
 }
+
+.quiz-points,
+.quiz-register {
+  display: block;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.65;
+  margin: 12px auto;
+  color: #395673;
+}
+.quiz-points,
+.quiz-register {
+  background: #eff6ff;
+  padding: 12px;
+  border-radius: 16px;
+  max-width: 430px;
+}
+.quiz-points b,
+.quiz-register b {
+  font-size: 21px;
+  color: #165ccd;
+}
+.quiz-register small,
+.quiz-points small {
+  display: block;
+  font-size: 13px;
+}
+.quiz-register input {
+  width: 100%;
+  padding: 10px;
+  border-radius: 9px;
+  border: 1px solid #bdd1ef;
+  margin: 8px auto;
+  font-size: 16px;
+}
+.quiz-board {
+  position: relative;
+  overflow: auto;
+  max-height: 230px;
+  margin-top: 10px;
+}
+.quiz-board div {
+  display: grid;
+  grid-template-columns: 48px 1fr 64px;
+  align-items: center;
+  text-align: left;
+  background: white;
+  padding: 8px;
+  border-bottom: 1px solid #e6edf6;
+  overflow-wrap: anywhere;
+}
+.quiz-board div span:last-child {
+  text-align: right;
+}
+.quiz-board .me {
+  background: #fff0b4;
+  color: #674200;
+  font-weight: bold;
+}
+
+.math span {
+  background: #eeeaff;
+  color: #57429b;
+}
+.algebra-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  align-items: start;
+}
+.math-unit {
+  padding: 16px;
+  background: white;
+  border: 1px solid #d5e5fa;
+  border-radius: 18px;
+  box-shadow: 0 3px 0 #accfea;
+}
+.math-unit.combined {
+  background: #f1f7ff;
+  border-color: #80b6ff;
+}
+.math-unit h3 {
+  margin: 0 0 14px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 17px;
+  color: #163a68;
+}
+.math-unit small {
+  white-space: nowrap;
+  color: #466697;
+  background: #e4eeff;
+  padding: 4px 9px;
+  border-radius: 16px;
+  font-size: 12px;
+}
+.study-actions {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 8px;
+  position: relative;
+}
+.study-actions > a,
+.study-actions summary {
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  min-height: 46px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 700;
+  background: #e1f7f2;
+  color: #006859;
+  list-style: none;
+}
+.study-actions summary::-webkit-details-marker {
+  display: none;
+}
+.study-actions > a:last-child {
+  background: #215fd3;
+  color: white;
+}
+.study-actions svg {
+  width: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.study-actions > a:hover,
+.study-actions summary:hover {
+  filter: brightness(0.94);
+}
+.study-actions details > div {
+  display: grid;
+  gap: 5px;
+  margin-top: 8px;
+}
+.study-actions details a {
+  display: block;
+  font-size: 14px;
+  padding: 8px;
+  color: #006859;
+  background: white;
+  border-radius: 10px;
+}
+.study-actions details[open] {
+  grid-column: 1/-1;
+}
+.study-actions details[open] summary {
+  width: calc((100% - 8px) / 2.1);
+}
+.study-actions details[open] + a {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: calc((100% - 8px) * 1.1 / 2.1);
+}
+.study-actions details a {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 14px;
+}
+@media (max-width: 380px) {
+  .math-unit {
+    padding: 12px;
+  }
+  .study-actions > a,
+  .study-actions summary {
+    font-size: 13px;
+    gap: 3px;
+  }
+  .study-actions svg {
+    width: 14px;
+  }
+}
+@media (max-width: 335px) {
+  .study-actions svg {
+    display: none;
+  }
+}
+.learn-first {
+  display: block;
+  text-align: center;
+  font-size: 14px;
+  padding: 10px;
+  border-radius: 14px;
+  color: #5146a1;
+  background: #f3efff;
+}
+
+.learn-first:hover {
+  background: #e3dbff;
+}
+.katex math {
+  font-family: 'Cambria Math', math;
+  font-weight: normal;
+  font-size: 1.13em;
+  vertical-align: baseline;
+}
+.katex {
+  display: inline-block;
+  max-width: 100%;
+  overflow-x: auto;
+  vertical-align: middle;
+  padding: 0.12em 0;
+}
+.prompt h2:has(math) {
+  line-height: 1.8;
+}
+.options button:has(math) {
+  justify-content: flex-start;
+}
+@media (max-width: 600px) {
+  .options:has(math) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .options button:has(math) {
+    font-size: 17px;
+  }
+}
+
+#unlock {
+  background: #fff8e3;
+  color: #734a12;
+  border-radius: 16px;
+  padding: 15px 18px;
+  text-align: center;
+  font-size: 14px;
+  margin: 12px auto;
+  max-width: 600px;
+}
+#unlock p {
+  margin: 5px 0;
+  line-height: 1.65;
+}
+#unlock a {
+  display: inline-block;
+  background: white;
+  border-radius: 12px;
+  padding: 10px 15px;
+  margin-top: 8px;
+  color: #1754bc;
+}
+.lesson > span[data-prerequisites] {
+  display: none;
+}

@@ -39,6 +39,8 @@ export default defineConfig({
         // 静的同梱した /typing（外部タイピングアプリ）と、/mubista（Firebase Hosting へ
         // プロキシする外部の授業動画アプリ「ムビスタ」）はSWのSPAフォールバックで奪わない
         navigateFallbackDenylist: [
+          // ブラウザから直接開いたときも検索用ファイルはサーバーから取得する
+          /^\/(?:sitemap\.xml|robots\.txt)(?:\?|$)/,
           /^\/(?:practice|game|flashcards)(?:\/|$)/,
           /^\/typing\//,
           /^\/mubista\//,

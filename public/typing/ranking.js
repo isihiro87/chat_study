@@ -369,7 +369,7 @@ async function fbFetch(filter){
   });
   if(!r.ok) throw new Error('HTTP '+r.status);
   const data=await r.json();
-  return data.filter(d=>d.document).map(d=>fbRow(d.document));
+  return data.filter(d=>d.document).map(d=>({...fbRow(d.document),docId:d.document.name.split("/").pop()}));
 }
 
 
@@ -417,7 +417,7 @@ function validateRankEntry(entry){
   if(!Number.isFinite(entry.score) || entry.score<0 || entry.score>200000) return {ok:false, reason:'スコア値が不正です。'};
   if(!Number.isFinite(entry.acc) || entry.acc<0 || entry.acc>100) return {ok:false, reason:'正確率が不正です。'};
   if(!Number.isFinite(entry.kpm) || entry.kpm<0 || entry.kpm>1200) return {ok:false, reason:'KEYS/分が不正です。'};
-  if(!['count','nenpyo','copy-v1','recall-v1','copy-v2','recall-v2'].includes(entry.mode)) return {ok:false, reason:'条件が不正です。'};
+  if(!['count','nenpyo','copy-v1','recall-v1','copy-v2','recall-v2','quiz-v1'].includes(entry.mode)) return {ok:false, reason:'条件が不正です。'};
   return {ok:true};
 }
 // ランキング表示のクライアントキャッシュ（カテゴリ別・短時間）。
@@ -502,6 +502,12 @@ function practiceSize(course, title) {
   return sizes[course] ?? 14;
 }
 
+function quizPoints(good, count, millis) {
+  // Wrong answers add 10 seconds to the bonus calculation, not the displayed time.
+  const seconds = (millis / 1000 + 10 * (count - good)) / count;
+  return good * 100 + Math.floor(60 * good * (good / count) ** 2 / Math.sqrt(seconds));
+}
+
 function practiceRivals(course, mode, count, years, title = "") {
   const people=['はると','美咲','そうた','ゆい','ひなた','悠真','あかり','りく','結菜','たくみ','さくら','翔太','みお','こうき','れん','七海','ゆうき','かえで','大和','あおい','健太','こころ','陽菜','なつき'];
   const handles=['もちまる','ねこ派','しろくま7','ぽてち','夜ふかしペンギン','からあげ部','そら豆','ラムネ。','寝ぐせ王','ゆずぽん','くろねこ','おにぎり侍','ぱんだ丸','まっちゃラテ','カピバラ好き','たまごやき'];
@@ -524,6 +530,11 @@ function practiceRivals(course, mode, count, years, title = "") {
     const name = draw(names);
     if (years) return { name, score: years[i] };
     const t = i === 0 ? 0 : (i - random()*.8)/(size-1);
+    if (mode === 'quiz-v1') {
+      const good = Math.max(1, Math.round(count * (1 - t * .67)));
+      const average = Math.round(1450 + random() * 1850 + t * 5500);
+      return {name, score:quizPoints(good, count, average * count)};
+    }
     const kpm = Math.round((132 - 90*t + random()*6) * pace * (hidden ? .84 : 1));
     const recalled = Math.round(count * (.94 - t*.59));
     const acc = Math.round(98 - 7*t - random()*2);

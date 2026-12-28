@@ -194,7 +194,7 @@ export function ChatContainer({
   }, [isSpeaking, speakingText, shownIndex]);
 
   // 数学科目かどうかの判定
-  const isMathChat = chat.id.startsWith('math-');
+  const isMathChat = subjectId === 'math' || chat.id.startsWith('math-');
 
   // キャラクターマップを作成
   const characterMap = useMemo(() => {
@@ -311,6 +311,7 @@ export function ChatContainer({
         <div
           ref={scrollRef}
           onClickCapture={(event) => {
+            if (isMathChat) return;
             const line = (event.target as Element).closest<HTMLElement>(
               '[data-speak-text]'
             )?.dataset.speakText;
@@ -542,7 +543,7 @@ export function ChatContainer({
           >
             <ChevronLeft size={18} aria-hidden="true" />
           </button>
-          {(isSpeechSupported || reader.recorded) && (
+          {!isMathChat && (isSpeechSupported || reader.recorded) && (
             <>
               <button
                 type="button"
@@ -587,7 +588,7 @@ export function ChatContainer({
           <span className="text-[11px] tabular-nums text-stone-500">
             {progress}%
           </span>
-          {reader.error && (
+          {!isMathChat && reader.error && (
             <span className="w-full text-center" role="alert">
               {reader.recorded
                 ? '音声を再生できません。通信状態をご確認ください。'
