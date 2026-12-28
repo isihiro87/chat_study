@@ -34,23 +34,39 @@ export function PrivacyPage() {
             運営者は、ユーザーが本サービスを利用する際に、以下の方法で個人情報を取得します:
           </p>
           <ul className="list-disc list-inside ml-4 mt-1 text-sm">
-            <li>LINE 公式アカウントの友だち追加時に、LINE プラットフォームから提供される情報（LINE ユーザー識別子、表示名、プロフィール画像）</li>
-            <li>LINE Login（LIFF）の同意時に、LINE プラットフォームから提供される情報（同上の範囲、OpenID Connect の `sub` クレーム）</li>
-            <li>本サービス利用中にユーザーが入力・選択する情報（学年・教科・配信時刻・出題範囲設定など）</li>
-            <li>本サービス利用中の操作ログ（問題回答内容、正誤、学習日時、連続記録など）</li>
+            <li>
+              LINE 公式アカウントの友だち追加時に、LINE
+              プラットフォームから提供される情報（LINE
+              ユーザー識別子、表示名、プロフィール画像）
+            </li>
+            <li>
+              LINE Login（LIFF）の同意時に、LINE
+              プラットフォームから提供される情報（同上の範囲、OpenID Connect の
+              `sub` クレーム）
+            </li>
+            <li>
+              本サービス利用中にユーザーが入力・選択する情報（学年・教科・配信時刻・出題範囲設定など）
+            </li>
+            <li>
+              本サービス利用中の操作ログ（問題回答内容、正誤、学習日時、連続記録など）
+            </li>
           </ul>
         </Section>
 
         <Section title="第3条（個人情報を収集・利用する目的）">
           <p>運営者は、収集した個人情報を以下の目的のために利用します:</p>
           <ol className="list-decimal list-inside space-y-0.5 text-sm">
-            <li>本サービスの提供・運用のため（ユーザーを識別し、適切なコンテンツを配信するため）</li>
+            <li>
+              本サービスの提供・運用のため（ユーザーを識別し、適切なコンテンツを配信するため）
+            </li>
             <li>学習履歴・成績の保存および表示のため</li>
             <li>本サービスの改善、新機能の開発、利用状況の分析のため</li>
             <li>ユーザーからのお問い合わせに対応するため</li>
             <li>料金請求および課金に関する処理のため</li>
             <li>本規約や本ポリシーに違反した利用がないかの確認のため</li>
-            <li>利用規約の変更等、本サービスに関する重要な事項をお知らせするため</li>
+            <li>
+              利用規約の変更等、本サービスに関する重要な事項をお知らせするため
+            </li>
           </ol>
         </Section>
 
@@ -61,7 +77,9 @@ export function PrivacyPage() {
               <ul className="list-disc list-inside ml-4 mt-1 text-sm">
                 <li>法令に基づく場合</li>
                 <li>人の生命、身体または財産の保護のために必要がある場合</li>
-                <li>公衆衛生の向上または児童の健全な育成の推進のために特に必要がある場合</li>
+                <li>
+                  公衆衛生の向上または児童の健全な育成の推進のために特に必要がある場合
+                </li>
                 <li>国の機関等への協力に必要な場合</li>
               </ul>
             </li>
@@ -69,11 +87,12 @@ export function PrivacyPage() {
               本サービスはその性質上、以下の外部サービスを利用しており、ユーザー情報の一部はそれらの仕様に基づいて取り扱われます。各サービスの利用は、それぞれのサービス提供者のプライバシーポリシーに従います:
               <ul className="list-disc list-inside ml-4 mt-1 text-sm">
                 <li>
-                  <strong>LINE ヤフー株式会社</strong>（LINE Messaging API / LINE Login）—
-                  ユーザー識別子、プロフィール、メッセージ送受信
+                  <strong>LINE ヤフー株式会社</strong>（LINE Messaging API /
+                  LINE Login）— ユーザー識別子、プロフィール、メッセージ送受信
                 </li>
                 <li>
-                  <strong>Google LLC</strong>（Firebase Authentication / Firestore / Cloud Functions）—
+                  <strong>Google LLC</strong>（Firebase Authentication /
+                  Firestore / Cloud Functions）—
                   認証セッション、学習データの保管、配信処理の実行
                 </li>
                 <li>
@@ -103,7 +122,13 @@ export function PrivacyPage() {
 
         <Section title="第7条（Cookie・類似技術の利用）">
           <p>
-            本サービスは、サービスの利便性向上・セキュリティ確保のため、Cookie や localStorage・sessionStorage 等のブラウザ機能を利用することがあります。これらの機能はブラウザ側の設定で無効化できますが、無効にした場合は本サービスの一部機能が利用できなくなることがあります。
+            教材の改善のため、Google Analytics
+            で閲覧ページ、流入元、教材の種類・単元、学習の開始・完了、利用時間を集計します。翌日と7日後の再利用を調べるため、教材の種類ごとに初回の学習日と再訪の有無をブラウザに保存します。これらの計測イベントに、氏名、LINEのユーザーID、入力した解答は含めません。
+          </p>
+          <p>
+            本サービスは、サービスの利便性向上・セキュリティ確保のため、Cookie
+            や localStorage・sessionStorage
+            等のブラウザ機能を利用することがあります。これらの機能はブラウザ側の設定で無効化できますが、無効にした場合は本サービスの一部機能が利用できなくなることがあります。
           </p>
         </Section>
 
@@ -125,9 +150,7 @@ export function PrivacyPage() {
         </Section>
 
         <Section title="第10条（お問い合わせ窓口）">
-          <p>
-            本ポリシーに関するお問い合わせは、下記の窓口までお願いします:
-          </p>
+          <p>本ポリシーに関するお問い合わせは、下記の窓口までお願いします:</p>
           <ul className="list-disc list-inside ml-4 mt-1 text-sm">
             <li>屋号: ぐっとスクール</li>
             <li>代表者: 石本大貴</li>
@@ -153,7 +176,13 @@ export function PrivacyPage() {
   );
 }
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
+function Section({
+  title,
+  children,
+}: {
+  title: string;
+  children: React.ReactNode;
+}) {
   return (
     <section className="mb-7">
       <h2

@@ -479,6 +479,13 @@ async function collectAllPages(): Promise<PageData[]> {
   pages.push(buildTopPage());
   const guides = [
     [
+      '/privacy',
+      'プライバシーポリシー',
+      'チャットでスタディと四択クイズでの学習記録やアクセス解析の取り扱いについてご説明します。',
+      '/typing/privacy.html',
+      'タイピングのプライバシーポリシー',
+    ],
+    [
       '/for-parents',
       '保護者の方へ｜中学生の家庭学習と公式LINE',
       'チャットでスタディの学習方法と公式LINEのご案内です。ご家庭での復習や定期テストに向けた教材の使い方をご確認ください。',

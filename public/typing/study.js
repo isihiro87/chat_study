@@ -717,7 +717,7 @@ function playCount(){ return Math.min(S.forceTest?10:cfg.count, S.subject.q.leng
 
 /* ---------- スタート確認 ---------- */
 function openStartOverlay(){
-  S.running=false; clearPlayTimers();
+  S.activity?.stop(); S.running=false; clearPlayTimers();
   $('countdownOverlay').style.display='none';
   $('play').classList.add('ready');
   updatePartSelect();
@@ -806,7 +806,9 @@ function beginPlay(retest, originalDeck){
   updateStats();
   if(!S.subject._weak&&!S.subject._mix)
     S.session.begin(cfg.subjectId,S.flow===GAME_KEY?GAME_KEY:S.flow==='test'?'recall-v2':'copy-v2',S.flow===GAME_KEY?TRAVEL_SEC:S.testTotal);
-  runCountdown(()=>{ S.startAt=performance.now(); if(S.flow===GAME_KEY) startTravelClock(); nextQuestion(); });
+  runCountdown(()=>{
+    S.activity=window.studyMetrics?.begin('typing','history/'+cfg.subjectId.replaceAll(':','/'),S.subject._weak||S.original?'review':S.subject._mix?'mix':'standard');
+    S.startAt=performance.now(); if(S.flow===GAME_KEY) startTravelClock(); nextQuestion(); });
 }
 
 /* ---------- カウントダウン（3・2・1） ---------- */
@@ -1068,7 +1070,7 @@ function followingUnit(id){
 }
 let resNext=null;   // 主ボタンの動き
 function endGame(){
-  S.running=false; clearPlayTimers();
+  S.activity?.stop(true); S.running=false; clearPlayTimers();
   SFX.timeup();
   const game=S.flow===GAME_KEY, isWeak=!!S.subject._weak;
   const total=S.correct+S.wrong;
@@ -1210,6 +1212,7 @@ $('startBtn').addEventListener('click', ()=>beginPlay());
 function pauseStudy(){
   if(!S.running || !S.cur || S.flow===GAME_KEY || $('pauseDialog').open) return;
   window.itemStats?.pause(true);
+  S.activity?.pause(true);
   S.pauseAt=performance.now();
   clearRevealTimer();
   $('pauseDialog').showModal();
@@ -1217,6 +1220,7 @@ function pauseStudy(){
 function resumeStudy(){
   if(!$('pauseDialog').open) return;
   window.itemStats?.pause(false);
+  S.activity?.pause(false);
   $('pauseDialog').close();
   $('homeBtn').blur();
   S.startAt+=performance.now()-S.pauseAt;
@@ -1261,7 +1265,7 @@ $('backToSettings').addEventListener('click', ()=>{
   $('startBtn').focus({preventScroll:true});
 });
 function goHome(){
-  S.running=false; clearPlayTimers();
+  S.activity?.stop(); S.running=false; clearPlayTimers();
   $('countdownOverlay').style.display='none';
   setStudyRoute(null);
   buildSubjectGrid();
@@ -1671,7 +1675,7 @@ function renderMyRankCats(){
   }).join('');
   loadBoard();
 }
-function openRecords(){ S.running=false; clearPlayTimers(); $('countdownOverlay').style.display='none'; setStudyRoute('records'); renderRecords(); renderMyRankCats(); show('records'); }
+function openRecords(){ S.activity?.stop(); S.running=false; clearPlayTimers(); $('countdownOverlay').style.display='none'; setStudyRoute('records'); renderRecords(); renderMyRankCats(); show('records'); }
 function renderRecords(){
   const st=getStats();
   $('recName').textContent=playerName();
@@ -1973,7 +1977,7 @@ function restoreRoute(){
   if(!window.HISTORY_SUBJECTS) return;
   restoring=true;
   try{
-    S.running=false;
+    S.activity?.stop(); S.running=false;
     clearPlayTimers();
     $('pauseDialog').close();
     $('countdownOverlay').style.display='none';

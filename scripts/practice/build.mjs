@@ -513,3 +513,17 @@ buildActivities({ page, topics, names, esc, url });
 buildLab({ page, names, esc });
 fs.writeFileSync('dist/practice/paths.json', JSON.stringify(paths));
 console.log('Practice pages:', paths.length);
+
+// Vite copies static typing pages before this build. Include the shared tracker
+// once, including on legacy games that have no Google tag of their own.
+if (fs.existsSync('dist/typing')) {
+  for (const file of fs.readdirSync('dist/typing', {recursive:true})) {
+    if (!file.endsWith('.html')) continue;
+    const path = 'dist/typing/' + file;
+    const html = fs.readFileSync(path,'utf8');
+    if (!html.includes('/typing/item-stats.js') || html.includes('/study-metrics.js')) continue;
+    fs.writeFileSync(path, html
+      .replace('</head>', '<script defer src="/study-metrics.js?v=1"></script></head>')
+      .replace(/(drill|study)\.js\?v=(\d+)/g, '$1.js?v=$2-m1'));
+  }
+}

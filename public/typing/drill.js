@@ -833,6 +833,7 @@
   }
 
   function show(name) {
+    if (name === 'home') S.activity?.stop();
     clearTimeout(S.hintTimer);
     $('ready').hidden = true;
     for (const k in screens) screens[k].hidden = k !== name;
@@ -883,7 +884,11 @@
     $('plSet').textContent = D.subject === 'kokki' ? '国旗' : s.name;
     $('plPhase').textContent = hide ? 'かくして打つ' : '見て打つ';
     $('plPhase').className = 'phase ' + (hide ? 'hide' : 'see');
-    runCountdown(() => { S.t0 = performance.now(); nextQuestion(true); });
+    runCountdown(() => {
+      S.activity = window.studyMetrics?.begin('typing', [D.subject,D.grade,setId].filter(Boolean).join('/'), original ? 'review' : composite ? 'mix' : 'standard');
+      S.t0 = performance.now();
+      nextQuestion(true);
+    });
   }
 
   // スタートの前に 3・2・1（歴史タイピングと同じ間隔）。数えている間はキーを受けつけない
@@ -1164,6 +1169,7 @@
   });
 
   function finish() {
+    S.activity?.stop(true);
     S.running = false;
     clearTimeout(S.timer);
     const sec = Math.max(1, Math.round(performance.now() - S.t0) / 1000);

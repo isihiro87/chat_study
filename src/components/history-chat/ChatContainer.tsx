@@ -2,7 +2,7 @@ import { RegionalMap } from './RegionalMap';
 import { experiments } from '../../utils/experimentNotes';
 import { flushSync } from 'react-dom';
 import { injectSpeakerIcons } from '../../utils/injectSpeakerIcons';
-import { useRef, useEffect, useMemo, useState } from 'react';
+import { useCallback, useRef, useEffect, useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useHistoryChat } from '../../hooks/useHistoryChat';
 import type { ChatSavedState } from '../../hooks/useHistoryChat';
@@ -90,13 +90,47 @@ export function ChatContainer({
     totalQuizzes,
     isWaitingForWhiteboard,
     getWhiteboardRevealedSteps,
-    next,
-    selectAnswer,
+    next: advance,
+    selectAnswer: answer,
     stepBack,
     previous,
     canGoBack,
     reset,
   } = useHistoryChat(chat, resumeData ?? undefined);
+
+  const activity = useRef<StudyActivity | undefined>(undefined);
+  const unit = topicId ?? chat.id;
+  useEffect(
+    () => () => {
+      activity.current?.stop();
+      activity.current = undefined;
+    },
+    [unit]
+  );
+  useEffect(() => {
+    activity.current?.pause(!visible);
+  }, [visible]);
+  const recordStep = useCallback(() => {
+    if (!visible || isComplete) return;
+    activity.current ??= window.studyMetrics?.begin(
+      'chat',
+      unit,
+      resumeData ? 'resume' : 'standard'
+    );
+    activity.current?.touch();
+  }, [visible, isComplete, unit, resumeData]);
+  const next = useCallback(() => {
+    if (!isWaitingForQuiz) recordStep();
+    advance();
+  }, [advance, recordStep, isWaitingForQuiz]);
+  const selectAnswer = (choice: number) => {
+    recordStep();
+    answer(choice);
+  };
+  useEffect(() => {
+    if (isComplete && !isWaitingForQuiz && !isWaitingForWhiteboard)
+      activity.current?.stop(true);
+  }, [isComplete, isWaitingForQuiz, isWaitingForWhiteboard]);
 
   const scrollRef = useRef<HTMLDivElement>(null);
   const endRef = useRef<HTMLDivElement>(null);
@@ -489,6 +523,8 @@ export function ChatContainer({
                           totalQuizzes={totalQuizzes}
                           onReplay={() => {
                             reader.stop();
+                            activity.current = undefined;
+                            completeCalled.current = false;
                             reset();
                           }}
                           typingHref={typingHref}

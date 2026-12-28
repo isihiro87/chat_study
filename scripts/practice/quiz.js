@@ -256,6 +256,10 @@
 
   const selectedOrder = () =>
     $('input[name=order]:checked')?.value ?? 'sequence';
+  let activity;
+  function measure(mode) {
+    activity = window.studyMetrics?.begin('quiz', location.pathname.slice('/practice/qa/'.length, -1), mode);
+  }
   function startRound(count, order, continuous) {
     const pool = scope();
     if (order === 'random') shuffle(pool);
@@ -272,6 +276,7 @@
       answers: [],
       screen: 'question',
     };
+    measure(review ? 'review' : mix?.wanted ? 'mix' : 'standard');
     startRank(ids.length);
     show();
   }
@@ -325,6 +330,7 @@
   }
   let advanceTimer;
   function prepare() {
+    activity?.stop();
     // Settings expose the answer bank. Resume progress without ranking.
     run = null;
     clearTimeout(advanceTimer);
@@ -377,7 +383,10 @@
       $('input[name=pace]:checked').value === 'continuous'
     );
   };
-  $('#resume').onclick = () => show();
+  $('#resume').onclick = () => {
+    if (session.answers.length < session.ids.length) measure('resume');
+    show();
+  };
   const score = () =>
     session.answers.reduce(
       (n, a, j) => n + Number(a === rows[session.ids[j]].correct),
@@ -418,6 +427,7 @@
       }
     }
     session.answers.push(index);
+    if (session.answers.length === session.ids.length) activity?.stop(true);
     delete session.choiceOrder;
     session.screen = !session.continuous
       ? 'feedback'

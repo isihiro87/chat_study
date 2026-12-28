@@ -19,7 +19,20 @@ interface ImportMeta {
   readonly env: ImportMetaEnv;
 }
 
+interface StudyActivity {
+  stop(completed?: boolean): void;
+  pause(paused: boolean): void;
+  touch(): void;
+}
 interface Window {
+  studyMetrics?: {
+    begin(
+      kind: 'chat' | 'typing' | 'quiz',
+      unit: string,
+      mode?: string
+    ): StudyActivity;
+  };
+
   gtag: (...args: unknown[]) => void;
   dataLayer: unknown[];
 }
