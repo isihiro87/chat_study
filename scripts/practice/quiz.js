@@ -13,33 +13,7 @@
   const setup = $('#setup');
   const stage = $('#stage');
   const mix = window.studyMix;
-  function updateCards() {
-    const cards = document.querySelectorAll(
-      '[data-prerequisites]:not(#unlock)'
-    );
-    if (!cards.length) return;
-    const done = mix?.mastered() ?? new Set();
-    for (const card of cards) {
-      const groups = JSON.parse(card.dataset.prerequisites);
-      const n = groups.filter(([, , ids]) =>
-        ids.every((id) => done.has(id))
-      ).length;
-      const status = card.matches('section')
-        ? card.querySelector('h3 small')
-        : card.parentElement.querySelector('small');
-      status.dataset.label ??= status.textContent;
-      status.textContent =
-        n === groups.length
-          ? status.dataset.label
-          : '🔒 ' + n + ' / ' + groups.length + ' 単元';
-    }
-  }
-  if (!stage) {
-    updateCards();
-    window.addEventListener('pageshow', updateCards);
-    window.addEventListener('storage', updateCards);
-    return;
-  }
+  if (!stage) return;
   const bank = $('#bank');
   if (mix?.wanted) {
     try {
@@ -162,11 +136,7 @@
       ? selectedLevels().join('')
       : range?.value || 'all';
     const id =
-      'quiz-' +
-      area +
-      group +
-      '-' +
-      ($('input[name=order]:checked')?.value === 'random' ? 'r' : 's');
+      'quiz-' + area + group + '-' + (session.order === 'random' ? 'r' : 's');
     run = new TypingSession();
     run.begin(id, 'quiz-v1', count);
   }
@@ -186,7 +156,7 @@
       (score - good * 100) +
       ' 点<br>平均 ' +
       (ms / count / 1000).toFixed(2) +
-      ' 秒／問<details><summary>得点のしくみ</summary>正解１問100点。正答率が高く、平均解答時間が短いほど加点。誤答・わからないは加点の計算時だけ１問につき10秒を加えます。解説を読む時間は含みません。</details>';
+      ' 秒／問';
     if (session.review || mix?.wanted) return;
     const round = run;
     if (!round || round.excluded || ms < Math.max(1000, count * 250)) {
@@ -284,13 +254,18 @@
     };
   }
 
-  function start(
-    ids = scope(),
-    review = false,
-    continuous = session.continuous
-  ) {
+  const selectedOrder = () =>
+    $('input[name=order]:checked')?.value ?? 'sequence';
+  function startRound(count, order, continuous) {
+    const pool = scope();
+    if (order === 'random') shuffle(pool);
+    start(pool.slice(0, count), false, order, continuous);
+  }
+  function start(ids, review, order, continuous) {
     session = {
       ids,
+      order,
+      originalCount: review ? session.originalCount : ids.length,
       review,
       continuous,
       millis: 0,
@@ -300,73 +275,7 @@
     startRank(ids.length);
     show();
   }
-  const unlock = $('#unlock');
-  function updateAccess() {
-    if (!unlock || mix?.wanted) return true;
-    let groups = JSON.parse(unlock.dataset.prerequisites || '[]');
-    if (!groups.length && range) {
-      groups = [...range.options]
-        .filter(
-          (o) =>
-            o.value &&
-            (!reigns || o.parentElement === reigns.querySelector('optgroup'))
-        )
-        .map((o) => {
-          const [from, to] = o.value.split('-').map(Number);
-          return [
-            o.label,
-            null,
-            rows
-              .filter((r) =>
-                reigns
-                  ? Number(r.reign) >= from && Number(r.reign) <= to
-                  : r.part === o.value
-              )
-              .map((r) => r.id),
-          ];
-        });
-    }
-    if (!groups.length) return true;
-    const done = mix?.mastered() ?? new Set();
-    const remaining = groups.filter(([, , ids]) =>
-      ids.some((id) => !done.has(id))
-    );
-    const locked = remaining.length > 0;
-    if (range) {
-      const all = range.querySelector('option[value=""]');
-      all.disabled = locked;
-      all.dataset.label ??= all.textContent;
-      all.textContent = (locked ? '🔒 ' : '') + all.dataset.label;
-      if (locked && !range.value)
-        range.value = range.querySelector('option:not([value=""])').value;
-    }
-    unlock.hidden = !locked;
-    unlock.replaceChildren();
-    if (locked) {
-      const info = document.createElement('p');
-      info.textContent =
-        '🔒 各単元の全問に正解すると、範囲全体に挑戦できます。';
-      const count = document.createElement('strong');
-      count.textContent =
-        'クリア ' +
-        (groups.length - remaining.length) +
-        ' / ' +
-        groups.length +
-        ' 単元';
-      unlock.append(count, info);
-      if (!range) {
-        const link = document.createElement('a');
-        link.href = remaining[0][1];
-        link.textContent = remaining[0][0] + ' に進む ›';
-        unlock.append(link);
-        setup.hidden = true;
-        return false;
-      }
-    }
-    return true;
-  }
   function load() {
-    if (!updateAccess()) return;
     run = null;
     const ids = scope();
     signature = JSON.stringify(ids.map((i) => rows[i]))
@@ -416,12 +325,13 @@
   }
   let advanceTimer;
   function prepare() {
+    // Settings expose the answer bank. Resume progress without ranking.
+    run = null;
     clearTimeout(advanceTimer);
     advanceTimer = undefined;
     if ($('.mix-open')) $('.mix-open').hidden = false;
     stage.hidden = true;
     stage.replaceChildren();
-    if (!updateAccess()) return;
     setup.hidden = false;
     $('#restart').hidden = true;
     if (range) range.parentElement.hidden = false;
@@ -460,12 +370,10 @@
     window.scrollTo(0, 0);
   }
   $('#begin').onclick = () => {
-    if (setup.hidden || !updateAccess()) return;
-    const ids = scope();
-    if ($('input[name=order]:checked')?.value === 'random') shuffle(ids);
-    start(
-      reigns ? ids : ids.slice(0, Number($('input[name=count]:checked').value)),
-      false,
+    if (setup.hidden) return;
+    startRound(
+      reigns ? scope().length : Number($('input[name=count]:checked').value),
+      selectedOrder(),
       $('input[name=pace]:checked').value === 'continuous'
     );
   };
@@ -556,7 +464,6 @@
     const good = score();
     const bar = `<div class="status"><span>${review ? '解き直し　' : ''}第 <b>${number}</b> 問 / ${count}問</span><span role="status">${session.continuous ? '解答済み　' + answers.length : '正解　' + good}問</span></div><progress aria-label="解答済み" value="${answers.length}" max="${count}"></progress>`;
     if ($('.mix-open')) $('.mix-open').hidden = true;
-    if (unlock) unlock.hidden = true;
     setup.hidden = true;
     if (range) range.parentElement.hidden = true;
     stage.hidden = false;
@@ -567,8 +474,11 @@
     $('#restart').hidden = canChooseCount;
     if (end) {
       const wrong = misses();
+      const repeatCount = session.originalCount ?? (review ? null : count);
+      const partial = repeatCount && repeatCount < scope().length;
       stage.innerHTML = `<div class="result"><img src="/typing/art/${wrong.length ? 'noa-guide' : 'noa-joy'}.webp" alt=""><h2 tabindex="-1">${wrong.length ? 'おつかれさま！' : '全問正解！'}</h2><p><strong>${good}</strong> / ${count} 問正解</p>${wrong.length ? `<button class="primary" data-action="retry">間違えた ${wrong.length} 問だけ解き直す</button>` : ''}
-        <button class="${wrong.length ? 'secondary' : 'primary'}" data-action="all">全${scope().length}問を最初からやり直す</button>
+        ${partial ? `<button class="${wrong.length ? 'secondary' : 'primary'}" data-action="repeat">同じ設定でもう一度（${repeatCount}問）</button>` : ''}
+        <button class="${wrong.length || partial ? 'secondary' : 'primary'}" data-action="all">全${scope().length}問を最初からやり直す</button>
         ${canChooseCount ? `<button class="secondary" data-action="count">${reigns ? '出題範囲を選ぶ' : levels.length ? '難易度・問題数を選ぶ' : '問題数を選ぶ'}</button>` : ''}</div>
         <details class="review"><summary>今回の問題を復習（全${count}問）</summary><label><input type="checkbox" id="onlyWrong">間違えた問題だけ表示（${wrong.length}問）</label><p id="perfect" hidden>間違えた問題はありません。</p>${ids
           .map((i, j) => {
@@ -603,15 +513,15 @@
           '<div class="question-card">' +
           `<div class="feedback ${ok ? 'yes' : 'no'}"><div class="verdict"><img src="/typing/art/${ok ? 'noa-joy' : 'noa-point'}.webp" alt=""><h2 tabindex="-1">${verdict}</h2></div>
           <div class="recap">${prompt}</div>
-          ${ok ? '' : '<div class="answer wrong"><small>自分の答え</small>' + formatted(row.answers[chosen] ?? 'わからない') + '</div>'}
-          <div class="answer right"><small>正しい答え</small>${formatted(row.answers[row.correct])}</div>
+          ${ok ? '' : '<div class="answer wrong"><small>自分の答え</small><span class="choice-text">' + formatted(row.answers[chosen] ?? 'わからない') + '</span></div>'}
+          <div class="answer right"><small>正しい答え</small><span class="choice-text">${formatted(row.answers[row.correct])}</span></div>
           ${row.detail ? '<p class="detail">' + formatted(row.detail) + '</p>' : ''}
           <div class="dock"><button class="primary" data-action="next">${number === count ? '結果を見る' : '次の問題へ'}　→</button></div></div></div>`;
       } else {
         stage.innerHTML =
           bar +
           '<div class="question-card">' +
-          `<div class="prompt">${prompt}</div><div class="options">${session.choiceOrder.map((i, position) => `<button data-choice="${i}"><i>${'ABCD'[position]}</i>${formatted(row.answers[i])}</button>`).join('')}</div><button class="unknown" data-choice="-1" aria-keyshortcuts="Space">わからない<span class="shortcut">（スペース）</span></button></div>`;
+          `<div class="prompt">${prompt}</div><div class="options">${session.choiceOrder.map((i, position) => `<button data-choice="${i}" aria-keyshortcuts="${position + 1} ${'ABCD'[position]}"><i>${'ABCD'[position]}</i><span class="choice-text">${formatted(row.answers[i])}</span></button>`).join('')}</div><button class="unknown" data-choice="-1" aria-keyshortcuts="Space">わからない<span class="shortcut">（スペース）</span></button></div>`;
       }
     }
     if (screen === 'question') {
@@ -640,14 +550,26 @@
       if (selected) selected.checked = true;
       $('input[name=count]:checked').focus({ preventScroll: true });
     }
-    if (b.dataset.action === 'retry') start(misses(), true);
-    if (b.dataset.action === 'all') start();
+    const order = session.order ?? selectedOrder();
+    const continuous =
+      session.continuous ??
+      $('input[name=pace]:checked').value === 'continuous';
+    if (b.dataset.action === 'retry') start(misses(), true, order, continuous);
+    if (b.dataset.action === 'repeat')
+      startRound(
+        session.originalCount ?? session.ids.length,
+        order,
+        continuous
+      );
+    if (b.dataset.action === 'all')
+      startRound(scope().length, order, continuous);
   });
   $('#restart').onclick = prepare;
   document.addEventListener('keydown', (e) => {
     if (
       advanceTimer !== undefined ||
       e.repeat ||
+      e.isComposing ||
       menu.open ||
       e.ctrlKey ||
       e.metaKey ||
@@ -665,9 +587,10 @@
       choose(-1, e);
       return;
     }
-    if (session.screen === 'question' && /^[1-4]$/.test(e.key))
-      choose(session.choiceOrder[Number(e.key) - 1], e);
-    else if (session.screen === 'feedback' && e.key === 'Enter')
+    if (session.screen === 'question' && /^[1-4a-d]$/i.test(e.key)) {
+      const pos = '1234ABCD'.indexOf(e.key.toUpperCase()) % 4;
+      choose(session.choiceOrder[pos], e);
+    } else if (session.screen === 'feedback' && e.key === 'Enter')
       stage.querySelector('[data-action=next]').click();
   });
   function route() {
@@ -705,19 +628,4 @@
     window.addEventListener('hashchange', route);
   }
   route();
-  const reloadGate = () => {
-    if (
-      stage.hidden &&
-      unlock &&
-      !mix?.wanted &&
-      (range || unlock.dataset.prerequisites)
-    )
-      load();
-  };
-  window.addEventListener('pageshow', (e) => {
-    if (e.persisted) reloadGate();
-  });
-  window.addEventListener('storage', (e) => {
-    if (e.key?.startsWith('study-mastery:')) reloadGate();
-  });
 })();

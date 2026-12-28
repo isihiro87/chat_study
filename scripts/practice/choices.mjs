@@ -375,7 +375,10 @@ export function buildChoices({ topics, esc }) {
     );
   console.log('4択出題数', total, '既存の選択肢を利用', reused);
   // IDs track cumulative mastery. Correct indices recover previously saved quizzes.
-  const mixDir = 'dist/typing/mix-catalog';
+  writeMix(catalog, 'dist/typing/mix-catalog');
+  return catalog;
+}
+export function writeMix(catalog, mixDir) {
   fs.mkdirSync(mixDir, { recursive: true });
   for (const { slug, units } of catalog) {
     const sets = units.flatMap((u) => {
@@ -405,5 +408,4 @@ export function buildChoices({ topics, esc }) {
       JSON.stringify(sets)
     );
   }
-  return catalog;
 }

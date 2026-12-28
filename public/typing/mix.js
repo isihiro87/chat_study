@@ -93,7 +93,7 @@ window.studyMix = (() => {
   async function choices() {
     if (!data) {
       const r = await fetch(
-        '/typing/mix-catalog/' + slug.replace('/', '-') + '.json'
+        (qa && !['geometry','algebra'].includes(slug) ? '/practice/qa/mix-catalog/' : '/typing/mix-catalog/') + slug.replace('/', '-') + '.json'
       );
       if (!r.ok) throw Error('単元一覧を読み込めませんでした。');
       data = await r.json();

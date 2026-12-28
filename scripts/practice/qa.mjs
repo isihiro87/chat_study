@@ -99,8 +99,54 @@ export function buildQA({
   eras,
   chatIds,
   chatId,
+  bySubject,
   references,
 }) {
+  // Link only to lessons that cover the quiz topic. Some quizzes span split lessons.
+  function reviewChats(slug, unit, subject) {
+    const lessons = bySubject[subject] ?? [];
+    const id = unit.id.split('/').at(-1);
+    const blood = ['sci2-animal-body-unit-2', 'sci2-animal-body-unit-3'];
+    if (unit.chats) return lessons.filter((t) => unit.chats.includes(t.id));
+    const specific = {
+      kenchou: ['geo1-prefectures-unit-2'],
+      kokki: ['geo1-world-countries'],
+      'chizu/nihon': ['geo1-prefectures-unit-2'],
+      'chizu/sekai': [
+        'geo1-location-maps-unit-2',
+        'geo1-world-countries-unit-2',
+      ],
+      genso: ['sci2-matter-composition-unit-2'],
+      graph: {
+        rank: ['geo2-industry', 'geo2-hokkaido-unit-2'],
+        farm: ['geo2-industry', 'geo2-hokkaido-unit-2'],
+        trade: ['geo2-energy', 'geo2-industry-unit-2'],
+        industry: ['geo2-industry-unit-2'],
+        sector: ['geo2-industry-unit-2'],
+      }[id],
+      rika: {
+        'sci2-animal-body-extra': blood,
+        'sci2-circulation': blood,
+      }[id],
+      grammar: id === 'can' ? ['eng-modal-verbs'] : undefined,
+    }[slug];
+    if (specific) return lessons.filter((t) => specific.includes(t.id));
+    if (slug === 'grammar' || slug === 'rika') {
+      const base = slug === 'grammar' ? 'eng-' + id : id;
+      return lessons.filter(
+        (t) => t.id === base || t.id.startsWith(base + '-unit-')
+      );
+    }
+    if (slug !== 'history') return [];
+    return topics
+      .filter(
+        (t) =>
+          t.subject === subject &&
+          chatIds.has(chatId(t)) &&
+          eras[t.era - 1] === unit.id
+      )
+      .map((t) => ({ id: chatId(t), title: t.title }));
+  }
   const library = root + 'cards/';
   const categories = Object.entries(subjects);
   const games = choices.flatMap((g) =>
@@ -183,8 +229,8 @@ export function buildQA({
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${escape(title)}｜クイズでスタディ</title><meta name="description" content="${escape(desc)}"><link rel="canonical" href="${canonical}">
 <meta property="og:title" content="${escape(title)}"><meta property="og:description" content="${escape(desc)}"><meta property="og:url" content="${canonical}"><meta property="og:type" content="website"><meta property="og:locale" content="ja_JP"><meta property="og:site_name" content="クイズでスタディ"><meta property="og:image" content="${site}/practice/share.png"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/favicon.png"><link rel="stylesheet" href="${root}quiz.css?v=10"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap">
-<script type="application/ld+json">${JSON.stringify(ld).replaceAll('<', '\\u003c')}</script>${kind === 'play' ? '<script defer src="/typing/ranking-config.js"></script><script defer src="/typing/item-stats.js"></script><script defer src="/typing/ranking.js?v=16"></script>' : ''}<link rel="stylesheet" href="/typing/mix.css"><script defer src="/typing/mix.js?v=3"></script><script defer src="${root}quiz.js?v=9"></script></head>
+<link rel="icon" href="/favicon.png"><link rel="stylesheet" href="${root}quiz.css?v=14"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap">
+<script type="application/ld+json">${JSON.stringify(ld).replaceAll('<', '\\u003c')}</script>${kind === 'play' ? '<script defer src="/typing/ranking-config.js"></script><script defer src="/typing/item-stats.js"></script><script defer src="/typing/ranking.js?v=16"></script>' : ''}<link rel="stylesheet" href="/typing/mix.css"><script defer src="/typing/mix.js?v=4"></script><script defer src="${root}quiz.js?v=12"></script></head>
 <body class="${kind}">${menu(math)}<main>${bread}${body}${lookup}</main><footer><a href="/practice/terms/">用語一覧</a><a href="${root}">一問一答トップ</a>${math ? '' : '<a href="/typing/top/">タイプでスタディ</a>'}<a href="/practice/">練習問題</a><a href="/">チャットでスタディ</a></footer></body></html>`
     );
   }
@@ -270,32 +316,6 @@ export function buildQA({
     const gradePath = (k) => path + k + '/';
     const heading = (n, sub) =>
       `<div class="caption">${icon(slug, 64)}<div><h1>${escape(n)}</h1><p>${sub}</p></div></div>`;
-    const aggregate = (u) =>
-      u.id === 'all' || u.id.endsWith('/all') || /^\d-mix$/.test(u.id);
-    function prerequisites(u) {
-      if (u.members) return u.members;
-      if (!aggregate(u)) return [];
-      return units.filter(
-        (m) => !aggregate(m) && (!u.grade || m.grade === u.grade)
-      );
-    }
-    function requirements(u) {
-      const sets = prerequisites(u).map((m) => [
-        m.name,
-        m.path,
-        [
-          ...new Set(
-            m.items.map((it) => (typeof it === 'string' ? it : it.id || it.ask))
-          ),
-        ],
-      ]);
-      if (aggregate(u) && !sets.length) throw Error('No units for ' + u.path);
-      return sets.length
-        ? ' data-prerequisites="' +
-            escape(JSON.stringify(sets)).replaceAll('"', '&quot;') +
-            '"'
-        : '';
-    }
     function mathCard(u) {
       const chatLabel = 'チャットに進む';
       const talk =
@@ -305,16 +325,23 @@ export function buildQA({
       const chat = u.members
         ? `<details><summary>${talk}${chatLabel}</summary><div>${u.members.map((m) => `<a href="/chat/${m.chatId}/">${escape(m.name)} ›</a>`).join('')}</div></details>`
         : `<a href="/chat/${u.chatId}/">${talk}${chatLabel}</a>`;
-      return `<section ${requirements(u)} class="math-unit${u.members ? ' combined' : ''}" aria-label="${escape(u.name)}"><h3>${escape(u.name)}<small>${u.items.length}問</small></h3><div class="study-actions">${chat}<a href="${u.path}">${quiz}四択クイズに進む</a></div></section>`;
+      return `<section class="math-unit${u.members ? ' combined' : ''}" aria-label="${escape(u.name)}"><h3>${escape(u.name)}<small>${u.items.length}問</small></h3><div class="study-actions">${chat}<a href="${u.path}">${quiz}四択クイズに進む</a></div></section>`;
     }
     const list = (items) =>
-      `<div class="lessons${subject === 'math' ? ' algebra-grid' : ''}">${items.map((u) => (subject === 'math' ? mathCard(u) : tile(u.path, u.name, u.items.length + '問', aggregate(u) ? `<span${requirements(u)}></span>` : ''))).join('')}</div>`;
+      `<div class="lessons${subject === 'math' ? ' algebra-grid' : ''}">${items.map((u) => (subject === 'math' ? mathCard(u) : tile(u.path, u.name, u.items.length + '問'))).join('')}</div>`;
     const sections = (items) =>
       [...new Set(items.map((u) => u.field))]
         .map(
           (f) =>
             (f ? '<h2>' + escape(f) + '</h2>' : '') +
-            list([...bundles, ...items].filter((u) => u.field === f))
+            list(
+              [
+                ...bundles.filter((b) =>
+                  items.some((u) => u.grade === b.grade)
+                ),
+                ...items,
+              ].filter((u) => u.field === f)
+            )
         )
         .join('');
     const gradeMenu = grades
@@ -370,7 +397,7 @@ export function buildQA({
               [...new Set(set.map((u) => u.field))].join('・') +
               'を' +
               set.length +
-              '単元に分けて練習。各単元にチャット解説と四択40問を収録しています。'
+              '単元に分けて練習。各単元にチャット解説と四択40問以上を収録しています。'
           : name +
               'を' +
               set.length +
@@ -391,16 +418,9 @@ export function buildQA({
       const picker = parts?.length
         ? `<label class="range">範囲<select id="range"><option value="">${unit.members ? escape(name) : '時代全体'}（${unit.items.length}問）</option>${parts.map((p, i) => `<option value="${i + 1}">${i + 1}. ${escape(p)}（${unit.items.filter((it) => Number(it.part) === i + 1).length}問）</option>`).join('')}</select></label>`
         : '';
-      const related = topics.filter(
-        (t) =>
-          t.subject === subject &&
-          chatIds.has(chatId(t)) &&
-          ((slug === 'history' && eras[t.era - 1] === unit.id) ||
-            (slug === 'grammar' &&
-              t.slug === 'eng-' + unit.id.split('/').at(-1)))
-      );
+      const related = reviewChats(slug, unit, subject);
       const explain = related.length
-        ? `<details class="explore"><summary>この範囲をチャットで学ぶ</summary>${related.map((t) => `<a href="/chat/${chatId(t)}/">${escape(t.title)}　›</a>`).join('')}</details>`
+        ? `<details class="explore"><summary>この範囲をチャットで学ぶ</summary>${related.map((t) => `<a href="/chat/${t.id}/">${escape(t.title)}　›</a>`).join('')}</details>`
         : '';
       const siblings = (unit.members ? bundles : units).filter(
         (u) => (u.grade || '') === (grade || '')
@@ -453,8 +473,8 @@ export function buildQA({
         questions.length +
         '問';
       const body = `<div class="quiz-heading">${icon(slug, 42)}<h1>${escape(title)}の一問一答</h1></div>${picker}
-    <div id="unlock"${requirements(unit)} hidden></div><section id="setup" hidden>
-      ${unit.members ? `<details class="explore"><summary>単元別にチャットで学ぶ</summary>${unit.members.map((u) => `<a href="/chat/${u.chatId}/">${escape(u.name)}　›</a>`).join('')}</details>` : ''}${unit.chatId ? `<a class="learn-first" href="/chat/${unit.chatId}/">チャットで解き方を学ぶ ›</a>` : ''}<div class="greeting"><img src="/typing/art/noa-guide.webp" width="86" height="88" alt=""><span>4つの中から答えを選ぼう！</span></div>
+    <section id="setup" hidden>
+      ${unit.chatId ? `<a class="learn-first" href="/chat/${unit.chatId}/">チャットで解き方を学ぶ ›</a>` : ''}<div class="greeting"><img src="/typing/art/noa-guide.webp" width="86" height="88" alt=""><span>4つの中から答えを選ぼう！</span></div>
       ${
         succession
           ? `<label class="range">出題範囲<select id="reigns"><optgroup label="10代ごとの区切り">${reignOptions(10)}</optgroup><optgroup label="5問ずつ">${reignOptions(5)}</optgroup><option value="">全範囲（第1〜${questions.length}代）</option></select></label>`
@@ -466,7 +486,7 @@ export function buildQA({
       <button class="primary" id="begin">スタート　▶</button><button class="secondary" id="resume" hidden></button>
     </section>
     <div id="stage" hidden></div>
-    <div class="below"><a href="${back}">‹ 単元を選ぶ</a><button id="restart" hidden>設定に戻る</button>${unit.chatId ? `<a href="/chat/${unit.chatId}/">解き方を復習</a>` : unit.members ? '' : `<a href="${typing}">タイピングで練習</a>`}</div>
+    <div class="below"><a href="${back}">‹ 単元を選ぶ</a><button id="restart" hidden>設定に戻る</button>${unit.chatId ? `<a href="/chat/${unit.chatId}/">解き方を復習</a>` : !typing ? '' : `<a href="${typing}">タイピングで練習</a>`}</div>
     <details id="bank"><summary>問題と答えの一覧（全${questions.length}問）</summary>${questions.join('\n')}</details>${explain}${neighbors}${worksheet ? `<a class="archive lookup-link" href="${url(worksheet)}">${escape(worksheet.title)}の練習問題・無料プリント ›</a>` : ''}`;
       publish(
         unit.path,
@@ -480,7 +500,7 @@ export function buildQA({
               '問',
         subject === 'math'
           ? unit.members
-            ? desc + '各単元の全問に正解すると全体に挑戦できます。'
+            ? desc + '範囲全体からも、単元を絞っても練習できます。'
             : gradeName(grade) +
               '数学の' +
               mathTopic +

@@ -1,3 +1,4 @@
+import './verify-applied.mjs';
 import './verify-geometry.mjs';
 // Run from marutto-study after npm run build with node scripts/practice/verify.mjs
 import './verify-algebra.mjs';
@@ -18,7 +19,7 @@ const normalize = (text) =>
   text
     .normalize('NFKC')
     .toLowerCase()
-    .replace(/[\s.?!・「」、]/g, '');
+    .replace(/[\s?!・「」、]|\.(?!\d)/g, '');
 assert.ok(read('index.html').includes('href="/practice/"'));
 for (const path of paths) {
   const html = read('.' + path + 'index.html');
@@ -70,6 +71,14 @@ for (const path of paths) {
         path
       );
     if (rows.length) {
+      assert.doesNotMatch(html, /data-prerequisites|id="unlock"/, path);
+      if (
+        /^\/practice\/qa\/(chizu|kenchou|kokki|genso)\//.test(path) ||
+        path.endsWith('/sci2-circulation/') ||
+        path.endsWith('/grammar/chu1/can/')
+      ) {
+        assert.match(html, /<details class="explore">.*?href="\/chat\//, path);
+      }
       assert.match(html, /name="pace" value="continuous" checked/, path);
       assert.match(html, /name="pace" value="each"/, path);
     }

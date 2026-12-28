@@ -162,7 +162,7 @@ header nav {
   transform: translateX(-50%);
   width: min(94%, 720px);
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   max-height: 78dvh;
   overflow: auto;
 }
@@ -542,6 +542,9 @@ progress::-webkit-progress-value {
 .below a,
 .below button {
   color: #34537e;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   padding: 6px 0;
 }
 #bank,
@@ -863,6 +866,8 @@ progress::-webkit-progress-value {
     margin-bottom: 10px;
   }
   .range select {
+    font-size: 16px;
+    min-height: 44px;
     padding: 7px;
   }
   #stage:not(:has(> progress)),
@@ -1403,6 +1408,13 @@ h2 .gap-sentence {
 .options button:has(math) {
   justify-content: flex-start;
 }
+.choice-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.choice-text .katex {
+  overflow: visible;
+}
 @media (max-width: 600px) {
   .options:has(math) {
     grid-template-columns: minmax(0, 1fr);
@@ -1411,32 +1423,6 @@ h2 .gap-sentence {
   .options button:has(math) {
     font-size: 17px;
   }
-}
-
-#unlock {
-  background: #fff8e3;
-  color: #734a12;
-  border-radius: 16px;
-  padding: 15px 18px;
-  text-align: center;
-  font-size: 14px;
-  margin: 12px auto;
-  max-width: 600px;
-}
-#unlock p {
-  margin: 5px 0;
-  line-height: 1.65;
-}
-#unlock a {
-  display: inline-block;
-  background: white;
-  border-radius: 12px;
-  padding: 10px 15px;
-  margin-top: 8px;
-  color: #1754bc;
-}
-.lesson > span[data-prerequisites] {
-  display: none;
 }
 
 .sector-guide {
@@ -1537,3 +1523,47 @@ h2 .gap-sentence {
   top: -3px;
   background: #354e70;
 }
+
+/* Each column contains the value, its bar and the month. */
+.weather-data {
+  margin: 12px auto;
+  width: min(100%, 460px);
+  padding: 10px 6px;
+  background: #f4f8ff;
+  border-radius: 12px;
+  color: #254067;
+  font-size: 12px;
+  text-align: center;
+}
+.weather-row {margin: 6px auto;}
+.weather-row > div {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0,1fr));
+  margin: 18px 0 22px;
+  position: relative;
+  height: 56px;
+  border-bottom: 1px solid #c7d7ed;
+}
+.weather-row:first-of-type > div::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 25%;
+  border-top: 1px solid #879ab3;
+}
+.weather-row span {position: relative;}
+.weather-row i {
+  position: absolute;
+  left: 21%;
+  width: 58%;
+  bottom: var(--bottom);
+  height: var(--extent);
+  background: #2474c9;
+}
+.weather-row:first-of-type i {background: #da6726;}
+.weather-row small,.weather-row em {
+  position:absolute;
+  inset: -16px 0 auto;
+  font: 600 clamp(10px, 3vw, 12px) Arial, sans-serif;
+}
+.weather-row em {top: auto; bottom: -16px;}
+.prompt h2, .recap h2, #bank h2 {white-space: pre-line;}

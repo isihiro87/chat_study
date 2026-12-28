@@ -458,14 +458,13 @@ function renderTreasure(before, after){
   return isNew;
 }
 function tierForCount(count){ return count>=ALLQ?'all':(count===10?'10':null); }
-// 時代を開いたときの最初の範囲。全範囲はその時代を全部クリアしてから
+// 時代を開いたときの最初の範囲
 function defaultRangeOf(eraId, st=getStats()){
   const parts=eraParts(eraId);
   if(!parts.length || eraProgress(eraId, st).cleared) return eraId;
   const next=parts.find(p=>!partCleared(eraId, p, st));
   return next ? partKeyOf(eraId, next.idx) : eraId;
 }
-const allRangeLocked=(eraId, st=getStats())=>eraParts(eraId).length>0 && !eraProgress(eraId, st).cleared;
 function partCleared(eraId, part, st){
   const ck=(st&&st.clearedKeys)||{}, keys=eraKeys(eraId);
   for(let i=part.from;i<part.to;i++){ if(!ck[keys[i]]) return false; }
@@ -676,15 +675,9 @@ function renderEra(root, id, st, recommended, timings){
     panel.appendChild(b);
   }
   const all=document.createElement('button'); all.type='button'; all.className='part part-all';
-  if(pr.cleared){
-    all.innerHTML=`<span>${esc(s.name)}の全部から</span><span class="st-lv">${s.q.length}問</span>`;
-    all.addEventListener('click', ()=>chooseUnit(id,all));
-  }else{
-    // 全範囲は、この時代のパートを全部クリアしてから
-    all.disabled=true; all.classList.add('is-locked');
-    all.innerHTML=`<span>🔒 ${esc(s.name)}の全部から</span><span class="st-lv">パートを全部クリアで解放</span>`;
-  }
-  if(pr.cleared) reviewTiming.mark(all,timings[id],all.firstElementChild);
+  all.innerHTML=`<span>${esc(s.name)}の全部から</span><span class="st-lv">${s.q.length}問</span>`;
+  all.addEventListener('click', ()=>chooseUnit(id,all));
+  reviewTiming.mark(all,timings[id],all.firstElementChild);
   panel.appendChild(all);
   card.setAttribute('aria-expanded','false');
   card.addEventListener('click', e=>{
@@ -1776,10 +1769,9 @@ function updatePartSelect(){
   $('partChoices').replaceChildren();
   if(!parts.length) return;
   const timings=previousTimings(getStats());
-  function choice(key,label,count,locked){
+  function choice(key,label,count){
     const b=document.createElement('button');
     b.type='button';
-    if(locked){ b.disabled=true; b.title='この時代のパートを全部クリアすると選べます'; }
     b.setAttribute('aria-pressed',String(cfg.subjectId===key));
     b.innerHTML='<span>'+esc(label)+'</span><small>'+count+'問</small>';
     if(cfg.subjectId===key) $('partValue').textContent=label;
@@ -1787,8 +1779,7 @@ function updatePartSelect(){
     reviewTiming.mark(b,timings[key],b.firstElementChild);
     $('partChoices').append(b);
   }
-  const locked=allRangeLocked(id);
-  choice(id,locked?'🔒 全範囲（パートを全部クリアで解放）':'全範囲',SUBJECTS[id].q.length,locked);
+  choice(id,'全範囲',SUBJECTS[id].q.length);
   for(const part of parts) choice(partKeyOf(id,part.idx),circled(part.idx)+' '+part.title,part.count);
 }
 document.addEventListener('click',e=>{

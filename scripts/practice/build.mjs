@@ -3,7 +3,8 @@ import { buildActivities } from './activities.mjs';
 import { buildLab } from './lab/build.mjs';
 import { mathText } from './algebra-format.mjs';
 import { algebra } from './algebra.mjs';
-import { buildChoices } from './choices.mjs';
+import { supplement } from './supplement.mjs';
+import { buildChoices, writeMix } from './choices.mjs';
 import { buildQA } from './qa.mjs';
 import fs from 'node:fs';
 import { buildReview } from './review.mjs';
@@ -282,13 +283,17 @@ const references = buildTerms({ choices, page, esc, names });
 const mathGames = [algebra, geometry].map((build) =>
   build((s) => mathText(s, esc))
 );
+supplement([...choices, ...mathGames], esc);
+writeMix(choices, 'dist/practice/qa/mix-catalog');
 for (const { slug, units } of mathGames) {
   const sets = units.map((u) => ({
     unit: u.id,
     name: u.title,
     path: u.path,
     ids: u.items,
-    correct: u.bank.map((r) => r.index).join(''),
+    correct: u.questions
+      .map((html) => html.match(/data-index="(\d)"/)[1])
+      .join(''),
   }));
   fs.writeFileSync(
     'dist/typing/mix-catalog/' + slug + '.json',
@@ -303,6 +308,7 @@ buildQA({
   eras,
   chatIds,
   chatId,
+  bySubject,
   references,
 });
 const quizPaths = new Map(
