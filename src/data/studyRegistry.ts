@@ -4,11 +4,24 @@ import type { TopicMeta } from './generated/topic-registry.generated';
 import type { HistoryChat, ChatContent } from './history-chat/types';
 import units from './studyUnits.json';
 
+import geometry from './generated/geometry-index.json';
 import algebra from './generated/algebra-index.json';
 import type { Era } from './types';
 export type { TopicMeta };
 export const eraMetas: Era[] = [
   ...source.eraMetas,
+  ...[1, 2, 3].map((grade) => ({
+    id: 'math-geometry-' + grade,
+    grade,
+    subjectId: 'math',
+    name: '中' + grade + '・図形とデータの解き方',
+    subtitle: [
+      ...new Set(geometry.filter((u) => u.grade === grade).map((u) => u.field)),
+    ].join('・'),
+    period: '',
+    icon: '📐',
+    order: 110 + grade,
+  })),
   ...[1, 2, 3].map((grade) => ({
     id: 'math-algebra-' + grade,
     grade,
@@ -22,7 +35,9 @@ export const eraMetas: Era[] = [
     order: 100 + grade,
   })),
 ];
-export const algebraQuizPaths = new Map(algebra.map((u) => [u.id, u.path]));
+export const algebraQuizPaths = new Map(
+  [...algebra, ...geometry].map((u) => [u.id, u.path])
+);
 
 export const topicMetas: TopicMeta[] = [];
 export const contentLoaders: typeof source.contentLoaders = {};
@@ -149,16 +164,25 @@ type Lesson = {
   questions: import('./types').QuizQuestion[];
 };
 async function algebraLesson(id: string) {
+  if (id.startsWith('math-geometry-'))
+    return (
+      (await import('./generated/geometry-lessons.json')).default as Record<
+        string,
+        Lesson
+      >
+    )[id];
   const lessons = (await import('./generated/algebra-lessons.json'))
     .default as Record<string, Lesson>;
   return lessons[id];
 }
-for (const [order, u] of algebra.entries()) {
+for (const [order, u] of [...algebra, ...geometry].entries()) {
   const { id, grade, name, field } = u;
   topicMetas.push({
     id,
     chatId: id,
-    eraId: 'math-algebra-' + grade,
+    eraId:
+      (id.startsWith('math-geometry-') ? 'math-geometry-' : 'math-algebra-') +
+      grade,
     name,
     subtitle: field,
     icon: '📝',

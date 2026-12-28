@@ -16,6 +16,7 @@ const subjects = {
   math: '数学',
 };
 const visuals = {
+  geometry: ['book', '図形・確率・データ', '角度や体積、確率を例題から練習'],
   algebra: ['book', '数学・代数', '例題をチャットで学んで、類題に挑戦'],
   kenchou: ['top-kenchou', '県庁所在地', '都道府県から都市を選ぼう'],
   shuto: ['top-shuto', '世界の首都', '国名から首都を選ぼう'],
@@ -35,6 +36,11 @@ const visuals = {
 const icon = (id, size = 72) =>
   `<img src="${art}${visuals[id][0]}.webp" alt="" width="${size}" height="${size}">`;
 const introductions = {
+  geometry: [
+    '中学数学の図形・確率・データの活用',
+    '学年と単元を選んで、例題から練習',
+    '平面図形・空間図形・確率・四分位数・相似・円周角・三平方の定理・標本調査をチャットで解説。解答付きの四択問題を単元別に練習できます。',
+  ],
   algebra: [
     '中学数学の代数｜単元別の四択問題',
     '中1から中3まで、学年を選んで練習',
@@ -127,7 +133,9 @@ export function buildQA({
     if (paths.includes(path)) throw Error(path);
     paths.push(path);
     const math =
-      path.startsWith(root + 'algebra/') || path === subjectPath('math');
+      path.startsWith(root + 'algebra/') ||
+      path.startsWith(root + 'geometry/') ||
+      path === subjectPath('math');
     const reference = references.get(path);
     const lookup = reference
       ? `<a class="archive lookup-link" href="${reference.href}">${escape(reference.title)}　›</a>`
@@ -175,8 +183,8 @@ export function buildQA({
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${escape(title)}｜クイズでスタディ</title><meta name="description" content="${escape(desc)}"><link rel="canonical" href="${canonical}">
 <meta property="og:title" content="${escape(title)}"><meta property="og:description" content="${escape(desc)}"><meta property="og:url" content="${canonical}"><meta property="og:type" content="website"><meta property="og:locale" content="ja_JP"><meta property="og:site_name" content="クイズでスタディ"><meta property="og:image" content="${site}/practice/share.png"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/favicon.png"><link rel="stylesheet" href="${root}quiz.css?v=8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap">
-<script type="application/ld+json">${JSON.stringify(ld).replaceAll('<', '\\u003c')}</script>${kind === 'play' ? '<script defer src="/typing/ranking-config.js"></script><script defer src="/typing/item-stats.js"></script><script defer src="/typing/ranking.js?v=16"></script>' : ''}<link rel="stylesheet" href="/typing/mix.css"><script defer src="/typing/mix.js?v=2"></script><script defer src="${root}quiz.js?v=8"></script></head>
+<link rel="icon" href="/favicon.png"><link rel="stylesheet" href="${root}quiz.css?v=10"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap">
+<script type="application/ld+json">${JSON.stringify(ld).replaceAll('<', '\\u003c')}</script>${kind === 'play' ? '<script defer src="/typing/ranking-config.js"></script><script defer src="/typing/item-stats.js"></script><script defer src="/typing/ranking.js?v=16"></script>' : ''}<link rel="stylesheet" href="/typing/mix.css"><script defer src="/typing/mix.js?v=3"></script><script defer src="${root}quiz.js?v=9"></script></head>
 <body class="${kind}">${menu(math)}<main>${bread}${body}${lookup}</main><footer><a href="/practice/terms/">用語一覧</a><a href="${root}">一問一答トップ</a>${math ? '' : '<a href="/typing/top/">タイプでスタディ</a>'}<a href="/practice/">練習問題</a><a href="/">チャットでスタディ</a></footer></body></html>`
     );
   }
@@ -300,7 +308,7 @@ export function buildQA({
       return `<section ${requirements(u)} class="math-unit${u.members ? ' combined' : ''}" aria-label="${escape(u.name)}"><h3>${escape(u.name)}<small>${u.items.length}問</small></h3><div class="study-actions">${chat}<a href="${u.path}">${quiz}四択クイズに進む</a></div></section>`;
     }
     const list = (items) =>
-      `<div class="lessons${slug === 'algebra' ? ' algebra-grid' : ''}">${items.map((u) => (slug === 'algebra' ? mathCard(u) : tile(u.path, u.name, u.items.length + '問', aggregate(u) ? `<span${requirements(u)}></span>` : ''))).join('')}</div>`;
+      `<div class="lessons${subject === 'math' ? ' algebra-grid' : ''}">${items.map((u) => (subject === 'math' ? mathCard(u) : tile(u.path, u.name, u.items.length + '問', aggregate(u) ? `<span${requirements(u)}></span>` : ''))).join('')}</div>`;
     const sections = (items) =>
       [...new Set(items.map((u) => u.field))]
         .map(
@@ -356,7 +364,7 @@ export function buildQA({
       publish(
         gradePath(g),
         name + '｜単元別4択クイズ',
-        slug === 'algebra'
+        subject === 'math'
           ? gradeName(g) +
               '数学の' +
               [...new Set(set.map((u) => u.field))].join('・') +
@@ -446,7 +454,7 @@ export function buildQA({
         '問';
       const body = `<div class="quiz-heading">${icon(slug, 42)}<h1>${escape(title)}の一問一答</h1></div>${picker}
     <div id="unlock"${requirements(unit)} hidden></div><section id="setup" hidden>
-      ${unit.members ? `<details class="explore"><summary>単元別にチャットで学ぶ</summary>${unit.members.map((u) => `<a href="/chat/${u.chatId}/">${escape(u.name)}　›</a>`).join('')}</details>` : ''}${unit.dialog ? `<a class="learn-first" href="/chat/${unit.chatId}/">チャットで解き方を学ぶ ›</a>` : ''}<div class="greeting"><img src="/typing/art/noa-guide.webp" width="86" height="88" alt=""><span>4つの中から答えを選ぼう！</span></div>
+      ${unit.members ? `<details class="explore"><summary>単元別にチャットで学ぶ</summary>${unit.members.map((u) => `<a href="/chat/${u.chatId}/">${escape(u.name)}　›</a>`).join('')}</details>` : ''}${unit.chatId ? `<a class="learn-first" href="/chat/${unit.chatId}/">チャットで解き方を学ぶ ›</a>` : ''}<div class="greeting"><img src="/typing/art/noa-guide.webp" width="86" height="88" alt=""><span>4つの中から答えを選ぼう！</span></div>
       ${
         succession
           ? `<label class="range">出題範囲<select id="reigns"><optgroup label="10代ごとの区切り">${reignOptions(10)}</optgroup><optgroup label="5問ずつ">${reignOptions(5)}</optgroup><option value="">全範囲（第1〜${questions.length}代）</option></select></label>`
@@ -458,11 +466,11 @@ export function buildQA({
       <button class="primary" id="begin">スタート　▶</button><button class="secondary" id="resume" hidden></button>
     </section>
     <div id="stage" hidden></div>
-    <div class="below"><a href="${back}">‹ 単元を選ぶ</a><button id="restart" hidden>設定に戻る</button>${unit.dialog ? `<a href="/chat/${unit.chatId}/">解き方を復習</a>` : unit.members ? '' : `<a href="${typing}">タイピングで練習</a>`}</div>
+    <div class="below"><a href="${back}">‹ 単元を選ぶ</a><button id="restart" hidden>設定に戻る</button>${unit.chatId ? `<a href="/chat/${unit.chatId}/">解き方を復習</a>` : unit.members ? '' : `<a href="${typing}">タイピングで練習</a>`}</div>
     <details id="bank"><summary>問題と答えの一覧（全${questions.length}問）</summary>${questions.join('\n')}</details>${explain}${neighbors}${worksheet ? `<a class="archive lookup-link" href="${url(worksheet)}">${escape(worksheet.title)}の練習問題・無料プリント ›</a>` : ''}`;
       publish(
         unit.path,
-        slug === 'algebra'
+        subject === 'math'
           ? mathTitle
           : title +
               'の一問一答｜' +
@@ -470,7 +478,7 @@ export function buildQA({
               '・4択' +
               questions.length +
               '問',
-        slug === 'algebra'
+        subject === 'math'
           ? unit.members
             ? desc + '各単元の全問に正解すると全体に挑戦できます。'
             : gradeName(grade) +

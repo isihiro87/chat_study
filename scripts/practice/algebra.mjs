@@ -687,7 +687,19 @@ export function algebra(esc) {
     'quadratics',
     'parabolas',
   ];
-  const bundles = [...new Set(units.map((u) => u.field))].map((field, i) => {
+  const bundles = mathBundles(units, path, fieldSlugs);
+  return {
+    bundles,
+    slug: 'algebra',
+    subject: 'math',
+    label: '数学・代数',
+    path,
+    units,
+  };
+}
+
+export function mathBundles(units, path, fieldSlugs) {
+  return [...new Set(units.map((u) => u.field))].map((field, i) => {
     const members = units.filter((u) => u.field === field);
     const grade = members[0].grade,
       id = grade + '/' + fieldSlugs[i];
@@ -719,12 +731,4 @@ export function algebra(esc) {
       ),
     };
   });
-  return {
-    bundles,
-    slug: 'algebra',
-    subject: 'math',
-    label: '数学・代数',
-    path,
-    units,
-  };
 }

@@ -1438,3 +1438,102 @@ h2 .gap-sentence {
 .lesson > span[data-prerequisites] {
   display: none;
 }
+
+.sector-guide {
+  display: grid;
+  justify-items: center;
+  margin: 12px auto;
+  gap: 6px;
+  font-size: 13px;
+  color: #29486b;
+}
+.sector-guide div {
+  width: 104px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: conic-gradient(#4487e5 var(--angle), #eaf2ff var(--angle));
+  border: 1px solid #8eb3e2;
+  position: relative;
+}
+.sector-guide div:after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  transform: translate(-50%, -50%);
+  background: #102c59;
+  border-radius: 50%;
+}
+
+.geo-sketch {
+  position: relative;
+  display: block;
+  margin: 10px auto;
+  width: 260px;
+  height: 160px;
+  max-width: 100%;
+  background: #f6faff;
+  border-radius: 14px;
+  color: #12396b;
+  font:
+    600 14px/1.2 Arial,
+    sans-serif;
+}
+.geo-sketch i,
+.geo-sketch b,
+.arc-ring {
+  position: absolute;
+  display: block;
+}
+.geo-sketch i {
+  height: 0;
+  border-top: 2px solid #225fa4;
+  transform-origin: left center;
+}
+.geo-sketch i.accent {
+  border-color: #bb4428;
+}
+.geo-sketch i.aux {
+  border-top: 1px dashed #577798;
+}
+.geo-sketch b {
+  padding: 1px 3px;
+  border-radius: 4px;
+  transform: translate(-50%, -50%);
+  background: #f6faff;
+}
+.arc-ring {
+  width: 128px;
+  height: 128px;
+  top: 16px;
+  left: 66px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from var(--from),
+    #bb4428 var(--angle),
+    #225fa4 var(--angle)
+  );
+}
+.arc-ring:after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  background: #f6faff;
+  border-radius: 50%;
+}
+
+.geo-sketch .leader {
+  border-top: 1px dashed #495f7b;
+}
+.geo-sketch .leader:before {
+  content: '';
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  left: -2px;
+  top: -3px;
+  background: #354e70;
+}

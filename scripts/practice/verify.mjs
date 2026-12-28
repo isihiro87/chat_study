@@ -1,3 +1,4 @@
+import './verify-geometry.mjs';
 // Run from marutto-study after npm run build with node scripts/practice/verify.mjs
 import './verify-algebra.mjs';
 import assert from 'node:assert/strict';

@@ -172,10 +172,10 @@ export function EraSelectPage() {
         )}
         {subjectId === 'math' && !!total && (
           <a
-            href="/practice/qa/algebra/"
+            href="/practice/qa/subject/math/"
             className="my-4 block rounded-xl bg-teal-50 p-4 text-center font-bold text-teal-800"
           >
-            代数の例題チャットと四択クイズ ›
+            代数・図形・確率・データの四択クイズ ›
           </a>
         )}
       </main>

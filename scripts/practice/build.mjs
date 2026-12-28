@@ -1,3 +1,4 @@
+import { geometry } from './geometry.mjs';
 import { buildActivities } from './activities.mjs';
 import { buildLab } from './lab/build.mjs';
 import { mathText } from './algebra-format.mjs';
@@ -278,10 +279,26 @@ const topicId = (t) =>
     : t.slug.replace(/^\d+-/, '');
 const chatId = (t) => byTopic.get(topicId(t))?.chatId ?? topicId(t);
 const references = buildTerms({ choices, page, esc, names });
+const mathGames = [algebra, geometry].map((build) =>
+  build((s) => mathText(s, esc))
+);
+for (const { slug, units } of mathGames) {
+  const sets = units.map((u) => ({
+    unit: u.id,
+    name: u.title,
+    path: u.path,
+    ids: u.items,
+    correct: u.bank.map((r) => r.index).join(''),
+  }));
+  fs.writeFileSync(
+    'dist/typing/mix-catalog/' + slug + '.json',
+    JSON.stringify(sets)
+  );
+}
 buildQA({
   topics,
   url,
-  choices: [...choices, algebra((s) => mathText(s, esc))],
+  choices: [...choices, ...mathGames],
   paths,
   eras,
   chatIds,
@@ -423,7 +440,7 @@ for (const s of subjects) {
     `中学${names[s]}の${label(s)}`,
     `中学${names[s]}の全${list.length}単元・${count(list)}問。${groups.join('・')}の範囲から選び、解説付きで無料演習。印刷や解き直しにも対応。`,
     s === 'math'
-      ? `<h1>中学数学の練習問題・無料プリント</h1><p>全${count(list)}問。単元を選ぶと、採点・解説・問題と解答の印刷ができます。</p><div class="shortcuts">${[1, 2, 3].map((n) => `<a href="/practice/math/grade${n}/">中${n}数学　›</a>`).join('')}</div><p class="guide"><a href="/practice/qa/algebra/">代数の例題チャットと四択クイズ ›</a></p>${mathGrades}`
+      ? `<h1>中学数学の練習問題・無料プリント</h1><p>全${count(list)}問。単元を選ぶと、採点・解説・問題と解答の印刷ができます。</p><div class="shortcuts">${[1, 2, 3].map((n) => `<a href="/practice/math/grade${n}/">中${n}数学　›</a>`).join('')}</div><p class="guide"><a href="/practice/qa/algebra/">代数のチャットと四択 ›</a>　<a href="/practice/qa/geometry/">図形・確率・データのチャットと四択 ›</a></p>${mathGrades}`
       : `<h1>中学${names[s]}の${label(s)}</h1><p>${list.length}単元　全${count(list)}問</p><div class="actions">${groups.map((g, i) => `<a href="#g${i}">${g}</a>`).join('')}</div>${groups
           .map(
             (g, i) =>

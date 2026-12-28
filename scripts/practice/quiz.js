@@ -59,7 +59,7 @@
   // Preserve plain text for saved results and statistics, and reuse the
   // pre-rendered MathML for the question, feedback and review screens.
   const formulas = new Map();
-  if (location.pathname.startsWith('/practice/qa/algebra/') && !mix?.wanted) {
+  if (/^\/practice\/qa\/(algebra|geometry)\//.test(location.pathname)) {
     for (const el of bank.querySelectorAll(
       'article h2, article li, article details > span'
     )) {

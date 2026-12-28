@@ -123,6 +123,7 @@ window.studyMix = (() => {
     dialog.setAttribute('aria-label', 'クリアした単元をまとめて復習');
     dialog.innerHTML =
       '<form method="dialog"><button aria-label="閉じる">×</button><strong>まとめて復習</strong></form><p>全問正解した単元から、2つ以上選ぼう。<br>正解はタイピングと一問一答で積み上がります。</p><div class="mix-items"></div><footer><b aria-live="polite"></b><div><button disabled></button></div></footer>';
+    if(['geometry','algebra'].includes(slug))dialog.querySelector('p').textContent='全問正解した単元から、2つ以上選ぼう。';
     const list = dialog.querySelector('.mix-items');
     if (options.length < 2)
       list.textContent =
@@ -201,6 +202,8 @@ window.studyMix = (() => {
     bank.replaceChildren(bank.querySelector('summary'), ...articles.values());
     document.querySelector('#range')?.parentElement.remove();
     document.querySelector('.explore')?.remove();
+    document.querySelector('.learn-first')?.remove();
+    document.querySelector('.below a[href^="/chat/"]')?.remove();
     document.querySelectorAll('.lookup-link').forEach((link) => link.remove());
     document.querySelector('.quiz-heading h1').textContent =
       'まとめて復習（' + selected.length + '単元）';

@@ -15,7 +15,7 @@ export function algebraTopicSeo(
   field: string,
   grade?: number
 ) {
-  if (!id.startsWith('math-algebra-')) return;
+  if (!/^math-(algebra|geometry)-/.test(id)) return;
   const label = '中' + grade + '数学';
   return {
     title: label + '｜' + field + '「' + name + '」の確認テスト10問',
@@ -45,7 +45,7 @@ export function chatSeo(
     item.type === 'quiz' ? [chatLabel(item.question)] : []
   );
   const detail = chatLabel(subtitle).replace(/をマスター$|を理解しよう$/, '');
-  if (chat.id.startsWith('math-algebra-')) {
+  if (/^math-(algebra|geometry)-/.test(chat.id)) {
     const ask = chat.content.find((item) => item.type === 'message');
     const intro = ask?.type === 'message' ? chatLabel(ask.text) : '';
     return {
