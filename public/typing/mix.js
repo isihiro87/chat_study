@@ -89,8 +89,15 @@ window.studyMix = (() => {
     '?mix=' + encodeURIComponent(sets.map((s) => s.unit).join(','));
   const typingLink = (sets) => typingPath + query(sets);
   const quizLink = (sets) => sets[0].path + query(sets);
+  const atlas = !qa && document.body.matches('.atlas-game,.mania-reading');
   let data;
   async function choices() {
+    if (atlas && !data) {
+      const game = JSON.parse(document.getElementById('drillData').textContent);
+      data = game.sets.filter(s => s.id !== 'all').map(s => ({
+        unit: s.id, name: s.name, ids: s.items.map(i => game.items[i].id)
+      }));
+    }
     if (!data) {
       const r = await fetch(
         (qa && !['geometry','algebra'].includes(slug) ? '/practice/qa/mix-catalog/' : '/typing/mix-catalog/') + slug.replace('/', '-') + '.json'
@@ -99,7 +106,7 @@ window.studyMix = (() => {
       data = await r.json();
     }
     const done = mastered();
-    pastAnswers(data, done);
+    if (!atlas) pastAnswers(data, done);
     return data.filter((s) => s.ids.every((id) => done.has(id)));
   }
   const error = () =>
@@ -123,7 +130,7 @@ window.studyMix = (() => {
     dialog.setAttribute('aria-label', 'クリアした単元をまとめて復習');
     dialog.innerHTML =
       '<form method="dialog"><button aria-label="閉じる">×</button><strong>まとめて復習</strong></form><p>全問正解した単元から、2つ以上選ぼう。<br>正解はタイピングと一問一答で積み上がります。</p><div class="mix-items"></div><footer><b aria-live="polite"></b><div><button disabled></button></div></footer>';
-    if(['geometry','algebra'].includes(slug))dialog.querySelector('p').textContent='全問正解した単元から、2つ以上選ぼう。';
+    if(atlas || ['geometry','algebra'].includes(slug))dialog.querySelector('p').textContent='全問正解した単元から、2つ以上選ぼう。';
     const list = dialog.querySelector('.mix-items');
     if (options.length < 2)
       list.textContent =
@@ -215,7 +222,8 @@ window.studyMix = (() => {
     names.textContent = selected.map((s) => s.name).join(' ／ ');
     document.querySelector('#setup').prepend(names);
   }
-  const enabled = slug && !['tenno', 'souri'].includes(slug);
+  const singleUnit = atlas && JSON.parse(document.getElementById('drillData').textContent).sets.length === 1;
+  const enabled = slug && !singleUnit && !document.body.matches('.mania-game:not(.mania-reading)') && !['tenno', 'souri'].includes(slug);
   if (enabled) {
     if (qa && document.querySelector('#bank'))
       button(document.querySelector('#bank'), true);

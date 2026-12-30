@@ -22,6 +22,19 @@
   const store = load();
   store.s = store.s || {};
   store.p = store.p || {};
+  function atlasPicture(it) {
+    const box = document.createElement('div');
+    box.className = 'atlas-assets';
+    for (const [id, kind, alt] of [[it.mapFile,'map','赤い点の位置を答える地図'],[it.art,'art','名前を答えるイラスト']]) {
+      if (!id) continue;
+      const img = new Image();
+      img.alt = alt;
+      img.className = 'atlas-' + kind;
+      img.src = '/typing/atlas/' + id + '.webp';
+      box.appendChild(img);
+    }
+    return box;
+  }
   const sentences = !!data.sentences;
   const counter = sentences ? '文' : '語';
   const gradeKey = sentences ? 'lastGrammarGrade' : 'lastPlayedGrade';
@@ -54,14 +67,16 @@
   }
   let D = data.courses ? initialCourse(data.courses) : data;
   const EN = D.mode === 'en';
-  const raw = EN || D.mode === 'symbol';
+  const raw = EN || D.mode === 'symbol' || D.mode === 'number' || D.mode === 'code';
   const records = () => (store.s[D.subject] ||= {});
   const save = () => { try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (e) { /* 容量不足などは無視 */ } };
   const TITLE = D.title || '県庁所在地';   // ランキングや見出しに出す教科名
   const isCleared = (id) => records()[id]?.c > 0 || (EN && store.s.eitango?.[id]?.c > 0);
 
+  const railway = D.mania === 'loop' || D.mania === 'rail';
   const prefs = Object.assign({ count: D.ordered ? 99999 : 10, flow: 'auto' }, D.ordered ? store.orderPrefs : store.p);
   const remaining = s => s.items.filter(i => !isCleared(D.items[i].id));
+  if (D.mania && D.ordered) prefs.count = 99999;
   const recommended = () => D.sets.find(s => s.id !== 'all' && remaining(s).length) || D.sets[0];
   const needed = () => Math.max(0, Math.ceil(D.items.length * 0.75) - D.items.filter(it => isCleared(it.id)).length);
   let setId = null;
@@ -224,7 +239,8 @@
       b.setAttribute('aria-pressed', s.id === setId ? 'true' : 'false');
       b.innerHTML = `<span class="set-name"></span><span class="set-meta">${done}/${s.items.length}</span>`;
       b.querySelector('.set-name').textContent = s.name;
-      if (D.ordered) b.querySelector('.set-meta').textContent = '第' + (s.items[0]+1) + '代 → 第' + (s.items.at(-1)+1) + '代';
+      if (s.meta) b.querySelector('.set-meta').textContent = s.meta;
+      else if (D.ordered) b.querySelector('.set-meta').textContent = '第' + (s.items[0]+1) + '代 → 第' + (s.items.at(-1)+1) + '代';
       if (science) {
         const tag = document.createElement('span');
         tag.className = 'science-tag';
@@ -624,7 +640,7 @@
     $('startSub').textContent = s.name + '・' + n + '問';
     $('readyLabel').textContent = window.typingStudyOnly ? '予習・復習' : lesson ? D.label + ' ・ 単元' + (D.sets.indexOf(s) + 1) : 'タイピング練習';
     $('readyName').textContent = s.name;
-    $('readyFlow').textContent = n + '問';
+    $('readyFlow').textContent = railway ? s.meta.replace(/・[0-9]+駅$/, '')+'・'+n+'駅' : n + '問';
     if (sentences) {
       $('startBtn').disabled = !n;
       $('readyFlow').textContent = n
@@ -639,7 +655,8 @@
     if (c) { prefs.count = Number(c.dataset.count); }
     else if (f) { prefs.flow = f.dataset.flow; }
     else return;
-    store[D.ordered ? 'orderPrefs' : 'p'] = prefs; save(); syncChips(); updateStartLabel();
+    if (!(D.ordered && D.mania)) store[D.ordered ? 'orderPrefs' : 'p'] = prefs;
+    save(); syncChips(); updateStartLabel();
     if (e.detail) (f || c).blur();
   });
 
@@ -712,6 +729,36 @@
         if (D.mode === 'symbol') row.dataset.atomicNumber = String(j + 1);
       });
     });
+  }
+  if (D.atlas) {
+    const zoom = document.createElement('dialog');
+    zoom.className = 'atlas-zoom';
+    zoom.setAttribute('aria-label', '問題の画像を拡大');
+    zoom.innerHTML = '<button type="button" class="btn" autofocus>閉じる</button><img alt="">';
+    document.body.append(zoom);
+    zoom.addEventListener('click', () => zoom.close());
+    const enlarge = (img) => {
+      const picture = zoom.querySelector('img');
+      picture.src = img.src;
+      picture.alt = img.alt;
+      zoom.showModal();
+    };
+    for (const img of $('termList').querySelectorAll('.atlas-assets img')) {
+      img.tabIndex = 0;
+      img.setAttribute('role', 'button');
+      img.setAttribute('aria-label', img.alt + 'を拡大');
+      img.title = '拡大する';
+      img.addEventListener('click', e => {
+        e.stopPropagation();
+        enlarge(img);
+      });
+      img.addEventListener('keydown', e => {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        e.preventDefault();
+        e.stopPropagation();
+        enlarge(img);
+      });
+    }
   }
   const known = () => (store.known ||= {});
   const knownRows = () => [...$('termList').querySelectorAll('tbody tr[data-id]')];
@@ -804,6 +851,9 @@
       const body = $('termList').querySelector('tbody');
       const rows = new Map([...body.rows].map(row => [row.dataset.id, row]));
       body.append(...selected.items.map(i => rows.get(D.items[i].id)));
+      if (railway) selected.items.forEach((id,n)=>{
+        rows.get(D.items[id].id).cells[0].textContent=(n+1)+'駅目';
+      });
     }
     if (EN) { renderPreview(); updateKnownCount(); }
     else {
@@ -821,7 +871,8 @@
       updateKnownCount();
     }
     $('previewName').textContent = selected.name + (sentences ? 'の例文一覧' : EN ? 'の英単語一覧' : D.listSuffix || 'の' + TITLE);
-    if (toggle?.getAttribute('aria-pressed') === 'true') toggle.click();
+    if (D.recallOnly) setAnswersHidden(true);
+    else if (toggle?.getAttribute('aria-pressed') === 'true') toggle.click();
     if (sentences) filterPreview();
     else $('previewCount').textContent = selected.items.length + '問';
     $('ready').hidden = false;
@@ -834,7 +885,6 @@
 
   function show(name) {
     if (name === 'home') S.activity?.stop();
-    clearTimeout(S.hintTimer);
     $('ready').hidden = true;
     for (const k in screens) screens[k].hidden = k !== name;
     document.body.dataset.screen = name;
@@ -868,6 +918,7 @@
 
   function start(indices, hide = prefs.flow === "test", original = null) {
     if (window.typingStudyOnly || S.running || !setId) return;
+    if (D.recallOnly) hide = true;
     const s = setById(setId);
     if (reviewRemaining(s) || (EN && s.id === 'all' && needed())) return;
     const pool = indices || matchingItems(s);
@@ -920,7 +971,6 @@
   }
 
   function nextQuestion(first) {
-    clearTimeout(S.hintTimer);
     if (!first && ++S.k >= S.list.length) return finish();
     const it = current();
     S.units = raw ? R.compileRaw(it.ans) : R.compileKana(it.ans);
@@ -928,7 +978,13 @@
     S.activity?.step(S.k+1,S.list.length);
     S.metrics?.begin(it.id,it.ask,it.term||it.ans,S.hide);
     S.u = 0; S.buf = ''; S.revealed = !S.hide; S.lookedNow = false; S.missRun = 0;
-    $('ask').textContent = it.ask;
+    $('ask').textContent = EN && it.note ? it.ask + '（' + it.note + '）' : it.ask;
+    if (railway) {
+      const order = setById(setId).items;
+      const pos = order.indexOf(S.list[S.k]);
+      $('ask').textContent = !S.hide ? it.ask : pos===0 ? '出発駅　'+it.ask : D.items[order[pos-1]].ask+' の次は？';
+    }
+    if (D.atlas) $('ask').prepend(atlasPicture(it));
     if (D.subject === 'graph') $('ask').prepend(graphCopy(it));
     const flag = $('askFlag');
     if (it.view) showAskMap(it);
@@ -936,18 +992,6 @@
     if (D.mode === 'symbol' && S.k) {
       const prev = D.items[S.list[S.k-1]];
       $('plSet').textContent = '✓ ' + prev.ask + ' → ' + prev.ans;
-    }
-    const note = $('askNote');
-    const graph = D.subject === 'graph';
-    note.hidden = D.subject === 'kokki' || !it.note || (graph && !S.hide);
-    note.textContent = note.hidden ? '' : it.note;
-    if (graph && !note.hidden) {
-      // 折り返しも含めて出題時に高さを確定し、5秒後は表示だけ切り替える。
-      note.style.visibility = 'hidden';
-      note.textContent = 'ヒント　' + it.note;
-      S.hintTimer = setTimeout(() => {
-        note.style.visibility = 'visible';
-      }, 5000);
     }
     $('term').textContent = S.hide ? '' : it.term;
     $('term').hidden = !!S.hide || it.term === it.ans;
@@ -962,7 +1006,7 @@
     clearTimeout(S.timer);
     const bar = $('timebar');
     bar.style.transition = 'none'; bar.style.width = '100%';
-    if (S.revealed) { bar.style.width = '0'; return; }
+    if (S.revealed || D.recallOnly) { bar.style.width = '0'; return; }
     void bar.offsetWidth;
     const sec = revealSecOf(S.units);
     bar.style.transition = `width ${sec}s linear`; bar.style.width = '0';
@@ -1000,7 +1044,7 @@
     }
     S.metrics?.miss(S.u,unit.disp);
     S.miss++;
-    if (++S.missRun >= REVEAL_MISSES) reveal('misses');
+    if (!D.recallOnly && ++S.missRun >= REVEAL_MISSES) reveal('misses');
     const box = $('answerBox');
     box.classList.remove('ng'); void box.offsetWidth; box.classList.add('ng');
   }
@@ -1072,7 +1116,7 @@
         if (!hideRest) roman += `<span class="rest">${esc(u.disp)}</span>`;
       }
     });
-    $('kanaLine').innerHTML = kana;
+    $('kanaLine').innerHTML = D.recallOnly && hideRest ? '' : kana;
     $('romanLine').innerHTML = roman || '&nbsp;';
     $('romanLine').className = 'roman-line';
   }
@@ -1213,6 +1257,7 @@
       const li = document.createElement('li');
       li.innerHTML = '<span class="rv-ask"></span><b class="rv-term"></b>';
       li.querySelector('.rv-ask').textContent = it.ask;
+      if (D.atlas) li.querySelector('.rv-ask').prepend(atlasPicture(it));
       if (D.subject === 'graph') li.querySelector('.rv-ask').prepend(graphCopy(it));
       if (it.flag) {
         const img = document.createElement('img');
@@ -1276,7 +1321,7 @@
   }
 
   window.addEventListener('keydown', (e) => {
-    if (window.typingStudyOnly || e.target.closest?.('form') || $('gameMenu')?.getClientRects().length) return;
+    if (window.typingStudyOnly || e.target.closest?.('form, .atlas-zoom') || $('gameMenu')?.getClientRects().length) return;
     if (e.target.closest?.('#siteHeader') && (e.key === 'Enter' || e.code === 'Space')) return;
     if (S.running) {
       if (e.key === 'Escape') { e.preventDefault(); if (!e.repeat) restartUnit(); return; }
@@ -1357,7 +1402,7 @@
   };
   renderSets(); renderTiles(); syncChips(); updateStartLabel(); show('home');
   const requestedSet = new URLSearchParams(location.search).get('set');
-  const linkedSet = requestedSet && ['rika','chizu-nihon','chizu-sekai'].includes(data.subject) && data.sets.find(s=>s.id===requestedSet && !s.review && !s.id.endsWith('-mix'));
+  const linkedSet = requestedSet && (data.atlas || data.mania || ['rika','chizu-nihon','chizu-sekai'].includes(data.subject)) && data.sets.find(s=>s.id===requestedSet && !s.review && !s.id.endsWith('-mix'));
   if (data.lessonId || linkedSet) {
     setId = data.lessonId || linkedSet.id;
     prepare();

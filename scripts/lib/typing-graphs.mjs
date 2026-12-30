@@ -79,8 +79,9 @@ const crops = [
   ['てんさい', 'てんさい', '北海道:100', '砂糖の原料になる根菜', 2019],
 ];
 for (const [t, a, s, h, y = 2018] of crops) {
-  add('farm', y, t, a, '何の生産量の割合？', h, s);
-  add('rank', y, t, a, '何の生産量ランキング？', h, s);
+  const crop = t === 'てんさい' ? '砂糖の原料となる何の作物' : '何';
+  add('farm', y, t, a, crop + 'の生産量の割合？', h, s);
+  add('rank', y, t, a, crop + 'の生産量ランキング？', h, s);
 }
 // 農林水産省 令和7年産果樹生産出荷統計（公表値は整数に丸め済み）
 for (const [t, s, h] of [

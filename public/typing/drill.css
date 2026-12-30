@@ -116,7 +116,6 @@ a{color:var(--accent-d);}
 #timebar{height:100%; width:0; background:var(--gold);}
 .stage{margin-top:14px; background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:26px 18px 22px; text-align:center; min-height:270px;}
 .ask{font-size:clamp(20px,4vw,28px); font-weight:800; line-height:1.45;}
-.ask-note{color:var(--sub); font-size:13px; margin-top:4px; min-height:1.2em;}
 .term{font-size:20px; font-weight:800; color:var(--accent-d); margin-top:10px;}
 .answerbox{margin:16px auto 0; padding:14px 10px; border-radius:14px; background:var(--panel2); max-width:640px;}
 .answerbox.ng{animation:shake .18s;}
@@ -449,7 +448,7 @@ table.terms.flags,.terms.flags tbody{display:block}
 .subj-rika td.a{width:35%;vertical-align:middle}
 .subj-rika .ask{font-size:clamp(18px,3vw,23px);text-wrap:pretty}
 .subj-rika .stage{padding:16px}
-.subj-rika #askNote[hidden]+.term{margin-top:6px}
+.subj-rika #ask+.term{margin-top:6px}
 .subj-rika #reviewList .rv-ask{min-width:0}
 @media(max-width:700px){
   .subj-rika .set-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -535,3 +534,131 @@ body.subj-grammar::before{background-color:#bae5fc;background-image:url(/typing/
 #startBtn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
 .subj-grammar #readyFlow{font-weight:700}
 @media(max-width:460px){.sentence-row,.sentence-row label{gap:4px}.sentence-row label{font-size:13px}#sentenceFilters{font-size:13px}}
+
+/* Atlas questions keep the same space while loading. */
+.atlas-assets {display:flex; align-items:center; justify-content:center; gap:6px}
+.atlas-assets img {height:100%; min-width:0; object-fit:contain; border-radius:12px}
+.atlas-assets .atlas-map {width:100%; flex:2}
+.atlas-assets .atlas-art {max-width:100%; aspect-ratio:1}
+.atlas-assets .atlas-map + .atlas-art {width:32%;flex:1}
+.atlas-game .ask {font-size:clamp(15px,2.4vw,20px)}
+.atlas-game .ask .atlas-assets {height:clamp(130px,26vh,230px);max-width:660px;margin:0 auto 8px}
+.atlas-game .stage {padding-top:14px}
+.atlas-game .terms .atlas-assets {height:110px;justify-content:flex-start;margin-bottom:5px}
+.atlas-game .terms td {vertical-align:middle}
+.atlas-game .terms td:first-child {width:59%}
+.atlas-game .rv-ask .atlas-assets {height:86px;max-width:260px}
+.atlas-game .terms img.atlas-map {object-position:left}
+.atlas-game .terms {table-layout:fixed}
+.atlas-game .terms .known-cell {width:36px}
+@media(max-width:520px){
+  .atlas-game .terms .atlas-assets {height:85px}
+  .atlas-game .terms td {padding:5px 3px}
+  .atlas-game .ask .atlas-assets {height:155px}
+}
+
+.game-main img[src*="/atlas/"]{object-fit:contain;background:white}
+
+.atlas-game .terms img {cursor:zoom-in}
+.atlas-zoom {margin:auto; border:0; border-radius:16px; padding:12px; max-width:98vw}
+.atlas-zoom::backdrop {background:#173554aa}
+.atlas-zoom button {display:block;margin:0 0 8px auto}
+.atlas-zoom img {display:block; width:auto; max-width:100%; max-height:75dvh; object-fit:contain}
+@media(max-width:600px){
+  .atlas-game .terms:has(.atlas-map) :is(colgroup,thead){display:none}
+  .atlas-game .terms:has(.atlas-map) tbody{display:block}
+  .atlas-game .terms:has(.atlas-map) tr:not([hidden]){display:grid;grid-template-columns:1fr 40px;margin:0 0 12px}
+  .atlas-game .terms:has(.atlas-map) tr td:first-child{grid-column:1/-1;width:100%;border-radius:12px 12px 0 0;padding:8px}
+  .atlas-game .terms:has(.atlas-map) td.a{padding-left:10px;border-radius:0 0 0 12px}
+  .atlas-game .terms:has(.atlas-map) .atlas-assets{height:auto;aspect-ratio:2/1}
+}
+
+/* Typing game catalog */
+body.catalog-page::before{background-color:#d9effc;background-blend-mode:normal;background-image:linear-gradient(#d9effcd9,#d9effcd9),url(/typing/art/bg-keys.webp)}
+.catalog-page [hidden]{display:none!important}
+.catalog-page .top-wrap{max-width:1030px}
+.catalog-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 15px}
+.catalog-head h1{color:#153e78;font-size:clamp(24px,3vw,32px);margin:0}
+.catalog-head input{background:#ffffffef;border:1px solid #aacdec;border-radius:14px;font:inherit;font-size:15px;padding:11px 16px;width:min(326px,48%);color:#153e78}
+.game-tabs{display:grid;grid-template-columns:repeat(4,1fr) 1.4fr 1.1fr;padding:5px;border-radius:18px;background:white;box-shadow:0 3px 12px #163a680c}
+.game-tabs a{font-weight:800;text-decoration:none;text-align:center;border-radius:13px;padding:10px 0;color:#37547e;font-size:clamp(12px,2vw,16px)}
+.game-tabs a:hover{background:#eaf3ff}
+.game-tabs a[aria-current]{background:#2363cc;color:white}
+.catalog-page [data-category]{scroll-margin-top:220px}
+.game-section h2{display:flex;align-items:center;gap:9px;margin:20px 0 10px;font-size:18px;color:#193e68}
+.game-section h2::before{content:'';width:5px;height:18px;background:#2166cf;border-radius:5px}
+.game-section .game-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0}
+.game-section .game-card{border-color:transparent;box-shadow:0 3px 0 #80abcd42}
+.game-section .game-card:hover{border-color:#75a9f6}
+.game-section .game-main{flex-direction:row;text-align:left;gap:13px;padding:14px}
+.game-section .game-text{justify-items:start;gap:3px;min-width:0}
+.game-section .game-text strong{font-size:17px;color:#153f81}
+.game-section .game-desc{line-height:1.45;color:#51647f;overflow-wrap:anywhere}
+.game-section .game-count{color:#31649f;background:#edf5ff}
+.game-section .game-main img{width:68px;height:68px}
+.game-section .game-main img[src*="-city-"],.game-section .game-main img[src*="okazaki-"]{object-fit:cover}
+#gameMatches{font-weight:bold;font-size:14px}
+@media(max-width:860px){
+ .game-section .game-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:580px){
+ .catalog-page .top-wrap{padding:10px}
+ .catalog-head{display:grid;grid-template-columns:minmax(0,1fr);justify-items:stretch;text-align:center;gap:8px;margin:4px 0 10px}
+ .catalog-head input{width:100%;font-size:16px;padding:8px 12px;min-width:0}
+ .game-tabs{grid-template-columns:repeat(3,1fr);padding:3px}
+ .game-tabs a{padding:12px 0}
+ .game-section .game-grid{gap:8px}
+ .game-section .game-main{flex-direction:column;text-align:center;gap:5px;padding:10px 4px}
+ .game-section .game-main img{width:55px;height:55px}
+ .game-section .game-text{justify-items:center}
+ .game-section .game-text strong{font-size:14px}
+ .game-section .game-desc{display:none}
+ .game-section h2{font-size:16px;margin:16px 0 8px}
+}
+
+/* Illustrated field guides */
+:is(.subj-dinosaur,.subj-fish,.extra-game.atlas-game,.subj-sharks) #termList .terms{display:block}
+:is(.subj-dinosaur,.subj-fish,.extra-game.atlas-game,.subj-sharks) #termList :is(colgroup,thead){display:none}
+:is(.subj-dinosaur,.subj-fish,.extra-game.atlas-game,.subj-sharks) #termList tbody{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+:is(.subj-dinosaur,.subj-fish,.extra-game.atlas-game,.subj-sharks) #termList tr{
+  position:relative;display:flex;flex-direction:column;gap:6px;
+  text-align:center;color:#526984;font-size:13px;line-height:1.45;
+  border:1px solid #dae6f4;border-radius:16px;padding:8px 10px 12px;background:var(--panel2)
+}
+:is(.subj-dinosaur,.subj-fish,.extra-game.atlas-game,.subj-sharks) #termList tr.known{background:#e8f6f3;border-color:#8ed7cd}
+:is(.subj-dinosaur,.subj-fish,.extra-game.atlas-game,.subj-sharks) #termList td:first-child{display:contents}
+:is(.subj-dinosaur,.subj-fish,.extra-game.atlas-game,.subj-sharks) #termList .atlas-assets{
+  order:-2;height:clamp(100px,23vw,146px);justify-content:center;background:white;
+  border-radius:11px;margin:0
+}
+:is(.subj-dinosaur,.subj-fish,.extra-game.atlas-game,.subj-sharks) #termList td.a{
+  order:-1;display:block;width:100%;position:relative;text-align:center;text-wrap:balance;
+  font-size:15px;line-height:1.4;min-height:40px;background:none;padding:0
+}
+:is(.subj-dinosaur,.subj-fish,.extra-game.atlas-game,.subj-sharks) #termList.masked tr:not(.shown) td.a::after{
+  content:'タップで答え';position:absolute;inset:0;display:grid;place-items:center;
+  border-radius:8px;background:#dfebff;color:#275dae;font-size:12px
+}
+:is(.subj-dinosaur,.subj-fish,.extra-game.atlas-game,.subj-sharks) #termList td.known-cell{position:absolute;top:5px;right:5px;width:auto;padding:0;background:none}
+:is(.subj-dinosaur,.subj-fish,.extra-game.atlas-game,.subj-sharks) #termList .known-btn{width:28px;height:28px;font-size:14px}
+@media(max-width:680px){
+  :is(.subj-dinosaur,.subj-fish,.extra-game.atlas-game,.subj-sharks) #termList tbody{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  :is(.subj-dinosaur,.subj-fish,.extra-game.atlas-game,.subj-sharks) #termList tr{font-size:12px;padding:6px 6px 10px}
+  :is(.subj-dinosaur,.subj-fish,.extra-game.atlas-game,.subj-sharks) #termList td.a{font-size:clamp(12px,3.8vw,14px)}
+}
+
+.mania-game .terms td:first-child{width:46%;font-weight:700}
+.mania-game .terms .known-cell{width:38px}
+.mania-game .ask{font-size:clamp(22px,4vw,34px)}
+.mania-reading .ask{font-family:"Yu Mincho","Hiragino Mincho ProN",serif;font-size:clamp(30px,5vw,46px)}
+.mania-game:not(.mania-reading) .set-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mania-game:not(.mania-reading) .set-meta{font-size:12px}
+.mania-loop .stage{border-top:6px solid var(--route,#7eae32)}
+.subj-meijo{--route:#8652ae}
+.subj-osaka-loop{--route:#ee792d}
+.mania-rail .stage{border-top:6px solid #2677c8}
+
+.subj-fish-kanji .ask{font-size:clamp(72px,13vh,108px);line-height:1.25}
+.subj-fish-kanji .terms td:first-child{font-size:26px;font-family:"Yu Mincho",serif;text-align:center}
+
+.extra-game.mania-game .ask{font-size:clamp(19px,3vw,29px);line-height:1.5}

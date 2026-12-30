@@ -79,7 +79,8 @@
 }
 #gameMenu:not(:popover-open){display:none}
 #gameMenu section{padding:10px 0;border-bottom:1px solid #e2ebf6;display:block}
-#gameMenu strong{font-size:12px;color:#536785}
+#gameMenu summary{cursor:pointer;color:#254974;font-weight:700;font-size:14px;padding:4px}
+#gameMenu summary:hover{color:#205ec2}
 #gameMenu section div{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px}
 #siteHeader #gameMenu a{padding:8px 12px;font-size:14px;border-radius:9px;background:#f1f6ff}
 #siteHeader #gameMenu a:hover{background:#dfeeff}

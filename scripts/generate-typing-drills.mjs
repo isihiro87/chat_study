@@ -1,3 +1,4 @@
+import { catalog } from './lib/typing-catalog.mjs';
 /**
  * タイプでスタディの「歴史以外」のページを生成する（県庁所在地・中学英単語・国旗・世界の首都・地図）
  *
@@ -135,7 +136,7 @@ for (const g of GRADES) {
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const json = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
 
-const CSS_V = 44;
+const CSS_V = 46;
 // ヘッダー左上（○○タイピング）はそのゲームのはじめへ、右上の「ホーム」はゲーム一覧（/typing/top/）へ。
 // 地図は日本地図・世界地図それぞれのページがはじめ（GAME_TOP に無いときは今のページ）
 // SNS で共有したときの画像（scripts/generate-typing-og.mjs で作る）。歴史は public/typing/og-image.png
@@ -190,10 +191,10 @@ if(!/^(localhost|127\\.0\\.0\\.1|\\[::1\\])$/.test(location.hostname)){gtag('js'
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/typing/drill.css?v=${CSS_V}${nav === 'kokki' ? '-flag' : ''}">
+<link rel="stylesheet" href="/typing/drill.css?v=${CSS_V}${nav === 'kokki' ? '-flag' : nav === 'dinosaur' ? '-grid' : ''}">
 <link rel="stylesheet" href="/typing/selection.css?v=4">
 </head>
-<body class="subj-${nav}">
+<body class="subj-${nav}${data.extra ? ' extra-game' : ''}${data.atlas ? ' atlas-game' : data.mania ? ' mania-game mania-'+data.mania : ''}">
   <noscript><style>body:not([data-screen]) .lesson-preview{display:block}.list-tools,.preview-tip,.lesson-menu,#ready>:not(h1){display:none}</style><p>ゲームにはJavaScriptが必要です。学習用の一覧はそのまま読めます。</p></noscript>
 <header id="siteHeader"><nav aria-label="メインメニュー">
   <a class="brand" href="${GAME_TOP[nav] || path}" aria-label="${esc(brandName)}のはじめへ"><img src="/typing/favicon.svg" width="32" height="32" alt=""><span class="brand-copy">${esc(brandName)}<small>タイプでスタディ</small></span></a>
@@ -207,7 +208,7 @@ ${gameMenu(path)}
     <button class="btn" type="button" id="backToSets">← 選びなおす</button>
     <div id="readyLabel">タイピング練習</div>
     ${data.lessonId ? `<h1 id="readyName">${esc(h1)}</h1>` : '<h2 id="readyName"></h2>'}
-    <div class="flow-switch" aria-label="練習方法" role="group">
+    <div class="flow-switch"${data.recallOnly ? ' hidden' : ''} aria-label="練習方法" role="group">
       <button type="button" class="chip" data-flow="auto">見て打つ</button>
       <button type="button" class="chip" data-flow="test">かくして打つ</button>
     </div>
@@ -237,7 +238,7 @@ ${gameMenu(path)}
   </section>
   <p class="touch-note">このページでは「答えをかくす」で復習できます。</p>
   <div class="panel choice-panel">
-${switcher}    ${speak ? '<h2>単元をえらぶ</h2><p id="gradeProgress"></p>' : '<h2>' + (data.ordered ? '打つ順番をえらぶ' : '練習する範囲をえらぶ') + '</h2><div class="set-grid" id="setGrid"></div>'}
+${switcher}    ${speak ? '<h2>単元をえらぶ</h2><p id="gradeProgress"></p>' : '<h2>' + (data.ordered && !data.extra ? '打つ順番をえらぶ' : '練習する範囲をえらぶ') + '</h2><div class="set-grid" id="setGrid"></div>'}
     ${speak ? `<nav class="grades" aria-label="学年をえらぶ">${GRADES.map(g => `<a href="${data.sentences ? '/typing/grammar/#' + g.slug : '/typing/eitango/' + g.slug + '/'}" data-grade="${g.slug}"><strong>${g.name}</strong><small>${data.sentences ? grammarCourses.find(c=>c.grade===g.slug).sets.length-1 : g.lessons.length}単元</small></a>`).join('')}</nav>` : ''}
     ${speak ? '<div class="lesson-menu"><div class="set-grid lessons" id="setGrid"></div><div id="gradeReview"></div></div>' : ''}
   </div>
@@ -259,21 +260,20 @@ ${extraPanel}
     <div id="termList">${listHtml}</div>
   </section>
 ${about}${faq.length ? `\n  <section class="panel faq"><h2>よくある質問</h2>\n${faq.map(([q, ans]) => `    <details><summary>${esc(q)}</summary><p>${ans}</p></details>`).join('\n')}\n  </section>` : ''}
-  <div class="foot">© タイプでスタディ<br>学習の進み具合はこの端末に保存します。<a href="/typing/privacy.html">プライバシーポリシー</a>${nav === 'kokki' ? '<br>国旗の画像: Wikipedia（パブリックドメイン）・<a href="/typing/flags/LICENSE.txt">くわしく</a>' : ''}${nav === 'chizu' ? '<br>地図: Natural Earth（パブリックドメイン）・<a href="/typing/maps/LICENSE.txt">くわしく</a>' : ''}</div>
+  <div class="foot">© タイプでスタディ<br>学習の進み具合はこの端末に保存します。<a href="/typing/privacy.html">プライバシーポリシー</a>${['kokki','flag-zoom'].includes(nav) ? '<br>国旗の画像: Wikipedia（パブリックドメイン）・<a href="/typing/flags/LICENSE.txt">くわしく</a>' : ''}${['chizu','pref-shape'].includes(nav) ? '<br>地図: Natural Earth（パブリックドメイン）・<a href="/typing/maps/LICENSE.txt">くわしく</a>' : ''}</div>
 </section>
 
 <section id="play" hidden>
   <div class="topbar"><button type="button" class="btn" id="quitBtn">← やめる</button><span class="nm" id="plSet"></span><button type="button" class="btn" id="restartBtn" aria-keyshortcuts="Escape">やり直す（Esc）</button></div>
   <div class="playbar"><span class="phase" id="plPhase"></span><span class="pos mono" id="plPos"></span></div>
-  <div class="timewrap"><div id="timebar"></div></div>
+  <div class="timewrap"${data.recallOnly ? ' hidden' : ''}><div id="timebar"></div></div>
   <div class="stage">
     <div class="countdown" id="countdown" hidden><span id="countNum"></span></div>
 ${['kokki', 'shuto'].includes(nav) ? '    <img class="ask-flag" id="askFlag" alt="" width="240" height="180" hidden>\n' : ''}${nav === 'chizu' ? '    <div class="ask-map" id="askMap" aria-hidden="true"></div>\n' : ''}    <div class="ask" id="ask" aria-live="polite"></div>
-    <div class="ask-note" id="askNote"></div>
     <div class="term" id="term"></div>
     <div class="answerbox" id="answerBox"><div class="kana-line" id="kanaLine"></div><div class="roman-line" id="romanLine"></div></div>
     <div class="study-actions"><button type="button" class="btn" id="revealBtn">${speak ? '答えを見る（Enter）' : 'わからない（スペース）'}</button></div>
-    <p class="help-line">${data.sentences ? '入力設定はスタート画面で変更できます。' : nav === 'genso' ? '元素記号を半角英字で打とう。Na は na でもOK。' : speak ? '英語のつづりを打とう。入力設定はスタート画面で変更できます。' : 'ローマ字で打とう。shi でも si でもOK。日本語入力はオンでもオフでも遊べます。'} Esc でスタート画面に戻れます。</p>
+    <p class="help-line">${data.sentences ? '入力設定はスタート画面で変更できます。' : data.mode === 'number' ? '小数点の後の数字だけを半角で打とう。' : data.mode === 'code' ? '半角英数字で打とう。大文字でも小文字でもOK。' : data.mode === 'symbol' ? '元素記号を半角英字で打とう。Na は na でもOK。' : speak ? '英語のつづりを打とう。入力設定はスタート画面で変更できます。' : 'ローマ字で打とう。shi でも si でもOK。日本語入力はオンでもオフでも遊べます。'} Esc でスタート画面に戻れます。</p>
   </div>
 </section>
 
@@ -308,12 +308,12 @@ ${['kokki', 'shuto'].includes(nav) ? '    <img class="ask-flag" id="askFlag" alt
 </div>
 <script type="application/json" id="drillData">${json(data)}</script>
 <script src="/typing/ranking-config.js"></script>
-<link rel="stylesheet" href="/typing/mix.css"><script defer src="/typing/mix.js"></script><script src="/typing/item-stats.js"></script><script src="/typing/ranking.js?v=15"></script>
+<link rel="stylesheet" href="/typing/mix.css"><script defer src="/typing/mix.js?v=3"></script><script src="/typing/item-stats.js"></script><script src="/typing/ranking.js?v=15"></script>
 <script src="/typing/device.js"></script>
 <script src="/typing/romaji.js"></script>
 <script src="/typing/review-timing.js?v=1"></script>
-<script src="/typing/drill.js?v=59"></script>
-<script defer src="/typing/recommend.js?v=2"></script>
+<script src="/typing/drill.js?v=62"></script>
+<script defer src="/typing/recommend.js?v=4"></script>
 </body>
 </html>
 `;
@@ -869,24 +869,82 @@ for (const g of GRADES) {
   }));
 }
 
+import { atlasGames } from './lib/typing-atlas.mjs';
+const atlasCards=[];
+for(const [slug,game] of Object.entries(atlasGames)){
+  const path='/typing/'+slug+'/';
+  const {title,items:sourceItems}=game;
+  const maps=!!sourceItems[0].mapFile,art=!!sourceItems[0].art;
+  const h1=title+'タイピング';
+  BRAND[slug]=h1;
+  LIST_WORD[slug]=title;
+  const lead=game.levels?'入門から超マニアまで5段階。イラストを見て名前を打とう。':slug==='okazaki'?'赤い点の町名を打とう。右の点線は周辺の町の境界だよ。':slug==='japan-city'?'赤い点の市を打とう。右の地図は市町村の境界を点線で表示しているよ。':maps?(art?'地図とイラストから、名所の名前を打とう。':'赤い点の都市名を打とう。青い点は周りの都市だよ。'):'イラストを見て名前を打とう。';
+  const items=sourceItems.map(({term,ans,ask,note,mapFile,art})=>({id:slug+'-'+term,ask,term,ans,note,mapFile,art}));
+  const sets=[];
+  for(const group of new Set(sourceItems.map(x=>x.group))){
+    const ids=sourceItems.flatMap((x,i)=>x.group===group?[i]:[]);
+    const parts=ids.length<=20 ? 1 : Math.ceil(ids.length/16);
+    for(let j=0;j<parts;j++){
+      const indices=ids.slice(Math.floor(ids.length*j/parts),Math.floor(ids.length*(j+1)/parts));
+      const name=slug==='okazaki'?items[indices[0]].term+'〜'+items[indices.at(-1)].term:group+(parts>1?' '+(j+1):'');
+      sets.push({id:(game.levels?'level-':'unit-')+(sets.length+1),name,items:indices})
+    }
+  }
+  if(sets.length>1) sets.push({id:'all',name:title+'ミックス',items:items.map((_,i)=>i)});
+  const data={subject:slug,title,mode:'ja',atlas:true,listSuffix:'の一覧',items,sets};
+  const img=(id,alt)=>'<img loading="lazy" class="atlas-'+(alt==='地図'?'map':'art')+'" src="/typing/atlas/'+id+'.webp" alt="'+alt+'">';
+  const listHtml='<table class="terms"><colgroup><col style="width:56%"><col><col style="width:38px"></colgroup><thead><tr><th>問題</th><th>答え・よみ</th><th></th></tr></thead><tbody>'+items.map(x=>'<tr data-id="'+esc(x.id)+'"><td><div class="atlas-assets">'+(maps?img(x.mapFile,'地図'):'')+(art?img(x.art,'イラスト'):'')+'</div>'+esc(maps?x.ask:x.note)+'</td><td class="a">'+esc(x.term)+'<small>'+esc(x.ans)+'</small></td></tr>').join('')+'</tbody></table>';
+  const attribution=slug==='okazaki'?'町名は<a href="https://github.com/geolonia/japanese-addresses">Geolonia 住所データ</a>（<a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a>）の代表点を加工。読みは日本郵便、町の境界は<a href="https://www.e-stat.go.jp/gis">令和2年国勢調査の小地域境界</a>を町ごとに統合・簡略化しています。現在の町界と異なる場合があり、康生通南と真伝吉祥は着色していません。市境は国土数値情報（行政区域データ、2024年）を加工。':'地図は<a href="https://www.naturalearthdata.com/">Natural Earth</a>を加工。'+(slug==='japan-city'?'市役所の位置は<a href="https://github.com/code4fukui/localgovjp">localgovjp</a>を使用。点線は<a href="https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-v3_1.html">国土数値情報（行政区域データ、2024年）</a>を市町村ごとに統合・簡略化しています。':'');
+  const about='<section class="panel about"><h2>'+title+'の見方</h2><p>'+(maps?'赤い点はおおよその位置です。地図は北が上で、問題ごとに縮尺が変わります。'+attribution:'')+(art?'イラストはこのゲーム用にAIで生成したイメージです。色や細部は実物と異なる場合があります。':'')+'</p></section>';
+  const description=title+'を'+(maps?'地図':'画像')+'で覚える無料のローマ字タイピングゲーム。全'+items.length+'問。'+lead+' '+items.slice(0,3).map(x=>x.term).join('・')+'などを収録。';
+  write(path,page({path,nav:slug,h1,catch:lead,title:h1+'｜'+(maps?'地図':'画像')+'で覚える全'+items.length+'問｜タイプでスタディ',description,crumbs:[[h1,SITE+path]],data,listHtml,about,faq:FAQ_COMMON}));
+  atlasCards.push({href:path,img:maps?'chizu':'rika',atlasIcon:items[0].art||items[0].mapFile,name:h1,count:items.length+'問',text:lead,subs:[],maps});
+}
+
+import { maniaGames } from './lib/typing-mania.mjs';
+import { extraGames } from './lib/typing-extra.mjs';
+const maniaCards=[];
+for(const [slug,game] of Object.entries({...maniaGames,...extraGames})){
+  const {title,lead,data,icon,source}=game;
+  const path='/typing/'+slug+'/';
+  const h1=title+'タイピング';
+  BRAND[slug]=h1;
+  LIST_WORD[slug]=title;
+  const rail=['loop','rail'].includes(data.mania);
+  const rows=data.items.map((x,i)=>{
+    const prompt=x.art ? '<div class="atlas-assets"><img loading="lazy" class="atlas-art" src="/typing/atlas/'+esc(x.art)+'.webp" alt="問題の画像"></div>' : esc(rail?(i+1)+'駅目':x.ask);
+    const answer=!rail && x.term===x.ans?esc(x.ans):esc(rail?x.ask:x.term)+'<small>'+esc(x.ans)+'</small>';
+    return '<tr data-id="'+esc(x.id)+'"><td>'+prompt+'</td><td class="a">'+answer+'</td></tr>';
+  }).join('');
+  const listHtml='<table class="terms"><thead><tr><th>'+(rail?'順番':'問題')+'</th><th>答え・よみ</th><th></th></tr></thead><tbody>'+rows+'</tbody></table>';
+  const about=data.extra ? (source?'<section class="panel about"><a href="'+esc(source)+'">参考資料（'+new URL(source).hostname+'）</a></section>':data.items[0].art?.startsWith('extra-')?'<section class="panel about">イラストはAIで生成したイメージです。色や細部は実物と異なる場合があります。</section>':'') : source?'<section class="panel about"><h2>標高と順位について</h2><p><a href="'+source+'">国土地理院の標高ランキング</a>掲載の上位20山を収録。標高は掲載時の値で、同じ高さは同順位としています。</p></section>':'';
+  const count=data.items.length+(rail?'駅':'問');
+  const description=title+'を覚える無料のタイピングゲーム。全'+count+'。'+lead;
+  write(path,page({path,nav:slug,h1,catch:lead,title:h1+'｜全'+count+'｜タイプでスタディ',description,crumbs:[[h1,SITE+path]],data,listHtml,about,faq:data.recallOnly ? [FAQ_COMMON[0],['答えの確認方法は？','プレイ中は「わからない」で読みを表示します。学習一覧では漢字を押すと一つずつ読みを確認できます。']] : FAQ_COMMON}));
+  maniaCards.push({href:path,atlasIcon:icon,name:h1,count,text:rail?[...new Set(data.sets.map(s=>s.name.split('・')[0]))].join('・')+'の駅順で練習':lead,subs:[]});
+}
+
 // タイピングのトップ（各ゲームへの入口）。歴史は /typing/ のまま（検索順位を守るため）、トップは /typing/top/ に置く
 {
   const path = '/typing/top/';
   const url = SITE + path;
-  const title = '中学生の勉強タイピング｜地理・歴史・英語・理科｜タイプでスタディ';
-  const description = `中学生向けの無料タイピングゲーム。地図・国旗・地理グラフ、時代別の歴史用語、英単語${totalWords.toLocaleString()}語、英文法の例文${sentenceCount}文、理科の一問一答と元素記号を練習できます。定期テストの範囲を選んで、登録なしでスタート。`;
+  const title = '勉強タイピング｜地理・歴史・英語・理科・生き物図鑑・鉄道｜タイプでスタディ';
+  const description = `中学生向けの無料タイピングゲーム。山手線などの駅名、難読漢字、恐竜や魚の図鑑、地図・国旗・地理グラフ、時代別の歴史用語、英単語${totalWords.toLocaleString()}語、英文法の例文${sentenceCount}文、理科の一問一答と元素記号を練習できます。定期テストの範囲を選んで、登録なしでスタート。`;
   const GAMES = [
     { href: '/typing/kenchou/', img: 'kenchou', name: '県庁所在地タイピング', count: '47都道府県', text: '都道府県から県庁所在地を打つ。地方ごとに練習。', subs: [] },
     { href: '/typing/kokki/', img: 'kokki', name: '国旗タイピング', count: `${flagItems.length}か国`, text: '国旗を見て国名を打つ。国旗ずかんつき。', subs: [] },
     { href: '/typing/shuto/', img: 'shuto', name: '世界の首都タイピング', count: `${flagItems.length}か国`, text: '国名と国旗を見て首都を打つ。地域ごとに練習。', subs: [] },
     { href: '/typing/chizu/nihon/', img: 'chizu', name: '日本地図タイピング', count: '47都道府県', text: '地図で色のついた都道府県を打つ。', subs: [] },
     { href: '/typing/chizu/sekai/', img: 'sekai', name: '世界地図タイピング', count: `${flagItems.length}か国`, text: '地図で色のついた国を打つ。白地図をぬろう。', subs: [] },
+    ...atlasCards.filter(g=>g.maps),
     { href: '/typing/graph/', img: 'kenchou', name: '地理グラフタイピング', count: graphItems.length+'問', text: '農産物の県別ランキングや日本の輸出入を読み取ろう。', subs: [] },
     { href: '/typing/', img: 'rekishi', name: '歴史タイピング', count: '1,158問', text: '中学歴史の用語を時代順に。縄文から現代まで20単元。', subs: [['/typing/jomon-yayoi-kofun/', '縄文・弥生'], ['/typing/edo/', '江戸'], ['/typing/meiji/', '明治'], ['/typing/jinbutsu/', '歴史人物']] },
     { href: '/typing/tenno/', img: 'scroll', art:'scroll', name: BRAND.tenno, count: emperors.length+'代', text:'神武天皇から順番に。今上天皇から逆順にも挑戦。', subs: [] },
     { href: '/typing/souri/', img: 'book', art:'book', name: BRAND.souri, count: premiers.length+'代', text:'初代から、または現在から。歴代首相の名前を打とう。', subs: [] },
     { href: '/typing/eitango/', img: 'eitango', name: '英単語タイピング', count: `${totalWords.toLocaleString()}語`, text: '意味を見てつづりを打つ。', subs: GRADES.map((g) => [`/typing/eitango/${g.slug}/`, g.name]) },
     { href: '/typing/grammar/', img:'book', art:'book', name:BRAND.grammar, count:sentenceCount+'文', text:'中学英語の例文を文法別に練習。1単元18文。', subs:[] },
+    ...atlasCards.filter(g=>!g.maps),
+    ...maniaCards,
     { href: '/typing/rika/', img: 'rika', name: '理科タイピング', count: scienceCount.toLocaleString('ja-JP') + '問', text: '中1〜中3の理科。一問一答で重要語句を復習。', subs: [] },
     { href: '/typing/genso/', img: 'genso', name: '元素記号タイピング', count: '118元素', text: '元素名から記号を打つ。まずは基本の20元素から。', subs: [] },
   ];
@@ -932,19 +990,13 @@ if(!/^(localhost|127\\.0\\.0\\.1|\\[::1\\])$/.test(location.hostname)){gtag('js'
 <link rel="stylesheet" href="/typing/drill.css?v=${CSS_V}">
 <link rel="stylesheet" href="/typing/selection.css?v=4">
 </head>
-<body class="subj-top">
+<body class="subj-top catalog-page">
 <header id="siteHeader"><nav aria-label="メインメニュー">
   <a class="brand" href="${path}" aria-label="タイプでスタディのトップへ"><img src="/typing/favicon.svg" width="32" height="32" alt=""><span class="brand-copy">タイプでスタディ<small>勉強タイピング</small></span></a>
 ${gameMenu(path)}
 </nav></header>
 <div class="wrap top-wrap">
-  <div class="logo"><h1>勉強タイピング</h1><p>中学の勉強を、ローマ字で打って覚えよう。ぜんぶ無料・登録なしで遊べます。</p></div>
-  <ul class="game-grid">
-${GAMES.map((g) => `    <li class="game-card">
-      <a class="game-main" href="${g.href}"><img src="/typing/art/${g.art || 'top-'+g.img}.webp" alt="" width="72" height="72">
-        <span class="game-text"><strong>${esc(g.name)}</strong><span class="game-count">${esc(g.count)}</span><span class="game-desc">${esc(g.text)}</span></span></a>
-${g.subs.length ? `      <div class="game-subs">${g.subs.map(([h, t]) => `<a href="${h}">${esc(t)}</a>`).join('')}</div>\n` : ''}    </li>`).join('\n')}
-  </ul>
+  ${catalog(GAMES,esc)}
   <section class="panel about"><h2>タイプでスタディのあそび方</h2>
     <ul>
       <li><b>見て打つ</b>: 答えと打つキーを見ながら打って、指と頭で覚えます。</li>
@@ -959,7 +1011,7 @@ ${faq.map(([q, ans]) => `    <details><summary>${esc(q)}</summary><p>${esc(ans)}
   <div class="foot">© タイプでスタディ<br>学習の進み具合はこの端末に保存します。<a href="/typing/privacy.html">プライバシーポリシー</a></div>
 </div>
 <script src="/typing/device.js"></script>
-<script defer src="/typing/recommend.js?v=2"></script>
+<script defer src="/typing/recommend.js?v=4"></script>
 </body>
 </html>
 `);
@@ -1010,7 +1062,7 @@ ${cards.map((g) => `    <li class="game-card">
   <div class="foot">© タイプでスタディ<br><a href="/typing/top/">タイピングゲーム一覧へ</a></div>
 </div>
 <script src="/typing/device.js"></script>
-<script defer src="/typing/recommend.js?v=2"></script>
+<script defer src="/typing/recommend.js?v=4"></script>
 </body>
 </html>
 `);

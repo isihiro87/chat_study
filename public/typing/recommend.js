@@ -18,7 +18,8 @@
       .replace(/index\.html$/, '')
       .replace(/\/$/, '');
     let to = path;
-    if (
+    if (document.body.matches('.atlas-game,.mania-game')) to = '';
+    else if (
       ['top', 'chizu', 'records', 'random', 'review', 'time-travel'].includes(
         path
       )

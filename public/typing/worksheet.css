@@ -218,3 +218,7 @@ img {
     box-shadow: none;
   }
 }
+
+.atlas-assets {display:flex;align-items:center;gap:2mm;height:26mm}
+.atlas-assets img {height:100%;width:auto;max-width:65%;object-fit:contain}
+.atlas-assets .atlas-map + .atlas-art {max-width:30%}
