@@ -617,34 +617,34 @@ body.catalog-page::before{background-color:#d9effc;background-blend-mode:normal;
 }
 
 /* Illustrated field guides */
-:is(.subj-dinosaur,.subj-fish,.extra-game.atlas-game,.subj-sharks) #termList .terms{display:block}
-:is(.subj-dinosaur,.subj-fish,.extra-game.atlas-game,.subj-sharks) #termList :is(colgroup,thead){display:none}
-:is(.subj-dinosaur,.subj-fish,.extra-game.atlas-game,.subj-sharks) #termList tbody{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-:is(.subj-dinosaur,.subj-fish,.extra-game.atlas-game,.subj-sharks) #termList tr{
+:is(.subj-dinosaur,.subj-fish,.extra-game.atlas-game,.subj-sharks,.subj-constellations,.subj-minerals,.subj-province-kanji,.subj-castle-kanji) #termList .terms{display:block}
+:is(.subj-dinosaur,.subj-fish,.extra-game.atlas-game,.subj-sharks,.subj-constellations,.subj-minerals,.subj-province-kanji,.subj-castle-kanji) #termList :is(colgroup,thead){display:none}
+:is(.subj-dinosaur,.subj-fish,.extra-game.atlas-game,.subj-sharks,.subj-constellations,.subj-minerals,.subj-province-kanji,.subj-castle-kanji) #termList tbody{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+:is(.subj-dinosaur,.subj-fish,.extra-game.atlas-game,.subj-sharks,.subj-constellations,.subj-minerals,.subj-province-kanji,.subj-castle-kanji) #termList tr{
   position:relative;display:flex;flex-direction:column;gap:6px;
   text-align:center;color:#526984;font-size:13px;line-height:1.45;
   border:1px solid #dae6f4;border-radius:16px;padding:8px 10px 12px;background:var(--panel2)
 }
-:is(.subj-dinosaur,.subj-fish,.extra-game.atlas-game,.subj-sharks) #termList tr.known{background:#e8f6f3;border-color:#8ed7cd}
-:is(.subj-dinosaur,.subj-fish,.extra-game.atlas-game,.subj-sharks) #termList td:first-child{display:contents}
-:is(.subj-dinosaur,.subj-fish,.extra-game.atlas-game,.subj-sharks) #termList .atlas-assets{
+:is(.subj-dinosaur,.subj-fish,.extra-game.atlas-game,.subj-sharks,.subj-constellations,.subj-minerals,.subj-province-kanji,.subj-castle-kanji) #termList tr.known{background:#e8f6f3;border-color:#8ed7cd}
+:is(.subj-dinosaur,.subj-fish,.extra-game.atlas-game,.subj-sharks,.subj-constellations,.subj-minerals,.subj-province-kanji,.subj-castle-kanji) #termList td:first-child{display:contents}
+:is(.subj-dinosaur,.subj-fish,.extra-game.atlas-game,.subj-sharks,.subj-constellations,.subj-minerals,.subj-province-kanji,.subj-castle-kanji) #termList .atlas-assets{
   order:-2;height:clamp(100px,23vw,146px);justify-content:center;background:white;
   border-radius:11px;margin:0
 }
-:is(.subj-dinosaur,.subj-fish,.extra-game.atlas-game,.subj-sharks) #termList td.a{
+:is(.subj-dinosaur,.subj-fish,.extra-game.atlas-game,.subj-sharks,.subj-constellations,.subj-minerals,.subj-province-kanji,.subj-castle-kanji) #termList td.a{
   order:-1;display:block;width:100%;position:relative;text-align:center;text-wrap:balance;
   font-size:15px;line-height:1.4;min-height:40px;background:none;padding:0
 }
-:is(.subj-dinosaur,.subj-fish,.extra-game.atlas-game,.subj-sharks) #termList.masked tr:not(.shown) td.a::after{
+:is(.subj-dinosaur,.subj-fish,.extra-game.atlas-game,.subj-sharks,.subj-constellations,.subj-minerals,.subj-province-kanji,.subj-castle-kanji) #termList.masked tr:not(.shown) td.a::after{
   content:'タップで答え';position:absolute;inset:0;display:grid;place-items:center;
   border-radius:8px;background:#dfebff;color:#275dae;font-size:12px
 }
-:is(.subj-dinosaur,.subj-fish,.extra-game.atlas-game,.subj-sharks) #termList td.known-cell{position:absolute;top:5px;right:5px;width:auto;padding:0;background:none}
-:is(.subj-dinosaur,.subj-fish,.extra-game.atlas-game,.subj-sharks) #termList .known-btn{width:28px;height:28px;font-size:14px}
+:is(.subj-dinosaur,.subj-fish,.extra-game.atlas-game,.subj-sharks,.subj-constellations,.subj-minerals,.subj-province-kanji,.subj-castle-kanji) #termList td.known-cell{position:absolute;top:5px;right:5px;width:auto;padding:0;background:none}
+:is(.subj-dinosaur,.subj-fish,.extra-game.atlas-game,.subj-sharks,.subj-constellations,.subj-minerals,.subj-province-kanji,.subj-castle-kanji) #termList .known-btn{width:28px;height:28px;font-size:14px}
 @media(max-width:680px){
-  :is(.subj-dinosaur,.subj-fish,.extra-game.atlas-game,.subj-sharks) #termList tbody{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-  :is(.subj-dinosaur,.subj-fish,.extra-game.atlas-game,.subj-sharks) #termList tr{font-size:12px;padding:6px 6px 10px}
-  :is(.subj-dinosaur,.subj-fish,.extra-game.atlas-game,.subj-sharks) #termList td.a{font-size:clamp(12px,3.8vw,14px)}
+  :is(.subj-dinosaur,.subj-fish,.extra-game.atlas-game,.subj-sharks,.subj-constellations,.subj-minerals,.subj-province-kanji,.subj-castle-kanji) #termList tbody{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  :is(.subj-dinosaur,.subj-fish,.extra-game.atlas-game,.subj-sharks,.subj-constellations,.subj-minerals,.subj-province-kanji,.subj-castle-kanji) #termList tr{font-size:12px;padding:6px 6px 10px}
+  :is(.subj-dinosaur,.subj-fish,.extra-game.atlas-game,.subj-sharks,.subj-constellations,.subj-minerals,.subj-province-kanji,.subj-castle-kanji) #termList td.a{font-size:clamp(12px,3.8vw,14px)}
 }
 
 .mania-game .terms td:first-child{width:46%;font-weight:700}

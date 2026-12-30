@@ -1,3 +1,4 @@
+import { localTyping } from './scripts/local-typing.mjs';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
@@ -19,6 +20,7 @@ export default defineConfig({
     },
   },
   plugins: [
+    localTyping(),
     tailwindcss(),
     react(),
     // 画像の圧縮はビルドでは行わない。コミット時に scripts/optimize-images.mjs が1回だけ行う

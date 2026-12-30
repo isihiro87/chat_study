@@ -20,15 +20,14 @@ for (const {slug, title, topic, lead, icon, ordered, source, mode, groups} of re
       const range = (start + 1) + '〜' + end;
       let label = parts === 1 ? name : stations ? name + ' ' + (part + 1) : range + '問目';
       let meta = ids.length + '問';
-      if (stations || ['era-names','municipalities','hundred-peaks'].includes(slug)) {
-        const endpoints = rows[start][1] + ' → ' + rows[end-1][1];
-        if (stations) meta = endpoints;
-        else label = endpoints;
+      if (stations) {
+        const routes = [...new Set(rows.slice(start,end).map(([ask])=>ask.split(/[　（・]/)[0]))];
+        meta = routes.length === 1 ? rows[start][1] + ' → ' + rows[end-1][1] : routes.join('・') + '（'+ids.length+'問）';
       }
+      if (slug === 'era-names') label = parseInt(rows[start][0])+'〜'+parseInt(rows[end-1][0])+'年';
       if (slug === 'atomic-order') label = '原子番号 ' + range;
       if (slug === 'pi-digits') label = (start*10+1) + '〜' + end*10 + '桁';
       if (slug === 'ogura') label = range + '番';
-      if (slug === 'country-area') label = range + '位';
       sets.push({id:'unit-'+(sets.length+1),name:label,meta,items:ids});
     }
   }

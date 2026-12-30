@@ -1,6 +1,6 @@
 # 地図・図鑑タイピング
 
-出題データは scripts/lib/typing-atlas.json、画像は public/typing/atlas/ 配下です。通常の更新はリポジトリ直下で次を実行します。
+出題データは scripts/lib/typing-atlas.json、公開用の画像は public/typing/atlas/ 配下です。通常の更新はリポジトリ直下で次を実行します。
 
 ```sh
 node scripts/generate-typing-drills.mjs
@@ -36,3 +36,15 @@ scripts/lib/typing-mania.mjs に問題・駅順と出題範囲を定義します
 - 環状線は出発駅を固定し、逆回りでは2駅目以降を反転します。新幹線は両端を含めて逆順にします。[JR東日本の山手線案内](https://media.jreast.co.jp/articles/1214)、[名古屋市交通局の路線図](https://kotsu.city.nagoya.jp/rp/Jassets/pdf/subway/rosenzu/subwaymap.pdf)、[JR西日本の近畿エリア路線図](https://www.jr-odekake.net/station/pdf/ubn.pdf)を参照。
 - 山は[国土地理院の標高表](https://web1.gsi.go.jp/common/000218164.pdf#page=6)の掲載値を用い、同じ標高は都道府県で区別します。星座は[国立天文台の一覧](https://www.nao.ac.jp/new-info/constellation.html)に沿った日本語名を使います。
 - 魚へんの漢字は recallOnly を有効にします。手動で答えを見るまで、時間経過や連続ミスで読みを表示しません。
+
+## ローカル専用の岡崎市
+
+岡崎市の町名ページと地図は local-typing/ に置きます。生成時に公開一覧・メニュー・サイトマップから除外します。npm run preview のローカルホストから /typing/top/ の地理欄または /typing/okazaki/ を開くと確認できます。公開用の dist には含めません。
+
+## 星図・旧国地図
+
+公開済みWebPの再生成には node scripts/render-typing-charts.mjs を使います。原資料を次のファイル名で保存してください。
+
+- tmp/ex-starline と tmp/ex-stars は [D3-Celestial](https://github.com/ofrohn/d3-celestial) の data/constellations.lines.json と data/stars.6.json。tmp/ex-stlic は同リポジトリの LICENSE。
+- tmp/ex-kmap は [Ash Crow の旧国図](https://commons.wikimedia.org/wiki/File:Provinces_of_Japan.svg) の元 SVG。着色・トリミングした各図にも [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) を適用します。原図の版が変わる場合は塗り分けの位置を再確認してください。
+- 城と鉱物の画像は [生成時の指示](typing-art-prompts.md) を参照してください。

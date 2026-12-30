@@ -6,7 +6,6 @@ const data = require('./lib/typing-atlas.json');
 const load = (name) =>
   JSON.parse(fs.readFileSync('tmp/' + name + '.json', 'utf8')).features;
 const boundariesOnly = process.argv.includes('--boundaries');
-const output = 'public/typing/atlas/';
 function paths(features, threshold) {
   const paths = [];
   for (const f of features) {
@@ -219,6 +218,8 @@ function paths(features, threshold) {
       if (boundariesOnly && !['okazaki','japan-city'].includes(slug)) continue;
       if (!g.items[0].mapFile) continue;
       if(process.argv.includes('--towns') && slug!=='okazaki') continue;
+      const output = slug === 'okazaki' ? 'local-typing/atlas/' : 'public/typing/atlas/';
+      fs.mkdirSync(output,{recursive:true});
       for (const [idx, x] of g.items.entries()) {
         if (
           process.argv.includes('--missing') &&

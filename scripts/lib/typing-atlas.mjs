@@ -4,5 +4,5 @@ export const atlasGames = JSON.parse(
 );
 export const atlasLinks = (maps) =>
   Object.entries(atlasGames)
-    .filter(([, g]) => !!g.items[0].mapFile === maps)
+    .filter(([slug, g]) => slug !== 'okazaki' && !!g.items[0].mapFile === maps)
     .map(([slug, g]) => [slug + '/', g.title]);

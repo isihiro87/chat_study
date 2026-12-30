@@ -24,6 +24,18 @@ for(const [slug,{data,icon}] of Object.entries({...maniaGames,...extraGames})){
     assert(s.items.every(i=>items[i]));
     assert(s.full || (s.items.length>=10 && s.items.length<=20));
   }
+  if (data.extra) {
+    const ids=items.map((_,i)=>i);
+    assert.deepEqual(sets.filter(s=>!s.full).flatMap(s=>s.items),ids,slug);
+    if (sets.length>1) assert.deepEqual(sets.at(-1).items,ids,slug);
+    assert.equal(new Set(items.map(x=>JSON.stringify([x.ask,x.art]))).size,items.length,slug);
+    if (slug==='era-names') {
+      for(const x of items) assert(!x.ask.includes(x.term),x.ask);
+      for(const set of sets) for(const i of set.items) assert(!set.name.includes(items[i].term),set.name);
+    }
+    if(slug==='atomic-order') assert.equal(new Set(items.map(x=>x.ans)).size,118);
+    if(slug==='pi-digits') assert.match(items.map(x=>x.ans).join(''),/^14159265358979323846[0-9]{980}$/);
+  }
   if(routes[slug]){
     assert.equal(items.length,routes[slug]);
     const order=items.map((_,i)=>i);

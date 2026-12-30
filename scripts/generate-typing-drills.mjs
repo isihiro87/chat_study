@@ -260,7 +260,7 @@ ${extraPanel}
     <div id="termList">${listHtml}</div>
   </section>
 ${about}${faq.length ? `\n  <section class="panel faq"><h2>よくある質問</h2>\n${faq.map(([q, ans]) => `    <details><summary>${esc(q)}</summary><p>${ans}</p></details>`).join('\n')}\n  </section>` : ''}
-  <div class="foot">© タイプでスタディ<br>学習の進み具合はこの端末に保存します。<a href="/typing/privacy.html">プライバシーポリシー</a>${['kokki','flag-zoom'].includes(nav) ? '<br>国旗の画像: Wikipedia（パブリックドメイン）・<a href="/typing/flags/LICENSE.txt">くわしく</a>' : ''}${['chizu','pref-shape'].includes(nav) ? '<br>地図: Natural Earth（パブリックドメイン）・<a href="/typing/maps/LICENSE.txt">くわしく</a>' : ''}</div>
+  <div class="foot">© タイプでスタディ<br>学習の進み具合はこの端末に保存します。<a href="/typing/privacy.html">プライバシーポリシー</a>${nav === 'kokki' ? '<br>国旗の画像: Wikipedia（パブリックドメイン）・<a href="/typing/flags/LICENSE.txt">くわしく</a>' : ''}${['chizu','pref-shape'].includes(nav) ? '<br>地図: Natural Earth（パブリックドメイン）・<a href="/typing/maps/LICENSE.txt">くわしく</a>' : ''}</div>
 </section>
 
 <section id="play" hidden>
@@ -339,11 +339,11 @@ const OTHER = (except) => [['/typing/top/', 'タイピングゲーム一覧'], [
 const aboutPanel = (heading, body, except) => `  <section class="panel about"><h2>${esc(heading)}</h2>\n${body}\n    <h3>ほかのタイピング</h3><div class="links">${OTHER(except)}</div>\n  </section>`;
 
 const written = [];
-function write(path, html) {
-  const dir = resolve(TYPING, ...path.replace(/^\/typing\//, '').split('/').filter(Boolean));
+function write(path, html, local = false) {
+  const dir = resolve(local ? resolve(REPO, 'local-typing') : TYPING, ...path.replace(/^\/typing\//, '').split('/').filter(Boolean));
   mkdirSync(dir, { recursive: true });
   writeFileSync(resolve(dir, 'index.html'), html.replace(/[ \t]+$/gm, ''));
-  written.push(SITE + path);
+  if (!local) written.push(SITE + path);
 }
 
 let scienceCount;
@@ -897,7 +897,7 @@ for(const [slug,game] of Object.entries(atlasGames)){
   const attribution=slug==='okazaki'?'町名は<a href="https://github.com/geolonia/japanese-addresses">Geolonia 住所データ</a>（<a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a>）の代表点を加工。読みは日本郵便、町の境界は<a href="https://www.e-stat.go.jp/gis">令和2年国勢調査の小地域境界</a>を町ごとに統合・簡略化しています。現在の町界と異なる場合があり、康生通南と真伝吉祥は着色していません。市境は国土数値情報（行政区域データ、2024年）を加工。':'地図は<a href="https://www.naturalearthdata.com/">Natural Earth</a>を加工。'+(slug==='japan-city'?'市役所の位置は<a href="https://github.com/code4fukui/localgovjp">localgovjp</a>を使用。点線は<a href="https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-v3_1.html">国土数値情報（行政区域データ、2024年）</a>を市町村ごとに統合・簡略化しています。':'');
   const about='<section class="panel about"><h2>'+title+'の見方</h2><p>'+(maps?'赤い点はおおよその位置です。地図は北が上で、問題ごとに縮尺が変わります。'+attribution:'')+(art?'イラストはこのゲーム用にAIで生成したイメージです。色や細部は実物と異なる場合があります。':'')+'</p></section>';
   const description=title+'を'+(maps?'地図':'画像')+'で覚える無料のローマ字タイピングゲーム。全'+items.length+'問。'+lead+' '+items.slice(0,3).map(x=>x.term).join('・')+'などを収録。';
-  write(path,page({path,nav:slug,h1,catch:lead,title:h1+'｜'+(maps?'地図':'画像')+'で覚える全'+items.length+'問｜タイプでスタディ',description,crumbs:[[h1,SITE+path]],data,listHtml,about,faq:FAQ_COMMON}));
+  write(path,page({path,nav:slug,h1,catch:lead,title:h1+'｜'+(maps?'地図':'画像')+'で覚える全'+items.length+'問｜タイプでスタディ',description,crumbs:[[h1,SITE+path]],data,listHtml,about,faq:FAQ_COMMON}), slug === 'okazaki');
   atlasCards.push({href:path,img:maps?'chizu':'rika',atlasIcon:items[0].art||items[0].mapFile,name:h1,count:items.length+'問',text:lead,subs:[],maps});
 }
 
@@ -912,12 +912,18 @@ for(const [slug,game] of Object.entries({...maniaGames,...extraGames})){
   LIST_WORD[slug]=title;
   const rail=['loop','rail'].includes(data.mania);
   const rows=data.items.map((x,i)=>{
-    const prompt=x.art ? '<div class="atlas-assets"><img loading="lazy" class="atlas-art" src="/typing/atlas/'+esc(x.art)+'.webp" alt="問題の画像"></div>' : esc(rail?(i+1)+'駅目':x.ask);
+    const prompt=x.art ? '<div class="atlas-assets"><img loading="lazy" class="atlas-art" src="/typing/atlas/'+esc(x.art)+'.webp" alt="問題の画像"></div>'+(slug==='castle-kanji'?esc(x.ask.slice(0,3)):'') : esc(rail?(i+1)+'駅目':x.ask);
     const answer=!rail && x.term===x.ans?esc(x.ans):esc(rail?x.ask:x.term)+'<small>'+esc(x.ans)+'</small>';
     return '<tr data-id="'+esc(x.id)+'"><td>'+prompt+'</td><td class="a">'+answer+'</td></tr>';
   }).join('');
   const listHtml='<table class="terms"><thead><tr><th>'+(rail?'順番':'問題')+'</th><th>答え・よみ</th><th></th></tr></thead><tbody>'+rows+'</tbody></table>';
-  const about=data.extra ? (source?'<section class="panel about"><a href="'+esc(source)+'">参考資料（'+new URL(source).hostname+'）</a></section>':data.items[0].art?.startsWith('extra-')?'<section class="panel about">イラストはAIで生成したイメージです。色や細部は実物と異なる場合があります。</section>':'') : source?'<section class="panel about"><h2>標高と順位について</h2><p><a href="'+source+'">国土地理院の標高ランキング</a>掲載の上位20山を収録。標高は掲載時の値で、同じ高さは同順位としています。</p></section>':'';
+  const imageNotes = {
+    'castle-kanji': '城や城跡のイラストはAIによるイメージです。建物の形や周囲の景色は現地と異なる場合があります。',
+    minerals: '同じ鉱物でも色や形はさまざまです。AI生成の標本イラストは一例で、実物の鑑定には使えません。',
+    constellations: '北が上、東が左の星図です。星の結び方は一例です。<a href="https://github.com/ofrohn/d3-celestial">D3-Celestial</a> の星と星座線のデータから作成。<a href="/typing/atlas/stars-license.txt">出典・ライセンス</a>',
+    'province-kanji': '陸奥・出羽の分割前の旧国を表示しています。<a href="https://commons.wikimedia.org/wiki/File:Provinces_of_Japan.svg">Provinces of Japan.svg（Ash Crow）</a>を着色・拡大して作成。地図は<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>で提供します。',
+  };
+  const about=imageNotes[slug] ? '<section class="panel about"><p>'+imageNotes[slug]+'</p></section>' : data.extra ? (source?'<section class="panel about"><a href="'+esc(source)+'">参考資料（'+new URL(source).hostname+'）</a></section>':data.items[0].art?.startsWith('extra-')?'<section class="panel about">イラストはAIで生成したイメージです。色や細部は実物と異なる場合があります。</section>':'') : source?'<section class="panel about"><h2>標高と順位について</h2><p><a href="'+source+'">国土地理院の標高ランキング</a>掲載の上位20山を収録。標高は掲載時の値で、同じ高さは同順位としています。</p></section>':'';
   const count=data.items.length+(rail?'駅':'問');
   const description=title+'を覚える無料のタイピングゲーム。全'+count+'。'+lead;
   write(path,page({path,nav:slug,h1,catch:lead,title:h1+'｜全'+count+'｜タイプでスタディ',description,crumbs:[[h1,SITE+path]],data,listHtml,about,faq:data.recallOnly ? [FAQ_COMMON[0],['答えの確認方法は？','プレイ中は「わからない」で読みを表示します。学習一覧では漢字を押すと一つずつ読みを確認できます。']] : FAQ_COMMON}));
@@ -926,6 +932,7 @@ for(const [slug,game] of Object.entries({...maniaGames,...extraGames})){
 
 // タイピングのトップ（各ゲームへの入口）。歴史は /typing/ のまま（検索順位を守るため）、トップは /typing/top/ に置く
 {
+  for (const local of [false,true]) {
   const path = '/typing/top/';
   const url = SITE + path;
   const title = '勉強タイピング｜地理・歴史・英語・理科・生き物図鑑・鉄道｜タイプでスタディ';
@@ -936,7 +943,7 @@ for(const [slug,game] of Object.entries({...maniaGames,...extraGames})){
     { href: '/typing/shuto/', img: 'shuto', name: '世界の首都タイピング', count: `${flagItems.length}か国`, text: '国名と国旗を見て首都を打つ。地域ごとに練習。', subs: [] },
     { href: '/typing/chizu/nihon/', img: 'chizu', name: '日本地図タイピング', count: '47都道府県', text: '地図で色のついた都道府県を打つ。', subs: [] },
     { href: '/typing/chizu/sekai/', img: 'sekai', name: '世界地図タイピング', count: `${flagItems.length}か国`, text: '地図で色のついた国を打つ。白地図をぬろう。', subs: [] },
-    ...atlasCards.filter(g=>g.maps),
+    ...atlasCards.filter(g=>g.maps && (local || g.href !== '/typing/okazaki/')),
     { href: '/typing/graph/', img: 'kenchou', name: '地理グラフタイピング', count: graphItems.length+'問', text: '農産物の県別ランキングや日本の輸出入を読み取ろう。', subs: [] },
     { href: '/typing/', img: 'rekishi', name: '歴史タイピング', count: '1,158問', text: '中学歴史の用語を時代順に。縄文から現代まで20単元。', subs: [['/typing/jomon-yayoi-kofun/', '縄文・弥生'], ['/typing/edo/', '江戸'], ['/typing/meiji/', '明治'], ['/typing/jinbutsu/', '歴史人物']] },
     { href: '/typing/tenno/', img: 'scroll', art:'scroll', name: BRAND.tenno, count: emperors.length+'代', text:'神武天皇から順番に。今上天皇から逆順にも挑戦。', subs: [] },
@@ -1014,7 +1021,8 @@ ${faq.map(([q, ans]) => `    <details><summary>${esc(q)}</summary><p>${esc(ans)}
 <script defer src="/typing/recommend.js?v=4"></script>
 </body>
 </html>
-`);
+`, local);
+  }
 }
 
 /* ---------- /typing/chizu/: 日本地図と世界地図をえらぶだけのページ ----------

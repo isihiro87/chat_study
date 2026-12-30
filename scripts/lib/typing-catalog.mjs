@@ -18,7 +18,6 @@ const themes = {
         'world-city',
         'japan-landmark',
         'world-landmark',
-        'okazaki',
       ],
     ],
     ['地形と地域',extraSlugs('地形と地域')],
@@ -31,8 +30,8 @@ const themes = {
     ['数学',['math-symbols','pi-digits']],
     ['環状線を一周', ['yamanote','meijo','osaka-loop']],
     ['新幹線の駅順', ['tokaido-shinkansen','sanyo-shinkansen','kyushu-shinkansen']],
-    ['山・星・鉱物', ['high-mountains','mountain-kanji','constellations','minerals']],
-    ['武将と将軍', ['tokugawa','ashikaga','sengoku-names']],
+    ['山・星・鉱物', ['high-mountains','constellations','minerals']],
+    ['歴代将軍', ['tokugawa','ashikaga']],
     ['地名と名所', ['station-kanji','province-kanji','castle-kanji','country-kanji']],
     ['生き物と暮らしの漢字', ['fish-kanji','animal-kanji','plant-kanji','produce-kanji','food-kanji','body-kanji','idiom-kanji']],
   ],
@@ -62,6 +61,9 @@ export function catalog(games, esc) {
       label = name.replace('社会・', '');
     const slugs = links.map(([slug]) => slug.replace(/\/$/, ''));
     const sections = themes[id]?.slice() || [[label, slugs]];
+    if (id === 'geography' && cards.has('okazaki')) {
+      sections.push(['この端末限定', ['okazaki']]);
+    }
     const rest = slugs.filter(
       (s) => !sections.some(([, members]) => members.includes(s))
     );

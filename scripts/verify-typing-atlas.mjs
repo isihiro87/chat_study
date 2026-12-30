@@ -9,13 +9,19 @@ const window = {};
 vm.runInNewContext(read('romaji.js'), { window });
 const top = read('top/index.html'),
   pages = JSON.parse(read('pages.json'));
+assert(!fs.existsSync(root + 'okazaki/index.html'));
+assert(!fs.readdirSync(root + 'atlas').some(name=>name.startsWith('okazaki-')));
+assert(!read('shell.js').includes('/typing/okazaki/'));
+assert(fs.readFileSync('local-typing/top/index.html','utf8').includes('href="/typing/okazaki/"'));
 let count = 0;
 const maps = new Set(),
   art = new Set();
 for (const [slug, g] of Object.entries(atlasGames)) {
-  const html = read(slug + '/index.html');
-  assert(top.includes('href="/typing/' + slug + '/"'));
-  assert(JSON.stringify(pages).includes('/typing/' + slug + '/'));
+  const local = slug === 'okazaki';
+  const base = local ? 'local-typing/' : root;
+  const html = fs.readFileSync(base + slug + '/index.html','utf8');
+  assert.equal(top.includes('href="/typing/' + slug + '/"'), !local);
+  assert.equal(JSON.stringify(pages).includes('/typing/' + slug + '/'), !local);
   const { items, sets } = JSON.parse(
     html.match(/id="drillData">([\s\S]*?)<\/script>/)[1]
   );
@@ -69,7 +75,7 @@ for (const [slug, g] of Object.entries(atlasGames)) {
             src.lng < 137.47,
           x.term
         );
-      const image = sharp(root + 'atlas/' + x.mapFile + '.webp');
+      const image = sharp(base + 'atlas/' + x.mapFile + '.webp');
       const { width, height } = await image.metadata();
       assert(width === 800 && height === 400);
       const [r, g, b] = await image
