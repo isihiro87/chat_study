@@ -1,3 +1,4 @@
+import { typingChoices } from './typing-choices.mjs';
 import {workbookUnits} from './workbook.mjs';
 import { geometry } from './geometry.mjs';
 import { buildActivities } from './activities.mjs';
@@ -285,7 +286,9 @@ const mathGames = [algebra, geometry].map((build) =>
   build((s) => mathText(s, esc))
 );
 supplement([...choices, ...mathGames], esc);
-writeMix(choices, 'dist/practice/qa/mix-catalog');
+const extras = typingChoices(esc);
+writeMix([...choices,...extras.filter(g=>!g.local)], 'dist/practice/qa/mix-catalog');
+writeMix(extras.filter(g=>g.local), 'tmp/local-qa/practice/qa/mix-catalog');
 for (const game of mathGames) {
   const {slug, units}=game;
   game.workUnits=workbookUnits(game);
@@ -306,7 +309,7 @@ for (const game of mathGames) {
 buildQA({
   topics,
   url,
-  choices: [...choices, ...mathGames],
+  choices: [...choices, ...mathGames, ...extras],
   paths,
   eras,
   chatIds,

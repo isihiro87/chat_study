@@ -16,6 +16,12 @@ const local = {
 福岡:'北九州 久留米 大牟田',佐賀:'唐津 鳥栖 伊万里',長崎:'佐世保 諫早 大村',熊本:'八代 天草 玉名',
 大分:'別府 中津 日田',宮崎:'都城 延岡 日南',鹿児島:'霧島 鹿屋 薩摩川内',沖縄:'浦添 宜野湾 名護'
 };
+// 地図の選択肢では、実在する同一都道府県の市だけを補う。
+export function mapCities(pref) {
+ if (pref==='東京都') return ['八王子市','町田市','武蔵野市','三鷹市'];
+ const stem=pref==='北海道'?pref:pref.slice(0,-1);
+ return [PREFS.find(p=>p[0]===pref)[2], ...local[stem].split(' ').map(v=>v+'市')];
+}
 export function seatQuiz(pref) {
  const [name,,city]=PREFS.find(p=>p[0]===pref)
  const tokyo=name==='東京都'

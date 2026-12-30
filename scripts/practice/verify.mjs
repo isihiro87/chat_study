@@ -135,7 +135,10 @@ for (const path of paths) {
       assert.equal(options[index], answer, path);
       if (!/\/(kokki|chizu|graph)\//.test(path)) {
         const q = article.match(/<h2>(.*?)<\/h2>/s)[1];
-        const key = path.split('/')[3] + ':' + normalize(q);
+        // The highlighted point or illustrated specimen is part of the question.
+        const images = [...article.matchAll(/<img [^>]*src="(\/typing\/atlas\/[^"]+)"/g)].map(m=>m[1]);
+        if (article.includes('class="picture-quiz"')) assert.ok(images.length, path);
+        const key = path.split('/')[3] + ':' + normalize(q) + images.join('|');
         if (!prompts.has(key))
           prompts.set(key, { right: new Set(), wrong: new Set() });
         const entry = prompts.get(key);

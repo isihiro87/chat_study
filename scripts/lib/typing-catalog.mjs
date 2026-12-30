@@ -5,7 +5,7 @@ import { groups } from './typing-menu.mjs';
 
 const categories = ['geography', 'history', 'english', 'science', 'animals', 'mania'];
 const norm = (s) => s.replace(/タイピング$/, '');
-const themes = {
+export const themes = {
   geography: [
     [
       '国と都道府県',

@@ -10,7 +10,8 @@ export function localTyping() {
       const top = /^\/typing\/top(?:\/(?:index\.html)?)?$/.test(path);
       const town = /^\/typing\/okazaki(?:\/(?:index\.html)?)?$/.test(path);
       const map = /^\/typing\/atlas\/(okazaki-\d+\.webp)$/.exec(path);
-      if (!top && !town && !map) return next();
+      const quiz = /^\/practice\/qa\/(?:okazaki(?:\/(?:[a-z0-9-]+\/)?(?:index\.html)?)?|mix-catalog\/okazaki\.json)$/.test(path);
+      if (!top && !town && !map && !quiz) return next();
 
       const local = ['127.0.0.1','::1','::ffff:127.0.0.1'].includes(req.socket.remoteAddress)
         && /^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/i.test(req.headers.host || '')
@@ -22,9 +23,11 @@ export function localTyping() {
       }
       const file = map ? 'atlas/'+map[1] : top ? 'top/index.html' : 'okazaki/index.html';
       try {
-        const body = await readFile(resolve(dir, file));
+        const body = await readFile(quiz
+          ? resolve(server.config.root, 'tmp/local-qa'+path+(path.endsWith('/')?'index.html':path.endsWith('okazaki')?'/index.html':''))
+          : resolve(dir, file));
         res.writeHead(200, {
-          'Content-Type': map ? 'image/webp' : 'text/html; charset=utf-8',
+          'Content-Type': path.endsWith('.json') ? 'application/json' : map ? 'image/webp' : 'text/html; charset=utf-8',
           'Cache-Control': 'private, no-store',
           'X-Robots-Tag': 'noindex',
         });
